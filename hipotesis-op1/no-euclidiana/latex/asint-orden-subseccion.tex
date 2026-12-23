@@ -1,0 +1,63 @@
+% Subsección nueva al final de la Sección "Orden: existencia, independencia y modelos"
+% (sec.ordenfinal), justo antes de \section{Pasch y perspectividad}\label{sec.paschaxo2}.
+% Usa solo macros que ya están en el consolidado (\sep, \Up, \gen, \Kl, \Lin, \Q, \Lean, \lean).
+
+\subsection{Asintóticas y orden: el borde de las no secantes}\label{OF.S asint}
+
+En el modelo de Klein, la incidencia ya distingue las asintóticas de las ultraparalelas
+(Teorema~\ref{NE.T asint}). El orden da la misma distinción en su forma clásica: las asintóticas
+son el borde del conjunto de no secantes que pasan por un punto.
+
+\begin{defi}[No secantes interiores y de borde] \label{OF.D borde}
+Sean $F$ un fondo, $\pi$ un plano, $\ell$ una recta de $\pi$ y $P$ un punto de $\pi$ fuera de
+$\ell$, todos sobre $F$, y sea $\sep$ una separación compatible. El \textit{haz} de $P$ en $\pi$
+son las rectas de $\pi$ sobre $F$ que pasan por $P$. Las del haz que se cortan con $\ell$ sobre $F$
+son las \textit{secantes}; las demás forman el conjunto $N$ de \textit{no secantes}. Una recta
+$m\in N$ es \textit{interior} a $N$ si hay $u,v\in N$, distintas de $m$, con $uv\sep mx$ para
+toda secante $x$; es \textit{de borde} si no es interior.
+\end{defi}
+\Lean{Fondo.HazNoSec, Fondo.HazSec, Fondo.InteriorNS, Fondo.BordeNS}
+
+\noindent El haz de $P$ en $\pi$ es una recta sobre el fondo real $P$: sus puntos son las rectas
+que pasan por $P$. Por (O1), la separación se restringe a él. En $\Kl$, todo lo que contiene a un
+punto es objeto, así que sobre $P$ la separación es la de $\Lin\Q$ (Definición~\ref{O.D linsep},
+Teorema~\ref{O.T lin}) sin cambios (\lean{kSep}, \lean{rec\_haz}, \lean{mem\_haz}).
+
+\begin{teo}[Asintótica es borde, ultraparalela es interior] \label{OF.T asint}
+Sea $a\le0$ y, sobre el fondo ideal $F_a$ de $\Kl$, sean $\Pi=S_a+\gen{e_0,e_1,e_2}$,
+$P=S_a+\gen{e_0}$ y $\ell,\ell_1,\ell_2$ las rectas del Ejemplo~\ref{NE.E klein}, con la separación
+de la Definición~\ref{O.D linsep}. Escribimos $(x,y)$ para la recta $S_a+\gen{e_0,\,xe_1+ye_2}$.
+\begin{itemize}
+\item[a)] Toda recta de $\Pi$ por $P$ es de la forma $(x,y)$. Si $(x,y)$ es secante, entonces
+$9y^2<16x^2$. Para todo $t>0$, la recta $(3+t,4)$ es secante.
+\item[b)] La asintótica $\ell_2=(3,4)$ es de borde.
+\item[c)] La ultraparalela $\ell_1=(0,1)$ es interior: $u=(1,2)$ y $v=(1,-2)$ son no secantes y
+$uv\sep\ell_1x$ para toda secante $x$.
+\end{itemize}
+Con $a=-4$, el punto $P$ está en el nivel $-3$, las rectas en el nivel $-2$ y el plano en el
+nivel $-1$.
+\end{teo}
+\Lean{dir\_de, secante\_dir, secante\_t, kSep\_de, asintotica\_borde, ultraparalela\_interior, klein\_asintoticas\_orden, klein\_asintoticas\_orden\_negativo}
+\begin{proof}[Idea]
+a) Un vector de $(x,y)\cap\ell$ es $(c,\,dx,\,dy)$ en $e_0,e_1,e_2$, con $3c=5dx$ porque $\ell$
+está en el plano $3x_0=5x_1$. Si es temporal, $d^2x^2+d^2y^2<c^2=\tfrac{25}{9}d^2x^2$, es decir
+$d^2(9y^2-16x^2)<0$. Para $(3+t,4)$, el vector $\bigl(\tfrac{5(3+t)}3,\,3+t,\,4\bigr)$ está en las
+dos rectas y $q=16-\tfrac{16}{9}(3+t)^2<0$.
+
+c) Por a), $u$ y $v$ son no secantes ($36\ge16$). En la base $u,v$:
+$e_2=\tfrac14(e_1+2e_2)-\tfrac14(e_1-2e_2)$ y
+$xe_1+ye_2=\tfrac{2x+y}4(e_1+2e_2)+\tfrac{2x-y}4(e_1-2e_2)$. El producto de los coeficientes es
+$-\tfrac1{256}(4x^2-y^2)$, que es negativo porque una secante cumple $y^2<\tfrac{16}9x^2<4x^2$.
+
+b) Supongamos que $u,v\in N$, distintas de $\ell_2$, cumplen $uv\sep\ell_2x$ para toda secante
+$x$. Por S1, $u\ne v$. Sean $p,q$ sus direcciones, $D=\det((3,4),p)$ y $E=\det((3,4),q)$, ambos no
+nulos. Se toma $t>0$ tan chico que $D+tp_2$ y $E+tq_2$ tengan el signo de $D$ y de $E$, y la secante
+$x=(3+t,4)$. La razón doble muestra que $\ell_2$ y una de las rectas $u,v$ separan a la otra de $x$.
+Por S2 y S3, entonces $u,v$ no separan a $\ell_2$ de $x$: contradicción. Las secantes se acercan a
+$\ell_2$ tanto como se quiera, y ningún par de otras rectas las separa a todas de $\ell_2$.
+\end{proof}
+
+\noindent En este ejemplo, la distinción por incidencia (Teorema~\ref{NE.T asint}) y la distinción
+por el orden coinciden. Ninguna agrega axiomas, y todo ocurre en niveles negativos. Que coincidan
+para toda no secante por un punto es lo clásico en el plano de Klein, pero aquí solo está probado
+para estas rectas.

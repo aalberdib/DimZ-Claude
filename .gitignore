@@ -1,0 +1,15 @@
+# Lean / Lake
+.lake/
+*.olean
+*.ilean
+*.trace
+# Auxiliares de LaTeX (los .log se conservan: son registros de verificación)
+*.aux
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+# Python y sistema
+__pycache__/
+.DS_Store

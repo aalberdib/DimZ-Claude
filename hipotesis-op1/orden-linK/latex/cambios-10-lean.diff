@@ -1,0 +1,22 @@
+--- hipotesis-op1/consolidado/latex/partes/10-lean.tex	2026-12-22 02:47:42.126798000 +0000
++++ 10-lean.tex	2026-12-22 02:48:06.337747923 +0000
+@@ -7,7 +7,7 @@
+ sobre un fondo y ventanas-plano sin Desargues), \texttt{HilbertIIIV} (Desargues espacial y en todo plano de un espacio), \texttt{Consolidado} (sistema mínimo y resumen), \texttt{Canedo} (modelo monoidal y
+ familia de ortantes), \texttt{IndepD} y \texttt{BaseMin} (base mínima: Axioma~D, normalización y D0--D2 como teoremas), \texttt{Resto} (retículo, defecto
+ de distributividad y regularidad pivotal), \texttt{DistribMin} (recíproco de Dedekind, condición mínima estructural y distributividad de LibreP), \texttt{SinRombos} (subretículos sin rombos), \texttt{Secciones} (Secciones~\ref{sec.conjuntista}
+-a~\ref{sec.lineal}), \texttt{Orden} y \texttt{OrdenFinal} (separación, grupo II y orden en cada modelo), \texttt{PaschAxO2} (Pasch en las cartas equivale a (O2)), \texttt{OrdenFondos} (orden entre fondos y coherencia entre niveles), \texttt{Ax1Orden} (Ax1 con orden), \texttt{OperadorP} (pares sin cota inferior común), \texttt{Transitividad}
++a~\ref{sec.lineal}), \texttt{Orden} y \texttt{OrdenFinal} (separación, grupo II y orden en cada modelo), \texttt{OrdenLinK} (orden en $\Lin\K$ para todo cuerpo), \texttt{PaschAxO2} (Pasch en las cartas equivale a (O2)), \texttt{OrdenFondos} (orden entre fondos y coherencia entre niveles), \texttt{Ax1Orden} (Ax1 con orden), \texttt{OperadorP} (pares sin cota inferior común), \texttt{Transitividad}
+ (paralelismo), \texttt{NoEuclidiana} (fondos ideales, modelos afín y de Klein), \texttt{FondosInternos} (fondos descritos por sus puntos, subespacio oculto), \texttt{Congruencia} (propiedad fundamental de la congruencia y familias finitas) y
+ \texttt{Abiertos} (lema de corte). Cada resultado formalizado lleva al pie el nombre de su teorema; la tabla reúne los
+ principales.
+@@ -64,6 +64,10 @@
+ Teorema~\ref{OF.T caract O1}, Proposición~\ref{OF.P carta} & \lean{existe\_AxO1\_iff}, \lean{carta\_un\_afin} \\ \hline
+ Proposiciones~\ref{OF.P persp}, \ref{OF.P mult}, Lema~\ref{OF.L cuadrado} & \lean{proyectividad\_iff}, \lean{mult\_X}, \lean{mult\_Q}, \lean{cuadrado} \\ \hline
+ Teoremas~\ref{OF.T cuadrados}, \ref{OF.T sin orden} & \lean{cuadrados\_mismo\_lado}, \lean{sin\_orden\_si\_cuadrados}, \lean{linC\_sin\_orden} \\ \hline
++Proposición~\ref{OF.P trasl} & \lean{trasl\_X}, \lean{trasl\_Q} \\ \hline
++Lema~\ref{OF.L cono} & \lean{DatosRecta.car\_ne\_dos}, \lean{DatosRecta.armonico}, \lean{DatosRecta.pos\_neg}, \lean{DatosRecta.pos\_mul}, \lean{DatosRecta.pos\_add} \\ \hline
++Teorema~\ref{OF.T general} & \lean{ordenable\_de\_sep}, \lean{linK\_orden\_iff}, \lean{linK\_orden\_iff\_nivel} \\ \hline
++Corolario~\ref{OF.C i} & \lean{sin\_orden\_si\_i}, \lean{formalmente\_real\_de\_sep} \\ \hline
+ Teorema~\ref{OF.T independencia} & \lean{linK\_finito\_sin\_AxO1}, \lean{AxO1\_no\_se\_deduce\_de\_AxO2}, \lean{AxO2\_no\_se\_deduce} \\ \hline
+ Proposición~\ref{AO.P duplicado} & \lean{Dup}, \lean{Dup.cong\_iff}, \lean{Dup.u\_iff}, \lean{isoDup}, \lean{isoDup\_$\delta$}, \lean{Dup.resto}, \lean{Dup.no\_ax1} \\ \hline
+ Teorema~\ref{AO.T transporte}, Corolario~\ref{AO.C dup orden} & \lean{AxO1S\_trans}, \lean{AxO2S\_trans}, \lean{AxO1\_restr}, \lean{AxO2\_restr}, \lean{dup\_orden} \\ \hline

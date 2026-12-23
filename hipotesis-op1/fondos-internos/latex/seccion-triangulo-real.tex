@@ -1,0 +1,82 @@
+% =====================================================================
+% Triángulos reales y dónde puede fallar la propiedad del triángulo
+% (prefijo FI). Va en 04c-noeuclidiana.tex, después del párrafo que cierra
+% «La propiedad del triángulo y las envolventes modulares» y antes de
+% \subsection{Resumen}.
+% =====================================================================
+\subsubsection*{Triángulos reales: la propiedad del triángulo en todo modelo}
+
+Sin envolvente ni modelo ambiente, el sistema mínimo ya da la propiedad del triángulo cuando el triángulo
+tiene dos vértices con cota inferior común, y deja un solo caso posible de falla. Todo vale en cualquier nivel $n\in\Z$.
+
+\begin{defi}[Triángulo real e ideal] \label{FI.D real}
+Un triángulo $p,q,r$ (Definición~\ref{FI.D triangulo}) es \textit{real} si algún par de vértices tiene
+cota inferior común, y \textit{totalmente ideal} si ningún par la tiene.
+\end{defi}
+
+\begin{teo}[Estrella real] \label{FI.T real}
+Con Ax2, Ax4 y Ax5: sea $p,q,r$ un triángulo de objetos de nivel $n+1$ en el que $p$ y $q$ tienen cota
+inferior común, e $I=p\Dn q$. Entonces $\delta I=n$, $I$ está debajo de todo objeto de $T_n(p,q,r)$, y
+$T_n(p,q,r)$ es exactamente el conjunto de los objetos de nivel $n+1$ encima de $I$. En particular, la
+propiedad del triángulo vale para todo triángulo real.
+\end{teo}
+\Lean{delta\_sup\_alin, plano\_le, bajo\_de\_dos\_rectas, colineal, estrella\_real, delta\_inf\_vertices, trianguloCerrado\_real, ptsTri\_real}
+\begin{proof}[Idea]
+La clave es un lema de dos rectas: si dos rectas distintas $A,B$ (nivel $n+2$) tienen debajo a un objeto
+$s$ de nivel $n+1$, generan a lo sumo un plano y tienen debajo a $I$, entonces $I$ está debajo de $s$.
+En efecto, $s$ es cota inferior común, y por el Ax4 $m(A,B)=2(n+2)-M(A,B)\ge n+1$; como $A\ncong B$,
+$m(A,B)=n+1$ y $A\Dn B\cong s$, que tiene debajo a $I$. Para $s\in T_n(p,q,r)$ distinto de $p$ y $q$ se
+aplica a las rectas $s\Up p$ y $s\Up q$, que tienen debajo a $I$ y generan a lo sumo un plano por la
+monotonía de $\mu$. Si esas dos rectas coinciden, $s$ está en la recta $p\Up q$ y se usa $r$ en lugar
+de $q$, después de ver, de la misma forma, que $I$ está debajo de $r$. Dos objetos encima de $I$ tienen
+$\mu\ge\delta I=n$, así que son alineables.
+\end{proof}
+
+\begin{coro}[Fondos reales] \label{FI.C real}
+Con el sistema mínimo:
+\begin{itemize}
+\item[a)] todo fondo de nivel $n$ que tiene como puntos a los vértices de un triángulo real $p,q,r$ está
+dentro del fondo real del objeto $p\Dn q$ (Ejemplo~\ref{FI.E real});
+\item[b)] todo fondo real no degenerado $F$ está en un único fondo máximo: el fondo real de $p\Dn q$, para
+cualquier triángulo $p,q,r$ de $F$, que es un objeto del modelo;
+\item[c)] un fondo no degenerado es ideal si y solo si dos puntos distintos cualesquiera de él no tienen
+cota inferior común;
+\item[d)] en un modelo en que todo par tiene $m$, todo fondo no degenerado es real.
+\end{itemize}
+\end{coro}
+\Lean{maximo\_real, Fondo.real\_maximo, Fondo.punto\_fuera, Fondo.ideal\_iff\_sin\_cota, Fondo.real\_de\_sin\_paralelas}
+\begin{proof}[Idea]
+a) Cada objeto del fondo tiene debajo un punto, que es alineable con $p$, $q$ y $r$ y, por el
+Teorema~\ref{FI.T real}, está encima de $p\Dn q$. b) Si $o$ está debajo del fondo, $p$ y $q$ tienen
+cota inferior común; se aplica a) al fondo dado y a todo fondo del mismo nivel que lo contenga. c) Si dos
+puntos distintos $p,q$ tienen cota inferior común, como el fondo no es degenerado hay un punto $r$
+fuera de la recta $p\Up q$, y $p\Dn q$ queda debajo de todo el fondo. d) es c).
+\end{proof}
+
+\noindent Así, sobre un fondo real el ``subespacio oculto'' no está oculto: es el objeto $p\Dn q$. En un
+fondo ideal no degenerado ningún par de puntos tiene cota inferior común, y ahí está el único caso en
+que la propiedad del triángulo podría fallar.
+
+\begin{teo}[Dónde puede fallar] \label{FI.T falla}
+Con el sistema mínimo, supongamos que $p,q,r$ es un triángulo de nivel $n+1$ y que $s,s'\in T_n(p,q,r)$ no
+son alineables. Entonces:
+\begin{itemize}
+\item[a)] el triángulo es totalmente ideal;
+\item[b)] $\delta(s\Up s')=n+3$ y $s\Up s'\cong(p\Up q)\Up r$: los cinco objetos están en un mismo plano;
+\item[c)] $s$ y $s'$ no son vértices y ninguno tiene cota inferior común con ningún vértice.
+\end{itemize}
+\end{teo}
+\Lean{falla\_en\_un\_plano, no\_alineado\_perm, sin\_cota\_con\_vertice, ideal\_sin\_cota, vertice\_alineable}
+\begin{proof}[Idea]
+a) es el Teorema~\ref{FI.T real} aplicado a los tres pares de vértices. b) Para cada vértice $x$, las
+rectas $x\Up s$ y $x\Up s'$ generan a lo sumo un plano, que contiene a $s\Up s'$; como $s,s'$ no son
+alineables, $\delta(s\Up s')=n+3$ y ese plano es $s\Up s'$, así que los tres vértices están debajo de
+$s\Up s'$. c) Si $s$ tuviera una cota inferior común $J$ con un vértice $x$, el lema de dos rectas,
+aplicado en los otros dos vértices, pondría a $s$ en las dos rectas de $x$ y entonces $s\cong x$. Y $s$ no es un
+vértice, porque un objeto congruente con un vértice es alineable con todo elemento de $T_n(p,q,r)$.
+\end{proof}
+
+\noindent La propiedad del triángulo, entonces, solo puede fallar en una configuración de cinco objetos de un
+mismo plano de nivel $n+3$, dos a dos sin cota inferior común salvo quizás $s$ y $s'$. No se encontró
+ningún modelo así. Un contraejemplo no puede tener envolvente modular ni ser un modelo en que todo par
+tiene $m$.

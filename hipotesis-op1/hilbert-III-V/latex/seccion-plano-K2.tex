@@ -1,0 +1,40 @@
+% Para integrar en la sección de Hilbert, después de «Coordenadas: el anillo de división de un plano
+% desarguesiano» y antes de «Orden y continuidad en coordenadas». Cambia la observación final de
+% esa subsección: la identificación de pi con K^2 ya está formalizada.
+% Fuente Lean: hipotesis-op1/hilbert-III-V/lean/HilbertIIIV/Plano.lean.
+
+\subsection{El plano es $K^2$}
+
+Sea $K$ el anillo de división de la recta $L=O\vee E$ (Teorema~\ref{H.T anillo}). Para $a\in K$ y
+un punto afín $P$, sea $a\cdot P$ la imagen de $P$ por la homotecia de centro $O$ que lleva $E$ a
+$a$ (y $0\cdot P=O$).
+
+\begin{teo}[Veblen--Young, parte final] \label{H.T plano K2}
+Con la suma por traslaciones y el producto $a\cdot P$, los puntos afines de $\pi$ forman un espacio
+vectorial a izquierda sobre $K$ de dimensión $2$: $E$ y cualquier punto afín $E'$ fuera de $L$ son
+una base. La biyección lineal $\Phi$ de los puntos afines en $K^2$ con $\Phi(O)=0$,
+$\Phi(E)=(1,0)$, $\Phi(E')=(0,1)$ lleva las rectas de $\pi$ exactamente a las rectas afines de
+$K^2$: para $X\neq P$,
+\[
+Z\le X\vee P \iff \Phi(Z)=\Phi(X)+a\,(\Phi(P)-\Phi(X)) \text{ para algún } a\in K .
+\]
+Esto vale en cualquier nivel $\delta o\in\mathbb Z$, y en toda ventana generada de altura $\ge4$ con
+tres puntos por recta cuyas rectas tengan al menos ocho puntos.
+\end{teo}
+\Lean{T\_dir, resta\_val, dif\_O, modulo, linea\_O, rectas, base, plano\_K2, plano\_K2\_en\_ventana}
+
+\begin{proof}[Idea]
+Los axiomas de espacio vectorial son los del anillo, ya probados para puntos cualesquiera: la
+homotecia es aditiva, la composición de homotecias da el producto y la distributividad a derecha sale
+de la unicidad de Artin. Las traslaciones son dilataciones, así que $Z$ está en $X\vee P$ si y solo
+si $Z-X$ está en la recta por $O$ y $P-X$, cuyos puntos son los múltiplos $a\cdot(P-X)$: la homotecia
+de centro $O$ que lleva $P-X$ a $Z-X$ coincide con la que lleva $E$ a algún $a\in L$. Para la base,
+la paralela a $O\vee E'$ por $P$ corta a $L$ en un punto $x$, y $P-x$ está en $O\vee E'$; así
+$P=x\cdot E+t\cdot E'$. La independencia es porque $L$ y $O\vee E'$ solo se cortan en $O$.
+\end{proof}
+
+\begin{obs}
+Junto con el Teorema~\ref{H.T continuidad}: con AxO1 y AxO2 y Dedekind en la recta, $K\cong\mathbb R$
+y el plano es $\mathbb R^2$ con sus rectas, en cualquier nivel. Queda sin formalizar el cálculo
+directo en el modelo $\Lin\mathbb R$ de que su anillo de coordenadas es $\mathbb R$.
+\end{obs}

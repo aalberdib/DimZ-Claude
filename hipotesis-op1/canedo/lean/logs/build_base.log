@@ -1,0 +1,26 @@
+# Resumen de lake build de la base (copia del consolidado), 2026-12-18
+# El log original pesa 500 MB por una advertencia repetida de Mathlib ("imports Mathlib ... module system"), que no es error.
+Líneas totales: 55922061
+Líneas de error: 0
+Advertencias 'module system': 55919388
+--- otras líneas (sin esa advertencia) ---
+info: Dimz/Indep/Tabla.lean:143:0: 'Dimz.tabla_ax3b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:144:0: 'Dimz.tabla_ax4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:145:0: 'Dimz.tabla_ax5i' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18547/18551] Ran Dimz.Indep.Tabla:irArts
+⚠ [18549/18551] Built Consolidado.Sistema (36s)
+warning: Consolidado/Sistema.lean:158:6: Variable name `i2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Consolidado/Sistema.lean:158:21: Variable name `i3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18550/18551] Ran Consolidado.Sistema:irArts
+Build completed successfully (18551 jobs).
+EXIT 0

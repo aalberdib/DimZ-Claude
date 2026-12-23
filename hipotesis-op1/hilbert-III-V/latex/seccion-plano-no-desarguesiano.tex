@@ -1,0 +1,59 @@
+% Para integrar en la sección de Hilbert (coordenadas de ventanas), después del teorema de
+% Desargues espacial. Usa las macros del consolidado (\Lin, \Q, \Lean, \lean).
+% Fuente Lean: hipotesis-op1/hilbert-III-V/lean/NoEuclidiana/PlanoNoDesargues.lean.
+
+\subsection{Ventanas-plano sin Desargues}
+
+Una ventana $[o,\Omega]$ es una \emph{ventana-plano} si $\delta\Omega=\delta o+3$. Desargues en la
+ventana se enuncia solo con $\vee$, $\wedge$ y niveles: si dos triángulos $abc$, $a'b'c'$ de puntos
+sobre $o$ están en perspectiva desde un punto $p$ ($a'\le p\vee a$, $b'\le p\vee b$, $c'\le p\vee c$),
+son no degenerados ($c\not\le a\vee b$, $c'\not\le a'\vee b'$, todos los puntos distintos de $p$ y
+los vértices correspondientes distintos) y sus lados correspondientes son distintos, entonces los
+tres cortes $(a\vee b)\wedge(a'\vee b')$, $(a\vee c)\wedge(a'\vee c')$, $(b\vee c)\wedge(b'\vee c')$
+están en una recta de la ventana.
+
+Sea $\Pi$ un plano proyectivo y $\mathrm{Sub}\,\Pi$ el retículo de sus subespacios (vacío, puntos,
+rectas, todo), con valuación $0,1,2,3$. Para un modelo graduado modular $Q$ se toma
+$\mathrm{Sub}\,\Pi\times Q$ con
+\[
+\delta(x,q)=v(x)+\delta(q).
+\]
+
+\begin{teo}[Ventana-plano sin Desargues, en todo nivel] \label{H.T nodes}
+Sea $\Pi$ un plano proyectivo, $Q$ un modelo graduado modular (por ejemplo $\Lin\Q$) y $n\in\mathbb Z$
+cualquiera, también negativo.
+\begin{itemize}
+\item[a)] $\mathrm{Sub}\,\Pi\times Q$ cumple el sistema completo de la opción~1 y toda pareja tiene $m$.
+\item[b)] Hay una ventana-plano $[o,\Omega]$ con $\delta o=n$, generada por sus puntos, isomorfa a
+$\mathrm{Sub}\,\Pi$.
+\item[c)] Si esa ventana cumple Desargues, $\Pi$ cumple Desargues.
+\end{itemize}
+En particular, si $\Pi$ no es desarguesiano, la ventana tampoco lo es: \textbf{Desargues plano no se
+deduce del sistema}, ni siquiera en ventanas generadas.
+\end{teo}
+\Lean{instProducto, producto\_sistema, existe\_nivel, generada\_plano, generada\_ι, desargues\_ι,
+desargues\_inc\_de\_ventana, ventana\_plano\_sin\_desargues, ventana\_plano\_sin\_desargues\_lin}
+
+\begin{proof}[Idea]
+a) En $\mathrm{Sub}\,\Pi$ todo subespacio no contenido en otro tiene un punto fuera de él; con la ley
+modular eso da los cubrimientos. Los pasos de a uno, los cubrimientos y la ley modular del producto
+se verifican coordenada por coordenada; los objetos de abajo y las salidas los aporta $Q$. Así el
+producto es un retículo graduado modular y cumple el sistema completo.
+b) En $Q$ hay objetos de todo nivel entero; se toma $e$ con $\delta e=n$. La inclusión
+$x\mapsto(x,e)$ preserva $\vee$, $\wedge$, el orden y suma $\delta e$ a la valuación, y todo objeto
+entre $(\bot,e)$ y $(\top,e)$ tiene segunda coordenada $e$. Por eso $[(\bot,e),(\top,e)]$ es una
+copia de $\mathrm{Sub}\,\Pi$, y es generada porque $\mathrm{Sub}\,\Pi$ lo es.
+c) Desargues pasa por la copia. En $\mathrm{Sub}\,\Pi$, $a\vee b$ es la recta por $a$ y $b$, y el
+ínfimo de dos rectas distintas es su punto de corte: el enunciado reticular es el Desargues clásico.
+\end{proof}
+
+Existen planos proyectivos no desarguesianos: el de Hilbert (1899), el plano de Moulton (1902) y los
+planos de Hall, de orden~$9$ los menores. Esa existencia se cita y no se formaliza.
+
+\begin{obs}
+Por el Teorema~\ref{H.T vy}, una ventana-plano contenida en una ventana generada de altura
+$\ge4$ con tres puntos en cada recta es desarguesiana. En el ejemplo anterior, toda ventana de altura $4$ que contiene la ventana-plano es
+$\mathrm{Sub}\,\Pi\times\{e,e'\}$, que es reducible. Para coordenar un plano sin agregar axiomas hay
+dos caminos: trabajar dentro de ventanas generadas irreducibles de altura $\ge4$, o tomar
+``ventana desarguesiana'' como definición y enunciar con ella los resultados planos.
+\end{obs}

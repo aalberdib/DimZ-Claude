@@ -1,0 +1,12 @@
+--- hipotesis-op1/consolidado/latex/partes/11-abiertos.tex	2026-12-22 02:47:42.080284000 +0000
++++ 11-abiertos.tex	2026-12-22 02:48:15.253358963 +0000
+@@ -3,9 +3,6 @@
+ \section{Problemas abiertos}\label{ap.abiertos}
+ 
+ \begin{enumerate}
+-\item \textit{Orden en $\Lin\K$.} La caracterización clásica ``$\Lin\K$ admite separación compatible si
+-y solo si $\K$ es ordenable'' está formalizada en los casos ordenado, cuadráticamente cerrado y finito;
+-falta formalizar el caso general, por ejemplo $\K=\Q(i)$ (Observación~\ref{OF.O clasico}).
+ \item \textit{Coherencia entre niveles.} En $\Lin\K$ se pueden usar órdenes distintos sobre fondos
+ distintos, y la coherencia entre niveles no se deduce del sistema con (O1) y (O2)
+ (Sección~\ref{sec.ordenfondos}). Falta saber si todo modelo del sistema mínimo que tiene una separación

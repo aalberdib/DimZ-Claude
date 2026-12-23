@@ -1,0 +1,40 @@
+# Dimensiones en ℤ, opción 1: formalización en Lean 4
+
+Acompaña al documento «Dimensiones en ℤ. Opción 1: M definido por el orden. Compendio de
+axiomas, teoremas y modelos». Cada resultado del documento cita al pie el teorema de este proyecto.
+
+Bibliotecas:
+- `Dimz`: estructura, axiomas Ax1–Ax5, operadores ↑ y ↓, modelos e independencia.
+- `Hilbert`: grupo I de Hilbert sobre un fondo de nivel arbitrario; ventanas-plano sin Desargues en todo nivel.
+- `HilbertIIIV`: Desargues espacial y Desargues en todo plano de un espacio con tres puntos por recta (parte geométrica de Veblen–Young); grupo de traslaciones y anillo de división de coordenadas de un plano desarguesiano con al menos ocho puntos por recta; en todo nivel.
+- `Consolidado`: sistema mínimo, equivalencias y resumen.
+- `Canedo`: conglomerado monoidal y familia de ortantes.
+- `IndepD`, `BaseMin`: preestructuras, normalización de `t`, Axioma D y base mínima (D0 como forma
+  normal, D1 y D2 como teoremas).
+- `Congruencia`: propiedad fundamental de la congruencia; familias finitas, fórmulas de cadena y
+  teorema de incidencia.
+- `Resto`: retículo sobre una cota, defecto de distributividad, regularidad pivotal.
+- `SinRombos`: puntos independientes, subretículos coordenados y caracterización de los
+  subretículos sin rombos; aplicación a `Lin K`, `Afin K` y `DosH K` en todo nivel.
+- `DistribMin`: rombos y recíproco de Dedekind; distributividad en LibreP.
+- `Secciones`: versión conjuntista, clases, subestructuras, cardinalidad, espectro, linealizables.
+- `Abiertos`: lema de corte, clases (A)_C y cardinalidad de t_*(A) en todo modelo.
+- `Orden`: separación compatible y grupo II de Hilbert; modelo Lin ℚ.
+- `OrdenFinal`: existencia e independencia de la separación; orden en cada modelo (Lin K, K finito, Lin ℂ).
+- `OrdenLinK`: Lin K tiene separación compatible si y solo si K es ordenable, para todo cuerpo y todo nivel.
+- `OrdenFondos`: órdenes distintos en fondos distintos y coherencia entre niveles.
+- `PaschAxO2`: con (O1), Pasch en todas las cartas equivale a (O2); en Lin ℂ Pasch falla en todo nivel.
+- `Ax1Orden`: Ax1 sigue siendo independiente con (O1) y (O2), con el orden leído en el cociente, en todo nivel.
+- `OperadorP`: pares sin cota inferior común (operador p).
+- `Transitividad`: paralelas por dirección, Playfair y el modelo DosH.
+- `NoEuclidiana`: fondos ideales, la familia LinΩ, el modelo de Klein (geometría hiperbólica), asintóticas y ultraparalelas por incidencia y por el orden (que coinciden en todo plano de Klein), la existencia de Playfair en el modelo afín y su falla con dos o más hiperplanos quitados, y las paralelas descritas por sus trazas.
+- `FondosInternos`: fondos descritos por sus puntos (solo u y el nivel), envolvente modular y propiedad del triángulo (modelos sin paralelas, LinΩ, LibreP), subespacio oculto y fondo máximo, triángulos reales, fondo ideal degenerado en Lin K; propiedad del haz, geometrías de bloques por Lin ℚ (sistema completo), modelo de Witt S(3,6,22) sin envolvente modular y falla de la propiedad del triángulo con la configuración de cinco rectas, en todo nivel.
+
+Compilación: toolchain en `lean-toolchain`, Mathlib según `lake-manifest.json`
+(`lake exe cache get`). Con poca memoria, compilar archivo por archivo con
+`lake env lean -DmaxSynthPendingDepth=3 Archivo.lean -o ...`.
+
+Verificación: ningún `sorry`. Los archivos `Axiomas*.lean`, `CanedoAxiomas.lean`,
+`DistribMinAxiomas.lean`, `BaseMin/Axiomas.lean`, `OperadorPAxiomas.lean`, `NoEuclidianaAxiomas.lean`, `SinRombosAxiomas.lean`, `FondosInternosAxiomas.lean`, `HilbertNoDesarguesAxiomas.lean`, `HilbertIIIVAxiomas.lean`, `IndepD/Tabla.lean` y los `Resumen.lean` (también `PaschAxO2/Resumen.lean`, `Ax1Orden/Resumen.lean`, `OrdenFondos/Resumen.lean` y `OrdenLinK/Resumen.lean`) imprimen `#print axioms` de los
+resultados principales; la salida está en `axiomas.log` (solo `propext`, `Classical.choice` y
+`Quot.sound`).

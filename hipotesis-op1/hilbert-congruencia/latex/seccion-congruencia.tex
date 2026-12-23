@@ -1,0 +1,104 @@
+% Para integrar en la sección de Hilbert, a continuación de «Orden y continuidad en coordenadas»
+% (H.T anillo ordenado, H.T continuidad) y de «El plano es K^2» (H.T plano K2).
+% En la observación final de «Orden y continuidad», la frase «La congruencia (grupo III) no interviene
+% en esta construcción» puede completarse con: «se trata en la subsección~\ref{H.S congruencia}».
+% Fuente Lean: hipotesis-op1/hilbert-congruencia/lean/Congruencia/*.lean.
+
+\subsection{La congruencia en coordenadas} \label{H.S congruencia}
+
+Para no confundirla con la congruencia $\cong$ de la teoría, llamamos \emph{igualdad métrica} a la
+congruencia de Hilbert: una relación $AB\equiv CD$ entre segmentos y otra entre ángulos que cumplen
+sus axiomas III.1 a III.5. No es un axioma del sistema, sino un dato adicional, como la separación.
+En esta subsección se determina qué parte de ese dato queda fijada por el anillo de coordenadas.
+
+Sea $\pi$ un plano desarguesiano con recta impropia $h$ sobre un fondo $o$ de cualquier nivel
+$\delta o\in\Z$, y supongamos AxO1 y AxO2. Sean $O\ne E$ puntos afines y $K$ el anillo de división
+ordenado de la recta $O\vee E$ (Teorema~\ref{H.T anillo ordenado}). ``Entre'' es la relación del grupo
+II; en coordenadas, $B$ está entre $A$ y $D$ si y solo si $B=A+t(D-A)$ con $0<t<1$ en $K$. Un anillo
+ordenado es \emph{pitagórico} si toda suma de dos cuadrados es un cuadrado. De los axiomas III se
+toman las formas de Hilbert; la transitividad de la igualdad de ángulos se incluye en III.4, como en su
+primera edición.
+
+\begin{teo}[El grupo III en coordenadas] \label{H.T congruencia}
+El plano $\pi$ admite una igualdad métrica con III.1--III.5 si y solo si $K$ es conmutativo y
+pitagórico. En una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta esto vale
+en todo plano y en cualquier nivel.
+\end{teo}
+\Lean{entre\_iff, conmutativo, pitagorico, existe\_III, congruencia\_iff, congruencia\_en\_ventana}
+
+\begin{proof}[Idea]
+\emph{Del grupo III al anillo.} De III.1--III.5 se obtienen los criterios de triángulos y la igualdad
+de los ángulos alternos entre paralelas; por eso la igualdad métrica es invariante por traslaciones y
+la de segmentos, por homotecias. Se obtienen también la unicidad de la perpendicular, la igualdad de
+los ángulos rectos y un marco ortonormal $e,f$, y que la aplicación lineal que lleva un marco
+ortonormal a otro igual conserva las longitudes. Sea $u=ae+bf$ unitario, es decir, igual a $e$. Las diagonales del
+rombo de lados $e$ y $u$ son perpendiculares, lo que da un $x\in K$ con $b=x(1+a)$ y $1-a=xb$; de ahí
+$ab=ba$ y $a^2+b^2=1$. Si $u'=ce+df$ también es unitario, lo es $(ac-bd)\,e+(ad+bc)\,f$, y comparar su
+inverso, calculado de dos maneras, da $ac-bd=ca-db$ y $ad+bc=da+cb$. Cambiando $d$ por $-d$ se concluye
+que $a,b$ conmutan con $c,d$. Para todo $t\in K$ hay $k>0$ tal que $ke+ktf$ es unitario; como
+$t=k^{-1}(kt)$, dos elementos cualesquiera de $K$ conmutan, y $1+t^2=(k^{-1})^2$. No se usa
+Arquímedes.
+
+\emph{Del anillo al grupo III.} Dada una base $e,f$, se declara $AB\equiv CD$ si $B-A$ y $D-C$ tienen
+igual $x^2+y^2$, e iguales los ángulos con igual cotangente
+$\langle u,w\rangle/|\det(u,w)|$. III.2--III.5 son identidades en $K$, y III.1 pide
+dividir una longitud por otra, lo que exige que $x^2+y^2$ sea un cuadrado.
+\end{proof}
+
+\begin{prop}[Qué axioma pide qué propiedad] \label{H.P congruencia partes}
+\begin{itemize}
+\item[a)] Si $K$ es conmutativo, $\pi$ tiene una igualdad métrica con III.2, III.3, III.4 y III.5.
+\item[b)] En la igualdad métrica de una base, III.1 vale si y solo si $K$ es pitagórico.
+\item[c)] Toda igualdad métrica con III.1--III.5 es la de cualquiera de sus marcos ortonormales.
+\end{itemize}
+\end{prop}
+\Lean{sin\_transporte\_carta, Coo.sin\_transporte, Coo.transporte\_iff, representacion}
+
+El anillo dice, entonces, si \emph{hay} igualdad métrica. No dice \emph{cuál} es.
+
+\begin{teo}[El dato que queda es la perpendicularidad] \label{H.T congruencia dato}
+Supongamos que $\pi$ tiene una igualdad métrica con III.1--III.5.
+\begin{itemize}
+\item[a)] Hay otra igualdad métrica en $\pi$, también con III.1--III.5, que compara de manera
+distinta dos segmentos.
+\item[b)] Existe una involución $\iota$ sin puntos fijos de los puntos de $h$ tal que dos rectas
+afines son perpendiculares si y solo si $\iota$ lleva la dirección de una a la de la otra.
+\item[c)] Dos igualdades métricas con la misma $\iota$ coinciden en todos los segmentos y ángulos.
+\end{itemize}
+Las tres afirmaciones valen en cualquier nivel.
+\end{teo}
+\Lean{congruencia\_no\_unica, no\_invariante, ortogonalidad\_de\_III, iota\_determina, perp\_iff}
+
+\begin{proof}[Idea]
+a) Si $e,f$ es un marco ortonormal, el de la base $e,2f$ da otra igualdad métrica, en la que $e$ y $f$
+ya no son iguales. Por la misma razón, ninguna es invariante por todas las biyecciones lineales de
+$K^2$. b) $\iota$ lleva la dirección de $n$ a la de su perpendicular, que es única. c) Si
+$e,f$ es ortonormal para la primera, $e\perp f$ y $e+f\perp e-f$; lo mismo vale en la segunda, y
+la segunda relación da que $e$ y $f$ tienen igual longitud. Las dos comparten un marco ortonormal y se
+aplica la Proposición~\ref{H.P congruencia partes}\,c).
+\end{proof}
+
+\begin{coro}[Con continuidad] \label{H.C congruencia continuidad}
+Con Arquímedes en la recta de coordenadas, $\pi$ admite una igualdad métrica con III.1--III.5 si y solo
+si $K$ es pitagórico. Con Dedekind siempre la admite.
+\end{coro}
+\Lean{congruencia\_arq, congruencia\_completa}
+
+\begin{ejem} \label{H.E congruencia}
+En el plano $\Q^2$ no hay ninguna igualdad métrica con III.1--III.5, porque $1+1$ no es un cuadrado en
+$\Q$; sí la hay con III.2--III.5. En $\R^2$ las hay, y cada una queda fijada por su perpendicularidad.
+Por ejemplo, sobre el fondo $S_{-5}$ de $\Lin\R$ (nivel $-5$), en el plano $S_{-2}$ y con recta impropia
+$S_{-3}$, los puntos afines son objetos de nivel $-4$ que se describen con pares $(x,y)\in\R^2$, y la
+perpendicularidad usual es $\iota(\gen{(x,y)})=\gen{(-y,x)}$.
+\end{ejem}
+\Lean{no\_racional, si\_real}
+
+\begin{obs}
+Con esto, los grupos II, III y V de Hilbert se leen en el anillo de coordenadas así: con separación, $K$
+es ordenado; admite igualdad métrica si y solo si es además conmutativo y pitagórico; con Arquímedes
+es un subcuerpo de $\R$, y con Dedekind es $\R$. La transitividad de la igualdad de ángulos se
+deduce de los demás axiomas en las ediciones posteriores de Hilbert (resultado clásico, no
+formalizado aquí). Tampoco se formaliza el cálculo directo de que el anillo de coordenadas de
+$\Lin\K$ es $\K$. Aquí la igualdad métrica se estudia en cada plano; queda abierto
+cuándo las de todos los planos y niveles pueden elegirse compatibles entre sí.
+\end{obs}

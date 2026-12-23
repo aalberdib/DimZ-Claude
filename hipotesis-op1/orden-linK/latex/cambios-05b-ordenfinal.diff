@@ -1,0 +1,134 @@
+--- hipotesis-op1/consolidado/latex/partes/05b-ordenfinal.tex	2026-12-22 02:47:42.330826000 +0000
++++ 05b-ordenfinal.tex	2026-12-22 02:48:45.838549863 +0000
+@@ -156,10 +156,129 @@
+ ordenable, y que esas separaciones corresponden a los órdenes de $\K$. Aquí está formalizado lo que se
+ usa: si $\K$ es ordenado hay separación compatible (Teorema~\ref{OF.T ordenado}); si todo es cuadrado,
+ o si $\K$ es finito, no la hay. La equivalencia entre la invariancia por perspectividades y Pasch
+-en las cartas está probada en la Sección~\ref{sec.paschaxo2}. El caso general (por ejemplo
+-$\K=\Q(i)$) queda citado y no formalizado.
++en las cartas está probada en la Sección~\ref{sec.paschaxo2}. El caso general, para todo cuerpo $\K$
++(por ejemplo $\K=\Q(i)$), está probado en la Subsección~\ref{OF.S general}.
+ \end{obs}
+ 
++% =====================================================================
++% Orden en Lin K para todo cuerpo K.
++% Va en la Sección "Orden: existencia, independencia y modelos" (05b-ordenfinal.tex),
++% justo después de la Observación OF.O clasico y antes de \subsection{Independencia}.
++% Usa las notaciones o, ell, pi, e, f, w, X_t, Q fijadas antes de la Proposición OF.P mult.
++% =====================================================================
++\subsection{El caso general: $\Lin\K$ tiene orden si y solo si $\K$ es ordenable}\label{OF.S general}
++
++En esta subsección $\K$ es un cuerpo cualquiera y $n\in\Z$ es un nivel cualquiera, positivo, nulo o
++negativo. Se mantienen las notaciones $o=S_n$, $\ell=S_{n+2}$, $\pi=S_{n+3}$, $e,f,w$, $X_t$ y $Q$ de
++la Proposición~\ref{OF.P mult}. Todo lo que sigue está probado en Lean; lo citado, que no se usa en las pruebas, está en la
++Observación~\ref{OF.O artin}.
++
++\begin{prop}[La traslación es una proyectividad] \label{OF.P trasl}
++Sea $c\in\K$ y sean $m'=o+\gen{f,w}$, $W_1=o+\gen{e+w}$ y $W_2=o+\gen{e+cf+w}$. La proyección desde
++$W_1$ de $\ell$ en $m'$ seguida de la proyección desde $W_2$ de $m'$ en $\ell$ es
++\[
++X_t\ \mapsto\ o+\gen{tf-w}\ \mapsto\ X_{t+c},\qquad Q\mapsto Q\mapsto Q .
++\]
++Vale sobre el fondo $S_n$ de todo nivel $n\in\Z$.
++\end{prop}
++\Lean{proyT1, proyT2, trasl\_X, trasl\_Q, rec\_m2, P3\_le\_m2}
++\begin{proof}[Idea]
++$tf-w=(e+tf)-(e+w)$ está en $W_1\Up X_t$ y en
++$m'$, y $e+(t+c)f=(tf-w)+(e+cf+w)$ está en $W_2\Up(o+\gen{tf-w})$ y en $\ell$. Como dos rectas de un
++plano se cortan en un solo punto (Proposición~\ref{O.P corte}), esos son los cortes. $Q$ está en $\ell$
++y en $m'$, así que ambas proyecciones lo fijan. La coordenada $n$ vale $1$ en $W_1$ y $W_2$ y vale $0$ en
++todo punto de $m'$; la coordenada $n+2$ vale $1$ en $W_1$ y $W_2$ y $0$ en $\ell$: los centros no están
++en $\ell$ ni en $m'$.
++\end{proof}
++
++Con la Proposición~\ref{OF.P persp}, tanto la multiplicación por $b\ne0$ (Proposición~\ref{OF.P mult})
++como la traslación por $c$ conservan y reflejan la separación de $\ell$ cuando valen (O1) en $\ell$ y
++(O2). Esas dos familias de proyectividades bastan para leer un orden de $\K$ en la recta.
++
++\begin{defi}[Positivos de una separación] \label{OF.D pos}
++Supongamos que la separación de $\ell$ sobre $S_n$ cumple (O1) y que vale (O2). Un $a\in\K$ es
++\emph{positivo} si $a\ne0$ y $X_0,Q$ no separan a $X_1$ de $X_a$; es decir, si $X_a$ queda del lado de
++$X_1$ respecto del par $\{X_0,Q\}$.
++\end{defi}
++
++\begin{lema}[Los positivos forman un cono de orden] \label{OF.L cono}
++Con las hipótesis de la Definición~\ref{OF.D pos}:
++\begin{itemize}
++\item[a)] $1+1\ne0$ en $\K$.
++\item[b)] $X_0Q\sep X_1X_{-1}$ ($X_1$ y $X_{-1}$ son conjugados armónicos respecto de $X_0,Q$).
++\item[c)] Para cada $a\ne0$, exactamente uno de $a$ y $-a$ es positivo.
++\item[d)] Si $a$ y $b$ son positivos, $ab$ y $a+b$ también lo son.
++\end{itemize}
++\end{lema}
++\Lean{DatosRecta.car\_ne\_dos, DatosRecta.armonico, DatosRecta.pos\_neg, DatosRecta.pos\_mul,
++DatosRecta.pos\_add, DatosRecta.cono}
++\begin{proof}[Idea]
++Se escribe $B(c;a,b)$ por $X_aX_b\sep X_cQ$. La multiplicación por $k\ne0$ y la traslación por $d$
++fijan $Q$, así que $B(c;a,b)\iff B(kc;ka,kb)\iff B(c+d;a+d,b+d)$.
++a) Si $1+1=0$, por S6 hay $X_a$ con $X_0X_1\sep X_aQ$; trasladando por $a$ y por $1$ se obtiene una
++cadena de separaciones que, con S2 y S5, contradice S3.
++b) Los puntos $X_1,X_{-1},X_0,Q$ son distintos (usa a)), así que S4 da uno de sus tres emparejamientos;
++la multiplicación por $-1$ intercambia $X_1$ y $X_{-1}$ y fija $X_0$ y $Q$, y en los dos
++emparejamientos distintos de $X_0Q\sep X_1X_{-1}$ produce la separación que S3 prohíbe.
++c) Multiplicando b) por $a$: $X_0Q\sep X_aX_{-a}$. Con S5 (transitividad de ``estar del mismo lado'') y
++S3, exactamente uno de $X_a$, $X_{-a}$ queda del lado de $X_1$.
++d) Producto: multiplicar por $a$ manda el par $(X_1,X_b)$ al par $(X_a,X_{ab})$, que no se separa; como
++$X_a$ está del lado de $X_1$, también $X_{ab}$. Suma: trasladar por $a$ manda $(X_0,X_b)$ a
++$(X_a,X_{a+b})$ y fija $Q$; con b) y c) se descarta que $X_0,Q$ separen a $X_a$ de $X_{a+b}$.
++\end{proof}
++
++\begin{teo}[Orden en $\Lin\K$ para todo cuerpo] \label{OF.T general}
++Sea $\K$ un cuerpo cualquiera y $n\in\Z$. Son equivalentes:
++\begin{itemize}
++\item[a)] hay una relación que cumple (O1) en la recta $S_{n+2}$ sobre el fondo $S_n$ y cumple (O2);
++\item[b)] $\Lin\K$ admite una separación compatible: una relación que cumple (O1) y (O2) en todo fondo y
++toda recta, de todo nivel;
++\item[c)] $\K$ admite un orden de cuerpo.
++\end{itemize}
++Además, el orden de c) se obtiene de la separación de a): sus positivos son los de la
++Definición~\ref{OF.D pos}.
++\end{teo}
++\Lean{ordenable\_de\_sep, linK\_orden\_iff, linK\_orden\_iff\_nivel, DatosRecta.ordenable}
++\begin{proof}[Idea]
++a)$\Rightarrow$c): por el Lema~\ref{OF.L cono} los positivos junto con $0$ forman un subsemianillo
++$P$ de $\K$ con $P\cap(-P)=\{0\}$ y $P\cup(-P)=\K$; eso es exactamente un orden de cuerpo
++($x\le y\iff y-x\in P$). c)$\Rightarrow$b): es el Teorema~\ref{OF.T ordenado}, con la separación por
++el signo de la razón doble. b)$\Rightarrow$a): basta mirar la recta $S_{n+2}$ sobre $S_n$.
++\end{proof}
++
++La prueba no usa ningún axioma nuevo: solo (O1) en una recta, (O2) y las dos proyectividades
++construidas dentro del modelo. Tampoco depende del nivel: el mismo argumento vale sobre $S_n$ con $n$
++negativo.
++
++\begin{coro}[Si $-1$ es un cuadrado no hay orden] \label{OF.C i}
++Si hay $i\in\K$ con $i^2=-1$, ninguna relación cumple (O1) en la recta $S_{n+2}$ sobre $S_n$ y (O2), en
++ningún nivel $n\in\Z$. En particular $\Lin\Q(i)$ no tiene separación compatible. Con una separación
++compatible, $\K$ es formalmente real ($-1$ no es suma de cuadrados).
++\end{coro}
++\Lean{no\_ordenable\_si\_i, sin\_orden\_si\_i, formalmente\_real\_de\_sep}
++\begin{proof}[Idea]
++En un cuerpo ordenado $i^2\ge0>-1$. Lo último: en un cuerpo ordenado una suma de cuadrados es $\ge0$.
++\end{proof}
++
++\begin{ejem}[$\Lin\Q(i)$ en el nivel $-6$] \label{OF.E Qi}
++En $\Lin\Q(i)$ sean $o=S_{-6}$ y $\ell=S_{-4}$, con $X_t=S_{-6}+\gen{e_{-6}+t\,e_{-5}}$ y
++$Q=S_{-6}+\gen{e_{-5}}$. Si una relación cumpliera (O1) en $\ell$ y (O2), la multiplicación por $i$
++(Proposición~\ref{OF.P mult}) fijaría $X_0$ y $Q$ y mandaría $X_1\mapsto X_i\mapsto X_{-1}$, y el
++Lema~\ref{OF.L cuadrado} diría que $X_0,Q$ no separan a $X_1$ de $X_{-1}$. Pero el
++Lema~\ref{OF.L cono}~b) dice que sí los separan. Ninguno de los dos argumentos usa que el nivel sea
++positivo.
++\end{ejem}
++
++\begin{obs}[Lo citado] \label{OF.O artin}
++El teorema de Artin--Schreier (un cuerpo es ordenable si y solo si es formalmente real) no está en Lean
++ni se usa en las pruebas; permite releer el Teorema~\ref{OF.T general} como ``$\Lin\K$ tiene orden
++compatible si y solo si $-1$ no es suma de cuadrados en $\K$''. También es clásico, y no está
++formalizado aquí, que las separaciones compatibles de una recta corresponden exactamente a los órdenes
++de $\K$ (cada orden da una, y la separación se recupera de su cono); lo formalizado es que cada
++separación compatible da un orden y cada orden da una separación compatible.
++\end{obs}
++
++
+ \subsection{Independencia}
+ 
+ \begin{teo}[Independencia de (O1) y (O2)] \label{OF.T independencia}

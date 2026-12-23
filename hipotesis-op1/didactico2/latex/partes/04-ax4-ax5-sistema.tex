@@ -1,0 +1,1114 @@
+% =====================================================================
+%  Parte 04: axioma modular, axioma de dirección, sistema mínimo y base mínima
+% =====================================================================
+\chapter{El axioma modular}\label{cap:modular}
+% =====================================================================
+
+Con el axioma de incidencia (Ax2) todo par de objetos tiene un supremo $A\Up B$, de nivel
+$M(A,B)$, y cuando tiene una cota inferior común también tiene un ínfimo $A\Dn B$, de nivel
+$m(A,B)$. Pero nada de lo visto hasta ahora relaciona esos dos niveles entre sí. En la geometría
+lineal esa relación es la fórmula de Grassmann: la dimensión de la suma más la dimensión de la
+intersección es la suma de las dimensiones. El axioma modular (Ax4) es exactamente esa fórmula,
+escrita para niveles enteros cualesquiera, positivos, cero o negativos, y pedida solo cuando existe
+una cota inferior común. De él salen la ley de cadenas, que dice cómo cambian $m$ y $M$ cuando uno
+de los objetos crece, y la ley modular de Dedekind.
+
+En todo el capítulo $A\,u\,B$ se lee ``$A$ está debajo de $B$'' (capítulo~\ref{cap:u}), $A\Up B$
+y $A\Dn B$ son los objetos de la Definición~\ref{def:flechas}, únicos salvo congruencia, y se
+usan sin comentario tres hechos básicos: $u$ es reflexiva, transitiva y compatible con $\cong$;
+$u$ no baja de nivel ($A\,u\,B\Rightarrow\delta A\le\delta B$); y dos objetos comparables del
+mismo nivel son congruentes (capítulo~\ref{cap:u}).
+
+\section{El axioma}
+
+\begin{intuicion}
+En $\R^3$, con el nivel igual a la dimensión afín y el vacío en el nivel $-1$, la fórmula de
+Grassmann se lee $\dim(U\vee W)+\dim(U\cap W)=\dim U+\dim W$:
+\begin{itemize}
+\item dos rectas que se cortan en un punto generan un plano: $2+0=1+1$;
+\item dos rectas que se cruzan generan todo el espacio y su intersección es el vacío:
+$3+(-1)=1+1$;
+\item un punto y un plano que no lo contiene generan el espacio: $3+(-1)=0+2$.
+\end{itemize}
+Para dos rectas paralelas distintas la fórmula falla: generan un plano y su intersección es vacía,
+y $2+(-1)\ne1+1$. Por eso, cuando el vacío no es un objeto (como en el modelo afín), el axioma se
+pide solo para los pares que tienen una cota inferior común; los demás pares se tratan en el
+capítulo~\ref{cap:direccion}.
+\end{intuicion}
+
+\begin{axioma}[Ax4 (modular)]\label{ax:4}
+Si existe $m(A,B)$, entonces $M(A,B)=\delta(A)+\delta(B)-m(A,B)$.
+\end{axioma}
+\Lean{class ModularO}
+
+\noindent Con las flechas, y usando que $\delta(A\Up B)=M(A,B)$ y $\delta(A\Dn B)=m(A,B)$
+(Definición~\ref{def:flechas}), el axioma dice: si $A$ y $B$ tienen una cota inferior común,
+\[\delta(A\Up B)+\delta(A\Dn B)=\delta A+\delta B.\]
+No se supone nada sobre el signo de los niveles: la fórmula es una igualdad entre enteros
+cualesquiera.
+
+\begin{ejem}[El axioma en $\Q_+$]\label{ej:mod-Q}
+En $\Q_+$ (Modelo~\ref{mod:Q}) el supremo es el mínimo común múltiplo y el ínfimo es el máximo
+común divisor: en exponentes, el máximo y el mínimo coordenada a coordenada. Como
+$\max(s,r)+\min(s,r)=s+r$ para enteros cualesquiera, sumando sobre las coordenadas se obtiene
+$\delta(a\Up b)+\delta(a\Dn b)=\delta a+\delta b$ para todo par. El Ax4 vale y todo par tiene $m$.
+\end{ejem}
+
+\begin{negativos}
+En $\Q_+$ sean $A=\tfrac16=2^{-1}3^{-1}$ y $B=\tfrac1{10}=2^{-1}5^{-1}$, ambos de nivel $-2$.
+Coordenada a coordenada (primos $2,3,5$):
+\[A=(-1,-1,0),\quad B=(-1,0,-1),\quad A\Up B=(-1,0,0)=\tfrac12,\quad A\Dn B=(-1,-1,-1)=\tfrac1{30}.\]
+Así $M(A,B)=\delta(\tfrac12)=-1$ y $m(A,B)=\delta(\tfrac1{30})=-3$, y el Ax4 se verifica:
+\[-1=(-2)+(-2)-(-3).\]
+Es el mismo rombo que forman $3$ y $5$ (nivel $1$) con $1$ (nivel $0$) y $15$ (nivel $2$),
+trasladado hacia abajo: multiplicar por un racional $s$ desplaza todos los niveles en $\delta(s)$
+(Modelo~\ref{mod:Q}), y aquí $s=\tfrac1{30}$, de nivel $-3$: $5s=\tfrac16$, $3s=\tfrac1{10}$,
+$15s=\tfrac12$ y $1\cdot s=\tfrac1{30}$.
+\end{negativos}
+
+\begin{ejem}[El axioma en $\Lin\K$]\label{ej:mod-Lin}
+En $\Lin\K$ (Modelo~\ref{mod:Lin}) el supremo es la suma $W+W'$, el ínfimo es la intersección
+$W\cap W'$, y el Ax4 es la fórmula de Grassmann relativa
+$\delta(W+W')+\delta(W\cap W')=\delta W+\delta W'$. En niveles negativos: sean
+$X=S_{-3}+\gen{e_5}$ e $Y=S_{-3}+\gen{e_6}$, de nivel $-2$. Su suma
+$S_{-3}+\gen{e_5,e_6}$ tiene nivel $-1$ y su intersección $S_{-3}$ tiene nivel $-3$, y
+$(-1)+(-3)=(-2)+(-2)$. En la ventana $[S_{-3},S_{-3}+\gen{e_5,e_6}]$ se ve un plano vectorial
+completo, con todas sus rectas, ubicado entre los niveles $-3$ y $-1$.
+\end{ejem}
+
+\begin{contra}[El hexágono: falla el Ax4]\label{contra:hexagono}
+Sea $\mathrm{Hex}=\{0,a_1,a_2,b_1,b_2,1\}$ el orden con $0<a_1<a_2<1$ y $0<b_1<b_2<1$, y rangos
+$0,1,2,1,2,3$; el modelo es el producto $\mathrm{Hex}\times\Zfin$ (Modelo~\ref{mod:prod}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\node (z) at (0,0) {$0$};
+\node (a1) at (-1.2,1) {$a_1$};
+\node (b1) at (1.2,1) {$b_1$};
+\node (a2) at (-1.2,2) {$a_2$};
+\node (b2) at (1.2,2) {$b_2$};
+\node (u) at (0,3) {$1$};
+\draw (z)--(a1)--(a2)--(u)--(b2)--(b1)--(z);
+\node[anchor=west] at (2.4,0) {rango $0$};
+\node[anchor=west] at (2.4,1) {rango $1$};
+\node[anchor=west] at (2.4,2) {rango $2$};
+\node[anchor=west] at (2.4,3) {rango $3$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Para $A=(a_1,0)$ y $B=(b_1,0)$, de nivel $1$, la única cota superior común minimal es
+$(1,0)$ y la única cota inferior común maximal es $(0,0)$: $M(A,B)=3$ y $m(A,B)=0$. Pero
+$\delta A+\delta B-m(A,B)=1+1-0=2\ne3$. Este modelo cumple los demás axiomas
+(capítulo~\ref{cap:sistema}): el Ax4 no se deduce de ellos. Trasladado a niveles negativos, con
+$A=(a_1,-4e_0)$ y $B=(b_1,-4e_0)$, de nivel $-3$, se obtiene $M=-1$ y $m=-4$, y
+$-1\ne-3-3+4=-2$.
+\end{contra}
+\Lean{tabla\_ax4}
+
+\section{Consecuencias}
+
+Las pruebas de este capítulo y del siguiente usan una y otra vez la observación siguiente: entre
+dos niveles consecutivos no cabe nada nuevo.
+
+\begin{lema}[Entre dos niveles consecutivos]\label{lema:entre}
+Si $X\,u\,Y$, $Y\,u\,Z$ y $\delta Z=\delta X+1$, entonces $Y\cong X$ o $Y\cong Z$.
+\end{lema}
+\begin{proof}
+Como $u$ no baja de nivel, $\delta X\le\delta Y\le\delta Z=\delta X+1$, así que $\delta Y$ es
+$\delta X$ o $\delta Z$. En el primer caso $X$ e $Y$ son comparables del mismo nivel, luego
+congruentes; en el segundo lo son $Y$ y $Z$.
+\end{proof}
+
+\begin{prop}[Consecuencias de Ax2 y Ax4]\label{prop:Ax4}
+Supongamos Ax2 y Ax4. Sean $A,A',B,C\in\C$ con $A\,u\,A'$ y tales que existe $m(A,B)$.
+\begin{itemize}
+\item[a)] (\textit{Rombo}) $M(A,B)-\delta A=\delta B-m(A,B)$. Si $\delta A=\delta B$, entonces
+$M(A,B)=\delta A+1$ si y solo si $m(A,B)=\delta A-1$.
+\item[b)] (\textit{Ley de cadenas}) Existe $m(A',B)$; las diferencias $m(A',B)-m(A,B)$ y
+$M(A',B)-M(A,B)$ son $\ge0$, y su suma es $\delta A'-\delta A$. En particular, si
+$\delta A'=\delta A+1$, sube exactamente uno de los dos, y en una unidad; en general
+$M(A',B)-M(A,B)\le\delta A'-\delta A$.
+\item[c)] (\textit{Ley modular de Dedekind}) Si $A\,u\,C$ y existe $m(B,C)$, entonces existe
+$m(A\Up B,C)$ y
+\[A\Up(B\Dn C)\cong(A\Up B)\Dn C.\]
+\item[d)] Si $A\,u\,C$, entonces $M(A\Up B,C)=M(B,C)$. Este punto solo usa Ax2.
+\end{itemize}
+\end{prop}
+\Lean{rombo, mismo\_nivel, ley\_cadenas, alternativa\_cubrimiento, subida\_acotada,
+ley\_modular\_dedekind, MValO\_arriba\_de\_u}
+
+\begin{proof}
+a) Es el Ax4 con los términos reordenados: $M(A,B)-\delta A=\delta B-m(A,B)$. Si
+$\delta A=\delta B=x$, la fórmula queda $M(A,B)=2x-m(A,B)$, y $M(A,B)=x+1$ equivale a
+$m(A,B)=x-1$.
+
+b) El ínfimo $A\Dn B$ está debajo de $A$, luego de $A'$, y está debajo de $B$: es una cota
+inferior común de $A'$ y $B$, así que $m(A',B)$ existe. Toda cota inferior común de $A$ y $B$ lo es
+de $A'$ y $B$, de donde $m(A,B)\le m(A',B)$; toda cota superior común de $A'$ y $B$ lo es de $A$ y
+$B$, de donde $M(A,B)\le M(A',B)$ (Proposición~\ref{prop:basicas}). Restando el Ax4 para $(A,B)$
+del Ax4 para $(A',B)$:
+\[\big(M(A',B)-M(A,B)\big)+\big(m(A',B)-m(A,B)\big)=\delta A'-\delta A.\]
+Dos enteros $\ge0$ que suman $1$ son $0$ y $1$ en algún orden; si suman $k$, cada uno es $\le k$.
+
+d) Un objeto $X$ está encima de $A\Up B$ si y solo si está encima de $A$ y de $B$
+(Proposición~\ref{prop:flechas}). Así, las cotas superiores comunes de $A\Up B$ y $C$ son los
+objetos que están encima de $A$, de $B$ y de $C$. Como $A\,u\,C$, todo objeto encima de $C$ está
+encima de $A$, y esas cotas son exactamente las cotas superiores comunes de $B$ y $C$. Los dos
+conjuntos coinciden y tienen el mismo nivel mínimo: $M(A\Up B,C)=M(B,C)$.
+
+c) Sean $L=A\Up(B\Dn C)$ y $R=(A\Up B)\Dn C$.
+
+\emph{Existencia.} $A$ está debajo de $A\Up B$ y de $C$, así que es una cota inferior común y
+$m(A\Up B,C)$ existe; por lo tanto $R$ está definido. Para $L$, observe que un objeto $X$ está
+debajo de $A$ y de $B\Dn C$ si y solo si está debajo de $A$, de $B$ y de $C$, y como $A\,u\,C$,
+si y solo si está debajo de $A$ y de $B$. Luego $A$ y $B\Dn C$ tienen las mismas cotas inferiores
+comunes que $A$ y $B$; en particular existe $m(A,B\Dn C)=m(A,B)$.
+
+\emph{$L$ está debajo de $R$.} $A$ está debajo de $A\Up B$, y $B\Dn C$ está debajo de $B$, que está
+debajo de $A\Up B$; así $A\Up B$ es cota superior común de $A$ y $B\Dn C$, y $L\,u\,(A\Up B)$.
+Del mismo modo $A\,u\,C$ y $(B\Dn C)\,u\,C$ dan $L\,u\,C$. Entonces $L$ es cota inferior común de
+$A\Up B$ y $C$, y está debajo de su ínfimo $R$.
+
+\emph{Mismo nivel.} Con el Ax4 aplicado a $(A,B\Dn C)$, a $(B,C)$ y a $(A,B)$:
+\begin{align*}
+\delta L&=\delta A+\delta(B\Dn C)-m(A,B)=\delta A+\delta B+\delta C-M(B,C)-m(A,B),\\
+\delta R&=\delta(A\Up B)+\delta C-M(A\Up B,C)=\big(\delta A+\delta B-m(A,B)\big)+\delta C-M(B,C),
+\end{align*}
+donde en la segunda línea se usó el Ax4 para $(A\Up B,C)$ y el punto d). Las dos expresiones son
+iguales. Como $L\,u\,R$ y $\delta L=\delta R$, resulta $L\cong R$.
+\end{proof}
+
+\begin{intuicion}
+La ley de cadenas en $\R^3$ (vacío en $-1$): sea $B$ una recta, $A$ un punto fuera de $B$ y $A'$
+una recta que contiene a $A$. Para el par $(A,B)$: $m=-1$, $M=2$ (el plano que contiene a $A$ y a
+$B$). Si $A'$ corta a $B$, entonces $m(A',B)=0$ y $M(A',B)=2$: subió $m$. Si $A'$ se cruza con
+$B$, entonces $m(A',B)=-1$ y $M(A',B)=3$: subió $M$. Nunca suben los dos, porque $A'$ tiene un
+solo nivel más que $A$.
+\end{intuicion}
+
+\begin{negativos}
+En $\Q_+$, sea $A=\tfrac1{30}$ (nivel $-3$) y $B=\tfrac1{10}$ (nivel $-2$). Entonces
+$A\Dn B=\tfrac1{30}$ y $A\Up B=\tfrac1{10}$: $m(A,B)=-3$, $M(A,B)=-2$.
+\begin{itemize}
+\item Con $A'=\tfrac1{15}$ (nivel $-2$; $A'/A=2$): $A'\Dn B=\tfrac1{30}$ y $A'\Up B=\tfrac15$, así
+que $m$ se queda en $-3$ y $M$ sube de $-2$ a $-1$.
+\item Con $A'=\tfrac1{10}$ (nivel $-2$; $A'/A=3$): $A'\Dn B=A'\Up B=\tfrac1{10}$, así que $m$ sube
+de $-3$ a $-2$ y $M$ se queda en $-2$.
+\end{itemize}
+En los dos casos la suma de las subidas es $1=\delta A'-\delta A$, como pide la ley de cadenas.
+\end{negativos}
+
+\begin{contra}[Sin Ax4 falla la ley de Dedekind]
+En el hexágono (Contraejemplo~\ref{contra:hexagono}), con segunda coordenada $0$, tome $A=a_1$,
+$C=a_2$ (así $A\,u\,C$) y $B=b_1$. Entonces $B\Dn C=0$ y $A\Up(B\Dn C)=a_1$, mientras que
+$A\Up B=1$ y $(A\Up B)\Dn C=a_2$. Como $a_1\ne a_2$, la ley modular falla: sin Ax4 la
+Proposición~\ref{prop:Ax4}.c no vale.
+\end{contra}
+
+\begin{obs}[Modular no es distributivo]\label{obs:modnodist}
+Cuando todo par tiene $m$, la Proposición~\ref{prop:Ax4}.c dice que el orden entre clases de
+congruencia es un retículo modular. No tiene por qué ser distributivo. En $\Lin\K$, con
+$S=S_{-3}$ (nivel $-3$), $X=S+\gen{e_5}$, $Y=S+\gen{e_6}$ y $Z=S+\gen{e_5+e_6}$ (nivel $-2$),
+\[X\Dn(Y\Up Z)=X\Dn(S+\gen{e_5,e_6})=X,\qquad (X\Dn Y)\Up(X\Dn Z)=S\Up S=S,\]
+y $X\ne S$. Los tres objetos $X$, $Y$, $Z$ forman un \defin{rombo} entre $S$ y $S+\gen{e_5,e_6}$:
+son tres rectas de un plano que pasan por el origen, situadas entre los niveles $-3$ y $-1$. La
+distributividad, que no es un axioma, se estudia en el capítulo~\ref{cap:distrib}.
+\end{obs}
+
+\begin{resumen}
+\begin{itemize}
+\item El Ax4 es la fórmula de Grassmann $M(A,B)+m(A,B)=\delta A+\delta B$ para niveles enteros
+cualesquiera, pedida solo cuando existe $m(A,B)$.
+\item Rombo: $M-\delta A=\delta B-m$; para objetos del mismo nivel, $M$ sube uno si y solo si $m$
+baja uno.
+\item Ley de cadenas: si $A$ crece hasta $A'$, $m$ y $M$ no bajan y sus subidas suman
+$\delta A'-\delta A$; con un nivel más sube exactamente uno de los dos.
+\item Ley modular de Dedekind: si $A\,u\,C$, entonces $A\Up(B\Dn C)\cong(A\Up B)\Dn C$.
+\item El hexágono por $\Zfin$ cumple todo salvo el Ax4, y en él falla Dedekind. $\Lin\K$ es
+modular pero no distributivo.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer}
+En $\Q_+$ verifique la ley de cadenas con $A=2$, $A'=2\cdot7$ y $B=3\cdot7$: diga cuál de $m$ o $M$
+sube y en cuánto.
+\end{ejer}
+\begin{ejer}
+En $\Q_+$, con $A=\tfrac1{2\cdot5^3}$ y $B=\tfrac1{3\cdot5^2}$, calcule los niveles de $A$, $B$,
+$A\Up B$ y $A\Dn B$ y verifique el Ax4. Todos los niveles involucrados son negativos.
+\end{ejer}
+\begin{ejer}
+En $\Lin\K$, dé $A\,u\,A'$ con $\delta A'=\delta A+1$ y un $B$ tales que al pasar de $A$ a $A'$
+suba $m$, y otros en que suba $M$. Elija todos los objetos debajo de $S_{-2}$.
+\end{ejer}
+\begin{ejer}
+Pruebe que la Proposición~\ref{prop:Ax4}.d no necesita el Ax4, y muestre con el hexágono que la
+ley de cadenas sí lo necesita: busque $A\,u\,A'$ y $B$ en $\mathrm{Hex}\times\Zfin$ con
+$m(A',B)-m(A,B)+M(A',B)-M(A,B)\ne\delta A'-\delta A$.
+\end{ejer}
+
+% =====================================================================
+\chapter{Pares no secantes y el axioma de dirección}\label{cap:direccion}
+% =====================================================================
+
+El axioma modular solo habla de los pares que tienen una cota inferior común. Este capítulo trata
+los otros: en geometría afín, dos rectas paralelas distintas, o dos rectas que se cruzan en el
+espacio. Aunque no se cortan, comparten algo: debajo de cada una hay objetos que ``apuntan en la
+misma dirección''. El axioma de dirección (Ax5) dice que esa dirección común siempre existe, y su
+nivel $d(A,B)$ ocupa el lugar de $m(A,B)$ en una versión de la fórmula de Grassmann que vale para
+todo par. El resultado técnico central es el \emph{lema del paso}, que construye un par de objetos
+\nsnombre\ en el nivel más alto posible.
+
+\section{Pares no secantes}
+
+\begin{defi}[Pares \nsnombre]\label{def:ns}
+Dos objetos $C$ y $D$ son \defin{no secantes}, y se escribe $C\ns D$, si $\delta C=\delta D$ y
+\begin{itemize}
+\item o bien $C\cong D$,
+\item o bien no existe $m(C,D)$ y $M(C,D)=\delta C+1$.
+\end{itemize}
+\end{defi}
+\Lean{ParaleloO}
+
+\begin{intuicion}
+Dos rectas distintas de un plano afín que no se cortan no tienen ningún punto en común y juntas
+generan el plano, que tiene un solo nivel más. Dos rectas de $\R^3$ que se cruzan tampoco se
+cortan, pero generan todo el espacio, dos niveles más: entre ellas no vale $\ns$. La definición copia
+exactamente esa diferencia. Cada objeto es \nsnombre\ consigo mismo (cláusula $C\cong D$).
+\end{intuicion}
+
+\begin{nota}
+Esta relación se llamaba antes ``paralelismo''. Aquí se reserva la palabra \emph{paralelas} para
+una relación más fina, el paralelismo por dirección: mismo nivel y misma dirección común. Se define
+en el capítulo~\ref{cap:paralelismo}, donde se ve que es transitiva, mientras que $\ns$ en general
+no lo es (Modelo~\ref{mod:DosH}).
+\end{nota}
+
+\begin{ejem}[\nsnombre\ en el modelo afín]\label{ej:ns-afin}
+En $\Af\K$ (Modelo~\ref{mod:afin}) los objetos son los $W\in\Lin\K$ no contenidos en el
+hiperplano $H=\{f:f(0)=0\}$. Sean $U=S_1$ y $W=S_0+\gen{e_0+e_1}$, ambos de nivel $1$. Un vector
+$s+c(e_0+e_1)$ de $W$ (con $s\in S_0$) está en $S_1$ solo si su coordenada $1$ es nula, es decir
+$c=0$; luego $U\cap W=S_0\subset H$. Toda cota inferior común estaría contenida en $S_0$, que está
+en $H$: no hay ninguna en el modelo, y $m(U,W)$ no existe. La suma es $U+W=S_2$, de nivel $2$.
+Así $U\ns W$: son dos ``rectas paralelas'' que solo se encuentran en el hiperplano del infinito.
+\end{ejem}
+
+\begin{negativos}
+La misma cuenta funciona en cualquier altura. En $\Af\K$, sean $U=S_{-3}+\gen{e_0}$ y
+$W=S_{-3}+\gen{e_0+e_1}$, de nivel $-3+1=-2$. Un vector común es $s+\alpha e_0=s'+\beta(e_0+e_1)$;
+comparando la coordenada $1$, $\beta=0$, y luego $\alpha=0$: $U\cap W=S_{-3}\subset H$. No hay
+cota inferior común. La suma $S_{-3}+\gen{e_0,e_1}$ tiene nivel $-1=-2+1$. Luego $U\ns W$ en el
+nivel $-2$.
+
+En LibreP (Modelo~\ref{mod:LibreP}), $\tfrac2{125}=2\cdot5^{-3}$ y $\tfrac3{125}$ tienen nivel
+$1-3=-2$; una cota inferior común tendría exponentes $\le0$ en $2$ y en $3$ y no estaría en el
+modelo; su supremo $\tfrac6{125}$ tiene nivel $-1$. Luego $\tfrac2{125}\ns\tfrac3{125}$.
+\end{negativos}
+
+\section{Dirección común y el axioma de dirección}
+
+\begin{defi}[Dirección común]\label{def:dir}
+Para $A,B\in\C$ sea
+\[\Dir(A,B)=\{\delta C:\ C\,u\,A,\ D\,u\,B,\ C\ns D\}\subseteq\Z,\]
+el conjunto de los niveles en que hay un par de objetos \nsnombre\ con uno debajo de $A$ y el
+otro debajo de $B$. Si no es vacío, el \defin{nivel de la dirección común} es
+\[d(A,B)=\max\Dir(A,B).\]
+\end{defi}
+\Lean{dirSet, dComun}
+
+\noindent El máximo existe: si $C\,u\,A$, $D\,u\,B$ y $C\ns D$, entonces $\delta C\le\delta A$ y
+$\delta C=\delta D\le\delta B$, así que $\Dir(A,B)$ está acotado superiormente por
+$\min\{\delta A,\delta B\}$, y un conjunto no vacío de enteros acotado superiormente tiene
+máximo. No se usa ninguna cota de signo: $d(A,B)$ puede ser cualquier entero.
+
+\noindent Si existe $m(A,B)$, el conjunto $\Dir(A,B)$ nunca es vacío: $C=D=A\Dn B$ cumple
+$C\ns D$ por la cláusula $C\cong D$, y así $m(A,B)\in\Dir(A,B)$.
+
+\begin{axioma}[Ax5 (dirección)]\label{ax:5}
+Si no existe $m(A,B)$, entonces $\Dir(A,B)\ne\emptyset$.
+\end{axioma}
+\Lean{Ax5i}
+
+\noindent En palabras: dos objetos que no tienen nada en común debajo tienen, al menos, un par de
+objetos \nsnombre\ debajo, uno en cada uno.
+
+\begin{intuicion}
+En $\R^3$ sin el vacío, dos rectas que se cruzan no tienen cota inferior común. Debajo de ellas
+hay puntos, y dos puntos distintos son \nsnombre: no tienen cota inferior común y generan una
+recta, un nivel más. Así $0\in\Dir$. No hay rectas \nsnombre\ debajo de las dos (las únicas
+rectas debajo son ellas mismas, y entre ellas no vale $\ns$), de modo que $d=0$. Para dos rectas paralelas
+distintas, en cambio, $d=1$: ellas mismas son el par.
+\end{intuicion}
+
+\begin{contra}[El gancho: falla el Ax5]\label{contra:gancho}
+Sea $\mathrm{Gan}=\{0,x,y,T\}$ con $0<x<T$ e $y<T$, donde $y$ no es comparable con $0$ ni con $x$,
+y rangos $0,1,1,2$; el modelo es $\mathrm{Gan}\times\Zfin$ (Modelo~\ref{mod:prod}). Sean
+$A=(0,v)$ y $B=(y,w)$. Lo que está debajo de $A$ es de la forma $(0,v')$ y lo que está debajo de
+$B$ es de la forma $(y,w')$, porque nada está por debajo de $0$ ni de $y$ en $\mathrm{Gan}$ salvo
+ellos mismos. No hay cotas inferiores comunes: no existe $m(A,B)$. Si $C=(0,v')$ y $D=(y,w')$
+tuvieran el mismo nivel $L$, sería $\sum v'=L$ y su supremo sería $(T,v'\vee w')$, de nivel
+$2+\sum(v'\vee w')\ge2+\sum v'=L+2$. Nunca es $L+1$: no se cumple $C\ns D$, y
+$\Dir(A,B)=\emptyset$. El gancho por $\Zfin$ cumple todos los demás axiomas
+(capítulo~\ref{cap:sistema}).
+\end{contra}
+\Lean{tabla\_ax5i}
+
+\section{El lema del paso}
+
+Dado un par de objetos \nsnombre\ debajo de $A$ y de $B$, el lema siguiente construye otro par,
+también debajo de $A$ y de $B$, en un nivel $J$ que solo depende de $A$, $B$ y $M(A,B)$. Es el
+corazón del capítulo.
+
+\begin{lema}[Paso]\label{lema:paso}
+Supongamos Ax2 y Ax4. Sean $C\,u\,A$ y $D\,u\,B$ con $C\ns D$ y $C\not\cong D$, y supongamos que
+$D$ no está debajo de $A$. Sean
+\[E=C\Up D,\qquad A'=A\Up E,\qquad J=A'\Dn B.\]
+Entonces:
+\begin{itemize}
+\item[a)] $\delta A'=\delta A+1$; $J$ está definido y $D\,u\,J\,u\,B$; $A\Up B\cong A'\Up B$;
+\[\delta J=\delta A+\delta B+1-M(A,B);\]
+y toda cota inferior común de $A$ y $B$ está debajo de $J$.
+\item[b)] Si además $A$ y $B$ no tienen cotas inferiores comunes, hay un objeto $C'\,u\,A$ con
+$C'\ns J$; en particular $\delta J\in\Dir(A,B)$.
+\end{itemize}
+\end{lema}
+\Lean{paso}
+
+\begin{proof}
+Como $C\ns D$ y $C\not\cong D$, no existe $m(C,D)$ y $\delta E=M(C,D)=\delta C+1$. Recuerde que
+$\delta C=\delta D$.
+
+\emph{Paso 1: $E\Dn A\cong C$.} El ínfimo existe porque $C$ está debajo de $E$ y de $A$, y
+$C\,u\,(E\Dn A)\,u\,E$. Si fuera $E\Dn A\cong E$, se tendría $D\,u\,E\,u\,A$, contra la hipótesis.
+Por el Lema~\ref{lema:entre}, $E\Dn A\cong C$.
+
+\emph{Paso 2: $\delta A'=\delta A+1$.} Por el paso 1, $m(A,E)=\delta C$, y el Ax4 aplicado a
+$(A,E)$ da $\delta A'=\delta A+\delta E-\delta C=\delta A+1$.
+
+\emph{Paso 3: el objeto $J$.} $D$ está debajo de $E$, luego de $A'$, y de $B$: el ínfimo
+$J=A'\Dn B$ existe y $D\,u\,J\,u\,B$. Además $A\Up B\cong A'\Up B$: como $C\,u\,A$ y $D\,u\,B$,
+el objeto $E=C\Up D$ está debajo de $A\Up B$, luego $A'=A\Up E$ también, y $A'\Up B\,u\,A\Up B$;
+la otra comparación sale de $A\,u\,A'$. Por el Ax4 aplicado a $(A',B)$,
+\[\delta J=\delta A'+\delta B-M(A',B)=\delta A+1+\delta B-M(A,B).\]
+Si $X$ está debajo de $A$ y de $B$, está debajo de $A'$ y de $B$, luego de $J$. Esto prueba a).
+
+Supongamos desde ahora que $A$ y $B$ no tienen cotas inferiores comunes.
+
+\emph{Paso 4: $J\Dn E\cong D$.} El ínfimo existe porque $D$ está debajo de $J$ y de $E$, y
+$D\,u\,(J\Dn E)\,u\,E$. Si fuera $J\Dn E\cong E$, entonces $C\,u\,E\,u\,J\,u\,B$ y $C\,u\,A$: $C$
+sería una cota inferior común de $A$ y $B$. Por el Lema~\ref{lema:entre}, $J\Dn E\cong D$.
+
+\emph{Paso 5: $K=J\Up E$ tiene nivel $\delta J+1$ y está debajo de $A'$.} Por el paso 4 y el Ax4
+aplicado a $(J,E)$: $\delta K=\delta J+\delta E-\delta D=\delta J+1$. Como $J$ y $E$ están debajo
+de $A'$, también $K$.
+
+\emph{Paso 6: $C'=K\Dn A$ tiene nivel $\delta J$.} El ínfimo existe porque $C$ está debajo de
+$E$, luego de $K$, y de $A$. Sea $T=K\Up A$. Como $K$ y $A$ están debajo de $A'$,
+$A\,u\,T\,u\,A'$, y $\delta A'=\delta A+1$; por el Lema~\ref{lema:entre}, $T\cong A$ o
+$T\cong A'$. Si $T\cong A$, entonces $J\,u\,K\,u\,A$ y $J\,u\,B$: $J$ sería cota inferior común
+de $A$ y $B$. Luego $T\cong A'$, y el Ax4 aplicado a $(K,A)$ da
+\[\delta C'=\delta K+\delta A-\delta A'=(\delta J+1)+\delta A-(\delta A+1)=\delta J.\]
+
+\emph{Paso 7: $C'\ns J$.} Tenemos $C'\,u\,A$, $J\,u\,B$ y $\delta C'=\delta J$. Una cota inferior
+común de $C'$ y $J$ lo sería de $A$ y $B$; no hay ninguna, así que no existe $m(C',J)$ (y en
+particular $C'\not\cong J$). Sea $U=C'\Up J$. Como $C'$ y $J$ están debajo de $K$, se tiene
+$J\,u\,U\,u\,K$. Si fuera $U\cong J$, $C'$ estaría debajo de $J$ y sería una cota inferior común de
+$C'$ y $J$. Por el Lema~\ref{lema:entre}, $U\cong K$, de nivel $\delta J+1=\delta C'+1$. Así
+$M(C',J)=\delta C'+1$, $C'\ns J$, y $\delta J\in\Dir(A,B)$.
+\end{proof}
+
+\begin{intuicion}
+En $\R^3$ sin el vacío, sea $A$ un plano, $B$ una recta paralela a $A$ que no está en $A$, $C$ un
+punto de $A$ y $D$ un punto de $B$. Entonces $E$ es la recta $CD$, $A'=A\Up E$ es todo el espacio
+y $J=A'\Dn B=B$. Como $M(A,B)=3$ (el espacio), el lema da $\delta J=2+1+1-3=1$: hay un par de
+rectas \nsnombre\ debajo de $A$ y de $B$, a saber $B$ y su trasladada dentro de $A$ (el objeto
+$C'$). El lema pasó de un par de puntos a un par de rectas.
+\end{intuicion}
+
+\section{El valor de la dirección común}
+
+\begin{teo}[Valor de la dirección común]\label{thm:valordir}
+Supongamos Ax2 y Ax4.
+\begin{itemize}
+\item[i)] Si existe $m(A,B)$, entonces $d(A,B)=m(A,B)$.
+\item[ii)] Si no existe $m(A,B)$ y $\Dir(A,B)\ne\emptyset$, entonces
+\[M(A,B)=\delta A+\delta B-d(A,B)+1.\]
+\end{itemize}
+En consecuencia, con Ax2 y Ax4, el Ax5 equivale al \defin{axioma de dirección extendido}: el Ax5
+junto con i) y ii).
+\end{teo}
+\Lean{ax5ii\_de, ax5iii\_de, axDireccion\_iff\_ax5i}
+
+\begin{proof}
+i) Sea $m=m(A,B)$. Ya vimos que $m\in\Dir(A,B)$. Supongamos que hay $z\in\Dir(A,B)$ con $z>m$,
+dado por $C\,u\,A$, $D\,u\,B$, $C\ns D$, de nivel $z$.
+\begin{itemize}
+\item Si $C\cong D$, entonces $C$ está debajo de $A$ y de $B$: una cota inferior común de nivel
+$z>m$, imposible.
+\item Si $D\,u\,A$, entonces $D$ es una cota inferior común de nivel $z>m$, imposible. Del mismo
+modo, $C$ no está debajo de $B$.
+\end{itemize}
+Así $C\not\cong D$ y $D$ no está debajo de $A$, y el Lema~\ref{lema:paso}.a da $J$ con $D\,u\,J$
+y, por el Ax4 ($M(A,B)=\delta A+\delta B-m$),
+\[\delta J=\delta A+\delta B+1-M(A,B)=m+1.\]
+Como $\delta D=z\ge m+1=\delta J$ y $D\,u\,J$, los niveles coinciden y $D\cong J$. Como $A\Dn B$
+es cota inferior común de $A$ y $B$, está debajo de $J$, es decir, debajo de $D$. Intercambiando
+los papeles de $(A,C)$ y $(B,D)$ (el lema se aplica porque $C$ no está debajo de $B$), también
+$A\Dn B$ está debajo de $C$. Entonces $A\Dn B$ es una cota inferior común de $C$ y $D$, lo que
+contradice que $C\ns D$ con $C\not\cong D$. Luego $d(A,B)=m$.
+
+ii) Sea $N=\delta A+\delta B+1-M(A,B)$. Si $z\in\Dir(A,B)$, dado por $C\,u\,A$, $D\,u\,B$,
+$C\ns D$, entonces $C\not\cong D$ y $D$ no está debajo de $A$ (cualquiera de las dos cosas daría
+una cota inferior común de $A$ y $B$). El Lema~\ref{lema:paso}.a da $D\,u\,J$ con $\delta J=N$, así
+que $z=\delta D\le N$. Como $\Dir(A,B)$ no es vacío, el Lema~\ref{lema:paso}.b, aplicado a ese
+mismo par, da $N\in\Dir(A,B)$. Luego $d(A,B)=\max\Dir(A,B)=N$, que es la fórmula.
+
+La equivalencia final: con Ax2 y Ax4, i) y ii) son teoremas, así que el Ax5 y el axioma de
+dirección extendido dicen lo mismo.
+\end{proof}
+
+\noindent Observe que en ii) el máximo se alcanza en un solo paso: un par cualquiera de
+$\Dir(A,B)$ basta para llegar, con el Lema~\ref{lema:paso}, al nivel $N$.
+
+\begin{defi}[Ínfimo ideal]\label{def:mu}
+Sea $\varepsilon(A,B)=0$ si existe $m(A,B)$ y $\varepsilon(A,B)=1$ si no. Cuando $d(A,B)$ está
+definido, el \defin{ínfimo ideal} es
+\[\mu(A,B)=d(A,B)-\varepsilon(A,B).\]
+\end{defi}
+\Lean{infimoIdeal}
+
+\begin{intuicion}
+En $\R^3$ con el vacío en el nivel $-1$, $\mu$ es el nivel del corte en el espacio proyectivo,
+contando los puntos del infinito. Para dos rectas:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccc}
+\toprule
+Par de rectas & $d$ & $\varepsilon$ & $\mu$ & $M=1+1-\mu$ \\ \midrule
+se cortan en un punto & $0$ & $0$ & $0$ & $2$ \\
+paralelas distintas & $1$ & $1$ & $0$ & $2$ \\
+se cruzan & $0$ & $1$ & $-1$ & $3$ \\ \bottomrule
+\end{tabular}
+\end{center}
+Dos rectas que se cruzan sin cortarse tienen una dirección común de puntos ($d=0$), no tienen
+cota inferior común ($\varepsilon=1$), su corte proyectivo es vacío ($\mu=-1$) y generan todo el
+espacio: $M=1+1-(-1)=3$. Dos rectas paralelas se cortan en un punto del infinito ($\mu=0$).
+
+La cuenta no depende de dónde esté el cero: si dos objetos de nivel $r\in\Z$ cualquiera no tienen
+cota inferior común y su dirección común está en el nivel $r-1$, entonces $\mu=r-2$ y su supremo
+tiene nivel $r+r-(r-2)=r+2$.
+\end{intuicion}
+
+\begin{teo}[Fórmula unificada]\label{thm:unificada}
+Con Ax2, Ax4 y Ax5, para todo par $A,B$:
+\[\delta(A\Up B)=M(A,B)=\delta A+\delta B-d(A,B)+\varepsilon(A,B)=\delta A+\delta B-\mu(A,B).\]
+\end{teo}
+\Lean{formula\_unificada, MValO\_formula\_mu, formula\_unificada\_minimo}
+
+\begin{proof}
+Si existe $m(A,B)$, es el Ax4, porque $d(A,B)=m(A,B)$ (Teorema~\ref{thm:valordir}.i) y
+$\varepsilon=0$. Si no existe, el Ax5 da $\Dir(A,B)\ne\emptyset$ y el
+Teorema~\ref{thm:valordir}.ii da la fórmula con $\varepsilon=1$.
+\end{proof}
+
+\noindent La fórmula unificada es la versión de Grassmann que vale para \emph{todo} par: el
+ínfimo ideal $\mu$ reemplaza al nivel del ínfimo cuando este no existe.
+
+\begin{negativos}
+En LibreP (Modelo~\ref{mod:LibreP}) trasladamos un ejemplo de nivel $0$ al nivel $-3$
+multiplicando por $\tfrac1{5^3}$, que es una traslación de nivel del modelo (multiplicar por un
+racional coprimo con $6$ desplaza todos los niveles en su nivel, aquí $-3$). Sean
+\[A=\tfrac{10}{49}\cdot\tfrac1{125}=\tfrac2{1225}=2\cdot5^{-2}\cdot7^{-2},\qquad
+B=\tfrac37\cdot\tfrac1{125}=\tfrac3{875}=3\cdot5^{-3}\cdot7^{-1}.\]
+Sus niveles son $1-2-2=-3$ y $1-3-1=-3$. Una cota inferior común tendría exponentes $\le0$ en $2$
+y en $3$: no existe $m(A,B)$, $\varepsilon=1$. El supremo toma los exponentes máximos:
+\[A\Up B=2\cdot3\cdot5^{-2}\cdot7^{-1}=\tfrac6{175},\qquad M(A,B)=1+1-2-1=-1.\]
+El Teorema~\ref{thm:valordir}.ii da $d(A,B)=\delta A+\delta B+1-M(A,B)=-3-3+1+1=-4$. Se puede ver
+el par directamente: $C=\tfrac2{6125}=2\cdot5^{-3}\cdot7^{-2}$ y $D=\tfrac3{6125}$ tienen nivel
+$-4$, están debajo de $A$ y de $B$ ($A/C=5$ y $B/D=7$), no tienen cota inferior común, y su
+supremo $\tfrac6{6125}$ tiene nivel $-3$. Así $C\ns D$ en el nivel $-4$. Finalmente
+$\mu=-4-1=-5$ y la fórmula unificada da $M=-3-3-(-5)=-1$, que coincide con el cálculo directo.
+Es el caso $r=-3$ de la cuenta general: $d=r-1$, $\mu=r-2$, $M=r+2$.
+\end{negativos}
+
+\begin{coro}[Pares sin $m$]\label{coro:sinm}
+Si no existe $m(A,B)$, entonces $M(A,B)\ge\max\{\delta A,\delta B\}+1$; para esto basta el Ax2.
+Con Ax2, Ax4 y Ax5, además, $M(A,B)=\max\{\delta A,\delta B\}+1$ si y solo si
+$d(A,B)=\min\{\delta A,\delta B\}$.
+\end{coro}
+\Lean{MValO\_sin\_m, sin\_m\_fuerte\_iff, obs8\_7\_paralelas\_fuertes}
+
+\begin{proof}
+Supongamos $\delta A\ge\delta B$. Siempre $M(A,B)\ge\delta A$. Si fuera $M(A,B)=\delta A$,
+entonces $A$ y $A\Up B$ serían comparables y del mismo nivel, luego $A\cong A\Up B$; así $B$
+estaría debajo de $A$, y $B$ sería una cota inferior común de $A$ y $B$. Luego
+$M(A,B)\ge\delta A+1$. Para la equivalencia, la fórmula unificada con $\varepsilon=1$ da
+$M=\delta A+\delta B-d+1=\max+\min-d+1$, que es $\max+1$ si y solo si $d=\min$.
+\end{proof}
+
+\begin{obs}[Sin $m$ no significa un solo nivel más]\label{obs:LibreP}
+Que $A$ y $B$ no tengan cota inferior común no obliga a que
+$\delta(A\Up B)=\max\{\delta A,\delta B\}+1$. En LibreP, que cumple todo el sistema, $\tfrac{10}{49}$
+y $\tfrac37$ son de nivel $0$, no tienen cota inferior común (uno tiene el factor $2$ y el otro el
+factor $3$) y su supremo $\tfrac{30}7$ es de nivel $2$; aquí $d=0+0+1-2=-1$, realizado por el par
+$\tfrac2{49}\ns\tfrac3{49}$. Es el análogo de dos planos de $\R^4$ con una sola dirección común.
+El recuadro anterior es este mismo ejemplo trasladado tres niveles hacia abajo.
+\end{obs}
+\Lean{obs8\_7\_falla}
+
+\section{Monotonía y ley de cadenas general}
+
+\begin{prop}[Propiedades de $d$ y ley de cadenas general]\label{prop:cadenasgeneral}
+Supongamos Ax2, Ax4 y Ax5, y sea $A\,u\,A'$.
+\begin{itemize}
+\item[a)] $d$ es simétrica y compatible con $\cong$; si $A\,u\,B$, entonces $d(A,B)=\delta A$; y
+$d(A,B)$ se alcanza por un par de objetos \nsnombre.
+\item[b)] $d(A,B)\le d(A',B)$, $\mu(A,B)\le\mu(A',B)$ y $M(A,B)\le M(A',B)$.
+\item[c)] $\big(\mu(A',B)-\mu(A,B)\big)+\big(M(A',B)-M(A,B)\big)=\delta A'-\delta A$. En
+particular $M(A',B)-M(A,B)\le\delta A'-\delta A$, y si $\delta A'=\delta A+1$ sube exactamente uno
+de $\mu$ o $M$, en una unidad.
+\item[d)] (\textit{Caso mixto}) Si $\delta A'=\delta A+1$, $A$ no tiene $m$ con $B$ y $A'$ sí,
+entonces $m(A',B)=d(A,B)$ y $M(A',B)=M(A,B)$.
+\item[e)] Sin el Ax5 la dirección común no es monótona: hay un ejemplo en el
+Modelo~\ref{mod:bloques}.
+\end{itemize}
+\end{prop}
+\Lean{dComun\_comm, dComun\_cong, dComun\_de\_u, dComun\_mem\_ax5, dComun\_mono\_ax5,
+infimoIdeal\_mono, ley\_cadenas\_general, MValO\_lipschitz, alternativa\_general, caso\_mixto,
+dComun\_no\_monotona}
+
+\begin{proof}
+Por el Ax5 y la observación que lo precede, $\Dir$ nunca es vacío, así que $d$ y $\mu$ están
+definidos para todo par.
+
+a) $\ns$ es simétrica (Proposición~\ref{prop:ns}), así que $\Dir(A,B)=\Dir(B,A)$. Como $u$ es
+compatible con $\cong$, $\Dir$ no cambia al reemplazar $A$ por un congruente. Si $A\,u\,B$, existe
+$m(A,B)=\delta A$ (el propio $A$ es la mayor cota inferior común), y el
+Teorema~\ref{thm:valordir}.i da $d(A,B)=\delta A$. Finalmente $d(A,B)$ es el máximo de
+$\Dir(A,B)$, que es un elemento del conjunto: hay un par que lo realiza.
+
+b) Un par \nsnombre\ debajo de $A$ y de $B$ está debajo de $A'$ y de $B$, así que
+$\Dir(A,B)\subseteq\Dir(A',B)$ y $d(A,B)\le d(A',B)$. Para $M$ es la monotonía de la
+Proposición~\ref{prop:basicas}. Para $\mu$ hay tres casos posibles. Si los dos pares tienen $m$,
+$\mu=m$ y $m$ es monótono. Si ninguno tiene $m$, $\mu=d-1$ y $d$ es monótono. Si $A$ no tiene $m$
+con $B$ y $A'$ sí,
+\[\mu(A,B)=d(A,B)-1<d(A,B)\le d(A',B)=m(A',B)=\mu(A',B).\]
+El cuarto caso es imposible: si existe $m(A,B)$, existe $m(A',B)$ (ley de cadenas).
+
+c) Se restan las fórmulas unificadas para $(A,B)$ y para $(A',B)$. Por b), los dos sumandos son
+$\ge0$; si suman $1$, uno es $0$ y el otro $1$.
+
+d) En el caso mixto, b) muestra que $\mu$ sube al menos $1$: de $d(A,B)-1$ a $m(A',B)\ge d(A,B)$.
+Por c) la suma de las subidas es $1$, así que $\mu$ sube exactamente $1$ y $M$ no cambia:
+$m(A',B)=\mu(A',B)=\mu(A,B)+1=d(A,B)$ y $M(A',B)=M(A,B)$.
+
+e) Es un cálculo en el Modelo~\ref{mod:bloques}, que cumple Ax1 a Ax4 pero no el Ax5; está
+verificado en Lean (\lean{dComun\_no\_monotona}).
+\end{proof}
+
+\begin{ejem}[El caso mixto en LibreP]\label{ej:mixto}
+En LibreP sean $A=\tfrac27$ y $B=\tfrac37$ (nivel $0$) y $A'=\tfrac67$ (nivel $1$, con
+$A'/A=3$). El par $(A,B)$ no tiene $m$; $\tfrac27\ns\tfrac37$ porque su supremo $\tfrac67$ tiene
+nivel $1$, así que $d(A,B)=0$ y $M(A,B)=1$. El par $(A',B)$ sí tiene $m$: $B$ está debajo de
+$A'$ ($A'/B=2$), así que $A'\Dn B=B$, $m(A',B)=0=d(A,B)$, y $A'\Up B=A'$, $M(A',B)=1=M(A,B)$. Es
+exactamente lo que predice el caso mixto: sube $\mu$, de $-1$ a $0$, y $M$ se queda.
+\end{ejem}
+
+\begin{negativos}
+Multiplicando por $\tfrac1{25}$ (traslación de nivel $-2$): $A=\tfrac2{175}$ y $B=\tfrac3{175}$
+tienen nivel $-2$, y $A'=\tfrac6{175}$ tiene nivel $-1$. Entonces $d(A,B)=-2$, $M(A,B)=-1$,
+$m(A',B)=\delta(\tfrac3{175})=-2=d(A,B)$ y $M(A',B)=\delta(\tfrac6{175})=-1=M(A,B)$.
+\end{negativos}
+
+\begin{contra}[El caso mixto necesita $\delta A'=\delta A+1$]
+En LibreP sean $A=\tfrac27$, $B=\tfrac37$ y $A'=\tfrac{30}7$, de niveles $0$, $0$ y $2$; $A$
+está debajo de $A'$ ($A'/A=15$). El par $(A,B)$ no tiene $m$ y $M(A,B)=\delta(\tfrac67)=1$; el
+par $(A',B)$ tiene $m(A',B)=\delta(\tfrac37)=0$ y $M(A',B)=\delta(\tfrac{30}7)=2$. Así
+$M(A',B)\ne M(A,B)$: la hipótesis $\delta A'=\delta A+1$ es necesaria. La ley de cadenas general
+sigue valiendo: $\mu$ sube de $-1$ a $0$ y $M$ de $1$ a $2$, y $1+1=2=\delta A'-\delta A$. El
+ejemplo se obtiene de $A=2$, $B=3$, $A'=30$ dividiendo por $7$, que es una traslación de nivel
+del modelo.
+\end{contra}
+
+\section{Propiedades de la relación \nsnombre}
+
+\begin{prop}[Propiedades de $\ns$]\label{prop:ns}
+\begin{itemize}
+\item[a)] $\ns$ es reflexiva, simétrica y compatible con $\cong$.
+\item[b)] Dos objetos \nsnombre\ no congruentes no tienen cota inferior común.
+\item[c)] Con Ax2, Ax4 y Ax5: $A\ns B$ si y solo si $\delta A=\delta B=d(A,B)$.
+\item[d)] Si existe $m(A,B)$, todo par de objetos \nsnombre\ debajo de $A$ y de $B$ tiene nivel
+$\le m(A,B)$ (con Ax2 y Ax4, en particular en todo modelo del sistema mínimo).
+\end{itemize}
+\end{prop}
+\Lean{paraleloO\_refl, paraleloO\_symm, paraleloO\_cong, paraleloO\_con\_m, paraleloO\_iff\_ax5,
+paralelas\_bajo\_m}
+
+\begin{proof}
+a) $C\cong C$, así que $C\ns C$. La definición es simétrica porque $\cong$, la existencia de $m$ y
+el valor de $M$ lo son. Si $C\ns D$ y $C\cong C'$, entonces $\delta C'=\delta C$; si $C\cong D$,
+también $C'\cong D$; si no, $C'$ y $C$ tienen las mismas cotas inferiores y superiores, así que
+tampoco existe $m(C',D)$ y $M(C',D)=M(C,D)$ (Proposición~\ref{prop:basicas}).
+
+b) Es la segunda cláusula de la Definición~\ref{def:ns}.
+
+c) Si $A\ns B$ con $A\cong B$, entonces $A\,u\,B$ y $d(A,B)=\delta A$
+(Proposición~\ref{prop:cadenasgeneral}.a). Si $A\ns B$ sin $m$, la fórmula unificada da
+$\delta A+1=2\delta A-d(A,B)+1$, es decir $d(A,B)=\delta A$. Recíprocamente, supongamos
+$\delta A=\delta B=d(A,B)$. Si existe $m(A,B)$, entonces $m(A,B)=d(A,B)=\delta A$, y dos objetos
+del mismo nivel con una cota inferior común de ese nivel son congruentes
+(Proposición~\ref{prop:basicas}). Si no existe, la fórmula unificada da
+$M(A,B)=2\delta A-\delta A+1=\delta A+1$, y $A\ns B$.
+
+d) Es el Teorema~\ref{thm:valordir}.i: los niveles de esos pares forman $\Dir(A,B)$, cuyo máximo
+es $m(A,B)$.
+\end{proof}
+
+\noindent La relación $\ns$ no es transitiva en general: en $\Dos\,\K$ (Modelo~\ref{mod:DosH}),
+que cumple todo el sistema, hay $P\ns Q$ y $Q\ns R$ con $P\nns R$. Por eso el paralelismo
+propiamente dicho, que sí es transitivo, se define en el capítulo~\ref{cap:paralelismo} a partir
+de la dirección común.
+
+\begin{resumen}
+\begin{itemize}
+\item $C\ns D$: mismo nivel y, o bien congruentes, o bien sin cota inferior común y con supremo un
+nivel más arriba. En $\R^n$ afín, dos subespacios paralelos del mismo nivel.
+\item $\Dir(A,B)$ son los niveles de pares \nsnombre\ debajo de $A$ y de $B$; $d(A,B)$ es su
+máximo. El Ax5 pide que $\Dir(A,B)$ no sea vacío cuando no hay $m$.
+\item El lema del paso fabrica, desde cualquier par, uno en el nivel
+$\delta A+\delta B+1-M(A,B)$. De ahí: $d=m$ cuando hay $m$, y $M=\delta A+\delta B-d+1$ cuando no.
+\item Fórmula unificada: $M(A,B)=\delta A+\delta B-\mu(A,B)$ para todo par, con
+$\mu=d-\varepsilon$. En $\R^3$, dos rectas que se cruzan dan $\mu=-1$ y $M=3$.
+\item Ley de cadenas general: las subidas de $\mu$ y de $M$ suman $\delta A'-\delta A$; caso
+mixto: si $A'$ gana un $m$ que $A$ no tenía, con un nivel más, $M$ no cambia.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer}
+En LibreP calcule $d\big(2\cdot5^2,\ 3\cdot5\cdot7\big)$, encuentre un par de objetos \nsnombre\
+que la realice y verifique la fórmula unificada.
+\end{ejer}
+\begin{ejer}
+En LibreP, con $A=\tfrac2{5^4}$ y $B=\tfrac{3}{5^2\cdot 7^2}$, calcule los niveles de $A$, $B$ y
+$A\Up B$, el valor de $d(A,B)$ y el de $\mu(A,B)$. Todos son negativos. Dé un par de objetos
+\nsnombre\ que realice $d(A,B)$.
+\end{ejer}
+\begin{ejer}
+En $\Af\K$, ¿son \nsnombre\ $S_1$ y $S_0+\gen{e_0+e_2}$? ¿Y $S_1$ y $S_0+\gen{e_1}$? (Para el
+segundo, revise primero si $S_0+\gen{e_1}$ es un objeto del modelo.)
+\end{ejer}
+\begin{ejer}
+En el Modelo~\ref{mod:bloques} (que no cumple el Ax5) sean $P_0=-e_{(0,0)}$, $P_1=-e_{(1,0)}$ y
+$P_2=-e_{(0,1)}$, de nivel $-1$. Pruebe que $P_0\ns P_1$ y $P_1\ns P_2$, pero $P_0\nns P_2$.
+\end{ejer}
+\begin{ejer}
+Explique por qué, en el lema del paso, la hipótesis ``$D$ no está debajo de $A$'' es necesaria
+para el paso 1, y qué ocurre con la construcción si $D\,u\,A$.
+\end{ejer}
+
+% =====================================================================
+\chapter{Sistema mínimo, base mínima e independencia}\label{cap:sistema}
+% =====================================================================
+
+Con los cinco axiomas ya presentados, este capítulo hace el balance. Primero fija el
+\emph{sistema mínimo} (Ax1, Ax2, Ax3.a, Ax3.b, Ax4, Ax5) y muestra que las formas fuertes de
+varios axiomas, que en versiones anteriores de la teoría eran axiomas, son teoremas. Luego prueba
+que los seis enunciados son independientes, con un modelo separador para cada uno. Finalmente
+muestra que las condiciones D0, D1 y D2 sobre la relación $t$ no hacen falta como axiomas: sobre
+una preestructura cualquiera basta agregar el Axioma~D, ``hay dos objetos de nivel distinto''. Ese
+conjunto, la \emph{base mínima}, es el sistema de axiomas de toda la teoría, y también es
+independiente.
+
+\section{Sistema mínimo y sistema extendido}
+
+\begin{defi}[Sistema mínimo y sistema extendido]\label{def:sistemas}
+El \defin{sistema mínimo} es: Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 sobre una Estructura de
+Conglomerado (Definición~\ref{def:D012}). Por el Teorema~\ref{thm:base} equivale a la
+\emph{base mínima}: Axioma~D y Ax1 a Ax5 sobre una preestructura (Definición~\ref{def:base}). El
+\defin{sistema extendido} agrega las formas fuertes que son teoremas:
+\begin{itemize}
+\item la existencia de cotas superiores comunes y la del ínfimo cuando hay una cota inferior común
+(Teorema~\ref{thm:derivadosAx2});
+\item las igualdades de órbitas para $\Up$ y $\Dn$ (Proposición~\ref{prop:flechas});
+\item la forma de orden del Ax3 (Proposición~\ref{prop:Ax3orden});
+\item el axioma de dirección extendido (Teorema~\ref{thm:valordir}).
+\end{itemize}
+\end{defi}
+\Lean{SistemaMinimo, SistemaCompleto}
+
+\begin{teo}[Equivalencia]\label{thm:equivalencia}
+Una Estructura de Conglomerado cumple el sistema extendido si y solo si cumple el sistema mínimo.
+En particular, en todo modelo del sistema mínimo valen la fórmula unificada
+(Teorema~\ref{thm:unificada}) y todas las propiedades de los capítulos~\ref{cap:incidencia}
+a~\ref{cap:direccion}.
+\end{teo}
+\Lean{completo\_iff\_minimo, axiomas\_derivados, formula\_unificada\_minimo}
+
+\begin{proof}
+De extendido a mínimo solo se olvidan cláusulas. De mínimo a extendido, cada forma fuerte es un
+teorema ya probado: el Teorema~\ref{thm:derivadosAx2} (con Ax2), la
+Proposición~\ref{prop:flechas} (con Ax2), la Proposición~\ref{prop:Ax3orden} (con Ax2 y Ax3) y
+el Teorema~\ref{thm:valordir} (con Ax2, Ax4 y Ax5).
+\end{proof}
+
+\begin{obs}[Una variante más fuerte del Ax2]\label{obs:ax2fuerte}
+Si al Ax2 se le pide además que $M(A,B)=\delta A+\delta B-m(A,B)$ cuando existe $m$ y
+$M(A,B)=\max\{\delta A,\delta B\}+1$ cuando no existe, se obtiene un sistema más fuerte que, junto
+con el Ax3, obliga a que $m$ exista para todo par. Todo modelo de ese sistema más fuerte es modelo
+del sistema mínimo, pero no al revés: LibreP (Modelo~\ref{mod:LibreP}) y $\Af\K$
+(Modelo~\ref{mod:afin}) cumplen el sistema mínimo y tienen pares sin $m$. La
+Observación~\ref{obs:LibreP} muestra además, en LibreP, un par sin $m$ cuyo supremo está dos
+niveles más arriba, algo que la variante fuerte prohíbe.
+\end{obs}
+\Lean{oficial\_implica\_opcion1, oficial\_implica\_minimo, ax2\_iff\_sinFormula}
+
+\section{Independencia de Ax1 a Ax5}
+
+Un axioma es \defin{independiente} de otros si hay un modelo que cumple los otros y no cumple
+ese. Un modelo así se llama \defin{separador}.
+
+\begin{teo}[Independencia]\label{thm:indep}
+Los seis enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes: para cada uno hay una
+Estructura de Conglomerado que lo falla y cumple los otros cinco. Y hay un modelo de los seis.
+\end{teo}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|p{6.4cm}|l|}
+\hline
+\textbf{Falla} & \textbf{Modelo separador} & \textbf{Lean} \\ \hline
+Ax1 & Duplicado del $0$ en $\Zfin$ (Modelo~\ref{mod:dup}) & \lean{tabla\_ax1} \\
+Ax2 & Corbata $\times\,\Zfin$ (Modelo~\ref{mod:prod}) & \lean{tabla\_ax2b} \\
+Ax3.a & $\mathrm{Caja}_{\ge}$ (Modelo~\ref{mod:cajas}) & \lean{tabla\_ax3a} \\
+Ax3.b & $\mathrm{Caja}_{\le}$ (Modelo~\ref{mod:cajas}) & \lean{tabla\_ax3b} \\
+Ax4 & Hexágono $\times\,\Zfin$ (Modelo~\ref{mod:prod}) & \lean{tabla\_ax4} \\
+Ax5 & Gancho $\times\,\Zfin$ (Modelo~\ref{mod:prod}) & \lean{tabla\_ax5i} \\ \hline
+ninguno & $\Zfin$, es decir $\Q_+$ (Modelo~\ref{mod:Q}) & \lean{tabla\_consistencia} \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{proof}[Idea de la prueba]
+Cada separador es un producto de un orden finito pequeño con $\Zfin$, o un subconjunto de
+$\Zfin$. El factor $\Zfin$ da objetos en todos los niveles de $\Z$, también en los negativos, y
+garantiza D1, D2 y el Ax3; el factor finito, o la restricción, rompe exactamente un axioma. Que
+cada modelo cumpla los otros cinco es una verificación larga y mecánica, hecha en Lean; aquí se
+muestra en cada caso el par de objetos donde falla el axioma.
+\begin{itemize}
+\item \emph{Ax1, duplicado del $0$.} El objeto nuevo $a_0'$ tiene los mismos predecesores que $0$,
+así que $a_0'\cong0$; pero $0\,t\,e_1$ y no $a_0'\,t\,e_1$. El Ax1 exige que objetos
+congruentes tengan los mismos sucesores, y aquí dos objetos congruentes y distintos tienen distinto
+$t^*$.
+\item \emph{Ax2, corbata.} $(a,0)$ y $(b,0)$ tienen dos cotas superiores comunes minimales,
+$(c,0)$ y $(d,0)$, incomparables: no hay un único $E$ debajo de todas las cotas superiores
+comunes.
+\item \emph{Ax3.a, $\mathrm{Caja}_{\ge}$.} Con $A=0$, $B=e_0+e_1$ y $z=0$, haría falta $C$ de
+nivel $0$ con $\max(0,C)=e_0+e_1$ coordenada a coordenada. Eso obliga a $C_0=C_1=1$, y como las
+demás coordenadas de $C$ son $\ge0$ (por la caja) y $\le0$ (por el máximo), $C=e_0+e_1$, de nivel
+$2\ne0$. No se puede bajar por coordenadas nuevas.
+\item \emph{Ax3.b, $\mathrm{Caja}_{\le}$.} Es el dual: con $A=0$, $B=e_0+e_1$ y $w=1$, haría falta
+$D$ de nivel $1$ con $\min(e_0+e_1,D)=0$, lo que obliga a $D_0=D_1=0$ y a las demás coordenadas
+$\le0$; su nivel sería $\le0$.
+\item \emph{Ax4, hexágono.} $(a_1,0)$ y $(b_1,0)$ dan $M=3\ne1+1-0$
+(Contraejemplo~\ref{contra:hexagono}).
+\item \emph{Ax5, gancho.} $(0,v)$ e $(y,w)$ no tienen cota inferior común y nunca tienen debajo
+un par de objetos \nsnombre\ (Contraejemplo~\ref{contra:gancho}).
+\end{itemize}
+Por último, $\Zfin$ cumple los seis (Modelo~\ref{mod:Q}).
+\end{proof}
+
+\begin{negativos}
+Los separadores fallan también en niveles negativos: el factor $\Zfin$ permite trasladar el
+ejemplo. En el hexágono, $(a_1,-4e_0)$ y $(b_1,-4e_0)$ son de nivel $-3$, con $M=-1$ y $m=-4$, y
+$-1\ne-3-3+4$. En el gancho, $(0,-5e_0)$ e $(y,-6e_0)$ son de nivel $-5$ y no tienen cota
+inferior común ni pares \nsnombre\ debajo.
+\end{negativos}
+
+\section{Base mínima}\label{sec:base}
+
+Hasta aquí todo se hizo sobre una Estructura de Conglomerado, es decir, una preestructura
+$(\C,\delta,t)$ que cumple D0, D1 y D2 (Definición~\ref{def:D012}). Esta sección muestra que esas
+tres condiciones sobran como axiomas. D0 es solo una forma normal de $t$: la normalizada
+$\hat t$ (Definición~\ref{def:normalizacion}), que se queda con los pares de $t$ entre niveles
+consecutivos, da los mismos $\prec$, $\cong$, $u$, $M$, $m$, $\ns$ y $d$, y los mismos axiomas
+(Proposición~\ref{prop:normalizacion}). Y D1 y D2 son teoremas, una vez que se pide el
+Axioma~D (Axioma~\ref{ax:D}): \emph{existen dos objetos de nivel distinto}.
+
+\begin{defi}[Base mínima]\label{def:base}
+Una preestructura cumple la \defin{base mínima} si cumple el Axioma~D y Ax1, Ax2, Ax3.a, Ax3.b,
+Ax4 y Ax5. La base mínima no incluye D0, D1 ni D2.
+\end{defi}
+\Lean{Pre.BaseMinima}
+
+\begin{teo}[Base mínima]\label{thm:base}
+Sea $(\C,\delta,t)$ una preestructura.
+\begin{enumerate}
+\item[(a)] Cumple la base mínima si y solo si su normalizada $(\C,\delta,\hat t)$ cumple D0, D1,
+D2 y el sistema mínimo.
+\item[(b)] Si cumple D0, entonces cumple D0, D1, D2 y el sistema mínimo si y solo si cumple la
+base mínima.
+\item[(c)] Si cumple la base mínima, $(\C,\delta,\hat t)$ es una Estructura de Conglomerado que
+cumple el sistema mínimo, con los mismos $\prec$, $\cong$, $u$, $M$, $m$, $\ns$ y $d$ que
+$(\C,\delta,t)$. En particular, todos los resultados de este texto valen para las preestructuras
+con la base mínima.
+\end{enumerate}
+\end{teo}
+\Lean{Pre.base\_iff, Pre.clasico\_iff, Pre.base\_estructura, reemplazo}
+
+\begin{coro}[D1, D2 y todos los niveles como teoremas]\label{coro:D1D2}
+Con la base mínima:
+\begin{enumerate}
+\item[(a)] $\hat t$ cumple D1 y D2.
+\item[(b)] Todo entero es nivel de algún objeto: para cada $z\in\Z$, positivo, cero o negativo,
+existe $X$ con $\delta(X)=z$.
+\end{enumerate}
+Más en detalle, sin usar D0 en ningún caso: D2 se deduce de D1, Ax3.a y Ax3.b; y D1 se deduce de
+D2, Ax1, Ax2 y Ax5 (de D2 solo se usa que hay objetos de nivel mayor y de nivel menor que cada
+objeto, algo que con la base mínima también da el Axioma~D).
+\end{coro}
+\Lean{Pre.base\_D1\_D2, Pre.base\_niveles, Pre.niveles, Pre.d2\_de\_d1, Pre.d1\_de\_d2}
+
+\begin{intuicion}
+En $\R^n$ no se pide como axioma que todo punto esté en alguna recta, ni que haya una recta que
+no pase por un punto dado: se deduce de que hay suficientes objetos. Aquí pasa lo mismo: con dos objetos de niveles distintos, el Ax2 los junta, el Ax3 llena todos los niveles
+intermedios y exteriores, y el Ax5 impide que un objeto quede sin nada inmediatamente debajo.
+\end{intuicion}
+
+\subsection*{Las pruebas}
+
+Las pruebas usan solo propiedades elementales de $u$ que salen de su definición (una cadena de
+pasos de $t$ entre niveles consecutivos, con extremos congruentes) y no usan D0, D1 ni D2: $u$ no
+baja de nivel, es reflexiva y transitiva, y dos objetos comparables del mismo nivel son
+congruentes. También se usan el supremo $A\Up B$ que da el Ax2 (por debajo de toda cota superior
+común) y el ínfimo $A\Dn B$ cuando hay cota inferior común (por encima de toda cota inferior
+común). Sea $(\C,\delta,t)$ una preestructura que cumple Ax1 a Ax5.
+
+\begin{lema}[Todos los niveles]\label{lema:todosniveles}
+Si hay dos objetos de nivel distinto, todo entero es nivel de algún objeto.
+\end{lema}
+\begin{proof}
+Sean $A$, $B$ con $\delta A\ne\delta B$. El Ax2 da una cota superior común $E$ de $A$ y $B$. Sea
+$P$ el de nivel menor entre $A$ y $B$: $P\,u\,E$ y $\delta P<\delta E$. El Ax3.a, aplicado a
+$P\,u\,E$, da para cada $z<\delta E$ un objeto de nivel $z$, y el Ax3.b da para cada
+$w>\delta P$ un objeto de nivel $w$. Como $\delta P<\delta E$, todo entero es menor que
+$\delta E$ o mayor que $\delta P$.
+\end{proof}
+
+\begin{lema}[D1 hacia arriba]\label{lema:D1arriba}
+Si hay un objeto de nivel mayor que $\delta A$, existe $B$ con $\delta B=\delta A+1$ y $A\,t\,B$.
+\end{lema}
+\begin{proof}
+Sea $X$ con $\delta X>\delta A$. El Ax2 da una cota superior común $E$ de $A$ y $X$, con
+$\delta E\ge\delta X>\delta A$. Como $A\,u\,E$, hay una cadena $D_{\delta A}\,t\,D_{\delta A+1}\,t
+\cdots t\,D_{\delta E}$ con $D_i$ de nivel $i$, $D_{\delta A}\cong A$ y $D_{\delta E}\cong E$. En
+particular $D_{\delta A}\,t\,D_{\delta A+1}$. Como $A\cong D_{\delta A}$, en particular
+$A\prec D_{\delta A}$, y el Ax1 da $A\,t\,D_{\delta A+1}$.
+\end{proof}
+
+\begin{lema}[D1 hacia abajo]\label{lema:D1abajo}
+Si hay un objeto de nivel menor que $\delta A$, existe $C$ con $\delta C=\delta A-1$ y $C\,t\,A$.
+\end{lema}
+\begin{proof}
+Supongamos que ningún objeto $C$ de nivel $\delta A-1$ cumple $C\,t\,A$. Entonces todo objeto
+debajo de $A$ tiene el nivel de $A$: si $C\,u\,A$ con $\delta C<\delta A$, el último paso de su
+cadena es $D_{\delta A-1}\,t\,D_{\delta A}$ con $D_{\delta A}\cong A$, y como objetos congruentes
+tienen los mismos predecesores, $D_{\delta A-1}\,t\,A$, contra lo supuesto.
+
+Sea $Y$ con $\delta Y<\delta A$. Una cota inferior común $C$ de $A$ e $Y$ tendría
+$\delta C=\delta A$ (por estar debajo de $A$) y $\delta C\le\delta Y<\delta A$ (por estar debajo de
+$Y$): no hay ninguna, y no existe $m(A,Y)$. El Ax5 da $C\,u\,A$ y $D\,u\,Y$ con $C\ns D$; en
+particular $\delta C=\delta D$. Pero $\delta C=\delta A>\delta Y\ge\delta D$. Esta contradicción
+prueba el lema.
+\end{proof}
+
+\begin{lema}[D2]\label{lema:D2}
+Supongamos que $\hat t$ cumple D1. Para todo $A$ hay $B'$ de nivel $\delta A+1$ con $A\ntt B'$, y
+$C'$ de nivel $\delta A-1$ con $C'\ntt A$.
+\end{lema}
+\begin{proof}
+\emph{Arriba.} Por D1 aplicado dos veces hay $A\,t\,A_1\,t\,B$ con niveles $\delta A$,
+$\delta A+1$, $\delta A+2$; así $A\,u\,B$. El Ax3.a aplicado a $A\,u\,B$ con $z=\delta A+1$ da $C$
+de ese nivel con $B\cong A\Up C$. Si fuera $A\,t\,C$, entonces $A\,u\,C$ y $C$ sería una cota
+superior común de $A$ y $C$; como $A\Up C$ está debajo de toda cota superior común,
+$\delta B=\delta(A\Up C)\le\delta C=\delta A+1$, contra $\delta B=\delta A+2$. Luego $A\ntt C$, y
+$B'=C$ sirve.
+
+\emph{Abajo.} Es el dual. Por D1 dos veces hay $C_2\,t\,C_1\,t\,A$, con $C_2$ de nivel
+$\delta A-2$; así $C_2\,u\,A$. El Ax3.b aplicado a $C_2\,u\,A$ con $w=\delta A-1$ da $D$ de ese
+nivel tal que existe $m(A,D)$ y $C_2\cong A\Dn D$. Si fuera $D\,t\,A$, entonces $D\,u\,A$ y $D$
+sería una cota inferior común de $A$ y $D$; como $A\Dn D$ está encima de toda cota inferior
+común, $\delta A-1=\delta D\le\delta(A\Dn D)=\delta C_2=\delta A-2$, absurdo. Luego $D\ntt A$, y
+$C'=D$ sirve.
+\end{proof}
+
+\begin{proof}[Prueba del Corolario~\ref{coro:D1D2}]
+Por la Proposición~\ref{prop:normalizacion}, $(\C,\delta,\hat t)$ cumple también Ax1 a Ax5, y el
+Axioma~D no menciona $t$. Por el Lema~\ref{lema:todosniveles} hay objetos en todos los niveles,
+lo que es (b). Para cada $A$ hay entonces objetos de nivel mayor y de nivel menor, y los
+Lemas~\ref{lema:D1arriba} y~\ref{lema:D1abajo} dan $B$ y $C$ en los niveles $\delta A\pm1$ con
+$C\,t\,A\,t\,B$; como esos pares están entre niveles consecutivos, también son pares de $\hat t$.
+Eso es D1 para $\hat t$. El Lema~\ref{lema:D2} da D2.
+\end{proof}
+
+\begin{proof}[Prueba del Teorema~\ref{thm:base}]
+(a) Si $(\C,\delta,t)$ cumple la base mínima, por la Proposición~\ref{prop:normalizacion} la
+normalizada cumple Ax1 a Ax5, cumple D0, y por el Corolario~\ref{coro:D1D2} cumple D1 y D2.
+Recíprocamente, si la normalizada cumple D1, todo objeto $A$ tiene otro en el nivel
+$\delta A+1$, y como $\C$ no es vacío vale el Axioma~D; Ax1 a Ax5 pasan de $\hat t$ a $t$ por la
+Proposición~\ref{prop:normalizacion}.
+
+(b) Si $t$ cumple D0, entonces $\hat t=t$ y se aplica (a).
+
+(c) Por (a), $(\C,\delta,\hat t)$ cumple D0, D1, D2 y el sistema mínimo: es una Estructura de
+Conglomerado que cumple el sistema mínimo. La Proposición~\ref{prop:normalizacion} dice que $t$ y
+$\hat t$ dan los mismos $\prec$, $\cong$ y $u$, y por lo tanto los mismos $M$, $m$, $\ns$ y $d$.
+\end{proof}
+
+\begin{prop}[Formas equivalentes del Axioma~D]\label{prop:formasD}
+Sea $(\C,\delta,t)$ una preestructura que cumple Ax1 a Ax5. Son equivalentes:
+\begin{enumerate}
+\item[(i)] el Axioma~D: hay dos objetos de nivel distinto;
+\item[(ii)] existen $A$, $B$ con $A\,t\,B$ y $\delta B=\delta A+1$, es decir, $\hat t\ne\emptyset$;
+\item[(iii)] todo entero es nivel de algún objeto;
+\item[(iv)] existen $A$, $B$ con $A\not\cong B$.
+\end{enumerate}
+La equivalencia de (i) y (iv) no usa ningún axioma.
+\end{prop}
+\Lean{Pre.dstar\_iff\_paso, Pre.dstar\_iff\_niveles, Pre.dstar\_iff\_no\_cong}
+
+\begin{proof}
+(i)$\Rightarrow$(ii) es el Lema~\ref{lema:D1arriba} aplicado al objeto de nivel menor, y
+(i)$\Rightarrow$(iii) es el Lema~\ref{lema:todosniveles}. (ii)$\Rightarrow$(i) y
+(iii)$\Rightarrow$(i) son inmediatas: $A$ y $B$ tienen niveles distintos; los niveles $0$ y $1$
+están ocupados.
+
+(i)$\Leftrightarrow$(iv). Dos objetos congruentes tienen el mismo nivel, así que dos objetos de
+nivel distinto no son congruentes. Recíprocamente, si todos los objetos tienen el mismo nivel $x$,
+no hay objetos en el nivel $x-1$, todos tienen $t_*=\emptyset$, y todo par es congruente.
+\end{proof}
+
+\section{Independencia de la base}
+
+\begin{teo}[Independencia de la base]\label{thm:indepbase}
+\begin{enumerate}
+\item[(a)] El Axioma~D no se deduce de Ax1 a Ax5, ni aun agregando D0: para cada $d\in\Z$, también
+negativo (por ejemplo $d=-3$), la preestructura de un solo objeto de nivel $d$ y con
+$t=\emptyset$ (Modelo~\ref{mod:uno}) cumple D0 y Ax1 a Ax5, y no cumple el Axioma~D.
+\item[(b)] D0 no se deduce de la base mínima, y tampoco le agrega nada: en todo modelo
+$(\C,\delta,t)$ del sistema mínimo, la relación
+\[t'=t\cup\{(A,B):\delta(B)\ne\delta(A)+1\}\]
+no cumple D0, $(\C,\delta,t')$ cumple la base mínima y su normalizada es $(\C,\delta,t)$.
+\end{enumerate}
+\end{teo}
+\Lean{Pre.base\_independiente, Pre.un\_nivel, Pre.sep\_d12, sinD0\_base, sepD0\_de}
+
+\begin{proof}
+(a) Sea $\C=\{O\}$ con $\delta(O)=d$ y $t=\emptyset$. D0 vale porque no hay pares en $t$. Como
+$t_*(O)=\emptyset$, $O\cong O$ y $O\,u\,O$; las únicas cotas de $O$ y $O$ son $O$ mismo, así que
+$m(O,O)=M(O,O)=d$.
+\begin{itemize}
+\item Ax1 no tiene casos: pide un objeto de nivel $d+1$.
+\item Ax2: $E=O$ sirve, porque las cotas superiores comunes de $O$ y $O$ son las de $O$.
+\item Ax3 no tiene casos: pide $A\,u\,B$ con $\delta A<\delta B$.
+\item Ax4: $M(O,O)=d=d+d-d$.
+\item Ax5 no tiene casos: siempre existe $m$.
+\end{itemize}
+Y el Axioma~D falla: hay un solo objeto. En este modelo también falla D1, porque no hay nada en el
+nivel $d+1$.
+
+(b) Como $\delta A\ne\delta A+1$, se tiene $A\,t'\,A$, y D0 falla. Los pares de $t'$ entre niveles
+consecutivos son los de $t$, así que $\hat{t'}=\hat t$, que es $t$ porque $t$ cumple D0. Por la
+Proposición~\ref{prop:normalizacion}, $t'$ cumple los mismos axiomas que $\hat{t'}=t$; y $t$ cumple
+la base mínima por el Teorema~\ref{thm:base}.(b), ya que el modelo cumple D0, D1, D2 y el sistema
+mínimo. Luego $(\C,\delta,t')$ cumple la base mínima y su normalizada es $(\C,\delta,t)$.
+\end{proof}
+
+\begin{negativos}
+El separador del Axioma~D puede ponerse en cualquier nivel. Con $d=-3$: un único objeto $O$ de nivel
+$-3$, sin pares en $t$. Todo cálculo da $-3$: $m(O,O)=M(O,O)=d(O,O)=-3$, y el Ax4 es
+$-3=(-3)+(-3)-(-3)$. Los cinco axiomas se cumplen, pero no hay nada en los niveles $-4$ ni $-2$: el
+Axioma~D es lo único que fuerza a la estructura a tener más de un nivel.
+\end{negativos}
+
+\begin{obs}[El Axioma~D como axioma de existencia]\label{obs:existencia}
+El Axioma~D es la única condición de existencia de la base. Sin él, el único caso que queda es el
+de un solo nivel, donde no hay objetos de nivel $d+1$ sobre un fondo de nivel $d$: no hay puntos,
+rectas ni planos. Cumple así el papel de los axiomas de existencia del grupo I de Hilbert (``hay
+al menos dos puntos en una recta'', ``hay al menos tres puntos no alineados'', ``hay al menos
+cuatro puntos no coplanares''), que se estudian en el capítulo~\ref{cap:hilbert}.
+\end{obs}
+
+\section{La base mínima en los modelos}
+
+\begin{prop}[La base mínima en los modelos]\label{prop:basemodelos}
+Todo modelo del sistema mínimo cumple la base mínima, su relación $t$ es normalizada y todo
+entero, también negativo, es nivel de algún objeto. En particular, esto vale en los modelos de la
+tabla siguiente.
+\end{prop}
+\Lean{modelo\_base}
+
+\begin{proof}
+Un modelo del sistema mínimo es una Estructura de Conglomerado: cumple D0, luego es normalizado
+(Proposición~\ref{prop:normalizacion}), y por el Teorema~\ref{thm:base}.(b) cumple la base mínima.
+El Corolario~\ref{coro:D1D2}.(b) da todos los niveles.
+\end{proof}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Modelo} & \textbf{Lean} \\ \hline
+$\Q_+$ y $\Zfin$ (Modelo~\ref{mod:Q}) & \lean{base\_canedo} \\
+DFU (Modelo~\ref{mod:DFU}) & \lean{base\_dfu} \\
+Monoidal, $X_+$, $X_-$ infinitos (Modelo~\ref{mod:monoidal}) &
+\lean{OrtanteC.base\_canedo\_monoidal} \\
+LibreP (Modelo~\ref{mod:LibreP}) & \lean{base\_libreP} \\
+$\Lin\R$ y $\Lin\Q$ (Modelo~\ref{mod:Lin}) & \lean{base\_linR}, \lean{base\_linQ} \\
+$\Af\Q$ (Modelo~\ref{mod:afin}) & \lean{base\_afin} \\
+$\Dos\,\Q$ (Modelo~\ref{mod:DosH}) & \lean{base\_dosH} \\ \hline
+\multicolumn{2}{|l|}{\textit{Fuera del sistema:} un solo nivel, $d=-3$ (Modelo~\ref{mod:uno})} \\
+\multicolumn{2}{|l|}{cumple D0 y Ax1 a Ax5, falla solo el Axioma~D
+\quad\lean{Pre.base\_independiente}} \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent La última fila no es un modelo de la base: es el separador del Teorema~\ref{thm:indepbase},
+que se incluye para comparar. En todos los demás, el Axioma~D se ve a simple vista (por ejemplo,
+en $\Q_+$, $\tfrac1{30}$ y $\tfrac16$ tienen niveles $-3$ y $-2$), y el Corolario~\ref{coro:D1D2}
+garantiza el resto sin verificar D1 ni D2 a mano.
+
+\begin{resumen}
+\begin{itemize}
+\item Sistema mínimo: Ax1, Ax2, Ax3.a, Ax3.b, Ax4, Ax5. Las formas fuertes (existencia de
+supremo e ínfimo, forma de orden del Ax3, dirección extendida) son teoremas.
+\item Los seis enunciados son independientes; los separadores son productos de órdenes finitos con
+$\Zfin$ o cajas dentro de $\Zfin$, con objetos en todos los niveles.
+\item Base mínima: Axioma~D y Ax1 a Ax5 sobre una preestructura. D0 es una forma normal de $t$;
+D1, D2 y la existencia de objetos en todos los niveles de $\Z$ son teoremas.
+\item El Axioma~D es independiente (un solo objeto de nivel $-3$) y equivale a $\hat t\ne\emptyset$,
+a tener todos los niveles y a tener dos objetos no congruentes.
+\item Todos los modelos del sistema mínimo cumplen la base mínima.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer}
+En el duplicado del $0$, verifique que $a_0'\cong0$ y que el Ax1 falla. ¿Qué objeto habría que
+agregar a $t^*(a_0')$ para que el Ax1 valga en ese par?
+\end{ejer}
+\begin{ejer}
+Sea $\C=\{O_1,O_2\}$ con $\delta(O_1)=\delta(O_2)=-3$ y $t=\emptyset$. ¿Es $O_1\cong O_2$?
+¿Cumple Ax1 a Ax5? Compare con la Proposición~\ref{prop:formasD}.
+\end{ejer}
+\begin{ejer}
+En $\Q_+$ sea $t'=t\cup\{(q,q'):\delta q'\ne\delta q+1\}$. Verifique que $\tfrac1{30}\,t'\,\tfrac1{30}$
+y $\tfrac1{30}\,t'\,\tfrac17$, y que la normalizada de $t'$ es $t$. ¿Cambia algún $m$ o $M$?
+\end{ejer}
+\begin{ejer}
+Repita la prueba del Lema~\ref{lema:D1abajo} en $\Q_+$ con $A=\tfrac1{30}$ e $Y=\tfrac1{7^5}$:
+¿qué objeto $C$ de nivel $-4$ cumple $C\,t\,A$?
+\end{ejer}

@@ -1,0 +1,755 @@
+% =====================================================================
+%  Orden: existencia, independencia y modelos
+%  Continúa el capítulo cap:orden (archivo 05b). Etiquetas propias: of:
+% =====================================================================
+
+\chapter{Orden: existencia, independencia y modelos}\label{cap:ordenfinal}
+
+En el capítulo~\ref{cap:orden} se definió una separación compatible (Definición~\ref{def:separacion})
+y se probó que, cuando un modelo la tiene, cumple el grupo II de Hilbert en toda carta afín y en todo
+nivel. Quedaron tres preguntas naturales. La primera: ¿cuándo existe una separación compatible? La
+segunda: sus dos condiciones, (O1) y (O2), ¿son independientes entre sí y del sistema, o alguna se
+deduce de lo demás? La tercera: ¿qué ocurre con el orden en cada uno de los modelos del
+capítulo~\ref{cap:modelos}? Este capítulo responde las tres. No se agrega ningún axioma: (O1) y (O2)
+siguen siendo condiciones sobre un dato adicional, la relación $\sep$. Las respuestas son
+sorprendentemente concretas. Una recta finita con al menos tres puntos nunca se puede ordenar y una
+recta infinita siempre; la condición de perspectividad (O2) depende de la aritmética del cuerpo de
+escalares, a través de los cuadrados; y en los modelos distributivos el orden existe, pero es vacío.
+
+En todo el capítulo se trabaja en el cociente $\C/\!\cong$, como en el capítulo~\ref{cap:orden}, y se
+escribe $X\le Y$ para ``$X$ está debajo de $Y$''. Todo se enuncia sobre un fondo $o$ de nivel $d\in\Z$
+arbitrario, también negativo; puntos, rectas y planos sobre $o$ tienen niveles $d+1$, $d+2$ y $d+3$
+(capítulo~\ref{cap:hilbert}). Los objetos que están encima de $o$ forman un retículo con valuación
+(capítulo~\ref{cap:reticulo}), también en los modelos que tienen pares sin $m$, porque $o$ es una cota
+inferior común de todos ellos. Para un modelo $\C$ cualquiera del sistema, (O1) y (O2) se leen en cada
+uno de esos retículos.
+\Lean{AxO1S, AxO2S}
+
+% ---------------------------------------------------------------------
+\section{Una sola recta: cuándo admite separación}\label{of:sec-recta}
+
+Empezamos por la pregunta más simple: dado el conjunto $L$ de los puntos de una recta, ¿hay alguna
+relación sobre $L$ que cumpla S1 a S6 (Definición~\ref{ord:sep})? La respuesta depende solo del número
+de puntos.
+
+\subsection{Una partición separa, y solo una}
+
+Dados cuatro puntos distintos $A,B,C,D$, hay tres maneras de repartirlos en dos pares:
+$\{A,B\}\{C,D\}$, $\{A,C\}\{B,D\}$ y $\{A,D\}\{B,C\}$. Por el Lema~\ref{ord:sim}, que $AB\sep CD$ valga
+o no depende solo de la partición $\{A,B\}\{C,D\}$, no del orden en que se escriben los puntos.
+
+\begin{lema}[Una sola partición separadora]\label{of:unapart}
+Sea $\sep$ una separación sobre $L$ y sean $A,B,C,D\in L$ distintos. De las tres afirmaciones
+$AB\sep CD$, $AC\sep BD$ y $AD\sep BC$ vale exactamente una.
+\end{lema}
+\begin{proof}
+S4 dice que vale al menos una. Si vale $AB\sep CD$, S3 impide $AC\sep BD$; además, por el
+Lema~\ref{ord:sim}, $AB\sep DC$, y S3 aplicado a $A,B,D,C$ impide $AD\sep BC$. Si vale $AC\sep BD$,
+por simetría vale $AC\sep DB$, y S3 aplicado a $A,C,D,B$ impide $AD\sep CB$, que es $AD\sep BC$. Así,
+dos de las tres nunca valen a la vez.
+\end{proof}
+
+\noindent Llamaremos a la partición que sí separa la \defin{partición separadora} de los cuatro puntos.
+
+\begin{lema}[Paridad]\label{of:paridad}
+Sean $\sep$ una separación sobre $L$ y $P,Q,X,Y,Z\in L$ distintos.
+\begin{itemize}
+\item[a)] Si $PQ\sep XY$ y $PQ\sep YZ$, entonces no vale $PQ\sep XZ$.
+\item[b)] Si $PQ\sep XZ$, entonces $PQ\sep XY$ o $PQ\sep YZ$.
+\end{itemize}
+\end{lema}
+\Lean{Sep'.opuestos, Sep'.lado}
+
+\begin{proof}
+b) Es el paso unidimensional (Lema~\ref{ord:paso}) con $F=P$, $X=Q$, el par $X,Z$ en el lugar de
+$P,R$ y el punto $Y$ en el lugar de $Q$.
+
+a) Supongamos, por el absurdo, que valen las tres: (1) $PQ\sep XY$, (2) $PQ\sep YZ$ y (3)
+$PQ\sep XZ$. Los puntos $P,X,Y,Z$ son distintos, así que S4 da tres casos. En cada uno se aplica S5
+(``si $AB\sep CD$ y $AC\sep BE$, entonces $AB\sep DE$'') una vez, con las simetrías del
+Lema~\ref{ord:sim}.
+\begin{itemize}
+\item \emph{Caso $PX\sep YZ$.} S5 con $(A,B,C,D,E)=(X,P,Y,Z,Q)$: las hipótesis son $XP\sep YZ$ (el
+caso, por simetría) y $XY\sep PQ$ (es (1) por simetría). La conclusión es $XP\sep ZQ$. Entonces la
+partición separadora de $\{P,Q,X,Z\}$ es $\{X,P\}\{Z,Q\}$, pero por (3) es $\{P,Q\}\{X,Z\}$: contradice
+el Lema~\ref{of:unapart}.
+\item \emph{Caso $PY\sep XZ$.} S5 con $(Y,P,X,Z,Q)$: las hipótesis son $YP\sep XZ$ y $YX\sep PQ$ (es
+(1)). La conclusión $YP\sep ZQ$ da la partición $\{Y,P\}\{Z,Q\}$ de $\{P,Q,Y,Z\}$, contra (2).
+\item \emph{Caso $PZ\sep XY$.} S5 con $(Z,P,X,Y,Q)$: las hipótesis son $ZP\sep XY$ y $ZX\sep PQ$ (es
+(3)). La conclusión $ZP\sep YQ$ da la partición $\{Z,P\}\{Y,Q\}$ de $\{P,Q,Y,Z\}$, otra vez contra (2).
+\end{itemize}
+Los tres casos son imposibles, así que (1), (2) y (3) no valen a la vez.
+\end{proof}
+
+\begin{intuicion}
+En la circunferencia (la recta proyectiva real), los puntos $P$ y $Q$ la cortan en dos arcos. ``$PQ\sep
+XY$'' dice que $X$ e $Y$ están en arcos distintos. La parte a) dice: si $X$ e $Y$ están en lados
+opuestos, e $Y$ y $Z$ también, entonces $X$ y $Z$ están del mismo lado. La parte b) dice lo
+recíproco: si $X$ y $Z$ están en lados opuestos, $Y$ está del lado opuesto a uno de ellos. Es decir,
+\emph{el par $P,Q$ reparte los demás puntos de la recta en dos lados}, como una paridad.
+\end{intuicion}
+
+\subsection{Rectas finitas}
+
+\begin{teo}[Rectas finitas]\label{of:finita}
+Una recta finita con al menos tres puntos no admite separación.
+\end{teo}
+\Lean{sep\_finito, Sep'.entre\_trans}
+
+\begin{proof}
+Sea $L$ finito con al menos tres puntos y supongamos que $\sep$ es una separación sobre $L$. Fijamos
+dos puntos distintos: $X_\infty$, que hará de punto impropio, y $A$, que hará de origen. Sea
+$L'=L\setminus\{A,X_\infty\}$, que no es vacío. Para $B,C\in L'$ definimos
+\[
+B\prec C\iff AC\sep B\,X_\infty ,
+\]
+que se lee ``$B$ está entre $A$ y $C$'', igual que en una carta afín (Definición~\ref{ord:carta}).
+
+\emph{Paso 1: $\prec$ es un orden estricto.} Es irreflexiva: $AB\sep BX_\infty$ es imposible por S1.
+Veamos que es transitiva. Sean $B\prec C$ y $C\prec D$, es decir, (h1) $AC\sep BX_\infty$ y (h2)
+$AD\sep CX_\infty$. Por S1, $B\ne C$ y $C\ne D$. También $B\ne D$: si $D=B$, (h2) sería $AB\sep CX_\infty$,
+y la partición separadora de $\{A,B,C,X_\infty\}$ sería a la vez $\{A,B\}\{C,X_\infty\}$ y, por (h1),
+$\{A,C\}\{B,X_\infty\}$, contra el Lema~\ref{of:unapart}. Así los cinco puntos $A,X_\infty,B,C,D$ son
+distintos.
+\begin{itemize}
+\item S5 con $(A,B,C,D,E)=(C,A,X_\infty,B,D)$: las hipótesis son $CA\sep X_\infty B$ (es (h1) por
+simetría) y $CX_\infty\sep AD$ (es (h2) por simetría). La conclusión es $CA\sep BD$, es decir, la
+partición separadora de $\{A,B,C,D\}$ es $\{A,C\}\{B,D\}$.
+\item El paso unidimensional (Lema~\ref{ord:paso}) aplicado a (h2), $AD\sep CX_\infty$, con el punto
+$B$, da $AD\sep CB$ o $AD\sep BX_\infty$. La primera opción diría que la partición separadora de
+$\{A,B,C,D\}$ es $\{A,D\}\{B,C\}$, lo que contradice el punto anterior. Queda $AD\sep BX_\infty$, es
+decir $B\prec D$.
+\end{itemize}
+
+\emph{Paso 2: no hay elemento minimal.} Sea $C\in L'$. Los puntos $A$, $C$, $X_\infty$ son distintos, y S6
+da un $D$ con $AC\sep X_\infty D$; por simetría $AC\sep DX_\infty$. Por S1, $D$ es distinto de $A$, $C$
+y $X_\infty$, así que $D\in L'$ y $D\prec C$.
+
+\emph{Conclusión.} Todo orden estricto sobre un conjunto finito no vacío tiene un elemento minimal
+(se parte de cualquier elemento y se baja mientras se pueda; como no hay ciclos, el proceso termina).
+Eso contradice el Paso 2.
+\end{proof}
+
+\noindent La idea es la de la recta real: si se pudiera ordenar una recta finita, ``estar entre''
+sería un orden denso sobre un conjunto finito, y eso es imposible. Este teorema contiene al
+Teorema~\ref{ord:F3}, que trataba las rectas de tres o cuatro puntos.
+
+\begin{negativos}
+En $\Lin\K$ con $\K=\mathbb{F}_q$ un cuerpo finito de $q$ elementos, la recta $S_{n+2}$ sobre el fondo
+$S_n$ tiene $q+1$ puntos: corresponden a las rectas vectoriales de $S_{n+2}/S_n\cong\mathbb{F}_q^2$, que
+tiene $q^2-1$ vectores no nulos repartidos de a $q-1$. Con $q=7$ y $n=-10$: la recta $S_{-8}$ sobre el
+fondo $S_{-10}$ tiene $8$ puntos, todos de nivel $-9$, y por el Teorema~\ref{of:finita} ninguna relación
+entre ellos cumple S1 a S6.
+\end{negativos}
+
+\subsection{Rectas infinitas}
+
+\begin{teo}[Rectas infinitas]\label{of:infinita}
+Todo conjunto infinito admite una separación. Más precisamente, en un orden lineal denso y sin
+mínimo, la relación
+\[
+AB\sep CD\iff\left\{\begin{array}{l}A,B,C,D\ \text{son distintos y exactamente uno de } C,D\\
+\text{está estrictamente entre } A \text{ y } B\end{array}\right.
+\]
+es una separación.
+\end{teo}
+\Lean{sep\_infinito, sepO\_sep}
+
+\begin{proof}
+\emph{Paso 1: el caso de $\Q$.} En $\Q$, un número $x$ está estrictamente entre $A$ y $B$ si y solo si
+$(x-A)(x-B)<0$. Por lo tanto, para $A,B,C,D$ distintos, ``exactamente uno de $C,D$ está estrictamente
+entre $A$ y $B$'' equivale a que exactamente uno de los factores $(C-A)(C-B)$ y $(D-A)(D-B)$ sea
+negativo, es decir, a $(C-A)(C-B)(D-A)(D-B)<0$. Es el signo de la razón doble del
+Ejemplo~\ref{ord:ej-Q}, que cumple S1 a S5.
+
+\emph{Paso 2: S1 a S5 en un orden lineal cualquiera.} Cada una de las condiciones S1 a S5 habla de a lo
+sumo cinco puntos. Cinco puntos de un orden lineal se pueden llevar a $\Q$ por una aplicación
+estrictamente creciente (se numeran de menor a mayor y se mandan a $1,2,3,4,5$). Como la relación se
+define solo con el orden, se conserva por esa aplicación; así cada caso de S1 a S5 se traslada a $\Q$,
+donde vale por el Paso 1.
+
+\emph{Paso 3: S6.} Sean $A,B,C$ distintos. Si $C$ está estrictamente entre $A$ y $B$, se toma $D$ menor
+que $A$ y que $B$ (no hay mínimo); $D$ es distinto de $A,B,C$ y no está entre $A$ y $B$, así que
+exactamente uno de $C,D$ está entre ellos. Si $C$ no está entre $A$ y $B$, se toma $D$ estrictamente
+entre $A$ y $B$ (el orden es denso); $D\ne C$ y otra vez exactamente uno de los dos está entre ellos.
+
+\emph{Paso 4: un conjunto infinito cualquiera.} Sea $L$ infinito. Se bien ordena $L$ y se considera
+$L\times\Q$ con el orden lexicográfico: $(l,q)<(l',q')$ si $l<l'$, o si $l=l'$ y $q<q'$. Es un orden
+lineal. Es denso: entre $(l,q)<(l,q')$ está $(l,\tfrac{q+q'}2)$, y entre $(l,q)<(l',q')$ con $l<l'$
+está $(l,q+1)$. No tiene mínimo: $(l,q-1)<(l,q)$. Como $L$ es infinito, $|L\times\Q|=|L|$; con una
+biyección $\varphi:L\to L\times\Q$ se define $AB\sep CD$ en $L$ si las imágenes cumplen la relación de
+los pasos anteriores en $L\times\Q$. Las condiciones S1 a S6 se trasladan por $\varphi$.
+\end{proof}
+
+\begin{eleccion}
+El Paso 4 usa el axioma de elección dos veces: para bien ordenar $L$ y para la igualdad de cardinales
+$|L\times\Q|=|L|$. Para una recta numerable, como las de $\Lin\Q$, no hace falta: basta una biyección
+con $\Q$.
+\end{eleccion}
+
+\begin{negativos}
+En $\Lin\Q$, sobre el fondo $S_{-5}$, la recta $S_{-3}$ tiene los puntos $S_{-5}+\gen{e_{-5}+t\,e_{-4}}$
+($t\in\Q$) y $S_{-5}+\gen{e_{-4}}$, todos de nivel $-4$: es infinita. El Teorema~\ref{of:infinita}
+garantiza que admite alguna separación; una de ellas es la del signo de la razón doble
+(Definición~\ref{ord:linsep}).
+\end{negativos}
+
+\subsection{Existencia de (O1)}
+
+Para pasar de una recta a todo el modelo hace falta saber que las rectas no se mezclan.
+
+\begin{lema}[Dos puntos determinan el fondo y la recta]\label{of:determinan}
+Si $X\ne Y$ son puntos sobre un fondo $o$, entonces $o=X\Dn Y$, y la única recta sobre $o$ que contiene
+a $X$ y a $Y$ es $X\Up Y$.
+\end{lema}
+\Lean{recta\_unica}
+\begin{proof}
+Como $o$ es una cota inferior común, $X\Dn Y$ existe (Proposición~\ref{prop:basicas}.b) y
+$o\le X\Dn Y\le X$. No es $X$: si lo fuera, $X\le Y$, y dos objetos comparables del mismo nivel son
+iguales. Así $d=\delta o\le\delta(X\Dn Y)<\delta X=d+1$, de modo que $X\Dn Y$ tiene nivel $d$ y, por
+ser comparable con $o$, es $o$. Por el Ax4, $\delta(X\Up Y)=(d+1)+(d+1)-d=d+2$, y $X\Up Y$ está encima
+de $o$: es una recta sobre $o$ que contiene a los dos puntos. Si $\ell$ es otra recta sobre $o$ que los
+contiene, entonces $X\Up Y\le\ell$ y las dos tienen nivel $d+2$: son iguales.
+\end{proof}
+
+\begin{teo}[Caracterización de (O1)]\label{of:caractO1}
+En un retículo con valuación (en particular, en un modelo del sistema leído sobre cada fondo) hay una
+relación que cumple (O1) si y solo si toda recta, sobre todo fondo, tiene a lo sumo dos puntos o
+infinitos puntos.
+\end{teo}
+\Lean{existe\_AxO1\_iff, recta\_unica, AxO1\_pegar}
+
+\begin{proof}
+\emph{Solo si.} Si una recta sobre algún fondo tuviera un número finito de puntos, al menos tres, la
+restricción de $\sep$ a ella sería una separación, contra el Teorema~\ref{of:finita}.
+
+\emph{Si.} Para cada fondo $o$ y cada recta $\ell$ sobre $o$ se elige una relación $\sep_{o,\ell}$
+entre los puntos de $\ell$: la vacía si $\ell$ tiene a lo sumo dos puntos, y una separación dada por el
+Teorema~\ref{of:infinita} si $\ell$ es infinita. La relación vacía es una separación en una recta de a
+lo sumo dos puntos: S1 a S5 no tienen casos, y S6 tampoco, porque no hay tres puntos distintos. Sea
+$\sep$ la unión de todas las $\sep_{o,\ell}$. Veamos que su restricción a cada recta $\ell$ sobre $o$
+es exactamente $\sep_{o,\ell}$. Si $A,B,C,D$ son puntos de $\ell$ y $AB\sep CD$, ese par viene de
+alguna $\sep_{o',\ell'}$, de modo que $A,B,C,D$ son puntos de $\ell'$ sobre $o'$, y $A\ne B$ por S1.
+Por el Lema~\ref{of:determinan}, $o'=A\Dn B=o$ y $\ell'=A\Up B=\ell$. Así las elecciones de rectas
+distintas no interfieren y (O1) se cumple. (La elección simultánea de una separación para cada recta
+infinita usa el axioma de elección.)
+\end{proof}
+
+\begin{prop}[Cartas con rectas de dos puntos]\label{of:carta}
+Si $A\ne C$ son dos puntos afines de una carta $(\pi,h)$ (Definición~\ref{ord:carta}), la recta $A\Up C$
+tiene tres puntos distintos: $A$, $C$ y su punto impropio. En consecuencia, si toda recta tiene a lo
+sumo dos puntos, cada carta tiene a lo sumo un punto afín, y II.1 a II.4 se cumplen de manera vacía.
+\end{prop}
+\Lean{carta\_dos\_afines, carta\_un\_afin}
+\begin{proof}
+$A\Up C$ es una recta de $\pi$ distinta de $h$ (porque $A$ no está en $h$), y su corte con $h$ es un
+punto $X_\infty$ (Proposición~\ref{ord:corte}). Como $X_\infty$ está en $h$ y $A$, $C$ no, los tres
+puntos son distintos. Si toda recta tiene a lo sumo dos puntos, entonces no hay dos puntos afines
+distintos; cada uno de los enunciados II.1 a II.4 empieza suponiendo dos o tres puntos afines distintos,
+así que no tiene casos.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\section{Perspectividades y el argumento de los cuadrados}\label{of:sec-cuadrados}
+
+La condición (O1) es local: habla de cada recta por separado. La condición (O2) relaciona rectas
+distintas mediante proyecciones. En esta sección se ve que (O2) es muy exigente: en $\Lin\K$ obliga a
+que los cuadrados de $\K$ queden ``del mismo lado'', y por eso es imposible cuando todo elemento de $\K$
+es un cuadrado.
+
+\begin{prop}[Las perspectividades conservan y reflejan la separación]\label{of:persp}
+Sean $\ell,m$ rectas distintas de un plano $\pi$ sobre $o$ y $Z$ un punto de $\pi$ que no está en
+ninguna de las dos.
+\begin{itemize}
+\item[a)] $X\mapsto(Z\Up X)\Dn m$ lleva puntos de $\ell$ a puntos de $m$, y proyectar de vuelta desde $Z$
+devuelve el punto: $\big(Z\Up((Z\Up X)\Dn m)\big)\Dn\ell=X$. En particular la proyección es una
+biyección entre los puntos de $\ell$ y los de $m$.
+\item[b)] Con (O2), $AB\sep CD$ en $\ell$ si y solo si sus proyecciones están separadas en $m$.
+\item[c)] Lo mismo vale para la composición $\ell\to m\to\ell$ de dos perspectividades (con centros
+$Z_1$ y $Z_2$ fuera de $\ell$ y de $m$), que se llama una \defin{proyectividad} de $\ell$ en sí misma.
+\end{itemize}
+\end{prop}
+\Lean{proy\_pto, proy\_vuelta, persp\_iff, proyec\_pto, proyectividad\_iff}
+
+\begin{proof}
+a) Sea $X$ un punto de $\ell$. Como $Z\ne X$, $Z\Up X$ es una recta de $\pi$ (GI1,
+capítulo~\ref{cap:hilbert}), distinta de $m$ porque $Z$ no está en $m$; por la
+Proposición~\ref{ord:corte}, $X'=(Z\Up X)\Dn m$ es un punto, y está en $m$ y en $Z\Up X$. Además
+$X'\ne Z$, porque $Z$ no está en $m$. La recta $Z\Up X$ contiene a los puntos distintos $Z$ y $X'$, así
+que es $Z\Up X'$ (GI2). Entonces $(Z\Up X')\Dn\ell=(Z\Up X)\Dn\ell$, que es un punto (las rectas son
+distintas, porque $Z$ no está en $\ell$) y está encima de $X$, pues $X\le Z\Up X$ y $X\le\ell$. Dos
+puntos comparables son iguales: es $X$. Intercambiando $\ell$ y $m$ se ve que la proyección de vuelta
+también tiene inversa por los dos lados; así las dos proyecciones son biyecciones inversas.
+
+b) La ida es (O2). Para la vuelta, si las proyecciones $A',B',C',D'$ cumplen $A'B'\sep C'D'$ en $m$, se
+aplica (O2) a la proyección de $m$ en $\ell$ desde el mismo $Z$; por a) sus imágenes son $A,B,C,D$, y
+se obtiene $AB\sep CD$.
+
+c) Se aplica b) dos veces.
+\end{proof}
+
+\begin{lema}[Cuadrados]\label{of:cuadrado}
+Sea $\sep$ una separación sobre los puntos de una recta y $g$ una biyección de esos puntos que conserva
+y refleja la separación (es decir, $XY\sep UV$ si y solo si $g(X)g(Y)\sep g(U)g(V)$) y fija dos puntos
+$P,Q$. Si $X$, $g(X)$ y $g(g(X))$ son distintos entre sí y de $P,Q$, entonces $P,Q$ no separan a $X$ de
+$g(g(X))$.
+\end{lema}
+\Lean{cuadrado}
+\begin{proof}
+Escribamos $X_1=g(X)$ y $X_2=g(g(X))$.
+\emph{Caso $PQ\sep XX_1$.} Aplicando $g$, que fija $P$ y $Q$, también $PQ\sep X_1X_2$. La paridad
+(Lema~\ref{of:paridad}~a), con $Y=X_1$ y $Z=X_2$) impide $PQ\sep XX_2$.
+\emph{Caso contrario.} Si valiera $PQ\sep XX_2$, la paridad (Lema~\ref{of:paridad}~b), con $Y=X_1$) da
+$PQ\sep XX_1$ o $PQ\sep X_1X_2$. La primera está excluida por el caso; la segunda es
+$g(P)g(Q)\sep g(X)g(X_1)$, y como $g$ refleja la separación da $PQ\sep XX_1$, otra vez excluida.
+\end{proof}
+
+\begin{intuicion}
+Si $g$ conserva los dos lados determinados por $P$ y $Q$, entonces o bien $g$ manda cada lado en sí
+mismo, o bien los intercambia. En el primer caso $X$ y $g(g(X))$ están del mismo lado que $X$; en el
+segundo, $g$ los intercambia dos veces y $g(g(X))$ vuelve al lado de $X$. En $\R$, con $g(x)=bx$, $P=0$
+y $Q=\infty$: $b^2x$ tiene siempre el signo de $x$.
+\end{intuicion}
+
+\subsection{La multiplicación como proyectividad en $\Lin\K$}
+
+En $\Lin\K$ (Modelo~\ref{mod:Lin}), con $\K$ un cuerpo cualquiera, se fija $n\in\Z$ y
+\[
+o=S_n,\qquad \ell=S_{n+2},\qquad \pi=S_{n+3},\qquad e=e_n,\quad f=e_{n+1},\quad w=e_{n+2}.
+\]
+Así $\ell=o+\gen{e,f}$ y $\pi=o+\gen{e,f,w}$. Los puntos de $\ell$ sobre $o$ son exactamente
+\[
+X_t=o+\gen{e+t f}\quad(t\in\K)\qquad\text{y}\qquad Q=o+\gen{f}.
+\]
+\Lean{punto\_de\_recta}
+\noindent En efecto, un punto de $\ell$ es $o+\gen{v}$ con $v=\alpha e+\beta f\ne0$; si $\alpha\ne0$ se
+puede dividir por $\alpha$ y queda $e+tf$ con $t=\beta/\alpha$; si $\alpha=0$ queda $f$. Para $t\ne t'$
+los vectores $e+tf$ y $e+t'f$ son independientes, así que $X_t\ne X_{t'}$. En coordenadas, $X_t$ es el
+número $t$ de la recta afín y $Q$ es su punto del infinito.
+
+\begin{prop}[La multiplicación es una proyectividad]\label{of:mult}
+Sea $b\in\K$, $b\ne0$, y sean
+\[
+m=o+\gen{e,w},\qquad Z_1=o+\gen{f+w},\qquad Z_2=o+\gen{b f+w}.
+\]
+La proyección desde $Z_1$ de $\ell$ en $m$, seguida de la proyección desde $Z_2$ de $m$ en $\ell$, es
+\[
+X_t\ \longmapsto\ o+\gen{e-t w}\ \longmapsto\ X_{bt},\qquad Q\longmapsto o+\gen{w}\longmapsto Q .
+\]
+Vale sobre el fondo $S_n$ de todo nivel $n\in\Z$.
+\end{prop}
+\Lean{proy1, proy2, proyQ1, proyQ2, mult\_X, mult\_Q}
+
+\begin{proof}
+Primero, los datos cumplen las hipótesis de la Proposición~\ref{of:persp}. La recta $m$ es de nivel
+$n+2$, está en $\pi$ y es distinta de $\ell$. El vector $f+w$ tiene coeficiente no nulo en $w$, así que
+$Z_1$ no está en $\ell=o+\gen{e,f}$, y tiene coeficiente no nulo en $f$, así que $Z_1$ no está en
+$m=o+\gen{e,w}$. Lo mismo vale para $Z_2$, porque $b\ne0$.
+
+\emph{Primera proyección.} La recta $Z_1\Up X_t$ es $o+\gen{f+w,\ e+tf}$. Contiene al vector
+\[
+e-tw=(e+tf)-t(f+w),
+\]
+que también está en $m$. El punto $o+\gen{e-tw}$ está debajo de las dos rectas, y su corte es un punto
+(Proposición~\ref{ord:corte}); como dos puntos comparables son iguales, el corte es $o+\gen{e-tw}$.
+
+\emph{Segunda proyección.} La recta $Z_2\Up(o+\gen{e-tw})$ es $o+\gen{bf+w,\ e-tw}$ y contiene a
+\[
+(e-tw)+t(bf+w)=e+btf ,
+\]
+que está en $\ell$. Por el mismo argumento, la imagen es $X_{bt}$.
+
+\emph{El punto $Q$.} $Z_1\Up Q=o+\gen{f+w,f}=o+\gen{f,w}$, cuyo corte con $m$ es $o+\gen{w}$. Luego
+$Z_2\Up(o+\gen{w})=o+\gen{bf+w,w}=o+\gen{f,w}$, cuyo corte con $\ell$ es $o+\gen{f}=Q$.
+
+Nada de esto depende de $n$: solo se usan los vectores $e,f,w$, independientes módulo $o$.
+\end{proof}
+
+\begin{teo}[Los cuadrados quedan del lado de $1$]\label{of:cuadrados}
+Supongamos que la restricción de $\sep$ a la recta $\ell=S_{n+2}$ sobre $S_n$ es una separación
+(como pide (O1)) y que vale (O2). Para todo $b\in\K$ con $b\ne0,1$, los puntos $X_0$ y $Q$ no separan a
+$X_1$ de $X_{b^2}$.
+\end{teo}
+\Lean{cuadrados\_mismo\_lado}
+
+\begin{proof}
+Sea $g$ la proyectividad de la Proposición~\ref{of:mult}: $g(X_t)=X_{bt}$ y $g(Q)=Q$. Es una biyección de
+los puntos de $\ell$ (su inversa es la multiplicación por $b^{-1}$), fija $X_0$ (porque $b\cdot0=0$) y
+$Q$, y por la Proposición~\ref{of:persp}~c) conserva y refleja la separación. Además $g(X_1)=X_b$ y
+$g(g(X_1))=X_{b^2}$.
+
+Si $b^2=1$, entonces $X_{b^2}=X_1$ y la afirmación vale por S1. Si $b^2\ne1$, los puntos $X_1$, $X_b$,
+$X_{b^2}$ son distintos entre sí (porque $b\ne1$, $b^2\ne1$ y $b^2\ne b$, ya que $b\ne0,1$) y distintos
+de $X_0$ y de $Q$ (porque $1$, $b$ y $b^2$ no son $0$). El Lema~\ref{of:cuadrado} con $P=X_0$ da la
+conclusión.
+\end{proof}
+
+\begin{teo}[Cuerpos donde todo es un cuadrado]\label{of:sinorden}
+Si todo elemento de $\K$ es un cuadrado, ninguna relación cumple a la vez (O1) en la recta $S_{n+2}$
+sobre $S_n$ y (O2), cualquiera sea el nivel $n\in\Z$. En particular, $\Lin\mathbb{C}$ no tiene
+separación compatible en ningún nivel.
+\end{teo}
+\Lean{sin\_orden\_si\_cuadrados, linC\_sin\_orden}
+
+\begin{proof}
+Supongamos que $\sep$ cumple las dos condiciones. Por S6, aplicado a los puntos distintos $X_0$, $Q$,
+$X_1$, hay un punto $D$ con $X_0Q\sep X_1D$. Por S1, $D$ es distinto de $X_0$, $Q$ y $X_1$, así que
+$D=X_a$ con $a\ne0,1$. Por hipótesis $a=b^2$ para algún $b\in\K$, con $b\ne0$ (porque $a\ne0$) y $b\ne1$
+(porque $a\ne1$). El Teorema~\ref{of:cuadrados} dice que $X_0$ y $Q$ no separan a $X_1$ de $X_{b^2}=D$:
+contradicción. En $\mathbb{C}$ todo número es un cuadrado.
+\end{proof}
+
+\begin{intuicion}
+En $\R$, el teorema dice algo conocido: los cuadrados positivos están del mismo lado que $1$ respecto
+de $0$ y de $\infty$. En $\mathbb{C}$, en cambio, la multiplicación por $i$ lleva $1\mapsto i\mapsto-1$, y
+$-1$ es un cuadrado; los ``lados'' tendrían que contener a la vez a $1$ y a todos los demás números, lo
+que S6 no permite.
+\end{intuicion}
+
+\begin{obs}[Un resultado clásico]\label{of:clasico}
+Es un resultado clásico de la geometría proyectiva ordenada que un plano proyectivo desarguesiano sobre
+un cuerpo conmutativo $\K$ admite una separación invariante por perspectividades si y solo si $\K$ es
+ordenable, y que esas separaciones corresponden a los órdenes de $\K$. En este texto está verificado lo
+que se usa: si $\K$ es ordenado hay separación compatible (Teorema~\ref{of:ordenado}); si todo elemento
+es un cuadrado (Teorema~\ref{of:sinorden}), o si $\K$ es finito (Teorema~\ref{of:finita}), no la hay. El
+caso general, por ejemplo $\K=\Q(i)$, que no es ordenable ni tiene a todos sus elementos como cuadrados,
+queda citado y no formalizado.
+\end{obs}
+
+% ---------------------------------------------------------------------
+\section{Independencia}\label{of:sec-indep}
+
+\begin{teo}[Independencia de (O1) y (O2)]\label{of:indep}
+\begin{itemize}
+\item[a)] (O1) no se deduce del sistema: $\Lin\K$ con $\K$ finito cumple el sistema y, sobre el fondo
+$S_n$ de todo nivel $n$, la recta $S_{n+2}$ es finita con al menos tres puntos; ninguna relación cumple
+(O1).
+\item[b)] (O1) no se deduce del sistema y (O2): la relación vacía cumple (O2) en todo modelo y no cumple
+(O1) en $\Lin\K$, en ningún nivel.
+\item[c)] (O2) no se deduce del sistema y (O1): en $\Lin\mathbb{C}$ hay relaciones que cumplen (O1)
+(todas sus rectas son infinitas), y ninguna de ellas cumple (O2).
+\end{itemize}
+\end{teo}
+\Lean{linK\_finito\_sin\_AxO1, AxO1\_no\_se\_deduce\_de\_AxO2, AxO2\_vacia, vacia\_no\_AxO1, rec\_infinita, linK\_AxO1, AxO2\_no\_se\_deduce}
+
+\begin{proof}
+a) Con $\K=\mathbb{F}_q$, la recta $S_{n+2}$ sobre $S_n$ tiene $q+1\ge3$ puntos (ejemplo después del
+Teorema~\ref{of:finita}); por ese teorema no admite separación.
+
+b) (O2) solo habla de cuádruplas separadas, y la relación vacía no tiene ninguna, así que la cumple en
+todo modelo. En cambio, en $\Lin\K$ la recta $S_{n+2}$ sobre $S_n$ tiene al menos los tres puntos $X_0$,
+$X_1$ y $Q$ (con la notación de la sección anterior), y S6 exige un cuarto punto separado: la relación
+vacía no cumple (O1).
+
+c) En $\Lin\K$ con $\K$ infinito, toda recta sobre un fondo $o$ es de la forma $o+\gen{e',f'}$ con $e',f'$
+independientes módulo $o$, y contiene los puntos $o+\gen{e'+tf'}$, distintos para $t$ distintos: es
+infinita. Por el Teorema~\ref{of:caractO1} hay relaciones que cumplen (O1). Con $\K=\mathbb{C}$, el
+Teorema~\ref{of:sinorden} dice que ninguna de ellas cumple además (O2).
+\end{proof}
+
+\noindent La parte c) responde una pregunta que podía parecer abierta: la condición de perspectividad
+(O2) \emph{no} es consecuencia de (O1) y del sistema. La razón no es geométrica sino aritmética: el
+cuerpo $\mathbb{C}$ tiene demasiados cuadrados.
+
+\begin{obs}[Los axiomas del sistema siguen siendo independientes con el orden]\label{of:sistema}
+(O1) y (O2) son condiciones sobre $\sep$ y no implican nada sobre $\C$. En los modelos que muestran la
+independencia de Ax2, Ax3, Ax4 y Ax5 (Bloques, los productos con $\Zfin$, Cajas y $\Z\times\Z$:
+Modelos~\ref{mod:bloques}, \ref{mod:prod}, \ref{mod:cajas} y~\ref{mod:ZZ}), los objetos encima de un
+fondo forman intervalos de $\Zfin$ o de un producto con un orden finito pequeño, y toda recta tiene a lo
+sumo dos puntos. La relación vacía cumple (O1) y (O2) y la independencia de esos axiomas se mantiene con
+el orden.
+
+Para Ax1 la respuesta depende de dónde se lea el orden. En el Modelo~\ref{mod:dup} leído en la
+estructura misma (sin pasar al cociente), la recta $e_0$ (nivel $1$) sobre el fondo $-e_1$ (nivel $-1$)
+tiene tres puntos de nivel $0$: el $0$, $a_0'$ y $e_0-e_1$. Por el Teorema~\ref{of:finita} no admite
+separación. Leído en el cociente, $a_0'\cong0$ y la recta tiene dos puntos. La independencia de Ax1 con
+el orden queda abierta (Apéndice~\ref{ap:abiertos}). Esta observación se verifica en el texto, sin
+teorema Lean propio.
+\end{obs}
+
+% ---------------------------------------------------------------------
+\section{El orden en cada modelo}\label{of:sec-modelos}
+
+\subsection{Modelos distributivos: orden vacío}
+
+\begin{teo}[Modelos con $D\equiv0$]\label{of:distrib}
+Si sobre toda cota el defecto de distributividad (capítulo~\ref{cap:distrib}) es nulo, entonces, sobre
+todo fondo de todo nivel:
+\begin{itemize}
+\item[a)] toda recta tiene a lo sumo dos puntos;
+\item[b)] toda relación que cumple (O1) es vacía en las rectas;
+\item[c)] la relación vacía cumple (O1) y (O2);
+\item[d)] cada carta tiene a lo sumo un punto afín, así que II.1 a II.4 valen de manera vacía.
+\end{itemize}
+Si II.2 se lee en la forma ``toda recta con dos puntos tiene un tercero'', esa forma falla en cada recta
+de dos puntos.
+\end{teo}
+\Lean{distrib\_orden\_trivial, sistema\_distrib\_orden\_trivial, exponentes\_orden\_trivial, D\_E, libreP\_orden\_trivial}
+
+\begin{proof}
+a) Tres puntos distintos de una recta tienen defecto $1$ (Teorema~\ref{ord:defecto}~a)). b) Una relación
+que cumple (O1) relaciona solo cuatro puntos distintos de una misma recta (S1), y no los hay. c) En
+rectas de a lo sumo dos puntos la relación vacía cumple S1 a S6 (no hay casos), y (O2) no tiene
+separaciones que llevar. d) Es la Proposición~\ref{of:carta}. La última frase es inmediata: una recta
+con exactamente dos puntos no tiene tercero.
+\end{proof}
+
+\noindent Cumplen la hipótesis $\Q_+$ y $\Zfin$ (Modelo~\ref{mod:Q}; Lean: \lean{exponentes\_orden\_trivial}),
+$\Q^\times$ y los dominios de factorización única (Modelo~\ref{mod:DFU}, cuyo cociente es el anterior), el
+modelo monoidal (Modelo~\ref{mod:monoidal}), la familia de ortantes (Modelo~\ref{mod:ortantes}) y LibreP
+(Modelo~\ref{mod:LibreP}; Lean: \lean{libreP\_orden\_trivial}). Para el modelo monoidal y los ortantes la
+distributividad está formalizada en su propio lenguaje (\lean{CMC.distributiva}, \lean{distributiva});
+el paso al retículo sobre una cota es el mismo que para $\Q_+$ y no se escribió en Lean. En todos ellos
+hay rectas de exactamente dos puntos sobre fondos de todo nivel (en $\Q_+$, la recta $o\cdot p\cdot p'$
+con $p\ne p'$ primos, para cualquier fondo $o$), así que la forma fuerte de II.2 falla en todo nivel.
+
+\begin{ejem}[$\Q_+$ en el nivel $-4$]\label{of:ejQ}
+Sea el fondo $o=\tfrac1{210}=\tfrac1{2\cdot3\cdot5\cdot7}$, de nivel $-4$. El plano
+$\pi=o\cdot2\cdot3\cdot5=\tfrac17$ (nivel $-1$) tiene tres puntos,
+\[
+o\cdot2=\tfrac1{105},\qquad o\cdot3=\tfrac1{70},\qquad o\cdot5=\tfrac1{42}\qquad(\text{nivel }-3),
+\]
+y tres rectas,
+\[
+o\cdot2\cdot3=\tfrac1{35},\qquad o\cdot2\cdot5=\tfrac1{21},\qquad o\cdot3\cdot5=\tfrac1{14}\qquad(\text{nivel }-2),
+\]
+cada una con dos puntos: por ejemplo $\tfrac1{35}$ contiene a $\tfrac1{105}$ y a $\tfrac1{70}$. Con la
+recta impropia $h=\tfrac1{35}$, el único punto afín es $\tfrac1{42}$.
+\end{ejem}
+
+\begin{ejem}[LibreP en el nivel $-2$]\label{of:ejLibreP}
+Sea el fondo $o=\tfrac2{385}=\tfrac2{5\cdot7\cdot11}$, de nivel $1-3=-2$. El plano
+$o\cdot3\cdot5\cdot7=\tfrac6{11}$ (nivel $1$) tiene los puntos
+\[
+o\cdot3=\tfrac6{385},\qquad o\cdot5=\tfrac2{77},\qquad o\cdot7=\tfrac2{55}\qquad(\text{nivel }-1)
+\]
+y las rectas
+\[
+o\cdot3\cdot5=\tfrac6{77},\qquad o\cdot3\cdot7=\tfrac6{55},\qquad o\cdot5\cdot7=\tfrac2{11}\qquad(\text{nivel }0),
+\]
+de dos puntos cada una. Todos son objetos de LibreP: tienen la forma $2s$ o $6s$ con $s$ sin factores
+$2$ ni $3$.
+\end{ejem}
+
+\subsection{$\Lin\K$: el orden depende del cuerpo}
+
+\begin{teo}[$\Lin\K$ con $\K$ ordenado]\label{of:ordenado}
+Si $\K$ es un cuerpo ordenado ($\Q$, $\R$, $\Q(\sqrt2)$, \dots), la separación por el signo de la razón
+doble (Definición~\ref{ord:linsep}, con $\K$ en lugar de $\Q$) cumple (O1) y (O2) sobre todo fondo. Por
+lo tanto $\Lin\K$ cumple II.1 a II.4 en toda carta de todo plano sobre todo fondo, en todo nivel. En
+particular cada $\R^n$, que aparece como ventana $[S_a,S_{a+n}]$ de $\Lin\R$ (Definición~\ref{def:ventana})
+en todas las alturas de $\Z$, hereda su orden usual.
+\end{teo}
+\Lean{OK.sepVec\_sep, OK.lin\_AxO1, OK.lin\_AxO2, OK.lin\_hilbert\_II4, linOrd\_AxO1\_AxO2, linR\_AxO1\_AxO2}
+
+\begin{proof}
+Es la prueba del Teorema~\ref{ord:lin}. Para (O1) se usa la relación de Plücker entre determinantes y
+el hecho de que el signo de un producto es el producto de los signos; las dos cosas valen en cualquier
+cuerpo ordenado. Para (O2), las proyecciones conservan los coeficientes de los testigos, y por lo tanto
+el signo de su producto. II.1 a II.4 salen del Teorema~\ref{ord:hilbertII}.
+\end{proof}
+
+\begin{ejem}[Pasch en el nivel $-4$]\label{of:ejPasch}
+En $\Lin\R$, con el fondo $o=S_{-5}$, el plano $S_{-2}$ y la recta impropia $h=S_{-3}$, los puntos
+afines son
+\[
+P(x,y)=o+\gen{x\,e_{-5}+y\,e_{-4}+e_{-3}}\qquad(x,y\in\R),
+\]
+de nivel $-4$ (Ejemplo~\ref{ord:ej-menos4}). Sean $A=P(0,0)$, $B=P(2,0)$, $C=P(0,2)$ y la recta
+$\ell=P(1,0)\Up P(1,1)=o+\gen{e_{-5}+e_{-3},\ e_{-4}}$, que corresponde a la recta $x=1$ del plano y no
+pasa por $A$, $B$ ni $C$.
+\begin{itemize}
+\item \emph{$P(1,0)$ está entre $A$ y $B$.} La recta $A\Up B$ tiene punto impropio $X=o+\gen{e_{-5}}$.
+En la base $(e_{-5},e_{-3})$ las coordenadas homogéneas son $u_A=(0,1)$, $u_B=(2,1)$, $u_P=(1,1)$,
+$u_X=(1,0)$, y
+\[
+\det(u_A,u_P)\det(u_B,u_X)\det(u_A,u_X)\det(u_B,u_P)=(-1)(-1)(-1)(1)=-1<0,
+\]
+así que $AB\sep P(1,0)\,X$.
+\item \emph{$\ell$ corta a $B\Up C$ en $P(1,1)$, que está entre $B$ y $C$.} Con $b=2e_{-5}+e_{-3}$ y
+$c=2e_{-4}+e_{-3}$, el punto $P(1,1)$ es $o+\gen{b+c}$ y el punto impropio de $B\Up C$ es
+$o+\gen{b-c}$. En la base $(b,c)$: $u_B=(1,0)$, $u_C=(0,1)$, $u_{P}=(1,1)$, $u_{X'}=(1,-1)$, y
+\[
+\det(u_B,u_P)\det(u_C,u_{X'})\det(u_B,u_{X'})\det(u_C,u_P)=(1)(-1)(-1)(-1)=-1<0 .
+\]
+\end{itemize}
+Como pide II.4, $\ell$ contiene un punto entre $B$ y $C$. Con $A\Up C$ (la recta $x=0$) la recta $\ell$
+solo se corta en el punto impropio $o+\gen{e_{-4}}$, es decir, en ningún punto afín.
+\end{ejem}
+
+\begin{ejem}[$\Lin\mathbb{C}$ en el nivel $-8$]\label{of:ejC}
+Sea el fondo $o=S_{-8}$, la recta $\ell=S_{-6}$ y el plano $S_{-5}$. Los puntos de $\ell$ (nivel $-7$)
+son $X_t=o+\gen{e_{-8}+t\,e_{-7}}$ ($t\in\mathbb{C}$) y $Q=o+\gen{e_{-7}}$. Con
+$m=o+\gen{e_{-8},e_{-6}}$ y los centros $o+\gen{e_{-7}+e_{-6}}$ y $o+\gen{i\,e_{-7}+e_{-6}}$, la
+proyectividad de la Proposición~\ref{of:mult} (con $b=i$) es $X_t\mapsto X_{it}$: lleva
+$X_1\mapsto X_i\mapsto X_{-1}$. Si una separación compatible pusiera $X_0Q\sep X_1X_{-1}$, el
+Teorema~\ref{of:cuadrados} con $b=i$ lo impide; si pusiera $X_0Q\sep X_1X_a$ para otro $a\ne0,1$, lo
+impide con $b$ una raíz cuadrada de $a$. Como S6 obliga a que exista algún $X_a$ así, no hay separación
+compatible. En cambio, (O1) sola sí se puede cumplir (Teorema~\ref{of:caractO1}).
+\end{ejem}
+
+\begin{ejem}[$\Lin\mathbb{F}_5$ en el nivel $-3$]\label{of:ejF5}
+Sobre el fondo $S_{-3}$, la recta $S_{-1}$ de $\Lin\mathbb{F}_5$ tiene seis puntos de nivel $-2$:
+$S_{-3}+\gen{e_{-3}+t\,e_{-2}}$ ($t\in\mathbb{F}_5$) y $S_{-3}+\gen{e_{-2}}$. Por el
+Teorema~\ref{of:finita} no admite separación.
+\end{ejem}
+
+\subsection{$\Af\K$ y $\Dos\,\K$: el orden es local}
+
+\begin{teo}[El orden es local]\label{of:local}
+\begin{itemize}
+\item[a)] Un isomorfismo de orden que respeta el nivel transporta (O1) y (O2).
+\item[b)] En $\Af\K$ y en $\Dos\,\K$ (Modelos~\ref{mod:afin} y~\ref{mod:DosH}), todo subespacio
+conmensurable que contiene a un objeto del modelo es un objeto del modelo, y las intersecciones de
+objetos que contienen a un mismo objeto del modelo están en el modelo.
+\end{itemize}
+Por lo tanto, sobre cada fondo, $\Af\K$ y $\Dos\,\K$ tienen la misma geometría que $\Lin\K$: con $\K$
+ordenado cumplen (O1), (O2) y II.1 a II.4 en todo nivel; con $\K=\mathbb{C}$ cumplen (O1), pero no
+(O1) junto con (O2); con $\K$ finito no cumplen (O1).
+\end{teo}
+\Lean{AxO1\_iso, AxO2\_iso, afin\_arriba, afin\_inf, dosH\_arriba, dosH\_inf}
+
+\begin{proof}
+a) (O1) y (O2) se expresan con niveles, con el orden y con $\Up$ y $\Dn$, y un isomorfismo de orden que
+respeta el nivel conserva todo eso.
+
+b) En $\Af\K$, un objeto es un subespacio conmensurable que no está contenido en $H$; si $W$ contiene a
+un objeto, tampoco está contenido en $H$. Si dos objetos contienen a un mismo objeto $o$, su
+intersección contiene a $o$ y, por lo mismo, es un objeto. En $\Dos\,\K$ el argumento es idéntico con
+$H_0$ y $H_1$.
+
+Sea ahora $o$ un fondo de $\Af\K$ (o de $\Dos\,\K$). Por b), los objetos del modelo encima de $o$ son
+exactamente los objetos de $\Lin\K$ encima de $o$; el supremo es la suma en los dos casos, y el ínfimo
+de dos objetos encima de $o$ es la intersección en los dos casos. La identidad es entonces un
+isomorfismo de orden que respeta el nivel entre los dos retículos sobre $o$, y por a) todo lo dicho
+para $\Lin\K$ sobre un fondo vale igual. Esta composición de a) y b) a través del cociente está escrita
+en el texto; Lean verifica a) y b).
+\end{proof}
+
+\begin{negativos}
+Los fondos de nivel negativo existen en los dos modelos: en $\Af\K$, $o=S_{-4}+\gen{e_0}$ tiene nivel
+$-3$; en $\Dos\,\K$, $o=S_{-4}+\gen{e_0+e_1}$ también. Para no tocar $e_0$ ni $e_1$ se usan como $e,f,w$
+los vectores $e_{-4},e_{-3},e_{-2}$: la recta $o+\gen{e_{-4},e_{-3}}$ (nivel $-1$) tiene los puntos
+$o+\gen{e_{-4}+t\,e_{-3}}$ y $o+\gen{e_{-3}}$, de nivel $-2$, y la proyectividad de la
+Proposición~\ref{of:mult} se construye igual, con centros $o+\gen{e_{-3}+e_{-2}}$ y
+$o+\gen{b\,e_{-3}+e_{-2}}$.
+\end{negativos}
+
+\subsection{Tabla del orden en los modelos}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{3.4cm}|c|c|p{5.2cm}|}
+\hline
+\textbf{Modelo} & \textbf{(O1)} & \textbf{(O1)+(O2)} & \textbf{II.1--II.4 en las cartas} \\ \hline
+$\Q_+$, $\Zfin$, DFU, monoidal, ortantes, LibreP & sí (vacía) & sí (vacía) & valen de manera vacía: a lo
+sumo un punto afín por carta \\ \hline
+$\Lin\K$, $\K$ ordenado ($\Q$, $\R$) & sí & sí & valen y no son vacías, en todo nivel \\ \hline
+$\Lin\mathbb{C}$ & sí & no & II.1--II.3 valen con (O1); II.4 abierto \\ \hline
+$\Lin\K$, $\K$ finito & no & no & -- \\ \hline
+$\Af\K$, $\Dos\,\K$ & como $\Lin\K$ & como $\Lin\K$ & como $\Lin\K$ \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent En la fila de $\Lin\mathbb{C}$, II.1 a II.3 valen para cualquier relación que cumpla (O1),
+porque su prueba (Teorema~\ref{ord:hilbertII}) solo usa (O1); si II.4 falla para toda relación así es una
+pregunta abierta (Apéndice~\ref{ap:abiertos}).
+
+% ---------------------------------------------------------------------
+\section{Orden y pivotes}\label{of:sec-pivotes}
+
+En el capítulo~\ref{cap:pivotal} se estudian los \emph{pares pivotales} $(A,R)$: $R$ está un nivel por
+encima de $A$, existe $m(A,R)$ y $A\Up R$ sube un nivel más. Su \emph{pivote derecho} $[A;R\rangle$ está
+formado por los objetos $B$ debajo de $R$, del nivel de $A$, con $\delta(A\Up B)=\delta R$. En $\R^3$
+vectorial, con $A$ una recta y $R$ un plano que no la contiene, el pivote derecho son las rectas del
+plano $R$.
+
+\begin{prop}[El pivote derecho es una recta]\label{of:pivote}
+Si $(A,R)$ es un par pivotal, su pivote derecho es exactamente el conjunto de los puntos de la recta $R$
+sobre el fondo $A\Dn R$.
+\end{prop}
+\Lean{pivDer\_eq\_puntos}
+\begin{proof}
+Sea $x=\delta A$. Por el teorema de regularidad pivotal del capítulo~\ref{cap:pivotal} (parte a)),
+$\delta(A\Dn R)=x-1$, y $\delta R=x+1$: la recta $R$ está dos niveles encima de $A\Dn R$, así que es una
+recta sobre ese fondo, y sus puntos son los $B$ con $A\Dn R\le B\le R$ y $\delta B=x$.
+
+Si $B$ está en el pivote, la misma regularidad pivotal (parte f)) dice que $A\Dn R\le B$; como además
+$B\le R$ y $\delta B=x$, $B$ es un punto de esa recta.
+
+Recíprocamente, sea $B$ un punto de la recta $R$ sobre $A\Dn R$. Entonces $A\Dn R$ es cota inferior
+común de $A$ y $B$, así que $A\Dn B$ existe y $A\Dn R\le A\Dn B$. Por otro lado $A\Dn B\le A$ y
+$A\Dn B\le B\le R$, así que $A\Dn B\le A\Dn R$. Luego $A\Dn B=A\Dn R$, de nivel $x-1$, y por el Ax4
+$\delta(A\Up B)=x+x-(x-1)=x+1=\delta R$: $B$ está en el pivote.
+\end{proof}
+
+\noindent Por eso el orden de los pivotes es el orden de las rectas que estudia este capítulo: un pivote
+se puede ordenar exactamente cuando la recta correspondiente admite separación.
+
+\begin{negativos}
+En $\Q_+$, el par pivotal $A=\tfrac1{15}$ (nivel $-2$), $R=\tfrac12$ (nivel $-1$) del
+capítulo~\ref{cap:pivotal} tiene pivote derecho $\{\tfrac1{10},\tfrac16\}$. Son los puntos de la recta
+$\tfrac12$ sobre el fondo $A\Dn R=\tfrac1{30}$ (nivel $-3$): los $\tfrac{p}{30}$ con $p$ primo que dividen
+a $\tfrac12$, es decir, $p=3$ y $p=5$. La recta tiene dos puntos y su único orden es el vacío. En
+$\Lin\R$, en cambio, el par $A=S_{-6}+\gen{e_{-4}}$, $R=S_{-4}$ tiene como pivote derecho los infinitos
+puntos de la recta $S_{-4}$ sobre $S_{-6}$, que la razón doble ordena (Teorema~\ref{of:ordenado}).
+\end{negativos}
+
+Una manera ingenua de ordenar un pivote es elegir en cada uno un objeto de referencia (un ``rayo'') y
+comparar con él. Esa elección no restringe nada: siempre existe (\lean{existe\_rayo}) y puede tomarse
+constante (\lean{constante\_orden}), y en ese caso la relación que se obtiene no cumple II.2. La noción
+que sí ordena es la separación compatible.
+
+\begin{resumen}
+\begin{itemize}
+\item Una recta admite separación si y solo si tiene a lo sumo dos puntos o infinitos puntos: las rectas
+finitas con tres o más puntos no se pueden ordenar (``estar entre'' sería un orden denso finito), y las
+infinitas sí. Como dos puntos determinan su fondo y su recta, las separaciones se eligen recta por
+recta: así se caracteriza la existencia de (O1).
+\item (O2) obliga a que las proyectividades conserven la separación. En $\Lin\K$ la multiplicación por
+$b$ es una proyectividad, y de ahí se deduce que los cuadrados quedan del lado de $1$; si todo elemento
+de $\K$ es un cuadrado, como en $\mathbb{C}$, no hay separación compatible en ningún nivel.
+\item (O1) y (O2) son independientes entre sí y del sistema: $\Lin\mathbb{F}_q$ no cumple (O1), la
+relación vacía cumple (O2) y no (O1), y $\Lin\mathbb{C}$ cumple (O1) pero no (O2).
+\item En los modelos distributivos ($\Q_+$, $\Zfin$, DFU, monoidal, ortantes, LibreP) el orden existe
+pero es vacío; en $\Lin\K$, $\Af\K$ y $\Dos\,\K$ con $\K$ ordenado es pleno en todo nivel.
+\item El pivote derecho de un par pivotal es una recta sobre $A\Dn R$; ordenar pivotes es ordenar
+rectas.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+Muestre que en el Teorema~\ref{of:infinita} hace falta la densidad: en $\Z$, que es un orden lineal sin
+mínimo pero no denso, la relación ``exactamente uno de $C,D$ está estrictamente entre $A$ y $B$'' no
+cumple S6. (Sugerencia: tome $A=0$, $B=1$.) Dé además una separación sobre $\Z$ usando una biyección
+con $\Q$.
+\end{ejer}
+
+\begin{ejer}
+En $\Q_+$, sea el fondo $o=\tfrac1{2310}=\tfrac1{2\cdot3\cdot5\cdot7\cdot11}$. Calcule su nivel, liste los
+puntos y las rectas del plano $o\cdot2\cdot3\cdot5$, y verifique que cada recta tiene dos puntos. Con la
+recta impropia $h=o\cdot2\cdot3$, ¿cuál es el único punto afín?
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\R$, sobre el fondo $S_{-4}$ (de modo que $e=e_{-4}$, $f=e_{-3}$, $w=e_{-2}$), tome $b=2$ en la
+Proposición~\ref{of:mult}. Calcule las imágenes de $X_1$, $X_3$ y $Q$, y diga el nivel de cada punto.
+Verifique con la razón doble que $X_0$ y $Q$ no separan a $X_1$ de $X_4$, y que sí separan a $X_1$ de
+$X_{-1}$. ¿Por qué lo segundo no contradice el Teorema~\ref{of:cuadrados}?
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\mathbb{F}_3$, sobre el fondo $S_{-6}$, la recta $S_{-4}$ tiene cuatro puntos
+(Teorema~\ref{ord:F3}). Siga la prueba del Teorema~\ref{of:finita} con $A=S_{-6}+\gen{e_{-6}}$ y
+$X_\infty=S_{-6}+\gen{e_{-5}}$: ¿cuántos elementos tiene $L'$, y en qué paso aparece la contradicción si
+se supone una separación?
+\end{ejer}
+
+% PUNTO DE AMPLIACIÓN: insertar aquí nuevas secciones sobre el orden (por ejemplo, segmentos,
+% semiplanos, orientación) y sobre los grupos III a V de Hilbert (congruencia, paralelas,
+% continuidad), cada una como una \section corta e independiente con etiquetas de prefijo of: (o un
+% prefijo propio), antes del resumen.

@@ -1,0 +1,8 @@
+'Dimz.CMC.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.CMC.hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.CMC.resumen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.CMC.distributiva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.CMC.igualdad_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.CMC.no_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.CMC.ax3a_falla_N_finito' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.CMC.ax3b_falla_P_finito' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,239 @@
+% =====================================================================
+%  Sección: Defecto de distributividad y condición mínima (completa).
+%  Reemplaza a la sección \label{sec.distrib} de la Parte III; conserva sus etiquetas
+%  (R.D defecto, R.T defecto, R.P suficientes, R.E rombo, R.D distribEn, R.T ie,
+%  R.O cuatro, R.O falla) y agrega R.D rombo, R.P rombo, R.D dedekind, R.T dedekind,
+%  R.C dedekind, R.C estructural, R.T libreP.
+%  Usa las macros del preámbulo del consolidado.
+% =====================================================================
+\section{Defecto de distributividad}\label{sec.distrib}
+
+La distributividad no es un axioma del sistema: $\Lin\K$ cumple el sistema mínimo y no es
+distributivo. Esta sección mide cuánto falla, da la condición mínima para que valga, la caracteriza
+por la ausencia de rombos (recíproco de Dedekind) y dice dónde se cumple. Todo vale en cualquier
+nivel entero; ningún resultado usa $\delta\ge0$.
+
+\begin{defi}[Defecto] \label{R.D defecto}
+Para $A,B,C$ con cota inferior común,
+\[
+\begin{aligned}
+D(A,B,C)={}&\delta(A\Up B)+\delta(A\Up C)+\delta(B\Up C)-\delta A-\delta B-\delta C\\
+&-\delta(A\Up B\Up C)+\delta(A\Dn B\Dn C).
+\end{aligned}
+\]
+Sea además
+$IE_3(A,B,C)=\delta A+\delta B+\delta C-\delta(A\Dn B)-\delta(A\Dn C)-\delta(B\Dn C)+\delta(A\Dn B\Dn C)$,
+el valor que da la inclusión-exclusión.
+\end{defi}
+\Lean{Resto.Valuado.D, Resto.Valuado.IE3}
+
+\begin{teo}[Defecto y leyes distributivas] \label{R.T defecto}
+Para $A,B,C$ con cota inferior común:
+\begin{itemize}
+\item[a)] $D$ es simétrico y $D(A,B,C)\ge0$;
+\item[b)] $\delta(A\Up B\Up C)=IE_3(A,B,C)-D(A,B,C)$;
+\item[c)] $\delta\big(A\Dn(B\Up C)\big)-\delta\big((A\Dn B)\Up(A\Dn C)\big)=D(A,B,C)
+=\delta\big((A\Up B)\Dn(A\Up C)\big)-\delta\big(A\Up(B\Dn C)\big)$;
+\item[d)] son equivalentes: $D(A,B,C)=0$; $A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$;
+$A\Up(B\Dn C)\cong(A\Up B)\Dn(A\Up C)$; $\delta(A\Up B\Up C)=IE_3(A,B,C)$.
+\end{itemize}
+\end{teo}
+\Lean{Resto.Valuado.D\_nonneg, Resto.D\_nonneg\_opcion1, Resto.Valuado.rombo3, Resto.Valuado.v\_dist\_inf, Resto.Valuado.v\_dist\_sup, Resto.Valuado.prop101, Resto.Valuado.prop104, dist\_sup\_iff, dist\_inf\_iff}
+\begin{proof}[Idea]
+b) Se reemplaza cada $\delta(X\Dn Y)$ por $\delta X+\delta Y-\delta(X\Up Y)$ (Ax4). c) Se aplica
+el Ax4 a los pares $(A,\,B\Up C)$ y $(A\Dn B,\,A\Dn C)$, y a $(A\Up B,\,A\Up C)$ y $(A,\,B\Dn C)$.
+a) y d): siempre $(A\Dn B)\Up(A\Dn C)\,u\,A\Dn(B\Up C)$ y $A\Up(B\Dn C)\,u\,(A\Up B)\Dn(A\Up C)$; por
+c) la diferencia de niveles es $D$, y dos objetos comparables del mismo nivel son congruentes.
+\end{proof}
+
+\begin{prop}[Condiciones suficientes] \label{R.P suficientes}
+$D(A,B,C)=0$ si dos de los tres son comparables, o si $C\Dn(A\Up B)\,u\,A$ (``$C$ corta a $A\Up B$ solo
+dentro de $A$'').
+\end{prop}
+\Lean{D\_comparables, D\_cero\_de\_corte}
+
+\subsection{Rombos}
+
+\begin{defi}[Rombo] \label{R.D rombo}
+Cinco objetos $P,X,Y,Z,T$ con cota inferior común forman un \textit{rombo} si
+\[
+X\Dn Y\cong X\Dn Z\cong Y\Dn Z\cong P,\qquad X\Up Y\cong X\Up Z\cong Y\Up Z\cong T,
+\qquad P\not\cong T.
+\]
+$P$ es el \textit{piso} y $T$ el \textit{techo}. No se pide altura $2$: $\delta T-\delta P$ puede ser
+cualquier entero par positivo.
+\end{defi}
+\Lean{Resto.Diamante}
+
+\begin{prop}[Niveles y defecto de un rombo] \label{R.P rombo}
+En un rombo $(P,X,Y,Z,T)$:
+\begin{itemize}
+\item[a)] los cinco objetos son distintos y $P\,u\,X,Y,Z\,u\,T$;
+\item[b)] $\delta X=\delta Y=\delta Z$ y $2\,\delta X=\delta P+\delta T$;
+\item[c)] $D(X,Y,Z)=\delta X-\delta P>0$ y $\delta T=\delta P+2\,D(X,Y,Z)$. En particular
+$X\Dn(Y\Up Z)\cong X$ mientras que $(X\Dn Y)\Up(X\Dn Z)\cong P$: la terna no es distributiva.
+\end{itemize}
+\end{prop}
+\Lean{Diamante.distintos, Diamante.niveles, Diamante.D\_eq, Diamante.D\_pos, Diamante.no\_distrib}
+\begin{proof}[Idea]
+El Ax4 aplicado a cada par da $\delta X+\delta Y=\delta X+\delta Z=\delta Y+\delta Z=\delta P+\delta T$.
+Como $X\Up Y\Up Z\cong T$ y $X\Dn Y\Dn Z\cong P$, la definición de $D$ da
+$D=3\delta T-3\delta X-\delta T+\delta P=\delta X-\delta P$, positivo porque $P$ está estrictamente
+debajo de $T$.
+\end{proof}
+
+\begin{ejem}[Rombo en cualquier nivel] \label{R.E rombo}
+En $\Lin\K$, para cualquier $n\in\Z$ (por ejemplo $n=-5$), sean $X=S_n+\gen{e_n}$,
+$Y=S_n+\gen{e_{n+1}}$ y $Z=S_n+\gen{e_n+e_{n+1}}$, de nivel $n+1$. Dos cualesquiera se cortan en
+$S_n$ y generan $S_{n+2}$: $(S_n,X,Y,Z,S_{n+2})$ es un rombo de altura $2$ con piso de nivel $n$, y
+$D(X,Y,Z)=1$. Es el rombo $M_3$: tres rectas por un punto en un plano.
+\end{ejem}
+\Lean{D\_rombo, rombo\_lineal, rombo\_en, lineal\_tiene\_rombo, Diamante.of\_rombo, distributividad\_falla\_en, distributividad\_falla\_negativo, distributividad\_no\_se\_deduce}
+
+\subsection{Recíproco de Dedekind}
+
+\begin{defi}[Construcción de Dedekind] \label{R.D dedekind}
+Para $A,B,C$ con cota inferior común sean
+\[
+\begin{aligned}
+P(A,B,C)&=(A\Dn B)\Up(B\Dn C)\Up(C\Dn A),\\
+T(A,B,C)&=(A\Up B)\Dn(B\Up C)\Dn(C\Up A),
+\end{aligned}
+\]
+y $A'=(A\Dn T)\Up P$, $B'=(B\Dn T)\Up P$, $C'=(C\Dn T)\Up P$ (con $P=P(A,B,C)$, $T=T(A,B,C)$).
+$P$ y $T$ son simétricos en $A,B,C$; $A'$ es la proyección de $A$ sobre el intervalo entre $P$ y $T$.
+\end{defi}
+\Lean{Resto.dd, Resto.ee, Resto.pr, dd\_cyc, ee\_cyc}
+
+\begin{teo}[Rombo de Dedekind] \label{R.T dedekind}
+Sean $A,B,C$ con cota inferior común y $D=D(A,B,C)$.
+\begin{itemize}
+\item[a)] $P\,u\,A',B',C'\,u\,T$, con $\delta A'=\delta B'=\delta C'=\delta P+D$ y $\delta T=\delta P+2D$.
+\item[b)] $A'\Dn B'\cong A'\Dn C'\cong B'\Dn C'\cong P$ y $A'\Up B'\cong A'\Up C'\cong B'\Up C'\cong T$.
+\item[c)] $P\cong T$ si y solo si $D=0$. Por lo tanto, si $D\neq0$, $(P,A',B',C',T)$ es un rombo de
+altura exactamente $2D$, construido con $\Up$ y $\Dn$ a partir de $A,B,C$: está en el subretículo que
+$A,B,C$ generan.
+\end{itemize}
+\end{teo}
+\Lean{dd\_le\_ee, v\_pr, v\_pr', v\_ee, inf\_aux, sup\_aux, dd\_eq\_ee\_iff, rombo\_de\_defecto, rombo\_en\_generado}
+\begin{proof}[Idea]
+Con la ley modular (Teorema~\ref{R.T valuado}) se obtienen $A\Dn T\cong A\Dn(B\Up C)$,
+$A\Up P\cong A\Up(B\Dn C)$, $P\Dn A\cong(A\Dn B)\Up(C\Dn A)$ y $A\Up T\cong(A\Up B)\Dn(A\Up C)$.
+El Ax4 aplicado a $(A\Dn T,\,P)$ y la primera igualdad del Teorema~\ref{R.T defecto}.c dan
+$\delta A'=\delta P+D$. Escribiendo $A'\cong(A\Up P)\Dn T$ (modularidad, pues $P\,u\,T$), el Ax4 y la
+segunda igualdad dan $\delta A'=\delta T-D$; de ahí $\delta T=\delta P+2D$, lo que prueba a) y c).
+Para b): por modularidad $A'\Dn B'\cong P\Up\big((A\Dn T)\Dn B'\big)$, y
+$(A\Dn T)\Dn B'\,u\,A\Dn\big(B\Up(C\Dn A)\big)\cong(A\Dn B)\Up(C\Dn A)\,u\,P$, así que $A'\Dn B'\cong P$.
+Entonces $\delta(A'\Up B')=\delta A'+\delta B'-\delta P=\delta P+2D=\delta T$ y, como $A'\Up B'\,u\,T$,
+son congruentes. Los otros pares salen por simetría.
+\end{proof}
+
+\begin{coro}[Recíproco de Dedekind] \label{R.C dedekind}
+Un subretículo $\mathcal L$ de $\mathrm{Arriba}(L)$ cumple $D(A,B,C)=0$ para todos $A,B,C\in\mathcal L$
+si y solo si no contiene ningún rombo. En particular, $\mathrm{Arriba}(L)$ (o el modelo entero, si
+toda familia tiene cota inferior común) es distributivo si y solo si no tiene rombos.
+\end{coro}
+\Lean{distribEn\_iff\_sin\_rombo, distrib\_iff\_sin\_rombo, en\_opcion1}
+\begin{proof}[Idea]
+Si hay un rombo en $\mathcal L$, la Proposición~\ref{R.P rombo} da $D>0$ en una terna de $\mathcal L$.
+Si $D(A,B,C)\neq0$ con $A,B,C\in\mathcal L$, el Teorema~\ref{R.T dedekind} construye un rombo con
+objetos de $\mathcal L$, que es cerrado por $\Up$ y $\Dn$.
+\end{proof}
+
+\noindent Este es el resultado clásico de Dedekind para retículos modulares; aquí sale del Ax4 y
+además da la altura del rombo: el defecto es la mitad de la distancia entre su piso y su techo.
+
+\subsection{Condición mínima para familias finitas}
+
+\begin{defi}[Subretículo distributivo] \label{R.D distribEn}
+Un subretículo $\mathcal L$ de $\mathrm{Arriba}(L)$ es \textit{distributivo} si $D(A,B,C)=0$ para
+todos $A,B,C\in\mathcal L$; por el Corolario~\ref{R.C dedekind}, si y solo si no contiene rombos.
+\end{defi}
+\Lean{DistribEn, distribEn\_iff\_sin\_rombo}
+
+Para una familia finita $(A_i)_{i\in I}$ sea
+$IE(A)=\sum_{\emptyset\ne J\subseteq I}(-1)^{|J|+1}\,\delta\big(\bigDn_{j\in J}A_j\big)$.
+
+\begin{teo}[Teorema dimensional $n$-ario y distributividad general] \label{R.T ie}
+Sea $\mathcal L$ un subretículo distributivo y $(A_i)_{i\in I}$ una familia finita en $\mathcal L$.
+Entonces:
+\begin{itemize}
+\item[a)] $\delta\big(\bigUp_iA_i\big)=IE(A)$;
+\item[b)] para todo $P\in\mathcal L$: $P\Up\bigDn_iA_i\cong\bigDn_i(P\Up A_i)$ y
+$P\Dn\bigUp_iA_i\cong\bigUp_i(P\Dn A_i)$.
+\end{itemize}
+La hipótesis es mínima: $\mathcal L$ es distributivo si y solo si a) vale para toda terna de
+$\mathcal L$. Y el modelo entero es distributivo si y solo si $D\equiv0$.
+\end{teo}
+\Lean{ie\_en, prop107\_en, prop108\_en, distribEn\_iff\_ie3, distrib\_iff\_D, ie\_distrib}
+\begin{proof}[Idea]
+b) por inducción en $|I|$ usando la ley de tres objetos en cada paso (los supremos e ínfimos
+parciales siguen en $\mathcal L$). a) por inducción con la Fórmula de cadena y b): el término
+$\delta((A_0\Up\cdots\Up A_k)\Dn A_{k+1})$ se desarrolla como supremo de los $A_i\Dn A_{k+1}$.
+\end{proof}
+
+\begin{coro}[Condición mínima en forma estructural] \label{R.C estructural}
+Sea $(A_i)_{i\in I}$ una familia finita con cota inferior común y $\mathcal G$ el subretículo que
+genera. Las conclusiones a) y b) del Teorema~\ref{R.T ie} valen para toda subfamilia de $\mathcal G$
+si y solo si $\mathcal G$ no contiene rombos. Si $\mathcal G$ contiene una terna con $D\neq0$, contiene un
+rombo de altura $2D$ construido a partir de esa terna.
+\end{coro}
+\Lean{condicion\_minima\_estructural, rombo\_en\_generado, en\_opcion1}
+
+\begin{obs}[Mirar las ternas de la familia no basta] \label{R.O cuatro}
+La condición debe valer en el subretículo generado, no solo en las ternas de la familia. En
+$\Lin\K$, sobre el fondo $S_n$ ($n\in\Z$ cualquiera), los cuatro puntos
+$a=S_n+\gen{e_n}$, $b=S_n+\gen{e_{n+1}}$, $c=S_n+\gen{e_{n+2}}$, $d=S_n+\gen{e_n+e_{n+1}+e_{n+2}}$
+tienen $D=0$ en sus cuatro ternas, pero $IE=n+4$ mientras que su supremo $S_{n+3}$ tiene nivel $n+3$.
+El rombo que predice el Corolario~\ref{R.C estructural} es explícito: la recta $a\Up b$ corta a la
+recta $c\Up d$ en un punto $p=(a\Up b)\Dn(c\Up d)$ distinto de $a$ y de $b$, y
+$(S_n,a,b,p,a\Up b)$ es un rombo de altura $2$ dentro del subretículo generado. Lo mismo vale para
+cuatro objetos cualesquiera de nivel $\delta L+1$ sobre un fondo $L$, en posición general y bajo un
+objeto de nivel $\delta L+3$.
+\end{obs}
+\Lean{cuatro\_puntos, cuatro\_puntos\_lineal, cuatro\_puntos\_rombo}
+
+\begin{obs}[Las leyes generales fallan sin la condición] \label{R.O falla}
+En un rombo $A\,u\,X,Y,Z\,u\,B$ (Ejemplo~\ref{R.E rombo}, con $A=S_n$, $B=S_{n+2}$) fallan las
+formas generales de b) y la equivalencia entre a) y b) para cuatro objetos, en ambos sentidos.
+\end{obs}
+\Lean{prop107\_ida\_falla, prop107\_vuelta\_falla, prop108\_falla}
+
+\subsection{Dónde vale}
+
+\begin{teo}[LibreP] \label{R.T libreP}
+En LibreP (Modelo~\ref{M.LibreP}), que tiene objetos de todo nivel entero y pares sin $m$:
+\begin{itemize}
+\item[a)] $A\Dn B$ existe si y solo si $A$ y $B$ tienen cota inferior común, y entonces es el
+mínimo coordenada a coordenada de los exponentes;
+\item[b)] para toda cota $L$, de cualquier nivel, $D\equiv0$ en $\mathrm{Arriba}(L)$: no hay rombos y
+el Teorema~\ref{R.T ie} vale para toda familia finita con cota inferior común;
+\item[c)] sin cota común, cada ley distributiva vale en cuanto existen los $\Dn$ que menciona:
+$A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$ si existen los tres ínfimos, y
+$A\Up(B\Dn C)\cong(A\Up B)\Dn(A\Up C)$ si existen los dos.
+\end{itemize}
+Por ejemplo, $2$ y $3$ no tienen cota inferior común (así que $D(6,2,3)$ no está definido), pero
+$6\Dn(2\Up3)=6=2\Up3=(6\Dn2)\Up(6\Dn3)$.
+\end{teo}
+\Lean{Resto.LibrePDist.coord\_glb, glb\_iff\_cota, niveles, distrib\_arriba, D\_libreP, sin\_rombo\_libreP, ie\_libreP, prop107\_libreP, prop108\_libreP, dist\_parcial\_inf, dist\_parcial\_sup, ejemplo\_623}
+\begin{proof}[Idea]
+Cada clase se identifica con su vector de exponentes en $\Zfin$, y el orden es el coordenada a
+coordenada. Una cota inferior común $L$ de $A$ y $B$ cumple $L\le\min(A,B)\le A$; la condición de las
+coordenadas especiales es convexa, así que $\min(A,B)$ es un objeto y es el ínfimo. Toda cota común
+es entonces mínimo de exponentes y todo supremo es máximo, y en $\Zfin$ el mínimo y el máximo
+distribuyen. El nivel $n$ lo realiza, por ejemplo, $2\cdot5^{\,n-1}$.
+\end{proof}
+
+\begin{itemize}
+\item \textit{En todo el modelo:} $\Q_+$ y $\Zfin$ (supremo e ínfimo son máximo y mínimo de
+exponentes), la familia de ortantes y el modelo monoidal (Modelos~\ref{M.Q},~\ref{M.ortantes},
+\ref{M.monoidal}), en todos los niveles.
+\item \textit{Sobre toda cota:} LibreP (Teorema~\ref{R.T libreP}), en todos los niveles; los pares sin
+$m$ no impiden las leyes donde sus términos existen.
+\item \textit{Localmente en $\Lin\K$:} los subespacios coordenados, generados por una cola $S_n$ y
+vectores básicos $e_i$, forman un subretículo distributivo con objetos de todo nivel entero.
+\item \textit{No vale:} exactamente en los subretículos que contienen un rombo
+(Corolario~\ref{R.C dedekind}), como el del Ejemplo~\ref{R.E rombo} o el de la
+Observación~\ref{R.O cuatro}, en cualquier nivel.
+\end{itemize}
+\Lean{distrib\_Z3, coordenados\_distrib, S\_coordenado, CMC.distributiva, distributiva, D\_libreP, distribEn\_iff\_sin\_rombo}

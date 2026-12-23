@@ -1,0 +1,61 @@
+% Para integrar en la sección de Hilbert, a continuación de «Desargues en todo plano de un espacio»
+% (Teorema H.T vy). Reemplaza en la observación final de esa subsección la frase «La otra mitad del
+% teorema de Veblen--Young (...) se cita y no se formaliza» por una remisión al Teorema H.T anillo.
+% Fuente Lean: hipotesis-op1/hilbert-III-V/lean/HilbertIIIV/{Libre,Traslaciones,Homotecias,Anillo}.lean.
+
+\subsection{Coordenadas: el anillo de división de un plano desarguesiano}
+
+Sea $\pi$ un plano sobre un fondo $o$ de cualquier nivel, $h\le\pi$ una recta (la recta impropia)
+y supongamos que $\pi$ cumple Desargues. Los puntos de $\pi$ que no están en $h$ son los
+\emph{puntos afines}; los de $h$, las \emph{direcciones}. Dos rectas afines son paralelas si cortan
+a $h$ en el mismo punto.
+
+\begin{teo}[Grupo de traslaciones] \label{H.T grupo}
+Fijado un punto afín $O$, sea $X+Y$ la imagen de $Y$ por la traslación que lleva $O$ a $X$
+(construida por paralelogramos). Si cada recta de $\pi$ tiene al menos ocho puntos, los puntos
+afines forman un grupo abeliano con neutro $O$, y cada recta afín por $O$ es un subgrupo.
+\end{teo}
+\Lean{desargues\_paralelas, tr\_unico, T\_comp, T\_inv, grupo, subgrupo}
+
+\begin{proof}[Idea]
+La traslación de $A$ a $B$ lleva un punto $X$ fuera de $A\vee B$ al punto $Y$ tal que $ABYX$ es
+un paralelogramo; que no dependa del paralelogramo usado es Desargues con centro en $h$
+(el ``pequeño Desargues''). Para $X$ en la recta $A\vee B$ se pasa por un punto auxiliar fuera de
+ella. Componer dos traslaciones da una traslación, y la composición es conmutativa.
+\end{proof}
+
+\begin{teo}[Anillo de división] \label{H.T anillo}
+Sean $O\neq E$ puntos afines y $L=O\vee E$. Para $a,b$ puntos afines de $L$, sea $a\cdot b$ la imagen
+de $b$ por la homotecia de centro $O$ que lleva $E$ a $a$ (y $O\cdot b=O$). Si cada recta de $\pi$
+tiene al menos ocho puntos, los puntos afines de $L$, con $+$ y $\cdot$, forman un anillo de
+división con cero $O$ y uno $E$. Esto vale en cualquier nivel $\delta o\in\mathbb Z$.
+\end{teo}
+\Lean{desargues\_centro, Hm\_comp, Hm\_inv, Hm\_dil, Hm\_suma, uniq, mul\_asoc, suma\_mul,
+mul\_inv, anillo}
+
+\begin{proof}[Idea]
+La homotecia de centro $O$ que lleva $A$ a $B$ se define por rectas paralelas, y Desargues con
+centro afín $O$ la hace independiente de las elecciones. Las homotecias se componen, se invierten,
+preservan direcciones y llevan paralelogramos en paralelogramos; por eso son aditivas, lo que da la
+distributividad izquierda. Para la derecha se usa la unicidad de Artin: un endomorfismo aditivo del
+grupo que lleva cada $X$ a la recta $O\vee X$ queda determinado por la imagen de $E$.
+\end{proof}
+
+\begin{teo}[Coordenadas en ventanas] \label{H.T anillo ventana}
+Sea $[o,\Omega]$ una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, en
+cualquier nivel. Si $\pi\le\Omega$ es un plano cuyas rectas tienen al menos ocho puntos (en
+particular, si son infinitas), cada recta afín de $\pi$ es un anillo de división con las
+operaciones anteriores.
+\end{teo}
+\Lean{desPl\_de\_ventana, libre\_de\_puntos, Carta.de\_puntos, anillo\_en\_ventana,
+anillo\_en\_ventana\_inf}
+
+\begin{obs}
+La condición de ocho puntos por recta no es un axioma: es hipótesis del teorema y solo sirve para
+elegir puntos auxiliares fuera de a lo sumo seis rectas dadas (un argumento de palomar). La cumplen
+$\mathbb R^n$, $\mathbb Q^n$ y todo $\Lin\K$ con $|\K|\ge7$, en cualquier nivel, también negativo.
+Quedan fuera solo los planos finitos de orden $2,3,4,5$, es decir los planos sobre los cuerpos de
+$2,3,4$ y $5$ elementos; para ellos el resultado clásico también vale, pero esta prueba no los
+cubre. Queda sin formalizar la identificación de $\pi$ con $\K^2$ (la parte final de
+Veblen--Young) y que las rectas dan anillos isomorfos.
+\end{obs}

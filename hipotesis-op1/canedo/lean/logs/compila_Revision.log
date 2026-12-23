@@ -1,0 +1,178 @@
+Canedo/Revision.lean:112:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Canedo/Revision.lean:142:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Canedo/Revision.lean:196:15: warning: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+Canedo/Revision.lean:197:15: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+Canedo/Revision.lean:212:22: warning: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+Canedo/Revision.lean:213:4: warning: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+Canedo/Revision.lean:307:32: warning: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+Canedo/Revision.lean:344:15: warning: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+Canedo/Revision.lean:354:34: warning: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+Canedo/Revision.lean:368:15: warning: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+Canedo/Revision.lean:378:34: warning: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+Canedo/Revision.lean:399:17: warning: Definition `Dimz.EstructuraConglomerado.congSetoid` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+Canedo/Revision.lean:404:6: warning: Variable name `i2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Canedo/Revision.lean:404:29: warning: Variable name `i3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Canedo/Revision.lean:433:15: warning: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+Canedo/Revision.lean:433:32: warning: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+Canedo/Revision.lean:434:6: warning: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+Canedo/Revision.lean:445:37: warning: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+Canedo/Revision.lean:446:6: warning: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+Canedo/Revision.lean:446:23: warning: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+Canedo/Revision.lean:476:37: warning: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+Canedo/Revision.lean:477:6: warning: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).

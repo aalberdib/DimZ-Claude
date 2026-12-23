@@ -1,0 +1,56 @@
+\subsubsection*{La propiedad del haz: cuatro objetos en lugar de cinco}
+
+La configuración del Teorema~\ref{FI.T falla} se reduce a cuatro objetos. La forma que resulta se parece al
+``teorema del haz'' de la geometría de incidencia: si cinco de los seis pares de cuatro rectas son coplanares,
+el sexto también lo es. Todo vale en cualquier nivel $n\in\Z$.
+
+\begin{defi}[Propiedad del haz] \label{FI.D haz}
+Un modelo tiene la \textit{propiedad del haz} si para todo $n\in\Z$ y todos los objetos $p,q,s,s'$ de
+nivel $n+1$ con $p\ncong q$, ni $s$ ni $s'$ debajo de la recta $p\Up q$, y los cinco pares
+$\{p,q\}$, $\{s,p\}$, $\{s,q\}$, $\{s',p\}$, $\{s',q\}$ alineables (Definición~\ref{FI.D alineables}),
+también $s$ y $s'$ son alineables.
+\end{defi}
+
+\begin{teo}[Haz y triángulo] \label{FI.T haz}
+Con el sistema mínimo:
+\begin{itemize}
+\item[a)] la propiedad del haz implica la propiedad del triángulo;
+\item[b)] la conclusión de la propiedad del haz vale siempre que $p$ y $q$ tienen cota inferior común;
+\item[c)] todo modelo con envolvente modular tiene la propiedad del haz; en particular, todo modelo en que
+todo par tiene $m$, toda la familia $\LinO$ y LibreP.
+\end{itemize}
+\end{teo}
+\Lean{en\_dos\_rectas, haz\_triangulo, haz\_real, EnvolventeModular.haz, haz\_sin\_paralelas, haz\_omega, haz\_libreP}
+\begin{proof}[Idea]
+a) Sean $s,s'\in T_n(p,q,r)$. Si alguno es congruente con un vértice, ya está. Si no, por el lema de dos
+rectas (prueba del Teorema~\ref{FI.T real}) un objeto de nivel $n+1$ que está en dos de las rectas
+$p\Up q$, $p\Up r$, $q\Up r$ es congruente con su vértice común; así, $s$ y $s'$ están cada uno en a lo
+sumo una de las tres rectas, y alguna de las tres no tiene a ninguno de los dos. Con los dos vértices de esa
+recta en lugar de $p,q$, se aplica la propiedad del haz. b) Con $I=p\Dn q$, el Teorema~\ref{FI.T real}
+pone a $I$ debajo de $s$ y de $s'$, y dos objetos encima de $I$ son alineables. c) Con la notación de la
+Definición~\ref{FI.D envolvente}, el argumento de estrella del Teorema~\ref{FI.T envolvente} da
+$\varphi(p)\wedge\varphi(q)\le\varphi(s)$ y $\varphi(p)\wedge\varphi(q)\le\varphi(s')$, de nivel $n$.
+\end{proof}
+
+\noindent Así, un modelo sin la propiedad del haz tiene cuatro objetos $p,q,s,s'$ de nivel $n+1$, los cinco
+pares alineables sin cota inferior común y $s,s'$ no alineables, y no tiene envolvente modular.
+
+\begin{obs}[Lo que dice la literatura] \label{FI.O haz}
+El teorema del haz aparece en los teoremas de inmersión de retículos geométricos: J.~Kahn, ``Locally
+projective-planar lattices which satisfy the bundle theorem'', Math.\ Z.\ 175 (1980), 219--248, y W.~Kantor,
+``Dimension and embedding theorems for geometric lattices'', J.\ Combin.\ Theory Ser.~A 17 (1974), 173--195.
+En el artículo de Kantor las hipótesis son las de un retículo geométrico: rango finito, todo elemento
+supremo de átomos (los puntos), semimodularidad y todos los ínfimos; con condiciones locales sobre los
+residuos se obtiene una inmersión en un retículo modular, y hay ejemplos de retículos con residuos
+proyectivos que no se sumergen (espacios de Witt y una familia en todo rango $n\ge3$). Del artículo de
+Kahn se consultó solo el resumen. Estos teoremas no se aplican tal como están: en el sistema mínimo los
+niveles no tienen piso (no hay átomos) y lo que falta son justamente los ínfimos de los pares sin cota
+inferior común. El Ax5 habla de la dirección común cuando falta $m$ y no reemplaza la hipótesis de átomos.
+Tampoco sirve levantar la configuración a una ventana más alta, como en la prueba de Desargues: ese paso
+usa intersecciones de planos de la ventana alta, que vuelven a ser ínfimos de pares sin cota inferior
+común. La geometría de Witt del Ejemplo~\ref{FI.E witt}, que Kantor da como ejemplo de retículo que no
+se sumerge, es la que se usa abajo. Estas afirmaciones sobre la literatura son citadas y no están formalizadas.
+\end{obs}
+
+\noindent La subsección siguiente muestra que la propiedad del haz y la del triángulo no salen del
+sistema mínimo: hay modelos, en todo nivel, donde fallan.

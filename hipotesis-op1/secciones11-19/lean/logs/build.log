@@ -1,0 +1,2996 @@
+⚠ [18454/18551] Replayed Dimz.Seccion1
+⚠ [18455/18551] Ran Dimz.Seccion1:irArts
+⚠ [18456/18551] Replayed Dimz.Seccion2
+⚠ [18457/18551] Ran Dimz.Seccion2:irArts
+⚠ [18458/18551] Replayed Dimz.Seccion3
+⚠ [18459/18551] Ran Dimz.Seccion3:irArts
+⚠ [18460/18551] Replayed Dimz.Seccion4
+⚠ [18461/18551] Ran Dimz.Seccion4:irArts
+⚠ [18462/18551] Replayed Dimz.Seccion5
+⚠ [18463/18551] Ran Dimz.Seccion5:irArts
+⚠ [18464/18551] Replayed Dimz.Ejemplos
+⚠ [18465/18551] Ran Dimz.Ejemplos:irArts
+⚠ [18466/18551] Replayed Dimz.Modelos34
+⚠ [18467/18551] Ran Dimz.Modelos34:irArts
+⚠ [18468/18551] Replayed Dimz.Ax2Debil
+⚠ [18469/18551] Ran Dimz.Ax2Debil:irArts
+⚠ [18470/18551] Replayed Dimz.OrdenAlt
+warning: Dimz/OrdenAlt.lean:310:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/OrdenAlt.lean:800:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/OrdenAlt.lean:810:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [18471/18551] Ran Dimz.OrdenAlt:irArts
+⚠ [18472/18551] Replayed Dimz.Cociente
+⚠ [18473/18551] Ran Dimz.Cociente:irArts
+⚠ [18474/18551] Replayed Dimz.Seccion6
+⚠ [18475/18551] Ran Dimz.Seccion6:irArts
+⚠ [18476/18551] Replayed Dimz.Obs65
+⚠ [18477/18551] Ran Dimz.Obs65:irArts
+⚠ [18478/18551] Replayed Dimz.ModeloLibre
+warning: Dimz/ModeloLibre.lean:31:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+⚠ [18479/18551] Ran Dimz.ModeloLibre:irArts
+⚠ [18480/18551] Replayed Dimz.Paralelismo
+warning: Dimz/Paralelismo.lean:118:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: Dimz/Paralelismo.lean:309:2: `simp at e0 e1` is a flexible tactic modifying `e1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Paralelismo.lean:310:2: `exact Bool.false_ne_true (e0.symm.trans e1)`
+uses `e1`, which was modified by the flexible tactic `simp` on line 309!
+⚠ [18481/18551] Ran Dimz.Paralelismo:irArts
+⚠ [18482/18551] Replayed Dimz.Opcion1
+warning: Dimz/Opcion1.lean:138:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: Dimz/Opcion1.lean:191:10: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h0] at hk
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/Opcion1.lean:201:11: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Q] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/Opcion1.lean:205:2: `simp at e0 e1` is a flexible tactic modifying `e1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Opcion1.lean:206:2: `exact Bool.false_ne_true (e0.symm.trans e1)`
+uses `e1`, which was modified by the flexible tactic `simp` on line 205!
+warning: Dimz/Opcion1.lean:213:53: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Q, Finsupp.sup_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18483/18551] Ran Dimz.Opcion1:irArts
+⚠ [18484/18551] Replayed Dimz.Ax1c
+⚠ [18485/18551] Ran Dimz.Ax1c:irArts
+⚠ [18488/18565] Built Dimz.Seccion7 (3.0s)
+⚠ [18489/18565] Ran Dimz.Seccion7:irArts
+⚠ [18492/18575] Built Hilbert.Estructura (3.4s)
+⚠ [18493/18575] Ran Hilbert.Estructura:irArts
+⚠ [18495/18575] Built Dimz.Indep.LibreN (3.6s)
+warning: Dimz/Indep/LibreN.lean:32:17: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/LibreN.lean:41:13: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/LibreN.lean:88:35: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/LibreN.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/Indep/LibreN.lean:91:35: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/LibreN.lean:104:13: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/LibreN.lean:114:11: This simp argument is unused:
+  single_ap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/Indep/LibreN.lean:121:11: This simp argument is unused:
+  single_ap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18496/18575] Built Dimz.Direccion (3.7s)
+warning: Dimz/Direccion.lean:35:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: Dimz/Direccion.lean:114:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: Dimz/Direccion.lean:134:2: `simp at e0 e1` is a flexible tactic modifying `e1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Direccion.lean:135:2: `exact Bool.false_ne_true (e0.symm.trans e1)`
+uses `e1`, which was modified by the flexible tactic `simp` on line 134!
+warning: Dimz/Direccion.lean:178:51: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Q, Finsupp.sup_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/Direccion.lean:209:13: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Q] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18497/18575] Ran Dimz.Direccion:irArts
+⚠ [18498/18575] Ran Dimz.Indep.LibreN:irArts
+⚠ [18499/18575] Replayed Secciones.S11_14
+⚠ [18500/18575] Ran Secciones.S11_14:irArts
+⚠ [18501/18575] Built Hilbert.Global (3.5s)
+⚠ [18502/18575] Built Resto.Valuacion (4.1s)
+warning: Resto/Valuacion.lean:298:8: `ie_distrib` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#5)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+⚠ [18503/18575] Built Hilbert.Generalizado (3.7s)
+⚠ [18504/18575] Built Hilbert.Puente (3.6s)
+warning: Hilbert/Puente.lean:199:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+⚠ [18505/18575] Built Dimz.Indep.Abstracto (3.7s)
+warning: Dimz/Indep/Abstracto.lean:246:22: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18506/18575] Ran Dimz.Indep.Abstracto:irArts
+⚠ [18507/18575] Ran Hilbert.Generalizado:irArts
+⚠ [18508/18575] Ran Hilbert.Puente:irArts
+⚠ [18509/18575] Ran Hilbert.Global:irArts
+⚠ [18510/18575] Ran Resto.Valuacion:irArts
+⚠ [18511/18575] Built Dimz.RedModular (4.2s)
+⚠ [18512/18575] Ran Dimz.RedModular:irArts
+⚠ [18513/18575] Built Dimz.Negativos (4.1s)
+warning: Dimz/Negativos.lean:34:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+⚠ [18514/18575] Built Dimz.ModeloLibreP (6.3s)
+warning: Dimz/ModeloLibreP.lean:54:17: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Dimz/ModeloLibreP.lean:63:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:126:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:155:20: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:158:20: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:175:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/ModeloLibreP.lean:196:20: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:201:20: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:220:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:237:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:284:21: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:369:29: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:373:23: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Dimz/ModeloLibreP.lean:376:63: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Dimz/ModeloLibreP.lean:385:26: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:394:33: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:398:23: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Dimz/ModeloLibreP.lean:400:63: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Dimz/ModeloLibreP.lean:376:59: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show ¬(j = p) from fun e => hj e.symm, if_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:400:59: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show ¬(j = p) from fun e => hj e.symm, if_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:373:8: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Dimz/ModeloLibreP.lean:398:8: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Dimz/ModeloLibreP.lean:452:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:453:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Dimz/ModeloLibreP.lean:453:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Dimz/ModeloLibreP.lean:453:2: Unused tactic linter: there are no goals left for `try (split_ifs <;> omega)`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Dimz/ModeloLibreP.lean:462:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:473:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:543:16: This simp argument is unused:
+  infAp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P2, P3, Finsupp.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:543:23: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P2, P3, infAp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:551:59: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Dimz/ModeloLibreP.lean:554:59: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+info: Dimz/ModeloLibreP.lean:572:0: 'Dimz.consistencia_sistema_opcion1_con_paralelas' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/ModeloLibreP.lean:573:0: 'Dimz.LibreP.P2_P3_datos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18515/18575] Ran Dimz.Negativos:irArts
+⚠ [18516/18575] Ran Dimz.ModeloLibreP:irArts
+⚠ [18517/18575] Built Secciones.S17_19 (2.0s)
+warning: Secciones/S17_19.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Secciones/S17_19.lean:111:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+⚠ [18518/18575] Ran Secciones.S17_19:irArts
+⚠ [18519/18575] Built Hilbert.Ventana (3.2s)
+⚠ [18520/18575] Built Resto.Absorcion (3.4s)
+warning: Resto/Absorcion.lean:35:73: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:35:77: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:35:83: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:35:87: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:37:45: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:37:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:38:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:38:38: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:38:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:38:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:42:56: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:42:60: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:47:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:47:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:49:43: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:49:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:49:55: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:52:46: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:52:51: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:52:62: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:54:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:54:64: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:54:80: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:59:13: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:61:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Resto/Absorcion.lean:61:38: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [18521/18575] Built Dimz.SistemaOpcion1 (2.9s)
+⚠ [18522/18575] Ran Dimz.SistemaOpcion1:irArts
+⚠ [18523/18575] Ran Hilbert.Ventana:irArts
+⚠ [18524/18575] Ran Resto.Absorcion:irArts
+⚠ [18525/18575] Built Dimz.Indep.OrdenGrad (3.3s)
+⚠ [18526/18575] Built Secciones.Contraejemplos (3.2s)
+warning: Secciones/Contraejemplos.lean:71:4: `simp at h'` is a flexible tactic modifying `h'`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Secciones/Contraejemplos.lean:72:4: `exact hij h'`
+uses `h'`, which was modified by the flexible tactic `simp` on line 71!
+⚠ [18527/18575] Built Dimz.Ax45 (3.9s)
+warning: Dimz/Ax45.lean:29:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: Dimz/Ax45.lean:322:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: Dimz/Ax45.lean:340:2: `simp at e0 e1` is a flexible tactic modifying `e1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Ax45.lean:341:2: `exact Bool.false_ne_true (e0.symm.trans e1)`
+uses `e1`, which was modified by the flexible tactic `simp` on line 340!
+⚠ [18528/18575] Ran Dimz.Ax45:irArts
+⚠ [18529/18575] Ran Dimz.Indep.OrdenGrad:irArts
+⚠ [18530/18575] Ran Secciones.Contraejemplos:irArts
+⚠ [18531/18575] Built Resto.Pivotal (4.1s)
+warning: Resto/Pivotal.lean:165:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Resto/Pivotal.lean:170:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+⚠ [18532/18575] Built Hilbert.Exponentes (5.7s)
+warning: Hilbert/Exponentes.lean:32:15: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Hilbert/Exponentes.lean:39:15: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Hilbert/Exponentes.lean:39:40: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:48:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:53:15: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:61:13: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:78:15: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:89:17: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:107:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:124:32: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Hilbert/Exponentes.lean:135:11: This simp argument is unused:
+  single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, hxy] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:150:15: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:212:11: This simp argument is unused:
+  single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, hxz, hyz, Ne.symm hxz, Ne.symm hyz] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:212:25: This simp argument is unused:
+  hxz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, single_apply, hyz, Ne.symm hxz, Ne.symm hyz] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:212:30: This simp argument is unused:
+  hyz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, single_apply, hxz, Ne.symm hxz, Ne.symm hyz] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:225:22: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:231:35: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:231:44: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:231:53: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+warning: Hilbert/Exponentes.lean:246:28: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:246:37: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:246:46: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+warning: Hilbert/Exponentes.lean:257:28: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:257:37: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+warning: Hilbert/Exponentes.lean:293:17: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:294:17: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:308:29: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+⚠ [18533/18575] Built Dimz.Indep.Producto (4.7s)
+warning: Dimz/Indep/Producto.lean:101:17: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/Producto.lean:109:17: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/Producto.lean:119:17: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Producto.lean:127:17: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+⚠ [18534/18575] Ran Dimz.Indep.Producto:irArts
+⚠ [18535/18575] Ran Hilbert.Exponentes:irArts
+⚠ [18536/18575] Ran Resto.Pivotal:irArts
+⚠ [18537/18575] Built Dimz.RedGraduada (4.9s)
+⚠ [18538/18575] Ran Dimz.RedGraduada:irArts
+⚠ [18539/18575] Built Secciones.Resumen (3.5s)
+info: Secciones/Resumen.lean:9:0: 'Dimz.EstructuraConglomerado.prop66a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:10:0: 'Dimz.EstructuraConglomerado.prop66b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:11:0: 'Dimz.EstructuraConglomerado.prop67a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:12:0: 'Dimz.EstructuraConglomerado.prop67b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:13:0: 'Dimz.EstructuraConglomerado.prop68a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:14:0: 'Dimz.EstructuraConglomerado.prop69' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:15:0: 'Dimz.ax1c_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:16:0: 'Dimz.EstructuraConglomerado.prop70b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:17:0: 'Dimz.EstructuraConglomerado.prop71' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:18:0: 'Dimz.EstructuraConglomerado.prop72' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:19:0: 'Dimz.EstructuraConglomerado.prop73_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:20:0: 'Dimz.EstructuraConglomerado.prop73_corregida' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:21:0: 'Dimz.EstructuraConglomerado.prop74a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:22:0: 'Dimz.EstructuraConglomerado.prop74b_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:23:0: 'Dimz.EstructuraConglomerado.prop74b_corregida' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:24:0: 'Dimz.EstructuraConglomerado.prop74c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:25:0: 'Dimz.EstructuraConglomerado.prop74d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:26:0: 'Dimz.EstructuraConglomerado.prop75' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:27:0: 'Dimz.EstructuraConglomerado.prop76' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:28:0: 'Dimz.EstructuraConglomerado.prop80' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:29:0: 'Dimz.EstructuraConglomerado.prop84' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:30:0: 'Dimz.EstructuraConglomerado.prop77d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:31:0: 'Dimz.Contraejemplos.prop77d_texto_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:32:0: 'Dimz.EstructuraConglomerado.prop78c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:33:0: 'Dimz.EstructuraConglomerado.prop78f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:34:0: 'Dimz.Contraejemplos.prop78c_texto_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:35:0: 'Dimz.Contraejemplos.prop78f_texto_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:36:0: 'Dimz.EstructuraConglomerado.prop79d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:37:0: 'Dimz.EstructuraConglomerado.prop90a_texto_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:38:0: 'Dimz.EstructuraConglomerado.prop91c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:39:0: 'Dimz.EstructuraConglomerado.prop91d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:40:0: 'Dimz.EstructuraConglomerado.prop109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:41:0: 'Dimz.EstructuraConglomerado.prop110' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:42:0: 'Dimz.EstructuraConglomerado.prop112' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:43:0: 'Dimz.EstructuraConglomerado.prop112_infinito' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:44:0: 'Dimz.EstructuraConglomerado.prop113_sin_paralelas' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:45:0: 'Dimz.Contraejemplos.prop113_libreP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:46:0: 'Dimz.EstructuraConglomerado.espectroM' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:47:0: 'Dimz.EstructuraConglomerado.espectroM_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:48:0: 'Dimz.EstructuraConglomerado.no_hay_Mxk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:49:0: 'Dimz.EstructuraConglomerado.no_hay_mxk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:50:0: 'Dimz.Linealizable.prop115a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:51:0: 'Dimz.Linealizable.prop117' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:52:0: 'Dimz.Linealizable.lin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Secciones/Resumen.lean:53:0: 'Dimz.Linealizable.lin_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18540/18575] Ran Secciones.Resumen:irArts
+⚠ [18542/18575] Built Dimz.Ax5LibreP (4.1s)
+warning: Dimz/Ax5LibreP.lean:104:25: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/Ax5LibreP.lean:105:60: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18543/18575] Ran Dimz.Ax5LibreP:irArts
+⚠ [18544/18575] Built Resto.PivotalOrden (3.6s)
+⚠ [18545/18575] Ran Resto.PivotalOrden:irArts
+⚠ [18546/18575] Built Dimz.Indep.Modelos (6.3s)
+warning: Dimz/Indep/Modelos.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/Indep/Modelos.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [18547/18575] Ran Dimz.Indep.Modelos:irArts
+⚠ [18548/18575] Built Dimz.ModeloAfin (4.0s)
+warning: Dimz/ModeloAfin.lean:287:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:287:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:289:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:289:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:289:53: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:291:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:291:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:292:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:292:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:295:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:295:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:296:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:296:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:299:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:299:78: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:300:43: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:300:56: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:301:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:301:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:302:16: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:302:22: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:305:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:306:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:307:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:307:26: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:308:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:308:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:311:61: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:311:74: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:312:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:313:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:315:14: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:317:38: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:320:32: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:320:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:322:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:322:60: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:325:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:325:79: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:327:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:327:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:328:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:328:54: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:328:61: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:329:16: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:329:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:331:21: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:333:28: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:334:24: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:335:21: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:335:28: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:336:18: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:336:32: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:342:14: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:342:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:343:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:343:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:344:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:345:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:349:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:350:24: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:352:21: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:352:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:354:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:357:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:357:53: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:357:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:359:9: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:359:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:365:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:375:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:376:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:376:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:378:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:378:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:378:31: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:378:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:378:64: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:378:70: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:379:28: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:379:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:379:40: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:383:53: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:383:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:385:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:385:60: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:385:73: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:386:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:386:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:391:67: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:392:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:393:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:393:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:395:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:395:31: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:395:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:395:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:395:71: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:395:77: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:396:11: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:396:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:396:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:409:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:410:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:410:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:412:12: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:412:18: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:412:56: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:412:62: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:412:68: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:413:11: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:413:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:413:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:416:45: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:416:71: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:417:55: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:418:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:418:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:419:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:419:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:420:21: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:420:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:423:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:423:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:423:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:423:64: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:423:70: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:424:13: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:424:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:424:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:425:30: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:427:30: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:431:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:431:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:433:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:433:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:435:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:435:21: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:435:35: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:437:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:437:21: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:437:35: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:439:16: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:439:22: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:439:38: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:439:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:439:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:439:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:443:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:444:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:444:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:449:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:449:26: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:449:42: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:449:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:449:72: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:449:78: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/ModeloAfin.lean:484:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [18549/18575] Ran Dimz.ModeloAfin:irArts
+⚠ [18550/18575] Built Dimz.Indep.SepProducto (3.8s)
+⚠ [18551/18575] Ran Dimz.Indep.SepProducto:irArts
+⚠ [18552/18575] Built Dimz.Lineal (4.4s)
+warning: Dimz/Lineal.lean:46:45: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:46:51: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:48:45: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:48:51: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:51:63: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:52:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:53:5: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:55:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:56:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:56:59: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:56:65: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:58:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:59:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:59:66: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:59:79: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:62:56: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:63:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:64:9: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:64:15: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:66:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:67:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:67:63: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:70:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:71:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:71:67: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:72:9: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:72:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:74:69: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:74:82: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:76:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:76:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:82:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:85:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:85:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:88:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:88:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:89:18: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:89:24: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:97:27: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:98:16: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:100:30: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:101:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:101:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:103:36: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:103:62: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:107:51: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:107:55: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:107:60: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:108:18: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:108:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:111:22: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:111:35: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:114:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:119:45: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:119:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:120:26: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:123:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:137:44: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:137:48: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:140:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:158:43: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:183:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:184:47: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:185:54: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:194:73: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:236:4: `simp at h0 h1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Lineal.lean:237:4: `rw [← h0] at h1`
+uses `h1`, which was modified by the flexible tactic `simp` on line 236!
+warning: Dimz/Lineal.lean:236:4: `simp at h0 h1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Lineal.lean:237:4: `rw [← h0] at h1`
+uses `h0`, which was modified by the flexible tactic `simp` on line 236!
+warning: Dimz/Lineal.lean:244:4: `simp at h0 h1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Lineal.lean:245:4: `rw [← h1] at h0`
+uses `h1`, which was modified by the flexible tactic `simp` on line 244!
+warning: Dimz/Lineal.lean:244:4: `simp at h0 h1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: Dimz/Lineal.lean:245:4: `rw [← h1] at h0`
+uses `h0`, which was modified by the flexible tactic `simp` on line 244!
+warning: Dimz/Lineal.lean:214:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:215:29: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:216:35: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:217:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:219:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Dimz/Lineal.lean:221:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [18553/18575] Ran Dimz.Lineal:irArts
+⚠ [18554/18575] Built Dimz.Indep.Caja (5.8s)
+warning: Dimz/Indep/Caja.lean:68:0: automatically included section variable(s) unused in theorem `Dimz.Caja.le_def`:
+  [CondCaja G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CondCaja G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dimz/Indep/Caja.lean:74:13: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:71:0: automatically included section variable(s) unused in theorem `Dimz.Caja.mem_mod01`:
+  [CondCaja G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CondCaja G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dimz/Indep/Caja.lean:86:15: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:95:16: This simp argument is unused:
+  single_ap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mv_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/Indep/Caja.lean:98:16: This simp argument is unused:
+  single_ap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mv_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/Indep/Caja.lean:102:21: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:106:21: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:108:0: automatically included section variable(s) unused in theorem `Dimz.Caja.mono'`:
+  [CondCaja G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CondCaja G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dimz/Indep/Caja.lean:118:13: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:110:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/Indep/Caja.lean:140:23: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:201:15: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:206:37: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:211:18: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:224:15: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/Caja.lean:229:37: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/Caja.lean:235:18: `Finsupp.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Sub (β a)} {inst_2 : Sub F} [self : IsSubApply F] (f g : F) (x : α), (f - g) x = f x - g x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι), (g₁ - g₂) a = g₁ a - g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Dimz/Indep/Caja.lean:244:17: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:253:13: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:267:15: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Add (β a)} {inst_2 : Add F} [self : IsAddApply F] (f g : F) (x : α), (f + g) x = f x + g x
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Dimz/Indep/Caja.lean:288:31: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Dimz/Indep/Caja.lean:308:42: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Dimz/Indep/Caja.lean:309:15: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+⚠ [18555/18575] Ran Dimz.Indep.Caja:irArts
+⚠ [18556/18575] Built Hilbert.Modelos (5.5s)
+warning: Hilbert/Modelos.lean:112:17: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Hilbert/Modelos.lean:112:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Hilbert/Modelos.lean:113:45: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Hilbert/Modelos.lean:113:49: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Hilbert/Modelos.lean:113:53: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: Hilbert/Modelos.lean:115:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [18557/18575] Ran Hilbert.Modelos:irArts
+⚠ [18559/18575] Built Dimz.Exponentes (5.6s)
+⚠ [18560/18575] Ran Dimz.Exponentes:irArts
+⚠ [18561/18575] Built Dimz.Indep.Transferencia (6.6s)
+warning: Dimz/Indep/Transferencia.lean:92:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/Indep/Transferencia.lean:101:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [18562/18575] Ran Dimz.Indep.Transferencia:irArts
+⚠ [18563/18575] Built Resto.Rombo (7.7s)
+warning: Resto/Rombo.lean:266:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Resto/Rombo.lean:269:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Resto/Rombo.lean:272:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Resto/Rombo.lean:275:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+⚠ [18564/18575] Ran Resto.Rombo:irArts
+⚠ [18565/18575] Built Dimz.Indep.Duplicado (9.4s)
+⚠ [18566/18575] Ran Dimz.Indep.Duplicado:irArts
+⚠ [18567/18575] Built Resto.Resumen (12s)
+info: Resto/Resumen.lean:11:0: 'Resto.Valuado.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:12:0: 'Resto.Valuado.prop101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:13:0: 'Resto.Valuado.prop104' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:14:0: 'Resto.Valuado.D_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:15:0: 'Resto.Valuado.rombo3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:16:0: 'Resto.Valuado.cadena' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:17:0: 'Resto.Valuado.IE_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:18:0: 'Resto.Valuado.ie_distrib' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:19:0: 'Resto.Valuado.IE_insert_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:20:0: 'Resto.Valuado.IE_insert_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:21:0: 'Resto.D_rombo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:22:0: 'Resto.prop107_ida_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:23:0: 'Resto.prop107_vuelta_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:24:0: 'Resto.prop108_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:25:0: 'Resto.distributividad_no_se_deduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:26:0: 'Resto.Arriba.valuado' depends on axioms: [propext, Classical.choice]
+info: Resto/Resumen.lean:27:0: 'Resto.Arriba.isGLB_inf' depends on axioms: [propext, Classical.choice]
+info: Resto/Resumen.lean:28:0: 'Resto.def47_de_cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:29:0: 'Resto.D_nonneg_opcion1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:30:0: 'Resto.prop94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:31:0: 'Resto.lema95a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:32:0: 'Resto.lema95b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:33:0: 'Resto.prop96a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:34:0: 'Resto.prop96b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:35:0: 'Resto.prop97' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:36:0: 'Resto.prop98' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:37:0: 'Resto.prop98_falla' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:38:0: 'Resto.pivote_sobre_glb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:39:0: 'Resto.ejemplo_Z3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:40:0: 'Resto.existe_par_izq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:41:0: 'Resto.existe_par_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:42:0: 'Resto.flecha_abajo_pivote' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:43:0: 'Resto.flecha_abajo_finita' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Resto/Resumen.lean:44:0: 'Resto.caracterizacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18568/18575] Ran Resto.Resumen:irArts
+⚠ [18570/18575] Built Dimz.Indep.Tabla (19s)
+info: Dimz/Indep/Tabla.lean:136:0: 'Dimz.dep_ax2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:137:0: 'Dimz.dep_ax5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:138:0: 'Dimz.ax3O_iff_partes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:139:0: 'Dimz.tabla_consistencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:140:0: 'Dimz.tabla_ax1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:141:0: 'Dimz.tabla_ax2b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:142:0: 'Dimz.tabla_ax3a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:143:0: 'Dimz.tabla_ax3b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:144:0: 'Dimz.tabla_ax4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/Indep/Tabla.lean:145:0: 'Dimz.tabla_ax5i' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18571/18575] Ran Dimz.Indep.Tabla:irArts
+⚠ [18573/18575] Built Consolidado.Sistema (42s)
+warning: Consolidado/Sistema.lean:158:6: Variable name `i2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Consolidado/Sistema.lean:158:21: Variable name `i3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18574/18575] Ran Consolidado.Sistema:irArts
+Build completed successfully (18575 jobs).
+rc=0

@@ -1,0 +1,627 @@
+\addcontentsline{toc}{section}{10. Generalización de $M$, $m$,$\uparrow$ y $\downarrow$}
+\section*{10. Generalización de $M$, $m$, $\uparrow$ y $\downarrow$}
+
+En la presente sección suponemos la Estructura de Conglomerado $(\mathcal{C},\delta,t)$, que cumple los Axiomas Ax1, Ax2 y Ax3.
+
+\begin{prop} \label{10.P Asociatividad de flecha arriba}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$ \footnote{Toda esta sección fue inspirada en los resultados de asociatividad obtenidos por Marcos Canedo en los talleres del I/2018}:\\
+	$(A \uparrow B)\uparrow C \cong A \uparrow (B\uparrow C) $
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$\\
+	Por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba} incisos b y d, tenemos lo siguiente: \\
+	$Au(A\uparrow B)$, $Bu(A\uparrow B)$, $Bu(B\uparrow C)$, $Cu(B\uparrow C)$,\\
+	$Cu((A\uparrow B)\uparrow C)$, $(A \uparrow B) u((A\uparrow B)\uparrow C)$,\\
+	$Au(A\uparrow (B\uparrow C))$, $(B \uparrow C) u(A\uparrow (B\uparrow C))$\\
+	Aplicando varias veces la Proposición \ref{3.P Rel u de orden}.c, tenemos que:\\
+	$A,B,C u ((A \uparrow B)\uparrow C)$ y $A,B,C u (A \uparrow (B\uparrow C))$\\
+	Por Definición \ref{5.D.Definiciones de flechas}.b, como $A,B u (A \uparrow (B\uparrow C))$, entonces $(A\uparrow B) u (A \uparrow (B\uparrow C))$\\
+	Además tenemos $C u (A \uparrow (B\uparrow C))$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.b, tenemos:	$ ((A \uparrow B)\uparrow C) u (A \uparrow (B\uparrow C))$ (*)\\
+	Por otra parte, por Definición \ref{5.D.Definiciones de flechas}.b, como $B,C u ((A \uparrow B)\uparrow C)$,\\
+	entonces $(B\uparrow C) u ((A \uparrow B)\uparrow C)$\\
+	Además tenemos $A u ((A \uparrow B)\uparrow C)$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.b, tenemos:	$ (A \uparrow (B\uparrow C)) u ((A \uparrow B)\uparrow C)$ (**)\\
+	Aplicando la Proposición \ref{3.P Prop Basicas de u}.d a (*) y (**), tenemos el resultado buscado:\\
+	$(A \uparrow B)\uparrow C \cong A \uparrow (B\uparrow C) $
+\end{proof}
+
+\begin{prop} \label{10.P Asociatividad general de flecha arriba}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	 $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$, entonces cualquier expresión que asocie con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n\})$, es congruente con:\\
+	$(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow A_n)$, sin cambiar el mismo orden $A_0,A_1,\dots,A_{n-1},A_n$.
+\end{prop}
+
+\begin{proof}
+	$\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	 $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$, utilizaremos inducción sobre $n \in \N$, $n \ge 2$:
+	\begin{itemize}
+		\item[a)] Sea n=2, entonces, por Proposición \ref{10.P Asociatividad de flecha arriba}, se tiene que:\\
+		$A_0 \uparrow (A_1 \uparrow A_2) \cong (A_0 \uparrow A_1) \uparrow A_2$, que es el resultado buscado, pues no existen otras maneras de asociar con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,2\})$, sin cambiar el orden $A_0,A_1,A_2$.
+		\item[b)] La hipótesis de Inducción que tomamos es que toda $\mathcal{A}$ que sea una\\
+		expresión que asocie con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n\})$, sin cambiar el orden $A_0,A_1,\dots,A_{n-1},A_n$, es tal que:\\
+		$\mathcal{A} \cong (((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow A_n)$
+		\item[c)] Lo que debemos probar es que $\mathcal{A} \uparrow A_{n+1}$, con $x_{n+1} \in \Z$ y $A_{n+1} \in [x_{n+1}]$ cumple la proposición, tomando en cuenta la hipótesis de inducción.\\
+		Se observa que las dos únicas expresiones que asocien con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n,n+1\})$, sin cambiar el orden $A_0,A_1,\dots,A_{n-1},A_n,A_{n+1}$, fuera de los considerados en $\mathcal{A}$ conforme la Hipótesis de Inducción son:\\
+		$(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow A_n)\uparrow A_{n+1}$ (*) y:\\
+		$(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow (A_n \uparrow A_{n+1})$ (**)\\
+		Sin embargo, por la Proposición \ref{10.P Asociatividad de flecha arriba}, tenemos que ambas expresiones (*) y (**), son congruentes por la relación $\cong$.
+	\end{itemize}
+\end{proof}
+
+\begin{prop} \label{10.P Asociatividad de flecha abajo}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X \in \{A,B,A\downarrow B\}$ y $Y \in \{B,C, B \downarrow C\}$, entonces:\\
+	$(A \downarrow B)\downarrow C \cong A \downarrow (B\downarrow C) $
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X \in \{A,B,A\downarrow B\}$ y $Y \in \{B,C, B \downarrow C\}$, entonces:\\
+	Existen $m(A \downarrow B)$ y $B \downarrow C$ por la suposición inicial. Asimismo, por el mismo motivo existen $(A \downarrow B)\downarrow C$ y $A \downarrow (B\downarrow C) $\\
+	Por la Proposición \ref{5.P.Propiedades basicas de flecha abajo} incisos b y d, tenemos lo siguiente: \\
+	$(A\downarrow B)uA$, $(A\downarrow B)uB$, $(B\downarrow C)uB$, $(B\downarrow C)uC$,\\
+	$((A\downarrow B)\downarrow C)uC$, $((A\downarrow B)\downarrow C)u(A \downarrow B)$,\\
+	$(A\downarrow (B\downarrow C))uA$, $(A\downarrow (B\downarrow C))u(B \downarrow C)$\\
+	Aplicando varias veces la Proposición \ref{3.P Rel u de orden}.c, tenemos que:\\
+	$((A \downarrow B)\downarrow C)u\{A,B,C\}$ y $(A \downarrow (B\downarrow C))u\{A,B,C\}$ \footnote{Esto significa que las expresiones de ternas con $\downarrow$ están $u$-relacionadas por izquierda con los objetos $A$, $B$ y $C$}\\
+	Por Definición \ref{5.D.Definiciones de flechas}.a, como $(A \downarrow (B\downarrow C))u\{A,B\}$, entonces $(A \downarrow (B\downarrow C))u(A\downarrow B)$\\
+	Además tenemos $(A \downarrow (B\downarrow C))uC$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.a, tenemos:	$ (A \downarrow (B\downarrow C))u((A \downarrow B)\downarrow C)$ (*)\\
+	Por otra parte, por Definición \ref{5.D.Definiciones de flechas}.a, como $((A \downarrow B)\downarrow C)u\{B,C\}$,\\
+	entonces $((A \downarrow B)\downarrow C)u(B\downarrow C)$\\
+	Además tenemos $((A \downarrow B)\downarrow C)uA$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.a, tenemos:	$ ((A \downarrow B)\downarrow C)u(A \downarrow (B\downarrow C))$ (**)\\
+	Aplicando la Proposición \ref{3.P Prop Basicas de u}.d a (*) y (**), tenemos el resultado buscado:\\
+	$(A \downarrow B)\downarrow C \cong A \downarrow (B\downarrow C) $
+\end{proof}
+
+\begin{obs}
+	Observamos que, en la Proposición \ref{10.P Asociatividad de flecha arriba}, es suficiente tomar las condiciones $\exists m(X,Y)$ con $X \in \{A,B,A\downarrow B\}$ y $Y \in \{B,C, B \downarrow C\}$, sin embargo, por la conmutatividad de $\downarrow$, aplicada a la Proposición de referencia, tendremos que: \\
+	$(A \downarrow B)\downarrow C \cong A \downarrow (B\downarrow C) $ no implicaría $(A \downarrow C) \downarrow B \cong A \downarrow (C\downarrow B) $, ya que faltaría la condición $\exists m( A \downarrow C,B)$. Para subsanar este tema, tenemos la siguiente proposición:
+\end{obs}
+
+\begin{prop} \label{10.P Condicion de flecha abajo}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X \in \{A,B,A\downarrow B\}$ y $Y \in \{B,C, B \downarrow C\}$, entonces:\\
+	$\exists m(X,Y)$, donde $X,Y \in \{A,B,C, A\downarrow B, A\downarrow C, B \downarrow C\}$
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X \in \{A,B,A\downarrow B\}$ y $Y \in \{B,C, B \downarrow C\}$, entonces:\\
+	Por la proposición \ref{10.P Asociatividad de flecha abajo} tenemos la congruencia base $(A \downarrow B)\downarrow C \cong A \downarrow (B\downarrow C)$. Llamemos $Z$ a este objeto, que es único en $\mathcal{C}$, salvo congruencia\footnote{Este $Z$ sería $A \downarrow B\downarrow C$, como veremos más adelante}.\\
+	Además, se cumple lo siguiente:
+	\begin{itemize}
+		\item[i)] $Z u A$ por el lado derecho de la congruencia base.
+		\item[ii)] $Z u (B \downarrow C)$ también por el lado derecho de la congruencia base.
+		\item[iii)] $Z u (A \downarrow B)$ por por el lado izquierdo de la congruencia base.
+		\item[vi)] $Z u C$ también por por el lado izquierdo de la congruencia base.
+		\item[v)] $Z u (B \downarrow C) u B$ por el lado derecho de la congruencia base.
+	\end{itemize}
+	De los puntos i) y iv) tenemos que $Z u (A \downarrow C)$ por la definición de $\downarrow$, \ref{5.D.Definiciones de flechas}.a.\\
+	De esta manera tenemos que: $\forall X,Y \in \{ A,B,C,A \downarrow B, B \downarrow C, A \downarrow C \}$\\
+	$\exists Z \in \mathcal{C}$ tal que $ZuX$ y $ZuY$, por tanto $u_*(X,Y)_{\delta(Z)} \ne \emptyset$ y por definición \ref{4.D Definicion M y m}, tenemos que $\exists m(X,Y)$
+\end{proof}
+
+\begin{obs}
+	De acuerdo a la Proposición \ref{10.P Condicion de flecha abajo}, podemos definir conceptos generalizados de $\downarrow$, para un número finito de objetos. Para esto, primero debemos establecer cuál será la condición que este conjunto finito de objetos de $\mathcal{C}$ deberán cumplir. 
+\end{obs}
+
+\begin{defi} \label{10.D Condicion de asociatividad general}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,	con $A_i \in [x_i]$, tomemos los subconjuntos de $\mathcal{C}$ con definición inductiva  \footnote{Entendemos $:=$ como la expresión ``\textit{está definido como}''}:\\
+	$K= \{ A_i: 0 < i < n \} \cup \{B_0 := A_0 \} \cup \{ B_k := B_{k-1} \downarrow A_k: 1 \le k < n \wedge \exists m(B_{k-1}, A_k) \}$\\
+	$L= \{ A_i: 1 < i \le n \} \cup \{C_1 := A_1 \} \cup \{ C_k := A_{k-1} \downarrow A_k: 1 < k \le n \wedge \exists m(A_{k-1}, A_k) \}$
+	llamamos \textit{Condición de Asociatividad General} de $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$ a la siguiente expresión:
+	\begin{verse}
+		Sean $X \in K,Y \in L$ entonces $\exists m(X,Y)$
+	\end{verse} 
+\end{defi}
+
+\begin{description}
+	\item[Obs 10.0.1] Las expresiones inductivas $K,L$ de la definición \ref{10.D Condicion de asociatividad general}, significa que existe $m$ para todos los pares posibles, elegidos de entre los objetos $A_0,A_1,\dots,A_{n-1},A_n$, y de nuevos objetos generados por aplicación de $\downarrow$ entre pares de objetos \textbf{\textit{en ese mismo orden}}, anteriormente construidos.
+	\item[Obs 10.0.2] De manera equivalente a la definición \ref{10.D Condicion de asociatividad general}, también se dice que:\\
+	 $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$ \textit{cumple} la Condición de Asociatividad General, o también que \textit{se cumple} la Condición de Asociatividad General para $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$.
+	\item[Obs 10.0.3] Si se cumple la Condición de Asociatividad General para\\
+	 $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$, entonces $\{ B_k := B_{k-1} \downarrow A_k: 1 \le k < n \} \ne \emptyset$, por la Obs 10.0.1, ya que en todos esos casos, inductivamente, $\exists m(B_{k-1}, A_k)$.
+	 \item[Obs 10.0.4] $K,L \subset \mathcal{C}$, conforme la definición \ref{10.D Condicion de asociatividad general}.
+	 \item[Obs 10.0.5] Se observa que, en todas las expresiones que se indican en la Definición \ref{10.D Condicion de asociatividad general}, específicamente en los conjuntos $K$ y $L$, solamente asocian a dos objetos de $\mathcal{C}$ con $\downarrow$.
+	 \item[Obs 10.0.6] Asimismo, observamos que la Condición de Asociatividad General, permite que se tengan expresiones generales para $\downarrow$, de manera similar a las expresiones de $\uparrow$ en la Proposición \ref{10.P Asociatividad general de flecha arriba}.
+	 \item[Obs 10.0.7] La Condición de Asociatividad General de la definición \ref{10.D Condicion de asociatividad general}, implica que el último objeto que se puede construir como una de las expresiones inductivas para los objetos $A_0,A_1,\dots,A_{n-1},A_n$, conservando el orden es: \\
+	 $(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)$, esto debido a que existe\\
+	 $m(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}), A_n)$.
+\end{description}
+
+\begin{prop} \label{10.P Asociatividad general de flecha abajo}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,	con $A_i \in [x_i]$, de manera que se cumple la Condición de Asociatividad General para $\{ A_i: 0 \le i \le n \}$, entonces, cualquier expresión que asocie con paréntesis los pares de objetos $A_i \in [x_i]$ $(\forall i \in \{0,1,\dots,n\})$, es congruente con:\\
+	$(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)$, sin cambiar el mismo orden, es decir:\\ $A_0,A_1,\dots,A_{n-1},A_n$.
+\end{prop}
+
+\begin{proof}
+	$\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	$A_i \in \mathcal{C}$, con $A_i \in [x_i]$, de manera que se cumple la Condición de Asociatividad General para $\{ A_i: 0 \le i \le n \}$.\\ 
+	Probaremos la Proposición, utilizando inducción sobre $n \in \N$, $n \ge 2$:
+	\begin{itemize}
+		\item[a)] Sea n=2, entonces, por Proposición \ref{10.P Asociatividad de flecha abajo}, se tiene que:\\
+		$A_0 \downarrow (A_1 \downarrow A_2) \cong (A_0 \downarrow A_1) \downarrow A_2$, que es el resultado buscado, pues no existen otras maneras de asociar con paréntesis los pares de objetos $A_i \in \mathcal{C}$, $(\forall i \in \{0,1,2\})$, sin cambiar el orden $A_0,A_1,A_2$.
+		\item[b)] La hipótesis de Inducción que tomamos es que toda $\mathcal{A}$ que sea una\\
+		expresión que asocie con paréntesis los pares de objetos $A_i \in \mathcal{C}$, $(\forall i \in \{0,1,\dots,n\})$, sin cambiar el orden $A_0,A_1,\dots,A_{n-1},A_n$, es tal que:\\
+		$\mathcal{A} \cong (((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)$, cumpliéndose la Condición de Asociatividad General para $\{ A_i: 0 \le i \le n \}$.
+		\item[c)] Lo que debemos probar es que $\mathcal{A} \downarrow A_{n+1}$, con $x_{n+1} \in \Z$ y $A_{n+1} \in [x_{n+1}]$ cumple la proposición, tomando en cuenta la hipótesis de inducción y la Condición de Asociatividad General para $\{ A_i: 0 \le i \le n+1 \}$ \\
+		Se observa que las dos únicas expresiones que asocien con paréntesis los pares de objetos $A_i \in \mathcal{C}$, $(\forall i \in \{0 \le i \le n+1\})$, sin cambiar el orden indicado antes:\\
+		$A_0,A_1,\dots,A_{n-1},A_n,A_{n+1}$, fuera de los considerados en la Hipótesis de Inducción son:
+		\begin{align*}
+			(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)\downarrow A_{n+1} &\qquad (*) \\
+			(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow (A_n \downarrow A_{n+1}) &\qquad (**) \footnote{Se observa que $\exists m(A_n,A_{n+1})$ por la construcción del conjunto $L$.}\\
+		\end{align*}
+		Sin embargo, por la Proposición \ref{10.P Asociatividad de flecha abajo}, tenemos que ambas expresiones (*) y (**), son congruentes por la relación $\cong$, considerando que todas las expresiones binarias \footnote{Entendiéndose \textit{expresión binaria} como un objeto $X \downarrow Y \in \mathcal{C}$} de (*) y (**) cumplen la Condición de Asociatividad General.
+	\end{itemize}
+\end{proof}
+
+\begin{obs}
+	En la Proposición \ref{10.P Asociatividad general de flecha abajo}, observamos que es suficiente tomar las Condiciones  de Asociatividad General de la definición \ref{10.D Condicion de asociatividad general}, es decir: Con $n \in \N$, $n \ge 2$ y $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$, tomando los subconjuntos:\\
+	$K= \{ A_i: 0 < i < n \} \cup \{B_0 := A_0 \} \cup \{ B_k := B_{k-1} \downarrow A_k: 1 \le k < n \wedge \exists m(B_{k-1}, A_k) \}$\\
+	$L= \{ A_i: 1 < i \le n \} \cup \{C_1 := A_1 \} \cup \{ C_k := A_{k-1} \downarrow A_k: 1 < k \le n \wedge \exists m(A_{k-1}, A_k) \}$\\
+	Se cumple que $X \in K,Y \in L$ entonces $\exists m(X,Y)$.\\
+	Sin embargo, debido a la conmutatividad de $\downarrow$, aplicada a la Proposición de referencia, faltarían varias condiciones de existencia para que se pueda aplicar en términos generales esta proposición, por este motivo tenemos el siguiente resultado:
+\end{obs}
+
+\begin{prop} \label{10.P Condicion General de flecha abajo}
+   Sean $n \in \N$, $n \ge 2$ y $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$ que cumple la Condición de Asociatividad General, entonces:\\
+   Tomemos los conjuntos $J \subset \N$ tales que:  $J \ne \emptyset$, $J = \{j_1,\dots,j_{|J|} \}$ \footnote{Donde $|J|$ representa la cantidad de elementos de $J$.} y \\
+   $J \subsetneqq \{ i \in \N: 0 \le i \le n \}$, además tomemos, con base en los conjuntos $J$, los siguientes subconjuntos de $\mathcal{C}$, definidos de manera inductiva:\\
+   $T_J = \{ B_{j_1}:=A_{j_1} \} \bigcup \{ B_{j_k}:=B_{j_{(k-1)}} \downarrow A_{j_k}: 1 < k \le |J| \wedge \exists m(B_{j_{(k-1)}},A_{j_k})  \}$\\
+   Luego definimos:
+   $T = \bigcup_{\emptyset \ne J \subsetneqq \{ i \in \N: 0 \le i \le n \} } T_J$\\
+   Se cumple que, para todo $X,Y \in T$, entonces $\exists m(X,Y)$.
+\end{prop}
+
+\begin{proof}
+	Vamos a proceder a una demostración por inducción sobre el número de objetos del subconjunto elegido de $\mathcal{C}$ \footnote{Nos referimos a $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$}:
+	\begin{itemize}
+		\item[a)] Caso inicial (tres objetos):\\
+		Para la prueba en este caso la base es el conjunto $\{ A_0,A_1,A_2 \}$, que cumplen la Hipótesis del Teorema, es decir, tomemos los conjuntos $J \subset \N$ tales que:\\
+		$J \ne \emptyset$ y $J = \{j_1,\dots,j_{|J|} \} \subsetneqq \{ 0,1,2 \}$ \footnote{Se observa que solo son 6 conjuntos $J$ con estas características, pues son $2³-2$.}, más los siguientes conjuntos definidos de manera inductiva:\\
+		$T_J = \{ B_{j_1}:=A_{j_1} \} \bigcup \{ B_{j_k}:=B_{j_{(k-1)}} \downarrow A_{j_k}: 1 < k \le |J| \wedge \exists m(B_{j_{(k-1)}},A_{j_k})  \}$ \footnote{Igualmente son solo 6 conjuntos $T_J$.}\\
+		Luego definimos:
+		$T = \bigcup_{\emptyset \ne J \subsetneqq \{ 0,1,2 \} } T_J$\\
+		Aquí procederemos exhaustivamente, detallando los conjuntos $J$, $T_J$ y $T$:\\
+		$J \in \left\lbrace \{0\},\{1\},\{2\},\{0,1\},\{0,2\},\{1,2\} \right\rbrace $,\\
+		$ T_J \in \{ \{A_0\},\{A_1\},\{A_2\},\{A_0,A_0 \downarrow A_1\},\{A_0,A_0 \downarrow A_2\},\{A_1,A_1 \downarrow A_2\} \} $\\
+		y $T= \{A_0, A_1, A_2 ,A_0 \downarrow A_1 ,A_0 \downarrow A_2 ,A_1 \downarrow A_2 \}$\\
+		Lo que se desea probar es que para todo $X,Y \in T$, se cumple que $\exists m(X,Y)$.
+		Supongamos que $X,Y \in T$, entonces se cumple la hipótesis de la Proposición \ref{10.P Condicion de flecha abajo}, que es en nuestro caso: ''Se cumple que $\exists m(X,Y)$ con $X \in \{A_0,A_1,A_0\downarrow B_0\}$ y $Y \in \{A_1,A_2, A_1 \downarrow A_2\}$``, entonces, por la misma Proposición \ref{10.P Condicion de flecha abajo} señalada:\\
+		$\exists m(X,Y)$, donde $X,Y \in \{A_0,A_1,A_2, A_0\downarrow A_1, A_0\downarrow A_2, A_1 \downarrow A_2\} = T$, que es lo que queríamos demostrar.
+		
+		\item[b)] Hipótesis de Inducción\\
+		Sean $m \in \N$ con $m > 2$, suponemos cierto que, para todo $n \in \N, n < m$, $n \ge 2$ y $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$ que cumple la Condición de Asociatividad General, entonces:\\
+		Tomemos los conjuntos $J \subset \N$ tales que:  $J \ne \emptyset$, $J = \{j_1,\dots,j_{|J|} \}$ y \\
+		$J \subsetneqq \{ i \in \N: 0 \le i \le n \}$, además tomemos, con base en los conjuntos $J$, los siguientes subconjuntos de $\mathcal{C}$, definidos de manera inductiva:\\
+		$T_J = \{ B_{j_1}:=A_{j_1} \} \bigcup \{ B_{j_k}:=B_{j_{(k-1)}} \downarrow A_{j_k}: 1 < k \le |J| \wedge \exists m(B_{j_{(k-1)}},A_{j_k})  \}$\\
+		Luego definimos:
+		$T = \bigcup_{\emptyset \ne J \subsetneqq \{ i \in \N: 0 \le i \le n \} } T_J$\\
+		Se cumple que, para todo $X,Y \in T$, entonces $\exists m(X,Y)$.
+		
+		\item[c)] Caso general:\\
+		Considerando cierta la hipótesis de inducción, tomamos $m \in \N$ con $m \ge 2$, $\{ A_i: 0 \le i \le m\} \subset \mathcal{C}$ que cumple la Condición de Asociatividad General, entonces:\\
+		Tomemos los conjuntos $J \subset \N$ tales que:  $J \ne \emptyset$, $J = \{j_1,\dots,j_{|J|} \}$ y \\
+		$J \subsetneqq \{ i \in \N: 0 \le i \le m \}$, además tomemos, con base en los conjuntos $J$, los siguientes subconjuntos de $\mathcal{C}$, definidos de manera inductiva:\\
+		$T_J = \{ B_{j_1}:=A_{j_1} \} \bigcup \{ B_{j_k}:=B_{j_{(k-1)}} \downarrow A_{j_k}: 1 < k \le |J| \wedge \exists m(B_{j_{(k-1)}},A_{j_k})  \}$\\
+		Luego definimos:
+		$T = \bigcup_{\emptyset \ne J \subsetneqq \{ i \in \N: 0 \le i \le m \} } T_J$\\
+		Sean $X,Y \in T$, entonces debemos probar que $\exists m(X,Y)$.\\
+		Los subconjuntos $J \subsetneqq \{ i \in \N: 0 \le i \le m \}$ cumplirán $J \ne \emptyset$ \footnote{Y por tanto $|J| \ne 0$ y $|J| < m+1$}, por tanto vamos a separar $T$ de la siguiente manera:\\
+		$T = (\bigcup_{|J| < m} T_J)\: \uplus \: (\bigcup_{|J| = m} T_J)$  \footnote{Notándose claramente que $(\bigcup_{|J| < m} T_J) \cap (\bigcup_{|J| = m} T_J) = \emptyset$}\\
+		De aquí tenemos los siguientes sub casos:
+		\begin{itemize}
+			\item[c1)] Si $X,Y \in \bigcup_{|J| < m} T_J$, entonces $\exists m(X,Y)$ por la Hipótesis de Inducción.
+			\item[c2)] Si ($X \in \bigcup_{|J| = m} T_J$ y $Y \in \bigcup_{|J| \le m} T_J$) o ($Y \in \bigcup_{|J| = m} T_J$ y $X \in \bigcup_{|J| \le m} T_J$), consideramos ambos el mismo caso, ya que $m(X,Y)=m(Y,X)$ por definición. Así, no se pierde generalidad si se supone solamente el caso en que $X \in \bigcup_{|J| = m} T_J$ y $Y \in \bigcup_{|J| \le m} T_J$.\\
+			De aquí tenemos que: $\exists J = \{j_1,\dots,j_{|J|} \} \subsetneqq \{ i \in \N: 0 \le i \le m \}$ con $|J|=m$ y $J \ne \emptyset$ tal que $X \in T_J$.\\
+			Y que $\exists I = \{i_1,\dots,i_{|I|} \} \subsetneqq \{ i \in \N: 0 \le i \le m \}$ con $|I| \le m$, y $I \ne \emptyset$ tal que $Y \in T_I$.\\
+			Tomando en cuenta la definición de $J$, $\exists l \in \{ 1,\dots,m \}$ tal que $j_l = l-1$ y $j_{l+1} \ne l$, pero $j_{l+1} = l+1$, de donde $A_{j_l}=A_{l-1}$ y $A_{j_{l+1}}=A_{l+1}$. Además solo hay un $l$ con esas características, ya que $m \ge 2$ y $|J|=m$, se cumple que: $|\{ 0,1,\dots,m \}|=m+1=|J|+1$.\\
+			Ahora, veamos los conjuntos $T_J$ para $X,Y$:
+			\begin{align*}
+				X \in T_J &= \{ B_{j_1}:=A_{j_1} \} \bigcup \{ B_{j_k}:=B_{j_{(k-1)}} \downarrow A_{j_k}: 1 < k \le m \wedge \exists m(B_{j_{(k-1)}},A_{j_k})  \}\\
+				Y \in T_I &= \{ C_{i_1}:=A_{i_1} \} \bigcup \{ C_{i_k}:=C_{i_{(k-1)}} \downarrow A_{i_k}: 1 < k \le |I| \wedge \exists m(B_{i_{(k-1)}},A_{i_k})  \}
+			\end{align*}
+			Si tenemos que $X = B_{j_{(k-1)}} \downarrow A_{j_k}$ con $1 < k < m$ puede considerarse dentro del sub caso c1) anterior.\\
+			Luego, por la existencia de $l \in \{ 1,\dots,m \}$ y las consideraciones previas, tenemos que:
+			\begin{align*}
+				X &\cong B_{j_{(m-1)}} \downarrow A_{j_{m}}\\
+				& \cong ( \dots (( B_{j_{(l-1)}} \downarrow A_{j_l}) \downarrow A_{j_{l+1}}) \downarrow \dots )\downarrow A_{j_{m}}\\
+				& \cong ( \dots ((( \dots (( A_{j_1} \downarrow A_{j_2}) \downarrow A_{j_3})\downarrow \dots )\downarrow A_{j_l}) \downarrow A_{j_{l+1}}) \downarrow \dots )\downarrow A_{j_{m}}\\
+				&\cong ( \dots ( ( ( \dots ( ( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_{l-1}) \downarrow A_{l+1}) \downarrow \dots )\downarrow A_m
+			\end{align*}
+			Donde se puede ver que solo hay un objeto $A_l$ que no es uno de los objetos que aparece en $X$.\\
+			Sigamos con algunos resultados previos:\\
+			R1.- Probemos que: $X \downarrow A_l \cong ( \dots (( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_m$.\\
+			Que se puede observar en la siguiente secuencia de pasos, que se derivan de varias de las propiedades de $\cong$ y $\downarrow$, que fueron probadas previamente:
+			\begin{align*}
+				X \downarrow A_l &\cong (( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow A_{l+1}) \downarrow \dots )\downarrow A_{m}) \downarrow A_l\\
+				&\cong ( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow A_{l+1}) \downarrow \dots )\downarrow (A_{m} \downarrow A_l)\\
+				&\cong ( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow A_{l+1}) \downarrow \dots )\downarrow (A_l \downarrow A_m)\\
+				&\cong (( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow A_{l+1}) \downarrow \dots )\downarrow A_l) \downarrow A_m\\
+				&\dots \text{ en \textit{m-l-1 }etapas similares llegamos a:}\\
+				&\cong ( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow A_{l+1}) \downarrow A_l)  \downarrow\dots ) \downarrow A_m\\
+				&\cong ( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow (A_{l+1} \downarrow A_l)  \downarrow\dots ) \downarrow A_m\\
+				&\cong ( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow (A_l \downarrow A_{l+1})  \downarrow\dots ) \downarrow A_m\\
+				&\cong ( \dots (( B_{j_{(l-1)}} \downarrow A_{l-1}) \downarrow A_l) \downarrow A_{l+1})  \downarrow\dots ) \downarrow A_m\\
+				&\cong ( \dots (( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_m
+			\end{align*}
+			
+			R2.- Probemos que: Si $p \ne l$ con $p \in J$, entonces $X \downarrow A_p \cong X$.\\
+			Que se puede observar en la siguiente secuencia de pasos, que se derivan de varias de las propiedades de $\cong$ y $\downarrow$, que fueron probadas previamente:
+			\begin{align*}
+			X \downarrow A_p &\cong (( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow A_{m}) \downarrow A_p\\
+			&\cong ( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow (A_{m} \downarrow A_p)\\
+			&\cong ( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow (A_i \downarrow A_m)\\
+			&\cong (( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow A_p) \downarrow A_m\\
+			&\dots \text{ en \textit{m-p-1 }etapas similares llegamos a:}\\
+			&\cong ( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow A_p)  \downarrow\dots ) \downarrow A_m\\
+			&\cong ( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow (A_{p} \downarrow A_p)  \downarrow\dots ) \downarrow A_m\\
+			&\cong ( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_p)  \downarrow\dots ) \downarrow A_m\\
+			&\cong X
+			\end{align*}
+			
+			R3.- Probemos que: Si $p,q \ne l$ con $p,q \in J$, entonces $X \downarrow (A_p \downarrow A_q) \cong X$.\\
+			Que se puede observar en la siguiente secuencia de pasos, que se derivan de varias de las propiedades de $\cong$ y $\downarrow$, que fueron probadas previamente:
+			\begin{align*}
+			X \downarrow (A_p \downarrow A_q) &\cong (( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow A_{m}) \downarrow (A_p \downarrow A_q)\\
+			&\cong ((( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow A_{m}) \downarrow A_p) \downarrow A_q\\
+			&\cong X \downarrow A_q\\
+			&\cong X
+			\end{align*}
+			En los dos últimos pasos se ha aplicado el resultado R2.
+
+			R4.- Probemos que: Si $p \ne l$ con $p \in J$, entonces\\
+			$X \downarrow (A_p \downarrow A_l) \cong ( \dots (( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_m$.\\
+			Que se puede observar en la siguiente secuencia de pasos, que se derivan de varias de las propiedades de $\cong$ y $\downarrow$, que fueron probadas previamente:
+			\begin{align*}
+				X \downarrow (A_p \downarrow A_l) &\cong (( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow A_{m}) \downarrow (A_p \downarrow A_l)\\
+				&\cong ((( \dots (( B_{j_{(p-1)}} \downarrow A_{p-1}) \downarrow A_{p}) \downarrow \dots )\downarrow A_{m}) \downarrow A_p) \downarrow A_l\\
+				&\cong X \downarrow A_l\\
+				&\cong ( \dots (( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_m
+			\end{align*}
+			En los dos últimos pasos se han aplicado el resultado R2 y el resultado R1.\\
+			Con estos cuatro resultados R1 al R4, podemos generalizar el siguiente resultado para cualquier $Y \in T_I$:
+			\begin{center}
+					$(X \downarrow Y \cong X)$ ó $(X \downarrow Y \cong (( \dots (( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_m) )$				
+			\end{center}
+			Pasemos a la prueba:\\
+			Tenemos que $l \in I$ ó $l \notin I$:\\
+			Si $l \in I = \{ i_1,\dots,i_{|I|} \}$, entonces $\exists p \in \{1,\dots,|I| \}$ tal que $l=i_p$, además\\
+			$Y \cong C_{i_{(|I|-1)}} \downarrow A_{i_{|I|}}$ y conforme propiedades anteriores tenemos:
+			\begin{align}
+			X \downarrow Y &\cong X \downarrow (( \dots (( C_{i_{(p-1)}} \downarrow A_{i_{p}}) \downarrow A_{i_{p+1}}) \downarrow \dots ) \downarrow A_{|I|})\\
+			&\cong X \downarrow (A_{|I|} \downarrow (( \dots (( C_{i_{(p-1)}} \downarrow A_{i_{p}}) \downarrow A_{i_{p+1}}) \downarrow \dots ) \downarrow A_{|I|-1}))\\
+			&\cong (X \downarrow A_{|I|}) \downarrow (( \dots (( C_{i_{(p-1)}} \downarrow A_{i_{p}}) \downarrow A_{i_{p+1}}) \downarrow \dots ) \downarrow  A_{|I|-1})\\
+			&\cong X \downarrow (( \dots (( C_{i_{(p-1)}} \downarrow A_{i_{p}}) \downarrow A_{i_{p+1}}) \downarrow \dots ) \downarrow A_{|I|-1})\\
+			&\dots\\
+			&\cong X \downarrow (( C_{i_{(p-1)}} \downarrow A_{i_{p}}) \downarrow A_{i_{p+1}})\\
+			&\cong X \downarrow (A_{i_{p+1}} \downarrow ( C_{i_{(p-1)}} \downarrow A_{i_{p}}) )\\
+			&\cong (X \downarrow A_{i_{p+1}}) \downarrow ( C_{i_{(p-1)}} \downarrow A_{i_{p}})\\
+			&\cong X \downarrow ( C_{i_{(p-1)}} \downarrow A_{i_{p}})\\
+			&\cong X \downarrow ( A_{i_{p}} \downarrow C_{i_{(p-1)}})\\
+			&\cong (X \downarrow  A_{l}) \downarrow C_{i_{(p-1)}}
+			\end{align}
+			
+			\begin{align}
+			&\cong (A_{l} \downarrow  X) \downarrow C_{i_{(p-1)}}\\
+			&\cong A_{l} \downarrow  (X \downarrow C_{i_{(p-1)}})\\
+			&\cong A_l \downarrow (X \downarrow (( \dots (( A_{i_1} \downarrow A_{i_2}) \downarrow A_{i_3})\downarrow \dots )\downarrow A_{i_{(p-1)}}))\\
+			&\cong A_l \downarrow (X \downarrow (A_{i_{(p-1)}} \downarrow ( \dots (( A_{i_1} \downarrow A_{i_2}) \downarrow A_{i_3})\downarrow \dots )\downarrow A_{i_{(p-2)}}))\\
+			&\cong A_l \downarrow ((X \downarrow A_{i_{(p-1)}}) \downarrow (( \dots (( A_{i_1} \downarrow A_{i_2}) \downarrow A_{i_3})\downarrow \dots )\downarrow A_{i_{(p-2)}}))\\
+			&\cong A_l \downarrow (X \downarrow (( \dots (( A_{i_1} \downarrow A_{i_2}) \downarrow A_{i_3})\downarrow \dots )\downarrow A_{i_{(p-2)}}))\\
+			&\dots \\
+			&\cong A_l \downarrow (X \downarrow ( A_{i_1} \downarrow A_{i_2}))\\
+			&\cong A_l \downarrow X\\
+			&\cong X \downarrow A_l\\
+			&\cong ( \dots (( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_m
+			\end{align}
+			Con las siguientes observaciones:\\
+			- En los pasos (1) y (14) se considera la definición de $T_I$.\\
+			- En los pasos (4), (8) y (16) se usa el resultado R2.\\
+			- En el paso (5) se consideran $i_{|I|}-i_{p}-1$ etapas similares a los pasos previos.\\
+			- En el paso (11) se usa la definición de $i_p$.\\
+			- En el paso (18) se consideran $i_{p-2}-i_{2}-1$ etapas similares a los pasos previos.\\
+			- En el paso (20) se usa el resultado R3.\\
+			- En el paso (22) se usa el resultado R1.
+					
+			Si $l \notin I$ entonces $Y \cong C_{i_{(|I|-1)}} \downarrow A_{i_{|I|}}$ y conforme propiedades anteriores tenemos:
+			\begin{align*}
+			X \downarrow Y &\cong X \downarrow (C_{i_{(|I|-1)}} \downarrow A_{i_{|I|}})\\
+			&\cong X \downarrow (A_{i_{|I|}} \downarrow C_{i_{(|I|-1)}})\\
+			&\cong (X \downarrow A_{i_{|I|}}) \downarrow C_{i_{(|I|-1)}}\\
+			&\cong X \downarrow C_{i_{(|I|-1)}}\\
+			&\dots \text{ en un número finito de etapas similares llegamos a:}\\
+			&\cong X \downarrow A_{i_1}\\
+			&\cong X
+			\end{align*}
+			Finalmente, tenemos el resultado deseado:
+			\begin{center}
+				$(X \downarrow Y \cong X)$ ó $(X \downarrow Y \cong (( \dots (( A_0 \downarrow A_1) \downarrow A_2)\downarrow \dots )\downarrow A_m) )$				
+			\end{center}
+		\end{itemize}
+	Por tanto, $\exists m(X,Y)$ para los casos considerados c1 y c2.
+	\end{itemize}
+Por inducción se termina la prueba deseada.
+\end{proof}
+
+
+\addcontentsline{toc}{subsection}{Observaciones y comentarios}
+\subsection*{Observaciones y comentarios:}
+
+\begin{description}
+	\item[Obs 10.1] De acuerdo a la Proposición \ref{10.P Asociatividad de flecha arriba} y por la Proposición \ref{5.P.Congruencia implica congruencia de flechas}.a,se puede observar que $M((A\uparrow B),C) = M(A,(B \uparrow C))$
+	
+	\item[Obs 10.2] En la Proposición \ref{10.P Asociatividad general de flecha arriba} se tomaron en cuenta expresiones que no cambien el mismo orden de $A_0,A_1,\dots,A_{n-1},A_n$, sin embargo, por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.d, vemos que el orden también podría cambiar, sin que se altere el resultado de la Proposición \ref{10.P Asociatividad general de flecha arriba}.
+	
+	\item[Obs 10.3] De acuerdo a la Proposición \ref{10.P Asociatividad de flecha abajo} y la Proposición \ref{5.P.Congruencia implica congruencia de flechas}.b, se puede observar que $m((A\downarrow B),C) = m(A,(B \downarrow C))$
+	
+	\item[Obs 10.4] En la Proposición \ref{10.P Asociatividad general de flecha abajo} se tomaron en cuenta expresiones que no cambien el mismo orden de $A_0,A_1,\dots,A_{n-1},A_n$, sin embargo, por las Proposiciones \ref{5.P.Propiedades basicas de flecha abajo}.d y \ref{10.P Condicion General de flecha abajo}, vemos que el orden también podría cambiar, sin que se altere el resultado de la Proposición \ref{10.P Asociatividad general de flecha abajo}.
+	\end{description}
+
+\addcontentsline{toc}{subsection}{Definiciones generalizadas}
+\subsection*{Definiciones generalizadas:}
+
+Las observaciones anteriores, llevan naturalmente a las siguientes definiciones:
+
+\begin{defi} \label{10.D M y m para n-objetos}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$:
+	\begin{itemize}
+		\item[a)] $M(A_0,A_1,\dots,A_{n-1},A_n) := M(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}), A_n)$ \footnote{Tomando en cuenta la Obs 4.6.}
+		\item[b)] Si además $\{ A_0,A_1,\dots, A_{n-1} \}$ cumple la Condición de Asociatividad General:\\
+		$m(A_0,A_1,\dots,A_{n-1},A_n) := m(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}), A_n)$ \footnote{También tomando en cuenta la Obs 4.6.}.
+	\end{itemize}
+\end{defi}
+
+\begin{defi} \label{10.D Flechas para n-objetos}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$:
+		\begin{align*}
+			\underline{\uparrow}_{\:i \in \{0,1,\dots,n\}} A_i &= (A_0 \uparrow A_1 \uparrow A_2 \dots \uparrow A_{n-1} \uparrow A_n)\\
+			& := (((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1})\uparrow A_n)
+		\end{align*}
+		Si además $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General:
+		\begin{align*}
+		\underline{\downarrow}_{\:i \in \{0,1,\dots,n\}} A_i &= (A_0 \downarrow A_1 \downarrow A_2 \dots \downarrow A_{n-1} \downarrow A_n)\\
+		& := (((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1})\downarrow A_n)
+		\end{align*}
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Observaciones adicionales}
+\subsection*{Observaciones Adicionales:}
+
+Si $I_n = \{0,1,\dots,n\}$, tal que $n \ge 1$\footnote{El caso $n=1$ se cumple trivialmente por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b.} observamos adicionalmente que:
+
+\begin{description}
+	\item[Obs 10.5] Por las definiciones \ref{10.D M y m para n-objetos}.a y \ref{10.D Flechas para n-objetos}.a, además de la Proposición \ref{10.P Asociatividad general de flecha arriba} que se cumple para cualquier expresión que asocie con paréntesis los pares que resultan como combinación por $\uparrow$ de los objetos $A_i \in \mathcal{C}$, tenemos que:
+	\begin{align*}
+		M(A_0,A_1,\dots,A_{n-1},A_n) &= M(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}), A_n)\\
+		&= M(A_0 \uparrow A_1 \uparrow A_2 \dots \uparrow A_{n-1}, A_n)\\
+		&= M(\underline{\uparrow}_{\:i \in I_{n-1}} A_i,A_n)
+	\end{align*}
+	
+	\item[Obs 10.6] Por las definiciones \ref{10.D M y m para n-objetos}.b y \ref{10.D Flechas para n-objetos}.b, además de la Proposición \ref{10.P Asociatividad general de flecha abajo} que se cumple para cualquier expresión que asocie con paréntesis los pares que resultan como combinación por $\downarrow$ de los objetos $A_i \in \mathcal{C}$, tenemos que: \\
+	Si $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General:
+	\begin{align*}
+		m(A_0,A_1,\dots,A_{n-1},A_n) &= m(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}), A_n)\\
+		&= m(A_0 \downarrow A_1 \downarrow A_2 \dots \downarrow A_{n-1}, A_n)\\
+		&= m(\underline{\downarrow}_{\:i \in I_{n-1}} A_i,A_n)
+	\end{align*}
+	
+	\item[Obs 10.7] Por la Obs 10.5, tenemos que\\
+	$\underline{\uparrow}_{\:i \in I_n} A_i = (A_0 \uparrow A_1 \uparrow A_2 \dots \uparrow A_{n-1} \uparrow A_n) \in [M(A_0,A_1,\dots,A_{n-1},A_n)]$
+	
+	\item[Obs 10.8] Si $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General, por la Obs 10.6, tenemos que:\\
+	$\underline{\downarrow}_{\:i \in I_n} A_i = (A_0 \downarrow A_1 \downarrow A_2 \dots \downarrow A_{n-1} \downarrow A_n) \in [m(A_0,A_1,\dots,A_{n-1},A_n)]$
+
+	\item[Obs 10.9] La definición \ref{10.D Flechas para n-objetos}.a puede establecerse de manera inductiva equivalente, conforme lo siguiente:
+		\begin{align*}
+			\underline{\uparrow}_{\:i \in I_n} A_i &= A_0 &\text{ Si } n=0\\
+			\underline{\uparrow}_{\:i \in I_n} A_i &= \underline{\uparrow}_{\:i \in I_{n-1}} A_i \uparrow A_n &\text{ Si }n > 0 
+		\end{align*}
+
+	\item[Obs 10.10] Si $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General, la definición \ref{10.D Flechas para n-objetos}.b puede establecerse de manera inductiva equivalente, conforme lo siguiente:
+		\begin{align*}
+			\underline{\downarrow}_{\:i \in I_n} A_i &= A_0 &\text{ Si } n=0\\
+			\underline{\downarrow}_{\:i \in I_n} A_i &= \underline{\downarrow}_{\:i \in I_{n-1}} A_i \downarrow A_n &\text{ Si }n > 0 
+\end{align*}
+
+\end{description}
+
+\addcontentsline{toc}{subsection}{Órbitas generalizadas}
+\subsection*{Órbitas Generalizadas:}
+
+\begin{prop} \label{10.P u* para flechas generalizadas}
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$ se cumple:
+	\begin{itemize}
+		\item[a)] $u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z=\bigcap_{i \in I_n} u^*(A_i)_z$
+		\item[b)] 	Si además $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General\\
+		entonces: $u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_w=\bigcap_{i \in I_n} u_*(A_i)_w$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$\\
+	Procederemos por inducción sobre n:
+	\begin{itemize}
+		\item[a)] El caso $n=1$ se ha contemplado ya en la Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.a\\
+		Supongamos $u^*(\underline{\uparrow}_{\:i \in I_{n-1}} A_i)_z=\bigcap_{i \in I_{n-1}} u^*(A_i)_z$ como hipótesis de inducción\\
+		Llamemos $\mathcal{A}=\underline{\uparrow}_{\:i \in I_{n-1}} A_i$, entonces $\mathcal{A} \uparrow A_n \cong \underline{\uparrow}_{\:i \in I_n} A_i$, por Definición \ref{10.D Flechas para n-objetos}\\
+		Así tenemos:
+		\begin{align*}
+		u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z&= u^*(\underline{\uparrow}_{\:i \in I_{n-1}} A_i \uparrow A_n)_z &\text{por Proposición \ref{9.P.Cong ssi existe u*arriba iguales}}\\
+		&=u^*(\mathcal{A} \uparrow A_n)_z &\text{por definición de }\mathcal{A}\\
+		&=u^*(\mathcal{A})_z \cap u^*(A_n)_z &\text{por Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.b}\\
+		&=u^*(\underline{\uparrow}_{\:i \in I_{n-1}} A_i)_z \cap u^*(A_n)_z &\text{por Definición de }\mathcal{A}\\
+		&=\bigcap_{i \in I_{n-1}} u^*(A_i)_z \cap u^*(A_n)_z &\text{por Hipótesis de Inducción}\\
+		&=\bigcap_{i \in I_n} u^*(A_i)_z
+		\end{align*} 
+		\item[b)] Si además $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General:\\
+		El caso $n=1$ se ha contemplado ya en la Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.b\\
+		Supongamos $u_*(\underline{\downarrow}_{\:i \in I_{n-1}} A_i)_z=\bigcap_{i \in I_{n-1}} u_*(A_i)_z$ como hipótesis de inducción\\
+		Llamemos $\mathcal{A}=\underline{\downarrow}_{\:i \in I_{n-1}} A_i$, entonces $\mathcal{A} \downarrow A_n \cong \underline{\downarrow}_{\:i \in I_n} A_i$, por Definición \ref{10.D Flechas para n-objetos}\\
+		Así tenemos:
+		\begin{align*}
+		u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_z&= u_*(\underline{\downarrow}_{\:i \in I_{n-1}} A_i \downarrow A_n)_z &\text{por Proposición \ref{9.P.Cong ssi existe u*abajo iguales}}\\
+		&=u_*(\mathcal{A} \downarrow A_n)_z &\text{por definición de }\mathcal{A}\\
+		&=u_*(\mathcal{A})_z \cap u_*(A_n)_z &\text{por Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.a}\\
+		&=u_*(\underline{\downarrow}_{\:i \in I_{n-1}} A_i)_z \cap u_*(A_n)_z &\text{por Definición de }\mathcal{A}\\
+		&=\bigcap_{i \in I_{n-1}} u_*(A_i)_z \cap u_*(A_n)_z &\text{por Hipótesis de Inducción}\\
+		&=\bigcap_{i \in I_n} u_*(A_i)_z
+		\end{align*} 
+	\end{itemize}
+\end{proof}
+
+\begin{defi} \label{10.D Orbitas generalizadas}
+	Naturalmente, de manera similar a la Definición \ref{3.D Orbitas}, tenemos las órbitas para las definiciones Generalizadas de flechas $\underline{\uparrow}$ y $\underline{\downarrow}$:\\
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$:
+	\begin{itemize}
+		\item[a)] Llamamos a $u^*(\underline{\uparrow}_{\:i \in I_n} A_i)=\bigcup_{z \in \Z} u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z $ la \textit{Órbita generalizada superior del conjunto }$\{A_i: i\in I_n\}$.
+		\item[b)] 	Si además $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General:\\
+		Llamamos a $u_*(\underline{\downarrow}_{\:i \in I_n} A_i)=\bigcup_{z \in \Z} u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_z $ la \textit{Órbita generalizada inferior del conjunto }$\{A_i: i\in I_n\}$
+	\end{itemize}
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Teorema de Incidencia}
+\subsection*{Teorema de Incidencia:}
+
+Sea, en general para cualquier $n \in  \N$, $I_n=\{0,1,2,3,\dots,n-1,n\} \subset \N$ y además $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$. \\
+
+En toda esta sección consideraremos que  $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General.\\
+
+Además debemos considerar en toda esta sección que:
+\begin{quote}
+	Se cumple que $\exists m(X,Y)$, para cualquier 
+	\begin{align*}
+	X,Y \in \{A_i: 0 < i \le n \} \cup \{B_0 := A_0 \} \cup \{ B_{i+1} := B_i\uparrow A_{i+1}: 0 \le i < n \}
+	\end{align*}
+\end{quote}
+
+\begin{obs}
+	En particular, conforme lo indicado antes, vemos que para cualquier $n \in \N$, con $n \ge 1$:
+	\begin{align*}
+		\exists m(\underline{\downarrow}_{\:i \in I_{n-1}} A_i,A_n)\\
+		\exists m(\underline{\uparrow}_{\:i \in I_{n-1}} A_i,A_n)
+	\end{align*}
+\end{obs}
+
+\begin{prop} \label{10.P.M de flecha arriba generalizada}
+	Con las condiciones indicadas previamente en esta sección, se cumple lo siguiente:
+	\[M(\underline{\uparrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{prop}
+
+\begin{proof}
+	Por las definiciones \ref{4.D Definicion M y m} y \ref{10.D Flechas para n-objetos}.a, además de la proposición \ref{4.P Ecuaciones fundamentales con M y m}.b \footnote{Además considerando la observación de $\exists m(X,Y)$ al inicio de esta sección.}, procedamos por inducción, conforme lo siguiente:
+	\begin{itemize}
+		\item[a)] Caso $n=1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, tenemos que:
+		\begin{align*}
+			M(A_0,A_1) & = x_0 + x_1 - m(A_0,A_1)\\
+			&= x_1 + \sum_{i \in I_0}(x_i-m(A_i,A_{i+1}))\\
+			&= x_1 + \sum_{i \in I_0}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+			M(\underline{\uparrow}_{\:j \in I_0}A_j,A_1) & = x_1 + \sum_{i \in I_0}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		 
+		\item[b)] Caso $n=2$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b, la Obs 5.6 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además del caso $n=1$ tenemos que:
+		\begin{align*}
+		M(A_0 \uparrow A_1, A_2) & = \delta(A_0 \uparrow A_1) + x_2 - m(A_0 \uparrow A_1, A_2)\\
+		&= x_2 + M(A_0,A_1) - m(A_0 \uparrow A_1, A_2)\\
+		&= x_2 + x_0 + - m(A_0,A_1) + x_1 - m(A_0 \uparrow A_1, A_2)\\
+		&= x_2 + \sum_{i \in I_1}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		M(\underline{\uparrow}_{\:i \in I_1}A_i,A_2) & = x_2 + \sum_{i \in I_1}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		
+		\item[c)] Caso $n=k$ (Hipótesis de inducción), para la demostración por inducción, tomamos lo siguiente como la hipótesis:
+		\[ M(\underline{\uparrow}_{\:i \in I_{k-1}}A_i,A_k)  = x_k + \sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1})) \] 
+		
+		\item[d)] Caso $n=k+1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b, la Obs 10.7 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además de la hipótesis de inducción tenemos que:
+		\begin{align*}
+		M(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1}) & = \delta(\underline{\uparrow}_{\:i \in I_k}A_i) + x_{k+1} - m(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + M(\underline{\uparrow}_{\:i \in I_{k-1}}A_i,A_k) - m(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + x_k - m(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1}) + \sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		&= x_{k+1} + \sum_{i \in I_k}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+	\end{itemize}
+	En consecuencia, por inducción, tenemos que $\forall n \in \N$:  
+	\[M(\underline{\uparrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{proof}
+
+\begin{prop} \label{10.P.m de flecha abajo generalizada}
+	Con las condiciones indicadas previamente en esta sección, se cumple lo siguiente:
+	\[m(\underline{\downarrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{prop}
+
+\begin{proof}
+	Por las definiciones \ref{4.D Definicion M y m} y \ref{10.D Flechas para n-objetos}.b, además de la proposición \ref{4.P Ecuaciones fundamentales con M y m}.a \footnote{Además considerando la observación de $\exists m(X,Y)$ al inicio de esta sección y despejando $m$ en la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.a.}, procedamos por inducción, conforme lo siguiente:
+	\begin{itemize}
+		\item[a)] Caso $n=1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b (despejando $m$) y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, tenemos que:
+		\begin{align*}
+		m(A_0,A_1) & = x_0 + x_1 - M(A_0,A_1)\\
+		&= x_1 + \sum_{i \in I_0}(x_i-M(A_i,A_{i+1}))\\
+		&= x_1 + \sum_{i \in I_0}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		m(\underline{\downarrow}_{\:j \in I_0}A_j,A_1) & = x_1 + \sum_{i \in I_0}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		
+		\item[b)] Caso $n=2$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b (despejando $m$), la Obs 5.7 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además del caso $n=1$ tenemos que:
+		\begin{align*}
+		m(A_0 \downarrow A_1, A_2) & = \delta(A_0 \downarrow A_1) + x_2 - m(A_0 \downarrow A_1, A_2)\\
+		&= x_2 + m(A_0,A_1) - M(A_0 \downarrow A_1, A_2)\\
+		&= x_2 + x_0 + - M(A_0,A_1) + x_1 - M(A_0 \downarrow A_1, A_2)\\
+		&= x_2 + \sum_{i \in I_1}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		m(\underline{\downarrow}_{\:i \in I_1}A_i,A_2) & = x_2 + \sum_{i \in I_1}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		
+		\item[c)] Caso $n=k$ (Hipótesis de inducción), para la demostración por inducción, tomamos lo siguiente como la hipótesis:
+		\[ m(\underline{\downarrow}_{\:i \in I_{k-1}}A_i,A_k)  = x_k + \sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1})) \] 
+		
+		\item[d)] Caso $n=k+1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b (despejando $m$), la Obs 10.8 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además de la hipótesis de inducción tenemos que:
+		\begin{align*}
+		m(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1}) & = \delta(\underline{\downarrow}_{\:i \in I_k}A_i) + x_{k+1} - M(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + m(\underline{\downarrow}_{\:i \in I_{k-1}}A_i,A_k) - M(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + x_k - M(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1}) + \sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		&= x_{k+1} + \sum_{i \in I_k}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+	\end{itemize}
+	En consecuencia, por inducción, tenemos que $\forall n \in \N$:  
+	\[m(\underline{\downarrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{proof}
+
+\begin{defi} \label{10.D.M y m de conjuntos finitos}
+	Conforme la Definición \ref{10.D M y m para n-objetos}, con $n \in \N$ y $n \ge 1$, denotamos:
+	\begin{itemize}
+		\item[a)] $M(A_i: i \in I_n) = M(A_0,A_1,\dots,A_{n-1},A_n)$
+		\item[b)] $m(A_i: i \in I_n) = m(A_0,A_1,\dots,A_{n-1},A_n)$
+	\end{itemize}
+\end{defi}
+
+Generalizando la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b, con las definiciones \ref{10.D M y m para n-objetos} y \ref{10.D Flechas para n-objetos}, tenemos lo siguiente:
+
+\begin{prop} [Teorema de Incidencia]\label{10.T Teorema de Incidencia}
+
+	Para cualquier $n \in  \N$ sea $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$. \\
+	Si $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General y $\exists m(X,Y)$ para cualquier par $X,Y \in \{A_i: 0 < i \le n \} \cup \{B_0 := A_0 \} \cup \{ B_{i+1} := B_i\uparrow A_{i+1}: 0 \le i < n \}$\\
+	
+	Entonces para todo $k \in \N$ con $k \ge 1$, se cumple que:
+	\[M(A_i: i \in I_k) - m(A_i: i \in I_k) = \sum_{i \in I_{k-1}}(M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}) - m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})) \]
+
+\end{prop}
+
+\begin{proof}
+	Sean $n \in  \N$ con $I_n=\{0,1,2,3,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$.\\
+	Si $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General y $\exists m(X,Y)$ para cualquier par $X,Y \in \{A_i: 0 < i \le n \} \cup \{B_0 := A_0 \} \cup \{ B_{i+1} := B_i\uparrow A_{i+1}: 0 \le i < n \}$\\
+	
+	Entonces para todo $k \in \N$ con $k \ge 1$, por las Proposiciones \ref{10.P.M de flecha arriba generalizada} y \ref{10.P.m de flecha abajo generalizada}, tenemos que:
+	\begin{align}
+		M(\underline{\uparrow}_{\:i \in I_{k-1}}A_i,A_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\\
+		m(\underline{\downarrow}_{\:i \in I_{k-1}}A_i,A_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))
+	\end{align}
+	Además, por las Definiciones \ref{10.D M y m para n-objetos} y \ref{10.D.M y m de conjuntos finitos}, tenemos que:
+	\begin{align}
+		M(A_i: i \in I_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\\
+		m(A_i: i \in I_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))
+	\end{align}
+	De las ecuaciones (3) y (4), se obtiene despejando:
+	\begin{align}
+	x_k+\sum_{i \in I_{k-1}}x_i =& M(A_i: i \in I_k) + \sum_{i \in I_{k-1}}m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})\\
+	x_k+\sum_{i \in I_{k-1}}x_i =& m(A_i: i \in I_k) + \sum_{i \in I_{k-1}}M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1})
+	\end{align}
+	Así, obtenemos de las ecuaciones (5) y (6):
+	\[ M(A_i: i \in I_k) + \sum_{i \in I_{k-1}}m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})
+	= m(A_i: i \in I_k) + \sum_{i \in I_{k-1}}M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}) \]
+	Finalmente obtenemos:
+	\[M(A_i: i \in I_k) - m(A_i: i \in I_k) = \sum_{i \in I_{k-1}}(M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}) - m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})) \]
+\end{proof}
+
+
+\newpage
+

@@ -1,0 +1,1049 @@
+% =====================================================================
+%  Parte: estructura del cociente
+%  Capítulos: el retículo sobre una cota inferior, distributividad,
+%  regularidad pivotal.
+% =====================================================================
+
+\chapter{El retículo sobre una cota inferior}\label{cap:reticulo}
+
+En $\R^n$ los subespacios vectoriales forman un retículo: dos subespacios siempre tienen una
+suma (el menor subespacio que los contiene) y una intersección (el mayor contenido en ambos). En
+un modelo del sistema mínimo esto ya no es cierto en general: el supremo $A\Up B$ existe siempre,
+pero el ínfimo $A\Dn B$ solo existe cuando $A$ y $B$ tienen una cota inferior común, y hay modelos
+(como el afín) con pares que no la tienen. La solución es mirar el sistema desde abajo: si se fija
+un objeto $L$ y se consideran solo los objetos que están encima de $L$, todos los pares tienen a
+$L$ como cota inferior común y el ínfimo existe siempre. En este capítulo se prueba que ese
+conjunto es un retículo modular en el que el nivel es una valuación, y se obtienen fórmulas de
+cadena para familias finitas que valen en cualquier nivel entero, también en los negativos.
+
+\section{Convenciones y herramientas}
+
+En estos tres capítulos $\C$ es un modelo del sistema mínimo (Axioma D, \Ax{1}--\Ax{5}) y se
+trabaja en el cociente $\C/\!\cong$: objetos congruentes se consideran el mismo objeto. Para
+aligerar la escritura, escribimos
+\[
+A\le B\quad\text{en lugar de}\quad A\,u\,B,
+\]
+y $A<B$ si además $A\ncong B$. Por la Definición~\ref{def:flechas}, $A\Up B$ es el supremo de $A$ y
+$B$ para este orden, y $A\Dn B$ es su ínfimo cuando $m(A,B)$ existe, es decir, cuando $A$ y $B$
+tienen una cota inferior común (Proposición~\ref{prop:basicas}). Los niveles son enteros
+cualesquiera: ningún resultado de esta parte usa $\delta\ge0$.
+
+Usaremos una y otra vez tres hechos ya probados.
+
+\begin{obs}[Herramientas]\label{r:herramientas}
+\begin{itemize}
+\item[(H1)] \textit{El orden no baja de nivel:} si $X\le Y$ entonces $\delta X\le\delta Y$.
+\item[(H2)] \textit{Comparables del mismo nivel son congruentes:} si $X\le Y$ y $\delta X=\delta Y$,
+entonces $X\cong Y$ (capítulo~\ref{cap:u}).
+\item[(H3)] \textit{Fórmula de Grassmann:} si $X$ e $Y$ tienen una cota inferior común,
+$\delta(X\Up Y)+\delta(X\Dn Y)=\delta X+\delta Y$. Es el \Ax{4} (Axioma~\ref{ax:4}) escrito con
+las flechas, porque $\delta(X\Up Y)=M(X,Y)$ y $\delta(X\Dn Y)=m(X,Y)$.
+\end{itemize}
+\end{obs}
+
+La combinación de (H2) y (H3) es la técnica central de los tres capítulos: para probar que dos
+objetos son congruentes se prueba que uno está debajo del otro y que tienen el mismo nivel, y el
+nivel se calcula con la fórmula de Grassmann.
+
+\section{Objetos sobre una cota}
+
+\begin{defi}[Objetos sobre una cota]\label{r:arriba}
+Para $L\in\C$ se define
+\[
+\mathrm{Arriba}(L)=\{X\in\C/\!\cong\ :\ L\le X\}.
+\]
+\end{defi}
+\Lean{Resto.Arriba}
+
+\begin{intuicion}
+En $\R^3$ con su estructura vectorial, $\mathrm{Arriba}(\gen{v})$ es el conjunto de los subespacios
+que contienen a la recta $\gen{v}$: la propia recta, los planos que la contienen y $\R^3$. Dos de
+ellos siempre se cortan (al menos en $\gen{v}$), así que la intersección nunca queda fuera del
+conjunto. En geometría afín, fijar un punto $p$ y mirar los subespacios afines que pasan por $p$
+produce el mismo efecto: ya no hay rectas paralelas, porque todas pasan por $p$.
+\end{intuicion}
+
+\begin{teo}[Retículo con valuación]\label{r:valuado}
+Para todo $L\in\C$, el conjunto $\mathrm{Arriba}(L)$ con $\Up$ y $\Dn$ es un retículo, y $\delta$ es
+una valuación modular entera:
+\[
+\delta(X\Up Y)+\delta(X\Dn Y)=\delta X+\delta Y\qquad(X,Y\in\mathrm{Arriba}(L)).
+\]
+En particular es un retículo modular: si $X\le Z$, entonces $X\Up(Y\Dn Z)\cong(X\Up Y)\Dn Z$.
+\end{teo}
+\Lean{Resto.Arriba.valuado, Resto.Arriba.isGLB\_inf, Resto.Valuado.modular}
+\begin{proof}
+\textit{Clausura.} Sean $X,Y\in\mathrm{Arriba}(L)$. El supremo $X\Up Y$ existe siempre y
+$L\le X\le X\Up Y$, así que $X\Up Y\in\mathrm{Arriba}(L)$. Como $L$ es cota inferior común de $X$ e
+$Y$, el entero $m(X,Y)$ existe y el ínfimo $X\Dn Y$ también; además $X\Dn Y$ está encima de toda
+cota inferior común (Proposición~\ref{prop:basicas}), en particular $L\le X\Dn Y$. Así
+$\mathrm{Arriba}(L)$ es cerrado por $\Up$ y $\Dn$, y como en el cociente estos son el supremo y el
+ínfimo del orden (Proposición~\ref{prop:flechas}), $\mathrm{Arriba}(L)$ es un retículo.
+
+\textit{Valuación.} Es (H3), aplicable porque $L$ es cota inferior común de $X$ e $Y$.
+
+\textit{Modularidad.} Sea $X\le Z$ y llamemos $I=X\Up(Y\Dn Z)$ y $J=(X\Up Y)\Dn Z$. Primero, $I\le J$:
+$X\le X\Up Y$ y $X\le Z$ dan $X\le J$; $Y\Dn Z\le Y\le X\Up Y$ e $Y\Dn Z\le Z$ dan $Y\Dn Z\le J$; y $I$ es
+el supremo de $X$ y $Y\Dn Z$. Ahora los niveles. Como $X\le Z$, las cotas inferiores comunes de $X$ y
+$Y\Dn Z$ son las de $X$ e $Y$, así que $X\Dn(Y\Dn Z)\cong X\Dn Y$; y del mismo modo
+$(X\Up Y)\Up Z\cong Y\Up Z$. Por la valuación aplicada a los pares $(X,\,Y\Dn Z)$, $(Y,Z)$,
+$(X\Up Y,\,Z)$ y $(X,Y)$:
+\[
+\begin{aligned}
+\delta I&=\delta X+\delta(Y\Dn Z)-\delta(X\Dn Y)
+=\delta X+\delta Y+\delta Z-\delta(Y\Up Z)-\delta(X\Dn Y),\\
+\delta J&=\delta(X\Up Y)+\delta Z-\delta(Y\Up Z)
+=\delta X+\delta Y-\delta(X\Dn Y)+\delta Z-\delta(Y\Up Z).
+\end{aligned}
+\]
+Luego $\delta I=\delta J$, y por (H2), $I\cong J$. (Es la ley modular de Dedekind de la
+Proposición~\ref{prop:Ax4}, leída dentro de $\mathrm{Arriba}(L)$.)
+\end{proof}
+
+\begin{negativos}
+En $\Q_+$ (Modelo~\ref{mod:Q}) sea $L=1/30$, de nivel $-3$. Un racional $q$ está en
+$\mathrm{Arriba}(L)$ si y solo si $q/(1/30)=30q$ es entero, es decir, $q=k/30$ con $k\ge1$ entero, y
+su nivel es $-3$ más el número de factores primos de $k$. Con $X=1/15$ e $Y=1/10$ (nivel $-2$):
+$X\Up Y=\mathrm{mcm}=1/5$ (nivel $-1$) y $X\Dn Y=\mathrm{mcd}=1/30$ (nivel $-3$), y en efecto
+$-1+(-3)=-2+(-2)$. En $\Lin\K$ (Modelo~\ref{mod:Lin}), $\mathrm{Arriba}(S_{-4})$ es el conjunto de
+los subespacios conmensurables que contienen a la cola $S_{-4}$; su elemento mínimo tiene nivel
+$-4$, y la valuación es la fórmula de Grassmann relativa.
+\end{negativos}
+
+\begin{contra}[Sin cota común no hay retículo]
+En $\Af\K$ (Modelo~\ref{mod:afin}) dos rectas afines paralelas distintas, o en LibreP
+(Modelo~\ref{mod:LibreP}) los objetos $2/7$ y $3/7$, no tienen cota inferior común ni ínfimo: el
+cociente entero no es un retículo, y no hay ningún $L$ con ambos en $\mathrm{Arriba}(L)$.
+\end{contra}
+
+\noindent La asociatividad y la conmutatividad de $\Up$ y de $\Dn$ (para familias con una cota
+inferior común) son las del supremo y el ínfimo de un orden; no requieren prueba aparte. Una
+familia finita tiene ínfimo si y solo si tiene una cota inferior común: esa es la condición natural
+para todas las leyes de esta parte.
+
+\begin{teo}[Fórmula de cadena]\label{r:cadena}
+Si $A_0,\dots,A_n$ tienen una cota inferior común,
+\[
+\delta(A_0\Up\cdots\Up A_n)=\sum_{i=0}^{n}\delta A_i-\sum_{k=0}^{n-1}
+\delta\big((A_0\Up\cdots\Up A_k)\Dn A_{k+1}\big).
+\]
+\end{teo}
+\Lean{Resto.Valuado.cadena}
+\begin{proof}
+Por inducción en $n$. Para $n=0$ no hay nada que probar. Si vale para $n$, sea
+$S=A_0\Up\cdots\Up A_n$. Los objetos $S$ y $A_{n+1}$ están en $\mathrm{Arriba}(L)$, donde $L$ es la
+cota común, y la valuación da
+$\delta(S\Up A_{n+1})=\delta S+\delta A_{n+1}-\delta(S\Dn A_{n+1})$. Se reemplaza $\delta S$ por la
+hipótesis inductiva.
+\end{proof}
+
+\noindent Es el análogo de
+$\dim(U_0+\cdots+U_n)=\sum\dim U_i-\sum\dim\big((U_0+\cdots+U_k)\cap U_{k+1}\big)$, y vale sin
+ninguna hipótesis de distributividad.
+
+\section{Familias finitas: asociatividad, cadenas y teorema de incidencia}
+
+Para una familia $A_0,\dots,A_n$ de niveles $x_i=\delta A_i\in\Z$ cualesquiera se definen el
+\defin{supremo iterado}
+\[
+S_0=A_0,\qquad S_{k+1}=S_k\Up A_{k+1},
+\]
+y, cuando existen los ínfimos parciales, el \defin{ínfimo iterado}
+\[
+I_0=A_0,\qquad I_{k+1}=I_k\Dn A_{k+1}.
+\]
+
+\begin{prop}[Asociatividad y condición de asociatividad]\label{r:asoc}
+\begin{itemize}
+\item[a)] $(A\Up B)\Up C\cong A\Up(B\Up C)$ para todos $A,B,C$, y $S_n$ es el supremo de la familia:
+$S_n\le X$ si y solo si $A_i\le X$ para todo $i$. Cualquier forma de asociar con paréntesis da un
+objeto congruente con $S_n$.
+\item[b)] Los ínfimos parciales $I_k\Dn A_{k+1}$ existen para todo $k<n$ si y solo si la familia
+tiene una cota inferior común. En ese caso $X\le I_n$ si y solo si $X\le A_i$ para todo $i$, el
+ínfimo es asociativo, $(A\Dn B)\Dn C\cong A\Dn(B\Dn C)$, y cualquier forma de asociar da un objeto
+congruente con $I_n$.
+\end{itemize}
+\end{prop}
+\Lean{Dimz.Congruencia.sup\_assoc, supIt\_le\_iff, le\_supIt, inf\_assoc, cag\_iff\_cota, infIt\_spec, le\_infIt\_iff}
+\begin{proof}
+a) Por inducción en $k$: $S_{k+1}=S_k\Up A_{k+1}\le X$ si y solo si $S_k\le X$ y $A_{k+1}\le X$
+(propiedad del supremo, Proposición~\ref{prop:flechas}), y por hipótesis inductiva $S_k\le X$
+equivale a $A_0,\dots,A_k\le X$. Dos objetos con las mismas cotas superiores son congruentes (cada
+uno es cota superior del otro), así que cualquier asociación, que también es la menor cota superior
+de la familia, es congruente con $S_n$.
+
+b) Si todos los ínfimos parciales existen, $I_n\le I_{n-1}\le\cdots\le I_0=A_0$ e $I_{k+1}\le A_{k+1}$,
+así que $I_n$ está debajo de todos los $A_i$: es una cota inferior común. Recíprocamente, sea $L$ una
+cota inferior común. Probamos por inducción que $I_k$ existe y $L\le I_k$: para $k=0$ es dato; si
+$L\le I_k$ y $L\le A_{k+1}$, entonces $I_k$ y $A_{k+1}$ tienen una cota inferior común, el ínfimo
+$I_{k+1}$ existe y está encima de $L$. Con la cota común todo ocurre en el retículo
+$\mathrm{Arriba}(L)$, y el resto es el dual de a).
+\end{proof}
+
+\noindent Así, la condición que se necesita para operar con $\Dn$ sobre una familia finita es
+exactamente que tenga una cota inferior común; no hace falta pedirla par por par.
+
+\begin{teo}[Fórmulas de cadena]\label{r:cadenas}
+\begin{itemize}
+\item[a)] Para toda familia, sin hipótesis:
+\[
+\delta(S_n)=\sum_{i=0}^{n}x_i-\sum_{k=0}^{n-1}\mu(S_k,A_{k+1}).
+\]
+\item[b)] Si la familia tiene una cota inferior común:
+\[
+\delta(S_n)=\sum_{i=0}^{n}x_i-\sum_{k=0}^{n-1}\delta(S_k\Dn A_{k+1}),\qquad
+\delta(I_n)=\sum_{i=0}^{n}x_i-\sum_{k=0}^{n-1}\delta(I_k\Up A_{k+1}).
+\]
+\end{itemize}
+\end{teo}
+\Lean{Dimz.Congruencia.cadena\_sup\_mu, cadena\_sup\_cota, cadena\_inf, mu\_eq\_inf\_cadena, paso\_modular}
+\begin{proof}
+a) Por inducción en $n$. El paso es la fórmula unificada (Teorema~\ref{thm:unificada}) aplicada al
+par $(S_k,A_{k+1})$:
+\[
+\delta(S_{k+1})=\delta(S_k\Up A_{k+1})=\delta(S_k)+x_{k+1}-\mu(S_k,A_{k+1}).
+\]
+b) La primera fórmula es el Teorema~\ref{r:cadena}; también se obtiene de a), porque con cota común
+existe $m(S_k,A_{k+1})$ y entonces $\mu(S_k,A_{k+1})=m(S_k,A_{k+1})=\delta(S_k\Dn A_{k+1})$
+(Definición~\ref{def:mu}). La segunda es la misma inducción con (H3) escrita como
+$\delta(X\Dn Y)=\delta X+\delta Y-\delta(X\Up Y)$, aplicada al par $(I_k,A_{k+1})$, que está en
+$\mathrm{Arriba}(L)$ por la Proposición~\ref{r:asoc}.
+\end{proof}
+
+\noindent La fórmula a) vale aunque haya pares sin cota inferior común: el ínfimo ideal $\mu$ ocupa
+el lugar del nivel del ínfimo, que no existe.
+
+\begin{negativos}
+\textit{Dos rectas que se cruzan, en el nivel $-4$.} En $\Af\K$ (Modelo~\ref{mod:afin}) se trabaja
+encima de la cola $S_{-6}$ (que no es objeto del modelo, porque está contenida en el hiperplano $H$)
+con los vectores $e_{-6},e_{-5},e_{-4},e_0$. Un subespacio $W=S_{-6}+U$, con
+$U\subset\gen{e_{-6},e_{-5},e_{-4},e_0}$, tiene nivel $-6+\dim U$, y es objeto si $U$ contiene un
+vector con coordenada $0$ no nula. Así los ``puntos'' tienen nivel $-5$, las ``rectas'' nivel $-4$
+y el espacio entero nivel $-2$. Sean
+\[
+W_1=S_{-6}+\gen{e_0,\,e_{-6}},\qquad W_2=S_{-6}+\gen{e_0+e_{-5},\,e_{-4}}\qquad(\text{nivel }-4).
+\]
+Un vector $a e_0+b e_{-6}$ igual a $c(e_0+e_{-5})+d\,e_{-4}$ obliga a $c=0$ (coordenada $-5$), y
+luego $a=b=d=0$; así $W_1\cap W_2=S_{-6}\subset H$ y no hay cota inferior común. La suma es
+$S_{-6}+\gen{e_{-6},e_{-5},e_{-4},e_0}$, de nivel $-2$. La fórmula unificada
+$-2=-4+(-4)-\mu$ da $\mu=-6$, es decir, dirección común en el nivel $d=-5$: es la situación de dos
+rectas que se cruzan en el espacio, trasladada por completo a niveles negativos.
+\end{negativos}
+
+\begin{teo}[Teorema de incidencia]\label{r:incidencia}
+Si la familia $A_0,\dots,A_n$ tiene una cota inferior común,
+\[
+\delta(S_n)-\delta(I_n)=\sum_{k=0}^{n-1}\Big(\delta(I_k\Up A_{k+1})-\delta(S_k\Dn A_{k+1})\Big).
+\]
+\end{teo}
+\Lean{Dimz.Congruencia.incidencia}
+\begin{proof}
+Se restan las dos fórmulas del Teorema~\ref{r:cadenas}.b: los términos $\sum x_i$ se cancelan.
+\end{proof}
+
+\noindent El lado izquierdo mide la distancia entre lo que la familia genera y lo que tiene en
+común: en $\R^3$, para tres rectas por el origen no coplanares, es $3-0$, y los sumandos son
+$2-0$ y $1-0$.
+
+\begin{negativos}
+En $\Q_+$ con $A_0=1/15$, $A_1=1/10$, $A_2=1/6$ (nivel $-2$, cota común $1/30$): $S_1=1/5$,
+$S_2=1$, $I_1=I_2=1/30$, así que el lado izquierdo es $0-(-3)=3$. A la derecha:
+$\delta(1/15\Up1/10)-\delta(1/15\Dn1/10)=-1-(-3)=2$ y
+$\delta(1/30\Up1/6)-\delta(1/5\Dn1/6)=\delta(1/6)-\delta(1/30)=-2-(-3)=1$. Total $3$.
+\end{negativos}
+
+\begin{resumen}
+\begin{itemize}
+\item Sobre cualquier cota $L$, de cualquier nivel, $\mathrm{Arriba}(L)$ es un retículo modular y
+$\delta$ es una valuación: $\delta(X\Up Y)+\delta(X\Dn Y)=\delta X+\delta Y$.
+\item La técnica básica: comparables del mismo nivel son congruentes; el nivel se calcula con el
+\Ax{4}.
+\item Una familia finita tiene ínfimo si y solo si tiene una cota inferior común; $\Up$ y $\Dn$ son
+asociativos.
+\item Fórmula de cadena: sin hipótesis con el ínfimo ideal $\mu$; con cota común, con el nivel del
+ínfimo; y su diferencia es el teorema de incidencia.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+Pruebe que si $L\le L'$, entonces $\mathrm{Arriba}(L')$ es un subretículo de $\mathrm{Arriba}(L)$.
+\end{ejer}
+
+\begin{ejer}
+En $\Q_+$, con $L=1/42$ (nivel $-3$), calcule $X\Up Y$ y $X\Dn Y$ para $X=1/21$ e $Y=1/6$, y
+verifique la valuación. Verifique la ley modular con $X=1/21\le Z=1/3$ e $Y=1/14$.
+\end{ejer}
+
+\begin{ejer}
+Verifique el Teorema~\ref{r:cadenas}.b (las dos fórmulas) para la familia $1/15,\ 1/10,\ 1/6$ de
+$\Q_+$, en ese orden y en el orden $1/6,\ 1/15,\ 1/10$.
+\end{ejer}
+
+\begin{ejer}
+En $\Af\K$, con la notación del ejemplo de las dos rectas que se cruzan, agregue
+$W_3=S_{-6}+\gen{e_0}$ (un punto, nivel $-5$) y calcule $\delta(W_1\Up W_2\Up W_3)$ con la fórmula
+del Teorema~\ref{r:cadenas}.a en los órdenes $(W_1,W_2,W_3)$ y $(W_3,W_1,W_2)$.
+\end{ejer}
+
+% =====================================================================
+\chapter{Distributividad}\label{cap:distrib}
+
+En $\Q_+$ el supremo y el ínfimo son el máximo y el mínimo de los exponentes, y máximo y mínimo de
+enteros distribuyen uno sobre el otro. En el retículo de subespacios de $\R^2$, en cambio, tres
+rectas distintas por el origen $\ell_1,\ell_2,\ell_3$ cumplen
+$\ell_1\cap(\ell_2+\ell_3)=\ell_1\cap\R^2=\ell_1$, mientras que
+$(\ell_1\cap\ell_2)+(\ell_1\cap\ell_3)=\{0\}$: la ley distributiva falla. Como $\Lin\K$ cumple el
+sistema mínimo y contiene esta configuración, la distributividad \emph{no} es consecuencia de los
+axiomas, y tampoco se la agrega como axioma. En este capítulo se mide cuánto falla con un entero
+$D\ge0$, el \emph{defecto}; se muestra que falla exactamente donde hay un \emph{rombo} (recíproco de
+Dedekind); se da la condición mínima para que valgan las fórmulas de inclusión y exclusión para
+familias finitas, y se dice en qué modelos se cumple. Todo vale en cualquier nivel entero.
+
+Las nociones de retículo modular, retículo distributivo, los retículos $M_3$ y $N_5$ y el subretículo
+generado por una familia se definieron en el capítulo~\ref{cap:prelim}. Por el
+Teorema~\ref{r:valuado}, cada $\mathrm{Arriba}(L)$ es modular, así que el pentágono $N_5$ nunca
+aparece en él; la única obstrucción posible a la distributividad es del tipo $M_3$.
+
+\section{El defecto de distributividad}
+
+\begin{defi}[Defecto]\label{dis:defecto}
+Para $A,B,C$ con una cota inferior común, el \defin{defecto de distributividad} es
+\[
+\begin{aligned}
+D(A,B,C)={}&\delta(A\Up B)+\delta(A\Up C)+\delta(B\Up C)-\delta A-\delta B-\delta C\\
+&-\delta(A\Up B\Up C)+\delta(A\Dn B\Dn C).
+\end{aligned}
+\]
+Además se define el valor que da la inclusión y exclusión:
+\[
+IE_3(A,B,C)=\delta A+\delta B+\delta C-\delta(A\Dn B)-\delta(A\Dn C)-\delta(B\Dn C)
++\delta(A\Dn B\Dn C).
+\]
+\end{defi}
+\Lean{Resto.Valuado.D, Resto.Valuado.IE3}
+
+\begin{intuicion}
+Para conjuntos finitos, $|A\cup B\cup C|$ es exactamente $IE_3$ escrita con cardinales. Para
+subespacios de $\R^n$ la fórmula de inclusión y exclusión falla: tres rectas de un plano dan
+$IE_3=1+1+1-0-0-0+0=3$, pero generan un plano, de dimensión $2$. El defecto mide esa diferencia.
+\end{intuicion}
+
+\begin{teo}[Defecto y leyes distributivas]\label{dis:teodefecto}
+Para $A,B,C$ con una cota inferior común:
+\begin{itemize}
+\item[a)] $D$ es simétrico en sus tres argumentos y $D(A,B,C)\ge0$;
+\item[b)] $\delta(A\Up B\Up C)=IE_3(A,B,C)-D(A,B,C)$;
+\item[c)] $\delta\big(A\Dn(B\Up C)\big)-\delta\big((A\Dn B)\Up(A\Dn C)\big)=D(A,B,C)
+=\delta\big((A\Up B)\Dn(A\Up C)\big)-\delta\big(A\Up(B\Dn C)\big)$;
+\item[d)] son equivalentes: $D(A,B,C)=0$; $A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$;
+$A\Up(B\Dn C)\cong(A\Up B)\Dn(A\Up C)$; $\delta(A\Up B\Up C)=IE_3(A,B,C)$.
+\end{itemize}
+\end{teo}
+\Lean{Resto.Valuado.D\_nonneg, Resto.D\_nonneg\_opcion1, Resto.Valuado.rombo3, Resto.Valuado.v\_dist\_inf, Resto.Valuado.v\_dist\_sup, Resto.Valuado.prop101, Resto.Valuado.prop104, dist\_sup\_iff, dist\_inf\_iff}
+\begin{proof}
+Sea $L$ la cota común; todos los objetos que aparecen están en $\mathrm{Arriba}(L)$, donde vale la
+valuación (H3). La simetría de $D$ se lee en la fórmula.
+
+b) Se reemplaza cada $\delta(X\Dn Y)$ de $IE_3$ por $\delta X+\delta Y-\delta(X\Up Y)$:
+\[
+IE_3=-\delta A-\delta B-\delta C+\delta(A\Up B)+\delta(A\Up C)+\delta(B\Up C)+\delta(A\Dn B\Dn C)
+=D+\delta(A\Up B\Up C).
+\]
+
+c) Primera igualdad. La valuación aplicada a $(A,\,B\Up C)$ y a $(A\Dn B,\,A\Dn C)$, cuyo ínfimo es
+$A\Dn B\Dn C$, da
+\[
+\begin{aligned}
+\delta\big(A\Dn(B\Up C)\big)&=\delta A+\delta(B\Up C)-\delta(A\Up B\Up C),\\
+\delta\big((A\Dn B)\Up(A\Dn C)\big)&=\delta(A\Dn B)+\delta(A\Dn C)-\delta(A\Dn B\Dn C).
+\end{aligned}
+\]
+Al restar y escribir $\delta(A\Dn B)=\delta A+\delta B-\delta(A\Up B)$ y
+$\delta(A\Dn C)=\delta A+\delta C-\delta(A\Up C)$ queda exactamente $D(A,B,C)$. La segunda igualdad
+es la cuenta dual, con los pares $(A\Up B,\,A\Up C)$, cuyo supremo es $A\Up B\Up C$, y
+$(A,\,B\Dn C)$, cuyo ínfimo es $A\Dn B\Dn C$:
+\[
+\delta\big((A\Up B)\Dn(A\Up C)\big)-\delta\big(A\Up(B\Dn C)\big)
+=\delta(A\Up B)+\delta(A\Up C)-\delta(A\Up B\Up C)-\delta A-\delta(B\Dn C)+\delta(A\Dn B\Dn C),
+\]
+y con $\delta(B\Dn C)=\delta B+\delta C-\delta(B\Up C)$ se obtiene de nuevo $D$.
+
+a) y d). Siempre vale
+\[
+(A\Dn B)\Up(A\Dn C)\ \le\ A\Dn(B\Up C)
+\qquad\text{y}\qquad
+A\Up(B\Dn C)\ \le\ (A\Up B)\Dn(A\Up C).
+\]
+Para la primera: $A\Dn B\le A$ y $A\Dn B\le B\le B\Up C$, así que $A\Dn B\le A\Dn(B\Up C)$; lo mismo
+para $A\Dn C$. La segunda es dual. Por (H1) y c), $D\ge0$. Por (H2), cada desigualdad es una
+congruencia si y solo si los niveles coinciden, es decir, si y solo si $D=0$. La última
+equivalencia es b).
+\end{proof}
+
+\begin{negativos}
+En $\Q_+$, con $A=1/15$, $B=1/10$, $C=1/6$ (nivel $-2$, cota común $1/30$):
+$A\Up B=1/5$, $A\Up C=1/3$, $B\Up C=1/2$ (nivel $-1$), $A\Up B\Up C=1$ (nivel $0$) y
+$A\Dn B\Dn C=1/30$ (nivel $-3$). Entonces
+\[
+D=(-1)+(-1)+(-1)-(-2)-(-2)-(-2)-0+(-3)=0,
+\]
+como debe ser en un modelo de exponentes: máximo y mínimo distribuyen.
+\end{negativos}
+
+\begin{prop}[Condiciones suficientes]\label{dis:suficientes}
+$D(A,B,C)=0$ si dos de los tres son comparables, o si $C\Dn(A\Up B)\le A$ (``$C$ corta a $A\Up B$
+solo dentro de $A$'').
+\end{prop}
+\Lean{D\_comparables, D\_cero\_de\_corte}
+\begin{proof}
+Por simetría basta el caso $A\le B$. Entonces $A\Up B\cong B$, $A\Dn B\cong A$,
+$A\Up B\Up C\cong B\Up C$ y $A\Dn B\Dn C\cong A\Dn C$, y la definición da
+\[
+D=\delta B+\delta(A\Up C)+\delta(B\Up C)-\delta A-\delta B-\delta C-\delta(B\Up C)+\delta(A\Dn C)
+=\delta(A\Up C)+\delta(A\Dn C)-\delta A-\delta C=0
+\]
+por (H3). Para la segunda condición, por la simetría y el Teorema~\ref{dis:teodefecto}.c,
+$D(A,B,C)=D(C,A,B)=\delta\big(C\Dn(A\Up B)\big)-\delta\big((C\Dn A)\Up(C\Dn B)\big)$. Si
+$C\Dn(A\Up B)\le A$, como también está debajo de $C$, queda debajo de $C\Dn A$, y por lo tanto de
+$(C\Dn A)\Up(C\Dn B)$; con la desigualdad inversa, que vale siempre, son congruentes y $D=0$.
+\end{proof}
+
+\section{Rombos}
+
+\begin{defi}[Rombo]\label{dis:rombo}
+Cinco objetos $P,X,Y,Z,T$ con una cota inferior común forman un \defin{rombo} si
+\[
+X\Dn Y\cong X\Dn Z\cong Y\Dn Z\cong P,\qquad X\Up Y\cong X\Up Z\cong Y\Up Z\cong T,
+\qquad P\ncong T.
+\]
+$P$ es el \defin{piso} y $T$ el \defin{techo} del rombo. No se pide altura $2$: la diferencia
+$\delta T-\delta P$ puede ser cualquier entero par positivo.
+\end{defi}
+\Lean{Resto.Diamante}
+
+Un rombo es una copia del retículo $M_3$ del capítulo~\ref{cap:prelim} dentro del modelo, con sus
+tres elementos intermedios a la misma altura.
+
+\begin{prop}[Niveles y defecto de un rombo]\label{dis:romboprop}
+En un rombo $(P,X,Y,Z,T)$:
+\begin{itemize}
+\item[a)] los cinco objetos son distintos (no congruentes) y $P\le X,Y,Z\le T$;
+\item[b)] $\delta X=\delta Y=\delta Z$ y $2\,\delta X=\delta P+\delta T$;
+\item[c)] $D(X,Y,Z)=\delta X-\delta P>0$ y $\delta T=\delta P+2\,D(X,Y,Z)$. En particular
+$X\Dn(Y\Up Z)\cong X$ mientras que $(X\Dn Y)\Up(X\Dn Z)\cong P$: la terna no es distributiva.
+\end{itemize}
+\end{prop}
+\Lean{Diamante.distintos, Diamante.niveles, Diamante.D\_eq, Diamante.D\_pos, Diamante.no\_distrib}
+\begin{proof}
+a) $P\cong X\Dn Y\le X\le X\Up Y\cong T$, y lo mismo para $Y$ y $Z$. Si $X\cong Y$, entonces
+$X\Dn Y\cong X\cong X\Up Y$, es decir $P\cong T$, que está excluido; así $X,Y,Z$ son distintos dos a
+dos. Si $X\cong P$, entonces $X\le Y$ y $X\le Z$ (porque $X\cong X\Dn Y$ y $X\cong X\Dn Z$), de donde
+$T\cong X\Up Y\cong Y$ y $T\cong X\Up Z\cong Z$, así que $Y\cong Z$, imposible. Dualmente $X\ncong T$, y
+lo mismo para $Y$ y $Z$. Finalmente $P\ncong T$ por hipótesis.
+
+b) La valuación aplicada a cada par da
+$\delta X+\delta Y=\delta X+\delta Z=\delta Y+\delta Z=\delta P+\delta T$. Restando las dos primeras,
+$\delta Y=\delta Z$; restando la primera y la tercera, $\delta X=\delta Z$. Entonces
+$2\,\delta X=\delta P+\delta T$.
+
+c) Como $Z\le T$, $X\Up Y\Up Z\cong T\Up Z\cong T$, y dualmente $X\Dn Y\Dn Z\cong P$. La definición de
+$D$, con $\delta X=\delta Y=\delta Z$, da
+\[
+D(X,Y,Z)=3\,\delta T-3\,\delta X-\delta T+\delta P=2\,\delta T-3\,\delta X+\delta P,
+\]
+y con $\delta T=2\,\delta X-\delta P$ resulta $D=\delta X-\delta P$. Es positivo: $P\le X$ y $P\ncong X$,
+así que por (H2) $\delta P<\delta X$. Además $\delta T=2\,\delta X-\delta P=\delta P+2D$. Por último,
+$X\Dn(Y\Up Z)\cong X\Dn T\cong X$ y $(X\Dn Y)\Up(X\Dn Z)\cong P\Up P\cong P$, que son distintos.
+\end{proof}
+
+\begin{ejem}[Rombo en cualquier nivel]\label{dis:romboLin}
+En $\Lin\K$ (Modelo~\ref{mod:Lin}), para cualquier $n\in\Z$ sean
+\[
+X=S_n+\gen{e_n},\qquad Y=S_n+\gen{e_{n+1}},\qquad Z=S_n+\gen{e_n+e_{n+1}},
+\]
+de nivel $n+1$. Dentro de la ventana $[S_n,S_{n+2}]$, que es una copia del retículo de subespacios de
+$\K^2$, son tres rectas distintas de un plano por el origen. Dos cualesquiera se cortan en $S_n$ (un
+vector de $X\cap Y$ tiene coordenadas $n$ y $n+1$ nulas) y suman $S_n+\gen{e_n,e_{n+1}}=S_{n+2}$. Así
+$(S_n,X,Y,Z,S_{n+2})$ es un rombo de altura $2$ con piso de nivel $n$, y $D(X,Y,Z)=1$.
+\end{ejem}
+\Lean{D\_rombo, rombo\_lineal, rombo\_en, lineal\_tiene\_rombo, Diamante.of\_rombo, distributividad\_falla\_en, distributividad\_falla\_negativo, distributividad\_no\_se\_deduce}
+
+\begin{negativos}
+Con $n=-5$: el piso es $S_{-5}$ (nivel $-5$), las tres rectas $S_{-5}+\gen{e_{-5}}=S_{-4}$,
+$S_{-5}+\gen{e_{-4}}$ y $S_{-5}+\gen{e_{-5}+e_{-4}}$ tienen nivel $-4$, y el techo es $S_{-3}$ (nivel
+$-3$). La cuenta del defecto es
+$D=3(-3)-3(-4)-(-3)+(-5)=1$. El rombo entero vive en niveles negativos.
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.1cm,every node/.style={font=\small}]
+\node (P) at (0,0) {$S_{-5}$};
+\node (X) at (-1.4,1) {$S_{-5}+\gen{e_{-5}}$};
+\node (Y) at (0,1) {$S_{-5}+\gen{e_{-4}}$};
+\node (Z) at (1.6,1) {$S_{-5}+\gen{e_{-5}+e_{-4}}$};
+\node (T) at (0,2) {$S_{-3}$};
+\draw (P)--(X) (P)--(Y) (P)--(Z) (X)--(T) (Y)--(T) (Z)--(T);
+\node[gray] at (3.4,0) {nivel $-5$};
+\node[gray] at (3.4,1) {nivel $-4$};
+\node[gray] at (3.4,2) {nivel $-3$};
+\end{tikzpicture}
+\end{center}
+\end{negativos}
+
+Como el sistema mínimo se cumple en $\Lin\K$, este ejemplo prueba que la distributividad no se
+deduce de los axiomas, y que su falla puede ocurrir en cualquier nivel.
+
+\section{El recíproco de Dedekind}
+
+Un resultado clásico de Dedekind dice que un retículo modular es distributivo si y solo si no
+contiene una copia de $M_3$. Aquí se prueba en el sistema a partir del \Ax{4}, y la prueba da algo
+más: dada una terna con defecto $D>0$, construye explícitamente un rombo de altura exactamente $2D$
+con operaciones $\Up$ y $\Dn$ sobre la terna.
+
+\begin{defi}[Construcción de Dedekind]\label{dis:dedekind}
+Para $A,B,C$ con una cota inferior común sean
+\[
+\begin{aligned}
+P(A,B,C)&=(A\Dn B)\Up(B\Dn C)\Up(C\Dn A),\\
+T(A,B,C)&=(A\Up B)\Dn(B\Up C)\Dn(C\Up A),
+\end{aligned}
+\]
+y, abreviando $P=P(A,B,C)$, $T=T(A,B,C)$,
+\[
+A'=(A\Dn T)\Up P,\qquad B'=(B\Dn T)\Up P,\qquad C'=(C\Dn T)\Up P.
+\]
+$P$ y $T$ son simétricos en $A,B,C$; $A'$ es la proyección de $A$ sobre el intervalo entre $P$ y $T$.
+\end{defi}
+\Lean{Resto.dd, Resto.ee, Resto.pr, dd\_cyc, ee\_cyc}
+
+\begin{intuicion}
+En el plano $\K^2$, si $A,B,C$ son tres rectas distintas por el origen, $P=\{0\}$, $T=\K^2$ y la
+proyección no cambia nada: $A'=A$, $B'=B$, $C'=C$. Si en $\K^3$ se toman dos rectas $A$, $B$ y un
+plano $C$ que no las contiene, el plano $A+B$ corta a $C$ en una recta, y la proyección reemplaza a
+$C$ por esa recta: aparecen tres rectas del plano $A+B$, que forman un rombo.
+\end{intuicion}
+
+\begin{lema}[Cuatro identidades]\label{dis:cuatro-id}
+Para $A,B,C$ con una cota inferior común, y $P$, $T$ como arriba:
+\begin{itemize}
+\item[(i)] $A\Dn T\cong A\Dn(B\Up C)$;
+\item[(ii)] $A\Up P\cong A\Up(B\Dn C)$;
+\item[(iii)] $P\Dn A\cong(A\Dn B)\Up(C\Dn A)$;
+\item[(iv)] $A\Up T\cong(A\Up B)\Dn(A\Up C)$.
+\end{itemize}
+Además $P\le T$.
+\end{lema}
+\begin{proof}
+(i) Por asociatividad, $A\Dn T\cong\big(A\Dn(A\Up B)\big)\Dn(B\Up C)\Dn\big(A\Dn(C\Up A)\big)$, y
+$A\Dn(A\Up B)\cong A\cong A\Dn(C\Up A)$ porque $A$ está debajo de ambos supremos. (ii) es el dual.
+
+(iii) Sea $W=(A\Dn B)\Up(C\Dn A)$, que está debajo de $A$. Entonces $P\cong W\Up(B\Dn C)$, y la ley
+modular (Teorema~\ref{r:valuado}) con $W\le A$ da
+\[
+P\Dn A\cong\big(W\Up(B\Dn C)\big)\Dn A\cong W\Up\big((B\Dn C)\Dn A\big)\cong W,
+\]
+porque $A\Dn B\Dn C\le A\Dn B\le W$. (iv) es el dual: con $V=(A\Up B)\Dn(C\Up A)$, que está encima
+de $A$, se tiene $T\cong V\Dn(B\Up C)$ y
+$A\Up T\cong A\Up\big(V\Dn(B\Up C)\big)\cong\big(A\Up(B\Up C)\big)\Dn V\cong V$, porque
+$V\le A\Up B\le A\Up B\Up C$.
+
+Finalmente, $A\Dn B$ está debajo de $A\le A\Up B$, de $B\le B\Up C$ y de $A\le C\Up A$, así que
+$A\Dn B\le T$; lo mismo para $B\Dn C$ y $C\Dn A$. Luego $P\le T$.
+\end{proof}
+
+\begin{teo}[Rombo de Dedekind]\label{dis:teodedekind}
+Sean $A,B,C$ con una cota inferior común y $D=D(A,B,C)$.
+\begin{itemize}
+\item[a)] $P\le A',B',C'\le T$, con $\delta A'=\delta B'=\delta C'=\delta P+D$ y $\delta T=\delta P+2D$.
+\item[b)] $A'\Dn B'\cong A'\Dn C'\cong B'\Dn C'\cong P$ y $A'\Up B'\cong A'\Up C'\cong B'\Up C'\cong T$.
+\item[c)] $P\cong T$ si y solo si $D=0$. Por lo tanto, si $D\neq0$, $(P,A',B',C',T)$ es un rombo de
+altura exactamente $2D$, construido con $\Up$ y $\Dn$ a partir de $A,B,C$: está en el subretículo
+que $A,B,C$ generan.
+\end{itemize}
+\end{teo}
+\Lean{dd\_le\_ee, v\_pr, v\_pr', v\_ee, inf\_aux, sup\_aux, dd\_eq\_ee\_iff, rombo\_de\_defecto, rombo\_en\_generado}
+\begin{proof}
+Todos los objetos están encima de la cota común $L$, así que se puede usar libremente la valuación
+y la ley modular de $\mathrm{Arriba}(L)$.
+
+a) Claramente $P\le A'$, y $A'\le T$ porque $A\Dn T\le T$ y $P\le T$ (Lema~\ref{dis:cuatro-id}).
+\textit{Primer cálculo de $\delta A'$.} La valuación aplicada a $(A\Dn T,\,P)$ da
+$\delta A'=\delta(A\Dn T)+\delta P-\delta(A\Dn T\Dn P)$. Como $P\le T$, $A\Dn T\Dn P\cong A\Dn P$. Por
+las identidades (i) y (iii) y la primera igualdad del Teorema~\ref{dis:teodefecto}.c,
+\[
+\delta A'=\delta P+\Big(\delta\big(A\Dn(B\Up C)\big)-\delta\big((A\Dn B)\Up(A\Dn C)\big)\Big)
+=\delta P+D.
+\]
+\textit{Segundo cálculo de $\delta A'$.} Como $P\le T$, la ley modular da
+$A'=P\Up(A\Dn T)\cong(P\Up A)\Dn T$. La valuación aplicada a $(A\Up P,\,T)$, cuyo supremo es
+$A\Up T$ (porque $P\le T$), junto con (ii), (iv) y la segunda igualdad del
+Teorema~\ref{dis:teodefecto}.c, da
+\[
+\delta A'=\delta T-\Big(\delta\big((A\Up B)\Dn(A\Up C)\big)-\delta\big(A\Up(B\Dn C)\big)\Big)
+=\delta T-D.
+\]
+Igualando, $\delta T=\delta P+2D$. Por simetría lo mismo vale para $B'$ y $C'$.
+
+c) $P\le T$ y $\delta T-\delta P=2D$; por (H2), $P\cong T$ si y solo si $D=0$.
+
+b) Calculemos $A'\Dn B'$. Como $P\le B'$, la ley modular da
+\[
+A'\Dn B'=\big(P\Up(A\Dn T)\big)\Dn B'\cong P\Up\big((A\Dn T)\Dn B'\big).
+\]
+Ahora, $P\le B\Up(C\Dn A)$ (porque $A\Dn B$ y $B\Dn C$ están debajo de $B$), y entonces
+$B'\le B\Up P\le B\Up(C\Dn A)$. Así
+\[
+(A\Dn T)\Dn B'\ \le\ A\Dn\big(B\Up(C\Dn A)\big)\ \cong\ (A\Dn B)\Up(C\Dn A)\ \le\ P,
+\]
+donde la congruencia del medio es la ley modular con $C\Dn A\le A$. Luego $A'\Dn B'\cong P$. Con la
+valuación, $\delta(A'\Up B')=\delta A'+\delta B'-\delta P=\delta P+2D=\delta T$, y como
+$A'\Up B'\le T$, (H2) da $A'\Up B'\cong T$. Los otros pares salen por simetría.
+
+Por último, $P$, $T$, $A'$, $B'$, $C'$ se obtienen de $A,B,C$ con $\Up$ y $\Dn$, así que pertenecen
+a todo subretículo que contenga a $A,B,C$.
+\end{proof}
+
+\begin{negativos}
+En $\Lin\K$ trabajemos en la ventana $[S_{-6},S_{-3}]$, copia del retículo de
+subespacios de $\K^3$ con base $e_{-6},e_{-5},e_{-4}$. Sean
+\[
+\begin{gathered}
+A=S_{-6}+\gen{e_{-6}},\qquad B=S_{-6}+\gen{e_{-5}}\qquad(\text{nivel }-5),\\
+C=S_{-6}+\gen{e_{-6}+e_{-5},\,e_{-4}}\qquad(\text{nivel }-4).
+\end{gathered}
+\]
+Las tres intersecciones dos a dos son $S_{-6}$, $A+B=S_{-4}$ (nivel $-4$), y
+$A+C=B+C=A+B+C=S_{-3}$ (nivel $-3$). Entonces
+\[
+D=(-4)+(-3)+(-3)-(-5)-(-5)-(-4)-(-3)+(-6)=1 .
+\]
+La construcción da $P=S_{-6}$, $T=(A+B)\cap(B+C)\cap(C+A)=S_{-4}$, $A'=A$, $B'=B$ y
+$C'=(C\cap S_{-4})+S_{-6}=S_{-6}+\gen{e_{-6}+e_{-5}}$: la recta $A+B$ corta al plano $C$ en un tercer
+punto. El rombo $(S_{-6},A,B,C',S_{-4})$ tiene altura $2=2D$, con piso en el nivel $-6$.
+\end{negativos}
+
+\begin{coro}[Recíproco de Dedekind]\label{dis:recip}
+Un subretículo $\mathcal L$ de $\mathrm{Arriba}(L)$ cumple $D(A,B,C)=0$ para todos
+$A,B,C\in\mathcal L$ si y solo si no contiene ningún rombo. En particular, $\mathrm{Arriba}(L)$ (o el
+modelo entero, si toda familia finita tiene una cota inferior común) es distributivo si y solo si no
+tiene rombos.
+\end{coro}
+\Lean{distribEn\_iff\_sin\_rombo, distrib\_iff\_sin\_rombo, en\_opcion1}
+\begin{proof}
+Si $\mathcal L$ contiene un rombo $(P,X,Y,Z,T)$, la Proposición~\ref{dis:romboprop} da
+$D(X,Y,Z)>0$ con $X,Y,Z\in\mathcal L$. Recíprocamente, si $D(A,B,C)\neq0$ con $A,B,C\in\mathcal L$, el
+Teorema~\ref{dis:teodedekind} construye un rombo con objetos obtenidos de $A,B,C$ por $\Up$ y $\Dn$,
+que están en $\mathcal L$ porque $\mathcal L$ es cerrado por esas operaciones. La última frase es
+el caso $\mathcal L=\mathrm{Arriba}(L)$ junto con el Teorema~\ref{dis:teodefecto}.d.
+\end{proof}
+
+\noindent Este es el resultado clásico de Dedekind para retículos modulares; aquí sale del \Ax{4} y
+además da la altura del rombo: el defecto es la mitad de la distancia entre su piso y su techo.
+
+\section{Condición mínima para familias finitas}
+
+\begin{defi}[Subretículo distributivo]\label{dis:distribEn}
+Un subretículo $\mathcal L$ de $\mathrm{Arriba}(L)$ es \defin{distributivo} si $D(A,B,C)=0$ para todos
+$A,B,C\in\mathcal L$; por el Corolario~\ref{dis:recip}, eso ocurre si y solo si $\mathcal L$ no
+contiene rombos.
+\end{defi}
+\Lean{DistribEn, distribEn\_iff\_sin\_rombo}
+
+Para una familia finita $(A_i)_{i\in I}$ con una cota inferior común sea
+\[
+IE(A)=\sum_{\emptyset\ne J\subseteq I}(-1)^{|J|+1}\,\delta\Big(\bigDn_{j\in J}A_j\Big),
+\]
+el valor que da la fórmula de inclusión y exclusión. Para tres objetos es $IE_3$.
+
+\begin{teo}[Teorema dimensional $n$-ario y distributividad general]\label{dis:ie}
+Sea $\mathcal L$ un subretículo distributivo de $\mathrm{Arriba}(L)$ y $(A_i)_{i\in I}$ una familia
+finita no vacía en $\mathcal L$. Entonces:
+\begin{itemize}
+\item[a)] $\delta\big(\bigUp_iA_i\big)=IE(A)$;
+\item[b)] para todo $Q\in\mathcal L$: $Q\Up\bigDn_iA_i\cong\bigDn_i(Q\Up A_i)$ y
+$Q\Dn\bigUp_iA_i\cong\bigUp_i(Q\Dn A_i)$.
+\end{itemize}
+La hipótesis es mínima: $\mathcal L$ es distributivo si y solo si a) vale para toda terna de
+$\mathcal L$. Y $\mathrm{Arriba}(L)$ es distributivo si y solo si $D\equiv0$ en él.
+\end{teo}
+\Lean{ie\_en, prop107\_en, prop108\_en, distribEn\_iff\_ie3, distrib\_iff\_D, ie\_distrib}
+\begin{proof}
+Numeremos la familia $A_0,\dots,A_n$. Los supremos e ínfimos parciales de objetos de $\mathcal L$
+siguen en $\mathcal L$.
+
+b) Por inducción en $n$. Para $n=0$ no hay nada que probar. Si vale para $n$, sea
+$S=A_0\Up\cdots\Up A_n\in\mathcal L$. Como $D(Q,S,A_{n+1})=0$, el Teorema~\ref{dis:teodefecto}.d da
+\[
+Q\Dn(S\Up A_{n+1})\cong(Q\Dn S)\Up(Q\Dn A_{n+1})\cong\Big(\bigUp_{i\le n}(Q\Dn A_i)\Big)\Up(Q\Dn A_{n+1}),
+\]
+usando la hipótesis inductiva. La otra ley es la cuenta dual.
+
+a) Por inducción en el número de objetos (para todas las familias a la vez). Con un objeto es
+trivial. Supongamos a) para familias de $n+1$ objetos y sea $S_n=A_0\Up\cdots\Up A_n$. Por la
+fórmula de cadena,
+\[
+\delta(S_{n+1})=\delta(S_n)+\delta A_{n+1}-\delta(S_n\Dn A_{n+1}).
+\]
+Por b), $S_n\Dn A_{n+1}\cong\bigUp_{i\le n}(A_i\Dn A_{n+1})$, que es el supremo de una familia de
+$n+1$ objetos de $\mathcal L$; por la hipótesis inductiva su nivel es
+\[
+\sum_{\emptyset\ne J\subseteq\{0,\dots,n\}}(-1)^{|J|+1}\,\delta\Big(\bigDn_{j\in J}A_j\Dn A_{n+1}\Big).
+\]
+Sustituyendo, y usando también la hipótesis inductiva para $\delta(S_n)$, $\delta(S_{n+1})$ queda
+como suma sobre los subconjuntos no vacíos $J'\subseteq\{0,\dots,n+1\}$: los que no contienen a
+$n+1$ vienen de $\delta(S_n)$; el conjunto $\{n+1\}$ viene de $\delta A_{n+1}$; y $J'=J\cup\{n+1\}$
+viene del último término con signo $-(-1)^{|J|+1}=(-1)^{|J'|+1}$. Eso es $IE(A_0,\dots,A_{n+1})$.
+
+Minimalidad: si a) vale para toda terna de $\mathcal L$, el Teorema~\ref{dis:teodefecto}.d da
+$D=0$ en toda terna, y $\mathcal L$ es distributivo. La última frase es el caso
+$\mathcal L=\mathrm{Arriba}(L)$.
+\end{proof}
+
+\begin{coro}[Condición mínima en forma estructural]\label{dis:estructural}
+Sea $(A_i)_{i\in I}$ una familia finita con una cota inferior común $L$ y $\mathcal G$ el
+subretículo que genera (que está dentro de $\mathrm{Arriba}(L)$). Las conclusiones a) y b) del
+Teorema~\ref{dis:ie} valen para toda subfamilia de $\mathcal G$ si y solo si $\mathcal G$ no contiene
+rombos. Si $\mathcal G$ contiene una terna con $D\neq0$, contiene un rombo de altura $2D$ construido a
+partir de esa terna.
+\end{coro}
+\Lean{condicion\_minima\_estructural, rombo\_en\_generado, en\_opcion1}
+\begin{proof}
+Si $\mathcal G$ no contiene rombos, es distributivo (Corolario~\ref{dis:recip}) y el
+Teorema~\ref{dis:ie} se aplica a toda subfamilia. Si a) vale para toda subfamilia, en particular
+para toda terna, y $D=0$ en $\mathcal G$; luego no hay rombos. La última frase es el
+Teorema~\ref{dis:teodedekind} aplicado dentro de $\mathcal G$.
+\end{proof}
+
+\noindent Así, la condición mínima para que una familia finita cumpla la inclusión y exclusión y las
+leyes distributivas generales es que el defecto sea $0$ en el subretículo que genera. No es un
+axioma nuevo: es una propiedad que una familia dada tiene o no tiene.
+
+\begin{obs}[Mirar solo las ternas de la familia no basta]\label{dis:cuatro}
+La condición debe valer en el subretículo generado, no solo en las ternas de la familia. En
+$\Lin\K$, sobre el fondo $S_n$ ($n\in\Z$ cualquiera), los cuatro puntos
+\[
+a=S_n+\gen{e_n},\quad b=S_n+\gen{e_{n+1}},\quad c=S_n+\gen{e_{n+2}},\quad
+d=S_n+\gen{e_n+e_{n+1}+e_{n+2}}
+\]
+(nivel $n+1$) tienen $D=0$ en sus cuatro ternas: tres cualesquiera son independientes en la ventana
+$[S_n,S_{n+3}]$, así que cada suma de dos tiene nivel $n+2$, la suma de los tres nivel $n+3$ y todas
+las intersecciones son $S_n$, y $D=3(n+2)-3(n+1)-(n+3)+n=0$. Sin embargo
+\[
+IE=4(n+1)-6n+4n-n=n+4,
+\]
+mientras que su supremo $S_{n+3}$ tiene nivel $n+3$. El rombo que predice el
+Corolario~\ref{dis:estructural} es explícito: la recta $a\Up b=S_n+\gen{e_n,e_{n+1}}$ corta a la recta
+$c\Up d=S_n+\gen{e_{n+2},\,e_n+e_{n+1}}$ en el punto $p=S_n+\gen{e_n+e_{n+1}}$, distinto de $a$ y
+de $b$, y $(S_n,a,b,p,a\Up b)$ es un rombo de altura $2$ dentro del subretículo generado. Lo mismo
+vale para cuatro objetos cualesquiera de nivel $\delta L+1$ sobre un fondo $L$, en posición general
+y bajo un objeto de nivel $\delta L+3$.
+\end{obs}
+\Lean{cuatro\_puntos, cuatro\_puntos\_lineal, cuatro\_puntos\_rombo}
+
+\begin{negativos}
+Con $n=-4$: cuatro puntos de nivel $-3$ sobre $S_{-4}$, en posición general dentro de $S_{-1}$
+(nivel $-1$). La inclusión y exclusión predice nivel $0$ para su supremo, pero el supremo real es
+$S_{-1}$, de nivel $-1$. El punto $p=S_{-4}+\gen{e_{-4}+e_{-3}}$ completa el rombo
+$(S_{-4},a,b,p,S_{-2})$, con niveles $-4$, $-3$ y $-2$.
+\end{negativos}
+
+\begin{obs}[Las leyes generales fallan sin la condición]\label{dis:falla}
+En un rombo $P\le X,Y,Z\le T$ (Ejemplo~\ref{dis:romboLin}, con $P=S_n$, $T=S_{n+2}$) fallan las
+formas generales de b) del Teorema~\ref{dis:ie}, y también la equivalencia entre a) y b) para
+cuatro objetos, en ambos sentidos. Por ejemplo,
+$X\Dn(Y\Up Z)\cong X$ pero $(X\Dn Y)\Up(X\Dn Z)\cong S_n$.
+\end{obs}
+\Lean{prop107\_ida\_falla, prop107\_vuelta\_falla, prop108\_falla}
+
+\section{Dónde vale la distributividad}
+
+\begin{teo}[LibreP]\label{dis:libreP}
+En LibreP (Modelo~\ref{mod:LibreP}), que tiene objetos de todo nivel entero y pares sin $m$:
+\begin{itemize}
+\item[a)] $A\Dn B$ existe si y solo si $A$ y $B$ tienen una cota inferior común, y entonces es el
+mínimo coordenada a coordenada de los exponentes;
+\item[b)] para toda cota $L$, de cualquier nivel, $D\equiv0$ en $\mathrm{Arriba}(L)$: no hay rombos y
+el Teorema~\ref{dis:ie} vale para toda familia finita con una cota inferior común;
+\item[c)] sin cota común, cada ley distributiva vale en cuanto existen los $\Dn$ que menciona:
+$A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$ si existen los tres ínfimos, y
+$A\Up(B\Dn C)\cong(A\Up B)\Dn(A\Up C)$ si existen los dos.
+\end{itemize}
+Por ejemplo, $2$ y $3$ no tienen cota inferior común (así que $D(6,2,3)$ no está definido), pero
+$6\Dn(2\Up3)=6=2\Up3=(6\Dn2)\Up(6\Dn3)$.
+\end{teo}
+\Lean{Resto.LibrePDist.coord\_glb, glb\_iff\_cota, niveles, distrib\_arriba, D\_libreP, sin\_rombo\_libreP, ie\_libreP, prop107\_libreP, prop108\_libreP, dist\_parcial\_inf, dist\_parcial\_sup, ejemplo\_623}
+\begin{proof}[Idea de la demostración]
+Cada objeto se identifica con su vector de exponentes en $\Zfin$, y el orden es el coordenada a
+coordenada. La condición que define al modelo (exponentes de $2$ y de $3$ en $\{0,1\}$, no ambos
+nulos) es \emph{convexa}: si $L\le A$ y $L\le B$ coordenada a coordenada y $L$ la cumple, entonces
+el mínimo $\min(A,B)$ también, porque sus exponentes de $2$ y $3$ están entre los de $L$ y los de
+$A$ o $B$, y no pueden ser ambos nulos si los de $L$ no lo son. Así $\min(A,B)$ es un objeto, es
+cota inferior común y está encima de toda otra: es el ínfimo. El supremo es siempre el máximo. En
+$\Z$ el mínimo y el máximo distribuyen, coordenada por coordenada; por eso $D\equiv0$ sobre toda
+cota. El nivel $n$ lo realiza, por ejemplo, $2\cdot5^{\,n-1}$. La parte c) es una verificación
+coordenada a coordenada de la misma clase (formalizada en Lean).
+\end{proof}
+
+\begin{negativos}
+En LibreP sea $L=2/125$ (exponentes $1,0,-3$ en $2,3,5$; nivel $-2$), y en $\mathrm{Arriba}(L)$ los
+objetos $A=6/125$, $B=2/25$, $C=14/125$ (nivel $-1$). Los supremos dos a dos son $6/25$, $42/125$ y
+$14/25$ (nivel $0$), el supremo de los tres es $42/25$ (nivel $1$) y el ínfimo de los tres es
+$2/125$ (nivel $-2$). Entonces $D=0+0+0-3(-1)-1+(-2)=0$.
+\end{negativos}
+
+En resumen, la distributividad vale:
+\begin{itemize}
+\item \textit{En todo el modelo:} $\Q_+$ y $\Zfin$ (supremo e ínfimo son máximo y mínimo de
+exponentes), la familia de ortantes y el modelo monoidal (Modelos~\ref{mod:Q},~\ref{mod:ortantes}
+y~\ref{mod:monoidal}), en todos los niveles.
+\item \textit{Sobre toda cota:} LibreP (Teorema~\ref{dis:libreP}), en todos los niveles; los pares
+sin $m$ no impiden las leyes donde sus términos existen.
+\item \textit{Localmente en $\Lin\K$:} los subespacios coordenados, generados por una cola $S_n$ y
+vectores básicos $e_i$, forman un subretículo distributivo con objetos de todo nivel entero. (Un
+subespacio coordenado es $\gen{e_i:i\in X}$ con $X\subseteq\Z$ que contiene a todos los enteros
+menores que algún $a$ y está contenido en los menores que algún $b$; suma e intersección
+corresponden a unión e intersección de los conjuntos $X$, que distribuyen.)
+\item \textit{No vale:} exactamente en los subretículos que contienen un rombo
+(Corolario~\ref{dis:recip}), como el del Ejemplo~\ref{dis:romboLin} o el de la
+Observación~\ref{dis:cuatro}, en cualquier nivel.
+\end{itemize}
+\Lean{distrib\_Z3, coordenados\_distrib, S\_coordenado, CMC.distributiva, distributiva, D\_libreP, distribEn\_iff\_sin\_rombo}
+
+\begin{resumen}
+\begin{itemize}
+\item La distributividad no es un axioma ni un teorema del sistema: $\Lin\K$ cumple el sistema
+mínimo y tiene rombos en todo nivel.
+\item El defecto $D(A,B,C)\ge0$ mide la falla: es la diferencia de niveles en cada ley distributiva
+y la diferencia entre la inclusión y exclusión y el nivel real del supremo.
+\item Un rombo tiene defecto igual a la mitad de su altura; recíprocamente, toda terna con $D>0$
+produce, con $\Up$ y $\Dn$, un rombo de altura $2D$ (recíproco de Dedekind).
+\item La condición mínima para la inclusión y exclusión de una familia finita es $D=0$ en el
+subretículo que genera; mirar solo las ternas de la familia no basta.
+\item Vale en $\Q_+$, en los ortantes, en el modelo monoidal, sobre toda cota en LibreP y en los
+subespacios coordenados de $\Lin\K$, en todos los niveles.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+Pruebe directamente que $D(A,B,C)=0$ en $\Q_+$ para todos $A,B,C$ con cota común, usando que
+$\max(s,t)+\min(s,t)=s+t$ y que $\max$ y $\min$ distribuyen en $\Z$.
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\K$ construya un rombo de altura $4$ con piso $S_{-8}$ (por ejemplo, con tres planos de
+$\K^4$ que se cortan dos a dos solo en el origen y suman todo $\K^4$). Calcule su defecto con la
+Proposición~\ref{dis:romboprop}.
+\end{ejer}
+
+\begin{ejer}
+Aplique la construcción de Dedekind a la terna $A=S_{-3}+\gen{e_{-3}}$,
+$B=S_{-3}+\gen{e_{-2}}$, $C=S_{-3}+\gen{e_{-3}+e_{-2}}$ de $\Lin\K$ y verifique que devuelve el mismo
+rombo.
+\end{ejer}
+
+\begin{ejer}
+Para los cuatro puntos de la Observación~\ref{dis:cuatro} con $n=-4$, calcule
+$\delta\big((a\Up b)\Dn(c\Up d)\big)$ con la valuación y compruebe que es $-3$.
+\end{ejer}
+
+
+% =====================================================================
+\chapter{Regularidad pivotal}\label{cap:pivotal}
+
+En el espacio proyectivo de dimensión $3$, tómese un punto $A$ y una recta $R$ que no pasa por $A$.
+Hay dos familias naturales asociadas al par: los puntos $B$ de $R$, y las rectas $S$ que pasan por
+$A$ dentro del plano que $A$ y $R$ generan. Entre ellas hay una biyección: a cada punto $B$ de $R$
+le corresponde la recta $AB$, y a cada recta $S$ por $A$ su punto de corte con $R$. Es el haz de
+rectas por $A$ visto desde $R$. En este capítulo esta situación se formula solo con niveles,
+supremos e ínfimos, bajo el nombre de \emph{par pivotal}, y se prueba que su comportamiento es
+completamente regular en cualquier nivel entero: la biyección, la forma de los dos ``pivotes'' y la
+existencia de pares pivotales a partir de cualquier objeto.
+
+\section{Pares pivotales y pivotes}
+
+\begin{defi}[Par pivotal y pivotes]\label{piv:par}
+Un par $(A,R)$ es un \defin{par pivotal} si $\delta R=\delta A+1$, existe $m(A,R)$ y
+$\delta(R\Up A)=\delta R+1$. Su \defin{pivote derecho} y su \defin{pivote izquierdo} son
+\[
+\begin{aligned}
+[A;R\rangle&=\{B:\ B\le R,\ \delta B=\delta A,\ \delta(A\Up B)=\delta R\},\\
+\langle A;R]&=\{S:\ A\le S,\ \delta S=\delta R,\ \delta(R\Dn S)=\delta A\}.
+\end{aligned}
+\]
+\end{defi}
+\Lean{ParPivotal, PivDer, PivIzq}
+
+\begin{intuicion}
+En $\R^3$ vectorial, sea $A$ una recta por el origen y $R$ un plano por el origen que no la
+contiene (nivel $=$ dimensión). Entonces $A\cap R=\{0\}$ y $A+R=\R^3$, de dimensión
+$\dim R+1$: es un par pivotal. El pivote derecho está formado por las rectas $B$ contenidas en $R$
+(todas cumplen $\dim(A+B)=2$). El pivote izquierdo, por los planos $S$ que contienen a $A$ (todos
+cortan a $R$ en una recta). La biyección es $B\mapsto A+B$, con inversa $S\mapsto R\cap S$.
+\end{intuicion}
+
+\begin{teo}[Regularidad pivotal]\label{piv:regularidad}
+Sea $(A,R)$ un par pivotal.
+\begin{itemize}
+\item[a)] $A$ no está debajo de $R$ y $\delta(R\Dn A)=\delta A-1$.
+\item[b)] Para $B\in[A;R\rangle$: $B\cong R\Dn(A\Up B)$. Para $S\in\langle A;R]$:
+$S\cong A\Up(R\Dn S)$.
+\item[c)] Si $B\ncong B'$ están en $[A;R\rangle$, entonces $B\Up B'\cong R$; si $S\ncong S'$ están en
+$\langle A;R]$, entonces $S\Dn S'\cong A$.
+\item[d)] $B\mapsto A\Up B$ es una biyección de $[A;R\rangle$ en $\langle A;R]$, con inversa
+$S\mapsto R\Dn S$.
+\item[e)] Si $B,C\in[A;R\rangle$ y $B\ncong C$, entonces $(C,A\Up B)$ y $(B,A\Up C)$ son pares
+pivotales. La hipótesis $B\ncong C$ es necesaria: $(B,A\Up B)$ nunca es pivotal.
+\item[f)] Todo el pivote derecho está sobre $A\Dn R$, y el ínfimo de cualquier familia finita del
+pivote con al menos dos objetos no congruentes existe y es $A\Dn R$, de nivel $\delta A-1$.
+\end{itemize}
+\end{teo}
+\Lean{prop94, lema95a, lema95b, prop96a, prop96b, prop97, prop98, prop98\_falla, pivote\_sobre\_glb, flecha\_abajo\_pivote, flecha\_abajo\_finita}
+\begin{proof}
+Sea $x=\delta A$, de modo que $\delta R=x+1$ y $\delta(A\Up R)=x+2$. Todo se reduce a (H2) y (H3).
+
+a) Si $A\le R$, entonces $R\Up A\cong R$, de nivel $x+1\neq x+2$. Luego $A\not\le R$. Como existe
+$m(A,R)$, la valuación da $\delta(R\Dn A)=x+(x+1)-(x+2)=x-1$.
+
+b) Sea $B\in[A;R\rangle$. Como $B\le R$ y $B\le A\Up B$, el objeto $B$ es cota inferior común de $R$ y
+$A\Up B$, y $B\le R\Dn(A\Up B)$. Calculemos el nivel de este ínfimo con la valuación. El supremo
+$R\Up(A\Up B)$ es $A\Up R$ (porque $B\le R$), de nivel $x+2$, y $\delta(A\Up B)=x+1$; luego
+\[
+\delta\big(R\Dn(A\Up B)\big)=(x+1)+(x+1)-(x+2)=x=\delta B,
+\]
+y (H2) da $B\cong R\Dn(A\Up B)$.
+
+Sea ahora $S\in\langle A;R]$. Entonces $A\le S$ y $R\Dn S\le S$, así que $A\Up(R\Dn S)\le S$. El objeto
+$A\Dn R$ (que existe) está debajo de $A$ y de $R$, y como $A\le S$, también de $R\Dn S$; por eso el
+par $(A,R\Dn S)$ tiene cota común y $A\Dn(R\Dn S)\cong(A\Dn R)\Dn S\cong A\Dn R$, de nivel $x-1$ por a).
+La valuación da
+\[
+\delta\big(A\Up(R\Dn S)\big)=x+x-(x-1)=x+1=\delta S,
+\]
+y (H2) da $S\cong A\Up(R\Dn S)$.
+
+c) Sean $B\ncong B'$ en $[A;R\rangle$. Entonces $B\le B\Up B'\le R$, y $\delta R=\delta B+1$, así que
+$\delta(B\Up B')$ es $x$ o $x+1$. Si fuera $x$, por (H2) $B\cong B\Up B'$, luego $B'\le B$ con el mismo
+nivel y $B'\cong B$, contra la hipótesis. Así $\delta(B\Up B')=x+1=\delta R$ y $B\Up B'\cong R$. Para
+$S\ncong S'$ en $\langle A;R]$ el argumento es el dual, con $A\le S\Dn S'\le S$ (el ínfimo existe porque
+$A$ es cota común).
+
+d) Si $B\in[A;R\rangle$, entonces $S=A\Up B$ cumple $A\le S$, $\delta S=x+1=\delta R$ y, por b),
+$R\Dn S\cong B$, de nivel $x$: así $S\in\langle A;R]$. Si $S\in\langle A;R]$, entonces $B=R\Dn S$ cumple
+$B\le R$, $\delta B=x$ y, por b), $A\Up B\cong S$, de nivel $x+1$: así $B\in[A;R\rangle$. Las dos
+fórmulas de b) dicen que las dos funciones son inversas una de la otra.
+
+f) Si $B\in[A;R\rangle$, por b) $B\cong R\Dn(A\Up B)$, y $A\Dn R$ está debajo de $R$ y de $A\le A\Up B$;
+luego $A\Dn R\le B$. Si $B\ncong B'$ están en el pivote, por c) y la valuación,
+$\delta(B\Dn B')=x+x-(x+1)=x-1$; como $A\Dn R\le B\Dn B'$ y ambos tienen nivel $x-1$, son congruentes.
+El ínfimo de una familia finita del pivote existe porque $A\Dn R$ es cota común; está entre
+$A\Dn R$ y $B\Dn B'$, que son congruentes, así que es $A\Dn R$.
+
+e) Sean $B\ncong C$ en $[A;R\rangle$. El par $(C,A\Up B)$ cumple: $\delta(A\Up B)=x+1=\delta C+1$; existe
+$m(C,A\Up B)$, porque por f) el objeto $A\Dn R$ está debajo de $C$ y de $A\le A\Up B$; y por c)
+\[
+(A\Up B)\Up C\cong A\Up(B\Up C)\cong A\Up R,
+\]
+de nivel $x+2=\delta(A\Up B)+1$. Así $(C,A\Up B)$ es pivotal, y por simetría también $(B,A\Up C)$.
+Por último, $B\le A\Up B$, así que $(A\Up B)\Up B\cong A\Up B$ no sube de nivel, y $(B,A\Up B)$ no es
+pivotal.
+\end{proof}
+
+\noindent Observe que en la parte f) hace falta que la familia tenga dos objetos no congruentes: un
+solo objeto $B$ del pivote es su propio ínfimo, de nivel $\delta A$.
+
+\section{Existencia de pares pivotales}
+
+\begin{teo}[Existencia]\label{piv:existe}
+Todo objeto $A$ es el izquierdo de un par pivotal, todo $R$ es el derecho de uno, y todo objeto
+pertenece al pivote derecho de algún par pivotal.
+\end{teo}
+\Lean{existe\_par\_izq, existe\_par\_der, caracterizacion}
+\begin{proof}
+Las tres construcciones usan el \Ax{3}.b (Axioma~\ref{ax:3}) y la valuación. Recordemos
+(capítulo~\ref{cap:u}) que debajo y encima de cualquier objeto hay objetos de todos los niveles
+menores y mayores.
+
+\textit{Izquierdo.} Sea $x=\delta A$ y $K\le A$ con $\delta K=x-1$. El \Ax{3}.b, aplicado a $K\le A$
+con $w=x+1>x-1$, da un $R$ de nivel $x+1$ tal que existe $m(A,R)$ y $A\Dn R\cong K$. Por la valuación,
+$\delta(A\Up R)=x+(x+1)-(x-1)=x+2=\delta R+1$. Así $(A,R)$ es pivotal.
+
+\textit{Derecho.} Sea $y=\delta R$ y $K\le R$ con $\delta K=y-2$. El \Ax{3}.b, aplicado a $K\le R$ con
+$w=y-1>y-2$, da un $A$ de nivel $y-1$ tal que existe $m(R,A)$ y $R\Dn A\cong K$. Entonces
+$\delta(A\Up R)=(y-1)+y-(y-2)=y+1$, y $(A,R)$ es pivotal.
+
+\textit{Pivote.} Sea $B$ un objeto, $x=\delta B$, $R\ge B$ con $\delta R=x+1$ y $K\le B$ con
+$\delta K=x-1$. El \Ax{3}.b, aplicado a $K\le R$ (niveles $x-1<x+1$) con $w=x$, da un $A$ de nivel $x$
+con $m(R,A)$ y $R\Dn A\cong K$. Como en el caso anterior, $\delta(A\Up R)=x+(x+1)-(x-1)=x+2$, así que
+$(A,R)$ es pivotal. Veamos que $B\in[A;R\rangle$. Ya $B\le R$ y $\delta B=\delta A$. Además $K$ está
+debajo de $A$ y de $B$, así que $A\Dn B$ existe, y $K\le A\Dn B\le R\Dn A\cong K$ (porque $B\le R$); luego
+$A\Dn B\cong K$, de nivel $x-1$, y $\delta(A\Up B)=x+x-(x-1)=x+1=\delta R$.
+\end{proof}
+
+\begin{ejem}[Pivotes en niveles negativos]\label{piv:ejQ}
+En $\Q_+$ (Modelo~\ref{mod:Q}) sean $A=1/15$ (nivel $-2$) y $R=1/2$ (nivel $-1$). El ínfimo es
+$A\Dn R=\mathrm{mcd}=1/30$ (nivel $-3$) y el supremo $A\Up R=\mathrm{mcm}=1$ (nivel $0$): es un par
+pivotal.
+\begin{itemize}
+\item \textit{Pivote derecho.} Los $B\le 1/2$ de nivel $-2$ son los $1/(2p)$ con $p$ primo. Para
+$p=3$: $A\Up(1/6)=1/3$ (nivel $-1$), sirve. Para $p=5$: $A\Up(1/10)=1/5$, sirve. Para $p=2$ o
+$p\ge7$: $A\Up B=1$ (nivel $0$), no sirve. Así $[A;R\rangle=\{1/10,\ 1/6\}$.
+\item \textit{Pivote izquierdo.} Los $S\ge 1/15$ de nivel $-1$ son los $p/15$. Para $p=3$ ($S=1/5$) y
+$p=5$ ($S=1/3$), $R\Dn S$ es $1/10$ y $1/6$ (nivel $-2$), sirven; para los demás, $R\Dn S=1/30$, no
+sirven. Así $\langle A;R]=\{1/5,\ 1/3\}$.
+\item La biyección lleva $1/10\mapsto1/5$ y $1/6\mapsto1/3$. Además $1/10\Up1/6=1/2=R$ (parte c) y
+$1/10\Dn1/6=1/30=A\Dn R$ (parte f).
+\end{itemize}
+\end{ejem}
+\Lean{ejemplo\_Z3\_negativo}
+
+\begin{negativos}
+\textit{El haz de planos, en los niveles $-6$ a $-3$.} En $\Lin\K$ (Modelo~\ref{mod:Lin}) sea
+$A=S_{-6}+\gen{e_{-4}}$ (nivel $-5$) y $R=S_{-4}$ (nivel $-4$). Entonces $A\cap R=S_{-6}$ (nivel $-6$)
+y $A+R=S_{-3}$ (nivel $-3$): es un par pivotal, que dentro de la ventana $[S_{-6},S_{-3}]$ es una recta
+$A$ de $\K^3$ y un plano $R$ que no la contiene. Por la parte f), el pivote derecho está sobre
+$S_{-6}$: son las ``rectas'' $S_{-6}+\gen{v}$ con $v\in\gen{e_{-6},e_{-5}}$ no nulo, infinitas si $\K$
+es infinito. El pivote izquierdo está formado por los planos de la ventana que contienen a $A$. La
+biyección es la del haz: cada recta del plano $R$ determina con $A$ un plano, y cada plano por $A$
+corta a $R$ en una recta.
+\end{negativos}
+
+\begin{resumen}
+\begin{itemize}
+\item Un par pivotal $(A,R)$ tiene $\delta R=\delta A+1$, ínfimo de nivel $\delta A-1$ y supremo de
+nivel $\delta R+1$; es un punto y una recta que no pasa por él, en cualquier nivel.
+\item El pivote derecho (objetos de $R$ del nivel de $A$) y el izquierdo (objetos sobre $A$ del
+nivel de $R$) están en biyección por $B\mapsto A\Up B$, con inversa $S\mapsto R\Dn S$.
+\item Dos objetos distintos de un pivote generan $R$ (o se cortan en $A$), y todo el pivote derecho
+está sobre $A\Dn R$.
+\item Todo objeto es izquierdo y derecho de algún par pivotal y pertenece a algún pivote; las
+pruebas usan solo el \Ax{3}.b y el \Ax{4}.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+En $\Q_+$, con $A=1/21$ y $R=1/2$, verifique que $(A,R)$ es pivotal y calcule sus dos pivotes y la
+biyección entre ellos.
+\end{ejer}
+
+\begin{ejer}
+Pruebe que si $(A,R)$ es pivotal, el pivote izquierdo $\langle A;R]$ está debajo de $A\Up R$, y que el
+supremo de dos objetos no congruentes de $\langle A;R]$ es $A\Up R$.
+\end{ejer}
+
+\begin{ejer}
+En el ejemplo de $\Lin\K$ con $A=S_{-6}+\gen{e_{-4}}$ y $R=S_{-4}$, tome $B=S_{-6}+\gen{e_{-6}}$ y
+$C=S_{-6}+\gen{e_{-5}}$ en el pivote derecho y verifique la parte e): $(C,A\Up B)$ es pivotal.
+\end{ejer}
+
+\begin{ejer}
+Siga la prueba del Teorema~\ref{piv:existe} en $\Q_+$ con $B=1/6$ (nivel $-2$), $R=1/2$ y
+$K=1/30$: encuentre un $A$ de nivel $-2$ con $R\Dn A=1/30$ y compruebe que $1/6\in[A;R\rangle$.
+\end{ejer}

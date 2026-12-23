@@ -1,0 +1,13 @@
+name = "hilbert"
+defaultTargets = ["Hilbert"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_lib]]
+name = "Hilbert"
+
+[[lean_lib]]
+name = "Dimz"

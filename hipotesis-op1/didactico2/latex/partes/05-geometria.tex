@@ -1,0 +1,512 @@
+% =====================================================================
+%  Parte de geometría: grupo I de Hilbert, paralelismo, orden y grupo II
+% =====================================================================
+% Macros locales de este archivo (prefijo hil)
+\newcommand{\hilu}{\mathrel{u}}            % "yace en" (relación u)
+\newcommand{\hilnu}{\mathrel{\not{\!u}}}   % "no yace en"
+
+\chapter{El grupo I de Hilbert generalizado}\label{cap:hilbert}
+
+Hilbert organizó la geometría euclidiana en cinco grupos de axiomas. El primero, el de
+\emph{incidencia}, habla solo de qué puntos están en qué rectas y en qué planos, sin medir nada.
+Una teoría que pretenda generalizar la noción de dimensión tiene que reproducir, como mínimo, esa
+geometría de incidencia: en $\R^n$ y también cuando los niveles son negativos. En este capítulo se
+muestra que los ocho enunciados del grupo I valen en todo modelo del sistema mínimo, con la relación
+$t$ como incidencia entre niveles adyacentes y con el Ax3 como el axioma que garantiza que los
+espacios existen. No se agrega ningún axioma: los ocho enunciados son teoremas. El precio es leerlos
+\emph{sobre un fondo}, un objeto que hace el papel del vacío de la geometría clásica y que puede
+estar en cualquier nivel entero.
+
+En todo el capítulo se trabaja en el cociente $\C/\!\cong$: ``$p=q$'' significa $p\cong q$, y
+``$p\ne q$'' significa $p\not\cong q$. Escribimos $p\hilu x$ (``$p$ yace en $x$'') y $p\hilnu x$
+para su negación. Recuerde que $p\hilu x$ implica $\delta p\le\delta x$, y que dos objetos
+comparables del mismo nivel son congruentes (capítulo~\ref{cap:u}).
+
+\section{Los ocho axiomas de incidencia}\label{hil:sec-clasico}
+
+En la forma clásica, agrupados en el orden en que los usaremos, los axiomas del grupo I dicen:
+\begin{itemize}
+\item[I1)] Por dos puntos distintos pasa una recta.
+\item[I2)] Esa recta es única.
+\item[I3)] Por tres puntos no colineales pasa un plano.
+\item[I4)] Ese plano es único.
+\item[I5)] Si dos puntos distintos de una recta están en un plano, toda la recta está en él.
+\item[I6)] Si dos planos distintos tienen un punto común, tienen otro punto común.
+\item[I7)] Toda recta tiene al menos dos puntos distintos; todo plano tiene al menos tres puntos no
+colineales.
+\item[I8)] Hay cuatro puntos no coplanares.
+\end{itemize}
+En $\R^3$ los puntos, las rectas y los planos son los subespacios afines de dimensión $0$, $1$ y
+$2$. Para la teoría de este texto se toma la versión \emph{proyectiva}, que es la que se lee en el
+retículo de subespacios vectoriales: un punto es una recta vectorial, una recta es un plano
+vectorial, y así sucesivamente. En esa lectura el vacío tiene dimensión $-1$, los puntos $0$, las
+rectas $1$, los planos $2$ y el espacio $3$. Es la primera señal de que los niveles negativos no son
+un accidente: ya el vacío clásico está en un nivel negativo.
+
+\section{Por qué no basta una lectura global}\label{hil:sec-global}
+
+La lectura más ingenua sería fijar niveles: punto $=$ objeto de nivel $x$, recta $=$ objeto de nivel
+$x+1$, plano $=$ objeto de nivel $x+2$. No funciona, en ningún modelo.
+
+\begin{prop}[Dos objetos con $m$ en una ``recta'']\label{hil:recta-m}
+Con Ax2 y Ax4: si $a\ne b$ son de nivel $x$ y existe $m(a,b)$, entonces hay un objeto de nivel $x+1$
+encima de ambos si y solo si $m(a,b)=x-1$.
+\end{prop}
+\begin{proof}
+Si $m(a,b)=x-1$, el Ax4 (Axioma~\ref{ax:4}) da $M(a,b)=x+x-(x-1)=x+1$, y $a\Up b$ es un objeto de
+nivel $x+1$ encima de los dos. Recíprocamente, sea $r$ de nivel $x+1$ con $a\hilu r$ y $b\hilu r$.
+Entonces $a\hilu a\Up b\hilu r$. Como $a\ne b$ tienen el mismo nivel, $b\hilnu a$, así que
+$a\Up b\ne a$ y su nivel es mayor que $x$; como no supera $x+1$, es $x+1$. El Ax4 da
+$m(a,b)=x+x-(x+1)=x-1$.
+\end{proof}
+\Lean{recta\_iff\_m}
+
+\begin{prop}[Cortes tan profundos como se quiera]\label{hil:corte-profundo}
+Con Ax3: para todo $a$ de nivel $x$ y todo $k\ge1$ hay $b$ de nivel $x$ con $m(a,b)=x-k$.
+\end{prop}
+\begin{proof}
+Hay un $c\hilu a$ de nivel $x-k$ (capítulo~\ref{cap:u}: debajo de todo objeto hay objetos de
+todos los niveles menores). El Ax3.b (Axioma~\ref{ax:3}), aplicado a $c\hilu a$ con $w=x$, da un
+$b$ de nivel $x$ con $m(a,b)$ existente y $c\cong a\Dn b$. Luego $m(a,b)=\delta(a\Dn b)=x-k$.
+\end{proof}
+\Lean{pares\_corte\_profundo}
+
+\noindent Juntando las dos proposiciones: dado $a$ de nivel $x$, el $b$ con $m(a,b)=x-2$ no comparte
+ninguna ``recta'' de nivel $x+1$ con $a$. Así, I1 leído sobre todo $\C$ es falso en todo modelo, y lo
+mismo pasa con I3 e I6. En cambio I2, I4, I5, I7 e I8 globales sí valen. Además no hay un nivel
+máximo que haga de ``espacio total'' (capítulo~\ref{cap:sistema}).
+\Lean{no\_hilbert\_I1, no\_hilbert\_I3, no\_hilbert\_I6, hilbert\_I2, hilbert\_I4, hilbert\_I5,
+hilbert\_I7\_recta, hilbert\_I7\_plano, hilbert\_I8}
+
+\begin{negativos}
+En $\Q_+$ (Modelo~\ref{mod:Q}) sean $a=1/6$ y $b=1/35$, de nivel $-2$. Su máximo común divisor
+es $1/210$, de nivel $-4$, y su mínimo común múltiplo es $1$, de nivel $0$. Así $m(a,b)=-4\ne-3$, y
+ningún objeto de nivel $-1$ está encima de los dos: el único candidato sería un múltiplo común de
+nivel $-1$, y todo múltiplo común es múltiplo de $1$. Los dos ``puntos'' de nivel $-2$ viven en
+geometrías distintas.
+\end{negativos}
+
+\begin{intuicion}
+En $\R^4$, dos planos vectoriales que solo se cortan en el origen generan todo $\R^4$: no hay un
+subespacio de dimensión $3$ que contenga a ambos. Si los planos se toman como ``puntos'', esos dos
+``puntos'' no tienen ``recta'' común. La salida clásica es fijar un subespacio de referencia y mirar
+solo lo que está encima de él. Eso es el fondo.
+\end{intuicion}
+
+\section{Fondos, puntos, rectas y planos}\label{hil:sec-fondos}
+
+\begin{defi}[Objetos sobre un fondo]\label{hil:fondo}
+Sea $o\in\C$ (el \defin{fondo}) de nivel $\delta o=d\in\Z$ cualquiera. Sobre $o$:
+\begin{itemize}
+\item $p$ es un \defin{punto} si $o\hilu p$ y $\delta p=d+1$;
+\item $r$ es una \defin{recta} si $o\hilu r$ y $\delta r=d+2$;
+\item $\pi$ es un \defin{plano} si $o\hilu\pi$ y $\delta\pi=d+3$;
+\item $\Omega$ es un \defin{espacio de dimensión $n$} ($n\in\N$) si $o\hilu\Omega$ y
+$\delta\Omega=d+n+1$.
+\end{itemize}
+Tres puntos son \defin{colineales} si yacen en una misma recta sobre $o$; cuatro son
+\defin{coplanares} si yacen en un mismo plano sobre $o$.
+\end{defi}
+\Lean{Punto, Recta, Plano, EspacioN, ColSobre, CopSobre}
+
+\begin{defi}[Ventana]\label{def:ventana}
+Si $o\hilu\Omega$, la \defin{ventana} $[o,\Omega]$ es el conjunto de los $x$ con $o\hilu x$ y
+$x\hilu\Omega$. Su \defin{altura} es $\delta\Omega-\delta o$. La ventana $[o,\Omega]$ es
+\defin{generada por sus puntos} (o simplemente \emph{generada}) si para todo $y$ de la ventana con
+$y\ne\Omega$ hay un punto $q$ sobre $o$ con $q\hilu\Omega$ y $q\hilnu y$.
+\end{defi}
+\Lean{Separa}
+
+\noindent En palabras: una ventana es generada si ningún objeto propio de ella contiene a todos sus
+puntos. La altura $n+1$ de la ventana de un espacio de dimensión $n$ es una diferencia de niveles; los
+niveles mismos, $d,d+1,\dots,d+n+1$, son enteros cualesquiera. Con $d=-1$ y $n=3$ se recupera la
+lectura clásica (puntos en $[0]$, rectas en $[1]$, planos en $[2]$, espacio en $[3]$); con $d=-5$
+el mismo espacio tridimensional vive en los niveles $-5,\dots,-1$.
+
+\begin{intuicion}
+En $\R^4$ con el origen $\{0\}$ como fondo, los puntos son las rectas vectoriales, las rectas son
+los planos vectoriales y los planos son los hiperplanos: es el espacio proyectivo de dimensión $3$.
+Si en lugar de $\{0\}$ se toma como fondo una recta vectorial $L$, lo que queda encima de $L$ es una
+copia del retículo de subespacios de $\R^4/L\cong\R^3$. Cambiar de fondo es cambiar de ``vacío''.
+\end{intuicion}
+
+\begin{ejem}[Un fondo en un nivel negativo de $\Q_+$]\label{hil:ej-fondo}
+En $\Q_+$ sea $o=1/30$, de nivel $d=-3$. Los puntos sobre $o$ son los $o\cdot p$ con $p$ primo:
+$1/15$, $1/10$, $1/6$ (multiplicar por $2$, $3$, $5$), $7/30$, $11/30$, etc., todos de nivel $-2$.
+Las rectas son los $o\cdot p\cdot p'$ (nivel $-1$), por ejemplo $1/5=o\cdot2\cdot3$ o
+$2/15=o\cdot2\cdot2$, y los planos los $o\cdot p\cdot p'\cdot p''$ (nivel $0$). Como multiplicar por
+$30$ es un automorfismo que sube todos los niveles en $3$ (Modelo~\ref{mod:Q}), la geometría sobre
+$1/30$ es una copia exacta de la geometría sobre $1$, bajada tres niveles.
+\end{ejem}
+
+\begin{prop}[Los puntos son los $t$-sucesores del fondo]\label{hil:punto-t}
+Con Ax1, Ax2 y Ax3: $p$ es un punto sobre $o$ si y solo si $o\,t\,p$.
+\end{prop}
+\begin{proof}
+Entre niveles consecutivos, $o\hilu p$ equivale a $o\,t\,p$ (capítulo~\ref{cap:u}; usa Ax1), y
+$o\,t\,p$ obliga a $\delta p=\delta o+1$. La equivalencia pasa al cociente porque $t$ y $u$ son
+compatibles con $\cong$.
+\end{proof}
+\Lean{punto\_iff\_t}
+
+\noindent Así, la relación primitiva $t$ es exactamente la incidencia ``punto sobre el fondo''.
+
+\begin{lema}[Entre dos niveles consecutivos no hay nada]\label{hil:entre}
+Si $a\hilu g\hilu b$ y $\delta b=\delta a+1$, entonces $g=a$ o $g=b$.
+\end{lema}
+\begin{proof}
+El nivel de $g$ está entre $\delta a$ y $\delta a+1$. Si es $\delta a$, $a$ y $g$ son comparables
+del mismo nivel, luego congruentes; si es $\delta b$, lo mismo con $g$ y $b$.
+\end{proof}
+
+\begin{lema}[Agregar un punto sube un nivel]\label{hil:sup-punto}
+Con Ax2 y Ax4: si $o\hilu x$ y $p$ es un punto sobre $o$ con $p\hilnu x$, entonces $x\Dn p=o$ y
+$\delta(x\Up p)=\delta x+1$.
+\end{lema}
+\begin{proof}
+Como $o$ es cota inferior común de $x$ y $p$, existe $m(x,p)$ (Proposición~\ref{prop:basicas}.b), y
+$g=x\Dn p$ está encima de toda cota inferior común, en particular $o\hilu g$; además $g\hilu p$. Por
+el Lema~\ref{hil:entre}, $g=o$ o $g=p$. Si fuera $g=p$, sería $p\hilu x$. Luego $g=o$, de nivel $d$,
+y el Ax4 da $\delta(x\Up p)=M(x,p)=\delta x+(d+1)-d=\delta x+1$.
+\end{proof}
+\Lean{$\delta$\_sup\_punto}
+
+\noindent Este lema es el motor de todo el capítulo: es la versión abstracta de ``un subespacio más
+una recta vectorial que no contiene es un subespacio de una dimensión más''.
+
+\section{GI1 a GI5 sobre todo fondo}\label{hil:sec-GI15}
+
+\begin{teo}[GI1--GI5]\label{hil:GI15}
+Con Ax2 y Ax4, sea $o$ un fondo de nivel $d\in\Z$ cualquiera.
+\begin{itemize}
+\item[GI1)] Si $p\ne q$ son puntos sobre $o$, $p\Up q$ es una recta sobre $o$ que contiene a $p$ y
+a $q$.
+\item[GI2)] Toda recta sobre $o$ que contiene a dos puntos distintos $p,q$ es $p\Up q$.
+\item[GI3)] Si $p,q,s$ son puntos sobre $o$ no colineales, $p\Up q\Up s$ es un plano sobre $o$ que
+los contiene.
+\item[GI4)] Todo plano sobre $o$ que contiene a tres puntos no colineales $p,q,s$ es $p\Up q\Up s$.
+\item[GI5)] Si dos puntos distintos de una recta $r$ yacen en un plano $\pi$, entonces $r$ yace en
+$\pi$.
+\end{itemize}
+\end{teo}
+\begin{proof}
+GI1) Dos puntos distintos del mismo nivel no son comparables, así que $q\hilnu p$. El
+Lema~\ref{hil:sup-punto} (con $x=p$) da $\delta(p\Up q)=d+2$; además $o\hilu p\hilu p\Up q$ y
+$q\hilu p\Up q$.
+
+GI2) Si $p\hilu r$ y $q\hilu r$, entonces $p\Up q\hilu r$ (el supremo está debajo de toda cota
+superior común). Los dos tienen nivel $d+2$, luego son iguales.
+
+GI3) Los tres puntos son distintos: si dos coincidieran, por ejemplo $p=q$, la recta $p\Up s$ (si
+$p\ne s$) o cualquier recta encima de $p$ (si $p=s$) contendría a los tres. Por GI1, $\ell=p\Up q$
+es una recta, y $s\hilnu\ell$ porque los tres no son colineales. El Lema~\ref{hil:sup-punto} (con
+$x=\ell$) da $\delta(\ell\Up s)=d+3$.
+
+GI4) Como en GI2: $p\Up q\Up s\hilu\pi$ y los dos tienen nivel $d+3$.
+
+GI5) Si $p\ne q$ yacen en $r$, por GI2 es $r=p\Up q$; como $p,q\hilu\pi$, se tiene
+$p\Up q\hilu\pi$.
+\end{proof}
+\Lean{GI1, GI2, GI3, GI4, GI5}
+
+\noindent Note que en ninguna parte se usó el signo de $d$: el fondo puede estar en el nivel $-7$ o
+en el $12$, y la cuenta $\delta x+(d+1)-d=\delta x+1$ es la misma.
+
+\begin{teo}[GI6 en forma de recta]\label{hil:GI6recta}
+Con Ax2 y Ax4, sea $\Omega$ un espacio de dimensión $3$ sobre $o$ y sean $\pi\ne\sigma$ planos sobre
+$o$ con $\pi,\sigma\hilu\Omega$ y un punto común $p$. Entonces $\pi\Dn\sigma$ es una recta sobre $o$
+que contiene a $p$.
+\end{teo}
+\begin{proof}
+Como $\pi\ne\sigma$ tienen el mismo nivel, $\sigma\hilnu\pi$, así que $\pi\Up\sigma\ne\pi$. Además
+$\pi\hilu\pi\Up\sigma\hilu\Omega$ y $\delta\Omega=\delta\pi+1$; por el Lema~\ref{hil:entre},
+$\pi\Up\sigma=\Omega$, de nivel $d+4$. Como $o$ es cota inferior común, $m(\pi,\sigma)$ existe, y el
+Ax4 da $\delta(\pi\Dn\sigma)=(d+3)+(d+3)-(d+4)=d+2$. Finalmente $o$ y $p$ están debajo de $\pi$ y
+de $\sigma$, luego debajo de su ínfimo.
+\end{proof}
+\Lean{GI6\_recta}
+
+\section{Ventanas generadas}\label{hil:sec-generadas}
+
+GI6, GI7 y GI8 piden que haya \emph{suficientes} puntos, y eso no es automático.
+
+\begin{contra}[Una recta con un solo punto]\label{hil:degenerada}
+En $\Q_+$ sea el fondo $o=1/16$, de nivel $-4$, y $\Omega=1$, de nivel $0$. La ventana $[1/16,1]$
+está formada por $1/16$, $1/8$, $1/4$, $1/2$ y $1$: es una cadena, con un solo objeto en cada nivel.
+El objeto $1/4$ (nivel $-2$) es una recta sobre $o$, pero su único punto en la ventana es $1/8$. GI7
+falla para esta recta, y $1/4$ es un objeto propio de la ventana que contiene a su único punto: la
+ventana no es generada.
+\end{contra}
+\Lean{degenerada\_no\_generada}
+
+\begin{intuicion}
+En $\R^n$ todo subespacio es la suma de las rectas vectoriales que contiene, y un subespacio propio
+nunca contiene a todas. Eso es lo que pide la Definición~\ref{def:ventana}: que cada objeto de la
+ventana esté ``hecho de puntos''. En $\Q_+$ el número $1/4=(1/16)\cdot2\cdot2$ no está hecho de
+puntos distintos: repite el mismo primo.
+\end{intuicion}
+
+\begin{lema}[Ventanas generadas elementales]\label{hil:elem}
+\begin{itemize}
+\item[a)] $[o,o]$ es generada; si $p$ es un punto sobre $o$, $[o,p]$ es generada.
+\item[b)] Si $[o,a]$ es generada y $p$ es un punto sobre $o$, entonces $[o,a\Up p]$ es generada.
+\end{itemize}
+\end{lema}
+\begin{proof}
+a) En $[o,o]$ no hay ningún $y\ne o$. En $[o,p]$ el único $y\ne p$ es $o$, y $q=p$ sirve.
+
+b) Sea $y$ en la ventana con $y\ne a\Up p$. Si $p\hilnu y$, sirve $q=p$. Si $p\hilu y$, entonces
+$a\hilnu y$, porque si no $a\Up p\hilu y$ y, siendo $y\hilu a\Up p$, sería $y=a\Up p$. Sea
+$g=y\Dn a$ (existe: $o$ es cota inferior común). Se tiene $o\hilu g\hilu a$ y $g\ne a$, porque
+$a\hilnu y$. Como $[o,a]$ es generada, hay un punto $q\hilu a$ con $q\hilnu g$. Si fuera
+$q\hilu y$, sería $q\hilu y\Dn a=g$. Luego $q\hilnu y$, y $q\hilu a\hilu a\Up p$.
+\end{proof}
+
+\begin{teo}[Herencia]\label{hil:herencia}
+Con Ax2 y Ax4: si $[o,\Omega]$ es generada y $x$ está en la ventana, entonces $[o,x]$ es generada.
+\end{teo}
+\begin{proof}
+Por inducción en $n=\delta\Omega-\delta x$. Si $n=0$, es $x=\Omega$. Supongamos el resultado para
+$n$ y sea $\delta\Omega-\delta x=n+1$. Sea $y$ con $o\hilu y\hilu x$, $y\ne x$; buscamos un punto
+de $[o,x]$ que no yazca en $y$.
+
+\emph{Paso 1.} Como $x\ne\Omega$ y $[o,\Omega]$ es generada, hay un punto $r\hilu\Omega$ con
+$r\hilnu x$. Sea $x'=x\Up r$. Por el Lema~\ref{hil:sup-punto}, $\delta x'=\delta x+1$, así que
+$\delta\Omega-\delta x'=n$ y, por la hipótesis inductiva, $[o,x']$ es generada.
+
+\emph{Paso 2.} También $r\hilnu y$ (si no, $r\hilu x$). Sea $y'=y\Up r$; tiene nivel
+$\delta y+1\le\delta x<\delta x'$, así que $y'\ne x'$, y $y'$ está en la ventana $[o,x']$. Como
+$[o,x']$ es generada, hay un punto $q\hilu x'$ con $q\hilnu y'$. En particular $q\hilnu y$ y
+$q\ne r$. Si $q\hilu x$, terminamos.
+
+\emph{Paso 3.} Si $q\hilnu x$, sea $\ell=q\Up r$, una recta por GI1. El objeto $\ell\Up x$ está
+encima de $x$, es distinto de $x$ (contiene a $r$) y está debajo de $x'$; por el
+Lema~\ref{hil:entre}, $\ell\Up x=x'$. El Ax4 aplicado a $\ell$ y $x$ (que tienen a $o$ como cota
+inferior común) da
+\[
+\delta(\ell\Dn x)=(d+2)+\delta x-(\delta x+1)=d+1,
+\]
+así que $g=\ell\Dn x$ es un punto sobre $o$ con $g\hilu x$.
+
+\emph{Paso 4.} Veamos que $g\hilnu y$. Como $r\hilnu x$ y $g\hilu x$, es $g\ne r$, y $g\Up r$ es una
+recta (GI1) debajo de $\ell$; por GI2, $g\Up r=\ell$. Si fuera $g\hilu y$, tendríamos
+$q\hilu\ell=g\Up r\hilu y\Up r=y'$, en contradicción con $q\hilnu y'$.
+\end{proof}
+\Lean{sep\_hered}
+
+\begin{intuicion}
+El paso 3 es una figura plana: el punto $q$ está fuera de $x$, se traza la recta $qr$ y se toma su
+corte $g$ con $x$. Es una \emph{proyección desde $r$}. El Ax4 garantiza que ese corte es un punto, y
+lo garantiza en cualquier nivel, porque solo usa diferencias de niveles.
+\end{intuicion}
+
+\section{GI6 a GI8 en espacios generados}\label{hil:sec-GI68}
+
+\begin{teo}[GI6--GI8]\label{hil:GI68}
+Con Ax2 y Ax4, sea $\Omega$ un espacio de dimensión $3$ sobre $o$ con $[o,\Omega]$ generada.
+\begin{itemize}
+\item[GI6)] Si dos planos distintos de $\Omega$ tienen un punto común, tienen otro punto común.
+\item[GI7)] Toda recta de $\Omega$ tiene dos puntos distintos; todo plano de $\Omega$ tiene tres
+puntos no colineales.
+\item[GI8)] $\Omega$ tiene cuatro puntos no coplanares.
+\end{itemize}
+\end{teo}
+\begin{proof}
+GI7) Sea $r\hilu\Omega$ una recta. Por el Teorema~\ref{hil:herencia}, $[o,r]$ es generada. Como
+$o\ne r$, la generación aplicada a $y=o$ da un punto $p\hilu r$. Como $p\ne r$ (niveles
+distintos), hay un punto $q\hilu r$ con $q\hilnu p$, es decir, $q\ne p$. Para un plano
+$\pi\hilu\Omega$ se obtienen igual $p\ne q$ en $\pi$; por GI1, $p\Up q$ es una recta, distinta de
+$\pi$, y la generación de $[o,\pi]$ da un punto $s\hilu\pi$ con $s\hilnu p\Up q$. Por GI2, $p,q,s$
+no son colineales.
+
+GI6) Por el Teorema~\ref{hil:GI6recta}, $r=\pi\Dn\sigma$ es una recta que contiene al punto común
+$p$, y yace en $\Omega$. Por GI7 tiene otro punto $q\ne p$, que yace en $\pi$ y en $\sigma$.
+
+GI8) Como en GI7 se eligen, uno tras otro, $p$, $q\hilnu p$, $s\hilnu p\Up q$ y
+$v\hilnu p\Up q\Up s$, todos debajo de $\Omega$: en cada paso el objeto anterior tiene nivel menor
+que $\Omega$, así que es distinto de $\Omega$ y la generación da el punto siguiente. Si un plano
+contuviera a $p,q,s,v$, por GI4 sería $p\Up q\Up s$, y $v$ yacería en él.
+\end{proof}
+\Lean{GI6, GI7\_recta, GI7\_plano, GI8}
+
+\section{Existencia en todo nivel y en toda dimensión}\label{hil:sec-existencia}
+
+Aquí entra el Ax3: es el axioma que garantiza que siempre hay un punto nuevo para subir de
+dimensión.
+
+\begin{teo}[Existencia de espacios generados]\label{hil:existencia}
+Con Ax2, Ax3 y Ax4: sobre todo fondo $o$ y para todo $n\in\N$ hay un espacio $\Omega$ de dimensión
+$n$ sobre $o$ cuya ventana es generada. Además, para todo $d\in\Z$ hay un fondo de nivel $d$.
+\end{teo}
+\begin{proof}
+Sea $d=\delta o$. Probamos por inducción en $k\in\N$ que hay $\Omega_k$ con $o\hilu\Omega_k$,
+$\delta\Omega_k=d+k$ y $[o,\Omega_k]$ generada. Para $k=0$, $\Omega_0=o$ (Lema~\ref{hil:elem}.a).
+Dado $\Omega_k$, buscamos un punto $p$ sobre $o$ con $p\hilnu\Omega_k$:
+\begin{itemize}
+\item si $k\ge1$, el Ax3.b aplicado a $o\hilu\Omega_k$ (niveles $d<d+k$) con $w=d+1$ da un $p$ de
+nivel $d+1$ con $m(\Omega_k,p)$ existente y $o\cong\Omega_k\Dn p$. Entonces $o\hilu p$, así que $p$
+es un punto; y si fuera $p\hilu\Omega_k$, sería $\Omega_k\Dn p=p$, de nivel $d+1\ne d$;
+\item si $k=0$, sirve cualquier objeto de nivel $d+1$ encima de $o$, que existe por D1
+(Corolario~\ref{coro:D1D2}).
+\end{itemize}
+Entonces $\Omega_{k+1}=\Omega_k\Up p$ tiene nivel $d+k+1$ (Lema~\ref{hil:sup-punto}) y su ventana es
+generada (Lema~\ref{hil:elem}.b). El espacio de dimensión $n$ es $\Omega_{n+1}$. La existencia de un
+fondo de nivel $d$ es el Corolario~\ref{coro:D1D2}.b: todo entero es nivel de algún objeto.
+\end{proof}
+\Lean{existe\_espacio, existe\_fondo, espacio\_hilbert\_en\_todo\_nivel}
+
+\begin{teo}[Grupo I de Hilbert en el sistema mínimo]\label{thm:hilbertI}
+Todo modelo del sistema mínimo (Axioma~\ref{ax:D} y Ax1--Ax5) tiene, para cada $d\in\Z$, un fondo
+$o$ de nivel $d$ y un espacio $\Omega$ de dimensión $3$ sobre $o$ con ventana generada, en el que
+valen GI1--GI8. Lo mismo vale para espacios de cualquier dimensión $n\in\N$.
+\end{teo}
+\begin{proof}
+Por el Teorema~\ref{thm:base} se puede trabajar en la normalizada, que es una Estructura de
+Conglomerado con el mismo $u$. Se aplican los Teoremas~\ref{hil:existencia}, \ref{hil:GI15}
+y~\ref{hil:GI68}.
+\end{proof}
+\Lean{hilbert\_grupo\_I}
+
+\noindent Resumiendo la versión generalizada frente a la clásica:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|p{5.2cm}|p{5.6cm}|}
+\hline
+ & \textbf{Clásico ($\R^3$ proyectivo)} & \textbf{Generalizado} \\ \hline
+vacío & $\{0\}$, dimensión $-1$ & fondo $o$, nivel $d\in\Z$ cualquiera \\
+punto & recta vectorial & $o\,t\,p$ (nivel $d+1$) \\
+recta, plano & dimensión $1$, $2$ & niveles $d+2$, $d+3$ sobre $o$ \\
+espacio & $\R^4$ & $\Omega$ de nivel $d+4$, ventana generada \\
+I1--I5 & axiomas & teoremas, sobre todo fondo \\
+I6--I8 & axiomas & teoremas, en ventanas generadas \\
+existencia & se postula & teorema (Ax3), en todo nivel y dimensión \\ \hline
+\end{tabular}
+\end{center}
+La relación $t$ es la incidencia entre niveles consecutivos (Proposición~\ref{hil:punto-t}) y el
+Ax3 garantiza la existencia de los espacios (Teorema~\ref{hil:existencia}).
+
+\section{Por qué ventanas generadas y no un axioma nuevo}\label{hil:sec-por-que}
+
+GI1--GI5 valen sobre todo fondo; GI6--GI8 valen en los espacios generados por sus puntos, que existen
+sobre todo fondo de todo nivel y en toda dimensión. Así el grupo I completo es un teorema del sistema
+mínimo.
+
+Se podría pedir algo más fuerte: que \emph{toda} ventana sea generada. Eso sería un axioma
+adicional, de \emph{complementos relativos}:
+\[
+o\hilu x,\ \ o\hilu y\hilu x,\ \ y\ne x\ \Longrightarrow\ \exists q\ \big(o\,t\,q,\ \ q\hilu x,\ \
+q\hilnu y\big).
+\]
+Con él, toda ventana de altura $4$ cumpliría GI1--GI8. El Modelo~\ref{mod:Lin} lo cumple, pero
+$\Q_+$ y los modelos de exponentes no (Contraejemplo~\ref{hil:degenerada}). Ese axioma excluiría
+modelos del sistema mínimo y no hace falta para el grupo I, así que no se adopta.
+\Lean{toda\_ventana\_generada, lin\_complementos, canedo\_no\_complementos}
+
+\section{Ejemplos en niveles negativos}\label{hil:sec-ejemplos}
+
+\begin{ejem}[$\Q_+$: el tetraedro en los niveles $-4$ a $0$]\label{hil:ej-Q}
+Sea $o=1/210=1/(2\cdot3\cdot5\cdot7)$, de nivel $-4$, y $\Omega=1$, de nivel $0$. Los puntos sobre
+$o$ que yacen en $\Omega$ son los $o\cdot p$ con $p\in\{2,3,5,7\}$: $1/105$, $1/70$, $1/42$ y
+$1/30$, de nivel $-3$. Las rectas de la ventana son los productos de $o$ por dos de esos primos:
+\[
+1/35,\ 1/21,\ 1/15,\ 1/14,\ 1/10,\ 1/6\qquad(\text{nivel }-2),
+\]
+y los planos los productos por tres: $1/7$, $1/5$, $1/3$, $1/2$ (nivel $-1$). La ventana es una copia
+del conjunto de partes de $\{2,3,5,7\}$, y es generada: un objeto propio omite algún primo, y el
+punto correspondiente no yace en él. Por el Teorema~\ref{hil:GI68} cumple GI1--GI8. Es la geometría
+de incidencia de un tetraedro (cuatro vértices, seis aristas, cuatro caras), toda en niveles
+negativos. Las rectas tienen exactamente dos puntos: es una geometría finita muy pobre, pero cumple
+los ocho enunciados.
+\end{ejem}
+
+\begin{ejem}[El conglomerado monoidal]\label{hil:ej-monoidal}
+En el Modelo~\ref{mod:monoidal} sean $x_1,x_2,x_3,x_4\in X_-$ distintos, el fondo
+$o=x_1+x_2+x_3+x_4$, de nivel $-4$, y $\Omega=0$ (la suma vacía), de nivel $0$. Recuerde que
+$\alpha\hilu\beta$ significa $\mathrm{vec}\,\alpha\le\mathrm{vec}\,\beta$ coordenada a coordenada, y
+que $\mathrm{vec}(o)$ vale $-1$ en $x_1,\dots,x_4$ y $0$ en el resto. Los objetos de la ventana
+$[o,0]$ tienen vector entre $\mathrm{vec}(o)$ y $0$: son las sumas $x_{i_1}+\dots+x_{i_j}$ de una
+parte de $\{x_1,x_2,x_3,x_4\}$. Los puntos de la ventana son las cuatro sumas de tres generadores,
+$o-x_i$ (nivel $-3$); las rectas, las seis sumas de dos (nivel $-2$); los planos, $x_1,\dots,x_4$
+(nivel $-1$). Otra vez es el tetraedro, generado, y cumple GI1--GI8. Hay más puntos sobre $o$, por
+ejemplo $o+y$ con $y\in X_+$ (se sube agregando un generador positivo), pero esos no yacen en
+$\Omega=0$, porque su vector vale $1$ en $y$.
+\end{ejem}
+\Lean{CMC.hilbert}
+
+\begin{ejem}[$\Lin\R$: $\R^n$ en cualquier altura]\label{hil:ej-Lin}
+En el Modelo~\ref{mod:Lin} con $\K=\R$, para cada $a\in\Z$ y $n\in\N$ la ventana $[S_a,S_{a+n}]$ es
+el retículo de subespacios entre $S_a$ y $S_{a+n}$, isomorfo al de $\R^n\cong S_{a+n}/S_a$. Toda
+ventana de $\Lin\K$ es generada: si $S_a\subseteq Y\subsetneq W$, hay un vector $v\in W\setminus Y$,
+y el punto $S_a+\gen{v}$ yace en $W$ y no en $Y$.
+
+Con $a=-5$ y $n=4$: sobre $o=S_{-5}$, el espacio $\Omega=S_{-1}$ es el espacio proyectivo real de
+dimensión $3$, con los puntos en el nivel $-4$, las rectas en el $-3$ y los planos en el $-2$. Por
+ejemplo $p=S_{-5}+\gen{e_{-5}}=S_{-4}$ y $q=S_{-5}+\gen{e_{-4}}$ son puntos distintos; su recta es
+$p\Up q=S_{-5}+\gen{e_{-5},e_{-4}}=S_{-3}$, que contiene también a $S_{-5}+\gen{e_{-5}+c\,e_{-4}}$
+para cada $c\in\R$: infinitos puntos. Toda ventana de altura $4$ de $\Lin\R$, sobre un fondo de
+cualquier nivel entero, es así.
+\end{ejem}
+\Lean{lin\_complementos, lin\_hilbert}
+
+\begin{ejem}[LibreP en niveles negativos]\label{hil:ej-LibreP}
+En el Modelo~\ref{mod:LibreP} sea $k\ge6$, el fondo $o=2/11^k$, de nivel $1-k$, y
+$\Omega=o\cdot3\cdot5\cdot7\cdot11=210/11^{k-1}$, de nivel $5-k$. Todos los objetos
+$o\cdot c$ con $c$ divisor de $3\cdot5\cdot7\cdot11$ están en el modelo (tienen el factor $2$ una
+vez y el $3$ a lo sumo una vez), y la ventana $[o,\Omega]$ es otra vez el conjunto de partes de
+cuatro primos, generada. Con $k=6$: el fondo $2/11^6$ tiene nivel $-5$; los puntos
+\[
+6/11^6,\quad 10/11^6,\quad 14/11^6,\quad 2/11^5
+\]
+tienen nivel $-4$, y el espacio $210/11^5$ tiene nivel $-1$. Note que el punto $o\cdot2=4/11^k$ no
+existe en LibreP: desde un objeto con el factor $2$ no se puede volver a multiplicar por $2$. La
+ventana no lo necesita.
+\end{ejem}
+\Lean{libreP\_hilbert}
+
+\noindent Lo mismo pasa en la familia de ortantes con infinitas coordenadas sin cota inferior y sin
+cota superior (Modelo~\ref{mod:ortantes}) y en el modelo $\Dos\,\K$ (Modelo~\ref{mod:DosH}): el
+grupo I generalizado vale sobre fondos de todo nivel.
+\Lean{hilbert (ortantes), hilbert\_dosH}
+
+\begin{resumen}
+\begin{itemize}
+\item Leídos sobre todo $\C$, I1, I3 e I6 son falsos en todo modelo: dos objetos de un nivel pueden
+cortarse tan abajo como se quiera.
+\item Sobre un fondo $o$ de nivel $d\in\Z$ cualquiera, los puntos son los $t$-sucesores de $o$ y
+GI1--GI5 son teoremas (Ax2 y Ax4).
+\item GI6--GI8 valen en las ventanas generadas, y la generación se hereda a toda subventana.
+\item El Ax3 da espacios generados de toda dimensión sobre todo fondo: el grupo I completo es un
+teorema del sistema mínimo, sin axiomas nuevos.
+\item Exigir que toda ventana sea generada sería un axioma extra que excluye a $\Q_+$.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+En $\Q_+$ tome el fondo $o=1/6$, de nivel $-2$. Describa los puntos y las rectas sobre $o$, y
+encuentre un espacio generado de dimensión $2$ sobre $o$. (Sugerencia: $o\cdot2\cdot3\cdot5=5$.)
+\end{ejer}
+
+\begin{ejer}
+Pruebe que la ventana $[1/12,1]$ de $\Q_+$ (niveles $-3$ a $0$) no es generada. ¿Qué enunciado de
+Hilbert falla para su plano $1$?
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\R$ sea $o=S_{-1}$. Dé tres puntos no colineales sobre $o$ y el plano que generan. ¿En qué
+nivel está ese plano?
+\end{ejer}
+
+\begin{ejer}
+Use el Teorema~\ref{hil:herencia} para probar que en una ventana generada todo objeto $x$ es el
+supremo de los puntos que yacen en $x$.
+\end{ejer}
+
+\begin{ejer}
+En el conglomerado monoidal, con $x_1,x_2\in X_-$ e $y\in X_+$ distintos, sea $o=x_1+x_2$ (nivel
+$-2$). Pruebe que $x_1$, $x_2$ y $o+y$ son puntos sobre $o$, que $x_1\Up x_2=0$ es una recta y que
+el plano $y$ contiene a los tres puntos. ¿Es generada la ventana $[o,y]$?
+\end{ejer}
+

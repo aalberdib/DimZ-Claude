@@ -1,0 +1,6 @@
+'Dimz.Sato.dos_hiperplanos_plano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.dos_hiperplanos_no_playfair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.omegaK_no_playfair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.dosH_no_playfair_negativo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.lin_sin_paralelas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.fondoOmega' depends on axioms: [propext, Classical.choice, Quot.sound]

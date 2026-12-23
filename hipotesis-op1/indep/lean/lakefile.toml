@@ -1,0 +1,20 @@
+name = "dimz"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Dimz"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+# El encabezado de copyright estilo Mathlib no aplica a este proyecto personal.
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_lib]]
+name = "Dimz"

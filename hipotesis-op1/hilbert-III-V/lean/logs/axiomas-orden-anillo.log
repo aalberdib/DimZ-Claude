@@ -1,0 +1,13 @@
+'HilbertIIIV.Lados.dos_lados' does not depend on any axioms
+'HilbertIIIV.Lados.entre_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Lados.infinitos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.persp2' depends on axioms: [propext]
+'HilbertIIIV.Carta.sep_suma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.sep_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.uno_mas_uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.pos_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.pos_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.pos_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.anillo_ordenado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.infinitas_de_orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.anillo_ordenado_en_ventana' depends on axioms: [propext, Classical.choice, Quot.sound]

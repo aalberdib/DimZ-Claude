@@ -1,0 +1,267 @@
+% =====================================================================
+% Sección para el documento consolidado: paralelismo por dirección, transitividad y Playfair.
+% Usa las macros y entornos del consolidado (\pll, \Lin, \Af, \K, \gen, \Lean, \lean,
+% entornos teo, prop, defi, ejem, obs, modelo).
+%
+% Cambio de vocabulario que esta sección supone en todo el documento:
+%   * La relación de la Definición «Paralelas» de la §6 (mismo nivel y, o bien congruentes, o bien
+%     sin m y con M = δ + 1) pasa a llamarse «no secantes» y se escribe C \asymp D.
+%     Es la relación que usa Dir(A,B) en la definición de dirección común (§6); allí basta cambiar
+%     el nombre y el símbolo, nada más.
+%   * «Paralelas» pasa a ser la relación de la Definición 8.D paralelas de esta sección,
+%     escrita C \pll D.
+% Bloques:
+%   (1) §8: paralelismo, transitividad y Playfair;
+%   (2) Apéndice A: Modelo DosH (etiqueta M.DosH);
+%   (3) fila de la tabla de modelos y entradas del Apéndice B.
+% Todo vale en niveles enteros cualesquiera, también negativos. No se agrega ningún axioma.
+% Lean: transitividad/lean/Transitividad/{Modelo,Contraejemplo,Niveles,Minimo,PorDireccion}.lean.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% (1) §8. Paralelismo
+% ---------------------------------------------------------------------
+\addcontentsline{toc}{subsection}{No secantes y paralelas}
+\subsection*{No secantes y paralelas}
+
+La relación de la §6 que define la dirección común dice solamente que dos objetos del mismo nivel
+no se cortan (no tienen nada debajo en común) y que juntos suben un solo nivel. En el plano
+euclídeo eso es ser paralelas, pero en general no: en una geometría de tipo hiperbólico dos rectas
+pueden no cortarse sin tener la misma dirección. Por eso se la llama \textit{no secantes},
+$C\asymp D$, y el nombre \textit{paralelas} se reserva para tener la misma dirección.
+
+\begin{defi}[Paralelas] \label{8.D paralelas}
+$C$ y $D$ son \textit{paralelas}, $C\pll D$, si $\delta C=\delta D$ y
+$d(C,X)=d(D,X)$ para todo objeto $X$: tienen la misma dirección común con cualquier objeto.
+\end{defi}
+\Lean{ParaleloDir}
+
+\begin{defi}[Dirección contenida] \label{8.D contenida}
+La dirección de $A$ está \textit{contenida} en la de $B$, $A\preceq B$, si $\delta A\le\delta B$ y
+$d(A,X)\le d(B,X)$ para todo objeto $X$. (Es el paralelismo entre niveles distintos: una recta
+paralela a un plano.)
+\end{defi}
+\Lean{DirLe}
+
+\noindent Las dos definiciones usan solo la dirección común $d$, que existe para todo par gracias a
+Ax5. No hace falta ningún axioma nuevo.
+
+\begin{prop}[Propiedades básicas] \label{8.P paralelas}
+Con el sistema mínimo:
+\begin{itemize}
+\item[a)] $\pll$ es una relación de equivalencia, y $\preceq$ es reflexiva y transitiva. En
+particular, \textbf{el paralelismo es transitivo}, en el mismo nivel y en cadena:
+$A\preceq B$ y $B\preceq C$ implican $A\preceq C$.
+\item[b)] $C\pll D$ si y solo si $C\preceq D$ y $D\preceq C$.
+\item[c)] $d(C,C)=\delta C$. Por eso $C\pll D$ implica $C\asymp D$ (no secantes, o congruentes), y
+$A\preceq B$ implica $d(A,B)=\min\{\delta A,\delta B\}$.
+\item[d)] Si todo par tiene $m$, $C\pll D$ equivale a $C\cong D$: no hay paralelas distintas.
+\end{itemize}
+\end{prop}
+\Lean{paraleloDir\_equiv, dirLe\_trans, cadena\_dir, paraleloDir\_iff\_dirLe, dComun\_self, paraleloO\_de\_dir, paraleloD\_de\_dirLe, paraleloDir\_iff\_cong}
+
+\begin{proof}[Idea]
+a) y b): son igualdades y desigualdades entre números $d(\cdot,X)$, una para cada $X$.
+c) El par $(C,C)$ es no secante consigo mismo, así que $\delta C\in\mathrm{Dir}(C,C)$, y
+$d(C,C)\le\delta C$. Si $C\pll D$, tomando $X=C$ queda $d(D,C)=d(C,C)=\delta C=\delta D$, que por la
+§6 es $C\asymp D$. Si $A\preceq B$, tomando $X=A$ queda $\delta A=d(A,A)\le d(B,A)\le\delta A$.
+d) Si hay $m$, $C\asymp D$ obliga a $C\cong D$, y $d$ no distingue objetos congruentes.
+\end{proof}
+
+\begin{obs}
+La recíproca de c) falla: ser no secantes no implica ser paralelas, y la relación $\asymp$ no es
+transitiva. En el Modelo~\ref{M.DosH} hay, en todo nivel, tres objetos con $\ell_1\asymp\ell_2$,
+$\ell_2\asymp\ell_3$ y $\ell_1\not\asymp\ell_3$; en particular $\ell_1\asymp\ell_2$ pero
+$\ell_1\not\pll\ell_2$ (Teorema~\ref{8.T DosH}). Así que $\pll$ es estrictamente más fina que
+$\asymp$, y la diferencia no se puede salvar con condiciones naturales (las tres rectas están en un
+mismo plano y sobre un mismo fondo).
+\end{obs}
+
+\addcontentsline{toc}{subsection}{El postulado de Playfair}
+\subsection*{El postulado de Playfair}
+
+\begin{defi}[Postulado de Playfair, en niveles enteros] \label{8.D Playfair}
+En el plano euclídeo, el postulado de Playfair dice: \textit{por un punto exterior a una recta pasa
+exactamente una paralela a ella}. Tiene dos partes independientes entre sí:
+\textit{existencia} (pasa al menos una) y \textit{unicidad} (pasa a lo sumo una).
+En un conglomerado se lee sobre un fondo $o$ de nivel $d$, cualquiera en $\Z$ (también negativo),
+como en la Sección~7: un \textit{punto} es un objeto de nivel $d+1$ encima de $o$, una
+\textit{recta} uno de nivel $d+2$ y un \textit{plano} uno de nivel $d+3$. Sean $\Pi$ un plano, $\ell$
+una recta con $\ell\,u\,\Pi$ y $P$ un punto con $P\,u\,\Pi$ y $P$ no debajo de $\ell$.
+\begin{itemize}
+\item[a)] \textit{Existencia:} hay una recta $\ell'$ con $P\,u\,\ell'$, $\ell'\,u\,\Pi$ y
+$\ell'\pll\ell$.
+\item[b)] \textit{Unicidad:} si $\ell'$ y $\ell''$ son rectas con $P\,u\,\ell'$, $P\,u\,\ell''$,
+$\ell'\pll\ell$ y $\ell''\pll\ell$, entonces $\ell'\cong\ell''$.
+\end{itemize}
+\end{defi}
+
+\begin{teo}[La unicidad de Playfair es un teorema] \label{8.T Playfair unicidad}
+En todo modelo del sistema mínimo, para objetos de cualquier nivel: si $P\,u\,C$, $P\,u\,C'$,
+$C\pll D$ y $C'\pll D$, entonces $C\cong C'$. En particular vale la parte b) de la
+Definición~\ref{8.D Playfair} sobre todo fondo.
+\end{teo}
+\Lean{playfair\_unicidad}
+
+\begin{proof}
+Por simetría y transitividad (Proposición~\ref{8.P paralelas}.a), $C\pll C'$; por la
+Proposición~\ref{8.P paralelas}.c, $C\asymp C'$. Como $P$ está debajo de las dos, existe $m(C,C')$,
+y dos objetos no secantes con $m$ son congruentes.
+\end{proof}
+
+\begin{obs}[La existencia no se decide]
+La parte a) vale en $\Af\K$, donde $\pll$ es el paralelismo afín usual
+(Proposición~\ref{8.P modelos}.b). Falla en LibreP, donde por un objeto de nivel $-k$ no pasa
+ninguna paralela a una recta de nivel $1-k$, para todo $k\in\N$ (Proposición~\ref{8.P modelos}.c),
+y en $\Lin\K$, donde no hay paralelas distintas. Así que el sistema mínimo no decide la existencia:
+ni la implica ni la refuta.
+\end{obs}
+
+\addcontentsline{toc}{subsection}{El paralelismo en los modelos}
+\subsection*{El paralelismo en los modelos}
+
+\begin{prop}[Paralelas en los modelos] \label{8.P modelos}
+\begin{itemize}
+\item[a)] En $\Q_+$, $\Q^\times$, el modelo monoidal y $\Lin\K$ todo par tiene $m$, así que
+$C\pll D\iff C\asymp D\iff C\cong D$.
+\item[b)] En $\Af\K$, $d(C,X)=\delta(C\cap X\cap H)+1$ para todo par, donde $C\cap X\cap H$ se
+calcula en $\Lin\K$ (la dirección de un subespacio afín es su traza en el hiperplano $H$). Dos
+objetos no secantes distintos tienen la misma traza en $H$, así que $C\pll D\iff C\asymp D$: es el
+paralelismo afín usual, y es transitivo.
+\item[c)] En LibreP también $C\pll D\iff C\asymp D$: dos no secantes distintos se reparten los
+factores especiales $2$ y $3$ con la misma parte $s$, y eso no cambia $d(\cdot,X)$ para ningún $X$.
+Por $P=2\cdot5/(7^2\cdot11^k)$, de nivel $-k$, no pasa ninguna paralela a $2/11^k$, de nivel $1-k$.
+\item[d)] En $\mathrm{DosH}\,\K$ la relación $\pll$ es estrictamente más fina que $\asymp$
+(Teorema~\ref{8.T DosH}).
+\end{itemize}
+\end{prop}
+\Lean{lin\_dir\_iff, dComun\_eq\_mu, dComun\_afin, afin\_dir\_iff, afin\_transitivo, libreP\_dir\_iff, sin\_paralela\_por\_Pq, dosH\_separa}
+
+\begin{proof}[Idea]
+En un orden graduado afín (como $\Af\K$, LibreP o $\mathrm{DosH}\,\K$) vale
+$d(A,B)=\mu(A,B)+\varepsilon$, con $\mu$ el ínfimo ideal y $\varepsilon=0$ si hay cota inferior común,
+$\varepsilon=1$ si no (\lean{dComun\_eq\_mu}). b) En $\Af\K$, $\mu(C,X)=\delta(C\cap X)$, y
+$\delta(C\cap X)=\delta(C\cap X\cap H)+1$ si $C\cap X\not\subset H$ (es decir, si hay $m$); en los dos
+casos queda $\delta(C\cap X\cap H)+1$. Si $C\asymp D$ y $C\ne D$, entonces $C\cap D\subset H$ tiene
+nivel $\delta C-1$, igual que $C\cap H$ y que $D\cap H$, y por eso $C\cap H=C\cap D=D\cap H$.
+c) Se escribe $C\wedge X$ como $D\wedge X$ más una corrección en las coordenadas especiales y se
+comparan grados caso por caso. Para $P$: las únicas rectas del nivel de $2/11^k$ paralelas a ella
+son ella misma y $3/11^k$, y ninguna está encima de $P$ (exponente de $5$).
+\end{proof}
+
+\begin{teo}[No secantes no es paralelismo] \label{8.T DosH}
+En el modelo $\mathrm{DosH}\,\K$ (Modelo~\ref{M.DosH}), que cumple el sistema mínimo y el grupo I de
+Hilbert generalizado en todo nivel, para \textbf{todo} $k\in\Z$:
+\begin{itemize}
+\item[a)] hay objetos $\ell_1,\ell_2,\ell_3$ de nivel $k$, contenidos en un objeto $\Pi$ de nivel
+$k+1$, con $\ell_1\asymp\ell_2$, $\ell_2\asymp\ell_3$ y $\ell_1\not\asymp\ell_3$;
+\item[b)] hay un objeto $R$ de nivel $k-1$ debajo de $\ell_1$ y de $\ell_3$, con $\ell_1\ne\ell_3$;
+\item[c)] $\ell_1\asymp\ell_2$ pero $\ell_1\not\pll\ell_2$.
+\end{itemize}
+\end{teo}
+\Lean{no\_transitivo, dosH\_separa, minimo\_dosH, hilbert\_dosH}
+
+\begin{proof}[Idea]
+Sea $Z$ un subespacio de nivel $k-2$ que se anula en las coordenadas $0,1,2$: $Z=S_{k-2}$ si
+$k\le2$ y $Z=S_0+\gen{e_3,\dots,e_k}$ si $k>2$. Se toman
+\[
+\ell_1=Z+\gen{e_1,\,e_0+e_2},\quad \ell_2=Z+\gen{e_0,\,e_1},\quad \ell_3=Z+\gen{e_0,\,e_1+e_2},
+\]
+\[
+R=Z+\gen{e_0+e_1+e_2},\qquad \Pi=\ell_2+\gen{e_2}.
+\]
+Los vectores $g$ de cada recta cumplen una ecuación sencilla: $g_0=g_2$ en $\ell_1$, $g_2=0$ en
+$\ell_2$, $g_1=g_2$ en $\ell_3$. Un vector común a $\ell_1$ y $\ell_2$ tiene $g_0=0$, y uno común a
+$\ell_2$ y $\ell_3$ tiene $g_1=0$; en ambos casos ningún objeto del modelo está debajo de los dos, y
+la suma sube un nivel (está en $\Pi$ y contiene estrictamente a una de las rectas): son no secantes.
+En cambio $R$ está debajo de $\ell_1$ y de $\ell_3$, que son distintas ($e_0\in\ell_3$,
+$e_0\notin\ell_1$). Para c): $d(\ell_2,\ell_3)=k$ porque son no secantes, y $d(\ell_1,\ell_3)=k-1$
+porque tienen $m$ de nivel $k-1$; así $d(\ell_1,X)\ne d(\ell_2,X)$ con $X=\ell_3$.
+\end{proof}
+
+\begin{ejem}[Rectas no secantes por un punto, en niveles negativos] \label{8.E negativo}
+En $\mathrm{DosH}\,\K$ tómese el fondo $o=S_{-4}+\gen{e_0+e_1+e_2}$, de nivel $-3$, y
+\[
+P=S_{-3}+\gen{e_0+e_1+e_2}\ (\text{nivel }-2),\qquad
+\Pi=S_{-3}+\gen{e_0,e_1,e_2}\ (\text{nivel }0),
+\]
+\[
+\ell=S_{-3}+\gen{e_0,e_1},\quad \ell'=S_{-3}+\gen{e_1,e_0+e_2},\quad
+\ell''=S_{-3}+\gen{e_0,e_1+e_2}\quad(\text{nivel }-1).
+\]
+Sobre el fondo $o$, $P$ es un punto, $\ell,\ell',\ell''$ son rectas y $\Pi$ es el plano que las
+contiene.
+\begin{itemize}
+\item $P$ no está en $\ell$: los vectores de $\ell$ tienen la coordenada $2$ nula y $e_0+e_1+e_2$ no.
+\item $P$ está en $\ell'$ y en $\ell''$: $e_0+e_1+e_2=e_1+(e_0+e_2)=e_0+(e_1+e_2)$.
+\item $\ell'\asymp\ell$ y $\ell''\asymp\ell$: un vector común a $\ell'$ y $\ell$ cumple $g_0=g_2=0$, uno
+común a $\ell''$ y $\ell$ cumple $g_1=g_2=0$; ningún objeto está debajo, y cada par genera $\Pi$.
+\item $\ell'\ne\ell''$, porque $e_0\in\ell''$ y $e_0\notin\ell'$.
+\end{itemize}
+Por $P$ pasan dos rectas distintas no secantes con $\ell$, como en el plano hiperbólico. Visto en
+el plano proyectivo $\gen{e_0,e_1,e_2}$, $\ell$ corta a $\ell'$ en $\gen{e_1}\subset H_0$ y a $\ell''$
+en $\gen{e_0}\subset H_1$: esos cortes no son objetos del modelo. Sin embargo $\ell'$ y $\ell''$ no
+son las dos paralelas a $\ell$: por el Teorema~\ref{8.T Playfair unicidad}, a lo sumo una lo es, y
+de hecho $\ell'\not\pll\ell$ (Teorema~\ref{8.T DosH}.c con $k=-1$). La definición de paralelas
+por dirección separa exactamente lo que la de no secantes confunde.
+\end{ejem}
+\Lean{no\_transitivo, dosH\_separa (con $k=-1$)}
+
+\begin{obs}[Qué decide el sistema mínimo sobre el paralelismo]
+\begin{itemize}
+\item Transitividad de $\pll$ (mismo nivel, y en cadena con $\preceq$): teorema.
+\item Unicidad de Playfair: teorema.
+\item Existencia de Playfair: no se decide (vale en $\Af\K$; falla en LibreP y en $\Lin\K$).
+\item Transitividad de $\asymp$ (no secantes): no se decide (vale en $\Af\K$, LibreP y $\Lin\K$;
+falla en $\mathrm{DosH}\,\K$).
+\end{itemize}
+\end{obs}
+
+% ---------------------------------------------------------------------
+% (2) Apéndice A. Modelo DosH (después del Modelo \ref{M.afin})
+% ---------------------------------------------------------------------
+\begin{modelo}[$\mathrm{DosH}\,\K$: dos hiperplanos quitados] \label{M.DosH}
+\textit{Objetos:} los $W\in\Lin\K$ que no están contenidos en el hiperplano
+$H_0=\{f\in V: f(0)=0\}$ ni en el hiperplano $H_1=\{f\in V: f(1)=0\}$. Equivale a que $W$ tenga un
+vector $f$ con $f(0)\ne0$ y $f(1)\ne0$ (si $f(0)\ne0=f(1)$ y $g(1)\ne0=g(0)$, sirve $f+g$).
+\textit{Nivel, $t$, orden:} los de $\Lin\K$ restringidos: $\delta$ es la dimensión relativa,
+$W\,t\,W'$ si $W\subset W'$ y $\delta W'=\delta W+1$, $u$ es la inclusión y $\cong$ es la
+igualdad. $\Up$ es la suma; dos objetos tienen cota inferior común si y solo si $W\cap W'$ tiene un
+vector con las coordenadas $0$ y $1$ no nulas, y entonces $\Dn$ es la intersección.
+\textit{Dirección común:} $d(W,W')=\delta(W\cap W')+\varepsilon$, con $W\cap W'$ calculado en
+$\Lin\K$ y $\varepsilon=1$ si no hay $m$ ($0$ si lo hay).
+\textit{Niveles negativos:} para $a\le0$, $S_a+\gen{e_0+e_1}$ está en el modelo y tiene nivel $a+1$;
+hay objetos en todo nivel de $\Z$.
+\textit{Lectura geométrica:} el espacio proyectivo sin dos hiperplanos ($\Af\K$ es el espacio sin uno
+solo). Con un hiperplano, ser no secantes equivale a tener la misma traza en él, que es transitivo;
+con dos, el corte de dos rectas puede caer en $H_0$ o en $H_1$ y la relación $\asymp$ deja de ser
+transitiva, como en una geometría hiperbólica.
+\textit{Cumple:} el sistema mínimo (es un orden graduado afín, como $\Af\K$) y el grupo I de Hilbert
+generalizado en todo nivel; tiene pares sin $m$. \textit{Muestra:} $\asymp$ no es transitiva y es
+distinta de $\pll$, en todo nivel (Teorema~\ref{8.T DosH}).
+\end{modelo}
+\Lean{DosH, esDosH\_iff, sistema\_dosH, minimo\_dosH, hilbert\_dosH}
+
+% ---------------------------------------------------------------------
+% (3) Tabla resumen de modelos: fila nueva (después de la de LibreP)
+% ---------------------------------------------------------------------
+% $\mathrm{DosH}\,\K$ & sí & sí & no & no secantes $\ne$ paralelas \\ \hline
+%
+% Cambio sugerido en la fila de LibreP: «falla existencia de Playfair».
+% Cambio sugerido en la fila de Bloques: «falla Ax5; $\asymp$ no transitiva».
+%
+% Apéndice B (correspondencia con Lean), entradas nuevas:
+%   Definición \ref{8.D paralelas}            ParaleloDir
+%   Definición \ref{8.D contenida}            DirLe
+%   Proposición \ref{8.P paralelas}           paraleloDir_equiv, dirLe_trans, cadena_dir,
+%                                             paraleloDir_iff_dirLe, dComun_self,
+%                                             paraleloO_de_dir, paraleloD_de_dirLe,
+%                                             paraleloDir_iff_cong
+%   Teorema \ref{8.T Playfair unicidad}       playfair_unicidad
+%   Proposición \ref{8.P modelos}             lin_dir_iff, dComun_eq_mu, dComun_afin, afin_dir_iff,
+%                                             afin_transitivo, libreP_dir_iff, sin_paralela_por_Pq
+%   Teorema \ref{8.T DosH}                    no_transitivo, dosH_separa, minimo_dosH, hilbert_dosH
+%   Modelo \ref{M.DosH}                       DosH, esDosH_iff, sistema_dosH
+%   (no secantes = ParaleloO en Lean)
+% Verificación: 32 teoremas con #print axioms, solo propext, Classical.choice, Quot.sound
+% (transitividad/lean/logs/axiomas_transitividad.log y axiomas_direccion.log).

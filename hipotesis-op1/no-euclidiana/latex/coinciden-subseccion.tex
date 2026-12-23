@@ -1,0 +1,77 @@
+% Subsección nueva al final de partes/05b-ordenfinal.tex, inmediatamente después de la subsección
+% "Asintóticas y orden: el borde de las no secantes" (OF.S asint).
+% Usa solo macros que ya están en el consolidado (\sep, \Up, \gen, \Kl, \Q, \Lean, \lean).
+
+\subsection{Incidencia y orden coinciden en todo Klein}\label{OF.S coinciden}
+
+La pregunta que dejó la Subsección~\ref{OF.S asint} tiene respuesta positiva: en todo fondo ideal
+$F_a$, en todo plano y para toda no secante por todo punto, la incidencia y el orden dan la misma
+clasificación. No se agregan axiomas y vale en todos los niveles. Usamos la forma
+$q(f)=-f(0)^2+\sum_{i\ne0}f(i)^2$ de $\Kl$ y su forma bilineal $B$, con $q(f)=B(f,f)$.
+
+\begin{lema}[Vectores isótropos] \label{OF.L iso}
+Si $q(c)=0$, $c\ne0$ y $B(c,z)=0$, entonces $q(z)\ge0$, y $q(z)=0$ solo si $z$ es múltiplo de $c$.
+En particular, $B(c,y)\ne0$ para todo vector temporal $y$.
+\end{lema}
+\Lean{iso\_perp, iso\_temporal}
+\begin{proof}
+Como $q(c)=0$ y $c\ne0$, es $c(0)\ne0$. Sea $z'=z-\frac{z(0)}{c(0)}c$. Entonces $z'(0)=0$, así que
+$q(z')$ es una suma de cuadrados, y $q(z)=q(z')$ porque $B(c,z')=0$ y $q(c)=0$.
+\end{proof}
+
+\noindent Llamamos \textit{parte $\ge a$} al subespacio de los vectores con soporte en $[a,\infty)$.
+Todo objeto sobre $F_a$ es $S_a$ más su parte $\ge a$. Si $s\in S_a$ y $w$ está en la parte $\ge a$,
+entonces $B(s,w)=0$ y $q(s)\ge0$, así que $q(s+w)\ge q(w)$.
+
+\begin{teo}[Incidencia y orden coinciden] \label{OF.T coinciden}
+Sean $a\le0$, $\pi$ un plano sobre $F_a$, $\ell$ una recta de $\pi$, $P$ un punto de $\pi$ fuera de
+$\ell$ y $m$ una recta de $\pi$ por $P$ que no corta a $\ell$ sobre $F_a$. Hay $c\ne0$ en la parte
+$\ge a$ con $\ell\cap m=S_a+\gen{c}$, y $q(c)\ge0$. Con la separación de la
+Definición~\ref{O.D linsep}:
+\begin{itemize}
+\item[a)] si $q(c)>0$, $m$ es ultraparalela a $\ell$ (Definición~\ref{NE.D asint}) e interior a las
+no secantes por $P$ (Definición~\ref{OF.D borde});
+\item[b)] si $q(c)=0$, $m$ es asintótica a $\ell$ y de borde.
+\end{itemize}
+En consecuencia, $m$ es asintótica si y solo si es de borde, es ultraparalela si y solo si es
+interior, y siempre es una de las dos.
+\end{teo}
+\Lean{klein\_coinciden, klein\_clasifica, ultra\_gen, asint\_gen, interior\_gen, borde\_gen}
+\begin{proof}[Idea]
+\textit{Reducción.} Por la observación previa, todo objeto tiene un vector temporal en su parte
+$\ge a$, y $S_a+\gen{x}$, con $x$ en la parte $\ge a$, tiene vectores temporales si y solo si
+$q(x)<0$ (\lean{temporal\_up}, \lean{sin\_temporal'}). Las dos rectas se cortan en un subespacio de
+nivel $a+1$, que es $S_a+\gen{c}$ (\lean{rep\_up}, \lean{dim\_inf}); como no se cortan sobre $F_a$,
+$q(c)\ge0$. Cada recta $k$ de $\pi$ por $P$ corta a $\ell$ en $S_a+\gen{x_k}$ y es $P+\gen{x_k}$; es
+secante si y solo si $q(x_k)<0$ (\lean{pencil\_dir}, \lean{secante\_iff}). La separación del haz es el
+signo de la razón doble de los $x_k$ en $\ell$ (\lean{kSep\_gen}). Siempre hay puntos exteriores a
+$\pi$, por ejemplo $S_a+\gen{2e_0+e_b}$ con $b$ fuera de la ventana de $\pi$ (\lean{exterior\_gen}), y
+desde cualquiera de ellos concurrir es contener a $S_a+\gen{c}$ (\lean{concurre\_gen}).
+
+a) \textit{Incidencia.} $n=\pi\cap c^{\perp}$ es una recta: $\pi=n+\gen{c}$, y si $w$ es temporal,
+$w-\frac{B(c,w)}{q(c)}c$ está en $n$ y es temporal. Toda recta $k\ni c$ de $\pi$ corta a $n$ en la
+proyección de un vector temporal de $k$. \textit{Orden.} Sea $f\in\ell$ con $B(c,f)=0$ y $q(f)<0$, y
+sean $A=q(c)$, $B'=-q(f)$ y $s=\min(1,A/B')$. Las rectas $u=P+\gen{c+sf}$ y $v=P+\gen{c-sf}$ no son
+secantes. Si $\xi c+\eta f$ es el punto de una secante, entonces $\xi^2A<\eta^2B'$; además
+$2c=(c+sf)+(c-sf)$ y $2s(\xi c+\eta f)=(s\xi+\eta)(c+sf)+(s\xi-\eta)(c-sf)$, con
+$(s\xi+\eta)(s\xi-\eta)<0$. Así $u$ y $v$ separan a $m$ de toda secante.
+
+b) \textit{Incidencia.} Para cada recta $n$ de $\pi$ se busca una recta $k\ni c$ de $\pi$ que no la
+corte. Si $c\in n$, sirve $k=S_a+\gen{c,r}$ con $r\notin n$ y $B(c,r)\ne0$: corta a $n$ solo en
+$S_a+\gen{c}$, sin vectores temporales. Si $c\notin n$, se toman $y,x\in n$ independientes, con $y$
+temporal, y $z=B(c,y)\,x-B(c,x)\,y$. Este vector está en $n\cap c^{\perp}$, y por el
+Lema~\ref{OF.L iso} cumple $q(z)>0$. Para $t>0$ pequeño, $r=z+ty$ cumple $q(r)\ge0$ y
+$B(c,r)\ne0$, y $k=S_a+\gen{c,r}$ corta a $n$ solo en $S_a+\gen{r}$. \textit{Orden.} Sea $f\in\ell$
+temporal, con $B(c,f)\ne0$ por el lema. Las secantes $P+\gen{c+t'f}$, con $t'$ de signo opuesto a
+$B(c,f)$ y pequeño, se acercan a $m$ tanto como se quiera. Como en el Teorema~\ref{OF.T asint},
+para dos no secantes $u,v$ distintas de $m$ hay una de ellas que, junto con $m$, separa a la otra de
+una de esas secantes, y S3 contradice $uv\sep mx$.
+\end{proof}
+
+\begin{obs}[Planos sin asintóticas] \label{OF.O sin asint}
+Sobre $\Q$, la cónica $q=0$ de un plano puede no tener puntos. Por ejemplo, en
+$\pi=S_a+\gen{e_0,\,e_1+e_2+e_3,\,e_4+e_5+e_6}$ la forma es $-x_0^2+3x_1^2+3x_2^2$, y
+$x_0^2=3(x_1^2+x_2^2)$ solo tiene la solución nula en $\Q$ (descenso módulo $3$). En ese plano no hay
+asintóticas: toda no secante es ultraparalela e interior, y el Teorema~\ref{OF.T coinciden} vale solo
+con el caso a). Este ejemplo es un argumento elemental, no formalizado en Lean.
+\end{obs}

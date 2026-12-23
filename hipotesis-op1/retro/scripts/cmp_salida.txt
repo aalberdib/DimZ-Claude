@@ -1,0 +1,10 @@
+## igual (76)
+4:bddAbove_orbInf2 4:mVal_isGreatest 4:le_mVal 4:prop22a 4:prop22c 4:prop19 4:mVal_le 4:orbInf2_comm 4:orbSup2_comm 4:Ax2Original 4:reforzado_iff_niveles 4:reforzado_iff_orbitas 4:reforzado_iff_niveles_sup 4:Ax2Reforzado 4:ax2a_cota 4:ax2a_igualdad 4:ax2_orbitas 4:MVal_le_of_cota 4:prop22b 4:prop21a 4:obs4_1_m 4:obs4_1_M 4:obs4_6 4:obs4_7 4:prop23 4:prop24a 4:prop24b 4:prop26a 4:prop26b 4:prop27a 4:prop27b 4:prop28a 4:prop28b 5:flechaArriba 5:arriba_spec 5:abajo_spec 5:obs5_8 5:obs5_7 5:obs5_1_M 5:obs5_1_m 5:prop34a 5:prop34b 5:prop29a 5:prop29b 5:prop29c 5:prop29d 5:prop29e 5:prop30a 5:prop30b 5:prop30c 5:prop30d 5:prop30e 5:prop31a 5:prop31b 5:prop32a 5:prop32b 5:prop33a 5:prop33b 5:prop35a 5:prop35b 5:prop36a 5:prop36b 5:prop38a 5:prop38b 5:prop37_adyacente 5:prop39a 5:prop39b 6:Ax3 6:obs6_1 6:obs6_2 6:obs6_3 6:prop42 6:prop43 6:prop37a 6:prop37b 6:prop37
+## prueba (10)
+4:MVal 4:obs4_10 4:ax2_iff_reforzado 4:prop21b 4:obs4_8 4:prop25 5:flechaAbajo 6:obs6_6_texto 6:prop41a 6:prop41b
+## enunciado (4)
+4:le_MVal 4:Ax2 4:obs4_4 4:obs4_9
+## retirada (18)
+4:deltaIm 4:obs4_vacio 4:prop17a 4:prop17b 4:prop18 4:prop18_dual 4:mExiste 4:mVal 4:prop20a 4:prop20b 4:(priority 4:Ax2.ax2b_reforzado 5:prop40a 5:prop40b 6:ax3a_cociente 6:ax3b_cociente 6:prop37_cociente 6:ZZ_no_ax3
+## nuevas en OrdenAlt (5)
+MValO_eq_MSup MValO_isLeast MValO_le (priority Ax2O.ax2b_reforzado

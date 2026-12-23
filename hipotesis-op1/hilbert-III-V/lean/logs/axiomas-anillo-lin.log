@@ -1,0 +1,7 @@
+'HilbertIIIV.LinK.indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.LinK.suma_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.LinK.mul_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.LinK.psi_biy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.LinK.anillo_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.anillo_lin_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.anillo_lin_real' depends on axioms: [propext, Classical.choice, Quot.sound]

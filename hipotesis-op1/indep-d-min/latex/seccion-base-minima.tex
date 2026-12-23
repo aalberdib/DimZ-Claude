@@ -1,0 +1,221 @@
+% =====================================================================
+%  Sección para el documento consolidado: base mínima (D0, D1, D2 reducidas).
+%  Usa solo macros del preámbulo del consolidado (\C, \Z, \Q, \R, \Lin, \Af, \lean, \Lean,
+%  \ns, \ntt) y etiquetas del Apéndice de modelos (M.Q, M.DFU, M.monoidal, M.LibreP, M.Lin,
+%  M.afin, M.DosH) y de la definición del sistema (6.D sistemas).
+%  Etiquetas propias con prefijo «B.». Notas para integrar al final de este archivo.
+%  Lean: hipotesis-op1/indep-d-min/lean/BaseMin/{Base,Modelos,Axiomas}.lean, sobre
+%  IndepD/{Pre,Puente}.lean; sin sorry, solo propext, Classical.choice y Quot.sound.
+% =====================================================================
+
+\section{Base mínima}\label{sec.base}
+
+La Definición de Estructura de Conglomerado pide tres condiciones sobre $\delta$ y $t$: D0, D1 y
+D2. En presencia de los axiomas Ax1--Ax5, las tres se reducen a una sola condición de existencia
+que no menciona $t$: que haya dos niveles distintos. D0 deja de ser una hipótesis y pasa a ser la
+forma normal de $t$.
+
+\subsection{Preestructuras y normalización}
+
+\begin{defi}[Preestructura] \label{B.D preestructura}
+Una \textit{preestructura} es un conjunto no vacío $\C$ con una función $\delta:\C\to\Z$ y una
+relación $t\subseteq\C\times\C$, sin ninguna otra condición. Las nociones $\prec$, $\cong$, $u$,
+$u^*$, $u_*$, $M$, $m$, $\ns$, $d$ y los enunciados D0, D1, D2, Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5
+se definen con el mismo texto que en una Estructura de Conglomerado.
+\end{defi}
+\Lean{Pre, Pre.SistemaMinimo, Pre.D0, Pre.D1, Pre.D2, pre\_minimo\_iff}
+
+\noindent Sobre una Estructura de Conglomerado, el sistema mínimo de la preestructura $(\C,\delta,t)$
+es exactamente el de la Definición~\ref{6.D sistemas} (\lean{pre\_minimo\_iff}).
+
+\begin{defi}[Normalización de $t$] \label{B.D normalizacion}
+La \textit{normalizada} de una preestructura $(\C,\delta,t)$ es $(\C,\delta,\hat t)$, con
+\[
+A\,\hat t\,B \iff A\,t\,B \ \text{ y } \ \delta(B)=\delta(A)+1 .
+\]
+La preestructura es \textit{normalizada} si $\hat t=t$.
+\end{defi}
+\Lean{Pre.norm, Pre.norm\_t}
+
+\begin{prop}[La normalización no cambia nada] \label{B.P normalizacion}
+Sea $(\C,\delta,t)$ una preestructura.
+\begin{enumerate}
+\item[(a)] $\hat t$ cumple D0.
+\item[(b)] $t$ y $\hat t$ dan los mismos $\prec$, $\cong$ y $u$, y por lo tanto los mismos $u^*$,
+$u_*$, $M$, $m$, $\ns$ y $d$. Los enunciados D1, D2, Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 valen para
+$t$ si y solo si valen para $\hat t$.
+\item[(c)] La preestructura es normalizada si y solo si cumple D0.
+\item[(d)] $\hat{\hat t}=\hat t$.
+\end{enumerate}
+\end{prop}
+\Lean{Pre.norm\_D0, Pre.cong\_conT, Pre.semicong\_conT, Pre.U\_conT, Pre.norm\_ord,
+Pre.ax1\_conT, Pre.norm\_sistema, Pre.d1\_conT, Pre.d2\_conT, Pre.D0\_iff\_norm, Pre.norm\_norm}
+
+\begin{proof}[Idea]
+(a) es la definición. (b) Ninguna noción mira $t$ fuera de niveles consecutivos: $\prec$ y $\cong$
+comparan $A$ y $A'$ con los objetos del nivel $\delta(A)-1$; la sucesión que define $AuB$ cumple
+$\delta(D_i)=i$, así que cada paso $D_i\,t\,D_{i+1}$ es entre niveles consecutivos; Ax1 usa
+$\delta(C)=\delta(A)+1$; D1 y D2 miran solo los niveles $\delta(A)\pm1$. En esos pares $t$ y
+$\hat t$ coinciden. Todo lo demás ($u^*$, $u_*$, $M$, $m$, $\ns$, $d$, Ax2--Ax5) se escribe con
+$\delta$, $u$ y $\cong$. (c) y (d) son inmediatas.
+\end{proof}
+
+\noindent Así, D0 no restringe a $\delta$, ni a $u$, ni a ningún axioma: solo elige, entre las
+relaciones que dan la misma estructura, la que no tiene pares superfluos.
+
+\subsection{La condición de existencia y la base mínima}
+
+\begin{axioma}{D}{no trivialidad} \label{B.A D}
+Existen $A,B\in\C$ con $\delta(A)\neq\delta(B)$.
+\end{axioma}
+\Lean{Pre.Dstar}
+
+\begin{defi}[Base mínima] \label{B.D base}
+Una preestructura cumple la \textit{base mínima} si cumple el Axioma~D y Ax1, Ax2, Ax3.a, Ax3.b,
+Ax4 y Ax5. La base mínima no incluye D0, D1 ni D2.
+\end{defi}
+\Lean{Pre.BaseMinima}
+
+\begin{teo}[Base mínima] \label{B.T base}
+Sea $(\C,\delta,t)$ una preestructura.
+\begin{enumerate}
+\item[(a)] Cumple la base mínima si y solo si su normalizada $(\C,\delta,\hat t)$ cumple D0, D1, D2
+y el sistema mínimo.
+\item[(b)] Si cumple D0, entonces cumple D0, D1, D2 y el sistema mínimo si y solo si cumple la base
+mínima.
+\item[(c)] Si cumple la base mínima, $(\C,\delta,\hat t)$ es una Estructura de Conglomerado que
+cumple el sistema mínimo de la Definición~\ref{6.D sistemas}, con los mismos $\prec$, $\cong$, $u$,
+$M$, $m$, $\ns$ y $d$ que $(\C,\delta,t)$. En particular, todos los resultados de este documento
+valen para las preestructuras con la base mínima.
+\end{enumerate}
+\end{teo}
+\Lean{Pre.base\_iff, Pre.clasico\_iff, Pre.base\_estructura, reemplazo}
+
+\begin{coro}[D1, D2 y los niveles como teoremas] \label{B.C D1 D2}
+Con la base mínima:
+\begin{enumerate}
+\item[(a)] $\hat t$ cumple D1 y D2.
+\item[(b)] Todo entero es nivel de algún objeto: para cada $z\in\Z$, positivo, cero o negativo,
+existe $X$ con $\delta(X)=z$.
+\end{enumerate}
+Más en detalle, sin usar D0 en ningún caso: D2 se deduce de D1, Ax3.a y Ax3.b; D1 se deduce de
+D2, Ax1, Ax2 y Ax5.
+\end{coro}
+\Lean{Pre.base\_D1\_D2, Pre.base\_niveles, Pre.niveles, Pre.d2\_de\_d1, Pre.d1\_de\_d2}
+
+\begin{proof}[Idea de las pruebas de \ref{B.T base} y \ref{B.C D1 D2}]
+\textit{Todos los niveles.} Si $\delta(A)\neq\delta(B)$, Ax2 da una cota superior común $E$ de $A$
+y $B$; el de nivel menor, llamado $P$, cumple $PuE$ y $\delta(P)<\delta(E)$. Ax3.a, aplicado a
+$PuE$, da objetos en todo nivel $z<\delta(E)$, y Ax3.b da objetos en todo nivel $w>\delta(P)$.
+Entre los dos cubren $\Z$.
+
+\textit{D1 arriba (Ax1 y Ax2).} Dado $A$, sea $X$ de nivel mayor. Ax2 da una cota superior común
+$E$ de $A$ y $X$ con $\delta(E)>\delta(A)$. La sucesión que define $AuE$ empieza en
+$D_{\delta(A)}\cong A$ y da $D_{\delta(A)}\,t\,D_{\delta(A)+1}$. Como $A\prec D_{\delta(A)}$, Ax1
+da $A\,t\,D_{\delta(A)+1}$.
+
+\textit{D1 abajo (Ax5).} Dado $A$, sea $Y$ de nivel menor. Si ningún objeto de nivel
+$\delta(A)-1$ estuviera totalmente en $A$, todo $CuA$ sería del nivel de $A$, porque el último
+paso de su sucesión caería en $A$ por $\cong$. Entonces $A$ e $Y$ no tienen cota inferior común, y
+Ax5 da $CuA$, $DuY$ con $C\ns D$, en particular $\delta(C)=\delta(D)$; pero
+$\delta(C)=\delta(A)>\delta(Y)\ge\delta(D)$.
+
+\textit{D2 (Ax3).} Arriba: D1 dos veces da $A\,t\,A_1\,t\,B$, luego $AuB$ con
+$\delta(B)=\delta(A)+2$. Ax3.a con $z=\delta(A)+1$ da $C$ de ese nivel tal que toda cota superior
+común de $A$ y $C$ está sobre $B$. Si fuera $A\,t\,C$, $C$ mismo sería esa cota, y $BuC$ con
+$\delta(B)>\delta(C)$: absurdo. Luego $A\ntt C$. Abajo es dual, con Ax3.b.
+
+\textit{Teorema~\ref{B.T base}.} Por la Proposición~\ref{B.P normalizacion} la base mínima vale
+para $t$ si y solo si vale para $\hat t$, y $\hat t$ cumple D0. Con lo anterior, $\hat t$ cumple D1
+y D2. Recíprocamente, D1 da un objeto en el nivel $\delta(A)+1$, luego el Axioma~D.
+\end{proof}
+
+\begin{prop}[Formas equivalentes del Axioma D] \label{B.P formas D}
+Sea $(\C,\delta,t)$ una preestructura que cumple Ax1--Ax5. Son equivalentes:
+\begin{enumerate}
+\item[(i)] el Axioma~D: hay dos objetos de nivel distinto;
+\item[(ii)] existen $A,B$ con $A\,t\,B$ y $\delta(B)=\delta(A)+1$, es decir, $\hat t\neq\emptyset$;
+\item[(iii)] todo entero es nivel de algún objeto;
+\item[(iv)] existen $A,B$ con $A\not\cong B$.
+\end{enumerate}
+La equivalencia (i)$\iff$(iv) no usa ningún axioma.
+\end{prop}
+\Lean{Pre.dstar\_iff\_paso, Pre.dstar\_iff\_niveles, Pre.dstar\_iff\_no\_cong}
+
+\begin{proof}[Idea]
+(i)$\Rightarrow$(ii) es «D1 arriba» aplicado al objeto de nivel menor, y (i)$\Rightarrow$(iii) es
+«todos los niveles». Las vueltas son inmediatas. Para (iv): objetos congruentes tienen el mismo
+nivel; si todos los objetos tienen el mismo nivel, no hay objetos en el nivel anterior y todo par
+es congruente.
+\end{proof}
+
+\subsection{Independencia de la base}
+
+\begin{teo}[Independencia] \label{B.T independencia}
+\begin{enumerate}
+\item[(a)] El Axioma~D no se deduce de Ax1--Ax5, ni aun con D0: para cada $d\in\Z$, también
+negativo (por ejemplo $d=-3$), la preestructura de un solo objeto de nivel $d$ y $t=\emptyset$
+cumple D0 y Ax1--Ax5, y no cumple el Axioma~D.
+\item[(b)] D0 no se deduce de la base mínima, y tampoco le agrega nada: en todo modelo
+$(\C,\delta,t)$ del sistema mínimo, la relación
+$t'=t\cup\{(A,B):\delta(B)\neq\delta(A)+1\}$ no cumple D0, $(\C,\delta,t')$ cumple la base mínima y
+su normalizada es $(\C,\delta,t)$.
+\end{enumerate}
+\end{teo}
+\Lean{Pre.base\_independiente, Pre.un\_nivel, Pre.sep\_d12, sinD0\_base, sepD0\_de}
+
+\begin{proof}[Idea]
+(a) Con un solo nivel, $\cong$ y $u$ relacionan todo par, $M=m=d$, Ax1 y Ax3 no tienen casos,
+siempre existe $m$ y Ax5 no tiene casos. (b) $A\,t'A$ contradice D0, y $\hat{t'}=\hat t=t$ porque
+$t$ cumple D0; se aplica la Proposición~\ref{B.P normalizacion}.
+\end{proof}
+
+\begin{obs} \label{B.O existencia}
+El Axioma~D es la única condición de existencia de la base. Sin él, el único caso que queda es el
+de un solo nivel, donde no hay objetos de nivel $d+1$ sobre un fondo de nivel $d$: no hay puntos,
+rectas ni planos. Cumple así el papel de los axiomas de existencia del grupo I de Hilbert.
+\end{obs}
+
+\subsection{La base mínima en los modelos}
+
+\begin{prop} \label{B.P modelos}
+Todo modelo del sistema mínimo cumple la base mínima, su relación $t$ es normalizada y todo entero,
+también negativo, es nivel de algún objeto. En particular, esto vale en los modelos siguientes.
+\end{prop}
+\Lean{modelo\_base}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Modelo} & \textbf{Lean} \\ \hline
+$\Q_+$ y $\Zfin$ (Modelo~\ref{M.Q}) & \lean{base\_canedo} \\
+DFU (Modelo~\ref{M.DFU}) & \lean{base\_dfu} \\
+Monoidal, $X_+$, $X_-$ infinitos (Modelo~\ref{M.monoidal}) &
+\lean{OrtanteC.base\_canedo\_monoidal} \\
+LibreP, con paralelas (Modelo~\ref{M.LibreP}) & \lean{base\_libreP} \\
+$\Lin\R$ y $\Lin\Q$ (Modelo~\ref{M.Lin}) & \lean{base\_linR}, \lean{base\_linQ} \\
+$\Af\Q$ (Modelo~\ref{M.afin}) & \lean{base\_afin} \\
+$\mathrm{DosH}\,\Q$ (Modelo~\ref{M.DosH}) & \lean{base\_dosH} \\
+Un solo nivel $d=-3$ (separador del Axioma~D) & \lean{Pre.base\_independiente} \\ \hline
+\end{tabular}
+\end{center}
+
+% =====================================================================
+%  Notas para integrar (no van al texto):
+%  - Esta sección reemplaza la subsección «Independencia de D0, D1 y D2» de la sección del sistema
+%    mínimo (contiene todos sus resultados: Teorema B.T base (b) = Corolario de reemplazo,
+%    Corolario B.C D1 D2 = partes (b), (c), (d) del teorema de independencia de D0--D2,
+%    Teorema B.T independencia = partes (a), (e)). Lugar natural: al final de la sección del
+%    sistema mínimo, después de la independencia de Ax1--Ax5.
+%  - La Definición de Estructura de Conglomerado (D0--D2) puede quedar al inicio tal como está;
+%    el Teorema B.T base (b)--(c) muestra que es equivalente a partir de la base mínima. Si se
+%    prefiere presentar el documento desde la base mínima, las Proposiciones de la §1 que usan D1
+%    y D2 (niveles sobreyectivos, dos elementos por nivel) pasan a depender de Ax1--Ax5 vía el
+%    Corolario B.C D1 D2.
+%  - Las etiquetas 6.T indep D y 6.C reemplazo D de la versión anterior de esta subsección dejan
+%    de existir; si algún \ref las usa, apuntar a B.T independencia y B.T base.
+%  - Lean: copiar indep-d-min/lean/BaseMin/ y el bloque [[lean_lib]] name = "BaseMin" de
+%    indep-d-min/lean/lakefile.toml. BaseMin.Modelos importa Canedo.Ortante y
+%    Transitividad.Minimo (carpetas Canedo/ y Transitividad/ incluidas en indep-d-min/lean).
+% =====================================================================

@@ -1,0 +1,1087 @@
+% =====================================================================
+%  Paralelismo por dirección; orden (separación) y grupo II de Hilbert
+% =====================================================================
+% Macro local de este archivo (prefijo par)
+\newcommand{\parnu}{\mathrel{\not{\!u}}}   % "no está debajo de"
+
+\chapter{Paralelismo}\label{cap:paralelismo}
+
+En el plano euclídeo, dos rectas paralelas no se cortan y apuntan en la misma dirección. En
+geometrías más generales esas dos propiedades se separan: en el plano hiperbólico, por un punto
+exterior a una recta pasan muchas rectas que no la cortan. En este texto la primera propiedad ya
+tiene nombre: dos objetos del mismo nivel que no se cortan y que juntos suben
+un solo nivel son \nsnombre, $C\ns D$ (Definición~\ref{def:ns}). En este capítulo se define la
+segunda: dos objetos son \emph{paralelos} si tienen el mismo nivel y la misma dirección común con
+todo objeto. Gracias al Ax5 la dirección común existe para todo par, así que la definición no
+necesita ningún axioma nuevo. El paralelismo así definido es transitivo por construcción, y de ahí
+sale, como teorema, la parte de unicidad del postulado de Playfair. La parte de existencia, en
+cambio, depende del modelo: vale en el modelo afín, falla en $\Dos\,\K$. Todo se hace en niveles
+enteros cualesquiera, también negativos.
+
+En todo el capítulo se supone el sistema mínimo (Axioma~\ref{ax:D} y Ax1--Ax5), salvo que se diga
+otra cosa. Recuerde que $[y]$ es el conjunto de los objetos de nivel $y$, y que $u^*(A)$ y $u_*(A)$
+son los objetos encima y debajo de $A$ (capítulo~\ref{cap:u}). Escribimos $C\parnu D$ para ``$C$ no
+está debajo de $D$''.
+
+% ---------------------------------------------------------------------
+\section{Pares sin cota inferior común: el operador $p$}\label{par:sec-p}
+
+Antes de hablar de paralelas conviene dar nombre a los pares que no se cortan en absoluto.
+
+\begin{defi}[Operador $p$]\label{def:p}
+Para $A\in\C$ e $y\in\Z$ sea
+\[
+p(A)_y=\{B\in[y]:\ m(A,B)\ \text{no existe}\},\qquad p(A)=\bigcup_{y\in\Z}p(A)_y .
+\]
+Si $B\in p(A)$ decimos que $B$ \defin{no corta} a $A$.
+\end{defi}
+
+\noindent Por la Proposición~\ref{prop:basicas}.b, $B\in p(A)$ significa: \emph{ningún objeto está
+debajo de $A$ y de $B$ a la vez}. $p(A)$ puede tener objetos de cualquier nivel.
+
+\begin{prop}[Propiedades de $p$]\label{par:prop-p}
+Con Ax2:
+\begin{itemize}
+\item[a)] $B\in p(A)$ si y solo si $A\in p(B)$. Si $B\in p(A)$, entonces $A\not\cong B$ y
+$B\notin u^*(A)\cup u_*(A)$.
+\item[b)] Si $B\in p(A)$, $C\,u\,B$ y $D\,u\,A$, entonces $C\in p(D)$.
+\item[c)] Si $A\cong C$, entonces $p(A)=p(C)$.
+\item[d)] Si $X\,u\,Y$, entonces $p(Y)\subseteq p(X)$. En particular
+$p(A\Up B)\subseteq p(A)\cap p(B)$ y, si existe $m(A,B)$, $p(A)\cup p(B)\subseteq p(A\Dn B)$ y
+$p(A\Up B)\subseteq p(A\Dn B)$.
+\end{itemize}
+\end{prop}
+\Lean{prop11\_2a, prop11\_2b, prop11\_2c, prop11\_2d, prop11\_2d\_flechas, prop11\_2\_minimo}
+
+\begin{proof}
+Todo se apoya en la equivalencia ``existe $m(X,Y)$ si y solo si $X$ e $Y$ tienen una cota inferior
+común'' (Proposición~\ref{prop:basicas}.b).
+
+a) La condición es simétrica. Si $A\cong B$ o $A\,u\,B$, el propio $A$ es cota inferior común (la
+relación $u$ es reflexiva y compatible con $\cong$); si $B\,u\,A$, lo es $B$.
+
+b) Supongamos que existe $m(C,D)$. Entonces hay un $E$ con $E\,u\,C$ y $E\,u\,D$
+(Proposición~\ref{prop:basicas}.a). Por transitividad de $u$, $E\,u\,B$ y $E\,u\,A$: $E$ sería una
+cota inferior común de $A$ y $B$, y existiría $m(A,B)$, contra la hipótesis.
+
+c) Si $A\cong C$, los objetos debajo de $A$ y los objetos debajo de $C$ son los mismos
+(Proposición~\ref{prop:basicas}.e); por lo tanto, para cada $B$, $A$ y $B$ tienen cota inferior
+común si y solo si $C$ y $B$ la tienen.
+
+d) Sea $B\in p(Y)$. Aplicando b) con $A:=Y$, $D:=X$ y $C:=B$ (que cumple $B\,u\,B$), se obtiene
+$B\in p(X)$. Las inclusiones particulares salen de $A\,u\,A\Up B$, $B\,u\,A\Up B$ y, cuando existe
+$m(A,B)$, de $A\Dn B\,u\,A$, $A\Dn B\,u\,B$ y $A\Dn B\,u\,A\Up B$.
+\end{proof}
+
+
+\noindent En los modelos donde todo par tiene $m$ ($\Q_+$, $\Lin\K$, la familia de ortantes, el
+modelo monoidal) el operador $p$ es vacío. En $\Af\K$, $\Dos\,\K$ y LibreP no lo es.
+
+\begin{negativos}
+En LibreP (Modelo~\ref{mod:LibreP}) sea $A=\tfrac2{125}=2\cdot5^{-3}$, de nivel $1-3=-2$. Un objeto
+$X$ de LibreP tiene cota inferior común con $A$ si y solo si $X$ tiene el factor $2$: si $X=2s'$ o
+$X=6s'$, el objeto $2\cdot\mathrm{mcd}(5^{-3},s')$ está en el modelo y divide a los dos; si $X=3s'$,
+una cota común tendría exponente $\le0$ en $2$ y en $3$, y no estaría en el modelo. Por lo tanto
+\[
+p\big(\tfrac2{125}\big)=\{3s':\ s'\in\Q_+\ \text{sin factores 2 ni 3}\}.
+\]
+Por ejemplo $\tfrac3{125}\in p(A)_{-2}$ y $\tfrac3{7^5}\in p(A)_{-4}$: el operador $p$ contiene
+objetos de niveles negativos tan bajos como se quiera.
+\end{negativos}
+
+% ---------------------------------------------------------------------
+\section{No secantes y paralelas}\label{par:sec-def}
+
+Recuerde la relación del capítulo~\ref{cap:direccion}: $C\ns D$ si $\delta C=\delta D$ y, o bien
+$C\cong D$, o bien no existe $m(C,D)$ y $M(C,D)=\delta C+1$. Dice solo que los dos objetos no se
+cortan y que juntos suben un nivel. En el plano euclídeo eso equivale a ser paralelas, pero en
+general no: en una geometría de tipo hiperbólico dos rectas pueden no cortarse sin tener la misma
+dirección. Por eso la relación se llama \emph{no secantes}, y el nombre \emph{paralelas} se reserva
+para tener la misma dirección.
+
+\begin{intuicion}
+En el espacio afín $\R^3$ dos rectas paralelas $C$ y $D$ ``ven igual'' a cualquier objeto $X$: la
+dirección que comparten con $X$ tiene el mismo nivel. Eso, para \emph{todo} $X$, es la definición. Dos
+rectas que se cruzan no son paralelas: con $X=C$, la dirección común de $C$ consigo misma es una
+recta, y la de $D$ con $C$ es solo un punto.
+\end{intuicion}
+
+\begin{defi}[Paralelas]\label{def:paralelas}
+Dos objetos $C$ y $D$ son \defin{paralelos}, y se escribe $C\pll D$, si $\delta C=\delta D$ y
+\[
+d(C,X)=d(D,X)\qquad\text{para todo }X\in\C:
+\]
+tienen la misma dirección común con cualquier objeto.
+\end{defi}
+\Lean{ParaleloDir}
+
+\begin{defi}[Dirección contenida]\label{par:contenida}
+La dirección de $A$ está \defin{contenida} en la de $B$, y se escribe $A\preceq B$, si
+$\delta A\le\delta B$ y $d(A,X)\le d(B,X)$ para todo $X\in\C$.
+\end{defi}
+\Lean{DirLe}
+
+\noindent La relación $\preceq$ es el paralelismo entre niveles distintos: una recta paralela a un
+plano. Las dos definiciones usan solo la dirección común $d$ (Definición~\ref{def:dir}), que gracias
+al Ax5 está definida para \emph{todo} par de objetos (capítulo~\ref{cap:direccion}). No hace falta
+ningún axioma nuevo.
+
+\begin{prop}[Propiedades básicas]\label{par:basicas}
+Con el sistema mínimo:
+\begin{itemize}
+\item[a)] $\pll$ es una relación de equivalencia, y $\preceq$ es reflexiva y transitiva. En
+particular, \textbf{el paralelismo es transitivo}, en el mismo nivel y en cadena: $A\preceq B$ y
+$B\preceq C$ implican $A\preceq C$.
+\item[b)] $C\pll D$ si y solo si $C\preceq D$ y $D\preceq C$.
+\item[c)] $d(C,C)=\delta C$. Por eso $C\pll D$ implica $C\ns D$ (no secantes, o congruentes), y
+$A\preceq B$ implica $d(A,B)=\min\{\delta A,\delta B\}$.
+\item[d)] Si todo par tiene $m$, $C\pll D$ equivale a $C\cong D$: no hay paralelas distintas.
+\end{itemize}
+\end{prop}
+\Lean{paraleloDir\_equiv, dirLe\_trans, cadena\_dir, paraleloDir\_iff\_dirLe, dComun\_self,
+paraleloO\_de\_dir, paraleloD\_de\_dirLe, paraleloDir\_iff\_cong}
+
+\begin{proof}
+a) y b) Para cada $X$ las condiciones son igualdades o desigualdades entre los enteros $d(C,X)$ y
+$d(D,X)$ (y entre $\delta C$ y $\delta D$); la igualdad es una equivalencia, $\le$ es reflexiva y
+transitiva, y dos desigualdades opuestas dan la igualdad.
+
+c) Como $C\,u\,C$, la Proposición~\ref{prop:cadenasgeneral}.a da $d(C,C)=\delta C$. Si $C\pll D$,
+tomando $X=C$ y usando la simetría de $d$ (misma proposición),
+\[
+d(C,D)=d(D,C)=d(C,C)=\delta C=\delta D .
+\]
+Por el capítulo~\ref{cap:direccion}, con Ax2, Ax4 y Ax5, $C\ns D$ si y solo si
+$\delta C=\delta D=d(C,D)$; luego $C\ns D$. Si $A\preceq B$, tomando $X=A$:
+\[
+\delta A=d(A,A)\le d(B,A)=d(A,B)\le\min\{\delta A,\delta B\}\le\delta A,
+\]
+donde la segunda desigualdad vale porque $\Dir(A,B)$ está acotado por $\min\{\delta A,\delta B\}$.
+Así todas son igualdades.
+
+d) Si $C\pll D$, por c) $C\ns D$; como existe $m(C,D)$, la cláusula ``sin $m$'' de la
+Definición~\ref{def:ns} no se aplica, y queda $C\cong D$. Recíprocamente, si $C\cong D$, tienen el
+mismo nivel y $d$ es compatible con $\cong$ (Proposición~\ref{prop:cadenasgeneral}.a).
+\end{proof}
+
+\begin{negativos}
+En LibreP sean $C=\tfrac2{35}$ y $D=\tfrac3{35}$, de nivel $1-1-1=-1$: son $\tfrac27$ y $\tfrac37$
+trasladados por $\tfrac15$. No tienen cota inferior común y su supremo $\tfrac6{35}$ tiene nivel $0$,
+así que $C\ns D$. Comprobemos la definición de paralelas con un objeto concreto, $X=\tfrac25$, de
+nivel $0$.
+\begin{itemize}
+\item $C$ divide a $X$ ($X/C=7$), así que $d(C,X)=\delta C=-1$.
+\item $D$ y $X$ no tienen cota inferior común ($D$ tiene el factor $3$ y no el $2$; $X$ al revés).
+Su supremo es $\tfrac65$, de nivel $1$. Por el Teorema~\ref{thm:valordir}.ii,
+$d(D,X)=\delta D+\delta X+1-M(D,X)=-1+0+1-1=-1$.
+\end{itemize}
+Las dos direcciones comunes coinciden. Más adelante (Proposición~\ref{par:modelos}.c) se verá que
+coinciden con \emph{todo} $X$, de modo que $\tfrac2{35}\pll\tfrac3{35}$. Trasladando por $\tfrac1{5^k}$
+se obtienen paralelas distintas $\tfrac2{7\cdot5^k}\pll\tfrac3{7\cdot5^k}$ en el nivel $-k$, para todo
+$k\in\N$.
+\end{negativos}
+
+\begin{obs}[No secantes no implica paralelas]\label{par:obs-ns}
+La recíproca de c) falla: ser \nsnombre\ no implica ser paralelos, y la relación $\ns$ no es
+transitiva: en el Modelo~\ref{mod:DosH}, en todo nivel, hay $\ell_1\ns\ell_2$ con
+$\ell_1\npll\ell_2$, dentro de un mismo plano (Teorema~\ref{par:DosH}).
+\end{obs}
+
+% ---------------------------------------------------------------------
+\section{Sobre una cota inferior común no hay paralelas distintas}\label{par:sec-cota}
+
+El siguiente lema, inmediato, explica dónde \emph{no} hay que buscar paralelas.
+
+\begin{lema}[Paralelas que se cortan]\label{par:cota}
+Si $C\pll D$ y $C$, $D$ tienen una cota inferior común, entonces $C\cong D$.
+\end{lema}
+\Lean{paraleloO\_de\_dir, paraleloO\_con\_m}
+
+\begin{proof}
+Por la Proposición~\ref{par:basicas}.c, $C\ns D$. Dos objetos \nsnombre\ no congruentes no tienen
+cota inferior común (segunda cláusula de la Definición~\ref{def:ns}); como estos sí la tienen,
+$C\cong D$.
+\end{proof}
+
+\begin{coro}[Ninguna paralela por un punto que comparte un fondo con la recta]\label{par:coro-cota}
+Sean $P$ y $\ell$ con $P\parnu\ell$, y supongamos que $P$ y $\ell$ tienen una cota inferior común.
+Entonces no existe ningún $\ell'$ con $P\,u\,\ell'$ y $\ell'\pll\ell$. En particular, sobre un fondo
+$o$ (capítulo~\ref{cap:hilbert}) dos rectas paralelas son iguales.
+\end{coro}
+
+\begin{proof}
+Sea $E$ una cota inferior común de $P$ y $\ell$. Si $P\,u\,\ell'$, entonces $E\,u\,\ell'$, y $E$ es
+cota inferior común de $\ell'$ y $\ell$. Si además $\ell'\pll\ell$, el Lema~\ref{par:cota} da
+$\ell'\cong\ell$, y entonces $P\,u\,\ell$, contra la hipótesis. Sobre un fondo $o$, dos rectas
+tienen a $o$ como cota inferior común.
+\end{proof}
+
+\noindent Sobre un fondo la geometría es \emph{proyectiva}: dos rectas distintas de un plano siempre
+se cortan (capítulo~\ref{cap:orden}), y las ``paralelas'' afines se encuentran en un punto del
+infinito que está encima del fondo. Para hallar paralelas distintas hay que mirar pares sin ningún
+objeto debajo en común.
+
+
+\begin{negativos}
+\emph{En LibreP.} Sean $\ell=\tfrac2{11^3}$, de nivel $-2$, y $P=\tfrac{2\cdot5}{7^2\cdot11^3}$, de
+nivel $1+1-2-3=-3$. El objeto $o=\tfrac2{7^2\cdot11^3}$, de nivel $-4$, divide a los dos ($P/o=5$ y
+$\ell/o=7^2$): es un fondo común, sobre el cual $P$ es un punto y $\ell$ una recta. Además
+$P\parnu\ell$ (el exponente de $5$ es $1$ en $P$ y $0$ en $\ell$), y ambos están debajo del plano
+$\Pi=\tfrac{10}{11^3}$, de nivel $-1$. Por el Corolario~\ref{par:coro-cota}, ninguna paralela a
+$\ell$ pasa por $P$. Se puede ver también directamente: los únicos objetos paralelos a $\ell$ son
+$\tfrac2{11^3}$ y $\tfrac3{11^3}$ (Proposición~\ref{par:modelos}.c), y ninguno es múltiplo de $P$.
+Lo mismo ocurre con $\tfrac2{11^k}$ y $\tfrac{10}{7^2\cdot11^k}$, de niveles $1-k$ y $-k$, para todo
+$k\in\N$.
+
+\emph{En $\Af\K$.} Con $o=S_{-5}+\gen{e_0}$ (nivel $-4$), el punto $P=o+\gen{e_1}$ (nivel $-3$) no
+está en la recta $\ell=o+\gen{e_2,e_3}$ (nivel $-2$), y ambos están en $o+\gen{e_1,e_2,e_3}$. Aunque
+$\Af\K$ es el modelo de las paralelas afines, por $P$ no pasa ninguna paralela a $\ell$: tienen el
+fondo común $o$.
+\end{negativos}
+\Lean{sin\_paralela\_por\_Pq}
+
+% ---------------------------------------------------------------------
+\section{El postulado de Playfair}\label{par:sec-playfair}
+
+En el plano euclídeo, el postulado de Playfair dice: \emph{por un punto exterior a una recta pasa
+exactamente una paralela a ella}. Tiene dos partes, independientes entre sí: \emph{existencia} (pasa
+al menos una) y \emph{unicidad} (pasa a lo sumo una). El Corolario~\ref{par:coro-cota} indica cómo
+leer ``punto exterior'' en niveles enteros: no basta con que el punto no esté debajo de la recta;
+hace falta que no compartan ningún objeto debajo, igual que un punto afín exterior a una recta afín
+no tiene con ella ningún punto común. No se usa ningún fondo: los niveles son enteros cualesquiera.
+
+\begin{defi}[Postulado de Playfair, en niveles enteros]\label{par:playfair-def}
+Sean $x\in\Z$ cualquiera y $P$, $\ell$, $\Pi$ objetos con $\delta P=x$, $\delta\ell=x+1$,
+$\delta\Pi=x+2$, $P\,u\,\Pi$ y $\ell\,u\,\Pi$ (un ``punto'', una ``recta'' y un ``plano''). Decimos
+que $P$ es \defin{exterior} a $\ell$ si $P$ y $\ell$ no tienen cota inferior común, es decir,
+$P\in p(\ell)$.
+\begin{itemize}
+\item[a)] \emph{Existencia:} si $P$ es exterior a $\ell$, hay un $\ell'$ de nivel $x+1$ con
+$P\,u\,\ell'$, $\ell'\,u\,\Pi$ y $\ell'\pll\ell$.
+\item[b)] \emph{Unicidad:} si $\ell'$ y $\ell''$ son de nivel $x+1$, con $P\,u\,\ell'$,
+$P\,u\,\ell''$, $\ell'\pll\ell$ y $\ell''\pll\ell$, entonces $\ell'\cong\ell''$.
+\end{itemize}
+\end{defi}
+
+\noindent Si $P$ y $\ell$ tienen una cota inferior común y $P\parnu\ell$, el
+Corolario~\ref{par:coro-cota} dice que no pasa ninguna paralela: en ese caso la respuesta es la
+misma en todos los modelos y no hay nada que postular.
+
+\begin{teo}[La unicidad de Playfair es un teorema]\label{thm:playfair}
+En todo modelo del sistema mínimo, para objetos de cualquier nivel: si $P\,u\,C$, $P\,u\,C'$,
+$C\pll D$ y $C'\pll D$, entonces $C\cong C'$. En particular vale la parte b) de la
+Definición~\ref{par:playfair-def}, en todo nivel $x\in\Z$.
+\end{teo}
+\Lean{playfair\_unicidad}
+
+\begin{proof}
+Por simetría y transitividad de $\pll$ (Proposición~\ref{par:basicas}.a), de $C\pll D$ y $D\pll C'$
+se obtiene $C\pll C'$. Como $P$ está debajo de $C$ y de $C'$, es una cota inferior común, y el
+Lema~\ref{par:cota} da $C\cong C'$.
+\end{proof}
+
+\noindent La prueba es corta porque todo el trabajo está en la definición: el paralelismo es
+transitivo \emph{por construcción}, ya que ser paralelo a $D$ significa tener, con cada $X$, la misma
+dirección común que $D$. Con la relación $\ns$ el argumento no funciona, porque $\ns$ no es
+transitiva; de hecho, por un punto pueden pasar dos objetos distintos \nsnombre\ con una misma recta
+(Ejemplo~\ref{par:ej-DosH}).
+
+
+% ---------------------------------------------------------------------
+\section{El paralelismo en los modelos}\label{par:sec-modelos}
+
+\begin{prop}[Paralelas en los modelos]\label{par:modelos}
+\begin{itemize}
+\item[a)] En $\Q_+$, $\Q^\times$, el modelo monoidal, la familia de ortantes y $\Lin\K$ todo par
+tiene $m$, así que $C\pll D\iff C\ns D\iff C\cong D$.
+\item[b)] En $\Af\K$, $d(C,X)=\delta(C\cap X\cap H)+1$ para todo par, donde $C\cap X\cap H$ se
+calcula en $\Lin\K$ (la dirección de un subespacio afín es su traza en el hiperplano $H$). Dos
+objetos \nsnombre\ distintos tienen la misma traza en $H$, así que $C\pll D\iff C\ns D$: es el
+paralelismo afín usual, y es transitivo. Además vale la existencia de Playfair.
+\item[c)] En LibreP también $C\pll D\iff C\ns D$, y los pares de paralelos distintos son exactamente
+los $\{2s,3s\}$. Vale la existencia de Playfair.
+\item[d)] En $\Dos\,\K$ la relación $\pll$ es estrictamente más fina que $\ns$
+(Teorema~\ref{par:DosH}), y falla la existencia de Playfair (Corolario~\ref{par:DosH-playfair}).
+\end{itemize}
+\end{prop}
+\Lean{lin\_dir\_iff, dComun\_eq\_mu, dComun\_afin, afin\_dir\_iff, afin\_transitivo,
+libreP\_dir\_iff, sin\_paralela\_por\_Pq, dosH\_separa (la existencia de Playfair en $\Af\K$ y en
+LibreP, sin formalizar)}
+
+\begin{proof}
+a) Es la Proposición~\ref{par:basicas}.d.
+
+b) En $\Af\K$ el supremo es la suma, así que $M(C,X)=\delta(C+X)$. Por la fórmula unificada
+(Teorema~\ref{thm:unificada}) y la fórmula de Grassmann relativa de $\Lin\K$,
+\[
+\mu(C,X)=\delta C+\delta X-\delta(C+X)=\delta(C\cap X),
+\]
+con $C\cap X$ calculado en $\Lin\K$. Como $d=\mu+\varepsilon$ (Definición~\ref{def:mu}), hay dos
+casos. Si existe $m(C,X)$, es decir $C\cap X\not\subseteq H$, entonces $\varepsilon=0$ y
+$C\cap X\cap H$ es un hiperplano de $C\cap X$, de nivel $\delta(C\cap X)-1$; luego
+$d(C,X)=\delta(C\cap X)=\delta(C\cap X\cap H)+1$. Si no existe, $C\cap X\subseteq H$,
+$\varepsilon=1$ y $d(C,X)=\delta(C\cap X)+1=\delta(C\cap X\cap H)+1$. En los dos casos vale la
+fórmula.
+
+Si $C\ns D$ y $C\ne D$, entonces $C\cap D\subseteq H$ y, por Grassmann,
+$\delta(C\cap D)=\delta C+\delta D-\delta(C+D)=\delta C-1$. Como $C\not\subseteq H$, también
+$C\cap H$ tiene nivel $\delta C-1$, y contiene a $C\cap D$; luego $C\cap H=C\cap D$, y del mismo modo
+$D\cap H=C\cap D$. Entonces $C\cap X\cap H=D\cap X\cap H$ para todo $X$, y $C\pll D$. La recíproca es
+la Proposición~\ref{par:basicas}.c.
+
+Existencia de Playfair. Sean $P,\ell,\Pi$ como en la Definición~\ref{par:playfair-def}, con $P$
+exterior a $\ell$; así $P\cap\ell\subseteq H$. Como $P\parnu\ell$ (si no, $P$ sería cota común), la
+suma $P+\ell$ contiene estrictamente a $\ell$ y está en $\Pi$, así que $P+\ell=\Pi$, de nivel $x+2$.
+Por Grassmann, $\delta(P\cap\ell)=x+(x+1)-(x+2)=x-1$. Por otro lado $P\cap H$ tiene nivel $x-1$ y
+contiene a $P\cap\ell$; luego $P\cap H=P\cap\ell\subseteq\ell\cap H$. Sea $T=\ell\cap H$, de nivel $x$,
+y
+\[
+\ell'=P+T .
+\]
+Como $P\cap T=P\cap H$ tiene nivel $x-1$, Grassmann da $\delta\ell'=x+x-(x-1)=x+1$. Además
+$\ell'\not\subseteq H$ (contiene a $P$), $P\subseteq\ell'\subseteq\Pi$, y $\ell'\ne\ell$ (porque
+$P\not\subseteq\ell$). La intersección $\ell'\cap\ell$ contiene a $T$ y tiene nivel a lo sumo $x$
+(dos subespacios distintos de nivel $x+1$), así que $\ell'\cap\ell=T\subseteq H$: no hay cota
+inferior común. Finalmente $\delta(\ell'+\ell)=2(x+1)-x=x+2=\delta\ell+1$. Luego $\ell'\ns\ell$ y,
+por lo anterior, $\ell'\pll\ell$.
+
+c) En LibreP el supremo de dos objetos es su mínimo común múltiplo en $\Q_+$, que siempre está en el
+modelo. Igual que en b), $\mu(C,X)=\delta\big(\mathrm{mcd}(C,X)\big)$, con el máximo común divisor
+calculado en $\Q_+$. Escribamos $X=2^a3^br$ con $a,b\in\{0,1\}$ y $r$ sin factores $2$ ni $3$, y
+sea $C=2s$. Entonces $\mathrm{mcd}(C,X)=2^a\,\mathrm{mcd}(s,r)$, y $C$ y $X$ tienen cota inferior
+común en LibreP si y solo si $a=1$ (la cota $2\,\mathrm{mcd}(s,r)$ sirve; si $a=0$, una cota tendría
+exponente $\le0$ en $2$ y en $3$). Así $\varepsilon(C,X)=1-a$ y
+\[
+d(2s,X)=\mu+\varepsilon=a+\delta\big(\mathrm{mcd}(s,r)\big)+1-a=\delta\big(\mathrm{mcd}(s,r)\big)+1 .
+\]
+Por simetría entre $2$ y $3$, también $d(3s,X)=\delta(\mathrm{mcd}(s,r))+1$. Luego $2s\pll3s$, y
+como $2s\ns3s$ (no hay cota común y el supremo $6s$ sube un nivel), estos son pares \nsnombre\
+y paralelos a la vez.
+
+No hay otros pares \nsnombre\ distintos: dos objetos que comparten el factor $2$ o el $3$ tienen cota
+común, así que el par es $\{2s,3s'\}$ con $\delta s=\delta s'$, y $M=\delta(2s)+1$ obliga a
+$\delta(\mathrm{mcm}(s,s'))=\delta s$, es decir $\mathrm{mcm}(s,s')=s=s'$. Luego $\pll$ coincide con
+$\ns$.
+
+Existencia de Playfair. Sean $P,\ell,\Pi$ como en la Definición~\ref{par:playfair-def}, con $P$
+exterior a $\ell$. Un objeto $6t$ tiene cota común con todo objeto, así que $\ell=2t$ o $\ell=3t$;
+por simetría, $\ell=2t$, y entonces $P$ no tiene el factor $2$: $P=3s$. Como $\delta P=x$ y
+$\delta\ell=x+1$, se tiene $\delta s=x-1$ y $\delta t=x$. El plano $\Pi$ es múltiplo de $P$ y de
+$\ell$, luego de $6\,\mathrm{mcm}(s,t)$; comparando niveles,
+$2+\delta(\mathrm{mcm}(s,t))\le x+2=2+\delta t$. Como $\mathrm{mcm}(s,t)$ es múltiplo de $t$ y no
+tiene mayor nivel, $\mathrm{mcm}(s,t)=t$, es decir, $s$ divide a $t$. Entonces $\ell'=3t$ cumple
+$P\,u\,\ell'$, $\ell'\,u\,6t\,u\,\Pi$ y $\ell'\pll\ell$.
+
+d) Se prueba a continuación.
+\end{proof}
+
+\begin{negativos}
+\emph{Existencia en $\Af\K$, en los niveles $-3$, $-2$ y $-1$.} Sean
+\[
+P=S_{-4}+\gen{e_0+e_2},\qquad \ell=S_{-4}+\gen{e_0,e_1},\qquad \Pi=S_{-4}+\gen{e_0,e_1,e_2},
+\]
+de niveles $-3$, $-2$ y $-1$.
+Un vector de $P$ es $s+c(e_0+e_2)$ con $s\in S_{-4}$; está en $\ell$ solo si su coordenada $2$ es
+nula, es decir $c=0$. Así $P\cap\ell=S_{-4}\subseteq H$, y $P$ es exterior a $\ell$. La traza de
+$\ell$ en $H$ es $T=S_{-4}+\gen{e_1}$, y la paralela que da la prueba es
+\[
+\ell'=P+T=S_{-4}+\gen{e_0+e_2,\,e_1}\qquad(\text{nivel }-2).
+\]
+Un vector de $\ell'$ es $s+c(e_0+e_2)+b\,e_1$; está en $\ell$ solo si $c=0$, así que
+$\ell'\cap\ell=T\subseteq H$, y $\ell'+\ell=\Pi$ tiene nivel $-1$. Luego $\ell'\ns\ell$, y en
+$\Af\K$ eso es $\ell'\pll\ell$. En el plano afín $\{f(0)=1\}$ se ven dos rectas con la misma
+dirección $e_1$.
+
+\emph{Existencia en LibreP, en los niveles $-k$, $1-k$, $2-k$.} Con $\ell=\tfrac2{5^k}$, el punto
+exterior $P=\tfrac3{5^{k+1}}$ (nivel $-k$) y el plano $\Pi=\tfrac6{5^k}$ (nivel $2-k$), la paralela es
+$\ell'=\tfrac3{5^k}$, de nivel $1-k$: $P$ la divide ($\ell'/P=5$) y ella divide a $\Pi$.
+\end{negativos}
+
+\begin{teo}[No secantes no es paralelismo]\label{par:DosH}
+En el modelo $\Dos\,\K$ (Modelo~\ref{mod:DosH}), que cumple el sistema mínimo y el grupo I de Hilbert
+generalizado en todo nivel, para \textbf{todo} $k\in\Z$:
+\begin{itemize}
+\item[a)] hay objetos $\ell_1,\ell_2,\ell_3$ de nivel $k$, contenidos en un objeto $\Pi$ de nivel
+$k+1$, con $\ell_1\ns\ell_2$, $\ell_2\ns\ell_3$ y $\ell_1\nns\ell_3$;
+\item[b)] hay un objeto $R$ de nivel $k-1$ debajo de $\ell_1$ y de $\ell_3$, con $\ell_1\ne\ell_3$;
+\item[c)] $\ell_1\ns\ell_2$ pero $\ell_1\npll\ell_2$.
+\end{itemize}
+\end{teo}
+\Lean{no\_transitivo, dosH\_separa, minimo\_dosH, hilbert\_dosH}
+
+\begin{proof}
+Sea $Z$ un subespacio de nivel $k-2$ que se anula en las coordenadas $0,1,2$: $Z=S_{k-2}$ si $k\le2$,
+y $Z=S_0+\gen{e_3,\dots,e_k}$ si $k>2$. Se toman
+\[
+\ell_1=Z+\gen{e_1,\,e_0+e_2},\qquad \ell_2=Z+\gen{e_0,\,e_1},\qquad \ell_3=Z+\gen{e_0,\,e_1+e_2},
+\]
+\[
+R=Z+\gen{e_0+e_1+e_2},\qquad \Pi=Z+\gen{e_0,e_1,e_2}.
+\]
+Cada uno tiene un vector con las coordenadas $0$ y $1$ no nulas ($e_0+e_1+e_2$ o $e_0+e_1$), así que
+son objetos del modelo; sus niveles son $k$ para las tres rectas, $k-1$ para $R$ y $k+1$ para $\Pi$.
+Módulo $Z$, un vector $g$ de cada recta queda determinado por sus coordenadas $(g_0,g_1,g_2)$, que
+cumplen una ecuación sencilla:
+\[
+\ell_1:\ g_0=g_2,\qquad \ell_2:\ g_2=0,\qquad \ell_3:\ g_1=g_2 .
+\]
+\emph{$\ell_1$ y $\ell_2$.} Un vector común cumple $g_2=0$ y $g_0=g_2$, es decir $g_0=0$: la
+intersección es $Z+\gen{e_1}$, contenida en $H_0$. Toda cota inferior común estaría contenida en ella,
+y no sería objeto del modelo: no existe $m(\ell_1,\ell_2)$. La suma es $\Pi$, de nivel $k+1$. Luego
+$\ell_1\ns\ell_2$.
+
+\emph{$\ell_2$ y $\ell_3$.} Un vector común cumple $g_2=0$ y $g_1=g_2$, es decir $g_1=0$: la
+intersección es $Z+\gen{e_0}\subseteq H_1$. Igual que antes, $\ell_2\ns\ell_3$.
+
+\emph{$\ell_1$ y $\ell_3$.} Un vector común cumple $g_0=g_1=g_2$: la intersección es $R$, que es un
+objeto. Así $R$ está debajo de las dos, y $m(\ell_1,\ell_3)=k-1$. Son distintas: $e_0\in\ell_3$ pero
+$e_0\notin\ell_1$ (sus coordenadas $(1,0,0)$ no cumplen $g_0=g_2$). Dos objetos distintos con cota
+inferior común no son \nsnombre: $\ell_1\nns\ell_3$. Esto prueba a) y b).
+
+c) Como $\ell_2\ns\ell_3$, $d(\ell_2,\ell_3)=k$ (capítulo~\ref{cap:direccion}: $A\ns B$ si y solo si
+$\delta A=\delta B=d(A,B)$). Como $\ell_1$ y $\ell_3$ tienen $m$, $d(\ell_1,\ell_3)=m(\ell_1,\ell_3)=k-1$
+(Teorema~\ref{thm:valordir}.i). Así $d(\ell_1,X)\ne d(\ell_2,X)$ con $X=\ell_3$, y
+$\ell_1\npll\ell_2$.
+\end{proof}
+
+\begin{intuicion}
+En el plano proyectivo de las coordenadas $0,1,2$, sin las rectas $H_0$ y $H_1$: $\ell_2$ corta a
+$\ell_1$ en $\gen{e_1}\subseteq H_0$ y a $\ell_3$ en $\gen{e_0}\subseteq H_1$, cortes que fueron
+quitados; $\ell_1$ y $\ell_3$ se cortan en $\gen{e_0+e_1+e_2}$, que sobrevive. Es la situación
+hiperbólica.
+\end{intuicion}
+
+\begin{coro}[Falla la existencia de Playfair en $\Dos\,\K$]\label{par:DosH-playfair}
+Con la notación del Teorema~\ref{par:DosH}, para todo $k\in\Z$: $R$ (nivel $k-1$) es exterior a
+$\ell_2$ (nivel $k$), ambos están debajo de $\Pi$ (nivel $k+1$), y no hay ningún $\ell'$ con
+$R\,u\,\ell'\,u\,\Pi$, $\delta\ell'=k$ y $\ell'\pll\ell_2$. Los únicos objetos que pasan por $R$, están
+en $\Pi$ y son \nsnombre\ con $\ell_2$ son $\ell_1$ y $\ell_3$.
+\end{coro}
+\Lean{sin formalizar (usa no\_transitivo y dosH\_separa)}
+
+\begin{proof}
+Un vector común a $R$ y $\ell_2$ tiene $g_0=g_1=g_2$ y $g_2=0$, así que $R\cap\ell_2=Z\subseteq H_0$:
+$R$ es exterior a $\ell_2$. Sea $\ell'$ con $R\subseteq\ell'\subseteq\Pi$ y $\delta\ell'=k$; módulo $Z$
+es un plano vectorial de $\K^3$ que contiene a $(1,1,1)$. Como $R\not\subseteq\ell_2$, es
+$\ell'\ne\ell_2$, así que $\ell'+\ell_2=\Pi$ y, por Grassmann, $\ell'\cap\ell_2$ es, módulo $Z$, una
+recta vectorial contenida en $\ell_2=\{g_2=0\}$.
+
+Supongamos $\ell'\ns\ell_2$; esto ocurre en particular si $\ell'\pll\ell_2$
+(Proposición~\ref{par:basicas}.c). Como $\ell'\ne\ell_2$, no tienen cota inferior común. Entonces la recta
+$\ell'\cap\ell_2$ no puede tener un vector con $g_0\ne0$ y $g_1\ne0$ (si lo tuviera, sería un objeto
+debajo de los dos). Las únicas rectas vectoriales de $\{g_2=0\}$ sin un vector así son $\gen{e_0}$ y
+$\gen{e_1}$. Luego $\ell'=R+\gen{e_0}=\ell_3$ o $\ell'=R+\gen{e_1}=\ell_1$ (note que
+$e_0+e_1+e_2-e_0=e_1+e_2$ y $e_0+e_1+e_2-e_1=e_0+e_2$). Ninguno de los dos es paralelo a $\ell_2$: para
+$\ell_1$ es el Teorema~\ref{par:DosH}.c; para $\ell_3$, tomando $X=\ell_1$, se tiene
+$d(\ell_3,\ell_1)=k-1$ (tienen $m$) y $d(\ell_2,\ell_1)=k$ (son \nsnombre).
+\end{proof}
+
+\begin{ejem}[Dos rectas no secantes por un punto, en niveles negativos]\label{par:ej-DosH}
+En $\Dos\,\K$ tome $k=-2$, así que $Z=S_{-4}$:
+\[
+R=S_{-4}+\gen{e_0+e_1+e_2}\ (\text{nivel }-3),\qquad \Pi=S_{-4}+\gen{e_0,e_1,e_2}\ (\text{nivel }-1),
+\]
+\[
+\ell_1=S_{-4}+\gen{e_1,e_0+e_2},\quad \ell_2=S_{-4}+\gen{e_0,e_1},\quad
+\ell_3=S_{-4}+\gen{e_0,e_1+e_2}\quad(\text{nivel }-2).
+\]
+El objeto $R$ es exterior a $\ell_2$ ($R\cap\ell_2=S_{-4}\subseteq H_0$) y está en $\ell_1$ y en
+$\ell_3$, porque $e_0+e_1+e_2=e_1+(e_0+e_2)=e_0+(e_1+e_2)$. Por $R$ pasan dos rectas distintas \nsnombre\ con $\ell_2$, como en el plano hiperbólico. Por el
+Teorema~\ref{thm:playfair}, a lo sumo una de ellas podría ser paralela a $\ell_2$; por el
+Corolario~\ref{par:DosH-playfair}, ninguna lo es. La definición de paralelas por dirección separa
+exactamente lo que la de \nsnombre\ confunde. Observe que $\ell_1$ y $\ell_2$ no tienen ningún fondo
+común (no tienen cota inferior común): la configuración no se puede leer sobre un fondo, en
+concordancia con el Corolario~\ref{par:coro-cota}.
+\end{ejem}
+\Lean{no\_transitivo, dosH\_separa (con $k=-2$)}
+
+\noindent\textbf{Resumen de Playfair.} Fijados $P$, $\ell$ y $\Pi$ de niveles $x$, $x+1$ y $x+2$, con
+$x\in\Z$ cualquiera y $P\parnu\ell$, la pregunta ``¿cuántas paralelas a $\ell$ pasan por $P$ dentro de
+$\Pi$?'' tiene estas respuestas:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{4.3cm}|}
+\hline
+\textbf{Modelo} & \textbf{$P$ y $\ell$ con cota común} & \textbf{$P$ exterior a $\ell$} \\ \hline
+cualquier modelo & ninguna (Corolario~\ref{par:coro-cota}) & a lo sumo una
+(Teorema~\ref{thm:playfair}) \\
+$\Q_+$, ortantes, monoidal, $\Lin\K$ & ninguna & no hay puntos exteriores \\
+$\Af\K$ & ninguna & exactamente una (afín) \\
+LibreP & ninguna & exactamente una \\
+$\Dos\,\K$ & ninguna & ninguna, para algunos $P$ y $\ell$ \\ \hline
+\end{tabular}
+\end{center}
+Las rectas \nsnombre\ con $\ell$ que pasan por $P$ pueden ser varias (Ejemplo~\ref{par:ej-DosH}),
+pero a lo sumo una de ellas es paralela.
+
+\begin{obs}[Qué decide el sistema mínimo sobre el paralelismo]
+\begin{itemize}
+\item Transitividad de $\pll$ (en el mismo nivel, y en cadena con $\preceq$): teorema.
+\item Unicidad de Playfair: teorema.
+\item Ninguna paralela por un punto que comparte una cota inferior con la recta: teorema.
+\item Existencia de Playfair para puntos exteriores: no se decide (vale en $\Af\K$ y en LibreP; falla
+en $\Dos\,\K$).
+\item Transitividad de $\ns$: no se decide (vale en $\Af\K$, LibreP y $\Lin\K$; falla en
+$\Dos\,\K$).
+\end{itemize}
+\end{obs}
+
+\begin{resumen}
+\begin{itemize}
+\item $B\in p(A)$ significa que $A$ y $B$ no tienen ningún objeto debajo en común; $p$ es vacío en los
+modelos donde todo par tiene $m$.
+\item $C\ns D$ (no secantes) dice que no se cortan y suben un nivel; $C\pll D$ (paralelas) dice que
+tienen el mismo nivel y la misma dirección común $d(\cdot,X)$ con todo objeto $X$. Gracias al Ax5 la
+definición no necesita axiomas nuevos.
+\item $\pll$ es una relación de equivalencia, implica $\ns$, y es estrictamente más fina: en
+$\Dos\,\K$, en todo nivel, $\ns$ no es transitiva y distingue menos que $\pll$.
+\item Dos paralelas con una cota inferior común son congruentes; por eso sobre un fondo no hay
+paralelas distintas, y ``punto exterior'' significa ``sin cota inferior común con la recta''.
+\item La unicidad de Playfair es un teorema; la existencia vale en $\Af\K$ y LibreP y falla en
+$\Dos\,\K$.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+En LibreP describa $p\big(\tfrac{6}{7^3}\big)$. ¿Para qué objetos $A$ de LibreP es $p(A)$ vacío?
+\end{ejer}
+
+\begin{ejer}
+En LibreP sean $C=\tfrac2{5^4}$ y $D=\tfrac3{5^4}$, de nivel $-3$, y $X=\tfrac{3}{5^2\cdot7}$. Calcule
+$d(C,X)$ y $d(D,X)$ con la fórmula de la Proposición~\ref{par:modelos}.c, y compruebe el resultado
+con el Teorema~\ref{thm:valordir}.
+\end{ejer}
+
+\begin{ejer}
+En $\Af\K$ pruebe que si $C\cap H\subseteq B\cap H$ y $\delta C\le\delta B$, entonces $C\preceq B$.
+Dé un ejemplo con $C$ de nivel $-3$ y $B$ de nivel $-2$ que no se cortan (una ``recta paralela a un
+plano'' en niveles negativos).
+\end{ejer}
+
+\begin{ejer}
+En $\Af\K$ sean $P=S_{-6}+\gen{e_0+e_3}$ y $\ell=S_{-6}+\gen{e_0,e_2}$. Pruebe que $P$ es exterior a
+$\ell$, encuentre el plano $\Pi=P+\ell$ y la única paralela a $\ell$ que pasa por $P$. Indique los
+niveles de los cuatro objetos.
+\end{ejer}
+
+\begin{ejer}
+Con la notación del Teorema~\ref{par:DosH}, pruebe que $R\parnu\ell_2$ y que, sin embargo, por $R$ no
+pasa ninguna paralela a $\ell_2$. ¿Contradice esto la unicidad de Playfair? ¿Y la existencia?
+\end{ejer}
+
+% =====================================================================
+\chapter{Orden y grupo II de Hilbert}\label{cap:orden}
+
+El segundo grupo de axiomas de Hilbert trata del \emph{orden}: cuándo un punto está entre otros dos
+en una recta, y la propiedad de Pasch, que dice que una recta que entra en un triángulo por un lado
+tiene que salir por otro. En este capítulo se muestra cómo aparece ese grupo en la teoría. La
+respuesta tiene dos partes. Primero, el sistema mínimo no fija ningún orden, y no se le agregan
+axiomas para ello: el orden es una \emph{estructura adicional}, como en la geometría clásica el orden
+de la recta real es un dato que se agrega a la incidencia. Segundo, sobre un fondo la geometría es
+proyectiva, así que la noción adecuada no es ``estar entre'' sino \emph{separación}; la relación
+``entre'' aparece al elegir una carta afín. Con esas dos ideas, los cuatro enunciados del grupo II son
+teoremas para toda estructura que tenga una separación compatible, sobre fondos de cualquier nivel
+entero.
+
+El capítulo está dividido en secciones cortas e independientes. En todo él se trabaja en el cociente
+$\C/\!\cong$ (``$p=q$'' significa $p\cong q$), sobre un modelo del sistema mínimo. Sea $o$ un fondo de
+nivel $d\in\Z$; punto, recta y plano sobre $o$ son como en el capítulo~\ref{cap:hilbert}: objetos
+encima de $o$ de niveles $d+1$, $d+2$ y $d+3$.
+
+% ---------------------------------------------------------------------
+\section{Un dato adicional, no un axioma}\label{ord:sec-dato}
+
+La relación de separación $\sep$ que se define más abajo \textbf{no es un axioma nuevo del
+sistema}. Es un dato adicional que un modelo puede tener o no, igual que un espacio vectorial puede
+tener o no un producto interno. Los axiomas siguen siendo el Axioma~D y Ax1--Ax5, y un modelo sin
+separación compatible sigue siendo un modelo. Lo que se prueba es un enunciado condicional:
+\emph{si} un modelo tiene una separación compatible, \emph{entonces} cumple el grupo II de Hilbert en
+toda carta afín, en todo nivel. Al final del capítulo (Teorema~\ref{ord:F3}) se verá que no había
+otra opción: la separación no se deduce del sistema ni se puede definir a partir de él en todos los
+modelos.
+
+% ---------------------------------------------------------------------
+\section{Sobre un fondo, dos rectas de un plano se cortan}\label{ord:sec-corte}
+
+\begin{prop}[Corte de dos rectas]\label{ord:corte}
+Si $\ell\ne\ell'$ son rectas sobre $o$ contenidas en un plano $\pi$ sobre $o$, entonces
+$\ell\Dn\ell'$ es un punto sobre $o$.
+\end{prop}
+\Lean{corte, corte\_eq}
+
+\begin{proof}
+Como $o$ es una cota inferior común de $\ell$ y $\ell'$, existe $m(\ell,\ell')$
+(Proposición~\ref{prop:basicas}.b) y el objeto $\ell\Dn\ell'$ está definido; además $o$ está debajo de
+él. El supremo $\ell\Up\ell'$ está encima de $\ell$ y debajo de $\pi$. No es $\ell$: si lo fuera,
+$\ell'$ estaría debajo de $\ell$, y dos objetos comparables del mismo nivel son congruentes. Como
+$\delta\pi=\delta\ell+1$, el único nivel posible es $d+3$, y un objeto de ese nivel debajo de $\pi$ es
+$\pi$. El Ax4 (Axioma~\ref{ax:4}) da
+\[
+\delta(\ell\Dn\ell')=\delta\ell+\delta\ell'-\delta(\ell\Up\ell')=2(d+2)-(d+3)=d+1 .
+\]
+Así $\ell\Dn\ell'$ es un objeto de nivel $d+1$ encima de $o$: un punto.
+\end{proof}
+
+\begin{negativos}
+En $\Lin\R$ (Modelo~\ref{mod:Lin}) sea el fondo $o=S_{-5}$ (nivel $d=-5$) y el plano $\pi=S_{-2}$ (nivel
+$-2=d+3$). Las rectas $\ell=S_{-5}+\gen{e_{-5},e_{-4}}=S_{-3}$ y
+$\ell'=S_{-5}+\gen{e_{-5}+e_{-3},\,e_{-4}}$ son de nivel $-3$. Su intersección es
+$S_{-5}+\gen{e_{-4}}$, de nivel $-4$: un punto.
+\end{negativos}
+
+\noindent Por la Proposición~\ref{ord:corte}, la geometría sobre cada fondo es \emph{proyectiva}. En
+una recta proyectiva no hay una relación ternaria ``$B$ está entre $A$ y $C$'' con sentido intrínseco,
+porque la recta es cerrada. Lo que sí tiene sentido es la relación cuaternaria de
+\emph{separación} $AB\sep CD$: ``$C$ y $D$ separan a $A$ y $B$''.
+
+\begin{intuicion}
+La recta proyectiva real es una circunferencia. Dados tres puntos no se puede decir cuál está entre
+los otros dos, pero dados cuatro sí tiene sentido decir que $\{C,D\}$ separa a $\{A,B\}$: $A$ y $B$
+quedan en arcos distintos de los que determinan $C$ y $D$. Si se quita un punto ``infinito'', la
+circunferencia se abre en una recta, y ``$B$ está entre $A$ y $C$'' significa ``$B$ y el infinito
+separan a $A$ y $C$''.
+\end{intuicion}
+
+% ---------------------------------------------------------------------
+\section{Separación sobre una recta}\label{ord:sec-sep}
+
+\begin{defi}[Separación sobre una recta]\label{ord:sep}
+Sea $L$ el conjunto de puntos de una recta. Una \defin{separación} sobre $L$ es una relación
+cuaternaria $AB\sep CD$ entre puntos de $L$ que cumple, para todos $A,B,C,D,E\in L$:
+\begin{itemize}
+\item[S1)] si $AB\sep CD$, los cuatro puntos son distintos;
+\item[S2)] si $AB\sep CD$, entonces $BA\sep CD$ y $CD\sep AB$;
+\item[S3)] si $AB\sep CD$, no vale $AC\sep BD$;
+\item[S4)] si los cuatro son distintos, vale $AB\sep CD$, $AC\sep BD$ o $AD\sep BC$;
+\item[S5)] si $AB\sep CD$ y $AC\sep BE$, entonces $AB\sep DE$;
+\item[S6)] si $A,B,C$ son distintos, hay $D$ con $AB\sep CD$.
+\end{itemize}
+\end{defi}
+\Lean{Orden.Sep}
+
+\noindent Son los axiomas de separación de la recta proyectiva real (Coxeter). La relación vacía
+cumple S1--S5 sin más; S6 la obliga a ser no vacía en cuanto la recta tenga tres puntos.
+
+\begin{lema}[Simetrías]\label{ord:sim}
+Si $AB\sep CD$, entonces también valen $BA\sep CD$, $AB\sep DC$, $BA\sep DC$, $CD\sep AB$,
+$DC\sep AB$, $CD\sep BA$ y $DC\sep BA$.
+\end{lema}
+\begin{proof}
+S2 permite invertir el primer par y permutar los dos pares. Para invertir el segundo par: de
+$AB\sep CD$ se pasa a $CD\sep AB$, luego a $DC\sep AB$ (primer par invertido) y luego a $AB\sep DC$
+(pares permutados). Combinando estas tres operaciones se obtienen las ocho formas.
+\end{proof}
+
+\noindent Así $AB\sep CD$ es en realidad una relación entre los pares \emph{no ordenados}
+$\{A,B\}$ y $\{C,D\}$, y es simétrica.
+
+\begin{ejem}[El signo de la razón doble]\label{ord:ej-Q}
+En $\Q$ (o en $\R$) la relación
+\[
+AB\sep CD\iff (C-A)(C-B)(D-A)(D-B)<0
+\]
+cumple S1--S5 entre números, y S6 se cumple agregando el punto del infinito. Por ejemplo, con $A=0$,
+$B=2$, $C=1$, $D=3$: $(1-0)(1-2)(3-0)(3-2)=-3<0$, así que $02\sep13$; en efecto, $1$ está entre $0$ y
+$2$ y $3$ está afuera. Con $C=3$, $D=4$ el producto es $3\cdot1\cdot4\cdot2>0$: los dos están afuera y
+no separan. Es el signo de la razón doble.
+\end{ejem}
+\Lean{sepQ\_sep}
+
+\begin{lema}[Paso unidimensional]\label{ord:paso}
+Sea $\sep$ una separación sobre $L$. Si $FX\sep PR$ y $Q\in L$ es distinto de $F,X,P,R$, entonces
+$FX\sep PQ$ o $FX\sep QR$.
+\end{lema}
+\Lean{Sep.sep\_parte}
+
+\begin{proof}
+Supongamos que no vale $FX\sep PQ$. Los puntos $F,X,P,Q$ son distintos, así que S4, aplicado a ellos,
+da $FP\sep XQ$ o $FQ\sep XP$.
+
+Si $FP\sep XQ$: aplicamos S5 con $A=F$, $B=X$, $C=P$, $D=R$, $E=Q$. Las hipótesis son $FX\sep PR$ y
+$FP\sep XQ$; la conclusión es $FX\sep RQ$, que por el Lema~\ref{ord:sim} es $FX\sep QR$.
+
+Si $FQ\sep XP$: aplicamos S5 con $A=X$, $B=F$, $C=P$, $D=R$, $E=Q$. La primera hipótesis es
+$XF\sep PR$, que vale por simetría. La segunda es $XP\sep FQ$, que es $FQ\sep XP$ con los pares
+permutados. La conclusión es $XF\sep RQ$, es decir $FX\sep QR$.
+\end{proof}
+
+\noindent En la circunferencia: $F$ y $X$ cortan la circunferencia en dos arcos, $P$ y $R$ están en
+arcos distintos, y $Q$ está en uno de los dos; queda separado de $P$ o de $R$.
+
+% ---------------------------------------------------------------------
+\section{Separación compatible}\label{ord:sec-compatible}
+
+Una separación en cada recta, elegida al azar, no sirve: las separaciones de rectas distintas tienen
+que estar relacionadas. La condición clásica es que las proyecciones entre rectas de un plano
+conserven la separación.
+
+\begin{defi}[Separación compatible]\label{def:separacion}
+Una \defin{separación compatible} con el conglomerado es una relación $\sep$ entre puntos tal que:
+\begin{itemize}
+\item[(O1)] sobre todo fondo $o$, de cualquier nivel, y sobre toda recta $\ell$ sobre $o$, la
+restricción de $\sep$ a los puntos de $\ell$ es una separación (Definición~\ref{ord:sep});
+\item[(O2)] (\emph{perspectividad}) si $\ell,\ell'$ son rectas de un plano $\pi$ sobre $o$ y $Z$ es un
+punto de $\pi$ que no está en $\ell$ ni en $\ell'$, la proyección
+\[
+X\longmapsto (Z\Up X)\Dn\ell'
+\]
+lleva separaciones de $\ell$ a separaciones de $\ell'$: si $XY\sep UV$ en $\ell$, entonces sus
+imágenes cumplen la misma relación en $\ell'$.
+\end{itemize}
+\end{defi}
+\Lean{AxO1, AxO2}
+
+\noindent La proyección de (O2) está bien definida. Si $X$ es un punto de $\ell$, entonces $X\ne Z$
+(porque $Z$ no está en $\ell$), así que $Z\Up X$ es una recta de $\pi$ (teorema GI1 del
+capítulo~\ref{cap:hilbert}); no es $\ell'$, porque $Z$ no está en $\ell'$. Por la
+Proposición~\ref{ord:corte}, $(Z\Up X)\Dn\ell'$ es un punto de $\ell'$. Si $X$ está en $\ell$ y en
+$\ell'$, su imagen es el propio $X$.
+\Lean{proy\_fija, proy\_recta}
+
+
+
+% ---------------------------------------------------------------------
+\section{Carta afín y relación ``entre''}\label{ord:sec-carta}
+
+\begin{defi}[Carta afín]\label{ord:carta}
+Sea $\pi$ un plano sobre $o$ y $h$ una recta de $\pi$, la \defin{recta impropia}. La pareja $(\pi,h)$
+es una \defin{carta afín}. Los puntos \defin{afines} son los puntos de $\pi$ que no están en $h$, y
+las rectas \emph{afines} son las rectas de $\pi$ distintas de $h$. Para puntos afines $A\ne C$ sea
+\[
+X_\infty=(A\Up C)\Dn h,
+\]
+el \defin{punto impropio} de la recta $A\Up C$. Se define
+\[
+B\ \text{está \defin{entre}}\ A\ \text{y}\ C\iff B\ \text{está en}\ A\Up C\ \ \text{y}\ \
+AC\sep B\,X_\infty .
+\]
+\end{defi}
+\Lean{Afin, EntreAf}
+
+\noindent La definición tiene sentido: $A\Up C$ es una recta de $\pi$ (GI1), distinta de $h$ porque
+$A$ no está en $h$, y por la Proposición~\ref{ord:corte} su corte con $h$ es un punto. Es el
+\emph{único} punto de $A\Up C$ que está en $h$: dos puntos comunes distintos determinarían una sola
+recta (GI2) y sería $A\Up C=h$. En particular, un punto $B$ de $A\Up C$ distinto de $X_\infty$ es
+afín.
+
+\noindent Es la construcción clásica: con el Ejemplo~\ref{ord:ej-Q} y $X_\infty=\infty$, la condición
+$AC\sep B\infty$ se reduce a $(B-A)(B-C)<0$, la noción usual.
+
+\begin{obs}
+Una carta afín no es el Modelo~\ref{mod:afin}: es una manera de \emph{mirar} un plano de cualquier
+modelo quitando una recta, sin cambiar el modelo.
+\end{obs}
+
+% ---------------------------------------------------------------------
+\section{El grupo II de Hilbert}\label{ord:sec-hilbertII}
+
+\begin{teo}[Grupo II de Hilbert en toda carta afín]\label{ord:hilbertII}
+Sea $\sep$ una separación compatible. En toda carta afín de todo plano sobre todo fondo, de
+cualquier nivel entero:
+\begin{itemize}
+\item[II.1)] si $B$ está entre $A$ y $C$, los tres son puntos distintos de una recta y $B$ está entre
+$C$ y $A$;
+\item[II.2)] dados puntos afines $A\ne C$, hay $B$ tal que $C$ está entre $A$ y $B$; y hay un punto
+entre $A$ y $C$ (densidad);
+\item[II.3)] de tres puntos afines distintos de una recta, exactamente uno está entre los otros dos;
+\item[II.4)] (\emph{Pasch}) si $A,B,C$ son puntos afines no colineales y una recta afín $\ell$ que no
+pasa por ninguno de ellos contiene un punto entre $A$ y $B$, entonces contiene un punto entre $A$ y
+$C$ o uno entre $B$ y $C$.
+\end{itemize}
+II.1--II.3 usan solo (O1); II.4 usa (O1) y (O2).
+\end{teo}
+\Lean{hilbert\_II1, hilbert\_II2, hilbert\_densidad, hilbert\_II3, hilbert\_II4, Sep.sep\_parte}
+
+\noindent Las pruebas van una por una. En todas, para una recta afín $m$ se escribe $X_m=m\Dn h$ para
+su punto impropio.
+
+\begin{proof}[Prueba de II.1]
+Si $B$ está entre $A$ y $C$, entonces $AC\sep BX_\infty$, y por S1 los puntos $A$, $C$, $B$ y
+$X_\infty$ son distintos; los tres primeros están en la recta $A\Up C$. Por el Lema~\ref{ord:sim},
+$CA\sep BX_\infty$. Como $C\Up A=A\Up C$ tiene el mismo punto impropio, $B$ está entre $C$ y $A$.
+\end{proof}
+
+\begin{proof}[Prueba de II.2]
+Sea $m=A\Up C$, con punto impropio $X_m$; los puntos $A$, $C$, $X_m$ son distintos.
+
+\emph{Prolongación.} S6, aplicado a los puntos distintos $C$, $X_m$, $A$, da un $D$ con
+$CX_m\sep AD$. Por el Lema~\ref{ord:sim}, $AD\sep CX_m$, y por S1 el punto $D$ es distinto de $A$, $C$
+y $X_m$; en particular es afín y $A\Up D=m$. Así $C$ está entre $A$ y $B:=D$.
+
+\emph{Densidad.} S6, aplicado a $A$, $C$, $X_m$, da un $D$ con $AC\sep X_mD$, y por simetría
+$AC\sep DX_m$. Por S1, $D$ es un punto de $m$ distinto de $X_m$, luego afín, y está entre $A$ y $C$.
+\end{proof}
+
+\begin{proof}[Prueba de II.3]
+Sean $A,B,C$ puntos afines distintos de una recta $m$, con punto impropio $X=X_m$. Las tres
+afirmaciones posibles son
+(i) $C$ entre $A$ y $B$: $AB\sep CX$; (ii) $B$ entre $A$ y $C$: $AC\sep BX$; (iii) $A$ entre $B$ y
+$C$: $BC\sep AX$.
+Por el Lema~\ref{ord:sim}, (iii) equivale a $AX\sep BC$. Como $A,B,C,X$ son distintos, S4 da (i), (ii)
+o (iii): al menos una vale. Para ver que a lo sumo una vale se usa S3 tres veces:
+\begin{itemize}
+\item (i) excluye (ii): S3 con $(A,B,C,X)$.
+\item (i) excluye (iii): por simetría (i) es $AB\sep XC$, y S3 con $(A,B,X,C)$ impide $AX\sep BC$.
+\item (ii) excluye (iii): por simetría (ii) es $AC\sep XB$, y S3 con $(A,C,X,B)$ impide $AX\sep CB$,
+que por simetría es $AX\sep BC$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Prueba de II.4 (Pasch)]
+Sea $D$ el punto de $\ell$ entre $A$ y $B$, y sea $Z=X_\ell=\ell\Dn h$, el punto impropio de $\ell$.
+Por II.1, $D$ es distinto de $X_{AB}$, luego afín, y $Z\ne D$.
+
+\emph{Paso 0: $Z$ no está en $A\Up B$.} Si lo estuviera, $Z$ y $D$ serían dos puntos distintos comunes
+a $\ell$ y a $A\Up B$, y por GI2 sería $\ell=A\Up B$, que pasa por $A$; contra la hipótesis.
+
+Recordemos dos hechos de las proyecciones desde $Z$ hacia una recta afín $m'$ que no contiene a $Z$:
+la imagen de un punto de $\ell$ distinto de $Z$ es $\ell\Dn m'$, porque $Z\Up X=\ell$ para todo
+$X\ne Z$ de $\ell$; y la imagen de un punto impropio $X_m\ne Z$ es $X_{m'}$, porque $Z\Up X_m=h$.
+
+\emph{Caso (a): $Z$ está en $A\Up C$.} Entonces $Z$ no está en $B\Up C$: si estuviera en las dos
+rectas, sería su corte, que es $C$, y $C$ es afín. Se proyecta $A\Up B$ sobre $B\Up C$ desde $Z$. El
+punto $A$ va a $(Z\Up A)\Dn(B\Up C)=(A\Up C)\Dn(B\Up C)=C$; el punto $B$ queda fijo; $D$ va a
+$D'=\ell\Dn(B\Up C)$; y $X_{AB}$ va a $X_{BC}$. Por (O2), de $AB\sep DX_{AB}$ se obtiene
+$CB\sep D'X_{BC}$, es decir $BC\sep D'X_{BC}$: el punto $D'$ de $\ell$ está entre $B$ y $C$.
+
+\emph{Caso (b): $Z$ está en $B\Up C$.} Es el caso (a) con los papeles de $A$ y $B$ intercambiados: se
+proyecta $A\Up B$ sobre $A\Up C$ y se obtiene un punto de $\ell$ entre $A$ y $C$.
+
+\emph{Caso (c): $Z$ no está en $A\Up C$ ni en $B\Up C$.} Se proyecta $A\Up B$ sobre $A\Up C$ desde
+$Z$: $A$ queda fijo, $B$ va a $B'=(Z\Up B)\Dn(A\Up C)$, $D$ va a $F=\ell\Dn(A\Up C)$ y $X_{AB}$ va a
+$X_{AC}$. Por (O2), $AB'\sep FX_{AC}$. Por S1, $B'$ y $F$ son puntos afines de $A\Up C$.
+\begin{itemize}
+\item Si $B'=C$, entonces $AC\sep FX_{AC}$: $F$ está en $\ell$ y entre $A$ y $C$.
+\item Si $B'\ne C$, el punto $C$ es distinto de $F$ (porque $\ell$ no pasa por $C$), de $X_{AC}$, de
+$A$ y de $B'$. El Lema~\ref{ord:paso}, aplicado a $FX_{AC}\sep AB'$ con $Q=C$, da
+$FX_{AC}\sep AC$ o $FX_{AC}\sep CB'$. En el primer caso $F$ está entre $A$ y $C$. En el segundo,
+$B'C\sep FX_{AC}$, y se proyecta $A\Up C$ sobre $B\Up C$ desde $Z$: $B'$ va a $B$ (porque
+$Z\Up B'=Z\Up B$), $C$ queda fijo, $F$ va a $G=\ell\Dn(B\Up C)$ y $X_{AC}$ va a $X_{BC}$. Por (O2),
+$BC\sep GX_{BC}$: el punto $G$ de $\ell$ está entre $B$ y $C$.
+\end{itemize}
+En todos los casos $\ell$ contiene un punto entre $A$ y $C$ o uno entre $B$ y $C$.
+\end{proof}
+
+\begin{intuicion}
+En el caso (c) se ``aplana'' el lado $AB$ sobre el lado $AC$ moviéndose en la dirección de $\ell$
+(desde su punto del infinito), y la pregunta pasa a ser unidimensional: ¿$F$ cae entre $A$ y $C$, o
+entre $C$ y $B'$? Nada depende del nivel del fondo.
+\end{intuicion}
+
+% ---------------------------------------------------------------------
+\section{Dónde hay orden: el defecto de distributividad}\label{ord:sec-defecto}
+
+Una separación no vacía necesita al menos tres puntos en una recta (S6). El número de puntos de una
+recta está controlado por el \emph{defecto de distributividad}, que se estudia en detalle en el
+capítulo~\ref{cap:distrib}: para $A,B,C$ con una cota inferior común,
+\[
+D(A,B,C)=\delta(A\Up B)+\delta(A\Up C)+\delta(B\Up C)-\delta A-\delta B-\delta C
+-\delta(A\Up B\Up C)+\delta(A\Dn B\Dn C),
+\]
+y $D(A,B,C)=0$ si y solo si las leyes distributivas valen para la terna (capítulo~\ref{cap:distrib}).
+
+\begin{teo}[El orden vive donde $D>0$]\label{ord:defecto}
+Sobre todo fondo $o$:
+\begin{itemize}
+\item[a)] tres puntos distintos de una misma recta tienen defecto $D=1$;
+\item[b)] si $D=0$ en los puntos de una recta, la recta tiene a lo sumo dos puntos, y toda relación
+vacía es una separación compatible.
+\end{itemize}
+En consecuencia, una separación no vacía solo existe sobre rectas con al menos tres puntos, es decir,
+donde hay rombos y el defecto de distributividad es positivo.
+\end{teo}
+\Lean{D\_tres\_puntos, dos\_puntos\_si\_D0, orden\_vacio\_si\_D0}
+
+\begin{proof}
+a) Sean $p,q,r$ puntos distintos de una recta $\ell$ sobre $o$. Por GI1 y GI2, el supremo de dos
+cualesquiera de ellos es una recta que los contiene, y es $\ell$; luego también $p\Up q\Up r=\ell$.
+El ínfimo $p\Dn q$ existe ($o$ es cota común), está encima de $o$ y debajo de $p$, y no es $p$ (si lo
+fuera, $p$ estaría debajo de $q$ y serían iguales); como $\delta p=d+1$, es $p\Dn q=o$, y entonces
+$p\Dn q\Dn r=o$. Así
+\[
+D(p,q,r)=3(d+2)-3(d+1)-(d+2)+d=1 .
+\]
+b) Si una recta tuviera tres puntos distintos, por a) el defecto sería $1\ne0$. Con a lo sumo dos
+puntos por recta, la relación vacía cumple S1--S5 trivialmente, S6 porque nunca hay tres puntos
+distintos, y (O2) porque no hay separaciones que llevar.
+\end{proof}
+
+\begin{negativos}
+En $\Q_+$ sea el fondo $o=\tfrac1{30}$, de nivel $-3$. Una recta sobre $o$ es $o\cdot p\cdot p'$ con
+$p,p'$ primos, y sus puntos son $o\cdot p$ y $o\cdot p'$: dos si $p\ne p'$, uno si $p=p'$. Por ejemplo
+la recta $\tfrac15=o\cdot2\cdot3$ (nivel $-1$) tiene exactamente los puntos $\tfrac1{15}$ y
+$\tfrac1{10}$ (nivel $-2$). No hay orden que estudiar. En $\Lin\R$, en cambio, la recta $S_{-3}$ sobre
+el fondo $S_{-5}$ tiene infinitos puntos.
+\end{negativos}
+
+\noindent En los modelos distributivos ($\Q_+$, $\Zfin$, la familia de ortantes, el modelo monoidal)
+el defecto es siempre $0$, toda recta tiene a lo sumo dos puntos y la única separación es la vacía, en
+ningún nivel hay orden que estudiar. Observe que en una carta afín de esos modelos hay a lo sumo un
+punto afín: dos puntos afines distintos $A$ y $C$ darían tres puntos $A$, $C$, $X_\infty$ en la recta
+$A\Up C$. Así II.1--II.4 valen en ellos de manera vacía.
+
+% ---------------------------------------------------------------------
+\section{Un modelo con orden: $\Lin\Q$ y $\Lin\R$}\label{ord:sec-lin}
+
+\begin{defi}[Separación por la razón doble]\label{ord:linsep}
+En $\Lin\Q$, sobre un fondo $o$, cada punto es de la forma $o+\gen{x}$. Para puntos $A,B,C,D$ de una
+misma recta se define $AB\sep CD$ si hay $a\in A$, $b\in B$ independientes módulo $o=A\Dn B$, $c\in
+C$ y $d\in D$ con
+\[
+c\equiv\alpha a+\beta b,\qquad d\equiv\gamma a+\delta' b\pmod o,\qquad \alpha\beta\gamma\delta'<0 .
+\]
+En coordenadas homogéneas $u_A,\dots,u_D\in\Q^2$ de la recta,
+\[
+AB\sep CD\iff\det(u_A,u_C)\,\det(u_B,u_D)\,\det(u_A,u_D)\,\det(u_B,u_C)<0 :
+\]
+es el signo de la razón doble.
+\end{defi}
+\Lean{linSep}
+
+\noindent Si $a$ es el punto del infinito y $b$ el origen de una recta real, $C$ y $D$ tienen
+coordenadas afines $\alpha/\beta$ y $\gamma/\delta'$, y la condición dice que están a lados
+distintos del origen: $\{\infty,0\}$ separa a $\{C,D\}$.
+
+
+\begin{teo}[$\Lin\Q$ en todo nivel]\label{ord:lin}
+La relación de la Definición~\ref{ord:linsep} es una separación compatible en $\Lin\Q$, sobre todo
+fondo. En consecuencia $\Lin\Q$ cumple II.1--II.4 en toda carta, y el orden no es vacío en ningún
+nivel: sobre el fondo $S_n$, para todo $n\in\Z$, hay tres puntos afines con uno entre los otros dos.
+\end{teo}
+\Lean{lin\_AxO1, lin\_AxO2, lin\_hilbert\_II4, lin\_entre\_no\_vacio}
+
+\begin{proof}[Idea]
+(O1): con coordenadas en la recta, la separación coincide con el signo de la razón doble
+(\lean{sepEn\_iff}), y ese signo cumple S1--S6 gracias a la relación de Plücker
+\[
+\det(a,b)\det(c,d)=\det(a,c)\det(b,d)-\det(a,d)\det(b,c)
+\]
+(\lean{sepVec\_sep}). (O2): cada vector de $\ell$ se escribe $y+tz$ módulo $o$, con $y\in\ell'$ y $z$ en el centro $Z$ de la
+proyección; las proyecciones de los testigos $a,b,c,d$ conservan los coeficientes
+$\alpha,\beta,\gamma,\delta'$, y por lo tanto el signo de su producto.
+\end{proof}
+
+\noindent La definición y el argumento usan solo el signo de productos de determinantes, de modo que
+también $\Lin\R$ tiene una separación compatible no vacía en todos los niveles; la verificación formal
+está hecha para $\Lin\Q$.
+
+\begin{ejem}[Orden en el nivel $-4$]\label{ord:ej-menos4}
+En $\Lin\R$, tome el fondo $o=S_{-5}$ (nivel $-5$), el plano $\pi=S_{-2}$ (nivel $-2$) y la recta
+impropia $h=S_{-3}=S_{-5}+\gen{e_{-5},e_{-4}}$ (nivel $-3$). Los puntos afines son
+\[
+P_{(x,y)}=S_{-5}+\gen{x\,e_{-5}+y\,e_{-4}+e_{-3}}\qquad(x,y\in\R),
+\]
+de nivel $-4$, y ``estar entre'' es la relación usual entre los pares $(x,y)$ del plano afín $\R^2$.
+Comprobémoslo en un caso. Sean $A=P_{(0,0)}$, $B=P_{(1,0)}$, $C=P_{(2,0)}$. La recta $A\Up C$ es
+$S_{-5}+\gen{e_{-5},e_{-3}}$, y su punto impropio es $X_\infty=(A\Up C)\Dn h=S_{-5}+\gen{e_{-5}}=S_{-4}$.
+En la base $(e_{-5},e_{-3})$ de la recta (módulo $o$), las coordenadas homogéneas son
+\[
+u_A=(0,1),\quad u_B=(1,1),\quad u_C=(2,1),\quad u_X=(1,0).
+\]
+Para decidir $AC\sep BX_\infty$ se calcula
+$\det(u_A,u_B)\det(u_C,u_X)\det(u_A,u_X)\det(u_C,u_B)=(-1)(-1)(-1)(1)=-1<0$. Luego $B$ está entre $A$
+y $C$, como en $\R^2$. Con $D=P_{(3,0)}$, $u_D=(3,1)$, el producto correspondiente es
+$\det(u_A,u_D)\det(u_C,u_X)\det(u_A,u_X)\det(u_C,u_D)=(-3)(-1)(-1)(-1)=3>0$: $D$ no está entre $A$ y $C$.
+\end{ejem}
+
+% ---------------------------------------------------------------------
+\section{La separación no se deduce ni se define}\label{ord:sec-nodeduce}
+
+\begin{teo}[Rectas con tres o cuatro puntos]\label{ord:F3}
+Una recta con al menos tres y a lo sumo cuatro puntos no admite separación. El modelo
+$\Lin\mathbb{F}_3$ (Modelo~\ref{mod:Lin} con $\K=\mathbb{F}_3$, el cuerpo de tres elementos) cumple
+el sistema mínimo y, sobre el fondo $S_n$ de cualquier nivel $n\in\Z$, la recta $S_{n+2}$ tiene
+exactamente cuatro puntos. Por lo tanto $\Lin\mathbb{F}_3$ no tiene ninguna separación compatible.
+\end{teo}
+\Lean{sep\_cuatro, F3\_cuatro\_puntos, AxO1\_no\_se\_deduce}
+
+\begin{proof}
+Sean $A,B,C$ puntos distintos de la recta. S6 da un $D$ con $AB\sep CD$, y por S1 el punto $D$ es
+distinto de $A$, $B$ y $C$: la recta tiene un cuarto punto, y si solo tenía tres, ya hay
+contradicción. Si tiene exactamente cuatro, $D$ es el cuarto. S6, aplicado a $A,C,B$, da un $D'$ con
+$AC\sep BD'$, y por la misma razón $D'$ es también el cuarto punto: $D'=D$. Entonces valen
+$AB\sep CD$ y $AC\sep BD$, lo que S3 prohíbe.
+
+En $\Lin\mathbb{F}_3$, los puntos sobre $S_n$ debajo de $S_{n+2}$ corresponden a las rectas
+vectoriales de $S_{n+2}/S_n\cong\mathbb{F}_3^2$, que tiene $9-1=8$ vectores no nulos agrupados de a dos
+(cada recta vectorial tiene $3-1=2$): hay $4$ puntos. Como (O1) pide una separación sobre esa recta, no
+hay separación compatible.
+\end{proof}
+
+\begin{negativos}
+Con $n=-6$: sobre el fondo $S_{-6}$, la recta $S_{-4}$ de $\Lin\mathbb{F}_3$ tiene los cuatro puntos
+\[
+S_{-6}+\gen{e_{-6}},\quad S_{-6}+\gen{e_{-5}},\quad S_{-6}+\gen{e_{-6}+e_{-5}},\quad
+S_{-6}+\gen{e_{-6}+2e_{-5}},
+\]
+todos de nivel $-5$. Ninguna relación entre ellos cumple S1--S6.
+\end{negativos}
+
+\noindent Así, una separación compatible no se deduce del sistema mínimo, porque $\Lin\mathbb{F}_3$ es
+un modelo sin ella, ni puede definirse a partir de $u$ de un modo que funcione en todos los modelos,
+porque en $\Lin\mathbb{F}_3$ esa definición tendría que dar una separación que no existe. Por eso el
+orden se trata como un \textbf{dato adicional}: la relación $\sep$, con sus condiciones (O1) y (O2), y
+\textbf{no como un axioma más del sistema}: cada modelo la tiene o no, y cuando la tiene obtiene el
+grupo II completo en todos los niveles.
+
+% ---------------------------------------------------------------------
+\section{Lo que sigue}\label{ord:sec-sigue}
+
+El capítulo siguiente (capítulo~\ref{cap:ordenfinal}) continúa el estudio del orden con tres
+preguntas: cuándo existe una separación compatible, si sus condiciones (O1) y (O2) son independientes
+entre sí y del sistema, y qué ocurre con el orden en cada modelo. Allí se ve, por ejemplo, que una
+recta finita con al menos tres puntos nunca admite separación, que toda recta infinita sí la admite,
+y que en $\Lin\mathbb{C}$ hay relaciones que cumplen (O1) pero ninguna cumple además (O2).
+
+Quedan fuera de estos dos capítulos los grupos III a V de Hilbert: la congruencia de segmentos y
+ángulos (grupo III), el axioma de las paralelas en la forma de Hilbert (grupo IV, que aquí corresponde
+al postulado de Playfair del capítulo~\ref{cap:paralelismo}) y la continuidad (grupo V, Arquímedes y
+completitud). Se tratarán más adelante, con el mismo criterio de este capítulo: no agregar axiomas
+al sistema.
+
+\begin{resumen}
+\begin{itemize}
+\item El orden no es un axioma del sistema: es un dato adicional, una separación compatible $\sep$
+con las condiciones (O1) y (O2).
+\item Sobre un fondo, dos rectas de un plano siempre se cortan: la geometría es proyectiva, y por eso
+la noción básica es la separación cuaternaria $AB\sep CD$, no la relación ``entre''.
+\item En una carta afín, ``$B$ está entre $A$ y $C$'' significa $AC\sep BX_\infty$; con ella valen
+II.1--II.4 (incluido Pasch) sobre fondos de todo nivel entero.
+\item Tres puntos de una recta tienen defecto de distributividad $1$; en los modelos distributivos
+toda recta tiene a lo sumo dos puntos y el orden es vacío.
+\item $\Lin\Q$ y $\Lin\R$ tienen una separación compatible no vacía (el signo de la razón doble) en
+todos los niveles; $\Lin\mathbb{F}_3$ no tiene ninguna, así que la separación no se deduce ni se
+define a partir del sistema.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+Pruebe que la relación del Ejemplo~\ref{ord:ej-Q} cumple S3: si $(C-A)(C-B)(D-A)(D-B)<0$, entonces
+$(B-A)(B-C)(D-A)(D-C)>0$. (Sugerencia: suponga $A<B$ y distinga si $C$ está o no entre $A$ y $B$.)
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\R$, sobre el fondo $S_{-5}$ y con la carta del Ejemplo~\ref{ord:ej-menos4}, sean
+$A=P_{(0,0)}$, $B=P_{(4,0)}$ y $C=P_{(0,4)}$, y la recta afín
+$\ell=S_{-5}+\gen{2e_{-5}+e_{-3},\ e_{-4}+e_{-5}}$. Identifique $\ell$ con una recta del plano $(x,y)$,
+encuentre el punto de $\ell$ entre $A$ y $B$ y verifique la conclusión de Pasch.
+\end{ejer}
+
+\begin{ejer}
+Pruebe que en $\Lin\mathbb{F}_2$ toda recta sobre un fondo tiene exactamente tres puntos y deduzca
+que $\Lin\mathbb{F}_2$ no tiene separación compatible. Dé los tres puntos de la recta $S_{-1}$ sobre el
+fondo $S_{-3}$.
+\end{ejer}
+
+\begin{ejer}
+En el conglomerado monoidal (Modelo~\ref{mod:monoidal}), con $x_1,x_2,x_3\in X_-$ distintos, sea el
+fondo $o=x_1+x_2+x_3$ (nivel $-3$). Pruebe que la recta $x_3$ sobre $o$ (nivel $-1$) tiene exactamente
+dos puntos debajo de ella, y calcule el defecto de la terna formada por esos dos puntos y $o$.
+\end{ejer}
+

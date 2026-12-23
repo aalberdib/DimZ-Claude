@@ -1,0 +1,43 @@
+import Consolidado.Sistema
+import Dimz.Ax45
+import Dimz.Ax5LibreP
+open Dimz Dimz.EstructuraConglomerado
+#print axioms ax2bLibre_iff
+#print axioms completo_iff_minimo
+#print axioms axiomas_derivados
+#print axioms formula_unificada_minimo
+#print axioms oficial_implica_minimo
+#print axioms Dimz.minimo_canedo
+#print axioms Dimz.minimo_dfu
+#print axioms Dimz.minimo_libreP
+#print axioms Dimz.minimo_lineal
+#print axioms Dimz.minimo_afin
+#print axioms Hilbert.Consolidado.hilbert_grupo_I
+#print axioms Hilbert.Modelos.punto_iff_t
+#print axioms Hilbert.GI1
+#print axioms Hilbert.GI6
+#print axioms Hilbert.GI8
+#print axioms Hilbert.existe_espacio
+#print axioms Dimz.tabla_ax1
+#print axioms Dimz.tabla_ax2b
+#print axioms Dimz.tabla_ax3a
+#print axioms Dimz.tabla_ax3b
+#print axioms Dimz.tabla_ax4
+#print axioms Dimz.tabla_ax5i
+#print axioms Dimz.tabla_consistencia
+#print axioms Dimz.Exponentes.respuesta_negativa
+#print axioms Hilbert.Modelos.canedo_no_complementos
+#print axioms Hilbert.Modelos.lin_complementos
+#print axioms Hilbert.Modelos.libreP_hilbert
+#print axioms Dimz.EstructuraConglomerado.ley_cadenas_general
+#print axioms Dimz.EstructuraConglomerado.ley_modular_dedekind
+#print axioms Dimz.EstructuraConglomerado.unicidad_de_transitividad
+#print axioms Dimz.EstructuraConglomerado.formula_unificada
+#print axioms Dimz.Bloques.paralelo_no_transitivo
+#print axioms Dimz.Bloques.dos_paralelas_por_un_punto
+#print axioms Dimz.LibreP.resumen_paralelismo
+#print axioms Dimz.EstructuraConglomerado.ax2O_iff_ax2b
+#print axioms Dimz.EstructuraConglomerado.axDireccion_iff_ax5i
+#print axioms Dimz.EstructuraConglomerado.ax3O_iff_ax3Orden
+#print axioms Hilbert.GI7_plano
+#print axioms Hilbert.sep_hered

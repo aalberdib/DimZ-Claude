@@ -1,0 +1,256 @@
+% =====================================================================
+%  Apéndices: correspondencia con Lean y problemas abiertos
+% =====================================================================
+\chapter{Correspondencia con Lean}\label{ap:lean}
+
+A lo largo del texto, muchos resultados llevan al pie una línea gris que empieza con ``Lean:''.
+Este apéndice explica qué significa esa línea, qué garantiza y qué no, y reúne en una tabla, capítulo
+por capítulo, los nombres de las declaraciones formales que respaldan el contenido.
+
+\section{Qué es Lean y qué es Mathlib}
+
+\defin{Lean~4} es un \emph{asistente de pruebas}: un lenguaje en el que se escriben definiciones,
+enunciados y demostraciones con total precisión, y un programa que verifica cada paso de cada
+demostración. Nada queda ``a cargo del lector'': si una prueba omite un caso o usa una propiedad que no
+se demostró, Lean la rechaza. Cuando el proyecto compila sin errores, todos los enunciados que
+contiene están demostrados a partir de las definiciones y de unos pocos axiomas lógicos fijos, que se
+describen más abajo. Para un estudiante, la idea útil es esta: Lean cumple el papel de un revisor
+infinitamente paciente, que lee la prueba completa, línea por línea, y no acepta saltos.
+
+\defin{Mathlib} es la biblioteca de matemática formalizada que mantiene la comunidad de Lean. Contiene
+la teoría básica de conjuntos, funciones y relaciones, los números enteros y racionales, los órdenes
+parciales y los retículos, el álgebra lineal y mucho más; es decir, buena parte de lo que el
+Capítulo~\ref{cap:prelim} repasa. El proyecto que acompaña a este texto se apoya en Mathlib para todo
+ese material de base y define por su cuenta las nociones propias de la teoría: preestructura, nivel,
+relación $t$, congruencia, los axiomas, los operadores $\Up$ y $\Dn$, los modelos, etc. En
+particular, la función de niveles se declara con valores en $\Z$, de modo que ningún teorema
+formalizado supone que los niveles sean no negativos.
+
+\section{Cómo leer la línea gris}
+
+Debajo de un resultado verificado aparece una línea como la siguiente, con nombres de la
+propiedad fundamental de la congruencia (Capítulo~\ref{cap:congfund}):
+
+\Lean{Dimz.Congruencia.fundamental, cong\_iff\_tSup, M\_eq\_iff, m\_eq\_iff}
+
+\noindent Su lectura es la siguiente.
+\begin{itemize}
+\item Cada nombre separado por comas es una \emph{declaración} del proyecto Lean: un teorema o una
+definición. Por ejemplo, \lean{Pre} y \lean{ParaleloDir} son definiciones (la preestructura y la
+relación ``paralelas''), mientras que \lean{playfair\_unicidad} es un teorema.
+\item Los nombres con puntos, como \lean{Pre.base\_iff} o \lean{Resto.Valuado.D\_nonneg}, indican
+un \emph{espacio de nombres}: la parte antes del último punto agrupa declaraciones del mismo tema.
+Por eso un mismo nombre corto puede aparecer en dos lugares con significados distintos (por ejemplo,
+\lean{caracterizacion} figura en la familia de ortantes y en la regularidad pivotal).
+\item La palabra \lean{class} delante de un nombre (\lean{class Ax1}, \lean{class ModularO}) señala
+que esa declaración empaqueta un axioma como hipótesis que se puede suponer en un teorema.
+\item Una expresión como ``\lean{prop29aO a prop39bO}'' abrevia toda una serie numerada de
+declaraciones. Un comentario entre paréntesis aclara cómo se relaciona el enunciado del texto con el
+de Lean, por ejemplo cuando el enunciado formal está escrito en el cociente por la congruencia, o
+cuando el texto lo obtiene de los teoremas nombrados con un paso inmediato.
+\item Si un resultado no tiene línea gris, su prueba está escrita completa en el texto, o se trata de
+un resultado clásico que se cita; en ambos casos no está formalizado en el proyecto.
+\end{itemize}
+
+\section{Qué garantiza la verificación}
+
+En Lean existe la palabra \lean{sorry}, que permite declarar un enunciado y \emph{saltar} su
+demostración: Lean lo acepta provisionalmente y emite una advertencia. Es una herramienta de trabajo,
+pero un \lean{sorry} olvidado es un agujero en la prueba. \textbf{El proyecto que acompaña a este
+texto no contiene ningún \lean{sorry}}: todo enunciado que figura en una línea gris tiene una
+demostración completa, verificada por Lean.
+
+Lean permite además preguntar, para cada teorema, de qué axiomas depende. Todos los resultados del
+proyecto dependen solo de los tres axiomas estándar de Lean, los mismos de los que depende la mayor
+parte de Mathlib:
+\begin{itemize}
+\item \lean{propext} (\emph{extensionalidad proposicional}): dos proposiciones equivalentes son
+iguales.
+\item \lean{Classical.choice} (\emph{elección}): de la sola existencia de un elemento de un tipo no
+vacío se puede tomar uno; es la versión de Lean del axioma de elección y, junto con los otros dos,
+permite usar el tercero excluido.
+\item \lean{Quot.sound} (\emph{cocientes}): dos elementos relacionados por una relación tienen la
+misma clase en el cociente por esa relación; es lo que permite trabajar en el cociente $\C/\!\cong$.
+\end{itemize}
+Con estos tres axiomas, el razonamiento en Lean es el de la matemática clásica que se usa en este
+texto. Los axiomas propios de la teoría (el Axioma~D y \Ax{1} a \Ax{5}), así como el dato
+adicional del orden, no se agregan a Lean como axiomas globales: aparecen como hipótesis explícitas
+de cada teorema que los usa.
+
+\section{Tabla de correspondencia por capítulo}
+
+La tabla reúne, para cada capítulo, los nombres Lean principales. No repite todas las líneas grises:
+para el detalle de un resultado concreto, la referencia es la línea que aparece debajo de él.
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{7.3cm}|}
+\hline
+\textbf{Capítulo} & \textbf{Contenido formalizado} & \textbf{Nombres Lean} \\ \hline
+\endfirsthead
+\hline
+\textbf{Capítulo} & \textbf{Contenido formalizado} & \textbf{Nombres Lean} \\ \hline
+\endhead
+\hline \multicolumn{3}{r}{\textit{Continúa en la página siguiente}} \\
+\endfoot
+\hline
+\endlastfoot
+\ref{cap:prelim}, \ref{cap:intuicion} & Material clásico y motivación geométrica & Sin líneas propias; la teoría básica está en Mathlib. \\ \hline
+\ref{cap:preestructura} & Preestructura, D0--D2, normalización & \texttt{Pre}, \texttt{Pre.D0}, \texttt{Pre.D1}, \texttt{Pre.D2}, \texttt{class EstructuraConglomerado}, \texttt{Pre.norm}, \texttt{Pre.norm\_D0}, \texttt{Pre.norm\_sistema}, \texttt{Pre.D0\_iff\_norm} \\ \hline
+\ref{cap:modelos} & Modelos del sistema y modelos que fallan algún axioma & \texttt{minimo\_canedo}, \texttt{minimo\_dfu}, \texttt{CMC.minimo}, \texttt{caracterizacion} (ortantes), \texttt{minimo\_lineal}, \texttt{minimo\_afin}, \texttt{minimo\_dosH}, \texttt{minimo\_libreP}, \texttt{Bloques}, \texttt{Dup}, \texttt{MCorbata}, \texttt{MHex}, \texttt{MGancho}, \texttt{ZZ\_no\_ax3}, \texttt{Exponentes.respuesta\_negativa}, \texttt{representable\_iff} \\ \hline
+\ref{cap:congruencia} & Congruencia y \Ax{1} & \texttt{class Ax1}, \texttt{prop9a}, \texttt{prop9b}, \texttt{prop10\_cong\_equivalencia}, \texttt{prop11\_semicong\_orden}, \texttt{prop12\_cong\_compatible\_t} \\ \hline
+\ref{cap:u} & La relación $u$ y la receta del orden graduado & \texttt{prop13a} a \texttt{prop16b}, \texttt{OrdenGrad}, \texttt{toEstructura}, \texttt{cong\_iff}, \texttt{u\_iff} \\ \hline
+\ref{cap:incidencia} & $m$, $M$ y \Ax{2} & \texttt{mVal}, \texttt{mExiste}, \texttt{MValO}, \texttt{Ax2bLibre}, \texttt{ax2bLibre\_iff}, \texttt{axiomas\_derivados}, \texttt{prop21aO} a \texttt{prop28bO} \\ \hline
+\ref{cap:flechas} & Operaciones $\Up$ y $\Dn$ & \texttt{flechaArribaO}, \texttt{flechaAbajoO}, \texttt{arribaO\_le}, \texttt{le\_abajoO}, \texttt{isGLB\_abajo}, \texttt{prop29aO} a \texttt{prop39bO} \\ \hline
+\ref{cap:construccion} & \Ax{3} y su forma por el orden & \texttt{Ax3O}, \texttt{Ax3Orden}, \texttt{ax3O\_iff\_ax3Orden}, \texttt{ax3Orden\_iff}, \texttt{prop37O}, \texttt{prop41aO}, \texttt{prop41bO}, \texttt{prop42O}, \texttt{prop43O} \\ \hline
+\ref{cap:congfund} & Propiedad fundamental de la congruencia & \texttt{Dimz.Congruencia.fundamental}, \texttt{cong\_iff\_tSup}, \texttt{M\_eq\_iff}, \texttt{m\_eq\_iff} \\ \hline
+\ref{cap:modular} & \Ax{4}: rombo, cadenas, Dedekind & \texttt{class ModularO}, \texttt{rombo}, \texttt{mismo\_nivel}, \texttt{ley\_cadenas}, \texttt{ley\_modular\_dedekind} \\ \hline
+\ref{cap:direccion} & No secantes, dirección común, \Ax{5}, fórmula unificada & \texttt{ParaleloO}, \texttt{dirSet}, \texttt{dComun}, \texttt{Ax5i}, \texttt{axDireccion\_iff\_ax5i}, \texttt{formula\_unificada}, \texttt{formula\_unificada\_minimo}, \texttt{ley\_cadenas\_general}, \texttt{caso\_mixto} \\ \hline
+\ref{cap:sistema} & Sistema mínimo, independencia, base mínima & \texttt{SistemaMinimo}, \texttt{completo\_iff\_minimo}, \texttt{tabla\_ax1}, \texttt{tabla\_ax2b}, \texttt{tabla\_ax3a}, \texttt{tabla\_ax3b}, \texttt{tabla\_ax4}, \texttt{tabla\_ax5i}, \texttt{tabla\_consistencia}, \texttt{Pre.BaseMinima}, \texttt{Pre.base\_iff}, \texttt{Pre.clasico\_iff}, \texttt{Pre.base\_D1\_D2}, \texttt{Pre.base\_niveles}, \texttt{Pre.base\_independiente}, \texttt{sinD0\_base} \\ \hline
+\ref{cap:hilbert} & Grupo I de Hilbert sobre un fondo & \texttt{Punto}, \texttt{Recta}, \texttt{Plano}, \texttt{GI1}, \dots, \texttt{GI8}, \texttt{sep\_hered}, \texttt{existe\_espacio}, \texttt{hilbert\_grupo\_I}, \texttt{libreP\_hilbert}, \texttt{lin\_hilbert}, \texttt{CMC.hilbert}, \texttt{hilbert\_dosH} \\ \hline
+\ref{cap:paralelismo} & Operador $p$, paralelas por dirección, Playfair & \texttt{prop22bO}, \texttt{prop15c}, \texttt{prop25O} (ingredientes del operador $p$; ver el Apéndice~\ref{ap:abiertos}), \texttt{ParaleloDir}, \texttt{paraleloDir\_equiv}, \texttt{dirLe\_trans}, \texttt{cadena\_dir}, \texttt{paraleloO\_de\_dir}, \texttt{playfair\_unicidad}, \texttt{afin\_dir\_iff}, \texttt{afin\_transitivo}, \texttt{libreP\_dir\_iff}, \texttt{sin\_paralela\_por\_Pq}, \texttt{no\_transitivo}, \texttt{dosH\_separa} \\ \hline
+\ref{cap:orden} & Separación, grupo II de Hilbert, $\Lin\Q$ y $\Lin\mathbb{F}_3$ & \texttt{Orden.Sep}, \texttt{AxO1}, \texttt{AxO2}, \texttt{hilbert\_II1}, \texttt{hilbert\_II2}, \texttt{hilbert\_II3}, \texttt{hilbert\_II4}, \texttt{D\_tres\_puntos}, \texttt{dos\_puntos\_si\_D0}, \texttt{orden\_vacio\_si\_D0}, \texttt{linSep}, \texttt{lin\_AxO1}, \texttt{lin\_AxO2}, \texttt{lin\_entre\_no\_vacio}, \texttt{sep\_cuatro}, \texttt{F3\_cuatro\_puntos}, \texttt{AxO1\_no\_se\_deduce} \\ \hline
+\ref{cap:reticulo} & Retículo sobre una cota, familias finitas, incidencia & \texttt{Resto.Arriba}, \texttt{Resto.Arriba.valuado}, \texttt{Resto.Valuado.modular}, \texttt{Resto.Valuado.cadena}, \texttt{sup\_assoc}, \texttt{inf\_assoc}, \texttt{cag\_iff\_cota}, \texttt{cadena\_sup\_mu}, \texttt{cadena\_inf}, \texttt{incidencia} \\ \hline
+\ref{cap:distrib} & Defecto, rombos, recíproco de Dedekind, condición mínima & \texttt{Resto.Valuado.D}, \texttt{D\_nonneg}, \texttt{rombo3}, \texttt{prop104}, \texttt{Resto.Diamante}, \texttt{rombo\_de\_defecto}, \texttt{distribEn\_iff\_sin\_rombo}, \texttt{ie\_en}, \texttt{prop107\_en}, \texttt{prop108\_en}, \texttt{distribEn\_iff\_ie3}, \texttt{cuatro\_puntos\_lineal}, \texttt{prop107\_ida\_falla}, \texttt{prop108\_falla}, \texttt{D\_libreP}, \texttt{sin\_rombo\_libreP} \\ \hline
+\ref{cap:pivotal} & Pares pivotales y su existencia & \texttt{ParPivotal}, \texttt{prop94} a \texttt{prop98}, \texttt{existe\_par\_izq}, \texttt{existe\_par\_der}, \texttt{caracterizacion} \\ \hline
+\ref{cap:conjuntista} & Los axiomas en términos de conjuntos & \texttt{obs11\_5a}, \texttt{prop66a}, \texttt{prop67a}, \texttt{prop68a}, \texttt{prop69} (= \texttt{ax1\_iff\_ax1c}), \texttt{prop70b}, \texttt{prop71} \\ \hline
+\ref{cap:clases} & Clases, separaciones, refinamiento por $p$, subestructuras & \texttt{prop72}, \texttt{prop74a}, \texttt{prop75}, \texttt{prop73\_corregida}, \texttt{prop76}, \texttt{prop80}, \texttt{prop84}, \texttt{prop77d}, \texttt{prop78c}, \texttt{prop79d}, \texttt{ZZ\_opcion1}, \texttt{prop91b\_cong}, \texttt{prop91c}, \texttt{prop91d} \\ \hline
+\ref{cap:cardinal} & Cardinalidad, lema de corte, linealizables & \texttt{prop109}, \texttt{prop110}, \texttt{prop112}, \texttt{prop113\_libreP}, \texttt{lema\_corte}, \texttt{clase\_sin\_m}, \texttt{tInf\_infinito\_minimo}, \texttt{espectroM}, \texttt{prop115a}, \texttt{prop117}, \texttt{lin\_iff} \\
+\end{longtable}
+}
+
+% =====================================================================
+\chapter{Problemas abiertos}\label{ap:abiertos}
+
+Una teoría en desarrollo tiene preguntas que todavía no se responden. Este apéndice reúne las tres
+que quedan abiertas en este texto. Para cada una se explica qué se pregunta, en lenguaje llano, por
+qué importa y qué se sabe hasta ahora. Ninguna de ellas pide un axioma nuevo: las dos primeras son
+preguntas sobre modelos o sobre consecuencias del sistema, y la tercera es una tarea de verificación
+formal.
+
+\section{Distributividad en el modelo afín y en el modelo de dos hiperplanos}
+
+\paragraph{Qué se pregunta.} Describir los subretículos sin rombos de los modelos $\Af\K$
+(Modelo~\ref{mod:afin}) y $\Dos\,\K$ (Modelo~\ref{mod:DosH}).
+
+\paragraph{En palabras.} En el Capítulo~\ref{cap:distrib} se mide cuánto falla la distributividad
+con el \emph{defecto} $D(A,B,C)$, un entero que nunca es negativo y que vale $0$ exactamente cuando
+las dos leyes distributivas se cumplen para la terna $A,B,C$. El recíproco de Dedekind dice que una
+familia de objetos cerrada por $\Up$ y $\Dn$ (un subretículo, sobre una cota inferior común) tiene
+defecto $0$ en todas sus ternas si y solo si no contiene ningún \emph{rombo}: cinco objetos, un piso,
+un techo y tres intermedios, en los que dos intermedios cualesquiera se cortan en el piso y generan el
+techo. Por lo tanto, ``describir los subretículos sin rombos'' es lo mismo que ``describir dónde vale
+la distributividad''.
+
+Los dos modelos de la pregunta se obtienen de $\Lin\K$ quitando objetos. En $\Af\K$ se quitan los
+subespacios contenidos en un hiperplano, y lo que queda se lee como la geometría afín usual, con
+rectas paralelas y rectas que se cruzan. En $\Dos\,\K$ se quitan los subespacios contenidos en
+alguno de dos hiperplanos. Ambos cumplen el sistema mínimo y tienen pares sin $m$, es decir, pares sin
+cota inferior común.
+
+\paragraph{Por qué importa.} Por un lado, completa el mapa de la distributividad en los modelos del
+sistema. Por otro, se conecta con el orden: en el Capítulo~\ref{cap:orden} se prueba que, sobre todo
+fondo, tres puntos distintos de una recta tienen defecto $1$, y que si el defecto es $0$ en los puntos
+de una recta, la recta tiene a lo sumo dos puntos. El orden vive, entonces, donde la distributividad
+falla. Saber dónde no hay rombos en $\Af\K$ y en $\Dos\,\K$ es saber dónde en esos modelos no puede
+haber orden que estudiar.
+
+\paragraph{Qué se sabe.} El mapa del Capítulo~\ref{cap:distrib} cubre ya varios modelos, en todos los
+niveles:
+\begin{itemize}
+\item en $\Q_+$, en $\Zfin$, en la familia de ortantes y en el modelo monoidal la distributividad vale
+en todo el modelo;
+\item en LibreP (Modelo~\ref{mod:LibreP}), que también tiene pares sin $m$, el defecto se anula sobre
+toda cota, de cualquier nivel: no hay rombos, y sin cota común cada ley distributiva vale en cuanto
+existen los ínfimos que menciona;
+\item en $\Lin\K$ (Modelo~\ref{mod:Lin}) hay rombos en todo nivel, pero se conoce una familia de
+subretículos distributivos: los subespacios coordenados, generados por una cola $S_n$ y vectores
+básicos $e_i$, que contienen objetos de todo nivel entero.
+\end{itemize}
+Para $\Af\K$ y $\Dos\,\K$ falta una descripción de este tipo.
+
+\begin{negativos}
+En LibreP, el número $2/5^{8}=2\cdot5^{-8}$ tiene nivel $-7$ (en LibreP, $2\cdot5^{\,n-1}$ tiene
+nivel $n$). El resultado conocido dice que sobre esa cota, de nivel $-7$, el defecto es $0$ para
+toda terna de objetos que estén por encima de ella. La pregunta abierta es cuál es la respuesta
+análoga en $\Af\K$ y $\Dos\,\K$; por la forma del problema, debe valer igual en niveles negativos.
+\end{negativos}
+
+\section{La condición de perspectividad en el orden}
+
+\paragraph{Qué se pregunta.} Si la condición (O2) de una separación compatible se deduce de la
+condición (O1) junto con el sistema mínimo.
+
+\paragraph{En palabras.} El sistema mínimo no fija ningún orden sobre los puntos de una recta. En el
+Capítulo~\ref{cap:orden}, el orden se trata como un dato adicional: una relación de
+\emph{separación} entre cuatro puntos, $AB\sep CD$, que se lee ``$C$ y $D$ separan a $A$ y $B$'', como
+en una recta proyectiva real. Se dice que la separación es \emph{compatible} con la estructura si
+cumple dos condiciones:
+\begin{itemize}
+\item (O1): sobre todo fondo, de cualquier nivel, y sobre toda recta, la separación cumple las seis
+reglas S1 a S6 de una separación (las de la recta proyectiva real);
+\item (O2), \emph{perspectividad}: si se proyectan los puntos de una recta $\ell$ sobre otra recta
+$\ell'$ del mismo plano desde un punto $Z$ que no está en ninguna de las dos, mediante
+$X\mapsto(Z\Up X)\Dn\ell'$, las separaciones de $\ell$ se convierten en separaciones de $\ell'$.
+\end{itemize}
+La condición (O1) habla de cada recta por separado; la condición (O2) relaciona rectas distintas. La
+pregunta es si la segunda es redundante: si una relación que separa bien en cada recta, en una
+estructura que cumple el sistema mínimo, ya es automáticamente compatible con las proyecciones.
+
+\paragraph{Por qué importa.} En el grupo II de Hilbert probado en el Capítulo~\ref{cap:orden}, los
+enunciados II.1, II.2 y II.3 usan solo (O1), mientras que el axioma de Pasch, II.4, usa (O1) y (O2).
+Si (O2) se dedujera de (O1), el dato adicional del orden sería más simple: bastaría una separación en
+cada recta para obtener también Pasch.
+
+\paragraph{Qué se sabe.}
+\begin{itemize}
+\item En $\Lin\Q$ (Modelo~\ref{mod:Lin} con $\K=\Q$), la separación definida por el signo de la razón
+doble cumple (O1) y (O2) sobre todo fondo, y el orden no es vacío en ningún nivel. Allí ambas
+condiciones se verificaron por separado.
+\item En los modelos distributivos ($\Q_+$, $\Zfin$, la familia de ortantes, el modelo monoidal) toda
+recta tiene dos puntos y la separación vacía es compatible.
+\item En $\Lin\mathbb{F}_3$ ninguna relación cumple (O1): una recta con tres puntos distintos y a lo
+sumo cuatro no admite separación.
+\item En general, una separación compatible no se deduce del sistema mínimo ni se puede definir a
+partir de $u$ de un modo que funcione en todos los modelos.
+\end{itemize}
+Ninguno de estos hechos decide la pregunta: en los ejemplos conocidos con separación no vacía, (O2)
+se comprobó directamente.
+
+\begin{negativos}
+En $\Lin\R$, sobre el fondo $S_{-5}$, el plano $S_{-2}$ con la recta impropia $S_{-3}$ tiene como
+puntos afines objetos de nivel $-4$, y ``estar entre'' es la relación usual del plano afín $\R^2$.
+Allí (O1) y (O2) valen. La pregunta abierta es si, en cualquier estructura que cumpla el sistema
+mínimo, la segunda condición es consecuencia de la primera, en todos los niveles.
+\end{negativos}
+
+\section{Formalización del operador \texorpdfstring{$p$}{p}}
+
+\paragraph{Qué falta.} La proposición del Capítulo~\ref{cap:paralelismo} que sigue a la
+Definición~\ref{def:p} tiene prueba escrita, pero su enunciado completo no figura todavía como un
+teorema del proyecto Lean.
+
+\paragraph{En palabras.} Para un objeto $A$ y un nivel $y$, el conjunto $p(A)_y$ reúne los objetos
+de nivel $y$ que no tienen cota inferior común con $A$ (no existe $m(A,B)$), y $p(A)$ es la unión de
+todos ellos. La proposición dice, entre otras cosas, que la relación ``$B\in p(A)$'' es simétrica, que
+se hereda hacia abajo (si $B\in p(A)$, todo objeto debajo de $B$ está en $p$ de todo objeto debajo de
+$A$), que $p(A)$ solo depende de la clase de congruencia de $A$, y cómo se comporta $p$ con $\Up$ y
+$\Dn$.
+
+\paragraph{Por qué importa.} El operador $p$ es el que distingue los modelos con pares sin cota
+común: es vacío en $\Q_+$, en $\Lin\K$ y en la familia de ortantes, donde todo par tiene $m$, y no es
+vacío en $\Af\K$, en $\Dos\,\K$ ni en LibreP. Además, en el Capítulo~\ref{cap:clases} se usa para
+refinar las particiones de cada nivel según haya o no cota común con un objeto dado. Formalizar la
+proposición completaría la verificación de las propiedades básicas de $p$ que se usan allí.
+
+\paragraph{Qué se sabe.} La prueba es corta y se reduce a una sola propiedad básica: existe $m(X,Y)$
+si y solo si $X$ e $Y$ tienen una cota inferior común (Capítulo~\ref{cap:incidencia}). Los
+ingredientes que usa ya están verificados (\lean{prop22bO}, \lean{prop15c}, \lean{prop25O}), y los
+enunciados de la proposición se reducen a ellos con pasos inmediatos de transitividad y simetría.
+Lo que falta es escribir en Lean la proposición tal como se enuncia y comprobarla.
+
+\begin{negativos}
+En LibreP, con $k=3$, los objetos $2/7^{3}$ y $3/7^{3}$ tienen nivel $-2$ y no tienen cota
+inferior común; por lo tanto $3/7^{3}\in p(2/7^{3})_{-2}$. Por la parte de simetría de la
+proposición, también $2/7^{3}\in p(3/7^{3})_{-2}$.
+\end{negativos}

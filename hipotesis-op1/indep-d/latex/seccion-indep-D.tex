@@ -1,0 +1,116 @@
+% =====================================================================
+%  Sección nueva para el consolidado: independencia de D0, D1 y D2.
+%  Lugar sugerido: en la §6, subsección «Sistema mínimo, equivalencias e independencia»,
+%  justo después de la prueba del Teorema~\ref{6.T independencia} (antes del \newpage de la §7).
+%  Usa solo macros del preámbulo del consolidado (\C, \Z, \N, \Zfin, \Lin, \R, \lean, \Lean,
+%  \ntt) y las etiquetas M.Q, M.LibreP, M.Lin del Apéndice A.
+%  Notas para integrar al final de este archivo.
+%  Lean: hipotesis-op1/indep-d/lean/IndepD/{Pre,Puente,Tabla}.lean, sin sorry,
+%  solo propext, Classical.choice y Quot.sound.
+% =====================================================================
+
+\subsection*{Independencia de D0, D1 y D2}
+
+Para tratar D0, D1 y D2 como hipótesis hay que salir de la Definición de Estructura de
+Conglomerado, que las incluye.
+
+\begin{defi}[Preestructura] \label{6.D preestructura}
+Una \textit{preestructura} es un conjunto no vacío $\C$ con una función $\delta:\C\to\Z$ y una
+relación $t\subseteq\C\times\C$, sin ninguna otra condición. Las nociones $\prec$, $\cong$, $u$,
+$u^*$, $u_*$, $M$, $m$, $\pll$, $d$ y los enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 del sistema
+mínimo se definen con el mismo texto que en una Estructura de Conglomerado. Se llama
+\textbf{D$^\star$} al enunciado: \emph{existen $A,B\in\C$ con $\delta(A)\neq\delta(B)$}.
+\end{defi}
+\Lean{Pre, Pre.SistemaMinimo, Pre.Dstar, pre\_minimo\_iff}
+
+\noindent El teorema \lean{pre\_minimo\_iff} prueba que, sobre una Estructura de Conglomerado, el
+sistema mínimo de la preestructura es exactamente el de la Definición~\ref{6.D sistemas}.
+
+\begin{teo}[Independencia de D0--D2] \label{6.T indep D}
+En el sistema mínimo de la opción 1:
+\begin{enumerate}
+\item[(a)] D0 es independiente de todo lo demás.
+\item[(b)] D2 se deduce de D1, Ax3.a y Ax3.b.
+\item[(c)] D1 se deduce de D2, Ax1, Ax2 y Ax5.
+\item[(d)] D1 y D2 juntas equivalen a D$^\star$.
+\item[(e)] D$^\star$ es independiente de todo lo demás.
+\end{enumerate}
+Ninguna de las pruebas usa D0 ni supone signo en los niveles.
+\end{teo}
+\Lean{sepD0\_canedo, sepD0\_libreP, sepD0\_linR, Pre.d2\_de\_d1, Pre.d1\_de\_d2, Pre.d12\_iff,
+Pre.sistemas\_equiv, Pre.un\_nivel, Pre.sep\_d12}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|p{7.2cm}|l|}
+\hline
+\textbf{Enunciado} & \textbf{Resultado} & \textbf{Lean} \\ \hline
+D0 & independiente: falla al agregar a $t$ los pares de niveles no consecutivos &
+\lean{sepD0\_de} \\
+D1 & se deduce de D2 + Ax1 + Ax2 + Ax5 & \lean{Pre.d1\_de\_d2} \\
+D2 & se deduce de D1 + Ax3.a + Ax3.b & \lean{Pre.d2\_de\_d1} \\
+D1 y D2 & equivalen a D$^\star$ & \lean{Pre.d12\_iff} \\
+D$^\star$ & independiente: falla solo con un único nivel $d\in\Z$ & \lean{Pre.un\_nivel} \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{proof}[Idea]
+(a) Ninguna noción del sistema mira $t$ fuera de niveles consecutivos: $\prec$ y $\cong$ miran el
+nivel $\delta(A)-1$, las sucesiones que definen $u$ cumplen $\delta(D_i)=i$, y Ax1 usa
+$\delta(C)=\delta(A)+1$. Si dos relaciones $t$, $t'$ coinciden entre niveles consecutivos, dan los
+mismos $\prec$, $\cong$ y $u$, y por tanto los mismos $M$, $m$, $\pll$, $d$, Ax1--Ax5, D1 y D2
+(\lean{cong\_conT}, \lean{U\_conT}, \lean{ord\_conT}, \lean{ax1\_conT}). Tomando
+$t'=t\cup\{(A,B):\delta(B)\neq\delta(A)+1\}$ (por ejemplo $A\,t'A$) en cualquier modelo del sistema
+mínimo, falla D0 y todo lo demás queda igual. En $\Zfin$ (Modelo~\ref{M.Q}), en LibreP
+(Modelo~\ref{M.LibreP}, con paralelas) y en $\Lin\R$ (Modelo~\ref{M.Lin}) esto da separadores que
+ocupan todos los niveles de $\Z$, negativos incluidos. Recíprocamente, recortar $t$ a los pares de
+niveles consecutivos da D0 sin cambiar nada más (\lean{Pre.normalizar}): D0 solo fija que $t$ une
+niveles consecutivos.
+
+(b) Arriba: D1 aplicado dos veces da $A\,t\,A_1\,t\,B$ con $\delta(B)=\delta(A)+2$, y entonces
+$AuB$. Ax3.a con $z=\delta(A)+1$ da $C$ de nivel $\delta(A)+1$ tal que toda cota superior común de
+$A$ y $C$ está sobre $B$. Si fuera $AtC$, $C$ sería cota superior común de $A$ y $C$, y $BuC$ con
+$\delta(B)>\delta(C)$: absurdo. Así $A\ntt C$. Abajo es el caso dual, con $B\,t\,C_1\,t\,A$ y
+Ax3.b con $w=\delta(A)-1$.
+
+(c) Arriba: si hay un objeto $X$ con $\delta(X)>\delta(A)$, Ax2 da una cota superior común $E$ de
+$A$ y $X$ con $\delta(E)>\delta(A)$. La sucesión de $AuE$ empieza en $D_{\delta(A)}\cong A$ con
+$D_{\delta(A)}\,t\,D_{\delta(A)+1}$; como $A\prec D_{\delta(A)}$, Ax1 da $A\,t\,D_{\delta(A)+1}$
+(\lean{Pre.d1\_arriba}). Abajo: si ningún objeto de nivel $\delta(A)-1$ estuviera totalmente en
+$A$, todo $CuA$ sería del nivel de $A$, porque el último paso de su sucesión caería en $A$ por
+$\cong$. Con $Y$ de nivel menor que $\delta(A)$ (lo da D2), $A$ e $Y$ no tienen cota inferior
+común, y Ax5 pide $CuA$, $DuY$ con $C\pll D$ del mismo nivel; pero
+$\delta(C)=\delta(A)>\delta(Y)\ge\delta(D)$ (\lean{Pre.d1\_abajo}).
+
+(d) D1 da objetos en $\delta(A)+1$, luego D$^\star$. Recíprocamente, si hay dos niveles distintos,
+Ax2 da $PuE$ con $\delta(P)<\delta(E)$; Ax3.a da objetos en todo nivel menor que $\delta(E)$ y Ax3.b
+en todo nivel mayor que $\delta(P)$ (\lean{Pre.niveles}). Con objetos en todos los niveles, (c) da
+D1 y luego (b) da D2.
+
+(e) Si todos los objetos están en un nivel $d$ (cualquier entero, también negativo), $\cong$ y $u$
+relacionan todo, $M=m=d$, Ax3 no tiene casos y siempre existe $m$: vale el sistema mínimo y fallan
+D1, D2 y D$^\star$. Por (d) es la única forma de fallar D1 o D2 con el resto del sistema; tener un
+solo nivel es justamente la falla de D$^\star$, así que este separador no puede tener otros niveles.
+\end{proof}
+
+\begin{coro}[Reemplazo de D1 y D2] \label{6.C reemplazo D}
+Una preestructura cumple D0, D1, D2 y el sistema mínimo si y solo si cumple D0, D$^\star$ y el
+sistema mínimo. En ese caso es una Estructura de Conglomerado que cumple el sistema mínimo de la
+Definición~\ref{6.D sistemas}.
+\end{coro}
+\Lean{Pre.sistemas\_equiv, reemplazo}
+
+\begin{obs}
+Por el Corolario~\ref{6.C reemplazo D}, el sistema mínimo puede enunciarse con D0 y D$^\star$ en
+lugar de D0, D1 y D2: las dos formas tienen exactamente los mismos modelos.
+\end{obs}
+
+% =====================================================================
+%  Notas para integrar (no van al texto):
+%  - Si el documento tiene una lista de problemas abiertos, la independencia de D0--D2 ya no figura en
+%    ella: la resuelve el Teorema~\ref{6.T indep D}.
+%  - Frase posible para la presentación del sistema: «D0 solo fija que $t$ une niveles consecutivos;
+%    D1 y D2 se deducen una de la otra y juntas equivalen a que haya dos niveles distintos
+%    (Teorema~\ref{6.T indep D})».
+%  - Lean: copiar indep-d/lean/IndepD/ y el bloque [[lean_lib]] name = "IndepD" de
+%    indep-d/lean/lakefile.toml.

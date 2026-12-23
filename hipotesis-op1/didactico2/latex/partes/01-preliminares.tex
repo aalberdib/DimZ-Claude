@@ -1,0 +1,969 @@
+% =====================================================================
+\chapter{Preliminares desde ZFC}\label{cap:prelim}
+% =====================================================================
+
+Este capítulo fija el lenguaje. Trabajamos en la teoría de conjuntos de Zermelo--Fraenkel con el
+axioma de elección (ZFC). No repetimos los axiomas de ZFC; indicamos qué construcciones usamos y
+definimos las nociones de orden, de álgebra y de cardinalidad que el resto del texto necesita.
+Todo lo que aparece aquí es matemática clásica: por eso los resultados de este capítulo no llevan
+línea ``Lean:''. Los resultados clásicos que no demostramos se señalan como tales. Los ejemplos
+usan enteros negativos siempre que es natural, porque en la teoría los niveles recorren todo $\Z$.
+
+% ---------------------------------------------------------------------
+\section{Pares, relaciones y funciones}\label{pre:sec-funciones}
+
+El \defin{par ordenado} de Kuratowski es $(a,b)=\{\{a\},\{a,b\}\}$; cumple
+$(a,b)=(c,d)\iff a=c\wedge b=d$. El \defin{producto cartesiano} $X\times Y$ es el conjunto de los
+pares $(x,y)$ con $x\in X$, $y\in Y$; existe por los axiomas del par, de la unión, de partes y de
+separación, porque es un subconjunto de $\mathcal P(\mathcal P(X\cup Y))$. Las $n$-uplas se
+definen por iteración: $(a,b,c)=((a,b),c)$.
+
+\begin{defi}
+Una \defin{relación} entre $X$ e $Y$ es un subconjunto $R\subseteq X\times Y$; escribimos $xRy$
+en lugar de $(x,y)\in R$. Una relación \emph{en} $X$ es una relación entre $X$ y $X$, y una
+relación \defin{$n$-aria} en $X$ es un subconjunto de $X^n$. Una \defin{función} $f:X\to Y$ es una
+relación tal que para cada $x\in X$ hay exactamente un $y$ con $(x,y)\in f$; ese $y$ se escribe
+$f(x)$. La \defin{imagen} de $T\subseteq X$ es $f(T)=\{f(x):x\in T\}$ y la \defin{imagen inversa}
+de $S\subseteq Y$ es $f^{-1}(S)=\{x\in X:f(x)\in S\}$. La función es \defin{inyectiva} si
+$f(x)=f(x')\Rightarrow x=x'$, \defin{sobreyectiva} si $f(X)=Y$, y \defin{biyectiva} si es ambas
+cosas; en ese caso la relación inversa $f^{-1}$ es una función $Y\to X$.
+\end{defi}
+
+La composición $g\circ f$ es $(g\circ f)(x)=g(f(x))$. Una \defin{familia} $(A_i)_{i\in I}$ es una
+función de dominio $I$; su unión $\bigcup_iA_i$ y, si $I\ne\emptyset$, su intersección
+$\bigcap_iA_i$ existen por los axiomas de unión y de separación. La \defin{unión disjunta}
+$X_+\sqcup X_-$ es la unión de dos conjuntos disjuntos. La separación cuaternaria del
+capítulo~\ref{cap:orden} es una relación $4$-aria.
+
+Usamos el conjunto $\N=\{0,1,2,\dots\}$ (axioma del infinito), con el principio de inducción y el
+principio del buen orden: todo subconjunto no vacío de $\N$ tiene mínimo. Usamos $\Z$, $\Q$ y $\R$
+con sus propiedades usuales; en la sección~\ref{pre:sec-Z} recordamos lo que necesitamos de $\Z$.
+
+\begin{ejem}
+La función $n\mapsto-n$ de $\Z$ en $\Z$ es biyectiva y es su propia inversa. La función
+$n\mapsto 2n$ es inyectiva y no es sobreyectiva: $-3$ no es imagen de ningún entero. La función
+$n\mapsto n^2$ no es inyectiva: $(-4)^2=4^2$; la imagen inversa de $\{16\}$ es $\{-4,4\}$.
+\end{ejem}
+
+% ---------------------------------------------------------------------
+\section{Relaciones de equivalencia y cocientes}\label{pre:sec-cociente}
+
+\begin{defi}
+Una relación $\sim$ en $X$ es una \defin{relación de equivalencia} si es reflexiva ($x\sim x$),
+simétrica ($x\sim y\Rightarrow y\sim x$) y transitiva ($x\sim y\wedge y\sim z\Rightarrow x\sim z$).
+La \defin{clase} de $x$ es $\overline{x}=\{y\in X: y\sim x\}$ y el \defin{conjunto cociente} es
+$X/{\sim}=\{\overline{x}:x\in X\}$.
+\end{defi}
+
+El cociente existe por separación: es el subconjunto de $\mathcal P(X)$ formado por los $S$ tales
+que $S=\overline{x}$ para algún $x\in X$. La \defin{proyección canónica} $\pi:X\to X/{\sim}$,
+$\pi(x)=\overline{x}$, es sobreyectiva.
+
+\begin{prop}\label{pre:prop-particion}
+Las clases de una equivalencia forman una \defin{partición} de $X$: son no vacías, cubren $X$, y
+dos clases o son iguales o son disjuntas. Además $\overline x=\overline y\iff x\sim y$.
+\end{prop}
+\begin{proof}
+$x\in\overline x$ por reflexividad. Si $z\in\overline x\cap\overline y$, entonces $z\sim x$ y
+$z\sim y$, y por simetría y transitividad $x\sim y$. Entonces todo $w\sim x$ cumple $w\sim y$, es
+decir $\overline x\subseteq\overline y$, y por simetría vale la otra inclusión. La última
+afirmación se sigue de lo anterior.
+\end{proof}
+
+\begin{lema}[Paso al cociente]\label{pre:lema-paso-cociente}
+Sea $f:X\to Y$ una función constante en cada clase ($x\sim x'\Rightarrow f(x)=f(x')$). Existe una
+única $\bar f:X/{\sim}\to Y$ con $\bar f\circ\pi=f$.
+\end{lema}
+\begin{proof}
+Sea $\bar f=\{(\overline x,f(x)):x\in X\}$. Es una función: si $\overline x=\overline{x'}$,
+entonces $x\sim x'$ y $f(x)=f(x')$. La unicidad sale de que $\pi$ es sobreyectiva.
+\end{proof}
+
+\noindent La definición de $\bar f$ no elige representantes: es una relación definida por
+separación a partir de $f$. Este hecho simple permite evitar el axioma de elección en casi todo el
+texto (sección~\ref{pre:sec-AC}).
+
+\begin{ejem}[Fibras de una función]\label{pre:ej-fibras}
+Toda función $g:X\to Y$ define la equivalencia $x\equiv x'\iff g(x)=g(x')$; sus clases son las
+\defin{fibras} $g^{-1}(y)$, para $y\in g(X)$. En la teoría, la función nivel $\delta:\C\to\Z$ da
+así los conjuntos $[x]=\delta^{-1}(x)$ de objetos de nivel $x$, uno por cada entero $x$ que sea
+nivel de algún objeto.
+\end{ejem}
+
+\begin{ejem}
+En $\Z$, $a\equiv b\pmod 5$ es una equivalencia; por ejemplo $-7\equiv3$, porque $3-(-7)=10$. El
+cociente es $\Z/5\Z$, con cinco clases. La función $a\mapsto a^2\bmod 5$ es constante en las
+clases y pasa al cociente.
+\end{ejem}
+
+\begin{contra}
+En $\R$, la relación $x\approx y\iff|x-y|<1$ es reflexiva y simétrica pero no transitiva:
+$-0{,}6\approx0\approx0{,}6$ y $-0{,}6\not\approx0{,}6$. No define un cociente.
+\end{contra}
+
+% ---------------------------------------------------------------------
+\section{Preórdenes y órdenes parciales}\label{pre:sec-ordenes}
+
+\begin{defi}
+Una relación $\preceq$ en $X$ es un \defin{preorden} si es reflexiva y transitiva. Es un
+\defin{orden parcial} si además es antisimétrica ($x\preceq y\wedge y\preceq x\Rightarrow x=y$).
+El \defin{núcleo} de un preorden es la relación $x\approx y\iff (x\preceq y\wedge y\preceq x)$.
+En un orden parcial, $x<y$ significa $x\le y$ y $x\ne y$. Dos elementos son \defin{comparables}
+si $x\le y$ o $y\le x$. Un preorden u orden es \defin{total} si todo par es comparable.
+\end{defi}
+
+\begin{prop}[El cociente de un preorden es un orden]\label{pre:prop-cociente-preorden}
+Sea $\preceq$ un preorden en $X$ con núcleo $\approx$. Entonces $\approx$ es una equivalencia, y
+en $X/{\approx}$ la relación $\overline x\le\overline y\iff x\preceq y$ está bien definida y es un
+orden parcial.
+\end{prop}
+\begin{proof}
+El núcleo es reflexivo y transitivo porque $\preceq$ lo es, y simétrico por definición. La relación
+está bien definida: si $x\approx x'$, $y\approx y'$ y $x\preceq y$, entonces
+$x'\preceq x\preceq y\preceq y'$. La reflexividad y la transitividad pasan al cociente. Para la
+antisimetría: si $\overline x\le\overline y\le\overline x$, entonces $x\approx y$, es decir
+$\overline x=\overline y$.
+\end{proof}
+
+\noindent Este es exactamente el camino del texto: la incidencia general $u$ será un preorden
+sobre los objetos, su núcleo será la congruencia $\cong$, y en el cociente $\C/{\cong}$ se tendrá
+un orden parcial (capítulo~\ref{cap:u}).
+
+\begin{ejem}[Divisibilidad en $\Z\setminus\{0\}$]
+``$a$ divide a $b$'' es un preorden en $\Z\setminus\{0\}$ que no es un orden: $3\mid-3$ y
+$-3\mid3$, con $3\ne-3$. Su núcleo es $a\approx b\iff b=\pm a$, y el cociente se identifica con
+los enteros positivos ordenados por divisibilidad.
+\end{ejem}
+
+\begin{defi}
+Sean $(P,\le)$ y $(P',\le')$ órdenes parciales. Una función $f:P\to P'$ es \defin{monótona} si
+$a\le b\Rightarrow f(a)\le'f(b)$. Es un \defin{isomorfismo de orden} si es biyectiva y
+$a\le b\iff f(a)\le'f(b)$; un \defin{automorfismo} es un isomorfismo de $P$ en sí mismo. El
+\defin{orden dual} de $(P,\le)$ es $(P,\ge)$. Si $Q\subseteq P$, el \defin{orden inducido} en $Q$
+es la restricción $\le\cap(Q\times Q)$.
+\end{defi}
+
+\noindent \textbf{Dualidad.} Todo enunciado sobre órdenes tiene un \emph{dual}, que se obtiene
+cambiando $\le$ por $\ge$ (y, en lo que sigue, cota superior por inferior, supremo por ínfimo,
+máximo por mínimo). Si un enunciado vale en todo orden parcial, su dual también vale, porque el
+dual de un orden es un orden. Muchas pruebas del texto se hacen para un caso y terminan con
+``el otro es dual''.
+
+\begin{ejem}
+En $\Z$ con el orden usual, la traslación $n\mapsto n+k$ es un automorfismo para cada $k\in\Z$,
+también para $k=-5$. La función $n\mapsto-n$ es un isomorfismo de $(\Z,\le)$ en su dual
+$(\Z,\ge)$.
+\end{ejem}
+
+% ---------------------------------------------------------------------
+\section{Cotas, supremos, cadenas e intervalos}\label{pre:sec-cotas}
+
+\begin{defi}
+Sea $(P,\le)$ un orden parcial y $S\subseteq P$. Una \defin{cota superior} de $S$ es un $u\in P$
+con $s\le u$ para todo $s\in S$; una \defin{cota inferior} se define dualmente. El \defin{supremo}
+de $S$, si existe, es una cota superior que es menor o igual que todas las cotas superiores; el
+\defin{ínfimo} se define dualmente. Para dos elementos escribimos $a\vee b$ (supremo) y $a\wedge b$
+(ínfimo). El \defin{máximo} de $S$ es una cota superior de $S$ que pertenece a $S$; un
+\defin{elemento maximal} de $S$ es uno sin elementos estrictamente mayores en $S$. Mínimo y
+minimal se definen dualmente.
+\end{defi}
+
+El supremo, si existe, es único, porque dos supremos son cada uno menor o igual que el otro. En un
+preorden se habla de ``un'' supremo: es único salvo el núcleo. Un conjunto puede tener cotas
+superiores minimales y no tener supremo:
+
+\begin{contra}[La corbata]\label{pre:contra-corbata}
+Sea $P=\{0,a,b,c,d,1\}$ con $0<a,b$; $a,b<c,d$; $c,d<1$ (y lo que se sigue por transitividad).
+Las cotas superiores de $\{a,b\}$ son $c,d,1$; las minimales son $c$ y $d$, que no son
+comparables, así que $a\vee b$ no existe.
+\begin{center}
+\begin{tikzpicture}[scale=0.75,every node/.style={circle,fill,inner sep=1.3pt}]
+\node[label=below:$0$] (0) at (0,0) {};
+\node[label=left:$a$] (a) at (-1,1) {}; \node[label=right:$b$] (b) at (1,1) {};
+\node[label=left:$c$] (c) at (-1,2) {}; \node[label=right:$d$] (d) at (1,2) {};
+\node[label=above:$1$] (1) at (0,3) {};
+\draw (0)--(a)--(c)--(1)--(d)--(b)--(0); \draw (a)--(d); \draw (b)--(c);
+\end{tikzpicture}
+\end{center}
+\end{contra}
+
+\begin{defi}
+Sea $(P,\le)$ un orden parcial.
+\begin{itemize}
+\item Una \defin{cadena} es un subconjunto totalmente ordenado por el orden inducido. Una cadena
+finita $c_0<c_1<\cdots<c_k$ tiene \defin{longitud} $k$.
+\item Para $a\le b$, el \defin{intervalo} cerrado es $[a,b]=\{x\in P:a\le x\le b\}$ y el abierto
+es $\,]a,b[\,=\{x\in P:a<x<b\}$.
+\item $b$ \defin{cubre} a $a$, y se escribe $a\cov b$, si $a<b$ y $]a,b[\,=\emptyset$.
+\item Un \defin{segmento inicial} es un $S\subseteq P$ tal que $x\le y\in S\Rightarrow x\in S$; el
+segmento inicial de $a$ es $\{x:x\le a\}$.
+\end{itemize}
+\end{defi}
+
+\begin{ejem}
+En $\Z$ con el orden usual, todo subconjunto es una cadena, $[-5,-2]=\{-5,-4,-3,-2\}$ y $n\cov m$
+si y solo si $m=n+1$. El supremo de $\{-7,-3\}$ es $-3$ y el ínfimo es $-7$. El conjunto de los
+enteros negativos no tiene ínfimo en $\Z$.
+\end{ejem}
+
+\begin{contra}
+En $(\Q,\le)$ no hay cubrimientos: si $a<b$, el racional $(a+b)/2$ está en $]a,b[$.
+\end{contra}
+
+% ---------------------------------------------------------------------
+\section{Los enteros y el buen orden}\label{pre:sec-Z}
+
+$\Z$ se construye en ZF como el cociente de $\N\times\N$ por
+$(a,b)\sim(c,d)\iff a+d=b+c$; la clase de $(a,b)$ representa $a-b$. Es otro ejemplo de cociente:
+$(0,5)$ y $(2,7)$ representan el mismo entero $-5$. Usamos su estructura de anillo totalmente
+ordenado.
+
+\begin{lema}[Buen orden en $\Z$]\label{pre:lema-buen-orden}
+Todo subconjunto no vacío de $\Z$ acotado superiormente tiene máximo. Todo subconjunto no vacío de
+$\Z$ acotado inferiormente tiene mínimo.
+\end{lema}
+\begin{proof}
+Sea $S\ne\emptyset$ con $s\le b$ para todo $s\in S$. El conjunto $\{b-s:s\in S\}\subseteq\N$ es no
+vacío y tiene un mínimo $b-s_0$; entonces $s_0\in S$ y $s\le s_0$ para todo $s\in S$, es decir,
+$s_0$ es el máximo de $S$. El otro caso es el dual (o se aplica el primero a $\{-s:s\in S\}$).
+\end{proof}
+
+\noindent La prueba no supone nada sobre el signo de los elementos de $S$ ni de la cota $b$, y no
+usa el axioma de elección: el máximo está determinado por $S$. Este lema es el que permite definir,
+para cualquier par de objetos, el nivel del ínfimo como un máximo y el nivel del supremo como un
+mínimo (capítulo~\ref{cap:incidencia}).
+
+\begin{negativos}
+Sea $S=\{n\in\Z: n^2<50\}$. Está acotado superiormente por $8$ e inferiormente por $-8$; su máximo
+es $7$ y su mínimo es $-7$. El conjunto $\{-3-2k:k\in\N\}=\{-3,-5,-7,\dots\}$ está acotado
+superiormente y tiene máximo $-3$, aunque no tiene mínimo. Un conjunto de enteros no vacío y sin
+ninguna cota, como $\Z$, no tiene ni máximo ni mínimo.
+\end{negativos}
+
+\begin{lema}[Inducción en los dos sentidos]\label{pre:lema-induccion}
+Sea $P(n)$ una propiedad de enteros. Si $P(x_0)$ vale para algún $x_0\in\Z$, y para todo $n$,
+$P(n)\Rightarrow P(n+1)$ y $P(n)\Rightarrow P(n-1)$, entonces $P(n)$ vale para todo $n\in\Z$.
+\end{lema}
+\begin{proof}
+Si $P(n)$ fallara para algún $n>x_0$, el conjunto de esos $n$ tendría mínimo $n_0$ (está acotado
+inferiormente por $x_0$), y $P(n_0-1)$ valdría, de donde $P(n_0)$: contradicción. Hacia abajo es
+dual, con el máximo.
+\end{proof}
+
+\noindent En el texto, una ``altura'' $n\in\N$ es siempre una \emph{diferencia} de niveles; los
+niveles mismos son enteros cualesquiera.
+
+% ---------------------------------------------------------------------
+\section{Retículos}\label{pre:sec-reticulos}
+
+\begin{defi}
+Un orden parcial es un \defin{semirretículo superior} si todo par tiene supremo, y un
+\defin{retículo} si todo par tiene supremo e ínfimo. Un \defin{subretículo} de un retículo $L$ es
+un $S\subseteq L$ cerrado por $\vee$ y $\wedge$. El \defin{subretículo generado} por $T\subseteq L$,
+$\gen{T}$, es la intersección de todos los subretículos que contienen a $T$; es el menor
+subretículo que contiene a $T$, y está formado por los elementos que se obtienen de $T$ aplicando
+$\vee$ y $\wedge$ un número finito de veces.
+\end{defi}
+
+En un retículo, $\vee$ y $\wedge$ son conmutativas, asociativas, idempotentes y cumplen las leyes
+de absorción $a\vee(a\wedge b)=a=a\wedge(a\vee b)$. Además $a\le b\iff a\vee b=b\iff a\wedge b=a$.
+En los modelos de la teoría el supremo existirá siempre y el ínfimo de dos objetos existirá
+exactamente cuando tengan alguna cota inferior común; los objetos que están encima de uno dado
+formarán un retículo (capítulo~\ref{cap:reticulo}).
+
+\begin{defi}
+Un retículo es \defin{modular} si cumple la \defin{ley modular de Dedekind}:
+\[
+a\le c\ \Longrightarrow\ a\vee(b\wedge c)=(a\vee b)\wedge c,
+\]
+y \defin{distributivo} si $a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)$ para todos $a,b,c$. Una
+\defin{valuación modular} entera es una función $v:L\to\Z$ con
+$v(a\vee b)+v(a\wedge b)=v(a)+v(b)$.
+\end{defi}
+
+\noindent En todo retículo, si $a\le c$ vale $a\vee(b\wedge c)\le(a\vee b)\wedge c$: los dos
+términos del supremo de la izquierda están debajo de $a\vee b$ y de $c$. La ley modular pide la
+igualdad. Todo retículo distributivo es modular (Ejercicio~\ref{pre:ejer-dist-mod}), y en un
+retículo distributivo vale también la ley dual $a\vee(b\wedge c)=(a\vee b)\wedge(a\vee c)$.
+
+\begin{ejem}[Divisibilidad]
+Los enteros positivos con la divisibilidad forman un retículo distributivo:
+$a\vee b=\mathrm{mcm}(a,b)$ y $a\wedge b=\mathrm{mcd}(a,b)$. En términos de exponentes primos, el
+supremo toma el máximo de los exponentes y el ínfimo el mínimo, y la distributividad es la de
+$\max$ y $\min$ en $\Z$. En la sección~\ref{pre:sec-Zfin} se extiende a los racionales positivos,
+con exponentes negativos.
+\end{ejem}
+
+\begin{ejem}[Los retículos $M_3$ y $N_5$]\label{pre:ej-M3N5}
+El \defin{rombo} $M_3$ tiene un mínimo $0$, un máximo $1$ y tres elementos $x,y,z$ incomparables
+entre sí, con supremo $1$ e ínfimo $0$ dos a dos. Es modular y no es distributivo:
+$x\wedge(y\vee z)=x$ y $(x\wedge y)\vee(x\wedge z)=0$. El \defin{pentágono} $N_5$ es
+$0<a<c<1$, $0<b<1$, con $b$ incomparable con $a$ y con $c$. No es modular: con $a\le c$,
+$a\vee(b\wedge c)=a\vee0=a$ y $(a\vee b)\wedge c=1\wedge c=c\ne a$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75,every node/.style={circle,fill,inner sep=1.3pt}]
+\node[label=below:$0$] (0) at (0,0) {};
+\node[label=left:$x$] (x) at (-1.3,1) {}; \node[label=right:$y$] (y) at (0,1) {};
+\node[label=right:$z$] (z) at (1.3,1) {};
+\node[label=above:$1$] (1) at (0,2) {};
+\draw (0)--(x)--(1)--(y)--(0)--(z)--(1);
+\node[draw=none,fill=none] at (0,-0.9) {$M_3$};
+\begin{scope}[xshift=5cm]
+\node[label=below:$0$] (0) at (0,0) {};
+\node[label=left:$a$] (a) at (-1,0.7) {}; \node[label=left:$c$] (c) at (-1,1.4) {};
+\node[label=right:$b$] (b) at (1,1) {};
+\node[label=above:$1$] (1) at (0,2) {};
+\draw (0)--(a)--(c)--(1)--(b)--(0);
+\node[draw=none,fill=none] at (0,-0.9) {$N_5$};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\node[label=below:$0$] (0) at (0,0) {};
+\node[label=left:$a_1$] (a1) at (-1,0.7) {}; \node[label=left:$a_2$] (a2) at (-1,1.4) {};
+\node[label=right:$b_1$] (b1) at (1,0.7) {}; \node[label=right:$b_2$] (b2) at (1,1.4) {};
+\node[label=above:$1$] (1) at (0,2) {};
+\draw (0)--(a1)--(a2)--(1)--(b2)--(b1)--(0);
+\node[draw=none,fill=none] at (0,-0.9) {hexágono};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+El \defin{hexágono} $0<a_1<a_2<1$, $0<b_1<b_2<1$ (cada $a_i$ incomparable con cada $b_j$) tampoco
+es modular: contiene el pentágono $\{0,a_1,a_2,b_1,1\}$ como subretículo. Todas sus cadenas
+maximales tienen la misma longitud, y aun así $a_1\vee b_1=1$ y $a_1\wedge b_1=0$, aunque $a_1$ y
+$b_1$ están a un solo paso del $0$.
+\end{ejem}
+
+\begin{teo}[Dedekind, Birkhoff; resultado clásico]\label{pre:teo-dedekind-birkhoff}
+Un retículo es modular si y solo si no tiene ningún subretículo isomorfo a $N_5$. Un retículo es
+distributivo si y solo si no tiene ningún subretículo isomorfo a $N_5$ ni a $M_3$. En particular,
+un retículo modular es distributivo si y solo si no tiene ningún subretículo isomorfo a $M_3$.
+\end{teo}
+
+\noindent No lo demostramos aquí. La última afirmación, para los retículos que aparecen en la
+teoría, se \emph{demuestra} en el capítulo~\ref{cap:distrib} a partir de los axiomas, con un dato
+más: la altura del rombo que se construye.
+
+% ---------------------------------------------------------------------
+\section{Órdenes graduados}\label{pre:sec-graduados}
+
+\begin{defi}
+Sea $(P,\le)$ un orden parcial. Una función $r:P\to\Z$ es un \defin{rango} si es estrictamente
+monótona ($a<b\Rightarrow r(a)<r(b)$) y \emph{sin huecos}: si $a<b$ hay $c$ con $a\le c\le b$ y
+$r(c)=r(a)+1$. Un \defin{orden graduado} es un par $(P,r)$ con $r$ un rango.
+\end{defi}
+
+\noindent El rango toma valores en todo $\Z$: nada obliga a que haya un elemento de rango $0$ ni
+un rango mínimo.
+
+\begin{prop}\label{pre:prop-graduado}
+Sea $(P,r)$ un orden graduado.
+\begin{itemize}
+\item[a)] Si $a\le b$ y $r(a)=r(b)$, entonces $a=b$.
+\item[b)] $a\cov b\iff a<b\wedge r(b)=r(a)+1$.
+\item[c)] Si $a\le b$ con $r(b)-r(a)=k$, hay una cadena $a=c_0\cov c_1\cov\cdots\cov c_k=b$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) Si fuera $a<b$, sería $r(a)<r(b)$. b) Si $a\cov b$, ``sin huecos'' da $c$ con $a\le c\le b$ y
+$r(c)=r(a)+1$; $c\ne a$, así que $c=b$. Recíprocamente, si $a<c<b$ entonces $r(a)<r(c)<r(b)$,
+imposible si $r(b)=r(a)+1$. c) Inducción en $k\in\N$: si $k=0$, $a=b$ por a); si $k>0$, ``sin
+huecos'' da $c_1$ con $a\cov c_1\le b$ y $r(b)-r(c_1)=k-1$.
+\end{proof}
+
+\begin{ejem}\label{pre:ej-Zn}
+$\Z^n$ con el orden coordenada a coordenada y $r(v)=v_1+\dots+v_n$ es graduado, y $v\cov w$ si y
+solo si $w=v+e_i$ para algún vector canónico $e_i$. Por ejemplo, en $\Z^2$ el vector $(-3,1)$, de
+rango $-2$, está cubierto exactamente por $(-2,1)$ y $(-3,2)$, de rango $-1$.
+\end{ejem}
+
+\begin{prop}[Productos]\label{pre:prop-producto}
+Si $(F,r_F)$ y $(P,r)$ son órdenes graduados, el producto $F\times P$ con el \defin{orden producto}
+($(f,v)\le(f',v')\iff f\le f'\wedge v\le v'$) y $\rho(f,v)=r_F(f)+r(v)$ es graduado.
+\end{prop}
+\begin{proof}
+Si $(f,v)<(f',v')$, una de las dos coordenadas crece estrictamente y la otra no baja, así que
+$\rho$ crece. Sin huecos: si $f<f'$, se toma $f_1$ con $f\le f_1\le f'$ y $r_F(f_1)=r_F(f)+1$, y el
+elemento $(f_1,v)$; si $f=f'$, se hace lo mismo en la segunda coordenada.
+\end{proof}
+
+\noindent Los separadores del capítulo~\ref{cap:modelos} (corbata, hexágono y otros órdenes finitos
+pequeños por $\Zfin$) son productos de este tipo.
+
+% ---------------------------------------------------------------------
+\section{El grupo \texorpdfstring{$\Zfin$}{Z^(N)} y los racionales positivos}\label{pre:sec-Zfin}
+
+\begin{defi}
+Para un conjunto $I$, $\Z^{(I)}$ es el conjunto de las funciones $v:I\to\Z$ de \defin{soporte
+finito} (el soporte es $\supp(v)=\{i:v_i\ne0\}$), con la suma coordenada a coordenada, el orden
+$v\le w\iff\forall i\ (v_i\le w_i)$ y el \defin{grado} $\deg v=\sum_i v_i$, que es una suma
+finita. Escribimos $e_i$ para la función que vale $1$ en $i$ y $0$ fuera, y $v\vee w$, $v\wedge w$
+para el máximo y el mínimo coordenada a coordenada. El caso principal es $I=\N$, y ese grupo se
+escribe $\Zfin$.
+\end{defi}
+
+\begin{prop}\label{pre:prop-Zfin}
+$(\Z^{(I)},\le)$ es un retículo distributivo, $\deg$ es un rango y una valuación modular, y
+$v\cov w\iff w=v+e_i$ para algún $i$:
+\[\deg(v\vee w)+\deg(v\wedge w)=\deg v+\deg w.\]
+\end{prop}
+\begin{proof}
+$v\vee w$ y $v\wedge w$ tienen soporte finito (contenido en $\supp(v)\cup\supp(w)$) y son el supremo
+y el ínfimo coordenada a coordenada. La distributividad y la igualdad $\max(a,b)+\min(a,b)=a+b$
+valen en cada coordenada. Si $v<w$, $\deg w-\deg v=\sum(w_i-v_i)>0$; y tomando $i$ con $v_i<w_i$,
+$c=v+e_i$ cumple $v\le c\le w$ y $\deg c=\deg v+1$.
+\end{proof}
+
+Sea $p_0=2$, $p_1=3$, $p_2=5,\dots$ la sucesión de los primos y $\Q_+$ el conjunto de los
+racionales positivos. Por el teorema fundamental de la aritmética (resultado clásico), cada
+$q\in\Q_+$ se escribe de modo único como
+\[
+q=\prod_i p_i^{v_i},\qquad v\in\Zfin,
+\]
+donde los exponentes negativos corresponden a los primos del denominador. Esta biyección
+$\Q_+\to\Zfin$ convierte el producto en suma y el orden de $\Zfin$ en la \defin{divisibilidad
+racional}: $q\le q'$ si y solo si $q'/q$ es un entero. El supremo es el \defin{mínimo común múltiplo}
+$\mathrm{mcm}(q,q')$ y el ínfimo el \defin{máximo común divisor} $\mathrm{mcd}(q,q')$, calculados
+tomando el máximo y el mínimo de los exponentes. El grado de $q=a/b$ irreducible es
+$\Omega(a)-\Omega(b)$, donde $\Omega(n)$ es la cantidad de factores primos de $n$ contados con
+multiplicidad.
+
+\begin{negativos}
+$\deg(12)=3$, $\deg(1)=0$, $\deg(1/2)=-1$, $\deg(5/49)=1-2=-1$, $\deg(1/6)=-2$ y
+$\deg(1/30)=-3$; cada entero $k$ es el grado de $2^k$. Para $1/6=2^{-1}3^{-1}$ y
+$1/10=2^{-1}5^{-1}$, ambos de grado $-2$:
+\begin{align*}
+\mathrm{mcm}(1/6,1/10)&=2^{-1}=1/2 &&(\text{grado } {-1}),\\
+\mathrm{mcd}(1/6,1/10)&=2^{-1}3^{-1}5^{-1}=1/30 &&(\text{grado } {-3}),
+\end{align*}
+y la valuación da $-1+(-3)=-2+(-2)$. Además $1/30\le1/6$, porque $(1/6)/(1/30)=5$ es entero, y
+$1/6\cov 1/2$, porque el cociente es el primo $3$.
+\end{negativos}
+
+\noindent Multiplicar por un racional fijo $s$ es un automorfismo del orden que suma $\deg s$ a
+todos los grados: por eso todo ejemplo en $\Q_+$ se traslada a cualquier nivel.
+
+% ---------------------------------------------------------------------
+\section{Dominios de factorización única}\label{pre:sec-DFU}
+
+\begin{defi}
+Un \defin{dominio} es un anillo conmutativo con $1\ne0$ y sin divisores de cero. En un dominio $R$,
+una \defin{unidad} es un elemento con inverso multiplicativo; $a$ y $b$ son \defin{asociados} si
+$b=\varepsilon a$ con $\varepsilon$ unidad (es una equivalencia); un \defin{irreducible} es un
+elemento no nulo, no unidad, que no es producto de dos no unidades. $R$ es un \defin{dominio de
+factorización única} (DFU) si todo elemento no nulo y no unidad es producto de irreducibles, de
+forma única salvo el orden y salvo asociados.
+\end{defi}
+
+\begin{ejem}
+En $\Z$ las unidades son $\pm1$, los irreducibles son $\pm p$ con $p$ primo, y $-6=(-2)\cdot3$
+es una factorización. Si $\K$ es un cuerpo, el anillo de polinomios $\K[x]$ es un DFU cuyas
+unidades son las constantes no nulas.
+\end{ejem}
+
+El \defin{cuerpo de fracciones} $F$ de un dominio $R$ es el cociente de $R\times(R\setminus\{0\})$
+por $(a,b)\sim(c,d)\iff ad=bc$ (otro cociente), con las operaciones usuales de fracciones; la clase
+de $(a,b)$ se escribe $a/b$. Para $R=\Z$ se obtiene $\Q$. Si $R$ es un DFU y se fija un irreducible
+$\pi_j$ en cada clase de asociados, todo $q\in F^\times=F\setminus\{0\}$ se escribe de modo único
+como
+\[
+q=\varepsilon\prod_j\pi_j^{v_j},\qquad \varepsilon \text{ unidad},\ v \text{ de soporte finito
+con valores en }\Z.
+\]
+La relación ``$q'/q\in R$'' es un preorden en $F^\times$; su núcleo es la relación de ser
+asociados (en $F^\times$, $q'=\varepsilon q$), y el cociente es isomorfo a $\Z^{(J)}$ con el orden
+coordenada a coordenada, donde $J$ indexa las clases de irreducibles
+(Proposición~\ref{pre:prop-cociente-preorden}).
+
+\begin{negativos}
+En $\Q^\times$, $-1/6=(-1)\cdot2^{-1}3^{-1}$ tiene exponentes de suma $-2$. Los racionales
+$1/30$ y $-1/30$ son distintos y asociados: tienen exactamente los mismos ``divisores'' en el
+preorden, y el cociente los identifica. Este fenómeno, objetos distintos que el orden no
+distingue, es el que la teoría llama congruencia (Modelo~\ref{mod:DFU}).
+\end{negativos}
+
+% ---------------------------------------------------------------------
+\section{El monoide libre conmutativo \texorpdfstring{$\N[X]$}{N[X]}}\label{pre:sec-NX}
+
+\begin{defi}
+Para un conjunto $X$, el \defin{monoide libre conmutativo} $\N[X]$ es el conjunto de las sumas
+formales finitas $\alpha=\sum_{x\in X}\alpha(x)\,x$ con coeficientes $\alpha(x)\in\N$, casi todos
+nulos; es decir, las funciones $X\to\N$ de soporte finito, con la suma coordenada a coordenada y
+neutro $0$.
+\end{defi}
+
+Si $X=X_+\sqcup X_-$, el \defin{vector con signo} de $\alpha$ es $\mathrm{vec}(\alpha)\in\Z^{(X)}$,
+que vale $\alpha(x)$ en $X_+$ y $-\alpha(x)$ en $X_-$. La función $\mathrm{vec}$ es inyectiva y su
+imagen es el conjunto de los $v\in\Z^{(X)}$ con $v\ge0$ en $X_+$ y $v\le0$ en $X_-$, un
+\emph{ortante} de $\Z^{(X)}$. Así $\N[X]$ hereda el orden y el grado de $\Z^{(X)}$.
+
+\begin{negativos}
+Con $x_1,x_2\in X_-$ distintos y $y\in X_+$, el elemento $\alpha=2x_1+x_2+y$ tiene
+$\mathrm{vec}(\alpha)=-2e_{x_1}-e_{x_2}+e_y$, de grado $-2$. El elemento $n\,x_1$ tiene grado
+$-n$, para cada $n\in\N$.
+\end{negativos}
+
+\noindent El conglomerado monoidal y la familia de ortantes (Modelos~\ref{mod:monoidal}
+y~\ref{mod:ortantes}) se construyen así.
+
+% ---------------------------------------------------------------------
+\section{Espacios vectoriales y dimensión relativa}\label{pre:sec-vect}
+
+Sea $\K$ un cuerpo. Usamos las nociones usuales de \defin{espacio vectorial} $V$ sobre $\K$,
+\defin{subespacio}, subespacio generado $\gen{S}$, independencia lineal, \defin{base} y
+\defin{dimensión}. Para subespacios $U,W$, la \defin{suma} $U+W=\gen{U\cup W}$ es su supremo en el
+orden de inclusión y la intersección $U\cap W$ su ínfimo; los subespacios de $V$ forman un retículo.
+Si $W\subseteq U$, el \defin{cociente} $U/W$ es el cociente de $U$ por la equivalencia
+$x\sim y\iff x-y\in W$, que es un espacio vectorial; si $U$ tiene dimensión finita,
+$\dim(U/W)=\dim U-\dim W$. Un \defin{hiperplano} es el núcleo $\{v:\varphi(v)=0\}$ de una forma
+lineal $\varphi:V\to\K$ no nula.
+
+\begin{teo}[Fórmula de Grassmann; clásico]\label{pre:teo-grassmann}
+Si $U,W$ son subespacios de dimensión finita,
+$\dim(U+W)+\dim(U\cap W)=\dim U+\dim W$.
+\end{teo}
+\begin{proof}[Idea]
+Una base de $U\cap W$ se completa a una base de $U$ y a una de $W$; la unión de las tres partes es
+una base de $U+W$.
+\end{proof}
+
+\begin{ejem}[Subespacios: modular, no distributivo]\label{pre:ej-subespacios}
+El retículo de subespacios es modular: si $U\subseteq X$, todo $x\in(U+W)\cap X$ se escribe
+$x=u+w$ con $w=x-u\in X\cap W$, de donde $x\in U+(W\cap X)$. No es distributivo si $\dim V\ge2$:
+en $\R^2$, tres rectas distintas $L_1,L_2,L_3$ por el origen forman, con $\{0\}$ y $\R^2$, un
+rombo $M_3$, y $L_1\cap(L_2+L_3)=L_1\ne\{0\}=(L_1\cap L_2)+(L_1\cap L_3)$.
+\end{ejem}
+
+\noindent\textbf{Subespacios afines.} Un \defin{subespacio afín} de $\R^n$ es un conjunto
+$p+L=\{p+v:v\in L\}$ con $L$ un subespacio vectorial, su \defin{dirección}; su dimensión es
+$\dim L$. La intersección de dos subespacios afines es vacía o es un subespacio afín cuya dirección
+es la intersección de las direcciones. El menor subespacio afín que contiene a dos dados es su
+\emph{supremo}. Estas nociones solo se usan como guía intuitiva (capítulo~\ref{cap:intuicion}).
+
+\medskip
+\noindent\textbf{Dimensión relativa.} Sea $\K^{(\Z)}$ el espacio de las funciones $\Z\to\K$ de
+soporte finito, con base $(e_i)_{i\in\Z}$, y sea $S_n=\gen{e_i:i<n}$ la \defin{cola} de índice
+$n\in\Z$. Las colas forman una cadena: $S_n\subseteq S_{n+1}$. Un subespacio $W$ es
+\defin{conmensurable} si $S_a\subseteq W\subseteq S_b$ para algunos enteros $a\le b$. Su
+\defin{dimensión relativa} es
+\[\delta(W)=a+\dim(W/S_a),\]
+que no depende de $a$: si $S_{a'}\subseteq S_a\subseteq W$, entonces
+$\dim(W/S_{a'})=\dim(W/S_a)+(a-a')$.
+
+\begin{prop}[Grassmann relativa]\label{pre:prop-grassmann-rel}
+Si $U,W$ son conmensurables, también lo son $U+W$ y $U\cap W$, y
+\[\delta(U+W)+\delta(U\cap W)=\delta(U)+\delta(W).\]
+\end{prop}
+\begin{proof}
+Si $S_a\subseteq U\cap W$ y $U+W\subseteq S_b$ (se toma el menor de los $a$ y el mayor de los $b$),
+$U/S_a$ y $W/S_a$ son subespacios de dimensión finita de $S_b/S_a$, con suma $(U+W)/S_a$ e
+intersección $(U\cap W)/S_a$. Se aplica el Teorema~\ref{pre:teo-grassmann} y se suma $2a$ a ambos
+lados.
+\end{proof}
+
+\begin{negativos}
+$\delta(S_n)=n$ para todo $n\in\Z$; por ejemplo $\delta(S_{-3})=-3$ y
+$\delta(S_{-3}+\gen{e_5})=-2$. Con $n=-5$, los subespacios $X=S_{-5}+\gen{e_{-5}}$,
+$Y=S_{-5}+\gen{e_{-4}}$ y $Z=S_{-5}+\gen{e_{-5}+e_{-4}}$ tienen nivel $-4$; dos cualesquiera se
+cortan en $S_{-5}$ (nivel $-5$) y suman $S_{-3}$ (nivel $-3$). Con $S_{-5}$ y $S_{-3}$ forman un
+rombo $M_3$ entero en niveles negativos, y Grassmann da $-3+(-5)=-4+(-4)$.
+\end{negativos}
+
+Si $S_a\subseteq S_b$ con $b-a=n$, los subespacios conmensurables entre $S_a$ y $S_b$ corresponden,
+por $W\mapsto W/S_a$, a los subespacios de $S_b/S_a\cong\K^n$, con $\delta=a+\dim$. Es decir: la
+geometría lineal de $\K^n$ (o la proyectiva de dimensión $n-1$) aparece en todas las alturas de
+$\Z$. El Modelo~\ref{mod:Lin} es este conjunto de subespacios, y los Modelos~\ref{mod:afin}
+y~\ref{mod:DosH} se obtienen quitando los subespacios contenidos en uno o dos hiperplanos.
+
+% ---------------------------------------------------------------------
+\section{Cardinalidad}\label{pre:sec-cardinal}
+
+\begin{defi}
+Dos conjuntos $X,Y$ son \defin{equipotentes}, $|X|=|Y|$, si hay una biyección $X\to Y$; se escribe
+$|X|\le|Y|$ si hay una inyección $X\to Y$. $X$ es \defin{finito} si es equipotente a
+$\{0,\dots,n-1\}$ para algún $n\in\N$, \defin{infinito} si no es finito, y \defin{numerable} si es
+equipotente a $\N$; su cardinal se escribe $\aleph_0$. La desigualdad $|X|\ge\aleph_0$ significa
+que hay una inyección $\N\to X$.
+\end{defi}
+
+\begin{teo}[Cantor--Schröder--Bernstein; clásico]
+Si $|X|\le|Y|$ y $|Y|\le|X|$, entonces $|X|=|Y|$. No usa el axioma de elección.
+\end{teo}
+
+\begin{ejem}
+$\Z$ es numerable: $n\mapsto 2n$ para $n\ge0$ y $n\mapsto-2n-1$ para $n<0$ es una biyección
+$\Z\to\N$ (envía $0,-1,1,-2,2,\dots$ a $0,1,2,3,4,\dots$). $\Q$ es numerable (clásico), y por lo
+tanto también $\Q_+$ y $\Zfin$, que está en biyección con $\Q_+$.
+\end{ejem}
+
+En el capítulo~\ref{cap:cardinal} se cuentan los objetos \emph{módulo congruencia}: el cardinal de
+un conjunto de objetos se mide por su imagen en el cociente, y se prueba que cada nivel tiene al
+menos $\aleph_0$ clases. Para eso basta construir una inyección de $\N$ en el conjunto de las
+clases.
+
+% ---------------------------------------------------------------------
+\section{El axioma de elección en este texto}\label{pre:sec-AC}
+
+El axioma de elección (AC) afirma que toda familia de conjuntos no vacíos tiene una
+\defin{función de elección}, que elige un elemento de cada conjunto de la familia.
+
+\begin{eleccion}
+\begin{itemize}
+\item \emph{No se usa} para obtener máximos y mínimos de conjuntos de enteros
+(Lema~\ref{pre:lema-buen-orden}), ni para pasar funciones al cociente
+(Lema~\ref{pre:lema-paso-cociente}), ni para construir cadenas finitas (un número finito de
+elecciones se justifica por inducción en ZF), ni para construir los modelos.
+\item \emph{Se usaría} para definir las operaciones $\Up$ y $\Dn$ como funciones de pares de
+\emph{objetos} en objetos: habría que elegir un representante en cada clase de congruencia, a la
+vez para todos los pares. Se evita definiendo esas operaciones entre clases, en el cociente
+(capítulo~\ref{cap:flechas}). Cuando se escribe ``sea $E=A\Up B$'', se elige un solo elemento de una
+clase no vacía, lo que es lícito en ZF.
+\item \emph{Se usa en forma débil} en el capítulo~\ref{cap:cardinal}: las pruebas de que un conjunto
+de clases tiene al menos $\aleph_0$ elementos construyen una sucesión eligiendo un objeto en cada
+paso, lo que usa el axioma de elección numerable o el de elecciones dependientes. También la
+desigualdad entre el cardinal de un cociente y el del conjunto ($|X/{\sim}|\le|X|$) requiere en
+general elegir un representante por clase. En ZF sin elección, ``infinito'' y ``$\ge\aleph_0$''
+pueden no coincidir; con AC coinciden.
+\item La verificación en Lean usa lógica clásica de modo global (los teoremas dependen del axioma
+\texttt{Classical.choice}); eso es una característica de la formalización, no de las
+demostraciones del texto.
+\end{itemize}
+\end{eleccion}
+
+\begin{resumen}
+\begin{itemize}
+\item Un preorden pasa al cociente por su núcleo y da un orden parcial; las funciones constantes en
+las clases pasan al cociente sin elegir representantes.
+\item Supremo, ínfimo, cadenas, intervalos y cubrimientos son nociones de orden; todo conjunto no
+vacío de enteros acotado superiormente tiene máximo, sin suponer signo.
+\item Retículos modulares y distributivos; $M_3$ (rombo) y $N_5$ (pentágono) son los obstáculos
+clásicos (Dedekind, Birkhoff).
+\item Los órdenes graduados tienen rango en $\Z$; $\Zfin\cong\Q_+$, los cuerpos de fracciones de los
+DFU, $\N[X]$ y los subespacios conmensurables de $\K^{(\Z)}$ son los ejemplos base, con elementos de
+todo nivel entero.
+\item El axioma de elección casi no se usa; se indica dónde interviene.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Pruebe que el núcleo de un preorden es la mayor equivalencia contenida en él.\end{ejer}
+\begin{ejer} En la corbata (Contraejemplo~\ref{pre:contra-corbata}), ¿tiene $\{c,d\}$ ínfimo? ¿Y
+$\{a,c\}$? ¿Es la corbata un retículo?\end{ejer}
+\begin{ejer}\label{pre:ejer-dist-mod} Pruebe que todo retículo distributivo es modular. (Si
+$a\le c$, desarrolle $(a\vee b)\wedge c$ con la ley distributiva dual.)\end{ejer}
+\begin{ejer} En $\Zfin$, sean $v=2e_0-e_3$ y $w=e_0+e_1+e_3$. Calcule $v\vee w$, $v\wedge w$ y
+verifique la fórmula de grados. Tradúzcalo a $\Q_+$ y repita la cuenta para $3/20$ y $4/45$, de
+grados $-2$ y $-1$.\end{ejer}
+\begin{ejer} En $\K^{(\Z)}$, calcule $\delta(S_{-4}+\gen{e_3})$ y
+$\delta\big(S_{-2}\cap(S_{-6}+\gen{e_{-6}+e_5,\,e_{-3}})\big)$, y verifique la fórmula de Grassmann
+relativa para el par $S_{-2}$ y $S_{-6}+\gen{e_{-6}+e_5,\,e_{-3}}$.\end{ejer}
+
+% =====================================================================
+\chapter{La idea geométrica}\label{cap:intuicion}
+% =====================================================================
+
+Este capítulo no contiene definiciones formales ni demostraciones. Su objetivo es que el lector
+llegue a los axiomas sabiendo qué quieren capturar. Todo lo que se afirma aquí de $\R^n$ es
+geometría elemental; lo que se anuncia de la teoría se demuestra en los capítulos que se indican.
+
+% ---------------------------------------------------------------------
+\section{Niveles e incidencia en el espacio}
+
+En la geometría del espacio hay puntos, rectas y planos, y una relación de incidencia ``yace en''.
+Hilbert (1899) organiza sus propiedades en el \emph{grupo I} de axiomas, que en su forma usual
+dicen:
+\begin{itemize}
+\item[I1.] Por dos puntos distintos pasa una recta.
+\item[I2.] Por dos puntos distintos pasa a lo sumo una recta.
+\item[I3.] Toda recta tiene al menos dos puntos, y hay tres puntos no alineados.
+\item[I4.] Por tres puntos no alineados pasa un plano; todo plano tiene un punto.
+\item[I5.] Por tres puntos no alineados pasa a lo sumo un plano.
+\item[I6.] Si dos puntos de una recta yacen en un plano, toda la recta yace en él.
+\item[I7.] Si dos planos tienen un punto común, tienen otro punto común.
+\item[I8.] Hay cuatro puntos no coplanares.
+\end{itemize}
+La numeración varía entre ediciones; en el capítulo~\ref{cap:hilbert} se usa una propia (GI1 a
+GI8), y los ocho enunciados se obtienen como teoremas, sin agregar axiomas.
+
+Podemos pensar en cada clase de objetos como un \emph{nivel}: puntos en el nivel $0$, rectas en el
+$1$, planos en el $2$, el espacio en el $3$. La dimensión es el nivel. La incidencia entre niveles
+consecutivos (punto en recta, recta en plano) es la relación básica de la teoría, que se llama $t$.
+La incidencia general (punto en plano, punto en espacio) se obtiene encadenando pasos de $t$ y se
+llama $u$: $A\,u\,B$ se lee ``$A$ está debajo de $B$''.
+
+Un objeto queda determinado, en la geometría clásica, por los objetos del nivel anterior que
+contiene: una recta por sus puntos. En la teoría esto no se supone. Dos objetos del mismo nivel con
+los mismos predecesores inmediatos se llaman \emph{congruentes}, y pueden ser distintos: en el
+preorden de divisibilidad de $\Q^\times$, $1/30$ y $-1/30$ tienen los mismos divisores
+(sección~\ref{pre:sec-DFU}). La teoría trabaja entonces en el cociente por la congruencia, donde $u$
+es un orden parcial.
+
+% ---------------------------------------------------------------------
+\section{Supremo, ínfimo y la fórmula de Grassmann}
+
+Dos subespacios afines $U,W$ de $\R^n$ tienen un \emph{supremo} $U\vee W$: el menor subespacio afín
+que los contiene. Si se cortan, la intersección $U\cap W$ es su \emph{ínfimo}, y vale la fórmula de
+Grassmann afín
+\[\dim(U\vee W)=\dim U+\dim W-\dim(U\cap W).\]
+Por ejemplo, dos rectas que se cortan en un punto generan un plano: $1+1-0=2$; dos planos de $\R^3$
+que se cortan en una recta generan el espacio: $2+2-1=3$.
+
+\begin{intuicion}
+En la teoría, $M(A,B)$ será el nivel del menor objeto que está encima de $A$ y de $B$ (el
+supremo, $A\Up B$), y $m(A,B)$ el nivel del mayor objeto que está debajo de ambos (el ínfimo,
+$A\Dn B$), cuando hay alguno debajo. El axioma de incidencia Ax2 pide que las cotas superiores
+comunes sean exactamente los objetos que están encima de uno solo, que es el supremo. La fórmula de
+Grassmann será el \emph{axioma modular} Ax4: $M=\delta A+\delta B-m$ cuando $m$ existe.
+\end{intuicion}
+
+% ---------------------------------------------------------------------
+\section{Cuando la intersección es vacía}
+
+¿Qué pasa si $U\cap W=\emptyset$? Una tentación es poner el vacío en el nivel $-1$, es decir,
+decir que $\emptyset$ tiene dimensión $-1$. Veamos tres casos en $\R^3$:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\toprule
+Par & $\dim(U\vee W)$ & con $\dim\emptyset=-1$ & ¿coincide? \\ \midrule
+dos puntos distintos & $1$ & $0+0+1=1$ & sí \\
+dos rectas que se cruzan sin cortarse & $3$ & $1+1+1=3$ & sí \\
+dos rectas paralelas distintas & $2$ & $1+1+1=3$ & \textbf{no} \\
+\bottomrule
+\end{tabular}
+\end{center}
+La convención $\dim\emptyset=-1$ funciona para pares ``en posición general'' y falla para las
+paralelas. La razón es conocida: en el plano proyectivo dos paralelas \emph{sí} se cortan, en un
+punto del infinito. Si se usa la dimensión de la \emph{intersección proyectiva}, que llamaremos
+$\mu$, la fórmula vuelve a valer:
+\[\dim(U\vee W)=\dim U+\dim W-\mu(U,W).\]
+Para dos paralelas $\mu=0$ (un punto del infinito); para dos rectas que se cruzan, $\mu=-1$ (ni
+siquiera en el infinito se cortan); para dos puntos distintos, $\mu=-1$.
+
+\noindent En la geometría proyectiva (los subespacios vectoriales de $\R^{n+1}$, con dimensión
+proyectiva igual a la dimensión menos uno) el vacío \emph{es} un objeto, el subespacio $\{0\}$, en
+el nivel $-1$, y está debajo de todo. Ahí todo par tiene ínfimo y la fórmula de Grassmann vale
+siempre. En la geometría afín el vacío no es un objeto, hay pares sin nada en común debajo, y la
+fórmula necesita una corrección. La teoría admite los dos casos.
+
+% ---------------------------------------------------------------------
+\section{La dirección común}
+
+La intersección proyectiva de dos subespacios afines disjuntos está formada por sus puntos del
+infinito comunes, es decir, por sus \emph{direcciones comunes}. Si $\vec U$ y $\vec W$ son las
+direcciones (subespacios vectoriales), sea
+\[d(U,W)=\dim(\vec U\cap\vec W).\]
+Si $U$ y $W$ se cortan, $U\cap W$ es un subespacio afín de dirección $\vec U\cap\vec W$, así que
+$d=\dim(U\cap W)$. Si son disjuntos, sus direcciones comunes forman en el infinito un espacio
+proyectivo de dimensión $d-1$. En los dos casos
+\[\mu=d-\varepsilon,\qquad \varepsilon=\begin{cases}0&\text{si se cortan,}\\1&\text{si no.}\end{cases}\]
+\begin{center}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{lccccc}
+\toprule
+Par (en $\R^3$ o $\R^4$) & $\dim U,\dim W$ & $d$ & $\varepsilon$ & $\mu$ & $\dim(U\vee W)$ \\ \midrule
+dos rectas que se cortan & $1,1$ & $0$ & $0$ & $0$ & $2$ \\
+dos puntos distintos & $0,0$ & $0$ & $1$ & $-1$ & $1$ \\
+dos rectas que se cruzan sin cortarse & $1,1$ & $0$ & $1$ & $-1$ & $3$ \\
+dos rectas paralelas distintas & $1,1$ & $1$ & $1$ & $0$ & $2$ \\
+recta paralela a un plano, fuera de él & $1,2$ & $1$ & $1$ & $0$ & $3$ \\
+dos planos disjuntos de $\R^4$, una dirección común & $2,2$ & $1$ & $1$ & $0$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+En todas las filas $\dim(U\vee W)=\dim U+\dim W-d+\varepsilon$. La última fila muestra que dos
+objetos sin nada en común pueden generar un objeto \emph{dos} niveles más arriba que ellos.
+
+\begin{intuicion}
+En la teoría no hay vectores: la dirección común se detecta con pares de objetos debajo de $U$ y
+de $W$. Si $L=\vec U\cap\vec W$, los subespacios $p+L\subseteq U$ y $q+L\subseteq W$ tienen el
+mismo nivel, no se cortan (o son iguales) y juntos generan un objeto de un solo nivel más: son
+\emph{no secantes}. El número $d(U,W)$ es el mayor nivel de un par así. Por ejemplo, para dos rectas
+que se cruzan sin cortarse, el par de no secantes de nivel más alto es un par de puntos, uno en cada
+recta: dos puntos distintos no tienen nada debajo en común y generan una recta. Por eso $d=0$.
+
+El \emph{axioma de dirección} Ax5 pide solo que dos objetos sin nada en común debajo tengan algún
+par de objetos no secantes debajo. El valor de $d$ y la \emph{fórmula unificada}
+$M=\delta A+\delta B-\mu$, con $\mu=d-\varepsilon$, son teoremas (capítulo~\ref{cap:direccion}).
+\end{intuicion}
+
+% ---------------------------------------------------------------------
+\section{No secantes y paralelas}\label{int:sec-ns}
+
+En el plano euclídeo, dos rectas distintas que no se cortan son paralelas, y el paralelismo es
+transitivo. El texto separa estas dos ideas, porque en general no coinciden.
+\begin{itemize}
+\item \emph{No secantes} ($C\ns D$): $C$ y $D$ tienen el mismo nivel y, o bien son congruentes, o
+bien no tienen nada en común debajo y juntos generan un objeto de un solo nivel más. Es lo que se
+ve en los dos objetos: no se cortan y están en un mismo objeto del nivel siguiente.
+\item \emph{Paralelas} ($C\pll D$): $C$ y $D$ tienen el mismo nivel y la misma dirección común con
+\emph{cualquier} objeto: $d(C,X)=d(D,X)$ para todo $X$. Es una propiedad de la dirección, no de
+la posición relativa de los dos objetos.
+\end{itemize}
+
+\begin{intuicion}
+\emph{En el plano afín coinciden.} El plano afín es el plano proyectivo sin una recta $h$, la recta
+del infinito. Dos rectas distintas no se cortan en el plano afín exactamente cuando se cortan en
+$h$, y entonces tienen el mismo punto del infinito, es decir, la misma dirección. Si $\ell_1$ y
+$\ell_2$ se cortan en un punto $P\in h$, y $\ell_2$ y $\ell_3$ se cortan en un punto de $h$, ese
+punto es $P$, porque $\ell_2$ corta a $h$ una sola vez; entonces $\ell_1$ y $\ell_3$ pasan por $P$:
+la relación es transitiva.
+
+\medskip
+\emph{Sin dos rectas dejan de coincidir.} Quite ahora al plano proyectivo dos rectas $h_0$ y $h_1$.
+Dos rectas que se cortan en un punto de $h_0$, o en uno de $h_1$, ya no se cortan en lo que queda.
+En la figura, $\ell_1$ y $\ell_2$ se cortan en $P_0\in h_0$, y $\ell_2$ y $\ell_3$ en $P_1\in h_1$:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[dashed,gray] (4,-1)--(4,4) node[above] {$h_0$};
+\draw[dashed,gray] (-1,3)--(5.2,3) node[right] {$h_1$};
+\draw[thick] ($(4,1)!-0.4!(1,3)$)--($(4,1)!1.6!(1,3)$) node[left] {$\ell_2$};
+\draw[thick] ($(4,1)!-0.5!(2,0)$)--($(4,1)!1.6!(2,0)$) node[left] {$\ell_1$};
+\draw[thick] ($(1,3)!-0.3!(2,0)$)--($(1,3)!1.25!(2,0)$) node[below] {$\ell_3$};
+\draw[fill=white] (4,1) circle (2.5pt) node[right=3pt] {$P_0$};
+\draw[fill=white] (1,3) circle (2.5pt) node[above right] {$P_1$};
+\fill (2,0) circle (2.5pt) node[below right] {$R$};
+\end{tikzpicture}
+\end{center}
+Entonces $\ell_1\ns\ell_2$ y $\ell_2\ns\ell_3$ (no se cortan y generan el plano), pero $\ell_1$ y
+$\ell_3$ se cortan en $R$, así que no son no secantes: la relación $\ns$ no es transitiva, como en
+una geometría hiperbólica. Además $\ell_1$ y $\ell_2$ no tienen la misma dirección: frente a
+$X=\ell_3$, la dirección común de $\ell_2$ y $\ell_3$ está en el nivel de las rectas (son no
+secantes), mientras que la de $\ell_1$ y $\ell_3$, que se cortan en $R$, está en el nivel de los
+puntos. Son no secantes sin ser paralelas.
+\end{intuicion}
+
+\noindent En el texto, ``no secantes'' (Definición~\ref{def:ns}) se usa para definir la dirección
+común y enunciar el Ax5; ``paralelas'' (Definición~\ref{def:paralelas}) se define después a partir
+de la dirección común, sin axiomas nuevos. El paralelismo resulta transitivo por su propia
+definición; ser paralelas implica ser no secantes, pero no al revés, y la geometría de la figura,
+hecha precisa en el Modelo~\ref{mod:DosH}, muestra la diferencia en todo nivel. De la transitividad
+sale la \emph{unicidad} del postulado de Playfair (por un punto exterior a una recta pasa a lo sumo
+una paralela), que es un teorema; la \emph{existencia} no la decide el sistema
+(capítulo~\ref{cap:paralelismo}).
+
+% ---------------------------------------------------------------------
+\section{Por qué niveles negativos}
+
+En la geometría clásica los niveles van de $-1$ (el vacío) o $0$ (los puntos) hasta $n$ (el
+espacio). La teoría quiere una jerarquía sin fondo ni techo: todo objeto está contenido en objetos
+de un nivel más y contiene objetos de un nivel menos. Esto no se pide como axioma; es un teorema
+(Corolario~\ref{coro:D1D2}). Hay dos razones para quererlo.
+
+\begin{enumerate}
+\item \emph{Homogeneidad.} Ningún nivel es privilegiado. Un ``punto'' no es un objeto de nivel $0$,
+sino un objeto un nivel por encima de otro objeto que hace de \emph{fondo}, como el vacío hace de
+fondo en la geometría proyectiva. Si el fondo es de nivel $-1$ se recupera la geometría usual; si es
+de nivel $-5$, los puntos están en el nivel $-4$, las rectas en el $-3$, y así sucesivamente.
+\item \emph{Construcción.} El axioma Ax3 pedirá que, si $A$ está debajo de $B$, haya objetos de
+\emph{cualquier} nivel menor que el de $B$ que, junto con $A$, generen $B$ (y la forma dual hacia
+arriba). En $\R^3$ esto es falso: un punto y otro punto no generan un plano. Es cierto cuando debajo
+de cada objeto hay infinitos niveles con objetos ``inclinados'' que usan direcciones nuevas.
+\end{enumerate}
+
+\begin{negativos}
+\emph{Construcción en $\Q_+$.} En el orden de divisibilidad de $\Q_+$ (sección~\ref{pre:sec-Zfin}),
+sean $A=1$ (nivel $0$) y $B=6$ (nivel $2$). El objeto $C=6/385=2\cdot3/(5\cdot7\cdot11)$ tiene nivel
+$2-3=-1$, menor que el de $A$, y sin embargo $\mathrm{mcm}(1,6/385)=6=B$: $C$ baja por primos
+nuevos ($5$, $7$, $11$) y sube por los de $B$. Con $6/(5\cdot7\cdot11\cdot13\cdot17\cdot19)$, de
+nivel $-4$, pasa lo mismo.
+
+\emph{Construcción en $\K^{(\Z)}$.} Sean $A=S_0$ (nivel $0$) y $B=S_2$ (nivel $2$). El subespacio
+$C=S_{-7}+\gen{e_{-7}+e_0,\ e_{-6}+e_1}$ tiene nivel $-7+2=-5$, y $S_0+C=S_2$, porque $S_0$
+contiene a $e_{-7}$ y $e_{-6}$. Grassmann relativa lo confirma: $S_0\cap C=S_{-7}$ y
+$2+(-7)=0+(-5)$.
+\end{negativos}
+
+\begin{negativos}
+\emph{Un fondo de nivel $-3$ en $\Q_+$.} Sea $o=1/30$. Los objetos un nivel por encima de $o$ son
+los $p/30$ con $p$ primo: $1/15$, $1/10$, $1/6$, $7/30$, $11/30$, \dots{} (nivel $-2$). Son los
+``puntos'' sobre este fondo. Las ``rectas'' sobre $o$ tienen nivel $-1$; por ejemplo $1/5=6/30$
+contiene los puntos $1/15$ y $1/10$, que la generan: $\mathrm{mcm}(1/15,1/10)=1/5$ y
+$\mathrm{mcd}(1/15,1/10)=1/30=o$, y Grassmann da $-1=-2-2-(-3)$.
+
+\emph{Un espacio proyectivo en los niveles $-5$ a $-1$.} En $\K^{(\Z)}$ con $\K=\R$, los subespacios
+entre $S_{-5}$ y $S_{-1}$ corresponden a los de $S_{-1}/S_{-5}\cong\R^4$: los puntos sobre $S_{-5}$
+son las rectas vectoriales (nivel $-4$), las rectas los planos vectoriales (nivel $-3$) y los planos
+los hiperplanos (nivel $-2$). Es el espacio proyectivo real de dimensión $3$, entero en niveles
+negativos.
+\end{negativos}
+
+Este cambio de punto de vista, la geometría \emph{relativa a un fondo}, es la clave del
+capítulo~\ref{cap:hilbert}: los ocho enunciados del grupo I se cumplen sobre fondos de cualquier
+nivel entero, en espacios de cualquier dimensión. Sobre un fondo común todos los objetos tienen algo
+debajo en común (el fondo), y dos rectas de un plano siempre se cortan: la geometría sobre un fondo
+es proyectiva. Los pares sin nada en común debajo aparecen solo entre objetos que no tienen un fondo
+común.
+
+% ---------------------------------------------------------------------
+\section{Dos guías: proyectiva y afín}
+
+Tendremos dos tipos de modelos que cumplen todos los axiomas:
+\begin{itemize}
+\item \emph{Todo par tiene ínfimo}: todo par de objetos tiene una cota inferior común (siempre ``se
+cortan''). Es la versión proyectiva: los subespacios conmensurables de $\K^{(\Z)}$, el orden de
+divisibilidad de $\Q_+$ y sus variantes. En ellos $m$ existe siempre, $\mu=m$, la fórmula unificada
+es la de Grassmann y no hay paralelas distintas.
+\item \emph{Hay pares sin ínfimo}: hay objetos sin cota inferior común. Es la versión afín: se
+quitan los subespacios contenidos en un hiperplano fijo, que hace de hiperplano del infinito, o en
+dos, o se restringe $\Q_+$ de modo que algunos objetos no tengan divisores comunes. Aquí aparecen los
+pares no secantes distintos.
+\end{itemize}
+Ambos tipos son modelos de los mismos axiomas, que se definen con precisión en el
+capítulo~\ref{cap:modelos}. La teoría no decide si hay pares sin ínfimo o no: el axioma Ax5 solo
+regula cómo se comportan cuando los hay.
+
+% ---------------------------------------------------------------------
+\section{El orden de las ideas}
+
+El texto construye la teoría en este orden.
+\begin{enumerate}
+\item \emph{Preestructura} (capítulo~\ref{cap:preestructura}): un conjunto de objetos $\C$, un nivel
+$\delta:\C\to\Z$ y una relación $t$, sin ninguna condición. La única condición de existencia es el
+\emph{Axioma D}: hay dos objetos de nivel distinto. Sin él solo queda el caso de un único nivel,
+sin puntos, rectas ni planos sobre ningún fondo.
+\item \emph{Cinco axiomas} sobre el orden que define $t$: Ax1 (coherencia de $t$ con la
+congruencia), Ax2 (incidencia: existe la menor cota superior común), Ax3 (construcción, en dos
+partes a y b), Ax4 (modular: la fórmula de Grassmann cuando hay ínfimo) y Ax5 (dirección: los pares
+sin ínfimo tienen debajo un par de objetos no secantes).
+\item \emph{Lo que no son axiomas.} Las condiciones clásicas D0, D1 y D2 de una Estructura de
+Conglomerado no se piden. D0 (que $t$ solo una niveles consecutivos) es una forma normal: quitar a
+$t$ los pares superfluos no cambia nada. D1 (todo objeto tiene, en cada nivel contiguo, un objeto
+incidente con él), D2 (y también uno no incidente) y la existencia de objetos en todo nivel de $\Z$
+son teoremas.
+\item \emph{Geometría con definiciones y teoremas}: el grupo I de Hilbert sobre un fondo y el
+paralelismo por la dirección común se obtienen sin axiomas nuevos. La distributividad tampoco es un
+axioma (hay modelos con rombos): se estudia con definiciones y teoremas. El orden de la recta (una separación) se agrega como un dato
+adicional, igual que en la geometría clásica, porque no se deduce del sistema.
+\end{enumerate}
+
+\begin{resumen}
+\begin{itemize}
+\item Los niveles son dimensiones; $t$ es la incidencia entre niveles consecutivos y $u$ la
+incidencia general; la congruencia identifica objetos con los mismos predecesores.
+\item El supremo y el ínfimo dan $M$ y $m$; la fórmula de Grassmann es el Ax4.
+\item Cuando no hay ínfimo, la dirección común $d$ y $\mu=d-\varepsilon$ restauran la fórmula:
+$M=\delta A+\delta B-\mu$.
+\item ``No secantes'' (no se cortan y suben un solo nivel) y ``paralelas'' (misma dirección común con
+todo objeto) son nociones distintas; solo la segunda es transitiva en general.
+\item Los niveles negativos dan homogeneidad (fondos en cualquier nivel) y permiten el Ax3.
+\item Base: preestructura, Axioma D y Ax1--Ax5; D0 es una forma normal y D1, D2 son teoremas.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Complete la tabla de la dirección común para estos pares de $\R^4$: dos planos que se
+cortan en un punto; una recta y un plano que no se cortan y no tienen dirección común; dos rectas
+paralelas distintas. Verifique en cada caso $\dim(U\vee W)=\dim U+\dim W-d+\varepsilon$.\end{ejer}
+\begin{ejer} En $\R^3$, ¿cuál es el par de no secantes de nivel más alto debajo de una recta y un
+plano paralelos a ella (la recta fuera del plano)? ¿Y debajo de dos planos paralelos
+distintos?\end{ejer}
+\begin{ejer} En el orden de divisibilidad de $\Q_+$, con el fondo $o=1/210$ de nivel $-4$, liste los
+puntos sobre $o$ que dividen a $1$, las rectas que generan y los planos. ¿Cuántos puntos tiene cada
+recta?\end{ejer}
+\begin{ejer} En $\Q_+$, sean $A=1/6$ (nivel $-2$) y $B=1$ (nivel $0$). Encuentre un $C$ de nivel
+$-5$ con $\mathrm{mcm}(1/6,C)=1$ y verifique la valuación
+$\deg(\mathrm{mcm})+\deg(\mathrm{mcd})=\deg A+\deg C$.\end{ejer}
+\begin{ejer} En la figura de la sección~\ref{int:sec-ns}, agregue una cuarta recta $\ell_4$ que pase
+por $P_0$. ¿Es $\ell_4$ no secante con $\ell_1$? ¿Y con $\ell_3$? Explique por qué el plano afín
+(sin una sola recta) no permite construir un ejemplo así.\end{ejer}

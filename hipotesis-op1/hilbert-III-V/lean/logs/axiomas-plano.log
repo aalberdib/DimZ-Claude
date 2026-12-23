@@ -1,0 +1,8 @@
+'HilbertIIIV.Carta.T_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.dif_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.modulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.linea_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.rectas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.plano_K2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.plano_K2_en_ventana' depends on axioms: [propext, Classical.choice, Quot.sound]

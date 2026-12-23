@@ -1,0 +1,1322 @@
+% =====================================================================
+%  Parte: congruencia, relación u, incidencia (Ax2), flechas,
+%  construcción (Ax3) y propiedad fundamental de la congruencia.
+% =====================================================================
+
+% =====================================================================
+\chapter{Congruencia y el axioma de coherencia}\label{cap:congruencia}
+% =====================================================================
+
+En $\R^3$ una recta queda determinada por sus puntos y un plano por sus rectas. En una estructura
+abstracta esto no tiene por qué pasar: dos objetos distintos del mismo nivel pueden tener
+exactamente los mismos objetos inmediatamente debajo. Este capítulo da nombre a esa situación
+(la \emph{congruencia}) y fija el primer axioma, Ax1, que obliga a que lo que está debajo de un
+objeto controle lo que está encima.
+
+Como se explicó en el Capítulo~\ref{cap:preestructura}, toda preestructura que cumple la base
+mínima se puede normalizar sin cambiar ninguna de las nociones que siguen, y la normalizada es una
+Estructura de Conglomerado. Por eso, en este capítulo y en los cinco siguientes, se trabaja sobre
+una Estructura de Conglomerado $(\C,\delta,t)$, es decir, una preestructura que cumple D0, D1 y D2
+(Definición~\ref{def:D012}), sin pérdida de generalidad. Se usan las notaciones de ese capítulo:
+$[x]=\delta^{-1}(x)$ es el nivel $x$, y para $A\in[x]$,
+\[
+t^*(A)=\{B\in[x+1]:A\,t\,B\},\qquad t_*(A)=\{C\in[x-1]:C\,t\,A\}.
+\]
+Los niveles $x$ son enteros cualesquiera; nada de lo que sigue supone $x\ge0$.
+
+\section{Semicongruencia y congruencia}
+
+\begin{defi}[Semicongruencia y congruencia]\label{def:cong}
+Sean $A,A'\in[x]$.
+\begin{itemize}
+\item $A$ es \defin{semicongruente} con $A'$, y se escribe $A\prec A'$, si
+$t_*(A)\subset t_*(A')$: todo lo que yace inmediatamente en $A$ yace en $A'$.
+\item $A$ es \defin{congruente} con $A'$, y se escribe $A\cong A'$, si $t_*(A)=t_*(A')$.
+\end{itemize}
+Solo se comparan objetos del mismo nivel.
+\end{defi}
+
+\begin{intuicion}
+En $\R^3$, con $t$ igual a ``yace en, con dimensión una unidad mayor'', $t_*(\ell)$ es el conjunto
+de los puntos de la recta $\ell$. Dos rectas con los mismos puntos son la misma recta, y si los
+puntos de $\ell$ están entre los de $\ell'$, entonces $\ell=\ell'$. En la geometría usual, pues,
+$\prec$ y $\cong$ son la igualdad. La teoría abstracta no exige esto: se permiten objetos distintos
+que son indistinguibles desde abajo.
+\end{intuicion}
+
+\begin{ejem}[En $\Q_+$ la congruencia es la igualdad]\label{c3:congQ}
+En $\Q_+$ (Modelo~\ref{mod:Q}), $t_*(q)=\{q/p:p\text{ primo}\}$. Suponga que $t_*(q)\subset t_*(q')$
+con $\delta(q)=\delta(q')$. Entonces $q/2=q'/p$ y $q/3=q'/p'$ para ciertos primos $p,p'$.
+Dividiendo, $3/2=p'/p$, es decir $3p=2p'$, y por factorización única $p=2$ y $p'=3$; luego
+$q'=q$. Así $\prec$ y $\cong$ son la igualdad, en cualquier nivel. El argumento usa que se puede
+dividir por cualquier primo: en $\Q_+$ no hay ``fondo''.
+\end{ejem}
+
+\begin{negativos}
+En el nivel $-3$: $t_*(1/30)=\{1/60,\ 1/90,\ 1/150,\ 1/210,\ 1/330,\dots\}$, los objetos de nivel
+$-4$ de la forma $1/(30p)$. Ningún otro objeto de nivel $-3$ tiene exactamente estos predecesores;
+por ejemplo $1/42$ tiene a $1/84$ pero no a $1/150$.
+\end{negativos}
+
+\begin{ejem}[En $\Q^\times$ hay congruentes distintos]\label{c3:congQx}
+En $\Q^\times$ (Modelo~\ref{mod:DFU}, con $R=\Z$) los irreducibles son los $\pm p$ con $p$ primo, de
+modo que $t_*(q)=\{\pm q/p: p\text{ primo}\}=t_*(-q)$. Luego $q\cong-q$ y $q\ne-q$: la congruencia
+es estrictamente más gruesa que la igualdad. El argumento del Ejemplo~\ref{c3:congQ}, aplicado a
+valores absolutos, muestra que $q\cong q'$ si y solo si $q'=\pm q$, es decir, si $q$ y $q'$ son
+asociados.
+\end{ejem}
+\Lean{cong\_sin\_igualdad}
+
+\begin{negativos}
+En $\Q^\times$, $1/30$ y $-1/30$ tienen nivel $-3$, son distintos y
+$t_*(1/30)=t_*(-1/30)=\{\pm1/60,\ \pm1/90,\ \pm1/150,\dots\}$. Son congruentes.
+\end{negativos}
+
+\begin{ejem}[En $\Lin\K$ la congruencia es la igualdad]\label{c3:congLin}
+En $\Lin\K$ (Modelo~\ref{mod:Lin}), $t_*(W)$ es el conjunto de los subespacios conmensurables
+$H\subset W$ con $\delta(H)=\delta(W)-1$, los ``hiperplanos'' de $W$. Sea $a$ tal que
+$S_a\subset W$. El cociente $W/S_{a-2}$ contiene a $S_a/S_{a-2}$, que tiene dimensión $2$; por lo
+tanto tiene dimensión finita $\ge2$ y al menos dos hiperplanos distintos. Sus preimágenes
+$H_1\ne H_2$ son hiperplanos conmensurables de $W$, y $H_1+H_2=W$, porque la suma contiene
+estrictamente a $H_1$, que tiene codimensión $1$ en $W$. Si $t_*(W)\subset t_*(W')$, entonces
+$W=H_1+H_2\subset W'$, y como ambos tienen el mismo nivel, $W=W'$.
+\end{ejem}
+
+\begin{negativos}
+La cola $S_{-3}$ tiene nivel $-3$. Sus hiperplanos incluyen $S_{-4}$ y
+$S_{-5}+\gen{e_{-4}+e_{-5}}$ (ambos de nivel $-4$), cuya suma es $S_{-3}$.
+\end{negativos}
+
+\section{El axioma de coherencia}
+
+\begin{axioma}[Ax1 (coherencia)]\label{ax:1}
+Sean $A,B\in[x]$ y $C\in[x+1]$. Si $B\,t\,C$ y $A\prec B$, entonces $A\,t\,C$.
+\end{axioma}
+\Lean{class Ax1}
+
+\noindent En palabras: si todo lo que está inmediatamente debajo de $A$ está debajo de $B$,
+entonces todo lo que está inmediatamente encima de $B$ está encima de $A$.
+
+\begin{prop}[Forma con $t^*$ y $t_*$]\label{c3:ax1c}
+Ax1 equivale a: para $A,B$ del mismo nivel,
+\[
+t_*(A)\subset t_*(B)\ \Longrightarrow\ t^*(B)\subset t^*(A).
+\]
+\end{prop}
+\Lean{ax1\_iff\_ax1c}
+\begin{proof}
+Sean $A,B\in[x]$ con $A\prec B$, es decir $t_*(A)\subset t_*(B)$. Que $t^*(B)\subset t^*(A)$
+significa: para todo $C\in[x+1]$ con $B\,t\,C$ se tiene $A\,t\,C$. Esto es literalmente Ax1.
+\end{proof}
+
+\begin{intuicion}
+Piense en $A$ y $B$ como rectas de $\R^3$ y en $C$ como un plano. Si los puntos de $A$ están entre
+los de $B$, todo plano que contiene a $B$ contiene a $A$. En $\R^n$ esto es trivial porque
+$A\prec B$ implica $A=B$; el axioma pide que, aun cuando la teoría permita $A\ne B$, la
+información de abajo hacia arriba sea coherente.
+\end{intuicion}
+
+\begin{ejem}
+En todo modelo donde $\prec$ es la igualdad ($\Q_+$, $\Lin\K$, y en general los construidos con
+la receta del Teorema~\ref{thm:receta}), Ax1 se cumple trivialmente. En $\Q^\times$: si
+$t_*(q)\subset t_*(q')$, entonces $q'=\pm q$, y $t^*(q)=\{\pm pq:p\text{ primo}\}=t^*(-q)$; también
+se cumple.
+\end{ejem}
+
+\begin{contra}[El duplicado del $0$: falla Ax1]\label{c3:dup}
+En el duplicado del $0$ (Modelo~\ref{mod:dup}) se agrega a $\Zfin$ un objeto $a_0'$ de nivel $0$
+con $t_*(a_0')=\{-e_i:i\in\N\}=t_*(0)$ y $t^*(a_0')=\{e_0\}$. Entonces $a_0'\cong0$ y $0\,t\,e_1$,
+mientras que $a_0'\ntt e_1$. Falla Ax1 con $A=a_0'$, $B=0$, $C=e_1$. En la forma de la
+Proposición~\ref{c3:ax1c}: $t_*(a_0')\subset t_*(0)$, pero $t^*(0)=\{e_i:i\in\N\}\not\subset
+t^*(a_0')=\{e_0\}$. Este modelo cumple todos los demás axiomas de la base (Capítulo~\ref{cap:sistema}):
+Ax1 no se deduce de los otros.
+\end{contra}
+\Lean{Dup, dup\_falla\_ax1, tabla\_ax1}
+
+\begin{negativos}
+La falla no depende del nivel $0$: la traslación $v\mapsto v-3e_0$ de $\Zfin$ lleva el duplicado a
+un objeto $a'$ de nivel $-3$ con $t_*(a')=t_*(-3e_0)$ y $t^*(a')=\{-2e_0\}$, y la misma cuenta
+muestra que falla Ax1 en el nivel $-3$.
+\end{negativos}
+
+\section{Consecuencias}
+
+\begin{prop}\label{c3:propcong}
+Sea $(\C,\delta,t)$ una Estructura de Conglomerado.
+\begin{itemize}
+\item[a)] (Con Ax1.) Si $B\,t\,C$ y $A\cong B$, entonces $A\,t\,C$.
+\item[b)] (Sin Ax1.) Todo nivel $[x]$ tiene dos elementos no congruentes.
+\item[c)] $\cong$ es una relación de equivalencia y $\prec$ es un preorden en cada nivel cuyo
+núcleo es $\cong$.
+\item[d)] (Con Ax1.) Si $A\cong B$ y $C\cong D$, entonces $C\,t\,A\iff D\,t\,B$.
+\end{itemize}
+\end{prop}
+\Lean{prop9a, prop9b, prop10\_cong\_equivalencia, prop11\_semicong\_orden, prop12\_cong\_compatible\_t}
+\begin{proof}
+a) Es Ax1, ya que $A\cong B$ implica $A\prec B$.
+
+b) Sea $A\in[x]$. Por D2 (que, como se verá en el Corolario~\ref{coro:D1D2}, es un teorema de la
+base mínima) hay $C'\in[x-1]$ con $C'\ntt A$. Por D1 (también un teorema de la base mínima, por
+el mismo corolario) hay $B$ con $C'\,t\,B$, y por D0, $B\in[x]$. Entonces
+$C'\in t_*(B)\setminus t_*(A)$, así que $t_*(A)\ne t_*(B)$: $A\not\cong B$.
+
+c) La inclusión de conjuntos es reflexiva y transitiva, así que $\prec$ es un preorden; la
+igualdad de conjuntos es la inclusión en los dos sentidos, así que $A\cong B$ si y solo si
+$A\prec B$ y $B\prec A$. El núcleo de un preorden es siempre una relación de equivalencia.
+
+d) Si $C\,t\,A$, entonces $C\in t_*(A)=t_*(B)$, es decir $C\,t\,B$. Como $D\cong C$, la parte a)
+aplicada a $C\,t\,B$ da $D\,t\,B$. El recíproco es simétrico.
+\end{proof}
+
+\begin{obs}
+En la prueba de d), el primer paso (cambiar $A$ por $B$ arriba) no usa Ax1: es la definición de
+$\cong$. El segundo paso (cambiar $C$ por $D$ abajo) sí lo usa. La parte d) es la que permitirá
+leer $t$ entre \emph{clases} de congruencia. En el duplicado del $0$ falla: $a_0'\cong0$,
+$e_1\cong e_1$, $0\,t\,e_1$ y $a_0'\ntt e_1$.
+\end{obs}
+
+\begin{resumen}
+\begin{itemize}
+\item $A\prec A'$ compara los predecesores inmediatos; $A\cong A'$ dice que son los mismos.
+\item En $\Q_+$ y en $\Lin\K$ la congruencia es la igualdad; en $\Q^\times$, $q\cong-q$ (por
+ejemplo $1/30\cong-1/30$ en el nivel $-3$).
+\item Ax1 (coherencia): $t_*(A)\subset t_*(B)\Rightarrow t^*(B)\subset t^*(A)$.
+\item Con Ax1, $t$ es compatible con $\cong$ en ambos extremos; sin Ax1 falla (duplicado del $0$).
+\item Todo nivel, también negativo, tiene dos objetos no congruentes.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Pruebe directamente que en $\Q_+$ la relación $\prec$ es la igualdad, sin pasar por
+$\cong$.\end{ejer}
+\begin{ejer} En $\Q_+$, escriba cuatro elementos de $t_*(1/6)$ y cuatro de $t^*(1/6)$. ¿Qué
+niveles tienen?\end{ejer}
+\begin{ejer} En $\Q^\times$, pruebe que $-5/49$ y $5/49$ (nivel $-1$) son congruentes y que
+$5/49\not\cong 7/25$, aunque también $7/25$ tiene nivel $-1$.\end{ejer}
+\begin{ejer} En el duplicado del $0$, ¿es $a_0'\prec0$? ¿Es $0\prec a_0'$? ¿Qué partes de la
+Proposición~\ref{c3:propcong} fallan y cuáles siguen valiendo?\end{ejer}
+
+% =====================================================================
+\chapter{La relación $u$ y el orden entre clases}\label{cap:u}
+% =====================================================================
+
+La relación $t$ solo conecta niveles consecutivos. Para decir ``$A$ está contenido en $B$''
+cuando $B$ está varios niveles más arriba, se encadenan pasos de $t$. Así nace la relación $u$,
+que hará el papel de la inclusión de subespacios. Este capítulo prueba que $u$ es un preorden
+cuyo núcleo es la congruencia, define las órbitas (cotas superiores e inferiores comunes), pasa
+al cociente por $\cong$ y da una receta general que produce casi todos los modelos del
+Capítulo~\ref{cap:modelos}, con la forma que toman $u$, $\cong$, el supremo y el ínfimo en cada
+uno.
+
+\section{Definición}
+
+\begin{defi}[Relación $u$]\label{def:u}
+Sean $A\in[x]$ y $B\in[y]$. Se dice que $A\,u\,B$ (``$A$ está debajo de $B$'') si $x\le y$ y
+existe una familia $(D_i)_{x\le i\le y}$ con
+\[
+D_i\in[i],\qquad D_x\cong A,\qquad D_y\cong B,\qquad D_i\,t\,D_{i+1}\ \ (x\le i<y).
+\]
+Es decir: hay una cadena de pasos de $t$ que empieza en un congruente de $A$ y termina en un
+congruente de $B$.
+\end{defi}
+
+\begin{intuicion}
+Para un punto $P$ y un plano $\pi$ de $\R^3$: $P\in\pi$ si y solo si hay una recta $\ell$ con
+$P\in\ell\subset\pi$, es decir, una cadena $P\,t\,\ell\,t\,\pi$. La relación $u$ es la inclusión
+leída a través de cadenas de cubrimientos. Se usan congruentes en los extremos porque $t$ no
+distingue entre objetos congruentes.
+\end{intuicion}
+
+\begin{ejem}[$u$ en $\Q_+$]\label{c3:uQ}
+En $\Q_+$, $q\,u\,q'$ si y solo si $q'/q$ es un entero positivo: si $q'/q=p_1\cdots p_k$ (primos
+con repetición), la cadena $q,\ qp_1,\ qp_1p_2,\dots,q'$ sube un primo por paso; y recíprocamente
+cada paso multiplica por un primo. Por ejemplo $\tfrac{3}{7^2}\,u\,\tfrac{3\cdot5}{7}$ (niveles
+$-1$ y $1$), porque el cociente es $35$.
+\end{ejem}
+
+\begin{negativos}
+$1/30\,u\,1/2$ (niveles $-3$ y $-1$): el cociente es $15$. Hay dos cadenas,
+$1/30\,t\,1/10\,t\,1/2$ y $1/30\,t\,1/6\,t\,1/2$; la definición solo pide una.
+\end{negativos}
+
+\section{$u$ es un preorden}
+
+\begin{prop}\label{c3:propu}
+Sean $A\in[x]$ y $B\in[y]$.
+\begin{itemize}
+\item[a)] Si $A\,t\,B$, entonces $A\,u\,B$. Si $y=x+1$, entonces, con Ax1, $A\,u\,B\iff A\,t\,B$.
+\item[b)] Si $A\cong B$, entonces $A\,u\,B$. Además $(x=y\ \wedge\ A\,u\,B)\iff A\cong B$, y
+$(A\,u\,B\ \wedge\ B\,u\,A)\iff A\cong B$.
+\item[c)] $u$ es compatible con $\cong$ en ambos extremos: si $A\,u\,B$, $A\cong A'$ y $B\cong B'$,
+entonces $A'\,u\,B'$. Además $u$ es reflexiva y transitiva.
+\item[d)] Para todo $y\ge x$ hay $B\in[y]$ con $A\,u\,B$, y para todo $z\le x$ hay $C\in[z]$ con
+$C\,u\,A$.
+\end{itemize}
+\end{prop}
+\Lean{prop13a, prop13b, prop13c, prop13d, prop13\_nota, prop14a, prop14b, prop15a, prop15c, prop16a, prop16b}
+\begin{proof}
+a) Si $A\,t\,B$, la familia $D_x=A$, $D_{x+1}=B$ sirve. Si $y=x+1$ y $A\,u\,B$, hay $D_x\,t\,D_{x+1}$
+con $D_x\cong A$ y $D_{x+1}\cong B$. Por Ax1 (Proposición~\ref{c3:propcong}.a), $A\,t\,D_{x+1}$; y
+como $t_*(D_{x+1})=t_*(B)$, se obtiene $A\,t\,B$.
+
+b) Si $A\cong B$ (luego $x=y$), la familia de un solo término $D_x=A$ sirve. Si $x=y$ y $A\,u\,B$,
+la familia tiene un solo término $D_x$, con $D_x\cong A$ y $D_x\cong B$; luego $A\cong B$. Si
+$A\,u\,B$ y $B\,u\,A$, entonces $x\le y\le x$ y se aplica lo anterior.
+
+c) Compatibilidad: la misma familia sirve, porque $\cong$ es transitiva. Reflexividad: por b).
+Transitividad: sean $C\in[z]$ con $C\,u\,A$, dada por una cadena $E_z\,t\cdots t\,E_x$ con
+$E_z\cong C$, $E_x\cong A$, y $A\,u\,B$, dada por $D_x\,t\cdots t\,D_y$ con $D_x\cong A$,
+$D_y\cong B$. Si $z=x$, entonces $C\cong A$ y por compatibilidad $C\,u\,B$. Si $z<x$, como
+$E_x\cong A\cong D_x$ se tiene $t_*(E_x)=t_*(D_x)$; luego $E_{x-1}\,t\,D_x$, y la familia
+\[
+E_z\,t\,E_{z+1}\,t\cdots t\,E_{x-1}\,t\,D_x\,t\,D_{x+1}\,t\cdots t\,D_y
+\]
+prueba $C\,u\,B$. Observe que no se usa Ax1: las cadenas se pegan \emph{por abajo}, donde la
+congruencia sí controla a $t$ por su propia definición.
+
+d) Por D1 (un teorema de la base mínima, Corolario~\ref{coro:D1D2}) hay $B_{x+1}\in[x+1]$ con
+$A\,t\,B_{x+1}$; aplicando D1 a $B_{x+1}$ se obtiene $B_{x+2}$, y así sucesivamente hasta el nivel
+$y$. La cadena $A\,t\,B_{x+1}\,t\cdots t\,B_y$ da $A\,u\,B_y$. Hacia abajo es igual, con la otra
+mitad de D1.
+\end{proof}
+
+\begin{contra}[Sin Ax1, $u$ no coincide con $t$ entre niveles consecutivos]
+En el duplicado del $0$, $a_0'\,u\,e_1$, porque la cadena $0\,t\,e_1$ empieza en $0\cong a_0'$;
+pero $a_0'\ntt e_1$. La parte a) de la Proposición~\ref{c3:propu} necesita Ax1.
+\end{contra}
+
+\section{Órbitas}
+
+\begin{defi}[Órbitas]\label{c3:orbitas}
+Para $A\in\C$ e $y,z\in\Z$:
+\[
+u^*(A)_y=\{B\in[y]:A\,u\,B\},\qquad u_*(A)_z=\{C\in[z]:C\,u\,A\}.
+\]
+Para varios objetos se toma la intersección:
+$u^*(A_0,\dots,A_n)_y=\bigcap_i u^*(A_i)_y$ y $u_*(A_0,\dots,A_n)_z=\bigcap_i u_*(A_i)_z$. Las
+\defin{órbitas} $u^*(\cdot)$ y $u_*(\cdot)$ son las uniones sobre todos los niveles $y,z\in\Z$. Así,
+$u^*(A,B)$ es el conjunto de las \defin{cotas superiores comunes} de $A$ y $B$, y $u_*(A,B)$ el de
+sus \defin{cotas inferiores comunes}.
+\end{defi}
+
+\begin{obs}\label{c3:obsorb}
+\begin{itemize}
+\item[a)] Si $u^*(X,Y)_k\ne\emptyset$, entonces $\max\{\delta X,\delta Y\}\le k$; si
+$u_*(X,Y)_k\ne\emptyset$, entonces $k\le\min\{\delta X,\delta Y\}$.
+\item[b)] $u^*(A)_x=u_*(A)_x=\{B\in[x]:B\cong A\}$ si $A\in[x]$.
+\item[c)] Si $A\cong A'$, entonces $u^*(A)_k=u^*(A')_k$ y $u_*(A)_k=u_*(A')_k$ para todo $k$.
+\end{itemize}
+En efecto, a) sale de que $A\,u\,B$ exige $\delta A\le\delta B$; b) es la
+Proposición~\ref{c3:propu}.b, y c) la compatibilidad de la Proposición~\ref{c3:propu}.c.
+\end{obs}
+
+\begin{contra}[$u^*(A)_{\delta A}$ no es $\{A\}$]
+En $\Q^\times$, $u^*(1/30)_{-3}=\{1/30,-1/30\}$. La igualdad $u^*(A)_x=\{A\}$ solo vale cuando la
+congruencia es la igualdad.
+\end{contra}
+
+\begin{ejem}[Cotas comunes en niveles negativos]\label{c3:orbQ}
+En $\Q_+$ sean $A=1/6=2^{-1}3^{-1}$ y $B=1/10=2^{-1}5^{-1}$, ambos de nivel $-2$. Un $q$ es cota
+superior común si sus exponentes dominan a los de $A$ y a los de $B$, es decir, al máximo
+coordenada a coordenada, que es $2^{-1}$. Así $u^*(A,B)$ es el conjunto de los $n/2$ con
+$n\in\N$, $n\ge1$; la de menor nivel es $1/2$, de nivel $-1$. Del mismo modo, $u_*(A,B)$ es el
+conjunto de los $q$ cuyos exponentes están por debajo del mínimo $2^{-1}3^{-1}5^{-1}$: los
+$\frac{1}{30n}$ con $n\ge1$; la de mayor nivel es $1/30$, de nivel $-3$.
+\end{ejem}
+
+\section{El cociente por la congruencia}\label{c3:seccociente}
+
+Como $u$ es un preorden cuyo núcleo es $\cong$ (Proposición~\ref{c3:propu}.b y c), el conjunto
+de clases es un orden parcial. Se escribe $\C/\!\cong$ para el conjunto de las clases de
+congruencia y $\overline{A}$ para la clase de $A$.
+
+\begin{prop}[El cociente es un orden graduado]\label{c3:cociente}
+\begin{itemize}
+\item[a)] $\overline{A}\le\overline{B}\iff A\,u\,B$ define un orden parcial en $\C/\!\cong$ (no
+depende de los representantes).
+\item[b)] $\delta(\overline{A})=\delta(A)$ está bien definido y es estrictamente creciente:
+$\overline{A}<\overline{B}\Rightarrow\delta(\overline{A})<\delta(\overline{B})$.
+\item[c)] Si $\overline{A}\le\overline{B}$ y $\delta A\le k\le\delta B$, hay $\overline{D}$ con
+$\overline{A}\le\overline{D}\le\overline{B}$ y $\delta(\overline{D})=k$.
+\item[d)] Cada nivel del cociente tiene al menos dos elementos; ninguno es máximo ni mínimo.
+\item[e)] (Con Ax1.) $\overline{B}$ cubre a $\overline{A}$ si y solo si $A\,t\,B$, y esto no
+depende de los representantes.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) La compatibilidad da la independencia de los representantes; reflexividad y transitividad son
+las de $u$, y la antisimetría es $(A\,u\,B\wedge B\,u\,A)\Rightarrow A\cong B$.
+b) Objetos congruentes tienen el mismo nivel. Si $A\,u\,B$ y $\delta A=\delta B$, entonces
+$A\cong B$; luego $\overline{A}<\overline{B}$ obliga a $\delta A<\delta B$.
+c) Los términos $D_k$ de la cadena que define $A\,u\,B$ cumplen $A\,u\,D_k\,u\,B$.
+d) Proposición~\ref{c3:propcong}.b y Proposición~\ref{c3:propu}.d.
+e) Si $\overline{B}$ cubre a $\overline{A}$, por c) $\delta B=\delta A+1$, y por la
+Proposición~\ref{c3:propu}.a, $A\,t\,B$. Recíprocamente, si $A\,t\,B$ y
+$\overline{A}\le\overline{X}\le\overline{B}$, el nivel de $X$ es $\delta A$ o $\delta B$, y por b)
+$\overline{X}$ es una de las dos clases. La independencia de los representantes es la
+Proposición~\ref{c3:propcong}.d.
+\end{proof}
+
+\begin{eleccion}
+Pasar al cociente no requiere el axioma de elección: $\C/\!\cong$ es un conjunto de clases (axiomas
+de separación y de partes), y las funciones que no dependen del representante pasan al cociente
+sin elegir nada (Capítulo~\ref{cap:prelim}). Lo que sí requeriría elección es \emph{volver} del
+cociente a $\C$ eligiendo un representante en cada clase, simultáneamente para infinitas clases.
+\end{eleccion}
+
+\paragraph{Convención.} Todos los enunciados de los capítulos siguientes son invariantes por
+congruencia (niveles, $u$, órbitas, $m$, $M$). En los modelos donde $\cong$ es la igualdad no hay
+nada que identificar.
+
+\section{Del orden a la estructura: la receta}
+
+La Proposición~\ref{c3:cociente} dice que una Estructura de Conglomerado da, en el cociente, un
+orden graduado. El recíproco es la herramienta con la que se construyen casi todos los modelos:
+un orden graduado ``sin bordes'' que separa por los predecesores es una Estructura de
+Conglomerado que cumple Ax1.
+
+\begin{teo}[Receta del orden graduado]\label{thm:receta}
+Sea $(P,\le)$ un conjunto parcialmente ordenado no vacío y $r:P\to\Z$ una función tal que:
+\begin{itemize}
+\item[(mono)] $a<b\Rightarrow r(a)<r(b)$;
+\item[(sin huecos)] si $a<b$, hay $c$ con $a\le c\le b$ y $r(c)=r(a)+1$;
+\item[(sin bordes)] todo $a$ tiene un $b\ge a$ con $r(b)=r(a)+1$ y un $c\le a$ con
+$r(c)=r(a)-1$, y también un $b'$ con $r(b')=r(a)+1$ y $a\nle b'$, y un $c'$ con
+$r(c')=r(a)-1$ y $c'\nle a$;
+\item[(sep)] si $r(a)=r(a')$ y todo $c\le a$ con $r(c)=r(a)-1$ cumple $c\le a'$, entonces
+$a\le a'$.
+\end{itemize}
+Sean $\delta=r$ y $a\,t\,b\iff a\le b\ \wedge\ r(b)=r(a)+1$. Entonces $(P,\delta,t)$ es una
+Estructura de Conglomerado que cumple Ax1, la congruencia es la igualdad y
+\[a\,u\,b\iff a\le b.\]
+En consecuencia, las cotas superiores (inferiores) comunes para $u$ son las del orden $\le$; si
+$a$ y $b$ tienen supremo $s$ en $(P,\le)$, el menor nivel de una cota superior común es $r(s)$, y
+si tienen ínfimo $i$, el mayor nivel de una cota inferior común es $r(i)$.
+\end{teo}
+\Lean{OrdenGrad, toEstructura, semicong\_eq, cong\_iff, ax1, u\_iff}
+\begin{proof}
+\emph{D0} vale por la definición de $t$. \emph{D1}: la primera mitad de (sin bordes) da $b\ge a$
+de rango $r(a)+1$, es decir $a\,t\,b$, y $c\le a$ de rango $r(a)-1$, es decir $c\,t\,a$.
+\emph{D2}: la segunda mitad da $b'$ de rango $r(a)+1$ con $a\nle b'$, es decir $a\ntt b'$, y $c'$
+de rango $r(a)-1$ con $c'\ntt a$.
+
+\emph{La congruencia es la igualdad.} Sea $a\prec a'$, es decir $t_*(a)\subset t_*(a')$. Todo
+$c\le a$ con $r(c)=r(a)-1$ está en $t_*(a)$, luego en $t_*(a')$, es decir $c\le a'$. Por (sep),
+$a\le a'$. Si fuera $a<a'$, (mono) daría $r(a)<r(a')$, pero tienen el mismo rango; luego $a=a'$.
+Así $\prec$ es la igualdad, y con ella $\cong$. Ax1 queda trivial: si $A\prec B$, entonces $A=B$.
+
+\emph{$u$ es el orden.} Si $a\,u\,b$, la cadena que lo define empieza en $D_x=a$ y termina en
+$D_y=b$ (la congruencia es la igualdad), y cada paso $D_i\,t\,D_{i+1}$ da $D_i\le D_{i+1}$; por
+transitividad de $\le$, $a\le b$. Recíprocamente, sea $a\le b$. Por (mono), $r(a)\le r(b)$. Se
+prueba que $a\,u\,b$ por inducción en $n=r(b)-r(a)\ge0$. Si $n=0$, debe ser $a=b$ (si $a<b$,
+(mono) daría $r(a)<r(b)$), y la cadena de un solo término sirve. Si $n>0$, entonces $a<b$, y
+(sin huecos) da $c$ con $a\le c\le b$ y $r(c)=r(a)+1$, es decir $a\,t\,c$. Como $r(b)-r(c)=n-1$,
+por hipótesis inductiva hay una cadena de $c$ a $b$; anteponiendo $a$ se obtiene una de $a$ a $b$.
+
+\emph{Cotas comunes.} Como $u$ es $\le$, $u^*(a,b)$ es el conjunto de las cotas superiores comunes
+de $a$ y $b$ en $(P,\le)$. Si $s$ es el supremo, toda cota superior común $F$ cumple $s\le F$ y,
+por (mono), $r(s)\le r(F)$; y $s$ mismo es cota. Luego el menor nivel es $r(s)$. Lo mismo para el
+ínfimo, al revés.
+\end{proof}
+
+\begin{ejem}[$\Zfin$ cumple la receta]\label{c3:recetaZ}
+Sea $P=\Zfin$ con el orden coordenada a coordenada y $r(v)=\sum_iv_i$.
+(mono): si $v<w$, alguna coordenada crece y ninguna baja, así que $r(v)<r(w)$.
+(sin huecos): si $v<w$, hay $i$ con $v_i<w_i$, y $c=v+e_i$ cumple $v\le c\le w$.
+(sin bordes): $v+e_0\ge v$ y $v-e_0\le v$ tienen rangos $r(v)\pm1$; $v-e_0+2e_1$ tiene rango
+$r(v)+1$ y no está encima de $v$ (su coordenada $0$ es menor), y $v+e_0-2e_1$ tiene rango $r(v)-1$
+y no está debajo de $v$.
+(sep): los $c\le v$ de rango $r(v)-1$ son exactamente los $v-e_i$; si todos cumplen
+$v-e_i\le v'$, mirando la coordenada $j$ en $v-e_i$ con $i\ne j$ se obtiene $v_j\le v'_j$ para
+todo $j$, es decir $v\le v'$. Esto es el Modelo~\ref{mod:Q} leído en exponentes.
+\end{ejem}
+
+\begin{contra}[Sin (sep): el duplicado del $0$]
+Ordene $\Zfin\cup\{a_0'\}$ con el orden de $\Zfin$ y, además, $c\le a_0'$ para todo $c<0$ y
+$a_0'\le d$ para todo $d\ge e_0$, con $r(a_0')=0$. Los $c<0$ de rango $-1$ son los $-e_i$, y el único
+$d\ge e_0$ de rango $1$ es $e_0$; así la relación $t$ que define la receta es la del duplicado del
+$0$ (Modelo~\ref{mod:dup}). Se cumplen todas las condiciones salvo (sep): $a_0'$ y $0$ tienen los
+mismos objetos de rango $-1$ debajo, pero $a_0'\nle0$. El resultado es una estructura donde
+$a_0'\cong0$ con $a_0'\ne0$, donde falla Ax1, y donde $u$ no es el orden de partida
+($a_0'\,u\,e_1$ y $a_0'\nle e_1$).
+\end{contra}
+
+\section{$u$, $\cong$, supremo e ínfimo en los modelos}\label{c3:secmodelos}
+
+Para cada modelo del Capítulo~\ref{cap:modelos} se indica la forma de $u$ y de $\cong$, y la del
+supremo y del ínfimo para $u$, que en el Capítulo~\ref{cap:flechas} se llamarán $A\Up B$ y
+$A\Dn B$. Salvo los tres casos marcados, todos son órdenes graduados que cumplen la receta del
+Teorema~\ref{thm:receta}; por eso, en ellos, $\cong$ es la igualdad y $u$ es el orden de partida.
+La verificación de (sep) es en todos la misma idea del Ejemplo~\ref{c3:recetaZ}: un objeto está
+determinado por los objetos que tiene inmediatamente debajo.
+
+\begin{description}
+\item[$\Q_+$ y $\Zfin$ (Modelo~\ref{mod:Q}).] $q\,u\,q'$ si y solo si $q'/q\in\N$ (exponentes menores
+o iguales coordenada a coordenada). Supremo: el mínimo común múltiplo (máximo de exponentes);
+ínfimo: el máximo común divisor (mínimo de exponentes), extendidos a exponentes negativos. Todo
+par tiene ínfimo. Ejemplo: para $1/6$ y $1/10$ (nivel $-2$), el supremo es $1/2$ (nivel $-1$) y el
+ínfimo $1/30$ (nivel $-3$).
+\item[$\Q^\times$ y los DFU (Modelo~\ref{mod:DFU}).] No cumple la receta, porque $\cong$ no es la
+igualdad: $A\cong B$ si y solo si son asociados. $A\,u\,B$ si y solo si $B/A\in R$: una cadena
+multiplica por un irreducible en cada paso, y en los extremos se admite cambiar por asociados;
+recíprocamente, si $B/A=\varepsilon\pi_1\cdots\pi_k$, la cadena
+$A,\ A\pi_1,\dots,A\pi_1\cdots\pi_k=\varepsilon^{-1}B\cong B$ sirve. Supremo e ínfimo: las clases
+del mínimo común múltiplo y del máximo común divisor. En $\Q^\times$, el supremo de $1/6$ y
+$-1/10$ es la clase $\{1/2,-1/2\}$. El cociente $\C/\!\cong$ de $\Q^\times$ es $\Q_+$.
+\item[Conglomerado monoidal (Modelo~\ref{mod:monoidal}).] $\alpha\,u\,\beta$ si y solo si
+$\mathrm{vec}\,\alpha\le\mathrm{vec}\,\beta$ coordenada a coordenada; $\cong$ es la igualdad.
+Supremo: máximo de los coeficientes en $X_+$ y mínimo en $X_-$; ínfimo: al revés. Todo par tiene
+ínfimo. Si $x\in X_-$, el objeto $3x$ tiene nivel $-3$ y está debajo de $2x$ (nivel $-2$).
+\item[Ortantes (Modelo~\ref{mod:ortantes}).] $u$ es el orden coordenada a coordenada; $\cong$ es la
+igualdad; supremo e ínfimo: máximo y mínimo coordenada a coordenada (los tipos se conservan).
+\item[$\Lin\K$ (Modelo~\ref{mod:Lin}).] $W\,u\,W'$ si y solo si $W\subset W'$: si $W\subset W'$,
+el cociente $W'/W$ tiene dimensión finita $\delta W'-\delta W$ y una bandera de subespacios de
+$W'/W$ da la cadena. $\cong$ es la igualdad (Ejemplo~\ref{c3:congLin}). Supremo: $W+W'$; ínfimo:
+$W\cap W'$; todo par tiene ínfimo. Por ejemplo, $S_{-3}+\gen{e_5}$ y $S_{-3}+\gen{e_7}$ (nivel
+$-2$) tienen supremo $S_{-3}+\gen{e_5,e_7}$ (nivel $-1$) e ínfimo $S_{-3}$ (nivel $-3$).
+\item[$\Af\K$ (Modelo~\ref{mod:afin}).] $u$ es la inclusión restringida (si $W\subset W'$ y $W$
+no está en $H$, todos los subespacios intermedios de una bandera contienen a $W$ y tampoco están en
+$H$). Supremo: $W+W'$. Hay cota inferior común si y solo si $W\cap W'\not\subset H$, y entonces el
+ínfimo es $W\cap W'$.
+\item[$\Dos\,\K$ (Modelo~\ref{mod:DosH}).] Igual que $\Af\K$, con dos hiperplanos: el supremo es
+$W+W'$; hay ínfimo, igual a $W\cap W'$, si y solo si $W\cap W'$ tiene un vector con las
+coordenadas $0$ y $1$ no nulas.
+\item[LibreP (Modelo~\ref{mod:LibreP}).] $q\,u\,q'$ si y solo si $q'/q\in\N$ (al subir un primo
+$2$ o $3$ que falta, se sigue en el modelo). Supremo: el mínimo común múltiplo, que siempre está en
+el modelo. Ínfimo: el máximo común divisor cuando está en el modelo, es decir, cuando no le faltan
+a la vez el $2$ y el $3$; si no, no hay cota inferior común. Por ejemplo $2/25$ y $3/25$ (nivel
+$-1$) no tienen cota inferior común, y su supremo es $6/25$ (nivel $0$).
+\item[Bloques (Modelo~\ref{mod:bloques}).] $u$ es el orden coordenada a coordenada. Supremo: el
+máximo. Ínfimo: el mínimo, cuando sus coordenadas negativas quedan en un solo bloque; si no, no
+hay cota inferior común.
+\item[Duplicado del $0$ (Modelo~\ref{mod:dup}).] No cumple la receta. $a_0'\cong0$ y, por la
+compatibilidad, $C\,u\,a_0'\iff C\,u\,0$ y $a_0'\,u\,X\iff0\,u\,X$; en lo demás, $u$ es la de
+$\Zfin$. El cociente es $\Zfin$, y supremo e ínfimo son los de $\Zfin$, con $\{0,a_0'\}$ como
+una sola clase.
+\item[Productos con $\Zfin$ (Modelo~\ref{mod:prod}).] $u$ es el orden producto; $\cong$ es la
+igualdad. El supremo existe cuando existe en el factor finito (en la corbata, $a$ y $b$ no lo
+tienen).
+\item[Cajas (Modelo~\ref{mod:cajas}).] $u$ es el orden coordenada a coordenada; las cajas son
+cerradas por máximo y mínimo, que son el supremo y el ínfimo.
+\item[$\Z\times\Z$ y $\Z\times\{0,1\}$ (Modelo~\ref{mod:ZZ}).] En $\Z^2$, $(a,b)\,u\,(c,d)$ si y solo
+si $a\le c$ y $b\le d$; supremo e ínfimo coordenada a coordenada. En $\Z\times\{0,1\}$,
+$(n,c)\,u\,(n',c')$ si y solo si $n\le n'$ y $c=c'$; dos objetos de distinto ``color'' no tienen
+cotas comunes. En ambos $\cong$ es la igualdad.
+\item[Un solo objeto (Modelo~\ref{mod:uno}).] No es una Estructura de Conglomerado (no cumple
+D1): $u$ relaciona el único objeto consigo mismo y no hay nada más.
+\end{description}
+
+\begin{resumen}
+\begin{itemize}
+\item $A\,u\,B$: hay una cadena de pasos de $t$ entre congruentes de $A$ y de $B$.
+\item $u$ es reflexiva, transitiva (sin Ax1) y compatible con $\cong$; su núcleo es $\cong$; con
+Ax1 coincide con $t$ entre niveles consecutivos.
+\item Las órbitas $u^*(A,B)$ y $u_*(A,B)$ son las cotas superiores e inferiores comunes.
+\item El cociente $\C/\!\cong$ es un orden parcial graduado sin máximos ni mínimos.
+\item Receta: un orden graduado con (mono), (sin huecos), (sin bordes) y (sep) es una Estructura
+de Conglomerado con Ax1, $\cong$ igual a la igualdad y $u$ igual al orden.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En $\Q_+$, describa $u^*(\tfrac{2}{3},\tfrac{9}{4})_k$ para cada $k$. ¿Cuál es el
+menor $k$ con $u^*(\tfrac23,\tfrac94)_k\ne\emptyset$?\end{ejer}
+\begin{ejer} En $\Q_+$, encuentre todas las cadenas que prueban $1/30\,u\,1$. ¿Cuántas hay? ¿Qué
+niveles recorren?\end{ejer}
+\begin{ejer} Pruebe que en $\Z\times\{0,1\}$ dos objetos de distinto color no tienen cotas
+superiores comunes, en ningún nivel.\end{ejer}
+\begin{ejer} Verifique las cuatro condiciones de la receta en $\Z^2$ con el orden producto y
+$r(a,b)=a+b$.\end{ejer}
+\begin{ejer} En $\Lin\K$, escriba una cadena de pasos de $t$ que pruebe $S_{-5}\,u\,S_{-3}+\gen{e_2}$.
+¿Cuántos pasos tiene?\end{ejer}
+
+% =====================================================================
+\chapter{Los enteros $m$ y $M$ y el axioma de incidencia}\label{cap:incidencia}
+% =====================================================================
+
+En $\R^n$, dos subespacios $U$ y $W$ tienen una intersección $U\cap W$ y un generado $U+W$, y vale
+la fórmula de Grassmann. En la teoría abstracta no hay intersección ni suma: hay cotas comunes. Este
+capítulo define los niveles de la mejor cota inferior común, $m(A,B)$, y de la mejor cota superior
+común, $M(A,B)$, ambos por el orden y de forma dual, y fija el axioma de incidencia Ax2, que
+garantiza que exista una menor cota superior común. Con Ax2, la existencia de cotas superiores
+comunes y la del ínfimo (cuando hay alguna cota inferior común) pasan a ser teoremas.
+
+\section{Definiciones de $m$ y $M$}
+
+Para $X\subset\C$ se escribe $\delta(X)=\{\delta(A):A\in X\}\subset\Z$.
+
+\begin{prop}\label{c3:cotas}
+Si $A_i\in[x_i]$ para $0\le i\le n$, entonces $\delta(u_*(A_0,\dots,A_n))$ está acotado
+superiormente por $\min_ix_i$ y $\delta(u^*(A_0,\dots,A_n))$ está acotado inferiormente por
+$\max_ix_i$. Si no son vacíos, el primero tiene máximo y el segundo tiene mínimo.
+\end{prop}
+\Lean{bddAbove\_orbInf2O, mVal\_isGreatestO, MValO\_isLeast}
+\begin{proof}
+Si $C\in u_*(A_0,\dots,A_n)$, entonces $C\,u\,A_i$ para todo $i$, y $u$ no baja de nivel:
+$\delta(C)\le x_i$ para todo $i$, es decir $\delta(C)\le\min_ix_i$. Del mismo modo, toda cota
+superior común tiene nivel $\ge\max_ix_i$. Un conjunto no vacío de enteros acotado superiormente
+tiene máximo, y uno acotado inferiormente tiene mínimo (principio del buen orden, trasladado;
+Capítulo~\ref{cap:prelim}). No se usa ninguna cota de signo sobre los niveles: los conjuntos
+pueden estar enteramente en los negativos.
+\end{proof}
+
+\begin{defi}[$m$ y $M$, opción 1]\label{def:Mm}
+Sean $A,B\in\C$.
+\begin{itemize}
+\item[a)] Si $u_*(A,B)\ne\emptyset$: $m(A,B)=\max\delta(u_*(A,B))$, el mayor nivel de una cota
+inferior común. Si $u_*(A,B)=\emptyset$, se dice que \defin{$m(A,B)$ no existe}.
+\item[b)] Si $u^*(A,B)\ne\emptyset$: $M(A,B)=\min\delta(u^*(A,B))$, el menor nivel de una cota
+superior común.
+\end{itemize}
+\end{defi}
+\Lean{mVal, mExiste, MValO}
+
+\noindent Las dos definiciones son duales: una se obtiene de la otra invirtiendo el orden. La
+asimetría aparecerá en los axiomas: Ax2 asegura que $u^*(A,B)$ nunca es vacío, pero ningún axioma
+asegura que $u_*(A,B)$ no lo sea.
+
+\begin{intuicion}
+En $\R^3$, tomando como niveles las dimensiones afines y el vacío en el nivel $-1$: para dos rectas
+que se cortan en un punto, $m=0$ y $M=2$ (el plano que generan); para dos rectas que se cruzan,
+$m=-1$ (el vacío es la única cota inferior) y $M=3$; para dos rectas paralelas distintas, $m=-1$ y
+$M=2$. En este último caso falla la fórmula de Grassmann $M=1+1-m$. Si se quita el vacío, como en
+el modelo afín (Modelo~\ref{mod:afin}), esas rectas pasan a ser un par \emph{sin} $m$: es la
+situación que estudian el axioma de dirección (Capítulo~\ref{cap:direccion}) y el paralelismo
+(Capítulo~\ref{cap:paralelismo}).
+\end{intuicion}
+
+\begin{ejem}[$m$ y $M$ en $\Q_+$, en niveles negativos]\label{c3:mMQ}
+Por el Ejemplo~\ref{c3:orbQ}, para $A=1/6$ y $B=1/10$ (nivel $-2$):
+\[
+m(A,B)=\delta(1/30)=-3,\qquad M(A,B)=\delta(1/2)=-1.
+\]
+En general, en $\Q_+$, $m(a,b)$ es el nivel del máximo común divisor (mínimo de exponentes) y
+$M(a,b)$ el del mínimo común múltiplo (máximo de exponentes), y ambos existen siempre. Observe que
+$m+M=-4=\delta A+\delta B$: es la fórmula que el axioma modular (Capítulo~\ref{cap:modular})
+pedirá en general.
+\end{ejem}
+
+\begin{ejem}[$m$ y $M$ en $\Lin\K$]
+En $\Lin\K$, $m(U,W)=\delta(U\cap W)$ y $M(U,W)=\delta(U+W)$. Con $U=S_{-3}+\gen{e_5}$ y
+$W=S_{-3}+\gen{e_7}$, ambos de nivel $-2$: $U\cap W=S_{-3}$ y $U+W=S_{-3}+\gen{e_5,e_7}$, de modo que
+$m(U,W)=-3$ y $M(U,W)=-1$.
+\end{ejem}
+
+\begin{ejem}[Un par sin $m$]\label{c3:sinm}
+En LibreP (Modelo~\ref{mod:LibreP}), $2/7$ y $3/7$ (nivel $0$) no tienen cota inferior común: una
+cota común tendría exponente $\le0$ en $2$ y en $3$, y no estaría en el modelo. Así $m(2/7,3/7)$
+no existe, y $M(2/7,3/7)=\delta(6/7)=1$.
+\end{ejem}
+
+\begin{negativos}
+En LibreP, $2/25$ y $3/25$ tienen nivel $-1$, $m(2/25,3/25)$ no existe y
+$M(2/25,3/25)=\delta(6/25)=0$. Dividir por $5$ es una traslación de nivel del modelo, así que el
+mismo par aparece en todo nivel negativo: $2/5^k$ y $3/5^k$ tienen nivel $1-k$.
+\end{negativos}
+
+\section{El axioma de incidencia}
+
+\begin{axioma}[Ax2 (incidencia)]\label{ax:2}
+Sean $A,B\in\C$. Existe $E\in\C$ con $\max\{\delta(A),\delta(B)\}\le\delta(E)$ tal que
+\[
+u^*(A,B)_z=u^*(E)_z\qquad\text{para todo } z\ge\max\{\delta(A),\delta(B)\}.
+\]
+\end{axioma}
+\Lean{Ax2bLibre, ax2bLibre\_iff}
+
+\noindent En palabras: las cotas superiores comunes de $A$ y $B$ son exactamente los objetos que
+están encima de un único $E$. El enunciado no presupone $M$ (que podría no estar definido) y no
+afirma nada sobre las cotas inferiores. En el lenguaje del cociente
+(Proposición~\ref{c3:cociente}), Ax2 dice que \emph{todo par de clases tiene supremo}: el $E$ del
+axioma es una cota superior común (porque $E\in u^*(E)_{\delta E}$) que está debajo de todas las
+demás; y, recíprocamente, un supremo cumple la igualdad de órbitas.
+
+\begin{intuicion}
+Dos subespacios de $\R^n$ generan un subespacio, el menor que los contiene: dos puntos distintos
+generan una recta; un punto y una recta que no lo contiene, un plano. Ax2 pide exactamente esto,
+en todos los niveles, positivos y negativos.
+\end{intuicion}
+
+\begin{teo}[Partes derivadas del Ax2]\label{thm:derivadosAx2}
+Supongamos Ax2. Para todos $A,B\in\C$:
+\begin{itemize}
+\item[0)] $u^*(A,B)\ne\emptyset$; por lo tanto $M(A,B)$ está definido.
+\item[b)] Si $E$ es como en el Ax2, entonces $\delta(E)=M(A,B)$, $A\,u\,E$ y $B\,u\,E$.
+\item[a)] Si existe $m(A,B)$, hay $D\in[m(A,B)]$ tal que
+\[
+u_*(A,B)_z=u_*(D)_z\qquad\text{para todo } z\le\min\{\delta(A),\delta(B)\}.
+\]
+Es decir: si hay alguna cota inferior común, hay una mayor cota inferior común.
+\end{itemize}
+\end{teo}
+\Lean{ax2bLibre\_iff, axiomas\_derivados}
+\begin{proof}
+0) y b). Sea $E$ el del Ax2 y $z=\delta(E)$, que cumple $z\ge\max\{\delta A,\delta B\}$. Como
+$E\,u\,E$, se tiene $E\in u^*(E)_z=u^*(A,B)_z$; es decir, $A\,u\,E$ y $B\,u\,E$. En particular
+$u^*(A,B)\ne\emptyset$, $M(A,B)$ está definido y $M(A,B)\le\delta(E)$. Recíprocamente, sea
+$F\in u^*(A,B)_w$ una cota superior común cualquiera. Por la Observación~\ref{c3:obsorb}.a,
+$w\ge\max\{\delta A,\delta B\}$, así que el axioma se aplica al nivel $w$: $F\in u^*(E)_w$, es decir
+$E\,u\,F$, de donde $\delta(E)\le w$. Tomando $F$ de nivel $M(A,B)$ se obtiene
+$\delta(E)\le M(A,B)$. Luego $\delta(E)=M(A,B)$.
+
+a) Sea $D\in u_*(A,B)$ de nivel $m=m(A,B)$ (existe por la definición de máximo). Se prueba que
+$u_*(A,B)_z\subset u_*(D)_z$. Sea $X\in u_*(A,B)_z$. Aplicando b) al par $(X,D)$, hay $E'$, cota
+superior común de $X$ y $D$, que está debajo de toda cota superior común de ambos (es el $E$ del
+Ax2 para el par $(X,D)$). Como $A$ y $B$ son cotas superiores comunes de $X$ y de $D$, se tiene
+$E'\,u\,A$ y $E'\,u\,B$; así $E'\in u_*(A,B)$, y por la maximalidad de $m$,
+$\delta(E')\le m=\delta(D)$. Pero $D\,u\,E'$, luego $\delta(D)\le\delta(E')$; los niveles son iguales
+y la Proposición~\ref{c3:propu}.b da $E'\cong D$. Como $X\,u\,E'$, por compatibilidad $X\,u\,D$, es
+decir $X\in u_*(D)_z$.
+
+La otra inclusión es la transitividad: si $Y\,u\,D$, como $D\,u\,A$ y $D\,u\,B$, también $Y\,u\,A$ e
+$Y\,u\,B$.
+\end{proof}
+
+\begin{obs}
+La parte a) dice que el ínfimo existe \emph{si hay alguna cota inferior común}; no se pide que todo
+par tenga ínfimo. Esta asimetría es deliberada: es la que deja lugar a los pares sin $m$ de
+LibreP, $\Af\K$ y $\Dos\,\K$. Observe también que la prueba de a) usa el Ax2 para pares $(X,D)$
+cualesquiera, no solo para $(A,B)$.
+\end{obs}
+
+\begin{prop}[$m$ y $M$ como extremos de niveles]\label{c3:prop21}
+\begin{itemize}
+\item[a)] Si existe $m(A,B)$:
+$m(A,B)=\max\{w\le\min\{\delta A,\delta B\}:u_*(A,B)_w\ne\emptyset\}$.
+\item[b)] $M(A,B)=\min\{w\ge\max\{\delta A,\delta B\}:u^*(A,B)_w\ne\emptyset\}$ (con Ax2, siempre
+definido).
+\end{itemize}
+\end{prop}
+\Lean{prop21aO, prop21bO}
+\begin{proof}
+Por la Observación~\ref{c3:obsorb}.a, todo nivel $w$ con $u_*(A,B)_w\ne\emptyset$ cumple
+$w\le\min\{\delta A,\delta B\}$, y todo nivel con $u^*(A,B)_w\ne\emptyset$ cumple
+$w\ge\max\{\delta A,\delta B\}$. Agregar esa restricción no cambia los conjuntos de niveles de la
+Definición~\ref{def:Mm}.
+\end{proof}
+
+\section{Observaciones y propiedades}
+
+En toda esta sección, $A\in[x]$ y $B\in[y]$, con $x,y\in\Z$ cualesquiera, y se supone Ax2 (para
+que $M$ esté definido).
+
+\begin{obs}[Observaciones 4.1 a 4.5]\label{c3:obs45}
+\begin{itemize}
+\item[4.1)] $M(A,B)=\min\{k:u^*(A,B)_k\ne\emptyset\}$ y, si existe,
+$m(A,B)=\max\{k:u_*(A,B)_k\ne\emptyset\}$.
+\item[4.2)] $\max\{x,y\}\le M(A,B)$; si existe $m$, $m(A,B)\le\min\{x,y\}$.
+\item[4.3)] Si $A\cong B$, entonces $m(A,B)=x=M(A,B)$. Si $A\,u\,B$, entonces $m(A,B)=x$ y
+$M(A,B)=y$.
+\item[4.4)] Si $x=y$ y $A\not\cong B$, entonces $M(A,B)>x$, y $m(A,B)<x$ si existe.
+\item[4.5)] $m$ y $M$ son simétricos: $m(A,B)=m(B,A)$ (uno existe si y solo si el otro existe) y
+$M(A,B)=M(B,A)$.
+\end{itemize}
+\end{obs}
+\Lean{obs4\_1\_mO, obs4\_1\_MO, obs4\_4O, obs4\_6O, obs4\_7O, obs4\_8O, obs4\_9O, obs4\_10O}
+\begin{proof}
+4.1) Es la Definición~\ref{def:Mm} escrita nivel por nivel: $\delta(u^*(A,B))$ es el conjunto de los
+$k$ con $u^*(A,B)_k\ne\emptyset$.
+
+4.2) Es la Proposición~\ref{c3:cotas}.
+
+4.3) Si $A\,u\,B$, entonces $A$ es cota inferior común de $A$ y $B$ (porque $A\,u\,A$), de nivel
+$x$; por 4.2, $m(A,B)\le\min\{x,y\}=x$, luego $m(A,B)=x$. Del mismo modo, $B$ es cota superior
+común de nivel $y=\max\{x,y\}$, y $M(A,B)=y$. Si $A\cong B$, entonces $A\,u\,B$ y $x=y$.
+
+4.4) Por 4.2, $M(A,B)\ge x$. Si fuera $M(A,B)=x$, habría $E\in[x]$ con $A\,u\,E$ y $B\,u\,E$; dos
+objetos comparables del mismo nivel son congruentes (Proposición~\ref{c3:propu}.b), así que
+$A\cong E\cong B$, contra la hipótesis. El caso de $m$ es igual, con una cota inferior común de
+nivel $x$.
+
+4.5) Las órbitas $u^*(A,B)$ y $u_*(A,B)$ son intersecciones, que no dependen del orden.
+\end{proof}
+
+\begin{negativos}
+Para $1/30$ y $1/42$ (nivel $-3$, no congruentes en $\Q_+$): $M=\delta(1/6)=-2>-3$ y
+$m=\delta(1/210)=-4<-3$, como predice 4.4. Para $1/30\,u\,1/2$: $m=-3$ y $M=-1$, como predice 4.3.
+\end{negativos}
+
+\begin{prop}[Propiedades básicas]\label{prop:basicas}
+Supongamos Ax2 y sean $A,B,C\in\C$.
+\begin{itemize}
+\item[a)] Si existe $m(A,B)$, hay $D\in[m(A,B)]$ con $D\,u\,A$ y $D\,u\,B$; hay $E\in[M(A,B)]$ con
+$A\,u\,E$ y $B\,u\,E$.
+\item[b)] Si existe algún $D$ con $D\,u\,A$ y $D\,u\,B$, entonces existe $m(A,B)$.
+\item[c)] Si $A,B\in[x]$, existe $m(A,B)$ y $m(A,B)=x$, entonces $A\cong B$.
+\item[d)] Si $A\,u\,B$: si existe $m(A,C)$, entonces existe $m(B,C)$ y $m(A,C)\le m(B,C)$; y
+$M(A,C)\le M(B,C)$.
+\item[e)] Si $A\cong B$: $m(A,C)$ existe si y solo si $m(B,C)$ existe, y entonces son iguales;
+y $M(A,C)=M(B,C)$.
+\item[f)] El $D$ de a) está encima de toda cota inferior común de $A$ y $B$, y el $E$ de a) está
+debajo de toda cota superior común; ambos son únicos salvo $\cong$.
+\end{itemize}
+\end{prop}
+\Lean{prop22aO, prop22bO, prop22cO, prop23O, prop24aO, prop24bO, prop25O, prop26aO, prop26bO, prop27aO, prop27bO, prop28aO, prop28bO}
+\begin{proof}
+a) $m(A,B)$ es el máximo de $\delta(u_*(A,B))$, así que es el nivel de algún elemento $D$ de
+$u_*(A,B)$. Del mismo modo, $M(A,B)$ (definido por el Teorema~\ref{thm:derivadosAx2}.0) es el nivel
+de algún $E\in u^*(A,B)$.
+
+b) $D\in u_*(A,B)$, que no es vacío.
+
+c) Por a) hay $D\in[x]$ con $D\,u\,A$ y $D\,u\,B$. Por la Proposición~\ref{c3:propu}.b, $D\cong A$ y
+$D\cong B$; luego $A\cong B$.
+
+d) Si $X\in u_*(A,C)$, entonces $X\,u\,A\,u\,B$, así que $X\in u_*(B,C)$: toda cota inferior común de
+$A$ y $C$ lo es de $B$ y $C$. Luego, si existe $m(A,C)$, existe $m(B,C)$ y $m(A,C)\le m(B,C)$. Del
+mismo modo, si $F\in u^*(B,C)$, entonces $A\,u\,B\,u\,F$ y $F\in u^*(A,C)$; luego
+$\delta(u^*(B,C))\subset\delta(u^*(A,C))$ y $M(A,C)\le M(B,C)$.
+
+e) Por la Observación~\ref{c3:obsorb}.c, $u_*(A,C)=u_*(B,C)$ y $u^*(A,C)=u^*(B,C)$.
+
+f) Sea $D_0$ el del Teorema~\ref{thm:derivadosAx2}.a. Como $D\in u_*(A,B)_{m}=u_*(D_0)_{m}$, se
+tiene $D\,u\,D_0$ con el mismo nivel, luego $D\cong D_0$. Toda cota inferior común $X$ cumple
+$X\,u\,D_0$, y por compatibilidad $X\,u\,D$. Del mismo modo, sea $E_0$ el del Ax2: por el
+Teorema~\ref{thm:derivadosAx2}.b tiene nivel $M(A,B)$, y como $E\in u^*(A,B)_{M}=u^*(E_0)_{M}$, se
+tiene $E_0\,u\,E$ con el mismo nivel, luego $E\cong E_0$; toda cota superior común $F$ cumple
+$E_0\,u\,F$, y por compatibilidad $E\,u\,F$. Unicidad: si $D$ y $D'$ cumplen a), cada uno está
+encima del otro por lo recién probado, y la Proposición~\ref{c3:propu}.b da $D\cong D'$. Igual para
+$E$ y $E'$.
+\end{proof}
+
+\section{Contraejemplos}
+
+\begin{contra}[$\Z\times\{0,1\}$: no hay cotas superiores comunes]\label{c3:ZBool}
+En $\Z\times\{0,1\}$ (Modelo~\ref{mod:ZZ}), $(0,0)$ y $(0,1)$ no tienen ninguna cota superior común,
+porque $u$ conserva el color. Ni siquiera vale la parte 0) del Teorema~\ref{thm:derivadosAx2}, y
+$M((0,0),(0,1))$ no está definido. Lo mismo pasa con $(-3,0)$ y $(-3,1)$ en el nivel $-3$.
+\end{contra}
+
+\begin{contra}[La corbata: hay cotas superiores, pero no una menor]\label{c3:corbata}
+En el producto corbata $\times\,\Zfin$ (Modelo~\ref{mod:prod}), los objetos $(a,0)$ y $(b,0)$
+(nivel $1$) tienen dos cotas superiores comunes minimales, $(c,0)$ y $(d,0)$, de nivel $2$, e
+incomparables. Aquí $M((a,0),(b,0))=2$ está definido, pero no hay ningún $E$ como en el Ax2: un tal
+$E$ sería una cota superior común (como en la prueba del Teorema~\ref{thm:derivadosAx2}) que está
+debajo de $(c,0)$ y de $(d,0)$; su primera componente $f$ cumpliría $a,b\le f\le c,d$ en la
+corbata, y no hay tal $f$. Este modelo cumple todos los demás axiomas: Ax2 no se deduce de ellos.
+\end{contra}
+\Lean{MCorbata, tabla\_ax2b}
+
+\begin{negativos}
+Trasladando por $-3e_0$ en el factor $\Zfin$: $(a,-3e_0)$ y $(b,-3e_0)$ tienen nivel $-2$, y sus
+cotas superiores comunes minimales $(c,-3e_0)$ y $(d,-3e_0)$, de nivel $-1$, son incomparables. Ax2
+falla en todo nivel.
+\end{negativos}
+
+\begin{resumen}
+\begin{itemize}
+\item $m(A,B)=\max\delta(u_*(A,B))$ (si hay cota inferior común) y $M(A,B)=\min\delta(u^*(A,B))$:
+definiciones duales por el orden.
+\item Ax2: las cotas superiores comunes de $A$ y $B$ son las que están encima de un $E$.
+\item Con Ax2 son teoremas: $M$ siempre está definido, $\delta(E)=M$, y existe el ínfimo cuando hay
+alguna cota inferior común.
+\item Ejemplo en $\Q_+$: para $1/6$ y $1/10$ (nivel $-2$), $m=-3$ y $M=-1$.
+\item Sin Ax2: $\Z\times\{0,1\}$ (sin cotas superiores) y la corbata (sin cota mínima).
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En $\Q_+$, calcule $m$ y $M$ para $\tfrac{7}{4}$ (nivel $-1$) y $\tfrac16$ (nivel $-2$),
+y verifique que $m+M=\delta(\tfrac74)+\delta(\tfrac16)$.\end{ejer}
+\begin{ejer} En $\Z^2$, calcule $m$ y $M$ de $(-3,0)$ y $(0,-3)$. ¿Se cumple el Ax2 en $\Z^2$?
+\end{ejer}
+\begin{ejer} Pruebe, sin usar Ax2, que si $A\,u\,B$ entonces $B$ cumple la condición del Ax2 para
+el par $(A,B)$.\end{ejer}
+\begin{ejer} En LibreP, pruebe que $10/49$ y $3/7$ (nivel $0$) no tienen cota inferior común y que
+$M(10/49,3/7)=2$. Compare con $\max\{\delta A,\delta B\}+1$.\end{ejer}
+
+% =====================================================================
+\chapter{Las operaciones $\Up$ y $\Dn$}\label{cap:flechas}
+% =====================================================================
+
+La Proposición~\ref{prop:basicas}.f dice que, con Ax2, dos objetos tienen una menor cota superior
+común, única salvo congruencia, y una mayor cota inferior común cuando tienen alguna. Este capítulo
+les da nombre: $A\Up B$ (``$A$ arriba $B$'') y $A\Dn B$ (``$A$ abajo $B$''). Son el supremo y el
+ínfimo en el cociente, los análogos de la suma y la intersección de subespacios.
+
+\begin{defi}[Flechas]\label{def:flechas}
+Supongamos Ax2 y sean $A,B\in\C$.
+\begin{itemize}
+\item[a)] $A\Up B$ es el $E$ de la Proposición~\ref{prop:basicas}.f: un objeto de nivel $M(A,B)$
+encima de $A$ y de $B$. Está definido para todo par.
+\item[b)] Si existe $m(A,B)$, $A\Dn B$ es el $D$ de la Proposición~\ref{prop:basicas}.f: un objeto de
+nivel $m(A,B)$ debajo de $A$ y de $B$.
+\end{itemize}
+Ambos son únicos salvo $\cong$, y
+\[\delta(A\Up B)=M(A,B),\qquad\delta(A\Dn B)=m(A,B).\]
+En el cociente $\C/\!\cong$, $A\Up B$ es el supremo de $A$ y $B$ para $u$, y $A\Dn B$ es su ínfimo
+cuando tienen una cota inferior común.
+\end{defi}
+\Lean{flechaArribaO, arriba\_specO, flechaAbajoO; en el cociente: arribaO\_le, le\_abajoO, isGLB\_abajo}
+
+\begin{eleccion}
+Si se quiere que $A\Up B$ sea un \emph{objeto} de $\C$ y no una clase, hay que elegir un
+representante de cada clase $\{E\in[M(A,B)]:A\,u\,E,\ B\,u\,E\}$, simultáneamente para todos los
+pares: eso es una función de elección sobre una familia en general infinita de conjuntos no vacíos.
+Al leer $A\Up B$ como una clase no se elige nada. En los modelos donde $\cong$ es la igualdad, la
+clase tiene un solo elemento y la distinción desaparece. Cuando en una prueba se escribe ``sea
+$E=A\Up B$'', debe leerse ``sea $E$ un elemento de la clase $A\Up B$'': es una sola elección, lícita
+sin el axioma de elección. Por la misma razón, las igualdades entre flechas se escriben con
+$\cong$.
+\end{eleccion}
+
+\begin{intuicion}
+En $\R^n$, $U\Up W=U+W$ es el menor subespacio que contiene a ambos, y $U\Dn W=U\cap W$. Con niveles
+iguales a la dimensión, la fórmula de Grassmann dice
+$\delta(U\Up W)+\delta(U\Dn W)=\delta U+\delta W$.
+\end{intuicion}
+
+\begin{ejem}[Flechas en los modelos]\label{c3:ejflechas}
+En $\Q_+$, $a\Up b=\mathrm{mcm}(a,b)$ y $a\Dn b=\mathrm{mcd}(a,b)$, con la extensión a exponentes
+negativos (máximo y mínimo de exponentes). En $\Lin\K$, $U\Up W=U+W$ y $U\Dn W=U\cap W$. En
+$\Q^\times$, $\frac16\Up(-\frac1{10})$ es la clase $\{\frac12,-\frac12\}$. En LibreP,
+$\frac27\Up\frac37\cong\frac67$ y $\frac27\Dn\frac37$ no está definido. Las formas en los demás
+modelos están en la Sección~\ref{c3:secmodelos}.
+\end{ejem}
+
+\begin{negativos}
+En $\Q_+$, con $A=1/6$ y $B=1/10$ (nivel $-2$):
+\[
+A\Up B=\tfrac12\ (\text{nivel }-1),\qquad A\Dn B=\tfrac1{30}\ (\text{nivel }-3).
+\]
+En $\Lin\K$, $(S_{-3}+\gen{e_5})\Up(S_{-3}+\gen{e_7})=S_{-3}+\gen{e_5,e_7}$ y
+$(S_{-3}+\gen{e_5})\Dn(S_{-3}+\gen{e_7})=S_{-3}$.
+\end{negativos}
+
+\begin{prop}[Propiedades de las flechas]\label{prop:flechas}
+Supongamos Ax2. Para $A,B,C,D\in\C$, y suponiendo que existen los $\Dn$ que aparecen:
+\begin{itemize}
+\item[a)] $A\Up A\cong A$; $A\,u\,(A\Up B)$ y $B\,u\,(A\Up B)$; $A\,u\,B\iff A\Up B\cong B$;
+$A\Up B\cong B\Up A$. Duales para $\Dn$: $A\Dn A\cong A$; $(A\Dn B)\,u\,A$ y $(A\Dn B)\,u\,B$;
+$A\,u\,B\iff A\Dn B\cong A$; $A\Dn B\cong B\Dn A$.
+\item[b)] (Monotonía) Si $A\,u\,B$ y $C\,u\,D$, entonces $(A\Up C)\,u\,(B\Up D)$, y
+$(A\Dn C)\,u\,(B\Dn D)$ cuando existe $A\Dn C$ (entonces también existe $B\Dn D$).
+\item[c)] (Caracterización) $C\cong A\Up B$ si y solo si $A\,u\,C$, $B\,u\,C$ y $C$ está debajo de
+toda cota superior común de $A$ y $B$. Dual: $C\cong A\Dn B$ (con $m(A,B)$ existente) si y solo si
+$C\,u\,A$, $C\,u\,B$ y $C$ está encima de toda cota inferior común de $A$ y $B$.
+\item[d)] Si $z\ge\max\{\delta A,\delta B\}$: $u^*(A\Up B)_z=u^*(A)_z\cap u^*(B)_z$. Dual: si existe
+$m(A,B)$ y $z\le\min\{\delta A,\delta B\}$, $u_*(A\Dn B)_z=u_*(A)_z\cap u_*(B)_z$.
+\end{itemize}
+\end{prop}
+\Lean{prop29aO a prop39bO, arribaO\_congr}
+\begin{proof}
+c) Si $C\cong A\Up B$, por compatibilidad $C$ hereda las propiedades de $A\Up B$
+(Proposición~\ref{prop:basicas}.f). Recíprocamente, si $C$ cumple las tres condiciones, entonces
+$C\in u^*(A,B)$ y $C\,u\,(A\Up B)$ (porque $A\Up B$ es cota superior común), y también
+$(A\Up B)\,u\,C$ (porque $A\Up B$ está debajo de toda cota superior común); por la
+Proposición~\ref{c3:propu}.b, $C\cong A\Up B$. El dual es igual: si $C$ es cota inferior común,
+existe $m(A,B)$, y $C$ y $A\Dn B$ quedan uno debajo del otro.
+
+a) $A$ es cota superior común de $A$ y $A$ y está debajo de toda cota superior de $A$; por c),
+$A\cong A\Up A$. Que $A\Up B$ está encima de $A$ y de $B$ es su definición. Si $A\,u\,B$, entonces
+$B$ es cota superior común de $A$ y $B$, y toda cota superior común está encima de $B$; por c),
+$B\cong A\Up B$. Recíprocamente, si $A\Up B\cong B$, entonces $A\,u\,(A\Up B)$ y por compatibilidad
+$A\,u\,B$. La simetría es la de $u^*(A,B)$. Los duales son iguales, con cotas inferiores (si
+$A\,u\,B$, $A$ es cota inferior común, así que $m(A,B)$ existe).
+
+b) $A\,u\,B\,u\,(B\Up D)$ y $C\,u\,D\,u\,(B\Up D)$, así que $B\Up D$ es cota superior común de $A$ y
+$C$; por c), $(A\Up C)\,u\,(B\Up D)$. Para $\Dn$: $(A\Dn C)\,u\,A\,u\,B$ y $(A\Dn C)\,u\,C\,u\,D$, así que
+$A\Dn C$ es cota inferior común de $B$ y $D$; luego existe $m(B,D)$ y, por c),
+$(A\Dn C)\,u\,(B\Dn D)$.
+
+d) Sea $E$ el del Ax2 para $(A,B)$. Por la Proposición~\ref{prop:basicas}.f, $E\cong A\Up B$, y por
+la Observación~\ref{c3:obsorb}.c, $u^*(A\Up B)_z=u^*(E)_z=u^*(A,B)_z=u^*(A)_z\cap u^*(B)_z$. El dual
+es el Teorema~\ref{thm:derivadosAx2}.a, con $D\cong A\Dn B$.
+\end{proof}
+
+\begin{obs}
+Como en todo orden parcial, el supremo es asociativo: $(A\Up B)\Up C\cong A\Up(B\Up C)$, porque
+ambos lados son el supremo de $\{A,B,C\}$ (Ejercicio). Para el ínfimo hay que cuidar la existencia:
+si $A$, $B$ y $C$ tienen una cota inferior común, todos los ínfimos que aparecen existen.
+\end{obs}
+
+\begin{contra}[Las flechas no distribuyen]\label{c3:rombo}
+En $\Lin\K$ sean $S=S_{-3}$, $X=S+\gen{e_0}$, $Y=S+\gen{e_1}$ y $Z=S+\gen{e_0+e_1}$, los tres de nivel
+$-2$. Entonces $X\Up Y=Y\Up Z=X\Up Z=S+\gen{e_0,e_1}$ (nivel $-1$) y $X\Dn Y=X\Dn Z=Y\Dn Z=S$ (nivel
+$-3$). Luego
+\[
+X\Dn(Y\Up Z)=X\ne S=(X\Dn Y)\Up(X\Dn Z).
+\]
+Es el \emph{rombo} $M_3$: tres rectas de un plano por el origen, aquí en los niveles $-3$, $-2$ y
+$-1$. En $\Q_+$, en cambio, $\Up$ y $\Dn$ distribuyen, porque el máximo y el mínimo de enteros
+distribuyen. La distributividad no es un axioma; se estudia en el Capítulo~\ref{cap:distrib}.
+\end{contra}
+\Lean{rombo, Exponentes.respuesta\_negativa}
+
+\begin{resumen}
+\begin{itemize}
+\item $A\Up B$ es la menor cota superior común (siempre existe con Ax2); $A\Dn B$ la mayor cota
+inferior común (si hay alguna). Son clases de congruencia.
+\item $\delta(A\Up B)=M(A,B)$ y $\delta(A\Dn B)=m(A,B)$.
+\item Caracterización: $C\cong A\Up B$ si y solo si $C$ es cota superior común y está debajo de todas.
+\item Monotonía, idempotencia, conmutatividad, $A\,u\,B\iff A\Up B\cong B$, e igualdad de órbitas.
+\item En $\Q_+$: $\frac16\Up\frac1{10}=\frac12$ y $\frac16\Dn\frac1{10}=\frac1{30}$; en $\Lin\K$ no
+distribuyen (rombo).
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Calcule en $\Q_+$: $\tfrac{9}{10}\Up\tfrac{4}{3}$ y $\tfrac{9}{10}\Dn\tfrac{4}{3}$, y
+verifique que la suma de sus niveles es $\delta(\tfrac9{10})+\delta(\tfrac43)$.\end{ejer}
+\begin{ejer} Calcule en $\Q_+$: $\tfrac1{12}\Up\tfrac5{18}$ y $\tfrac1{12}\Dn\tfrac5{18}$ (niveles
+$-3$ y $-2$). ¿En qué niveles quedan?\end{ejer}
+\begin{ejer} Pruebe la asociatividad de $\Up$ a partir de la caracterización
+(Proposición~\ref{prop:flechas}.c).\end{ejer}
+\begin{ejer} Dé un ejemplo en $\Q^\times$ de dos objetos $A\ne A'$ con $A\Up B\cong A'\Up B$ para
+todo $B$.\end{ejer}
+
+% =====================================================================
+\chapter{El axioma de construcción}\label{cap:construccion}
+% =====================================================================
+
+Los axiomas anteriores no impiden que la estructura tenga un ``fondo'' o un ``techo'' relativos:
+por ejemplo, que debajo de un objeto haya muy pocas cosas, o que solo haya dos direcciones para
+subir. El axioma de construcción dice que siempre hay suficientes objetos, en cualquier nivel, para
+\emph{generar} un objeto dado a partir de otro que está debajo, y para \emph{cortarlo} con algo de
+cualquier nivel. Es el axioma que obliga a que haya objetos ``nuevos'' tanto hacia arriba como hacia
+los niveles negativos.
+
+\section{El axioma}
+
+\begin{axioma}[Ax3 (construcción)]\label{ax:3}
+Sean $x<y$ enteros, $A\in[x]$ y $B\in[y]$ con $A\,u\,B$.
+\begin{itemize}
+\item[a)] Para todo $z<y$ existe $C\in[z]$ con $B\cong A\Up C$.
+\item[b)] Para todo $w>x$ existe $D\in[w]$ tal que existe $m(B,D)$ y $A\cong B\Dn D$.
+\end{itemize}
+\end{axioma}
+\Lean{Ax3O}
+
+\noindent En a) el nivel $z$ puede ser arbitrariamente negativo: $B$ se obtiene como supremo de $A$
+con objetos de \emph{cualquier} nivel por debajo de $y$, incluso muy por debajo de $x$. En b), $A$
+se obtiene como ínfimo de $B$ con objetos de cualquier nivel por encima de $x$, incluso muy por
+encima de $y$. Las dos partes son independientes entre sí (Contraejemplo~\ref{c3:cajas}), y por eso
+la base mínima las cuenta como dos enunciados, Ax3.a y Ax3.b. El axioma usa $\Up$ y $\Dn$, que
+dependen del Ax2; con el Ax2 se puede escribir usando solo el orden.
+
+\begin{prop}[Ax3 en forma de orden]\label{prop:Ax3orden}
+Supongamos Ax2. El Ax3 equivale a: para $A\in[x]$, $B\in[y]$, $x<y$, $A\,u\,B$,
+\begin{itemize}
+\item[a)] para todo $z<y$ hay $C\in[z]$ con $C\,u\,B$ tal que todo $X$ con $A\,u\,X$ y $C\,u\,X$
+cumple $B\,u\,X$;
+\item[b)] para todo $w>x$ hay $D\in[w]$ con $A\,u\,D$ tal que todo $X$ con $X\,u\,B$ y $X\,u\,D$
+cumple $X\,u\,A$.
+\end{itemize}
+Cada parte equivale a la parte correspondiente del Ax3.
+\end{prop}
+\Lean{Ax3Orden, ax3O\_iff\_ax3Orden, ax3Orden\_iff}
+\begin{proof}
+Se fijan $A$, $B$ con $A\,u\,B$ y $x<y$.
+
+a) Sea $C\in[z]$. Por la caracterización (Proposición~\ref{prop:flechas}.c), $B\cong A\Up C$ si y solo
+si: $A\,u\,B$, $C\,u\,B$, y $B$ está debajo de toda cota superior común de $A$ y $C$, es decir, todo
+$X$ con $A\,u\,X$ y $C\,u\,X$ cumple $B\,u\,X$. La primera condición es dato; las otras dos son las
+de a). Así, para cada $z$, un $C$ sirve para el Ax3.a si y solo si sirve para a).
+
+b) Sea $D\in[w]$. Si $D$ sirve para el Ax3.b, entonces $A\cong B\Dn D$, de modo que $A\,u\,D$
+(Proposición~\ref{prop:flechas}.a) y, por la caracterización dual, todo $X$ con $X\,u\,B$ y $X\,u\,D$
+cumple $X\,u\,(B\Dn D)$ y, por compatibilidad, $X\,u\,A$. Recíprocamente, si $D$ cumple b), entonces
+$A$ es cota inferior común de $B$ y de $D$ (pues $A\,u\,B$ y $A\,u\,D$), así que existe $m(B,D)$; y
+$A$ está encima de toda cota inferior común. Por la caracterización dual, $A\cong B\Dn D$.
+\end{proof}
+
+\noindent La forma de orden es la que se usa para verificar el axioma en los modelos: no hace falta
+calcular flechas, solo comparar.
+
+\begin{intuicion}
+En $\R^3$, sea $A$ un punto de un plano $B$. Con $z=1$, a) pide una recta $C\subset B$ con
+$A\Up C=B$: cualquier recta de $B$ que no pase por $A$. Con $w=1$, b) pide una recta $D$ por $A$
+con $B\Dn D=A$: cualquier recta por $A$ que no esté en $B$. Pero el Ax3 pide esto para
+\emph{todos} los niveles: con $w=3$, un objeto de dimensión $3$ que corte al plano $B$ exactamente
+en el punto $A$ (imposible en $\R^3$, posible en $\R^5$); con $z=-5$, un objeto de nivel $-5$ que
+junto con $A$ genere $B$. El Ax3 dice que la estructura no tiene techo (parte b) ni fondo
+(parte a). Ninguna geometría de dimensión finita lo cumple; el espacio $\K^{(\Z)}$ de $\Lin\K$ sí.
+\end{intuicion}
+
+\begin{ejem}[Ax3 en $\Q_+$, en niveles negativos]\label{c3:Ax3Q}
+Sean $A=\tfrac1{30}$ (nivel $-3$) y $B=\tfrac16$ (nivel $-2$); $A\,u\,B$ porque $B/A=5$.
+\begin{itemize}
+\item[a)] Con $z=-6$: se busca $C$ de nivel $-6$ con $\mathrm{mcm}(A,C)=B$. Se toma un primo que no
+aparece, $7$, y $C=B/7^4=\tfrac{1}{6\cdot7^4}$, de nivel $-2-4=-6$. Exponente a exponente,
+$\max(A,C)$ tiene $-1$ en $2$, $-1$ en $3$, $\max(-1,0)=0$ en $5$ y $\max(0,-4)=0$ en $7$: es $B$.
+\item[b)] Con $w=0$: $D=A\cdot11^3=\tfrac{1331}{30}$, de nivel $-3+3=0$. El mínimo de exponentes de
+$B$ y $D$ tiene $-1$ en $2$, $-1$ en $3$, $\min(0,-1)=-1$ en $5$ y $\min(0,3)=0$ en $11$: es
+$\tfrac1{30}=A$.
+\end{itemize}
+En general, en $\Zfin$: para a), $c=b-k\,e_j$ con $j$ fuera de los soportes de $a$ y $b$ y
+$k=y-z$; para b), $d=a+k\,e_j$ con $j$ fuera de los soportes y $k=w-x$. La construcción usa que hay
+infinitas coordenadas (infinitos primos) y que los exponentes pueden ser negativos.
+\end{ejem}
+\Lean{minimo\_canedo, tabla\_consistencia}
+
+\begin{ejem}[Ax3 en $\Lin\K$]\label{c3:Ax3Lin}
+a) Sean $A\subset B$, $k=\delta B-\delta A>0$ y $z<\delta B$. Se eligen $w_1,\dots,w_k\in B$ que
+completan una base de $B$ módulo $A$, y un subespacio conmensurable $A'\subset A$ de nivel $z-k$
+(existe porque $z-k<\delta A$ y $A$ contiene colas $S_a$, que tienen subespacios conmensurables
+de todo nivel $\le a$). Entonces $C=A'+\gen{w_1,\dots,w_k}$ tiene nivel $z$, está en $B$ y
+$A+C=B$. b) Sean $S_a\subset A\subset B\subset S_b$ y $w>\delta A$. El subespacio
+$D=A+\gen{e_j:b\le j<b+w-\delta A}$ tiene nivel $w$ y $B\cap D=A$, porque los $e_j$ con $j\ge b$ son
+independientes de $S_b\supset B$.
+\end{ejem}
+\Lean{sistema\_lineal}
+
+\begin{negativos}
+En $\Lin\K$, con $A=S_{-5}$ y $B=S_{-3}$: para $z=-7$, $C=S_{-9}+\gen{e_{-5},e_{-4}}$ tiene nivel
+$-7$ y $S_{-5}+C=S_{-3}$. Para $w=-4$, $D=S_{-5}+\gen{e_{-3}}$ tiene nivel $-4$ y
+$S_{-3}\cap D=S_{-5}$. Todo ocurre en niveles negativos.
+\end{negativos}
+
+\section{Contraejemplos}
+
+\begin{contra}[$\Z\times\Z$ no cumple Ax3]\label{c3:ZZ}
+En $\Z^2$ (Modelo~\ref{mod:ZZ}) sean $A=(0,0)$, $B=(1,1)$ y $z=1$. Un $C$ de nivel $1$ es $(a,1-a)$,
+y $A\Up C=(\max(a,0),\max(1-a,0))$. Para que sea $(1,1)$ haría falta $a=1$ y $1-a=1$: imposible.
+Falla Ax3.a. Intuitivamente, $\Z^2$ es demasiado pequeño: solo tiene dos direcciones. En niveles
+negativos ocurre lo mismo: con $A=(-3,-3)$ (nivel $-6$), $B=(-2,-2)$ (nivel $-4$) y $z=-5$, un
+$C=(a,-5-a)$ debería cumplir $\max(-3,a)=-2$ y $\max(-3,-5-a)=-2$, es decir $a=-2$ y $a=-3$.
+\end{contra}
+\Lean{ZZ\_no\_ax3}
+
+\begin{contra}[Cajas: Ax3.a y Ax3.b son independientes]\label{c3:cajas}
+Sea $\mathrm{Caja}_{\ge}$ (Modelo~\ref{mod:cajas}): los $v\in\Zfin$ con $v_i\ge0$ para $i\ge2$, con el
+orden coordenada a coordenada. Las coordenadas $0$ y $1$ son libres.
+\begin{itemize}
+\item Falla Ax3.a con $A=0$, $B=e_0+e_1$, $z=0$: si $C\,u\,B$, entonces $C_i\le0$ para $i\ge2$ y, por
+estar en la caja, $C_i=0$; para que $\max(C,0)=B$ hace falta $C_0=C_1=1$, y entonces
+$\delta C=2\ne0$. No se puede bajar por coordenadas nuevas. Se cumple Ax3.b, porque se puede subir
+por las coordenadas $i\ge2$.
+\item En la caja opuesta $\mathrm{Caja}_{\le}$ ($v_i\le0$ para $i\ge2$) falla Ax3.b con $A=0$,
+$B=e_0+e_1$, $w=1$: si $A\,u\,D$, entonces $D_i\ge0$, luego $D_i=0$ para $i\ge2$, y $D$ de nivel $1$
+es $e_0$ o $e_1$; en ambos casos $D\,u\,B$ y $B\Dn D=D\not\cong0$. Se cumple Ax3.a.
+\end{itemize}
+Cada caja cumple todos los demás axiomas de la base.
+\end{contra}
+\Lean{sMas\_falla\_ax3a, sMenos\_falla\_ax3b, tabla\_ax3a, tabla\_ax3b}
+
+\begin{negativos}
+En $\mathrm{Caja}_{\ge}$ la falla de Ax3.a ocurre también por completo en niveles negativos: con
+$A=-2e_0-2e_1$ (nivel $-4$), $B=-e_0-e_1$ (nivel $-2$) y $z=-4$, todo $C\,u\,B$ tiene $C_i=0$ para
+$i\ge2$, y $\max(A,C)=B$ obliga a $C_0=C_1=-1$, es decir $C=B$, de nivel $-2\ne-4$.
+\end{negativos}
+
+\noindent Del mismo modo, en el conglomerado monoidal (Modelo~\ref{mod:monoidal}) con $X_-$ finito
+falla Ax3.a, y con $X_+$ finito falla Ax3.b; en la familia de ortantes (Modelo~\ref{mod:ortantes}),
+Ax3.a pide que haya infinitas coordenadas sin cota inferior, y Ax3.b infinitas sin cota superior.
+
+\section{Consecuencias}
+
+\begin{prop}\label{c3:41-43}
+Supongamos Ax2 y Ax3. Sea $A\in[x]$.
+\begin{itemize}
+\item[a)] Para todo $y>x$ hay $B\in[y]$ con $A$ no debajo de $B$; para todo $z<x$ hay $C\in[z]$
+con $C$ no debajo de $A$.
+\item[b)] Si $x<y$ y $A\,u\,B$ con $B\in[y]$: hay $C\in[x]$ con $B\cong A\Up C$ y $A\not\cong C$, y
+hay $D\in[y]$ con $A\cong B\Dn D$ y $B\not\cong D$.
+\item[c)] Para todo $y\in\Z$ hay $B\in[y]$ tal que existe $m(A,B)$.
+\item[d)] Si $x<y$ y $x<z$, hay $B\in[y]$ y $C\in[z]$ con $A\cong B\Dn C$.
+\end{itemize}
+\end{prop}
+\Lean{prop37O, prop41aO, prop41bO, prop42O, prop43O}
+\begin{proof}
+a) Por D1 (un teorema de la base mínima, Corolario~\ref{coro:D1D2}) hay $F\in[x-1]$ con $F\,t\,A$,
+luego $F\,u\,A$. El Ax3.b aplicado a $F\,u\,A$ con $w=y>x-1$ da $D\in[y]$ con $F\cong A\Dn D$. Si
+fuera $A\,u\,D$, tendríamos $A\Dn D\cong A$ (Proposición~\ref{prop:flechas}.a), de nivel $x\ne x-1$:
+absurdo. Luego $A$ no está debajo de $D$. Para la segunda parte, por D1 hay $G\in[x+1]$ con
+$A\,u\,G$, y el Ax3.a aplicado a $A\,u\,G$ con $z<x<x+1$ da $C\in[z]$ con $G\cong A\Up C$; si fuera
+$C\,u\,A$, sería $A\Up C\cong A$, de nivel $x\ne x+1$: absurdo.
+
+b) El Ax3.a con $z=x<y$ da $C\in[x]$ con $B\cong A\Up C$; si fuera $C\cong A$, sería
+$A\Up C\cong A\Up A\cong A$, de nivel $x\ne y$. El Ax3.b con $w=y>x$ da $D\in[y]$ con
+$A\cong B\Dn D$; si fuera $D\cong B$, sería $B\Dn D\cong B$, de nivel $y\ne x$.
+
+c) Si $y\ge x$, por la Proposición~\ref{c3:propu}.d hay $B\in[y]$ con $A\,u\,B$, y $A$ es cota
+inferior común de $A$ y $B$. Si $y<x$, hay $B\in[y]$ con $B\,u\,A$, y $B$ es cota inferior común. En
+ambos casos existe $m(A,B)$. (Esta parte no usa Ax3.)
+
+d) Sea $B\in[y]$ con $A\,u\,B$ (Proposición~\ref{c3:propu}.d). El Ax3.b aplicado a $A\,u\,B$ con
+$w=z>x$ da $C\in[z]$ con $A\cong B\Dn C$.
+\end{proof}
+
+\begin{obs}
+La parte a) generaliza D2, que la da solo para $y=x+1$ y $z=x-1$: con el Ax3, un objeto nunca está
+debajo de todo un nivel superior ni encima de todo un nivel inferior, a cualquier distancia. Por
+eso, en el Corolario~\ref{coro:D1D2}, D2 se deduce de D1, Ax3.a y Ax3.b.
+\end{obs}
+
+\begin{negativos}
+En $\Q_+$, con $A=1/30$ (nivel $-3$) y $B=1/6$ (nivel $-2$), la parte b) se ve así: $C=1/42$
+tiene el nivel $-3$ de $A$, es distinto de $A$ y $\mathrm{mcm}(1/30,1/42)=1/6$; y $D=7/30$ tiene el
+nivel $-2$ de $B$, es distinto de $B$ y $\mathrm{mcd}(1/6,7/30)=1/30$.
+\end{negativos}
+
+\begin{resumen}
+\begin{itemize}
+\item Ax3.a: si $A\,u\,B$, $B$ es supremo de $A$ con un objeto de cualquier nivel $z<\delta B$.
+\item Ax3.b: si $A\,u\,B$, $A$ es ínfimo de $B$ con un objeto de cualquier nivel $w>\delta A$.
+\item Con Ax2 se escribe solo con el orden (Proposición~\ref{prop:Ax3orden}).
+\item Lo cumplen $\Q_+$ y $\Lin\K$ (por ejemplo entre $1/30$ y $1/6$, o entre $S_{-5}$ y $S_{-3}$); lo
+fallan $\Z^2$ y las cajas, que separan Ax3.a de Ax3.b.
+\item Consecuencia: ningún objeto está debajo de todo un nivel superior ni encima de todo uno inferior.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En $\Q_+$, con $A=\tfrac14$ (nivel $-2$) y $B=\tfrac{15}{4}$ (nivel $0$), encuentre $C$ de
+nivel $-5$ con $A\Up C=B$ y $D$ de nivel $1$ con $B\Dn D=A$.\end{ejer}
+\begin{ejer} En $\Z^2$, ¿se cumple Ax3.b? Dé una prueba o un contraejemplo.\end{ejer}
+\begin{ejer} En $\mathrm{Caja}_{\le}$, verifique Ax3.a para $A=0$, $B=e_0+e_1$ y $z=-1$.\end{ejer}
+\begin{ejer} Pruebe que el conglomerado monoidal con $X_-=\{y\}$ (un solo generador negativo) no cumple
+Ax3.a, usando $A=y$ (nivel $-1$), $B=0$ y $z=-1$. (Sugerencia: describa todos los objetos que están
+debajo de $0$.)\end{ejer}
+
+% =====================================================================
+\chapter{La propiedad fundamental de la congruencia}\label{cap:congfund}
+% =====================================================================
+
+La congruencia $A\cong B$ se definió mirando un solo nivel: los predecesores inmediatos,
+$t_*(A)=t_*(B)$. Es natural preguntarse si la elección de ese nivel importa: ¿qué pasa si se miran
+los sucesores inmediatos, o los objetos de diez niveles más abajo, o los de tres niveles más arriba?
+Con Ax2 y Ax3 la respuesta es que no importa: basta mirar \emph{cualquier} otro nivel, arriba o
+abajo, y basta mirar uno solo. Con Ax1 también se puede mirar el nivel inmediato superior. En todo
+el capítulo, $A,B\in[x]$, con $x\in\Z$ cualquiera.
+
+\begin{intuicion}
+En $\R^3$ una recta queda determinada por sus puntos (nivel inferior), por los planos que la
+contienen (nivel superior), y también por cualquiera de esas dos familias leída a mayor distancia:
+por los espacios de dimensión $5$ que la contienen, si se la mira dentro de $\R^6$. El teorema dice
+que en la teoría abstracta pasa lo mismo, en todo nivel entero.
+\end{intuicion}
+
+\section{Congruencia por los niveles de $M$ y $m$}
+
+\begin{prop}[Congruencia por $M$ y $m$]\label{c3:Mm}
+Sean $A,B\in[x]$.
+\begin{itemize}
+\item[a)] Con Ax2, $M(A,B)=x\iff A\cong B$.
+\item[b)] Si existe $m(A,B)$: $m(A,B)=x$ si y solo si $A\cong B$. Además, sin suponer la existencia,
+$A\cong B$ si y solo si existe $m(A,B)$ y $m(A,B)=x$.
+\end{itemize}
+\end{prop}
+\Lean{Dimz.Congruencia.M\_eq\_iff, sup\_nivel\_iff, m\_eq\_iff, inf\_nivel\_iff, cong\_iff\_m}
+\begin{proof}
+a) Si $M(A,B)=x$, hay $C\in[x]$ con $A\,u\,C$ y $B\,u\,C$; dos objetos comparables del mismo nivel
+son congruentes (Proposición~\ref{c3:propu}.b), así que $A\cong C\cong B$. Recíprocamente, si
+$A\cong B$, la Observación~\ref{c3:obs45} (4.3) da $M(A,B)=x$.
+
+b) Si $m(A,B)=x$, hay $D\in[x]$ con $D\,u\,A$ y $D\,u\,B$, y como antes $A\cong D\cong B$. Si
+$A\cong B$, entonces $A\,u\,A$ y $A\,u\,B$, así que $A$ es cota inferior común: existe $m(A,B)$, es
+$\le x$ por 4.2 y $\ge\delta(A)=x$; luego $m(A,B)=x$.
+\end{proof}
+
+\noindent Así, $A\not\cong B$ significa exactamente que el supremo sube de nivel y que el ínfimo,
+si existe, baja de nivel (Observación~\ref{c3:obs45}, 4.4).
+
+\section{El teorema}
+
+\begin{teo}[Propiedad fundamental de la congruencia]\label{thm:fundamental}
+Supongamos Ax1, Ax2 y Ax3. Para $A,B\in[x]$ son equivalentes:
+\begin{itemize}
+\item[a)] $A\cong B$, es decir $t_*(A)=t_*(B)$;
+\item[b)] $t^*(A)=t^*(B)$;
+\item[c)] $u^*(A)_z=u^*(B)_z$ para todo $z>x$;
+\item[d)] $u_*(A)_w=u_*(B)_w$ para todo $w<x$;
+\item[e)] $u^*(A)_z=u^*(B)_z$ para algún $z>x$;
+\item[f)] $u_*(A)_w=u_*(B)_w$ para algún $w<x$;
+\item[g)] $M(A,B)=x$;
+\item[h)] existe $m(A,B)$ y $m(A,B)=x$.
+\end{itemize}
+Las equivalencias entre a), c), d), e), f), g) y h) no usan Ax1.
+\end{teo}
+\Lean{Dimz.Congruencia.fundamental, cong\_iff\_tSup, tSup\_eq\_of\_cong, cong\_iff\_uSup\_todo, cong\_iff\_uInf\_todo, cong\_iff\_uSup\_existe, cong\_iff\_uInf\_existe}
+
+\begin{proof}
+Se prueban las cadenas a)$\Rightarrow$c)$\Rightarrow$e)$\Rightarrow$a) y
+a)$\Rightarrow$d)$\Rightarrow$f)$\Rightarrow$a), y luego se agregan g), h) y b).
+
+\emph{a) $\Rightarrow$ c) y a) $\Rightarrow$ d).} Si $A\cong B$, la compatibilidad de $u$ con $\cong$
+(Proposición~\ref{c3:propu}.c) da $A\,u\,X\iff B\,u\,X$ y $X\,u\,A\iff X\,u\,B$ para todo $X$. Así
+$u^*(A)_z=u^*(B)_z$ y $u_*(A)_w=u_*(B)_w$ en todo nivel.
+
+\emph{c) $\Rightarrow$ e) y d) $\Rightarrow$ f).} Basta tomar $z=x+1$ y $w=x-1$.
+
+\emph{f) $\Rightarrow$ a).} Sea $w<x$ con $u_*(A)_w=u_*(B)_w$. Por la Proposición~\ref{c3:propu}.d hay
+$D\in[w]$ con $D\,u\,A$. Como $w<x$, el Ax3.a se aplica a $D\,u\,A$, y con el nivel $z=w<x$ da
+$C\in[w]$ con $A\cong D\Up C$. Entonces $C\,u\,(D\Up C)$ y, por compatibilidad, $C\,u\,A$: así
+$C\in u_*(A)_w$. También $D\in u_*(A)_w$. Por la hipótesis, $C$ y $D$ están en $u_*(B)_w$, es decir,
+$C\,u\,B$ y $D\,u\,B$: $B$ es cota superior común de $D$ y $C$. Por la caracterización
+(Proposición~\ref{prop:flechas}.c), $(D\Up C)\,u\,B$, y por compatibilidad $A\,u\,B$. Como $A$ y $B$
+tienen el mismo nivel, $A\cong B$.
+
+\emph{e) $\Rightarrow$ a).} Es el dual. Sea $z>x$ con $u^*(A)_z=u^*(B)_z$. Hay $C\in[z]$ con $A\,u\,C$.
+Como $x<z$, el Ax3.b se aplica a $A\,u\,C$, y con el nivel $w=z>x$ da $D\in[z]$ tal que existe
+$m(C,D)$ y $A\cong C\Dn D$. Entonces $A\,u\,D$, así que $C,D\in u^*(A)_z=u^*(B)_z$: $B\,u\,C$ y $B\,u\,D$.
+Así $B$ es cota inferior común de $C$ y $D$, y por la caracterización dual $B\,u\,(C\Dn D)$, y por
+compatibilidad $B\,u\,A$. Como tienen el mismo nivel, $A\cong B$.
+
+\emph{a) $\Leftrightarrow$ g) y a) $\Leftrightarrow$ h).} Son la Proposición~\ref{c3:Mm}.
+
+Hasta aquí no se usó Ax1: la compatibilidad y la transitividad de $u$ no lo usan
+(Proposición~\ref{c3:propu}.c), y el Ax3 y las flechas solo dependen del Ax2.
+
+\emph{a) $\Leftrightarrow$ b).} Con Ax1, $u$ y $t$ coinciden entre niveles consecutivos
+(Proposición~\ref{c3:propu}.a), así que $t^*(A)=u^*(A)_{x+1}$ y $t^*(B)=u^*(B)_{x+1}$. Entonces b) es
+e) con $z=x+1$, que implica a); y a) implica c), en particular b).
+\end{proof}
+
+\begin{obs}
+Las dos ``vueltas'' f)$\Rightarrow$a) y e)$\Rightarrow$a) son el corazón del teorema, y cada una usa
+una mitad distinta del Ax3: mirar \emph{hacia abajo} (f) usa Ax3.a, la parte que construye hacia
+abajo; mirar \emph{hacia arriba} (e) usa Ax3.b. El nivel $w$ o $z$ que se mira puede estar
+arbitrariamente lejos de $x$, y no tiene signo: si $x=-3$, mirar el nivel $w=-10$ basta.
+\end{obs}
+
+\begin{ejem}[En el nivel $-3$]\label{c3:fundQx}
+En $\Q^\times$ (Modelo~\ref{mod:DFU}), $A=1/30$ y $B=-1/30$ son de nivel $-3$, distintos y
+congruentes: tienen los mismos predecesores ($\pm1/60$, $\pm1/90$, $\pm1/150$, \dots) y, como
+predice el teorema, los mismos sucesores ($\pm1/15$, $\pm1/10$, $\pm1/6$, $\pm7/30$, \dots) y las
+mismas cotas en todo nivel; por ejemplo, ambos están debajo de $\pm1$ y de $\pm7$, y encima de
+$\pm1/(30\cdot 11^5)$. También $M(A,B)=m(A,B)=-3$. En cambio $1/30$ y $1/42$ comparten el sucesor
+$1/6$ pero no el sucesor $1/10$ (pues $\tfrac{1/10}{1/42}=\tfrac{21}{5}\notin\Z$), y no son
+congruentes. De acuerdo con g) y h): $M(1/30,1/42)=\delta(1/6)=-2$ y
+$m(1/30,1/42)=\delta(1/210)=-4$, ambos distintos de $-3$.
+\end{ejem}
+
+\begin{ejem}[En $\Lin\K$, mirando lejos]
+En $\Lin\K$, sean $U=S_{-4}+\gen{e_5}$ y $W=S_{-4}+\gen{e_6}$, de nivel $-3$. Por el teorema, como
+$U\ne W$, sus órbitas difieren en todo nivel. Por ejemplo, en el nivel $w=-6$ (tres niveles abajo),
+$S_{-7}+\gen{e_{-5}+e_5}$, de nivel $-6$, está contenido en $U$ y no en $W$, porque $e_{-5}+e_5\notin W$; y
+en el nivel $z=0$, $S_{-4}+\gen{e_5,e_7,e_8,e_9}$ contiene a $U$ y no a $W$.
+\end{ejem}
+
+\begin{contra}[Sin Ax1, b) se separa de a)]
+En el duplicado del $0$ (Modelo~\ref{mod:dup}), que cumple Ax2 y Ax3 pero no Ax1: $a_0'\cong0$, de
+modo que valen a) y, por compatibilidad, c) a h). Pero $t^*(a_0')=\{e_0\}$ y
+$t^*(0)=\{e_i:i\in\N\}$: falla b). Es exactamente lo que dice la última frase del teorema: solo la
+equivalencia con b) necesita Ax1.
+\end{contra}
+
+\begin{resumen}
+\begin{itemize}
+\item Con Ax2, $A\cong B$ si y solo si $M(A,B)=x$; y si y solo si existe $m(A,B)$ y vale $x$.
+\item Propiedad fundamental: con Ax2 y Ax3, la congruencia se detecta mirando las órbitas en
+cualquier nivel, de arriba o de abajo, y basta un nivel.
+\item Mirar abajo usa Ax3.a; mirar arriba usa Ax3.b; mirar los sucesores inmediatos usa además Ax1.
+\item Ejemplo: $1/30\cong-1/30$ en $\Q^\times$ (nivel $-3$); $1/30\not\cong1/42$, con $M=-2$ y $m=-4$.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En $\Q^\times$, verifique directamente que $u^*(1/30)_{0}=u^*(-1/30)_{0}$ y describa ese
+conjunto.\end{ejer}
+\begin{ejer} En $\Q_+$, encuentre un objeto de nivel $-6$ que esté debajo de $1/30$ y no de $1/42$, como
+garantiza el teorema con $w=-6$.\end{ejer}
+\begin{ejer} Señale en qué pasos de la prueba del Teorema~\ref{thm:fundamental} se usa que $w<x$ y
+que $z>x$. ¿Qué dice el teorema si se toma $w=x$?\end{ejer}
+\begin{ejer} En el duplicado del $0$, compruebe que $M(a_0',0)=0$ y que existe $m(a_0',0)=0$, como
+predice la Proposición~\ref{c3:Mm} (que no usa Ax1).\end{ejer}

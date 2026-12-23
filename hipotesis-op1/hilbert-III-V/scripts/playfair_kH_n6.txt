@@ -1,0 +1,16 @@
+n=6 k=0: objetos=2825
+   Def. 8.D (P y ℓ sobre un fondo común): existe en 0, falla en 273420
+   corregida (P sin cota inferior común con ℓ): existe en 0, falla en 0
+   paralelas = mismas trazas en los H_i (rectas): 972315 pares coinciden, 0 no
+n=6 k=1: objetos=2451
+   Def. 8.D (P y ℓ sobre un fondo común): existe en 0, falla en 138880
+   corregida (P sin cota inferior común con ℓ): existe en 66960, falla en 0
+   paralelas = mismas trazas en los H_i (rectas): 768180 pares coinciden, 0 no
+n=6 k=2: objetos=2144
+   Def. 8.D (P y ℓ sobre un fondo común): existe en 0, falla en 69440
+   corregida (P sin cota inferior común con ℓ): existe en 4200, falla en 64320
+   paralelas = mismas trazas en los H_i (rectas): 604450 pares coinciden, 0 no
+n=6 k=3: objetos=1683
+   Def. 8.D (P y ℓ sobre un fondo común): existe en 0, falla en 34720
+   corregida (P sin cota inferior común con ℓ): existe en 252, falla en 31920
+   paralelas = mismas trazas en los H_i (rectas): 371091 pares coinciden, 0 no

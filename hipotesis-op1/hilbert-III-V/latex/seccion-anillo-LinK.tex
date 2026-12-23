@@ -1,0 +1,25 @@
+% Para integrar en la sección de Hilbert, a continuación de «El plano es K^2» (Teorema H.T plano K2).
+% Cambia la observación final de esa subsección: el cálculo en Lin R ya está formalizado.
+% Fuente Lean: hipotesis-op1/hilbert-III-V/lean/HilbertIIIV/AnilloLin.lean
+% (compila sobre el árbol Lean de planos-pequenos/lean).
+
+\subsection{El anillo de coordenadas del modelo lineal}
+
+\begin{teo}[El anillo de $\Lin\K$ es $\K$] \label{H.T anillo LinK}
+Sea $\K$ un cuerpo cualquiera. En $\Lin\K$, para todo fondo $o$ de cualquier nivel
+$\delta o\in\mathbb Z$, todo plano $\pi$ sobre $o$, toda recta $h\le\pi$ y todo par de puntos afines
+$O\neq E$, el anillo de división de la recta $O\vee E$ (Teorema~\ref{H.T anillo}) es isomorfo a $\K$.
+En particular, en el modelo $\mathbb R^n=\Lin\mathbb R$ el anillo de coordenadas es $\mathbb R$ y cada
+plano es $\mathbb R^2$ con sus rectas afines (Teorema~\ref{H.T plano K2}), en cualquier nivel.
+\end{teo}
+\Lean{vec\_existe, indep, suma\_vec, mul\_vec, psi\_biy, anillo\_K, anillo\_lin\_K,
+anillo\_lin\_real}
+
+\begin{proof}[Idea]
+Se eligen vectores $x$ para $O$, $z$ para la dirección de $L=O\vee E$ (de modo que $x+z$ represente
+a $E$) y $u$ para otra dirección de $h$; son independientes sobre el fondo. Los puntos afines de $L$
+son los $x+kz$ con $k\in\K$. La suma de la carta se puede calcular con cualquier punto auxiliar fuera
+de $L$; con $W=x+u$, la traslación lleva $W$ a $x+kz+u$ y luego $x+k'z$ a $x+(k+k')z$. La homotecia
+de centro $O$ que lleva $E$ a $x+kz$ lleva $W$ a $x+ku$ y $x+k'z$ a $x+kk'z$. Cada paso identifica un
+punto porque su vector está en las dos rectas que se cortan en él.
+\end{proof}

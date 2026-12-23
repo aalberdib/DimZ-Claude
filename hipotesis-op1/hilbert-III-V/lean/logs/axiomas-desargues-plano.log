@@ -1,0 +1,7 @@
+'HilbertIIIV.desargues_plano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.desargues_en_ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.paso_espacial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.fuera_corta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.rec_inf_planos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.lado_no_centro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.U_ne_V' depends on axioms: [propext, Classical.choice, Quot.sound]

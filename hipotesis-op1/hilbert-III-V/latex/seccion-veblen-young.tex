@@ -1,0 +1,37 @@
+% Para integrar en la sección de Hilbert (coordenadas de ventanas), después del teorema de
+% Desargues espacial y antes de «Ventanas-plano sin Desargues». Usa \Lean del consolidado.
+% Fuente Lean: hipotesis-op1/hilbert-III-V/lean/HilbertIIIV/DesarguesPlano.lean.
+
+\subsection{Desargues en todo plano de un espacio}
+
+Una ventana $[o,\Omega]$ tiene \emph{tres puntos por recta} si toda recta sobre $o$ contenida en
+$\Omega$ tiene al menos tres puntos.
+
+\begin{teo}[Veblen--Young, parte geométrica] \label{H.T vy}
+Sea $[o,\Omega]$ una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, en
+cualquier nivel $\delta o\in\mathbb Z$. Todo plano $\pi\le\Omega$ cumple Desargues: si dos
+triángulos $PQR$, $P'Q'R'$ de $\pi$ están en perspectiva desde $O$, son no degenerados y sus lados
+correspondientes son distintos, los puntos $(P\vee Q)\wedge(P'\vee Q')$, $(P\vee R)\wedge(P'\vee R')$
+y $(Q\vee R)\wedge(Q'\vee R')$ están en una recta de $\pi$.
+\end{teo}
+\Lean{fuera\_corta, rec\_inf\_planos, lado\_no\_centro, paso\_espacial, U\_ne\_V,
+desargues\_plano, desargues\_en\_ventana}
+
+\begin{proof}[Idea]
+Como la ventana es generada, hay un punto $V\le\Omega$ fuera de $\pi$, y $\pi\vee V$ es un espacio.
+Sea $V'$ un tercer punto de la recta $O\vee V$; no está en $\pi$. Los triángulos $PQV$ y $P'Q'V'$
+están en perspectiva desde $O$ y en planos distintos; por Desargues espacial, el corte
+$X=(P\vee Q)\wedge(P'\vee Q')$ está en la recta de $U_1=(P\vee V)\wedge(P'\vee V')$ y
+$U_2=(Q\vee V)\wedge(Q'\vee V')$. Lo mismo con $PRV$, $P'R'V'$ y con $QRV$, $Q'R'V'$, usando
+$U_3=(R\vee V)\wedge(R'\vee V')$. Los $U_i$ son distintos y están fuera de $\pi$. Si generan un plano
+$\tau$, entonces $\tau\neq\pi$ y los tres cortes están en la recta $\tau\wedge\pi$. Si están
+alineados, los tres cortes están en esa recta y en $\pi$, así que coinciden.
+\end{proof}
+
+\begin{obs}
+La otra mitad del teorema de Veblen--Young (coordenar un espacio desarguesiano con un anillo de
+división) se cita y no se formaliza. Con el Teorema~\ref{H.T nodes}, la frontera queda completa:
+una ventana-plano es desarguesiana si está dentro de una ventana generada de altura $\ge4$ con tres
+puntos por recta, y puede no serlo si no lo está. Para coordenar sin agregar axiomas basta trabajar
+dentro de esas ventanas. En $\Lin\K$ cada recta tiene $|\K|+1\ge3$ puntos.
+\end{obs}

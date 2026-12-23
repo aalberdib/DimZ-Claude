@@ -1,0 +1,200 @@
+\addcontentsline{toc}{section}{9. Propiedad fundamental de $\cong$ en $\Z$-espacios}
+\section*{9. Propiedad fundamental de $\cong$ en $\Z$-espacios}
+
+\addcontentsline{toc}{subsection}{Propiedades de $M$ y $m$ relacionadas con $\cong$}
+\subsection*{Propiedades de $M$ y $m$ relacionados con $\cong$}
+
+\begin{prop} \label{9.P.M es x si y solo si cong}
+	Sean $A,B \in [x]$, entonces $M(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $M(A,B)=x$, entonces\\
+		$min\{w \in \Z: u^*(A,B)_w \ne \emptyset\} = x$ por definición \ref{4.D Definicion M y m} de $M(A,B)$.\\
+		Así $u^*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u^*(A,B)_x)$\\
+		por tanto $C \in [x], AuC, BuC$, implican que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Leftarrow$)] Coincide con la Obs 4.6.
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.m es x si y solo si cong}
+	Sean $A,B \in [x]$, entonces si $\exists m(A,B)$ se cumple:\\
+	$m(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$ tal que $\exists m(A,B)$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $m(A,B)=x$, entonces\\
+		$max\{z \in \Z: u_*(A,B)_z \ne \emptyset\} = x$ por definición \ref{4.D Definicion M y m} de $m(A,B)$.\\
+		Así $u_*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u_*(A,B)_x)$\\
+		por tanto $C \in [x], CuA, CuB$, implican que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Leftarrow$)] Coincide con la Obs 4.6.
+	\end{description} 
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Propiedades de $\uparrow$ y $\downarrow$ relacionadas con $\cong$}
+\subsection*{Propiedades de $\uparrow$ y $\downarrow$ relacionadas con $\cong$}
+
+\begin{prop} \label{9.P.Cong ssi t*arriba iguales}
+	Sean $A,B \in [x]$, entonces $(A \cong B) \Leftrightarrow t^*(A) = t^*(B)$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces:\\
+		$C \in t^*(A)$ si y solo si $C \in [x+1]$ y $AtC$, por definición \ref{1.D.Operadores t*} de $t^*(A)$\\
+		si y solo si $C \in [x+1]$ y $BtC$, por hipótesis y por Proposición \ref{2.P. Cong es compatible con t}.\\
+		si y solo si $C \in t^*(B)$ por definición \ref{1.D.Operadores t*} de $t^*(B)$\\
+		Así: $t^*(A) = t^*(B)$.
+		\item[($\Leftarrow$)] Si $t^*(A) = t^*(B)$, entonces:\\
+		Sabemos que $(A \uparrow B) \in [M(A,B)]$ por la Obs 5.6.\\
+		Por otra parte, $(\exists C \in [x+1]): AtC$, por D1 en la definición \ref{1.D.Definicion t}, luego $C \in t^*(A)$\\
+		entonces $C \in t^*(B)$, de donde $BtC$ por hipótesis.\\
+		Como $AtC \wedge BtC$ entonces  $(A \uparrow B)uC$, por Proposición \ref{3.P Prop Basicas de u}.a, Proposición \ref{4.P Propiedad de m y M para unicidad}.b y Definición \ref{5.D.Definiciones de flechas}.b.\\
+		de donde $M(A,B) \le x+1$ por la Obs 3.1 y tenemos dos posibilidades: \\
+		$M(A,B)=x$ ó $M(A,B)=x+1$, en el primer caso se cumple que $A \cong B$, consideremos el segundo caso donde $A \uparrow B \in [x+1]$.\\
+		En este caso, $(\exists D \in [x+1]) (A \uparrow B) \downarrow D \cong A$, por Ax3.b.\\
+		Luego $AtD$ con $D \in [x+1]$, por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b y Proposición \ref{3.P Prop Basicas de u}.a (nota al pie).\\
+		De aquí, $D \in t^*(A)$, por definición \ref{1.D.Operadores t*} de $t^*(A)$ y $D \in t^*(B)$ por hipótesis.\\
+		Luego $BtD$, por definición \ref{1.D.Operadores t*} de $t^*(B)$ y considerando $Bt(A \uparrow B)$, tenemos que $Bu((\A \uparrow B) \downarrow D)$, por la definición \ref{5.D.Definiciones de flechas} de $\downarrow$ y la Proposición \ref{4.P Propiedad de m y M para unicidad}.a., además $\exists m((\A \uparrow B), D)$.\\
+		Considerando que $m((A \uparrow B),D) \ge x$, por definición \ref{4.D Definicion M y m} de $m((A \uparrow B),D)$,\\
+		tenemos dos casos: que $m((A \uparrow B),D) = x+1$ ó que $m((A \uparrow B),D)= x$.\\
+		En el primer caso, $(A \uparrow B) \cong D$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.e,\\
+		de donde $(A \uparrow B) \downarrow D \cong (A \uparrow B)$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.a.\\
+		De esta manera $ A \cong ((A \uparrow B) \downarrow D) \cong (A \uparrow B)$ 
+		por tanto $A \cong B$ por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.e.\\
+		En el segundo caso, $(A \uparrow B) \downarrow D \cong B$,\\
+		pues $Bu((A \uparrow B) \downarrow D)$ y aplicando la Proposición \ref{9.P.m es x si y solo si cong}.\\
+		Así: $A \cong ((A \uparrow B) \downarrow D) \cong B$.\\
+		En todos los casos tratados: $A \cong B$
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi para todo u*arriba iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(\forall z > x) (u^*(A)_z = u^*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(\forall z > x) (u^*(A)_z = u^*(B)_z)$, entonces\\
+		como $x+1 > x$, $u^*(A)_{x+1} = u^*(B)_{x+1}$\\
+		entonces $t^*(A)=t^*(B)$ por definición \ref{1.D.Operadores t*} de $t^*$.\\
+		Así $A \cong B$ por Proposición \ref{9.P.Cong ssi t*arriba iguales}.
+		\item[($\Leftarrow$)] Si $A \cong B$\\
+		Sea $z > x$ y sea $C \in u^*(A)_z$, entonces:\\
+		$C \in [z] \wedge AuC$ por definición \ref{3.D.Definicion u*} de $u^*$\\
+		de aquí, $BuC$, pues $A \cong B$ y Proposición \ref{3.P Compatibilidad de u con cong}.a.\\
+		entonces $C \in u^*(B)_z$, por tanto $u^*(A)_z \subset u^*(B)_z$.\\
+		De manera similar vemos que $u^*(B)_z \subset u^*(A)_z$.\\
+		Por tanto: $(\forall z > x) u^*(A)_z = u^*(B)_z$.
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi para todo u*abajo iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(\forall z < x) (u_*(A)_z = u_*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(\forall z > x) (u_*(A)_z = u_*(B)_z)$, entonces\\
+		como $x-1 < x$, $u_*(A)_{x-1} = u_*(B)_{x-1}$\\
+		entonces $t_*(A)=t_*(B)$ por definición \ref{3.D.Definicion u*} de $u_*$.\\
+		Así $A \cong B$ por Obs 2.7.
+		\item[($\Leftarrow$)] Si $A \cong B$\\
+		Sea $z < x$ y sea $C \in u_*(A)_z$, entonces:\\
+		$C \in [z] \wedge CuA$ por definición \ref{3.D.Definicion u*} de $u_*$\\
+		de aquí, $CuB$, pues $A \cong B$ y Proposición \ref{3.P Compatibilidad de u con cong}.b.\\
+		entonces $C \in u_*(B)_z$, por tanto $u_*(A)_z \subset u_*(B)_z$.\\
+		De manera similar vemos que $u_*(B)_z \subset u_*(A)_z$.\\
+		Por tanto: $(\forall z < x) u_*(A)_z = u_*(B)_z$.
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi existe u*abajo iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$A \cong B \Leftrightarrow (\exists w < x) (u_*(A)_w = u_*(B)_w)$ \footnote{Esta proposición fue realizada en el Taller de Investigación I/2018, también a sugerencia de Marcos Canedo.}.
+\end{prop}
+
+\begin{proof} 
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces\\
+		como existe $x-1 < x$, por las definiciones \ref{1.D.Operadores t*}, \ref{3.D.Definicion u*} de $t_*$ y $u_*$, tenemos:\\
+		$u_*(A)_{x-1} = t_*(A) = t_*(B) = u_*(B)_{x-1}$\\
+		entonces $u_*(A)_{x-1} = u_*(B)_{x-1}$ \\
+		Así $(\exists w < x) (u_*(A)_w = u_*(B)_w)$.
+		\item[($\Leftarrow$)] Si $(\exists w < x) (u_*(A)_w = u_*(B)_w)$\\
+		Existe $D \in [w]$ tal que $DuA$ por Proposición \ref{3.P Existencias para u}.b.\\
+		Así $DuB$ por hipótesis. Así, $\exists m(A,B)$\\
+		Por tanto $Du(A \downarrow B)$ por  la Proposición \ref{4.P Propiedad de m y M para unicidad}.a.\\
+		de aquí vemos que $m(A,B) \ge w$ por Propiedad \ref{4.P Prop fundamental de m y M (antes def)} de $m$.\\
+		Existe $C \in [w]$ tal que $(C \uparrow D) \cong A$, por Ax3.a.\\
+		Como $Cu(C \uparrow D)$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b, entonces:\\
+		$CuA$ por Proposición \ref{3.P Compatibilidad de u con cong}.b. Además como $C \in [w]$, por hipótesis $CuB$.\\
+		Como $CuB$ y $DuB$, entonces $(C \uparrow D)uB$ por definición \ref{5.D.Definiciones de flechas} de $\uparrow$.\\
+		Así $AuB$ ya que $(C \uparrow D) \cong A$ y por Proposición \ref{3.P Compatibilidad de u con cong}.a.\\
+		Como $AuB$ y $A,B \in [x]$, entonces $A \cong B$ por Proposición \ref{3.P Prop Basicas de u}.c.		
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi existe u*arriba iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$A \cong B \Leftrightarrow (\exists z > x) (u^*(A)_z = u^*(B)_z)$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces\\
+		$t^*(A) = t^*(B)$ por Proposición \ref{9.P.Cong ssi t*arriba iguales}.\\
+		por tanto existe $x+1 > x$ y por las definiciones \ref{1.D.Operadores t*}, \ref{3.D.Definicion u*} de $t^*$ y $u^*$, tenemos:\\
+		$u^*(A)_{x+1} = t^*(A) = t^*(B) = u^*(B)_{x+1}$\\
+		entonces $u^*(A)_{x+1} = u^*(B)_{x+1}$ \\
+		Así $(\exists z > x) (u^*(A)_z = u^*(B)_z)$.
+		\item[($\Leftarrow$)] Si $(\exists z > x) (u^*(A)_z = u^*(B)_z)$\\
+		Existe $C \in [z]$ tal que $AuC$ por Proposición \ref{3.P Existencias para u}.a.\\
+		Así $BuC$ por hipótesis.\\
+		Por tanto $(A \uparrow B)uC$ por la Proposición \ref{4.P Propiedad de m y M para unicidad}.b.\\
+		de aquí vemos que $z \ge M(A,B)$ por definición \ref{4.P Prop fundamental de m y M (antes def)} de $M$.\\
+		Existe $D \in [z]$ tal que $(C \downarrow D) \cong A$, por Ax3.b.\\
+		Como $(C \downarrow D)uD$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b, entonces:\\
+		$AuD$ por Proposición \ref{3.P Compatibilidad de u con cong}.a. Además, como $D \in [z]$, por hipótesis $BuD$.\\
+		Como $BuD$ y $BuC$, entonces $Bu(C \downarrow D)$ por definición \ref{5.D.Definiciones de flechas}  de $\downarrow$.\\
+		Así $BuA$ ya que $(C \downarrow D) \cong A$ y por Proposición \ref{3.P Compatibilidad de u con cong}.b.\\
+		Como $BuA$ y $A,B \in [x]$, entonces $A \cong B$ por Proposición \ref{3.P Prop Basicas de u}.c.		
+	\end{description}
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Propiedad fundamental de $\cong$}
+\begin{prop}[Propiedad fundamental de $\cong$] \label{9.P.Propiedad fundamental de Cong}
+	Sean $A,B \in [x]$, tal que $(A \cong B)$, entonces cada inciso siguiente es equivalente al resto:
+	\begin{description}
+		\item[a)] $(\exists z > x) (u^*(A)_z = u^*(B)_z)$
+		\item[b)] $(\exists z < x) (u_*(A)_z = u_*(B)_z)$
+		\item[c)] $(\forall w > x) (u^*(A)_w = u^*(B)_w)$
+		\item[d)] $(\forall w < x) (u_*(A)_w = u_*(B)_w)$
+		\item[d)] $t^*(A)=t^*(B)$
+		\item[d)] $t^*(A)=t^*(B)$
+	\end{description}
+\end{prop}
+
+\begin{proof}
+	Tomando en cuenta la definición de $\cong$, la Observación 2.7, las Proposiciones \ref{9.P.Cong ssi t*arriba iguales}, \ref{9.P.Cong ssi para todo u*arriba iguales}, \ref{9.P.Cong ssi para todo u*abajo iguales}, \ref{9.P.Cong ssi existe u*abajo iguales} y \ref{9.P.Cong ssi existe u*arriba iguales} se demuestra de manera trivial que cada uno de los incisos es equivalente a $A \cong B$, considerando las propiedades lógicas:
+	\begin{description}
+		\item[a)] $p \Rightarrow (p \vee q)$
+		\item[b)] $(p \vee F) \Rightarrow p$
+	\end{description}
+\end{proof}
+
+\newpage
+

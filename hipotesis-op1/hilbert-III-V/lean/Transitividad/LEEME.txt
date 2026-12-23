@@ -1,0 +1,2 @@
+PlayfairFondo.lean compila dentro del proyecto Lean de transitividad (hipotesis-op1/transitividad/lean), sin modificar sus archivos. playfair_fondo_imposible: [propext, Classical.choice, Quot.sound]
+Rho.lean (rho_mu) compila en el mismo proyecto: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'Continuidad.conm_de_arq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuidad.arq_de_completo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuidad.real_de_arq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuidad.real_de_completo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.campo_de_arq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.real_de_completa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.continuidad_en_ventana' depends on axioms: [propext, Classical.choice, Quot.sound]

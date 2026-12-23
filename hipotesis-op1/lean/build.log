@@ -1,0 +1,237 @@
+⚠ [18431/18445] Replayed Dimz.Seccion1
+⚠ [18432/18445] Ran Dimz.Seccion1:irArts
+⚠ [18433/18445] Replayed Dimz.Seccion2
+⚠ [18434/18445] Ran Dimz.Seccion2:irArts
+⚠ [18435/18445] Replayed Dimz.Seccion3
+⚠ [18436/18445] Ran Dimz.Seccion3:irArts
+⚠ [18437/18445] Replayed Dimz.Seccion4
+⚠ [18438/18445] Ran Dimz.Seccion4:irArts
+⚠ [18439/18445] Replayed Dimz.OpcionBase
+⚠ [18440/18445] Ran Dimz.OpcionBase:irArts
+⚠ [18441/18445] Replayed Dimz.ModeloLibreP
+warning: Dimz/ModeloLibreP.lean:54:17: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Dimz/ModeloLibreP.lean:63:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:126:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:155:20: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:158:20: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:175:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Dimz/ModeloLibreP.lean:196:20: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:201:20: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:220:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:237:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:284:21: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:369:29: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:373:23: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Dimz/ModeloLibreP.lean:376:63: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Dimz/ModeloLibreP.lean:385:26: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:394:33: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:398:23: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Dimz/ModeloLibreP.lean:400:63: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Dimz/ModeloLibreP.lean:376:59: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show ¬(j = p) from fun e => hj e.symm, if_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:400:59: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show ¬(j = p) from fun e => hj e.symm, if_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:373:8: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Dimz/ModeloLibreP.lean:398:8: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Dimz/ModeloLibreP.lean:452:13: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:453:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Dimz/ModeloLibreP.lean:453:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Dimz/ModeloLibreP.lean:453:2: Unused tactic linter: there are no goals left for `try (split_ifs <;> omega)`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Dimz/ModeloLibreP.lean:462:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:473:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dimz/ModeloLibreP.lean:543:16: This simp argument is unused:
+  infAp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P2, P3, Finsupp.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:543:23: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P2, P3, infAp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dimz/ModeloLibreP.lean:551:59: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Dimz/ModeloLibreP.lean:554:59: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+info: Dimz/ModeloLibreP.lean:572:0: 'Dimz.consistencia_sistema_opcion1_con_paralelas' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dimz/ModeloLibreP.lean:573:0: 'Dimz.LibreP.P2_P3_datos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18442/18445] Ran Dimz.ModeloLibreP:irArts
+⚠ [18443/18445] Replayed Dimz
+⚠ [18444/18445] Ran Dimz:irArts
+Build completed successfully (18445 jobs).

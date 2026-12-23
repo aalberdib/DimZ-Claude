@@ -1,0 +1,42 @@
+name = "consolidado"
+defaultTargets = ["BaseMin"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_lib]]
+name = "Dimz"
+globs = ["Dimz.+"]
+
+[[lean_lib]]
+name = "Hilbert"
+globs = ["Hilbert.+"]
+
+[[lean_lib]]
+name = "Consolidado"
+globs = ["Consolidado.+"]
+
+[[lean_lib]]
+name = "Canedo"
+globs = ["Canedo.+"]
+
+[[lean_lib]]
+name = "IndepD"
+globs = ["IndepD.+"]
+
+[[lean_lib]]
+name = "Transitividad"
+globs = ["Transitividad.+"]
+
+[[lean_lib]]
+name = "BaseMin"
+globs = ["BaseMin.+"]

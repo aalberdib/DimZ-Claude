@@ -1,0 +1,8 @@
+'Dimz.RedModular.sistema_sin_paralelas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.sistema_lineal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.rombo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Exponentes.sin_rombo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Exponentes.no_encaje_de_rombo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Exponentes.lineal_tiene_rombo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Exponentes.respuesta_negativa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Exponentes.respuesta_negativa_Q' depends on axioms: [propext, Classical.choice, Quot.sound]

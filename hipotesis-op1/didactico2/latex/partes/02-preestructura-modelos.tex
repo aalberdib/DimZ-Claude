@@ -1,0 +1,948 @@
+% =====================================================================
+%  Parte 02: Preestructuras y el Axioma D; los modelos
+% =====================================================================
+\chapter{Preestructuras y el Axioma D}\label{cap:preestructura}
+
+Toda teoría geométrica empieza por decir cuáles son sus objetos y cómo se relacionan. En la
+geometría de $\R^n$ los objetos son puntos, rectas, planos y, en general, subespacios; cada uno
+tiene una dimensión, y la relación básica es ``estar contenido en''. Aquí se hace lo mismo con el
+mínimo de datos posible: un conjunto, un nivel entero para cada objeto y una relación de
+incidencia, sin ninguna condición. A esa terna se la llama \emph{preestructura}. Sobre ella se
+pondrá una sola condición de existencia, el Axioma~D (hay dos objetos de nivel distinto), y en los
+capítulos siguientes cinco axiomas sobre el orden que la incidencia define (Ax1 a Ax5). Las
+condiciones clásicas D0, D1 y D2, que en una primera lectura parecen axiomas, no lo son: D0 es una
+forma normal de la relación de incidencia, y D1 y D2 son teoremas. Este capítulo explica esa
+convención y prueba las primeras consecuencias de D0, D1 y D2. Desde el principio, los niveles son
+números enteros cualesquiera, positivos, cero o negativos, y ninguna afirmación supone que sean
+mayores o iguales que cero.
+
+% ---------------------------------------------------------------------
+\section{Preestructuras}
+
+\begin{defi}[Preestructura]\label{def:preestructura}
+Una \defin{preestructura} es una terna $(\C,\delta,t)$ formada por
+\begin{itemize}
+\item un conjunto no vacío $\C$, cuyos elementos se llaman \defin{objetos};
+\item una función $\delta:\C\to\Z$, el \defin{nivel} (o \emph{dimensión}) de cada objeto;
+\item una relación $t\subseteq\C\times\C$, la \defin{relación de incidencia}; se escribe $A\,t\,B$
+en lugar de $(A,B)\in t$ y se lee ``$A$ yace en $B$''. Se escribe $A\ntt B$ cuando no vale $A\,t\,B$.
+\end{itemize}
+No se pide ninguna otra condición: $\delta$ puede tomar cualquier conjunto de valores y $t$ puede
+relacionar objetos de niveles cualesquiera.
+\end{defi}
+\Lean{Pre, Pre.SistemaMinimo, Pre.D0, Pre.D1, Pre.D2, pre\_minimo\_iff}
+
+\begin{intuicion}
+Piense en $\C$ como el conjunto de todos los subespacios afines de $\R^3$, en $\delta$ como la
+dimensión (punto $0$, recta $1$, plano $2$, el espacio $3$) y en $A\,t\,B$ como ``$A\subset B$ y
+$B$ tiene una dimensión más que $A$'': un punto yace en una recta, una recta yace en un plano. En
+la teoría que sigue, los niveles no se detienen en $0$ ni en $3$: hay objetos de todo nivel entero,
+también de nivel $-1$, $-2$, $-3,\dots$, y por encima de cualquier nivel hay otro. El papel del
+``punto'' lo cumple cualquier objeto de nivel $d+1$ sobre un fondo de nivel $d$, con $d\in\Z$
+arbitrario.
+\end{intuicion}
+
+\begin{defi}[Niveles]\label{def:niveles}
+Sea $(\C,\delta,t)$ una preestructura.
+\begin{enumerate}
+\item La relación $A\equiv B\iff\delta(A)=\delta(B)$ es de equivalencia. Se escribe
+$\bar\C=\C/\!\equiv$ para el cociente y $p:\C\to\bar\C$ para la proyección.
+\item Para $x\in\Z$, el \defin{$\Z$-espacio} de nivel $x$ es $[x]=\delta^{-1}(x)=\{A\in\C:\delta(A)=x\}$.
+Los $[x]$ no vacíos son exactamente las clases de $\equiv$; así $[\;]$ es el levantamiento de
+$\delta$ al cociente: $[\delta(A)]=p(A)$ para todo $A$.
+\item Para $A\in[x]$ se definen
+\[
+t^*(A)=\{B\in[x+1]:A\,t\,B\},\qquad t_*(A)=\{C\in[x-1]:C\,t\,A\}.
+\]
+$t^*(A)$ es lo que hay \emph{justo encima} de $A$ y $t_*(A)$ lo que hay \emph{justo debajo}.
+\end{enumerate}
+\end{defi}
+
+Observe que $t^*(A)$ y $t_*(A)$ solo miran el nivel inmediatamente superior y el inmediatamente
+inferior al de $A$. Si $t$ relaciona a $A$ con un objeto de otro nivel, ese par no aparece ni en
+$t^*(A)$ ni en $t_*(A)$. Esta observación sencilla es la base de la normalización
+(Sección~\ref{sec:normalizacion}).
+
+\begin{ejem}[Una preestructura de tres objetos]\label{ej:tres}
+Sea $\C=\{P,Q,R\}$ con $\delta(P)=-3$, $\delta(Q)=\delta(R)=-2$ y $t=\{(P,Q)\}$. Los $\Z$-espacios no
+vacíos son $[-3]=\{P\}$ y $[-2]=\{Q,R\}$; todos los demás son vacíos. Se tiene
+\[
+t^*(P)=\{Q\},\quad t_*(P)=\emptyset,\quad t^*(Q)=t^*(R)=\emptyset,\quad t_*(Q)=\{P\},\quad
+t_*(R)=\emptyset .
+\]
+Es como un punto $P$ que yace en la recta $Q$ y no en la recta $R$, pero en los niveles $-3$ y $-2$.
+\end{ejem}
+
+\begin{negativos}
+Nada en la definición privilegia el nivel $0$. Si en el Ejemplo~\ref{ej:tres} se cambia $\delta$
+por $\delta+k$ con $k\in\Z$, se obtiene otra preestructura con la misma forma, situada $k$ niveles
+más arriba (o $|k|$ más abajo si $k<0$). A lo largo del texto los ejemplos se dan, en lo posible,
+en niveles negativos, para dejar claro que la teoría no depende del signo.
+\end{negativos}
+
+% ---------------------------------------------------------------------
+\section{El Axioma D}
+
+Una preestructura puede ser muy pobre. Por ejemplo, todos sus objetos pueden tener el mismo nivel.
+En ese caso no hay nada ``encima'' ni ``debajo'' de nada: $t^*(A)$ y $t_*(A)$ son vacíos para todo
+$A$, sea cual sea $t$. La única condición de existencia de la teoría descarta exactamente ese caso.
+
+\begin{axioma}[Axioma D (no trivialidad)]\label{ax:D}
+Existen $A,B\in\C$ con $\delta(A)\neq\delta(B)$.
+\end{axioma}
+\Lean{Pre.Dstar}
+
+\begin{intuicion}
+En la geometría clásica, los axiomas de existencia del grupo I de Hilbert dicen que hay al menos
+dos puntos en cada recta, tres puntos no alineados, cuatro puntos no coplanares. Aquí todo eso se
+reduce a una sola frase: hay dos niveles distintos. Sin el Axioma~D solo queda el caso de un único
+nivel $d$, y entonces no hay objetos de nivel $d+1$ sobre un fondo de nivel $d$: no hay puntos,
+ni rectas, ni planos sobre ningún fondo. Con el Axioma~D y los axiomas Ax1 a Ax5 se probará, en
+cambio, que hay objetos en \emph{todos} los niveles de $\Z$ (Corolario~\ref{coro:D1D2} del
+Capítulo~\ref{cap:sistema}).
+\end{intuicion}
+
+\begin{ejem}[Un solo objeto]\label{ej:unobjeto}
+Sea $\C=\{o\}$, con $\delta(o)=-3$ y $t=\emptyset$. Es una preestructura y no cumple el Axioma~D. En
+el Capítulo~\ref{cap:sistema} se verá que cumple los cinco axiomas Ax1 a Ax5 (Teorema~\ref{thm:indepbase}):
+como tiene un solo nivel, todos esos axiomas se cumplen ``por vacuidad''. Por eso el Axioma~D no se
+deduce de los demás y no se puede omitir. El número $-3$ no tiene nada de especial: sirve
+cualquier $d\in\Z$. Esta preestructura se retoma como Modelo~\ref{mod:uno}.
+\end{ejem}
+
+\begin{obs}\label{obs:Dsimple}
+El Axioma~D no menciona $t$. Es la única condición de existencia de todo el sistema. Las
+condiciones que siguen (D0, D1 y D2) sí mencionan $t$; se verá que ninguna de ellas necesita ser
+un axioma.
+\end{obs}
+
+% ---------------------------------------------------------------------
+\section{Las condiciones D0, D1, D2 y las Estructuras de Conglomerado}
+
+\begin{defi}[Condiciones D0, D1, D2]\label{def:D012}
+Sea $(\C,\delta,t)$ una preestructura. Se consideran las condiciones:
+\begin{itemize}
+\item[\textbf{D0)}] si $A\,t\,B$, entonces $\delta(B)=\delta(A)+1$;
+\item[\textbf{D1)}] para todo $A$ de nivel $x$ existen $B\in[x+1]$ y $C\in[x-1]$ con $A\,t\,B$ y
+$C\,t\,A$; es decir, $t^*(A)\neq\emptyset$ y $t_*(A)\neq\emptyset$;
+\item[\textbf{D2)}] para todo $A$ de nivel $x$ existen $B'\in[x+1]$ y $C'\in[x-1]$ con $A\ntt B'$ y
+$C'\ntt A$; es decir, $t^*(A)\neq[x+1]$ y $t_*(A)\neq[x-1]$.
+\end{itemize}
+Una \defin{Estructura de Conglomerado} es una preestructura que cumple D0, D1 y D2.
+\end{defi}
+\Lean{class EstructuraConglomerado, Pre.D0, Pre.D1, Pre.D2}
+
+\begin{intuicion}
+D0: la incidencia sube exactamente un nivel (punto en recta, recta en plano; nunca punto ``en'' plano
+directamente). D1: no hay fondo ni techo; todo objeto yace en algo y algo yace en él. D2: ningún
+objeto yace en \emph{todos} los objetos del nivel siguiente, y ningún objeto contiene a
+\emph{todos} los del nivel anterior (una recta no contiene todos los puntos).
+\end{intuicion}
+
+\begin{contra}[Una ventana finita: falla D1]\label{contra:ventanafinita}
+Sea $\K$ un cuerpo, $\C$ el conjunto de los subespacios vectoriales de $\K^4$, con
+$\delta(W)=\dim W-5$ y $W\,t\,W'$ si $W\subset W'$ y $\dim W'=\dim W+1$. Los niveles van de $-5$
+(el subespacio $\{0\}$) a $-1$ (el propio $\K^4$), todos negativos. Cumple D0 y el Axioma~D, pero
+falla D1: nada yace por encima de $\K^4$ y nada yace en $\{0\}$. Es la geometría proyectiva clásica
+de dimensión $3$ colocada entre los niveles $-5$ y $-1$; en el Capítulo~\ref{cap:hilbert} se verá que
+la teoría la contiene como \emph{ventana} y no como modelo global.
+\end{contra}
+
+\begin{contra}[Una sola cadena: falla D2]\label{contra:cadena}
+Sea $\C=\Z$, $\delta(n)=n$ y $n\,t\,(n+1)$. Cumple D0 y D1. Falla D2: cada nivel tiene un solo
+objeto, de modo que $n$ yace en todos los objetos del nivel siguiente. Por ejemplo, $-4$ yace en
+$-3$, que es el único objeto de $[-3]$.
+\end{contra}
+
+\begin{ejem}[El Ejemplo~\ref{ej:tres} otra vez]
+La preestructura del Ejemplo~\ref{ej:tres} cumple D0 (su único par, $(P,Q)$, sube de $-3$ a $-2$),
+pero no D1 ($t^*(Q)=\emptyset$) ni D2 ($[-4]$ es vacío, así que no hay $C'\in[-4]$).
+\end{ejem}
+
+% ---------------------------------------------------------------------
+\section{La normalización}\label{sec:normalizacion}
+
+La condición D0 pide que $t$ solo relacione niveles consecutivos. Si una relación $t$ no la cumple,
+basta borrar los pares que sobran.
+
+\begin{defi}[Normalización]\label{def:normalizacion}
+La \defin{normalizada} de una preestructura $(\C,\delta,t)$ es la preestructura $(\C,\delta,\hat t)$
+con
+\[
+A\,\hat t\,B\iff A\,t\,B\ \text{ y }\ \delta(B)=\delta(A)+1 .
+\]
+La preestructura es \defin{normalizada} si $\hat t=t$.
+\end{defi}
+\Lean{Pre.norm, Pre.norm\_t}
+
+El punto clave es este: si $\delta(B)=\delta(A)+1$, entonces $A\,t\,B\iff A\,\hat t\,B$. Como
+$t^*(A)$ y $t_*(A)$ solo miran esos pares, se obtiene
+\begin{equation}\label{eq:mismost}
+t^*(A)=\hat t^{\,*}(A)\quad\text{y}\quad t_*(A)=\hat t_*(A)\qquad\text{para todo }A\in\C .
+\end{equation}
+
+Las nociones que se definirán en los capítulos siguientes, la semicongruencia $\prec$, la
+congruencia $\cong$ (Capítulo~\ref{cap:congruencia}), la relación $u$ (Capítulo~\ref{cap:u}), los
+enteros $m$ y $M$ (Capítulo~\ref{cap:incidencia}), la relación de objetos \nsnombre\ $\ns$ y el
+nivel de la dirección común $d$ (Capítulo~\ref{cap:direccion}), y los enunciados Ax1 a Ax5, tienen
+una propiedad común: solo usan $t$ a través de $t^*$ y $t_*$, o en pares de niveles consecutivos.
+Se anticipa la forma que tendrán, para poder enunciar ya la proposición:
+\begin{itemize}
+\item $A\prec A'$ significará $t_*(A)\subseteq t_*(A')$, y $A\cong A'$ significará
+$t_*(A)=t_*(A')$;
+\item $A\,u\,B$ se definirá con una cadena $D_x\,t\,D_{x+1}\,t\cdots t\,D_y$ con $\delta(D_i)=i$,
+de modo que cada paso es entre niveles consecutivos;
+\item el axioma Ax1 hablará de $B\,t\,C$ y $A\,t\,C$ con $\delta(C)=\delta(A)+1$;
+\item todo lo demás ($m$, $M$, $\ns$, $d$, Ax2 a Ax5) se escribirá solo con $\delta$, $u$ y $\cong$.
+\end{itemize}
+
+\begin{prop}[La normalización no cambia nada]\label{prop:normalizacion}
+Sea $(\C,\delta,t)$ una preestructura.
+\begin{enumerate}
+\item[(a)] $\hat t$ cumple D0.
+\item[(b)] $t$ y $\hat t$ dan los mismos $t^*$ y $t_*$; por lo tanto D1 vale para $t$ si y solo si
+vale para $\hat t$, y lo mismo D2. Además $t$ y $\hat t$ dan los mismos $\prec$, $\cong$ y $u$, y
+en consecuencia los mismos $m$, $M$, $\ns$ y $d$; los enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5
+valen para $t$ si y solo si valen para $\hat t$.
+\item[(c)] La preestructura es normalizada si y solo si cumple D0.
+\item[(d)] $\hat{\hat t}=\hat t$.
+\end{enumerate}
+\end{prop}
+\Lean{Pre.norm\_D0, Pre.cong\_conT, Pre.semicong\_conT, Pre.U\_conT, Pre.norm\_ord,
+Pre.ax1\_conT, Pre.norm\_sistema, Pre.d1\_conT, Pre.d2\_conT, Pre.D0\_iff\_norm, Pre.norm\_norm}
+
+\begin{proof}
+(a) Si $A\,\hat t\,B$, por definición $\delta(B)=\delta(A)+1$.
+
+(b) La igualdad \eqref{eq:mismost} es la observación que precede a la proposición. D1 dice que
+$t^*(A)$ y $t_*(A)$ no son vacíos, y D2 que no son todo $[x+1]$ y todo $[x-1]$; como $t^*$ y $t_*$
+son los mismos para $t$ y para $\hat t$, cada una de esas condiciones vale para una relación si y
+solo si vale para la otra. Para las nociones de los capítulos siguientes se razona igual, según la
+forma anunciada arriba: $\prec$ y $\cong$ comparan los conjuntos $t_*$, que no cambian; en la cadena
+que define $A\,u\,B$ cada paso $D_i\,t\,D_{i+1}$ une niveles consecutivos, donde $t$ y $\hat t$
+coinciden, así que las cadenas son las mismas; en Ax1 los pares $(B,C)$ y $(A,C)$ también unen
+niveles consecutivos. Todo lo demás se define con $\delta$, $u$ y $\cong$, que no cambian. Cada
+capítulo comprobará, al dar cada definición, que tiene esa forma.
+
+(c) Si la preestructura cumple D0, todo par $A\,t\,B$ tiene $\delta(B)=\delta(A)+1$, así que
+$A\,\hat t\,B$; con la inclusión $\hat t\subseteq t$, que vale siempre, resulta $\hat t=t$.
+Recíprocamente, si $\hat t=t$, por (a) $t$ cumple D0.
+
+(d) Por (a), $(\C,\delta,\hat t)$ cumple D0; por (c), aplicada a esa preestructura, es normalizada,
+es decir $\hat{\hat t}=\hat t$.
+\end{proof}
+
+Así, D0 no restringe a $\delta$, ni a $u$, ni a ningún axioma: solo elige, entre todas las relaciones
+que dan la misma estructura, la que no tiene pares superfluos.
+
+\begin{ejem}[Una preestructura que no cumple D0 y su normalizada]\label{ej:normtres}
+Sobre los mismos objetos del Ejemplo~\ref{ej:tres} ($\delta(P)=-3$, $\delta(Q)=\delta(R)=-2$) tome
+\[
+t=\{(P,P),\ (P,Q),\ (Q,Q),\ (R,R),\ (R,P)\}.
+\]
+No cumple D0: $P\,t\,P$ no sube de nivel, y $R\,t\,P$ baja de $-2$ a $-3$. De los cinco pares, el
+único con $\delta(B)=\delta(A)+1$ es $(P,Q)$, así que $\hat t=\{(P,Q)\}$: la normalizada es la
+preestructura del Ejemplo~\ref{ej:tres}. Compruebe que los conjuntos $t^*$ y $t_*$ no cambiaron: con
+$t$, $t_*(R)=\{C\in[-3]:C\,t\,R\}=\emptyset$, porque el par $(R,R)$ no sale de $[-3]$; y
+$t_*(Q)=\{P\}$, igual que con $\hat t$. En particular $t_*(R)\subseteq t_*(Q)$ y no al revés, tanto
+para $t$ como para $\hat t$: cuando se defina $\prec$, será $R\prec Q$ y $Q\not\prec R$ en ambas.
+\end{ejem}
+
+\begin{ejem}[Divisibilidad en los racionales positivos]\label{ej:divisibilidad}
+Sea $\C=\Q_+$, el conjunto de los racionales positivos, con $\delta(q)$ igual al número de factores
+primos del numerador menos el número de factores primos del denominador, contados con
+multiplicidad (por ejemplo $\delta(1/30)=-3$ y $\delta(5/49)=1-2=-1$). Tome
+\[
+q\,t\,q'\iff q'/q\ \text{es un entero mayor que }1 .
+\]
+No cumple D0: $\tfrac1{30}\,t\,\tfrac15$, porque $\tfrac15\big/\tfrac1{30}=6$, y los niveles son
+$-3$ y $-1$. La normalizada solo conserva los pares en que $q'/q$ es un entero mayor que $1$ y
+$\delta(q')=\delta(q)+1$, es decir, en que $q'/q$ es un número primo:
+\[
+q\,\hat t\,q'\iff q'=q\cdot p\ \text{ con } p \text{ primo}.
+\]
+Por ejemplo $\tfrac1{30}\,\hat t\,\tfrac1{15}$ (se multiplica por $2$, niveles $-3$ y $-2$). Esta
+relación normalizada es la del Modelo~\ref{mod:Q}.
+\end{ejem}
+
+% ---------------------------------------------------------------------
+\section{La convención: se trabaja sobre Estructuras de Conglomerado}\label{sec:convencion}
+
+El sistema de axiomas de este texto es la \emph{base mínima}: el Axioma~D y los axiomas Ax1, Ax2,
+Ax3.a, Ax3.b, Ax4 y Ax5, sobre una preestructura cualquiera (Definición~\ref{def:base}). La base
+mínima no incluye D0, D1 ni D2. Sin embargo, en el Capítulo~\ref{cap:sistema} se probará:
+\begin{itemize}
+\item (Teorema~\ref{thm:base}) toda preestructura que cumple la base mínima, una vez normalizada,
+es una Estructura de Conglomerado que cumple Ax1 a Ax5, con los mismos $\prec$, $\cong$, $u$, $M$,
+$m$, $\ns$ y $d$ que la preestructura original; y recíprocamente;
+\item (Corolario~\ref{coro:D1D2}) con la base mínima, la normalizada cumple D1 y D2, y todo entero,
+positivo, cero o negativo, es nivel de algún objeto. Más en detalle, D2 se deduce de D1, Ax3.a y
+Ax3.b, y D1 se deduce de D2, Ax1, Ax2 y Ax5, sin usar D0.
+\end{itemize}
+Por eso, desde el Capítulo~\ref{cap:congruencia} hasta el Capítulo~\ref{cap:sistema} se trabaja sobre
+Estructuras de Conglomerado \emph{sin pérdida de generalidad}: cualquier resultado probado para
+ellas vale para toda preestructura con la base mínima, porque basta normalizarla y nada cambia
+(Proposición~\ref{prop:normalizacion}).
+
+\begin{nota}
+D1 y D2 son \emph{teoremas}, no axiomas. D0 no es una condición que haya que verificar en un modelo,
+sino una forma normal: toda preestructura tiene una normalizada, y es la misma estructura. En el
+Capítulo~\ref{cap:sistema} se mostrará además que D0 no se deduce de la base mínima y que tampoco le
+agrega nada (Teorema~\ref{thm:indepbase}).
+\end{nota}
+
+Mientras tanto, conviene conocer las primeras consecuencias de D0, D1 y D2. Por lo dicho, las dos
+proposiciones siguientes valen en todo modelo de la base mínima, después de normalizarlo.
+
+% ---------------------------------------------------------------------
+\section{Primeras consecuencias}
+
+\begin{prop}[Cadenas hacia arriba y hacia abajo]\label{prop:cadenas}
+Sea $(\C,\delta,t)$ una Estructura de Conglomerado y $A\in[x]$.
+\begin{enumerate}
+\item[(a)] Para todo $y\ge x$ hay una cadena $A=D_x\,t\,D_{x+1}\,t\cdots t\,D_y$ con $D_i\in[i]$.
+\item[(b)] Para todo $z\le x$ hay una cadena $E_z\,t\,E_{z+1}\,t\cdots t\,E_x=A$ con $E_i\in[i]$.
+\item[(c)] Todo $[x]$ que no es vacío tiene al menos dos elementos distintos.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) Por inducción en $n=y-x\ge0$. Si $n=0$, la cadena es solo $D_x=A$. Supongamos construida una
+cadena $A=D_x\,t\cdots t\,D_{y}$ con $D_i\in[i]$. Por D1 aplicado a $D_y\in[y]$ existe
+$D_{y+1}\in[y+1]$ con $D_y\,t\,D_{y+1}$, y la cadena se alarga un paso. Cada paso hace una sola
+elección, así que una cadena finita se obtiene sin usar el axioma de elección.
+
+(b) Por inducción en $n=x-z\ge0$, de la misma manera, usando ahora la otra mitad de D1: si $E_z\in[z]$
+es el primer eslabón de una cadena que termina en $A$, existe $E_{z-1}\in[z-1]$ con
+$E_{z-1}\,t\,E_z$.
+
+(c) Sea $A\in[x]$. Por D2 existe $C'\in[x-1]$ con $C'\ntt A$. Por D1 aplicado a $C'$ existe
+$B\in[x]$ con $C'\,t\,B$. Como $C'\,t\,B$ y no $C'\,t\,A$, se tiene $B\neq A$.
+\end{proof}
+
+\begin{prop}[Todos los niveles]\label{prop:sobre}
+En una Estructura de Conglomerado, $\delta$ es sobreyectiva sobre $\Z$: para todo $x\in\Z$, positivo
+o negativo, el nivel $[x]$ no es vacío. En consecuencia, $[\;]:\Z\to\bar\C$, $x\mapsto[x]$, es una
+biyección, y todo $[x]$ tiene al menos dos elementos distintos.
+\end{prop}
+
+\begin{proof}
+Como $\C$ no es vacío, existe un objeto $A_0$; sea $x_0=\delta(A_0)$. Sea $x\in\Z$. Si $x\ge x_0$, la
+Proposición~\ref{prop:cadenas}(a) con $y=x$ da una cadena que sube desde $A_0$ hasta un objeto
+$D_x\in[x]$. Si $x<x_0$, la Proposición~\ref{prop:cadenas}(b) con $z=x$ da una cadena que baja desde
+$A_0$ hasta un objeto $E_x\in[x]$. En los dos casos $[x]\neq\emptyset$: es una inducción en los dos
+sentidos a partir de $x_0$. Así $[\;]$ está definida en todo $\Z$; es sobreyectiva porque toda clase
+de $\equiv$ es un $[\delta(A)]$, e inyectiva porque niveles distintos dan clases disjuntas y no
+vacías. La última afirmación es la Proposición~\ref{prop:cadenas}(c).
+\end{proof}
+
+\begin{negativos}
+La inducción hacia abajo es tan importante como la de hacia arriba. Si se parte de un objeto de
+nivel $0$, D1 da un objeto de nivel $-1$, luego uno de nivel $-2$, y así sucesivamente: en una
+Estructura de Conglomerado hay objetos de nivel $-3$, $-100$ o $-10^6$, y cada uno es el extremo
+inferior de una cadena que sube hasta el objeto de partida. Con la base mínima, en lugar de D1 se
+usan el Axioma~D, Ax2 y Ax3, y se llega a la misma conclusión (Corolario~\ref{coro:D1D2}).
+\end{negativos}
+
+\begin{obs}
+Ni D1 ni D2 dicen cuántos objetos tiene cada nivel; solo dicen que son al menos dos. En los modelos
+del capítulo siguiente los niveles suelen ser infinitos, pero hay Estructuras de Conglomerado con
+exactamente dos objetos por nivel (Ejercicio~\ref{ejer:dosPorNivel}).
+\end{obs}
+
+\begin{resumen}
+\begin{itemize}
+\item Una preestructura es una terna $(\C,\delta,t)$ sin condiciones: objetos, niveles enteros e
+incidencia. Los conjuntos $t^*(A)$ y $t_*(A)$ miran solo los niveles vecinos de $A$.
+\item El Axioma~D (hay dos niveles distintos) es la única condición de existencia del sistema; sin
+él queda un solo nivel, sin puntos, rectas ni planos sobre ningún fondo.
+\item D0 es una forma normal: la normalizada $\hat t$ borra los pares que no suben exactamente un
+nivel, y no cambia $t^*$, $t_*$, $\prec$, $\cong$, $u$, $m$, $M$, $\ns$, $d$ ni los axiomas.
+\item D1 y D2 son teoremas de la base mínima (Teorema~\ref{thm:base}, Corolario~\ref{coro:D1D2});
+por eso se trabaja sobre Estructuras de Conglomerado sin pérdida de generalidad.
+\item En una Estructura de Conglomerado hay objetos en todos los niveles de $\Z$, al menos dos en
+cada uno, y cadenas de incidencia hacia arriba y hacia abajo desde cualquier objeto.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+Sea $\C=\{a,b,c,e\}$ con $\delta(a)=-5$, $\delta(b)=\delta(c)=-4$, $\delta(e)=-3$ y
+$t=\{(a,b),(a,c),(b,e),(a,e),(e,e)\}$. Calcule la normalizada $\hat t$ y los conjuntos $t^*(x)$ y
+$t_*(x)$ para cada objeto $x$. ¿Qué condiciones entre D0, D1 y D2 cumple $(\C,\delta,\hat t)$?
+\end{ejer}
+
+\begin{ejer}
+Pruebe que $\hat t$ es la mayor relación contenida en $t$ que cumple D0: si $s\subseteq t$ cumple
+D0, entonces $s\subseteq\hat t$.
+\end{ejer}
+
+\begin{ejer}
+Sea $(\C,\delta,t)$ una preestructura que cumple D0 y sea
+$t'=t\cup\{(A,B):\delta(B)\neq\delta(A)+1\}$. Pruebe que $t'$ no cumple D0 y que $\hat{t'}=t$.
+(Este hecho se usa en el Capítulo~\ref{cap:sistema} para mostrar que D0 no se deduce de la base
+mínima.)
+\end{ejer}
+
+\begin{ejer}\label{ejer:dosPorNivel}
+Sea $\C=\Z\times\{0,1\}$, $\delta(n,c)=n$ y $(n,c)\,t\,(n+1,c)$. Pruebe que es una Estructura de
+Conglomerado con exactamente dos objetos en cada nivel. Describa $t^*(-3,0)$ y $t_*(-3,0)$ y dé un
+objeto de nivel $-2$ en el que $(-3,0)$ no yace.
+\end{ejer}
+
+\begin{ejer}
+En la ventana finita del Contraejemplo~\ref{contra:ventanafinita}, ¿se cumple D2 en los objetos de
+nivel $-3$? ¿Y en los de nivel $-5$? Justifique.
+\end{ejer}
+
+% =====================================================================
+\chapter{Los modelos}\label{cap:modelos}
+
+Una teoría axiomática se entiende mejor cuando se tienen a mano modelos concretos: estructuras
+precisas que cumplen los axiomas, o que fallan exactamente uno de ellos. Este capítulo define
+\emph{todos} los modelos que se usan en el texto, antes de cualquier ejemplo que los use. Para cada
+uno se dan los objetos, el nivel $\delta$ y la relación $t$, y se muestran de manera explícita sus
+objetos de nivel negativo. Como las nociones de orden ($u$, $\cong$, $\Up$, $\Dn$, $m$, $M$) y los
+axiomas se definen en los capítulos siguientes, aquí solo se anuncia cómo será el orden en cada
+modelo (``veremos que $u$ es la divisibilidad'') y la verificación de los axiomas se deja para
+después, con referencias hacia adelante. Al final, una tabla resume qué axiomas cumple o falla cada
+modelo y dónde se prueba.
+
+% ---------------------------------------------------------------------
+\section{Cómo se construyen: órdenes graduados}
+
+Casi todos los modelos se obtienen de la misma manera, a partir de un orden parcial con un rango
+entero.
+
+\begin{defi}[Orden graduado sin bordes]\label{def:ordengraduado}
+Sea $(P,\le)$ un orden parcial no vacío y $r:P\to\Z$ una función. Se dice que $(P,\le,r)$ es un
+\defin{orden graduado sin bordes} si cumple:
+\begin{itemize}
+\item[\textbf{(mono)}] si $a<b$, entonces $r(a)<r(b)$;
+\item[\textbf{(sin huecos)}] si $a<b$, hay $c$ con $a\le c\le b$ y $r(c)=r(a)+1$;
+\item[\textbf{(sin bordes)}] todo $a$ tiene un $b\ge a$ con $r(b)=r(a)+1$ y un $c\le a$ con
+$r(c)=r(a)-1$; y también un $b'$ de nivel $r(a)+1$ con $a\not\le b'$ y un $c'$ de nivel $r(a)-1$
+con $c'\not\le a$;
+\item[\textbf{(sep)}] si $r(a)=r(a')$ y todo $c\le a$ de nivel $r(a)-1$ cumple $c\le a'$, entonces
+$a\le a'$.
+\end{itemize}
+La \defin{preestructura asociada} es $(P,\delta,t)$ con $\delta=r$ y
+\[
+a\,t\,b\iff a\le b\ \text{ y }\ r(b)=r(a)+1 ,
+\]
+es decir, $t$ es la relación de cubrimiento del orden.
+\end{defi}
+\Lean{OrdenGrad, toEstructura}
+
+La receta de construcción se justifica en el Capítulo~\ref{cap:u} (Teorema~\ref{thm:receta}): la
+preestructura asociada es una Estructura de Conglomerado que cumple Ax1, su congruencia es la
+igualdad y $a\,u\,b\iff a\le b$. Por lo tanto $\Up$ y $\Dn$ serán el supremo y el ínfimo de $\le$,
+y $m$, $M$ los niveles del ínfimo y del supremo. Observe que la preestructura asociada cumple D0 por
+definición. La condición (sin bordes) es la que obliga a tener todos los niveles enteros: no hay
+nivel mínimo ni máximo, de modo que siempre hay niveles negativos.
+
+\begin{intuicion}
+En $\R^3$ (o mejor, en el retículo de subespacios de un espacio vectorial), $\le$ es la inclusión y
+$r$ la dimensión. (mono) dice que un subespacio propio tiene dimensión menor; (sin huecos), que entre
+dos subespacios encajados se puede subir de a una dimensión; (sep), que un subespacio está
+determinado por los subespacios de una dimensión menos que contiene. Lo único que $\R^3$ no cumple
+es (sin bordes): tiene un fondo ($\{0\}$) y un techo ($\R^3$). Los modelos de este capítulo eliminan
+el fondo y el techo extendiendo los niveles a todo $\Z$.
+\end{intuicion}
+
+\subsection*{Traslación de nivel}
+
+En varios modelos hay biyecciones que conservan el orden y la incidencia y que desplazan todos los
+niveles en una misma cantidad $k\in\Z$. Con ellas, cualquier ejemplo se lleva a cualquier nivel; en
+particular, todo ejemplo dado en niveles positivos tiene una copia exacta en niveles negativos. El
+caso típico es el de los racionales positivos (Modelo~\ref{mod:Q}): multiplicar por un racional fijo
+$s$ es una biyección de $\Q_+$ que conserva la divisibilidad y suma $\delta(s)$ a todos los niveles,
+porque $\delta(qs)=\delta(q)+\delta(s)$. Si $\delta(s)<0$, todo baja.
+
+% ---------------------------------------------------------------------
+\section{Modelos del sistema}
+
+En esta sección están los modelos que cumplen toda la base mínima: el Axioma~D y Ax1 a Ax5. Todos
+tienen objetos en todos los niveles de $\Z$.
+
+\begin{modelo}[$\Q_+$ y $\Zfin$: el modelo aritmético]\label{mod:Q}
+\textit{Objetos:} los racionales positivos $q=\prod_ip_i^{v_i}$, donde $p_0=2$, $p_1=3$, $p_2=5,\dots$
+son los primos en orden, o, de manera equivalente, sus vectores de exponentes $v\in\Zfin$ (funciones
+$v:\N\to\Z$ con soporte finito).
+\textit{Nivel:} $\delta(q)=\sum_iv_i$: factores primos del numerador menos factores primos del
+denominador, contados con multiplicidad.
+\textit{Relación $t$:} $q\,t\,q'$ si $q'=q\cdot p$ con $p$ primo; en exponentes, $v\,t\,w$ si
+$w=v+e_i$ para algún $i$, donde $e_i$ es el vector canónico.
+\textit{Orden (se verá):} $u$ será la divisibilidad, $q\,u\,q'$ si $q'/q$ es entero (en exponentes,
+$v\le w$ coordenada a coordenada); $\cong$ será la igualdad; $\Up$ será el mínimo común múltiplo y
+$\Dn$ el máximo común divisor, es decir, el máximo y el mínimo de los exponentes. Todo par tendrá
+ínfimo, es decir, $m$.
+\end{modelo}
+\Lean{Libre, minimo\_canedo, tabla\_consistencia, base\_canedo}
+
+\begin{negativos}
+$1/p$ tiene nivel $-1$ para todo primo $p$; $1/6=2^{-1}3^{-1}$ tiene nivel $-2$; $1/30$ tiene nivel
+$-3$; $5/49$ tiene nivel $1-2=-1$; cada entero $k$ es el nivel de $2^k$. Por ejemplo, $1/30\,t\,1/15$
+y $1/30\,t\,1/10$ (se multiplica por $2$ y por $3$). Para $A=1/6$ y $B=1/10$ (nivel $-2$), el mínimo
+común múltiplo es $1/2$ (exponentes $\max(-1,-1)=-1$ en $2$, $\max(-1,0)=0$ en $3$ y en $5$), de
+nivel $-1$, y el máximo común divisor es $1/30$, de nivel $-3$. Se verá que ese es un caso del
+axioma modular: $-1=(-2)+(-2)-(-3)$.
+\end{negativos}
+
+\begin{ejem}[Traslación en $\Q_+$]\label{ej:trasladoQ}
+Los números $6$ y $10$ tienen nivel $2$, su mínimo común múltiplo $30$ tiene nivel $3$ y su máximo
+común divisor $2$ tiene nivel $1$. Multiplique todo por $s=1/210=1/(2\cdot3\cdot5\cdot7)$, de nivel
+$-4$:
+\[
+\tfrac{6}{210}=\tfrac1{35},\quad\tfrac{10}{210}=\tfrac1{21},\quad\tfrac{30}{210}=\tfrac17,\quad
+\tfrac{2}{210}=\tfrac1{105},
+\]
+de niveles $-2$, $-2$, $-1$ y $-3$. En efecto, el mínimo común múltiplo de $1/35=5^{-1}7^{-1}$ y
+$1/21=3^{-1}7^{-1}$ es $7^{-1}=1/7$ y el máximo común divisor es $3^{-1}5^{-1}7^{-1}=1/105$. Toda la
+configuración bajó $4$ niveles sin cambiar de forma.
+\end{ejem}
+
+En el Capítulo~\ref{cap:hilbert} se verá que $\Q_+$ cumple los ocho axiomas del grupo I de Hilbert
+generalizado en ventanas generadas sobre fondos de todo nivel, y en el Capítulo~\ref{cap:distrib},
+que es un retículo distributivo. Es el miembro de la familia de ortantes (Modelo~\ref{mod:ortantes})
+con todas las coordenadas en $\Z$.
+
+\begin{modelo}[$\Q^\times$ y los dominios de factorización única]\label{mod:DFU}
+Sea $R$ un dominio de factorización única con cuerpo de fracciones $F$ (por ejemplo $R=\Z$ y
+$F=\Q$).
+\textit{Objetos:} los elementos no nulos de $F$, el conjunto $F^\times$; para $R=\Z$, los racionales
+no nulos $\Q^\times=\Q\setminus\{0\}$, con signo.
+\textit{Nivel:} número de factores irreducibles del numerador menos el número de factores
+irreducibles del denominador.
+\textit{Relación $t$:} $A\,t\,B$ si $B=A\pi$ con $\pi$ irreducible.
+\textit{Orden (se verá):} $A\cong B$ si y solo si $A$ y $B$ son asociados, es decir $A=\varepsilon B$
+con $\varepsilon$ una unidad de $R$. En $\Q^\times$, $q\cong-q$ y $q\neq-q$: es un modelo en el que la
+congruencia \emph{no} es la igualdad. Para $R=\Z$, el cociente de $\Q^\times$ por $\cong$ es el
+Modelo~\ref{mod:Q}. Todo par tendrá $m$.
+\end{modelo}
+\Lean{cong\_sin\_igualdad, consistencia\_sistema\_opcion1\_dfu, minimo\_dfu, base\_dfu}
+
+\begin{negativos}
+En $\Q^\times$, $-1/6$ tiene nivel $-2$, igual que $1/6$, y los dos tendrán los mismos objetos
+justo debajo: $t_*(1/6)=t_*(-1/6)$ está formado por los $\pm1/(6p)$ con $p$ primo, de nivel $-3$.
+Por ejemplo $-1/30\,t\,1/6$, porque $1/6=(-1/30)\cdot(-5)$ y $-5$ es irreducible en $\Z$.
+\end{negativos}
+
+\begin{modelo}[Conglomerado monoidal de M.~Canedo]\label{mod:monoidal}
+Sea $X=X_+\sqcup X_-$ un conjunto de \emph{generadores}, con $X_+$ y $X_-$ disjuntos e
+\textbf{infinitos}.
+\textit{Objetos:} las sumas formales finitas $\alpha=\sum_{x\in X}\alpha(x)\,x$ con coeficientes
+$\alpha(x)\in\N$; es el monoide libre conmutativo $\N[X]$.
+\textit{Nivel:} $\delta(\alpha)=\sum_{x\in X_+}\alpha(x)-\sum_{x\in X_-}\alpha(x)$: los
+generadores de $X_+$ suben un nivel y los de $X_-$ bajan uno.
+\textit{Relación $t$:} $\alpha\,t\,\beta$ si $\beta=\alpha+x$ con $x\in X_+$, o $\alpha=\beta+x$ con
+$x\in X_-$. Se sube agregando un generador positivo o quitando uno negativo.
+\textit{Orden (se verá):} sea el \emph{vector con signo} $\mathrm{vec}(\alpha)\in\Z^{(X)}$, que vale
+$\alpha(x)$ en $x\in X_+$ y $-\alpha(x)$ en $x\in X_-$. Entonces $\alpha\,u\,\beta$ será
+$\mathrm{vec}\,\alpha\le\mathrm{vec}\,\beta$ coordenada a coordenada, y $\cong$ la igualdad.
+$\alpha\Up\beta$ tomará el máximo de los coeficientes en $X_+$ y el mínimo en $X_-$, y $\alpha\Dn\beta$
+al revés. Todo par tendrá $m$, y valdrá $\delta(\alpha\Up\beta)+\delta(\alpha\Dn\beta)=\delta\alpha+\delta\beta$.
+\end{modelo}
+\Lean{CMC.minimo, CMC.hilbert, CMC.resumen, CMC.distributiva, CMC.igualdad\_fundamental,
+CMC.no\_representable, CMC.ax3a\_falla\_N\_finito, CMC.ax3b\_falla\_P\_finito,
+OrtanteC.base\_canedo\_monoidal}
+
+\begin{negativos}
+Si $y\in X_-$, el objeto $n\cdot y$ tiene nivel $-n$; por ejemplo $3y$ tiene nivel $-3$. Con
+$y_1,y_2\in X_-$ y $x_1\in X_+$: $y_1+y_2$ tiene nivel $-2$, $y_1+y_2+x_1$ tiene nivel $-1$, y
+$y_1+y_2\,t\,y_1$ (se quita el generador negativo $y_2$, y el nivel sube de $-2$ a $-1$). Con
+$y_1,\dots,y_4\in X_-$ distintos, el objeto $o=y_1+y_2+y_3+y_4$ tiene nivel $-4$ y los objetos
+$o-y_i$ tienen nivel $-3$; en el Capítulo~\ref{cap:hilbert} se verá que, entre el fondo $o$ y el
+objeto $0$ (nivel $0$), forman los puntos de un espacio de Hilbert.
+\end{negativos}
+
+\textit{Rasgos.} Se verá que todo par tiene $m$ (a diferencia de LibreP), que no hay rombos (a
+diferencia de $\Lin\K$) y que no es representable por exponentes en ninguna base (a diferencia de
+$\Q_+$). Una manera de verlo: en $\Zfin$, si $B\,t\,A$ hay siempre un $C$ con $C\,t\,B$ tal que entre
+$C$ y $A$ hay una sola cadena (si $A=B+e_i$, sirve $C=B-e_i$). En el modelo monoidal, con $B=0$ y
+$A=x\in X_+$, todo $C$ con $C\,t\,0$ es un $y\in X_-$, y entre $y$ y $x$ hay dos objetos de nivel
+$0$: el $0$ y $x+y$ (sus vectores con signo son $-e_y\le0\le e_x$ y $-e_y\le e_x-e_y\le e_x$).
+\textit{Por qué los dos infinitos:} si $X_-$ es finito falla Ax3.a, y si $X_+$ es finito falla Ax3.b:
+no quedan generadores nuevos para bajar o para subir.
+
+\begin{modelo}[La familia de ortantes]\label{mod:ortantes}
+Sea $I$ un conjunto de índices y $\tau:I\to\{\mathrm{ent},\mathrm{pos},\mathrm{neg}\}$ un
+\emph{tipo} para cada coordenada.
+\textit{Objetos:} las funciones $v:I\to\Z$ de soporte finito con $v_i\ge0$ si $\tau(i)=\mathrm{pos}$ y
+$v_i\le0$ si $\tau(i)=\mathrm{neg}$; si $\tau(i)=\mathrm{ent}$, $v_i$ es un entero cualquiera.
+\textit{Nivel:} $\delta(v)=\sum_iv_i$.
+\textit{Relación $t$:} $v\,t\,w$ si $w=v+e_i$ para algún $i$ y $w$ es un objeto.
+\textit{Orden (se verá):} $u$ será el orden coordenada a coordenada y $\cong$ la igualdad; $\Up$ y
+$\Dn$ serán el máximo y el mínimo coordenada a coordenada; todo par tendrá $m$.
+
+Sean $U^-=\{i:\tau(i)\neq\mathrm{pos}\}$ (coordenadas sin cota inferior) y
+$U^+=\{i:\tau(i)\neq\mathrm{neg}\}$ (coordenadas sin cota superior).
+\begin{itemize}
+\item D1 y D2 valen si y solo si hay $i\in U^+$ y $j\in U^-$ distintos; entonces hay objetos en todo
+nivel de $\Z$: para $k<0$, el objeto $k\,e_j$ con $j\in U^-$.
+\item \textbf{Caracterización} (se probará en el Capítulo~\ref{cap:sistema}): el modelo cumple Ax1
+a Ax5 si y solo si $U^-$ y $U^+$ son infinitos. Si $U^-$ es finito falla Ax3.a (al bajar a niveles
+negativos no quedan coordenadas nuevas); si $U^+$ es finito falla Ax3.b.
+\item Con $U^-$ y $U^+$ infinitos vale el grupo I de Hilbert generalizado sobre fondos de todo nivel
+$d\in\Z$; el modelo es distributivo, sin rombos y sin pares sin $m$.
+\item Es un modelo de exponentes (isomorfo a $\Z^{(I)}$) si y solo si todas las coordenadas son de
+tipo $\mathrm{ent}$; con una sola coordenada de tipo $\mathrm{pos}$ o $\mathrm{neg}$ no lo es en
+ninguna base.
+\end{itemize}
+Contiene como casos particulares a $\Zfin$ (todas las coordenadas $\mathrm{ent}$,
+Modelo~\ref{mod:Q}) y al conglomerado monoidal ($\mathrm{pos}$ en $X_+$, $\mathrm{neg}$ en $X_-$,
+Modelo~\ref{mod:monoidal}), y todas las mezclas.
+\end{modelo}
+\Lean{rico\_iff, todo\_nivel, cong\_iff, u\_iff, caracterizacion, ax3a\_falla, ax3b\_falla, hilbert,
+distributiva, sin\_rombo, sin\_paralelas, representable\_iff, no\_representable, deCanedo\_iso}
+
+\begin{negativos}
+Tome $I=\N$ con $\tau(i)=\mathrm{pos}$ para $i$ par y $\tau(i)=\mathrm{neg}$ para $i$ impar. El
+objeto $-3e_1$ ($v_1=-3\le0$) tiene nivel $-3$; el objeto $e_0-3e_1-e_3$ tiene nivel $1-3-1=-3$; y
+$-3e_1\,t\,(-3e_1+e_0)$, que tiene nivel $-2$. El objeto $-3e_0$ \emph{no} está en el modelo, porque
+la coordenada $0$ es de tipo $\mathrm{pos}$.
+\end{negativos}
+
+\begin{modelo}[$\Lin\K$: subespacios conmensurables]\label{mod:Lin}
+Sea $\K$ un cuerpo (en particular $\K=\R$ o $\K=\Q$) y $V=\K^{(\Z)}$ el espacio vectorial de las
+sucesiones $f:\Z\to\K$ de soporte finito, con base $(e_i)_{i\in\Z}$. Para $n\in\Z$ se llama
+\emph{cola} al subespacio $S_n=\gen{e_i:i<n}$; así $S_n\subset S_{n+1}$ y $S_{n+1}=S_n+\gen{e_n}$.
+\textit{Objetos:} los subespacios $W\subseteq V$ \defin{conmensurables}, es decir, tales que
+$S_a\subseteq W\subseteq S_b$ para algunos enteros $a\le b$.
+\textit{Nivel (dimensión relativa):} $\delta(W)=a+\dim(W/S_a)$ para cualquier $a$ con
+$S_a\subseteq W\subseteq S_b$.
+\textit{Relación $t$:} $W\,t\,W'$ si $W\subset W'$ y $\delta W'=\delta W+1$.
+\textit{Orden (se verá):} $u$ será la inclusión y $\cong$ la igualdad; $W\Up W'=W+W'$ y
+$W\Dn W'=W\cap W'$. Todo par tendrá $m$.
+\end{modelo}
+\Lean{sistema\_lineal, rombo, minimo\_lineal, lin\_complementos, lin\_hilbert,
+Exponentes.respuesta\_negativa, base\_linR, base\_linQ}
+
+\noindent\textit{El nivel está bien definido.} Como $W/S_a$ es un subespacio de $S_b/S_a$, que tiene
+dimensión $b-a$, la dimensión es finita. Si $a'<a$ y $S_a\subseteq W$, entonces
+$\dim(W/S_{a'})=\dim(W/S_a)+\dim(S_a/S_{a'})=\dim(W/S_a)+(a-a')$, de donde
+$a'+\dim(W/S_{a'})=a+\dim(W/S_a)$. Así $\delta(W)$ no depende de $a$, y $\delta(S_n)=n$ para todo
+$n\in\Z$.
+
+\noindent\textit{Fórmula de Grassmann relativa.} Para $W,W'$ conmensurables,
+\[
+\delta(W+W')+\delta(W\cap W')=\delta W+\delta W' .
+\]
+En efecto, si $S_a\subseteq W\cap W'$ y $W+W'\subseteq S_b$, se aplica la fórmula clásica de Grassmann
+a $W/S_a$ y $W'/S_a$, que son de dimensión finita, y se suma $2a$ a ambos lados. Se verá que esta
+fórmula es el axioma modular Ax4 en este modelo.
+
+\begin{negativos}
+$S_{-3}$ tiene nivel $-3$; $S_{-3}+\gen{e_5}$ tiene nivel $-3+1=-2$ (está entre $S_{-3}$ y $S_6$);
+$S_{-5}+\gen{e_{-5}+e_{-4}}$ tiene nivel $-4$. \textit{Un rombo en niveles negativos:} los tres
+objetos
+\[
+L_1=S_{-3}+\gen{e_{-3}}=S_{-2},\qquad L_2=S_{-3}+\gen{e_{-2}},\qquad L_3=S_{-3}+\gen{e_{-3}+e_{-2}}
+\]
+tienen nivel $-2$; la suma de dos cualesquiera es $S_{-1}$ (nivel $-1$) y la intersección de dos
+cualesquiera es $S_{-3}$ (nivel $-3$). Son tres rectas de un plano por el origen, colocadas entre los
+niveles $-3$ y $-1$. Note que $(L_1+L_2)\cap L_3=L_3$, mientras que $(L_1\cap L_3)+(L_2\cap L_3)=S_{-3}$:
+la ley distributiva falla.
+\end{negativos}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\node (top) at (0,2) {$S_{-1}$};
+\node (l1) at (-2,1) {$L_1$};
+\node (l2) at (0,1) {$L_2$};
+\node (l3) at (2,1) {$L_3$};
+\node (bot) at (0,0) {$S_{-3}$};
+\draw (bot)--(l1)--(top) (bot)--(l2)--(top) (bot)--(l3)--(top);
+\node[anchor=west] at (3.3,2) {nivel $-1$};
+\node[anchor=west] at (3.3,1) {nivel $-2$};
+\node[anchor=west] at (3.3,0) {nivel $-3$};
+\end{tikzpicture}
+\end{center}
+
+\textit{$\R^n$ dentro del modelo.} Para cada $a\in\Z$ y $n\in\N$, los objetos $W$ con
+$S_a\subseteq W\subseteq S_{a+n}$ forman una \emph{ventana} isomorfa al retículo de subespacios de
+$\R^n\cong S_{a+n}/S_a$ (con $\K=\R$), con $\delta=a+\dim$. Así cada $\R^n$ aparece en todas las
+alturas de $\Z$, también por completo en niveles negativos: con $a=-7$ y $n=3$, el espacio $\R^3$
+entero vive entre los niveles $-7$ y $-4$. Se verá que $\Lin\K$ cumple el sistema; que es modular
+pero \textbf{no} distributivo (por el rombo de arriba); que \emph{toda} ventana es generada y que toda
+ventana de altura $4$ es un espacio proyectivo tridimensional que cumple los ocho axiomas del grupo I
+de Hilbert (Capítulo~\ref{cap:hilbert}). Los modelos en los que todo par tiene $m$ son exactamente
+los retículos graduados modulares (una dirección está formalizada) y los representables por
+exponentes son los distributivos; $\Lin\K$ muestra que no todo modelo con $m$ para todo par es de
+exponentes (Capítulo~\ref{cap:distrib}).
+
+\begin{modelo}[$\Af\K$: el modelo afín]\label{mod:afin}
+Sea $H=\{f\in V:f(0)=0\}$, un hiperplano de $V=\K^{(\Z)}$.
+\textit{Objetos:} los $W\in\Lin\K$ que \emph{no} están contenidos en $H$.
+\textit{Nivel y $t$:} los de $\Lin\K$, restringidos.
+\textit{Orden (se verá):} $u$ es la inclusión y $\Up$ es la suma. Dos objetos tendrán cota inferior
+común si y solo si $W\cap W'\not\subseteq H$, y entonces $\Dn$ será la intersección.
+\textit{Lectura geométrica:} el objeto $W$ corresponde al subespacio afín $W\cap\{f:f(0)=1\}$, que no
+es vacío. Dos objetos sin $m$ son subespacios afines que no se cortan: paralelos o que se cruzan.
+\end{modelo}
+\Lean{sistema\_afin, afin\_sin\_m, consistencia\_afin, minimo\_afin, base\_afin}
+
+\begin{negativos}
+Para $a\le0$, la cola $S_a$ está contenida en $H$ (sus vectores tienen coordenada $0$ nula), así que
+\emph{no} es un objeto; pero $S_a+\gen{e_0}$ sí lo es, y tiene nivel $a+1$. Por ejemplo
+$W_1=S_{-4}+\gen{e_0}$ tiene nivel $-3$. Sea $W_2=S_{-4}+\gen{e_0+e_{-4}}$, también de nivel $-3$.
+Entonces $W_1\cap W_2=S_{-4}\subseteq H$ (el vector $e_0$ no está en $W_2$, porque $e_{-4}\notin S_{-4}$),
+de modo que $W_1$ y $W_2$ no tendrán ninguna cota inferior común en el modelo; y
+$W_1+W_2=S_{-4}+\gen{e_0,e_{-4}}=S_{-3}+\gen{e_0}$ tiene nivel $-2$, uno más que ellos. Se verá en el
+Capítulo~\ref{cap:direccion} que esto significa que $W_1$ y $W_2$ son \nsnombre.
+\end{negativos}
+
+Se verá que $\Af\K$ cumple el sistema, con pares sin $m$, y que sus pares \nsnombre\ son los
+subespacios afines paralelos en el sentido usual.
+
+\begin{modelo}[$\Dos\,\K$: dos hiperplanos quitados]\label{mod:DosH}
+Sean $H_0=\{f\in V:f(0)=0\}$ y $H_1=\{f\in V:f(1)=0\}$.
+\textit{Objetos:} los $W\in\Lin\K$ que no están contenidos en $H_0$ ni en $H_1$. Equivale a que $W$
+tenga un vector $f$ con $f(0)\neq0$ y $f(1)\neq0$: si $f(0)\neq0=f(1)$ y $g(1)\neq0=g(0)$, sirve $f+g$.
+\textit{Nivel y $t$:} los de $\Lin\K$, restringidos: $\delta$ es la dimensión relativa y $W\,t\,W'$
+si $W\subset W'$ y $\delta W'=\delta W+1$.
+\textit{Orden (se verá):} $u$ es la inclusión y $\cong$ la igualdad; $\Up$ es la suma; dos objetos
+tendrán cota inferior común si y solo si $W\cap W'$ tiene un vector con las coordenadas $0$ y $1$ no
+nulas, y entonces $\Dn$ será la intersección. El nivel de la dirección común
+(Capítulo~\ref{cap:direccion}) será $d(W,W')=\delta(W\cap W')+\varepsilon$, con $W\cap W'$ calculado
+en $\Lin\K$ y $\varepsilon=1$ si no hay $m$, $\varepsilon=0$ si lo hay.
+\textit{Lectura geométrica:} es el espacio proyectivo sin dos hiperplanos, mientras que $\Af\K$ es el
+espacio sin uno solo. Con un hiperplano, ser \nsnombre\ equivale a tener la misma traza en él, lo
+cual es transitivo; con dos, el corte de dos rectas puede caer en $H_0$ o en $H_1$, y la relación
+$\ns$ deja de ser transitiva, como en una geometría hiperbólica.
+\end{modelo}
+\Lean{DosH, esDosH\_iff, sistema\_dosH, minimo\_dosH, hilbert\_dosH, base\_dosH}
+
+\begin{negativos}
+Para $a\le0$, $S_a+\gen{e_0+e_1}$ es un objeto de nivel $a+1$: el vector $e_0+e_1$ tiene las dos
+coordenadas no nulas. Por ejemplo $S_{-4}+\gen{e_0+e_1}$ tiene nivel $-3$. En cambio
+$S_{-4}+\gen{e_0}$, que sí es objeto de $\Af\K$, no lo es de $\Dos\,\K$: está contenido en $H_1$. Hay
+objetos en todo nivel de $\Z$.
+\end{negativos}
+
+Se verá que $\Dos\,\K$ cumple el sistema (es un orden graduado afín, como $\Af\K$) y el grupo I de
+Hilbert generalizado en todo nivel, que tiene pares sin $m$, y que en él la relación $\ns$ no es
+transitiva y es distinta del paralelismo $\pll$, en todo nivel (Capítulo~\ref{cap:paralelismo}).
+
+\begin{modelo}[LibreP: exponentes con pares sin $m$]\label{mod:LibreP}
+\textit{Objetos:} los racionales positivos de la forma $2s$, $3s$ o $6s$, donde $s\in\Q_+$ no tiene
+factores $2$ ni $3$ (ni en el numerador ni en el denominador). En exponentes: los $v\in\Zfin$ con
+$v_0,v_1\in\{0,1\}$ no ambos nulos; las demás coordenadas son enteros cualesquiera.
+\textit{Nivel y $t$:} los de $\Q_+$, restringidos: $\delta(2s)=1+\delta(s)$, $\delta(6s)=2+\delta(s)$, y
+$q\,t\,q'$ si $q'=qp$ con $p$ primo y $q'$ en el modelo.
+\textit{Orden (se verá):} $u$ es la divisibilidad y $\cong$ la igualdad. Los objetos $2s$ y $3s'$ no
+tendrán cota inferior común: una cota así tendría exponente $\le0$ en $2$ y en $3$, y no estaría en el
+modelo.
+\textit{Traslación de nivel:} multiplicar por un racional $s$ coprimo con $6$ es una biyección del
+modelo en sí mismo que conserva la divisibilidad y desplaza los niveles en $\delta(s)$.
+\end{modelo}
+\Lean{consistencia\_sistema\_opcion1\_con\_paralelas, resumen\_paralelismo, minimo\_libreP,
+libreP\_hilbert, base\_libreP}
+
+\begin{negativos}
+$2/5^k$ tiene nivel $1-k$; por ejemplo $2/625$ tiene nivel $-3$. Los objetos $2/7$ y $3/7$ tienen
+nivel $0$; no tienen cota inferior común y su supremo es $6/7$, de nivel $1$; se verá que son
+\nsnombre, con $M=1$ y dirección común de nivel $d=0$. Trasladando por $1/5$ (nivel $-1$): $2/35$ y
+$3/35$ tienen nivel $-1$, sin cota inferior común, con supremo $6/35$ de nivel $0$.
+\end{negativos}
+
+Se verá que LibreP cumple el sistema, con pares sin $m$, y los ocho axiomas del grupo I de Hilbert en
+todo nivel. Su paralelismo se estudia en el Capítulo~\ref{cap:paralelismo}.
+
+% ---------------------------------------------------------------------
+\section{Modelos que fallan algún axioma}
+
+Estos modelos muestran que cada axioma hace falta. Salvo el último, tienen objetos en todos los
+niveles de $\Z$; casi todos se construyen como subconjuntos o productos de $\Zfin$, que aporta los
+niveles negativos.
+
+\begin{modelo}[Bloques]\label{mod:bloques}
+\textit{Objetos:} los vectores $v:\{0,1\}\times\N\to\Z$ de soporte finito (dos bloques de infinitas
+coordenadas) cuyas coordenadas negativas están todas en un mismo bloque.
+\textit{Nivel:} $\delta(v)=\sum v$. \textit{Relación $t$:} sumar un vector canónico,
+$v\,t\,(v+e_{(b,i)})$, cuando el resultado es objeto.
+\textit{Orden (se verá):} coordenada a coordenada. Dos objetos con coordenadas negativas en bloques
+distintos no tendrán cota inferior común, pero sí supremo.
+\end{modelo}
+\Lean{Bloques, consistencia\_opcion1, no\_axDireccion, paralelo\_no\_transitivo,
+dos\_paralelas\_por\_un\_punto}
+
+\begin{negativos}
+$-k\,e_{(0,0)}$ tiene nivel $-k$. Con $P_0=-e_{(0,0)}$, $P_1=-e_{(1,0)}$ y $P_2=-e_{(0,1)}$, de
+nivel $-1$: $P_0$ y $P_1$ tienen negativos en bloques distintos, no tienen cota inferior común y su
+supremo $0$ tiene nivel $0$; lo mismo $P_1$ y $P_2$. En cambio $P_0$ y $P_2$ están en el mismo bloque
+y tienen el ínfimo $-e_{(0,0)}-e_{(0,1)}$, de nivel $-2$. Se verá que $P_0\ns P_1$ y $P_1\ns P_2$, pero
+no $P_0\ns P_2$.
+\end{negativos}
+
+Se verá que cumple Ax1 a Ax4 y falla Ax5; sin Ax5, la relación $\ns$ no es transitiva aquí
+(Capítulos~\ref{cap:direccion} y~\ref{cap:paralelismo}).
+
+\begin{modelo}[Duplicado del $0$]\label{mod:dup}
+\textit{Objetos:} $\Zfin\cup\{a_0'\}$, con $a_0'$ un objeto nuevo de nivel $0$.
+\textit{Nivel:} el de $\Zfin$ y $\delta(a_0')=0$.
+\textit{Relación $t$:} en $\Zfin$, la del Modelo~\ref{mod:Q}; además $t_*(a_0')=\{-e_i:i\in\N\}=t_*(0)$ y
+$t^*(a_0')=\{e_0\}$.
+\textit{Falla:} Ax1. Como $t_*(a_0')=t_*(0)$, será $a_0'\cong0$; pero $0\,t\,e_1$ y $a_0'\ntt e_1$.
+Cumple los demás axiomas. Los niveles son los de $\Zfin$: todos los enteros; por ejemplo
+$-e_0-e_1-e_2$ (el $1/30$) tiene nivel $-3$.
+\end{modelo}
+\Lean{Dup, dup\_falla\_ax1, tabla\_ax1}
+
+\begin{modelo}[Productos con $\Zfin$: corbata, hexágono, gancho]\label{mod:prod}
+Sea $F$ un orden finito con rango $r_F$. El producto $F\times\Zfin$, con el orden producto y
+$\delta(f,v)=r_F(f)+\sum v$, es un orden graduado sin bordes (Definición~\ref{def:ordengraduado}): el
+factor $\Zfin$ elimina los bordes y da todos los niveles de $\Z$. Se toma su preestructura asociada.
+\begin{itemize}
+\item \textit{Corbata:} $F=\{0,a,b,c,d,1\}$ con $0<a,b<c,d<1$ (cada uno de $a,b$ por debajo de cada
+uno de $c,d$), de rangos $0,1,1,2,2,3$. Los objetos $(a,0)$ y $(b,0)$ tienen dos cotas superiores
+minimales incomparables, $(c,0)$ y $(d,0)$: falla Ax2.
+\item \textit{Hexágono:} $F=\{0,a_1,a_2,b_1,b_2,1\}$ con $0<a_1<a_2<1$ y $0<b_1<b_2<1$, de rangos
+$0,1,2,1,2,3$. Para $(a_1,0)$ y $(b_1,0)$, de nivel $1$, el ínfimo es $(0,0)$ y el supremo $(1,0)$:
+$M=3\neq1+1-0$; falla Ax4.
+\item \textit{Gancho:} $F=\{0,x,y,T\}$ con $0<x<T$ e $y<T$ ($y$ incomparable con $0$ y con $x$), de
+rangos $0,1,1,2$. Los objetos $(0,v)$ e $(y,w)$ no tienen cota inferior común y nunca hay pares
+\nsnombre\ debajo de ellos: falla Ax5.
+\end{itemize}
+Cada uno cumple los demás axiomas.
+\end{modelo}
+\Lean{MCorbata, MHex, MGancho, tabla\_ax2b, tabla\_ax4, tabla\_ax5i}
+
+\begin{negativos}
+En el hexágono, tome $v=-4e_0$: los objetos $(a_1,-4e_0)$ y $(b_1,-4e_0)$ tienen nivel $1-4=-3$, su
+ínfimo $(0,-4e_0)$ tiene nivel $-4$ y su supremo $(1,-4e_0)$ tiene nivel $3-4=-1$. La fórmula modular
+pediría $M=(-3)+(-3)-(-4)=-2$, pero $M=-1$. La falla de Ax4 ocurre igual en niveles negativos.
+\end{negativos}
+
+\begin{modelo}[Cajas]\label{mod:cajas}
+\textit{Objetos:} $\mathrm{Caja}_{\ge}=\{v\in\Zfin:v_i\ge0\text{ para }i\ge2\}$ y
+$\mathrm{Caja}_{\le}=\{v\in\Zfin:v_i\le0\text{ para }i\ge2\}$ (dos modelos distintos).
+\textit{Nivel, $t$ y orden:} los de $\Zfin$, restringidos.
+Las coordenadas $0$ y $1$ son libres, así que hay objetos en todos los niveles: $k\,e_0$ tiene nivel
+$k\in\Z$. En $\mathrm{Caja}_{\ge}$ falla Ax3.a (con $A=0$, $B=e_0+e_1$, $z=0$: no se puede bajar por
+coordenadas nuevas); en $\mathrm{Caja}_{\le}$ falla Ax3.b (con $A=0$, $B=e_0+e_1$, $w=1$). Cada una
+cumple los demás axiomas.
+\end{modelo}
+\Lean{sMas\_falla\_ax3a, sMenos\_falla\_ax3b, tabla\_ax3a, tabla\_ax3b}
+
+\begin{negativos}
+En $\mathrm{Caja}_{\ge}$, el objeto $-3e_0-e_1+e_5$ tiene nivel $-3$, pero $-e_5$ no es objeto: los
+niveles negativos se alcanzan solo con las dos primeras coordenadas. En $\mathrm{Caja}_{\le}$, en
+cambio, $-e_2-e_3-e_4$ es un objeto de nivel $-3$.
+\end{negativos}
+
+\begin{modelo}[$\Z\times\Z$ y $\Z\times\{0,1\}$]\label{mod:ZZ}
+\textit{$\Z\times\Z$:} objetos los pares $(a,b)\in\Z^2$, nivel $\delta(a,b)=a+b$, y $t$ que suma $1$ a
+una coordenada: $(a,b)\,t\,(a+1,b)$ y $(a,b)\,t\,(a,b+1)$. Cumple Ax1, Ax2, Ax4 y Ax5, pero no Ax3:
+solo tiene dos direcciones.
+\textit{$\Z\times\{0,1\}$:} objetos los pares $(n,c)$ con $n\in\Z$ y $c\in\{0,1\}$, nivel
+$\delta(n,c)=n$, y $(n,c)\,t\,(n+1,c)$. Falla Ax2: $(0,0)$ y $(0,1)$ no tienen cota superior común.
+Ambos tienen objetos en todos los niveles; por ejemplo $(-2,-1)$ tiene nivel $-3$ en $\Z\times\Z$ y
+$(-3,1)$ tiene nivel $-3$ en $\Z\times\{0,1\}$.
+\end{modelo}
+\Lean{ZZ\_no\_ax3, ZZ\_opcion1}
+
+\begin{modelo}[Un solo objeto]\label{mod:uno}
+Sea $d\in\Z$, por ejemplo $d=-3$. \textit{Objetos:} un único objeto $o$. \textit{Nivel:}
+$\delta(o)=d$. \textit{Relación $t$:} vacía.
+Es la preestructura del Ejemplo~\ref{ej:unobjeto}. Cumple D0 (por vacuidad) y los axiomas Ax1 a Ax5,
+como se verá en el Capítulo~\ref{cap:sistema} (Teorema~\ref{thm:indepbase}): con un solo nivel,
+$\cong$ y $u$ relacionan todo par, $M=m=d$, Ax1 y Ax3 no tienen casos y Ax5 tampoco. No cumple el
+Axioma~D: separa el Axioma~D de los demás. No es una Estructura de Conglomerado (falla D1), y es la
+única preestructura de esta lista que no tiene objetos en todos los niveles.
+\end{modelo}
+\Lean{Pre.base\_independiente, Pre.un\_nivel}
+
+% ---------------------------------------------------------------------
+\section{Tabla resumen}
+
+La tabla indica, para cada modelo, si cumple ($\checkmark$) o falla ($\times$) cada axioma de la base
+mínima, si tiene pares sin $m$, y en qué capítulo se prueba. Un guion indica que el texto no estudia
+ese caso. ``Sist.'' significa el Capítulo~\ref{cap:sistema}, donde se verifica la base mínima en los
+modelos del sistema y se prueba la independencia (Teoremas~\ref{thm:indep} y~\ref{thm:indepbase}).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|l|}
+\hline
+\textbf{Modelo} & \textbf{D} & \textbf{Ax1} & \textbf{Ax2} & \textbf{Ax3.a} & \textbf{Ax3.b} &
+\textbf{Ax4} & \textbf{Ax5} & \textbf{sin $m$} & \textbf{Se prueba en} \\ \hline
+$\Q_+$, $\Zfin$ (\ref{mod:Q}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & Sist.; \ref{thm:indep} \\
+DFU, $\Q^\times$ (\ref{mod:DFU}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & Sist. \\
+Monoidal (\ref{mod:monoidal}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & Sist. \\
+Ortantes$^{*}$ (\ref{mod:ortantes}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & Sist. \\
+$\Lin\K$ (\ref{mod:Lin}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & Sist. \\
+$\Af\K$ (\ref{mod:afin}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & sí & Sist. \\
+$\Dos\,\K$ (\ref{mod:DosH}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & sí & Sist.; \ref{cap:paralelismo} \\
+LibreP (\ref{mod:LibreP}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & sí & Sist.; \ref{cap:paralelismo} \\ \hline
+Bloques (\ref{mod:bloques}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & sí & \ref{cap:direccion}, \ref{cap:paralelismo} \\
+Duplicado (\ref{mod:dup}) & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & \ref{thm:indep} \\
+Corbata (\ref{mod:prod}) & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & \ref{thm:indep} \\
+Hexágono (\ref{mod:prod}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & no & \ref{thm:indep} \\
+Gancho (\ref{mod:prod}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & sí & \ref{thm:indep} \\
+$\mathrm{Caja}_{\ge}$ (\ref{mod:cajas}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & \ref{thm:indep} \\
+$\mathrm{Caja}_{\le}$ (\ref{mod:cajas}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & no & \ref{thm:indep} \\
+$\Z\times\Z$ (\ref{mod:ZZ}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & no & \ref{cap:construccion} \\
+$\Z\times\{0,1\}$ (\ref{mod:ZZ}) & $\checkmark$ & -- & $\times$ & -- & -- & -- & -- & sí & \ref{cap:incidencia} \\
+Un objeto (\ref{mod:uno}) & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & no & \ref{thm:indepbase} \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent $^{*}$Los ortantes cumplen el sistema si y solo si $U^-$ y $U^+$ son infinitos; si $U^-$ es
+finito falla Ax3.a y si $U^+$ es finito falla Ax3.b. Entre paréntesis, el número de cada modelo. En
+cuanto a la distributividad (Capítulo~\ref{cap:distrib}): $\Q_+$, DFU, el monoidal y los ortantes son
+distributivos; $\Lin\K$, $\Af\K$ y $\Dos\,\K$ no lo son.
+
+\begin{resumen}
+\begin{itemize}
+\item Casi todos los modelos son órdenes graduados sin bordes (mono, sin huecos, sin bordes, sep), con
+$t$ igual al cubrimiento; el Teorema~\ref{thm:receta} del Capítulo~\ref{cap:u} dirá que entonces $u$
+es el orden y $\cong$ la igualdad.
+\item Modelos del sistema: $\Q_+$ (divisibilidad), DFU ($\cong$ distinta de la igualdad), el
+monoidal de Canedo, los ortantes, $\Lin\K$ (los $\R^n$ en todos los niveles, no distributivo),
+$\Af\K$, $\Dos\,\K$ y LibreP (los tres últimos con pares sin $m$).
+\item Separadores: bloques (Ax5), duplicado del $0$ (Ax1), corbata (Ax2), hexágono (Ax4), gancho (Ax5),
+cajas (Ax3.a y Ax3.b), $\Z\times\Z$ (Ax3), $\Z\times\{0,1\}$ (Ax2) y el modelo de un solo objeto
+(Axioma~D).
+\item Todos, salvo el de un solo objeto, tienen objetos en todos los niveles de $\Z$; los ejemplos se
+trasladan de nivel (por ejemplo, multiplicando por un racional en $\Q_+$) y valen igual en niveles
+negativos.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+En $\Q_+$ (Modelo~\ref{mod:Q}), calcule los niveles de $7/12$, $1/210$ y $25/42$. Encuentre todos los
+$q'$ con $1/30\,t\,q'$ y todos los $q$ con $q\,t\,1/30$. ¿Cuántos hay en cada caso?
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\K$ (Modelo~\ref{mod:Lin}), sea $\sigma_k$ la aplicación lineal de $V$ en $V$ con
+$\sigma_k(e_i)=e_{i+k}$. Pruebe que $\sigma_k(S_n)=S_{n+k}$, que $\sigma_k$ lleva subespacios
+conmensurables en subespacios conmensurables, conserva la inclusión y cumple
+$\delta(\sigma_kW)=\delta(W)+k$. Use $\sigma_{-6}$ para llevar el rombo de los niveles $-3,-2,-1$ a los
+niveles $-9,-8,-7$.
+\end{ejer}
+
+\begin{ejer}
+En LibreP (Modelo~\ref{mod:LibreP}), encuentre dos objetos de nivel $-2$ sin cota inferior común
+cuyo supremo tenga nivel $-1$. ¿Es $3/35$ un objeto de LibreP? ¿Y $1/35$?
+\end{ejer}
+
+\begin{ejer}
+En la familia de ortantes (Modelo~\ref{mod:ortantes}), sea $I=\{0,1\}$ con $\tau(0)=\mathrm{pos}$ y
+$\tau(1)=\mathrm{neg}$. Pruebe directamente que la preestructura cumple D0, D1 y D2. (Pista: para D2
+pruebe con $v+2e_0-e_1$ y con $v+e_0-2e_1$.) ¿Por qué no es un modelo del sistema?
+\end{ejer}
+
+\begin{ejer}
+En el conglomerado monoidal (Modelo~\ref{mod:monoidal}), con $y_1,y_2\in X_-$ y $x_1\in X_+$, dé todos
+los objetos $\beta$ con $(y_1+y_2+x_1)\,t\,\beta$ que no usan otros generadores, y todos los $\gamma$
+con $\gamma\,t\,(y_1+y_2+x_1)$ que tampoco los usan. Indique sus niveles.
+\end{ejer}

@@ -1,0 +1,344 @@
+⚠ [18455/18465] Replayed Hilbert.Estructura
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18456/18465] Ran Hilbert.Estructura:irArts
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18457/18465] Replayed Hilbert.Global
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18458/18465] Ran Hilbert.Global:irArts
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18459/18465] Replayed Hilbert.Ventana
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18460/18465] Ran Hilbert.Ventana:irArts
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18461/18465] Built Hilbert.Exponentes (3.4s)
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Exponentes.lean:32:15: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Hilbert/Exponentes.lean:39:15: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Hilbert/Exponentes.lean:39:40: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:48:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:53:15: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:61:13: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:78:15: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:89:17: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:107:15: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:124:32: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+warning: Hilbert/Exponentes.lean:135:11: This simp argument is unused:
+  single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, hxy] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:150:15: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:212:11: This simp argument is unused:
+  single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, hxz, hyz, Ne.symm hxz, Ne.symm hyz] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:212:25: This simp argument is unused:
+  hxz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, single_apply, hyz, Ne.symm hxz, Ne.symm hyz] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:212:30: This simp argument is unused:
+  hyz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, single_apply, hxz, Ne.symm hxz, Ne.symm hyz] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Hilbert/Exponentes.lean:225:22: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:231:35: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:231:44: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:231:53: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+warning: Hilbert/Exponentes.lean:246:28: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:246:37: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:246:46: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+warning: Hilbert/Exponentes.lean:257:28: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:257:37: `Finsupp.coe_neg` has been deprecated: Use `FunLike.coe_neg` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Neg F]
+    [inst_2 : (a : α) → Neg (β a)] [IsNegApply F] (f : F), ⇑(-f) = -⇑f
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G), ⇑(-g) = -⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_neg` to `FunLike.coe_neg x`).
+warning: Hilbert/Exponentes.lean:293:17: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Hilbert/Exponentes.lean:294:17: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+warning: Hilbert/Exponentes.lean:308:29: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+⚠ [18462/18465] Ran Hilbert.Exponentes:irArts
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18463/18465] Built Hilbert (1.8s)
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18464/18465] Ran Hilbert:irArts
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hilbert/Estructura.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18465 jobs).

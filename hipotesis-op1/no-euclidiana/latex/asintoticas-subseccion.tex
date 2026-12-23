@@ -1,0 +1,77 @@
+% Subsección nueva de la Sección "Fondos ideales y geometrías no euclidianas" (sec.noeuclid).
+% Va inmediatamente después del Corolario NE.C klein y antes de la subsección
+% "El modelo afín sobre su fondo ideal: Playfair completo".
+% Usa solo macros que ya están en el consolidado (\Up, \gen, \Kl, \ns, \Lean, \lean).
+
+\subsection{Asintóticas y ultraparalelas, solo con incidencia}\label{NE.S asint}
+
+En el Ejemplo~\ref{NE.E klein}, $\ell_1$ y $\ell_2$ son no secantes con $\ell$, pero de distinta
+clase: $\ell_1$ corta a $\ell$ en un punto exterior al disco (ultraparalela) y $\ell_2$ en un punto
+del borde (asintótica). Ese punto común no es un objeto, así que no se puede nombrar directamente.
+Se lo reconoce desde un punto fuera del plano, como en la prueba clásica del teorema de Desargues,
+y alcanza la incidencia: no hacen falta el orden ni axiomas nuevos.
+
+\begin{defi}[Concurrencia vista desde un punto] \label{NE.D concurre}
+Sea $F$ un fondo. Dos objetos $A,B$ \textit{se cortan sobre $F$} si hay un punto $p$ sobre $F$ con
+$p\,u\,A$ y $p\,u\,B$. Dados objetos $O,\ell,m,k$, la recta $k$ \textit{concurre con $\ell$ y $m$
+vista desde $O$} si todo objeto $T$ con $T\,u\,(O\Up\ell)$ y $T\,u\,(O\Up m)$ cumple
+$T\,u\,(O\Up k)$.
+\end{defi}
+\Lean{Fondo.Corta, Fondo.Concurre}
+
+\noindent En un modelo lineal, los objetos debajo de $O\Up\ell$ y de $O\Up m$ son los que están
+dentro de $O+(\ell\cap m)$; la condición dice que $O+k$ contiene a $O+(\ell\cap m)$, es decir, que
+$k$ pasa por el punto común de $\ell$ y $m$, sea o no un objeto.
+
+\begin{defi}[Ultraparalelas y asintóticas] \label{NE.D asint}
+Sean $F$ un fondo, $\pi$ un plano y $\ell,m$ rectas sobre $F$, distintas, contenidas en $\pi$ y que
+no se cortan sobre $F$. Un \textit{punto exterior} es un punto $O$ sobre $F$ que no está en $\pi$.
+Desde un punto exterior $O$, el punto común de $\ell$ y $m$ es \textit{ultraideal} si hay una recta
+$n$ de $\pi$ sobre $F$ (una \textit{polar}) que corta sobre $F$ a toda recta de $\pi$ que concurre
+con $\ell$ y $m$ vista desde $O$. Si hay puntos exteriores, $\ell$ y $m$ son
+\textit{ultraparalelas} si el punto común es ultraideal desde todo punto exterior, y
+\textit{asintóticas} si no lo es desde ninguno.
+\end{defi}
+\Lean{Fondo.UltraEn, Fondo.NoSecantesEn, Fondo.Exterior, Fondo.Ultraparalelas, Fondo.Asintoticas, Fondo.no\_ambas}
+
+\noindent Las dos clases se excluyen. Que no dependan del punto exterior elegido es parte de lo que
+se prueba en el modelo.
+
+\begin{teo}[Asintóticas y ultraparalelas en Klein] \label{NE.T asint}
+Sea $a\le0$ y $F_a$ el fondo ideal del Teorema~\ref{NE.T klein}, con el plano
+$\Pi=S_a+\gen{e_0,e_1,e_2}$ y las rectas del Ejemplo~\ref{NE.E klein}.
+\begin{itemize}
+\item[a)] Hay puntos exteriores a $\Pi$, por ejemplo $S_a+\gen{2e_0+e_3}$. Vista desde cualquiera
+de ellos, una recta $k$ de $\Pi$ concurre con dos rectas $\ell,m$ de $\Pi$ si y solo si
+$k\supset\ell\cap m$.
+\item[b)] $\ell$ y $\ell_1$ son ultraparalelas: se cortan en $S_a+\gen{e_2}$, y la recta
+$n_0=S_a+\gen{e_0,e_1}$ corta sobre $F_a$ a toda recta de $\Pi$ que contiene a $e_2$.
+\item[c)] $\ell$ y $\ell_2$ son asintóticas: se cortan en $S_a+\gen{c}$ con $c=5e_0+3e_1+4e_2$, del
+borde ($q(c)=0$), y ninguna recta de $\Pi$ corta sobre $F_a$ a todas las rectas de $\Pi$ que
+contienen a $c$.
+\end{itemize}
+Con $a=-4$ las rectas están en el nivel $-2$ y el plano en el nivel $-1$.
+\end{teo}
+\Lean{concurre\_iff, exterior\_existe, polar\_e2, borde\_c, klein\_asintoticas\_ultraparalelas, klein\_asintoticas\_negativo}
+\begin{proof}[Idea]
+a) Si $O$ es un punto exterior, $O\cap\Pi=S_a$ por dimensiones. Por la ley modular de los
+subespacios, $(O+\ell)\cap(O+m)=O+(\ell\cap m)$ y $(O+k)\cap\Pi=k$. El objeto $O+(\ell\cap m)$ está
+debajo de $O+\ell$ y de $O+m$; si también está debajo de $O+k$, entonces
+$\ell\cap m\subset(O+k)\cap\Pi=k$. El recíproco es inmediato.
+
+b) Sea $k\supset S_a+\gen{e_2}$ una recta de $\Pi$ y $w\in k$ temporal. Al restarle su componente en
+$e_2$ queda $w'\in k\cap n_0$ con $q(w')\le q(w)<0$, así que $S_a+\gen{w'}$ es un punto sobre $F_a$
+debajo de $k$ y de $n_0$. (En el plano proyectivo, $n_0$ es la polar de $e_2$ respecto de $q$.)
+
+c) Sea $n$ una recta de $\Pi$. Si $c\in n$, alguno de $e_1,e_2$ no está en $n$, y la recta
+$k=S_a+\gen{c,r}$ con ese $r$ corta a $n$ solo en $S_a+\gen{c}$, que no tiene vectores temporales.
+Si $c\notin n$, se toma $y\in n$ temporal y $x\in n$ fuera de $S_a+\gen{y}$; el vector
+$z=B(c,y)\,x-B(c,x)\,y$ está en $n$ y en el plano tangente $B(c,\cdot)=0$, y no es múltiplo de $c$,
+así que $q(z)>0$. Para $t>0$ pequeño, $r=z+t\,y$ cumple $q(r)\ge0$ y $B(c,r)\ne0$; la recta
+$k=S_a+\gen{c,r}$ es un objeto (contiene un vector temporal $r+s\,c$) y corta a $n$ solo en
+$S_a+\gen{r}$, sin vectores temporales. En ambos casos $k$ pasa por $c$ y no se corta con $n$ sobre
+$F_a$.
+\end{proof}
+
+\noindent Así, la paralela de Bolyai y Lobachevsky del Corolario~\ref{NE.C klein} se reconoce dentro
+de la teoría: es una no secante asintótica. Todo ocurre en niveles negativos y sin agregar axiomas; el orden (Sección~\ref{sec.orden}) no se usa.

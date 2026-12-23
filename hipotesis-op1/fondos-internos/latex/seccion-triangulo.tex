@@ -1,0 +1,63 @@
+% =====================================================================
+% La propiedad del triángulo y las envolventes modulares (prefijo FI).
+% Reemplaza la Observación \ref{FI.O otros} (Otros modelos), dentro de la
+% Sección \ref{sec.noeuclid}, justo antes de \subsection{Resumen}.
+% =====================================================================
+\subsubsection*{La propiedad del triángulo y las envolventes modulares}
+
+La prueba de la estrella (Teorema~\ref{FI.T estrella}.a) no usa vectores: solo usa un retículo en el que
+viven los objetos, con los mismos supremos, y un nivel modular. Eso da la propiedad del triángulo en una
+clase amplia de modelos, que incluye a todos los modelos sin paralelas.
+
+\begin{defi}[Envolvente modular] \label{FI.D envolvente}
+Una \textit{envolvente modular} de un modelo $\C$ es un retículo $L$ con una función $v:L\to\Z$
+estrictamente monótona y modular, $v(a\vee b)+v(a\wedge b)=v(a)+v(b)$, y una función $\varphi:\C\to L$
+con
+\[
+A\,u\,B\iff\varphi A\le\varphi B,\qquad v(\varphi A)=\delta A,\qquad \varphi(A\Up B)=\varphi A\vee\varphi B .
+\]
+\end{defi}
+\Lean{EnvolventeModular}
+
+\noindent Una envolvente modular es una propiedad que un modelo puede tener o no; no es un axioma. En
+$\LinO$ el retículo es $\Lin\K$ y en LibreP es $\Zfin$ con el orden coordenada a coordenada. Los
+elementos de $L$ que no son imagen de objetos hacen el papel de los subespacios ocultos.
+
+\begin{teo}[Envolvente y triángulo] \label{FI.T envolvente}
+Con Ax2, todo modelo que tiene una envolvente modular tiene la propiedad del triángulo
+(Definición~\ref{FI.D triangulo}), en todo nivel $n\in\Z$. En consecuencia, en un modelo así todo fondo
+no degenerado está en un único fondo máximo, descrito con tres de sus puntos
+(Teorema~\ref{FI.T maximo}).
+\end{teo}
+\Lean{ValMod.dicotomiaL, ValMod.estrellaL, EnvolventeModular.alin\_iff, EnvolventeModular.trianguloCerrado}
+\begin{proof}[Idea]
+Para objetos de nivel $n+1$, ser alineables sobre $n$ equivale a $v(\varphi p\wedge\varphi q)\ge n$, por la
+modularidad de $v$ y porque $\varphi(p\Up q)=\varphi p\vee\varphi q$. La dicotomía y la estrella del
+Teorema~\ref{FI.T estrella}.a valen en todo retículo con un nivel modular y estrictamente monótono, con
+la misma prueba. Si $p,q,r$ es un triángulo y $s,s'$ son alineables con los tres, la estrella da
+$\varphi p\wedge\varphi q\le\varphi s\wedge\varphi s'$, así que $v(\varphi s\wedge\varphi s')\ge n$.
+\end{proof}
+
+\begin{coro}[Modelos con la propiedad del triángulo] \label{FI.C triangulo}
+Tienen la propiedad del triángulo:
+\begin{itemize}
+\item[a)] \textit{todo modelo del sistema mínimo sin paralelas} (toda pareja tiene $m$): el cociente
+$\C/{\cong}$, con $\Up$ y $\Dn$, es una envolvente modular de sí mismo, por Ax2 y Ax4;
+\item[b)] toda la familia $\LinO$, dentro de $\Lin\K$ (incluye $\Lin\K$, $\Af\K$, $\Dos\,\K$, $\Kl$ y las
+geometrías finitas);
+\item[c)] LibreP, dentro de $\Zfin$ con el grado.
+\end{itemize}
+\end{coro}
+\Lean{SinParalelas.lat, SinParalelas.envolvente, SinParalelas.trianguloCerrado\_sin\_paralelas, envolventeOmega, trianguloCerrado\_omega', envolventeLibreP, trianguloCerrado\_libreP}
+\begin{proof}[Idea]
+a) Si toda pareja tiene $m$, $\Up$ y $\Dn$ son compatibles con $\cong$ (Proposición~\ref{5.P flechas}) y dan
+supremo e ínfimo en el cociente; el nivel es estrictamente monótono porque dos objetos comparables del
+mismo nivel son congruentes, y es modular por el Ax4: $\delta(A\Up B)+\delta(A\Dn B)=\delta A+\delta B$.
+b) y c) Los dos modelos están dentro de un retículo de subespacios o de vectores, con la dimensión
+relativa o el grado, y en ellos $\Up$ es la suma o el máximo coordenada a coordenada.
+\end{proof}
+
+\noindent Así, un modelo donde la propiedad del triángulo falle no puede tener envolvente modular: no puede
+ser un modelo sin paralelas ni estar dentro de $\Lin\K$ o de $\Zfin$ con los mismos supremos y niveles. La pregunta que queda
+(Apéndice~\ref{ap.abiertos}) es si todo modelo del sistema mínimo tiene una envolvente modular, es decir,
+si los ínfimos que faltan pueden agregarse siempre como objetos ocultos.

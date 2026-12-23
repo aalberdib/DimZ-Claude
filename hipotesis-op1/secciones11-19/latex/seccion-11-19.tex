@@ -1,0 +1,460 @@
+% =====================================================================
+%  Secciones nuevas para el consolidado: versión conjuntista de los axiomas, clases (A)_C y
+%  separaciones, subestructuras y relaciones entre conglomerados, c-cardinalidad, espectro de M
+%  y conjuntos linealizables (material de las §§11--14 y 17--19 de la Propuesta 6.1, tal como vale
+%  en la opción 1).
+%  Lugar sugerido: después de la §8 (Paralelismo) y antes del Apéndice A, como §§9--14.
+%  Usa solo macros del preámbulo del consolidado (\C, \Z, \N, \Q, \Zfin, \Up, \Dn, \pll, \lean,
+%  \Lean, \Lin) y las etiquetas 3.P Rel u de orden, 6.D sistemas, 6.P 41-43, M.Q, M.DFU, M.Lin,
+%  M.LibreP.
+%  Etiquetas propias con prefijo S. para no chocar con las existentes.
+%  Correspondencia con la Propuesta 6.1 (por si se quieren poner las marcas [P6.1 ...]):
+%    S.P w = Props. 66--68; S.P axiomas = Props. 69--71; S.P eC = Prop. 72;
+%    S.P clases = Props. 74, 75; S.T riqueza = Prop. 73; S.P sep = Props. 76, 80, 84, 85;
+%    S.P nivel A = Props. 77--79, 81--83; S.P iso = Props. 90, 91; S.P ccard = Props. 109--111;
+%    S.T x infinito = Prop. 112; S.T tinf = Prop. 113; S.T espectro = §18 (Prop. 114);
+%    S.P lineal = Props. 115--118.
+%  Lean: proyecto hipotesis-op1/secciones11-19/lean, biblioteca Secciones
+%  (S11_14, S17_19, Contraejemplos, Resumen). lake build 18575 pasos, sin sorry; los 45
+%  resultados citados usan solo propext, Classical.choice y Quot.sound.
+%  Ningún enunciado supone niveles no negativos.
+% =====================================================================
+
+\newpage
+% =====================================================================
+\addcontentsline{toc}{section}{9. Versión conjuntista de los axiomas}
+\section*{9. Versión conjuntista de los axiomas}
+
+En esta sección y las siguientes $\C$ es un modelo del sistema mínimo
+(Definición~\ref{6.D sistemas}); cuando un resultado usa menos axiomas se indica. Los niveles
+$x,y,z,w$ recorren todo $\Z$.
+
+\addcontentsline{toc}{subsection}{Los conjuntos $w_*$ y $w^*$}
+\subsection*{Los conjuntos $w_*$ y $w^*$}
+
+\begin{defi} \label{S.D w}
+Para $A,B\in\C$ y $z\in\Z$:
+\[
+\begin{aligned}
+w_*(A,B)_z&=\{C\in[z]:A\cong B\Up C\},\\
+w^*(A,B)_z&=\{C\in[z]:\exists m(B,C)\ \text{y}\ A\cong B\Dn C\},
+\end{aligned}
+\]
+y $w_*(A,B)=\bigcup_z w_*(A,B)_z$, $w^*(A,B)=\bigcup_z w^*(A,B)_z$.
+\end{defi}
+
+\begin{obs}
+$w_*(A,B)_z\subseteq u_*(A)_z$ y $w^*(A,B)_z\subseteq u^*(A)_z$. Si $w_*(A,B)_z\neq\emptyset$
+entonces $BuA$; si $w^*(A,B)_z\neq\emptyset$ entonces $AuB$. En efecto, $B\,u\,B\Up C\cong A$ y
+$A\cong B\Dn C\,u\,B$.
+\end{obs}
+\Lean{obs11\_5a, obs11\_5b, obs11\_4a, obs11\_4b}
+
+\begin{prop} \label{S.P w}
+Sean $A,B\in\C$.
+\begin{itemize}
+\item[a)] Si $w_*(A,B)_z=w_*(B,A)_z$ y alguno de los dos no es vacío, entonces $A\cong B$. Lo mismo
+con $w^*$.
+\item[b)] $A\cong B$ si y solo si $w_*(A,B)_z=u_*(A)_z$ para todo $z$; y si y solo si
+$w^*(A,B)_z=u^*(A)_z$ para todo $z$.
+\item[c)] $A\cong B$ si y solo si $w_*(A,B)=u_*(A)$; y si y solo si $w^*(A,B)=u^*(A)$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Ambos conjuntos son no vacíos, luego $BuA$ y $AuB$, y $u$ es antisimétrica módulo $\cong$.
+b) Si $A\cong B$ y $CuA$, entonces $CuB$ y $B\Up C\cong B\cong A$. Recíprocamente, $A\in
+u_*(A)_{\delta A}=w_*(A,B)_{\delta A}$ da $BuA$; luego $B\in u_*(A)_{\delta B}=w_*(A,B)_{\delta B}$
+y $A\cong B\Up B\cong B$. El caso de $w^*$ es dual: si $A\cong B$ y $AuC$, $B$ es cota inferior
+común de $B$ y $C$, existe $m(B,C)$ y $B\Dn C\cong B$. c) Es b) unido sobre los niveles.
+\end{proof}
+\Lean{prop66a, prop66b, prop67a, prop67b, prop68a}
+
+\addcontentsline{toc}{subsection}{Los axiomas en términos de conjuntos}
+\subsection*{Los axiomas en términos de conjuntos}
+
+\begin{prop} \label{S.P axiomas}
+Sobre una Estructura de Conglomerado:
+\begin{itemize}
+\item[a)] Ax1 equivale a: para todos $A,B\in\C$, $t_*(A)\subseteq t_*(B)\Rightarrow
+t^*(B)\subseteq t^*(A)$.
+\item[b)] Con $M$ definido por el orden, Ax2 equivale a: para todos $A,B$ existe $E\in[M(A,B)]$
+con $u^*(A,B)=u^*(E)$ (igualdad de órbitas, sin restringir niveles).
+\item[c)] Ax3 equivale a: si $AuB$ y $\delta A<\delta B$, entonces $w_*(B,A)_z\neq\emptyset$ para
+todo $z<\delta B$ y $w^*(A,B)_w\neq\emptyset$ para todo $w>\delta A$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Como $t_*(A)\neq\emptyset$ (D1), $t_*(A)\subseteq t_*(B)$ obliga a $\delta A=\delta B$ y es
+exactamente $A\prec B$; Ax1 dice entonces que todo $C$ con $BtC$ cumple $AtC$. b) Si $E$ es el
+del Ax2, toda cota superior común de $A$ y $B$ está en un nivel $\ge\max\{\delta A,\delta B\}$, y
+ahí los dos conjuntos coinciden. Recíprocamente, $E\in u^*(E)=u^*(A,B)$ y $E$ está debajo de toda
+cota común, así que $\delta E=M(A,B)$. c) Es la definición de $w_*$ y $w^*$.
+\end{proof}
+\Lean{prop69 (= ax1\_iff\_ax1c), prop70b, reforzado\_iff\_orbitasO, ax2bLibre\_iff, prop71}
+
+\begin{nota}
+La implicación $t_*(A)\subseteq t_*(B)\Rightarrow t^*(A)\subseteq t^*(B)$, con la segunda
+inclusión al revés, no equivale a Ax1: el modelo $\Z\times\{a,b,c\}$ (\lean{ZTres}, niveles en
+$\Z$) cumple Ax1 y no la cumple (\lean{ax1c\_falla}).
+\end{nota}
+
+\begin{defi}[Conglomerado de incidencia] \label{S.D incidencia}
+Un \textit{conglomerado de incidencia} es una Estructura de Conglomerado que es modelo del sistema
+mínimo de la Definición~\ref{6.D sistemas}. Son ejemplos $\Q_+$, los cuerpos de fracciones de los
+dominios de factorización única, $\Lin\K$ y LibreP (Modelos~\ref{M.Q}, \ref{M.DFU}, \ref{M.Lin},
+\ref{M.LibreP}), todos con niveles negativos.
+\end{defi}
+\Lean{SistemaMinimo, minimo\_canedo, minimo\_dfu, minimo\_lineal, minimo\_libreP}
+
+\newpage
+% =====================================================================
+\addcontentsline{toc}{section}{10. Clases $(A)_C$ y separaciones}
+\section*{10. Clases $(A)_C$ y separaciones}
+
+\addcontentsline{toc}{subsection}{La relación $e_C$}
+\subsection*{La relación $e_C$}
+
+\begin{defi} \label{S.D eC}
+Fijado $C\in\C$, para $A,B$ del mismo nivel, $A\,e_C\,B$ si $A\Up C\cong B\Up C$. Para $A\in[x]$,
+$(A)_C=\{B\in[x]:B\Up C\cong A\Up C\}$.
+\end{defi}
+
+\begin{prop} \label{S.P eC}
+$e_C$ es una relación de equivalencia en cada $[x]$, y $(A)_C$ es la clase de $A$.
+\end{prop}
+\Lean{prop72}
+
+\begin{prop} \label{S.P clases}
+Sean $A,C,D,E\in\C$.
+\begin{itemize}
+\item[a)] $(A)_C\subseteq(A)_{C\Up D}$.
+\item[b)] Si $E\in(A)_C$, entonces $(A\Up E)\Up C\cong A\Up C$.
+\item[c)] Si $AuC$, entonces $(A)_C=u_*(C)_{\delta A}$.
+\item[d)] Si $CuA$, entonces $(A)_C=w_*(A,C)_{\delta A}=\{B:B\cong A\}$.
+\item[e)] Si $A,B,C\in[x]$: $B\in(A)_C$ y $C\in(A)_B$ si y solo si
+$A\Up B\cong A\Up C\cong B\Up C$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a), b) y e) son la asociatividad y la conmutatividad de $\Up$, que es el supremo en el cociente
+$\C/\!\cong$: $(A\Up E)\Up C\cong A\Up(E\Up C)\cong A\Up(A\Up C)\cong A\Up C$. c) Si $AuC$,
+$A\Up C\cong C$, y $B\Up C\cong C$ equivale a $BuC$. d) Si $CuA$, $A\Up C\cong A$; si $B\Up
+C\cong A$ con $\delta B=\delta A$, entonces $BuA$ en el mismo nivel, es decir $B\cong A$.
+\end{proof}
+\Lean{prop74a, prop74b\_corregida, prop74c, prop74d, prop73\_falla, prop75}
+
+\begin{obs}
+Si $E\in(A)_C$ y $E\ncong A$, entonces $\delta(A\Up E)>\delta A$, de modo que $(A)_C$ y
+$(A\Up E)_C$ están en niveles distintos y $(A)_C\not\subseteq(A\Up E)_C$. Esto ocurre en todo
+modelo (\lean{prop74b\_falla}).
+\end{obs}
+
+\begin{teo}[Tamaño de $(A)_C$] \label{S.T riqueza}
+Sean $A,C\in\C$.
+\begin{itemize}
+\item[a)] Si $CuA$, la clase $(A)_C$ es la clase de congruencia de $A$. Todo $A$ tiene un tal $C$
+en cada nivel inferior.
+\item[b)] Si existe $m(A,C)$ y no $CuA$, hay $B\in(A)_C$ con $B\ncong A$.
+\end{itemize}
+\end{teo}
+
+\begin{proof}
+a) Es la Proposición~\ref{S.P clases}.d, con $C$ dado por la Proposición~\ref{3.P Rel u de orden}.d. b) Sean $L=A\Dn C$ y $E=A\Up C$. Como no $CuA$, $\delta A<\delta E$; además $LuE$ y
+$\delta L<\delta E$. Por Ax3.a hay $B\in[\delta A]$ con $E\cong L\Up B$. Entonces $B\,u\,E$ y
+$C\,u\,E$, luego $B\Up C\,u\,E$; y $L\,u\,C\,u\,B\Up C$ da $E\cong L\Up B\,u\,B\Up C$. Así
+$B\Up C\cong E=A\Up C$. Si fuera $B\cong A$, como $LuA$ tendríamos $E\cong L\Up A\cong A$, con
+niveles distintos.
+\end{proof}
+\Lean{prop73\_falla, prop73\_corregida}
+
+\noindent El caso $AuC$ está incluido en b), porque entonces existe $m(A,C)=\delta A$. En los
+modelos sin pares sin $m$ ($\Q_+$, DFU, $\Lin\K$) b) cubre todos los pares con no $CuA$.
+
+\addcontentsline{toc}{subsection}{Separación de $u_*$, de $[x]$ y de $\C$}
+\subsection*{Separación de $u_*$, de $[x]$ y de $\C$}
+
+\begin{prop} \label{S.P sep}
+Sean $A,B\in\C$ con $BtA$ y $x\in\Z$. Entonces, con uniones disjuntas:
+\begin{itemize}
+\item[a)] $u_*(A)_x=u_*(B)_x\sqcup w_*(A,B)_x$;
+\item[b)] $u_*(A)=u_*(B)\sqcup w_*(A,B)$;
+\item[c)] $[x]=u_*(B)_x\sqcup w_*(A,B)_x\sqcup([x]-u_*(A)_x)$, y $\C=u_*(B)\sqcup
+w_*(A,B)\sqcup(\C-u_*(A))$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+Todo se reduce a: $CuA$ si y solo si $CuB$ o $A\cong B\Up C$, y no ambas. Si $CuA$, entonces
+$B\Up C\,u\,A$ y $\delta B\le\delta(B\Up C)\le\delta A=\delta B+1$. Si $\delta(B\Up C)=\delta B$,
+entonces $B\Up C\cong B$ y $CuB$; si $\delta(B\Up C)=\delta A$, entonces $B\Up C\cong A$. Las dos a
+la vez darían $A\cong B$, con niveles distintos.
+\end{proof}
+\Lean{sep\_nucleo, prop76, prop84, prop80}
+
+\noindent En particular, con Ax1, $t_*(A)=u_*(A)_{\delta B}=\{X:X\cong B\}\sqcup
+w_*(A,B)_{\delta B}$.
+
+\addcontentsline{toc}{subsection}{Refinamiento por el operador $p$}
+\subsection*{Refinamiento por el operador $p$}
+
+Cada parte de la Proposición~\ref{S.P sep} se divide según $p(B)_x=\{C\in[x]:\nexists m(B,C)\}$:
+\[
+\begin{aligned}
+up_*(A,B)_x&=u_*(A)_x\cap p(B)_x, & un_*(A,B)_x&=u_*(A)_x-p(B)_x,\\
+wp_*(A,B)_x&=w_*(A,B)_x\cap p(B)_x, & wn_*(A,B)_x&=w_*(A,B)_x-p(B)_x,\\
+cp_*(A,B)_x&=([x]-u_*(A)_x)\cap p(B)_x, & cn_*(A,B)_x&=([x]-u_*(A)_x)-p(B)_x,
+\end{aligned}
+\]
+y $cp^*$, $cn^*$ igual con $u^*(A)_x$. Cada par es una partición disjunta de su conjunto, y
+uniendo sobre $x$ se obtienen las versiones globales $wp$, $wn$, $up$, $un$, $cp_*$, $cn_*$. Además
+$w^*(A,B)_x\cap p(B)_x=\emptyset$, porque $w^*$ ya exige $\exists m(B,\cdot)$. Si $BtA$:
+\[
+[x]=u_*(B)_x\sqcup wp_*(A,B)_x\sqcup wn_*(A,B)_x\sqcup cp_*(A,B)_x\sqcup cn_*(A,B)_x .
+\]
+
+\begin{prop}[El nivel de $A$] \label{S.P nivel A}
+Sean $A,B\in\C$ con $BuA$, y $\bar A=\{X:X\cong A\}$. En el nivel $\delta A$:
+\begin{itemize}
+\item[a)] $up_*(A,B)_{\delta A}=\emptyset$ y $un_*(A,B)_{\delta A}=\bar A$.
+\item[b)] $wp_*(A,B)_{\delta A}=\emptyset$ y $wn_*(A,B)_{\delta A}=w_*(A,B)_{\delta A}=\bar A$.
+\item[c)] $cp_*(A,B)_{\delta A}=cp^*(A,B)_{\delta A}=p(B)_{\delta A}$ y
+$cn_*(A,B)_{\delta A}=cn^*(A,B)_{\delta A}=[\delta A]-(\bar A\cup p(B)_{\delta A})$.
+\end{itemize}
+Sin la hipótesis $BuA$, $w_*(A,B)_{\delta A}=\emptyset$.
+\end{prop}
+
+\begin{proof}
+Todo $X\cong A$ tiene a $B$ debajo, luego $\exists m(B,X)$ y $X\notin p(B)$. En el nivel
+$\delta A$, $u_*(A)_{\delta A}=u^*(A)_{\delta A}=\bar A$. Si $X\in w_*(A,B)_{\delta A}$, entonces
+$X\,u\,B\Up X\cong A$ en el mismo nivel, y $X\cong A$; recíprocamente, si $X\cong A$ y $BuA$,
+$B\Up X\cong X\cong A$. Sin $BuA$, $w_*(A,B)_{\delta A}=\emptyset$ por la observación de la
+Definición~\ref{S.D w}.
+\end{proof}
+\Lean{prop77d, prop79d, prop78c, prop78f}
+
+\begin{ejem}[LibreP]
+En LibreP (Modelo~\ref{M.LibreP}) tomemos $A=2$, $B=2/5$ (nivel $0$, $BtA$) y $C=3$ (nivel $1$).
+No existe $m(2/5,3)$, así que $3\in cp_*(2,2/5)_1=p(2/5)_1$: este conjunto no es vacío. También la
+hipótesis $BuA$ de la parte a) es necesaria: con $A=2$, $B=3$ (sin $m$), $2\in up_*(2,3)_1$.
+\end{ejem}
+\Lean{prop78c\_texto\_falla, prop78f\_texto\_falla, prop77d\_texto\_falla}
+
+\newpage
+% =====================================================================
+\addcontentsline{toc}{section}{11. Subestructuras y relaciones entre conglomerados}
+\section*{11. Subestructuras y relaciones entre conglomerados}
+
+\addcontentsline{toc}{subsection}{Subestructuras}
+\subsection*{Subestructuras}
+
+\begin{defi} \label{S.D sub}
+Sea $\mathcal{U}\subseteq\C$ no vacío, con $\delta_{\mathcal U}=\delta|_{\mathcal U}$ y
+$t_{\mathcal U}=t\cap(\mathcal U\times\mathcal U)$.
+\begin{itemize}
+\item[a)] $(\mathcal U,\delta_{\mathcal U})$ es un \textit{subconglomerado}.
+\item[b)] $(\mathcal U,\delta_{\mathcal U},t_{\mathcal U})$ es una \textit{subestructura} si cumple
+D0, D1 y D2.
+\item[c)] Una subestructura es un \textit{subconglomerado de incidencia} si es modelo del sistema
+mínimo con las nociones calculadas dentro de $\mathcal U$: $\cong_{\mathcal U}$, $u_{\mathcal U}$
+(cadenas de $t_{\mathcal U}$ dentro de $\mathcal U$), $M_{\mathcal U}$, $m_{\mathcal U}$,
+$\Up_{\mathcal U}$, $\Dn_{\mathcal U}$, $d_{\mathcal U}$.
+\end{itemize}
+\end{defi}
+
+\begin{obs}
+$u_{\mathcal U}\subseteq u\cap(\mathcal U\times\mathcal U)$, y la inclusión puede ser estricta, así
+que $M_{\mathcal U}$ y $m_{\mathcal U}$ no tienen por qué coincidir con $M$ y $m$.
+\end{obs}
+
+\begin{ejem}
+En $\Q_+$, los números $2^a3^b$ ($a,b\in\Z$) forman una subestructura ($\Z^2$ con $t$ sumar $1$ a
+una coordenada) que cumple Ax1, Ax2, Ax4 y Ax5 pero no Ax3: para $A=(0,0)$ y $B=(1,1)$ no hay
+$C\in[0]$ con $B\cong A\Up C$. Por lo tanto no es un subconglomerado de incidencia.
+\end{ejem}
+\Lean{ZZ\_opcion1, ZZ\_no\_ax3}
+
+\addcontentsline{toc}{subsection}{Relaciones que preservan o transforman la dimensión}
+\subsection*{Relaciones que preservan o transforman la dimensión}
+
+Sean $(\C,\delta,t)$, $(\mathcal A,\gamma,t')$ y $(\mathcal B,\epsilon,t'')$ estructuras de
+conglomerado. Una relación $\varphi\subseteq\C\times\mathcal A$ es \textit{p-dim} si
+$(A,X)\in\varphi\Rightarrow\delta A=\gamma X$; el par $(\varphi,f)$, con $f:\Z\to\Z$, es
+\textit{t-dim} si $(A,X)\in\varphi\Rightarrow\gamma X=f(\delta A)$. La identidad es p-dim; la
+inversa y la composición de relaciones p-dim son p-dim; toda relación p-dim es t-dim con
+$f=\mathrm{id}$. Estas afirmaciones no usan axiomas.
+
+\begin{defi} \label{S.D relT}
+$\varphi\subseteq\C\times\mathcal A$ es una \textit{relación-T} si $AtB$, $(A,X)\in\varphi$ y
+$(B,Y)\in\varphi$ implican $Xt'Y$.
+\end{defi}
+
+\begin{prop} \label{S.P iso}
+Sea $\varphi:\C\to\mathcal A$ una función que es relación-T.
+\begin{itemize}
+\item[a)] Si $AtB$, entonces $\gamma(\varphi B)=\gamma(\varphi A)+1$; toda cadena $t$ de $\C$ se
+lleva en una cadena $t'$ de $\mathcal A$ que sube un nivel en cada paso.
+\end{itemize}
+Si además $\varphi$ es sobreyectiva y $AtB\Leftrightarrow\varphi(A)\,t'\,\varphi(B)$:
+\begin{itemize}
+\item[b)] $A\cong B\Leftrightarrow\varphi A\cong\varphi B$ y $AuB\Leftrightarrow\varphi A\,u'\,\varphi B$.
+\item[c)] Si $\C$ y $\mathcal A$ cumplen Ax2, $\varphi(A\Up B)\cong\varphi A\Up\varphi B$.
+\item[d)] Si existe $m(A,B)$, existe $m(\varphi A,\varphi B)$ y $\varphi(A\Dn B)\cong\varphi
+A\Dn\varphi B$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Es D0 en $\mathcal A$. b) Por la sobreyectividad, los predecesores de $\varphi A$ son las
+imágenes de los predecesores de $A$, y las cadenas se transportan en ambos sentidos por a).
+c) y d): por b), $\varphi$ es un isomorfismo de orden módulo $\cong$, y $\Up$, $\Dn$ son el
+supremo y el ínfimo. Por ejemplo, $\varphi A\Up\varphi B\,u'\,\varphi(A\Up B)$; y si $\varphi
+A\Up\varphi B=\varphi X$, entonces $AuX$, $BuX$, luego $A\Up B\,u\,X$ y $\varphi(A\Up B)\,u'\,
+\varphi A\Up\varphi B$.
+\end{proof}
+\Lean{prop91c, prop91d (con b) como hipótesis)}
+
+\addcontentsline{toc}{subsection}{Funciones de conglomerado}
+\subsection*{Funciones de conglomerado}
+
+Una \textit{c-función} $f:\C\to\mathcal A$ es una relación $f\subseteq\C\times\mathcal A$ tal que
+todo $A$ tiene alguna imagen y $A\cong B$, $(A,X),(B,Y)\in f$ implican $X\cong Y$. Es
+\textit{inyectiva} si $f(A)\cong f(B)\Rightarrow A\cong B$, \textit{sobreyectiva} si todo
+$X\in\mathcal A$ es imagen, y \textit{biyectiva} si es ambas; es \textit{invertible} si la relación
+inversa $h$ es una c-función con $h(X)\cong A\Leftrightarrow f(A)\cong X$. Una c-función es
+biyectiva si y solo si es invertible. La congruencia componente a componente entre relaciones
+$r,s\subseteq\C_1\times\dots\times\C_n$ es de equivalencia. Todo esto es teoría de conjuntos sobre
+el cociente por $\cong$ y no usa los axiomas.
+
+\newpage
+% =====================================================================
+\addcontentsline{toc}{section}{12. Cardinalidad módulo congruencia}
+\section*{12. Cardinalidad módulo congruencia}
+
+\begin{defi} \label{S.D ccard}
+Para $\mathcal U\subseteq\C$, la \textit{c-cardinalidad} es $|\mathcal U|_c=|\{\bar A:A\in\mathcal
+U\}|$, el cardinal de la imagen de $\mathcal U$ en $\C/\!\cong$.
+\end{defi}
+
+\begin{prop} \label{S.P ccard}
+$\mathcal U\subseteq\mathcal V\Rightarrow|\mathcal U|_c\le|\mathcal V|_c$; $|\mathcal U|_c\le
+|\mathcal U|$; y una c-función biyectiva $\mathcal U\to\mathcal V$ da $|\mathcal U|_c=|\mathcal V|_c$.
+En DFU (Modelo~\ref{M.DFU}) la desigualdad $|\mathcal U|_c\le|\mathcal U|$ puede ser estricta,
+porque hay $A\cong B$ con $A\neq B$.
+\end{prop}
+\Lean{prop109, prop110, minimo\_dfu}
+
+\begin{teo} \label{S.T x infinito}
+Para todo $x\in\Z$, $|[x]|_c\ge\aleph_0$.
+\end{teo}
+
+\begin{proof}
+Sea $A\in[x]$. Para cada $n\in\N$ tomemos $B_n$ con $AuB_n$ y $\delta B_n=x+n+1$
+(Proposición~\ref{3.P Rel u de orden}.d); por Ax3.a hay $A_n\in[x]$ con $B_n\cong A\Up A_n$. Si
+$A_i\cong A_j$, entonces $B_i\cong A\Up A_i\cong A\Up A_j\cong B_j$, y sus niveles dan $i=j$. Así
+$n\mapsto\bar A_n$ es inyectiva.
+\end{proof}
+\Lean{prop112, prop112\_infinito}
+
+\begin{teo} \label{S.T tinf}
+Sea $A\in\C$ (con Ax1).
+\begin{itemize}
+\item[a)] Si todo par de objetos tiene $m$, entonces $|t_*(A)|_c\ge\aleph_0$.
+\item[b)] En LibreP, $|t_*(A)|_c\ge\aleph_0$ para todo $A$.
+\end{itemize}
+\end{teo}
+
+\begin{proof}
+a) Construimos $L_0\,t\,A$ y, para cada $n$, por Ax3.a aplicado a $L_n\,u\,A$, un $B_n\in
+[\delta A-1]$ con $A\cong L_n\Up B_n$; luego $L_{n+1}=L_n\Dn B_n$. Así $B_n\,u\,A$ (es decir
+$B_n\in t_*(A)$) y $L_m\,u\,B_k$ para todo $k<m$. Si $B_k\cong B_m$ con $k<m$, entonces
+$L_m\,u\,B_m$ y $A\cong L_m\Up B_m\cong B_m$, con niveles distintos. b) $A/p$, para cada primo
+$p\ge5$, está en $t_*(A)$, y son dos a dos distintos.
+\end{proof}
+\Lean{prop113\_sin\_paralelas, prop113\_libreP}
+
+\noindent La parte a) cubre $\Q_+$, DFU y $\Lin\K$ (Modelos~\ref{M.Q}, \ref{M.DFU},
+\ref{M.Lin}).
+
+\newpage
+% =====================================================================
+\addcontentsline{toc}{section}{13. Valores de $M$ y $m$ en un nivel}
+\section*{13. Valores de $M$ y $m$ en un nivel}
+
+\begin{teo}[Espectro de $M$] \label{S.T espectro}
+Para todo $A\in\C$,
+\[
+\{M(A,B):B\in[\delta A]\}=\{y\in\Z:y\ge\delta A\},
+\]
+y para $y>\delta A$ se puede tomar $B\ncong A$. Si además existe $m(A,B)$, por Ax4
+$m(A,B)=2\delta A-M(A,B)$.
+\end{teo}
+
+\begin{proof}
+$M(A,B)\ge\delta A$ siempre, y $M(A,A)=\delta A$. Si $y>\delta A$, sea $G$ con $AuG$ y
+$\delta G=y$; por la Proposición~\ref{6.P 41-43} hay $B\in[\delta A]$, $B\ncong A$, con $G\cong
+A\Up B$, y entonces $M(A,B)=\delta(A\Up B)=y$.
+\end{proof}
+\Lean{espectroM, espectroM\_eq}
+
+\begin{coro} \label{S.C constante}
+Ningún nivel $x$ tiene $M$ constante sobre los pares no congruentes: hay pares con $M=x+1$ y con
+$M=x+2$. Con Ax4, ningún nivel tiene $m$ constante (y existente) sobre esos pares.
+\end{coro}
+\Lean{no\_hay\_Mxk, no\_hay\_mxk}
+
+\newpage
+% =====================================================================
+\addcontentsline{toc}{section}{14. Conjuntos linealizables}
+\section*{14. Conjuntos linealizables}
+
+Esta sección no usa los axiomas de conglomerado.
+
+\begin{defi} \label{S.D lineal}
+Un conjunto no vacío $\sigma$ es \textit{linealizable} con rayos $r:\sigma\to\mathcal P(\sigma)$ si
+para todos $X,Y\in\sigma$: $Y\in r(X)\Rightarrow r(Y)\subseteq r(X)$, y $Y\notin r(X)\Rightarrow
+r(X)\subsetneq r(Y)$. Se escribe $X\sim Y$ si $r(X)=r(Y)$ y $X<Y$ si $r(X)\subsetneq r(Y)$.
+\end{defi}
+
+\begin{prop} \label{S.P lineal}
+Sea $\sigma$ linealizable.
+\begin{itemize}
+\item[a)] $X\in r(X)$; en particular $r(X)\neq\emptyset$.
+\item[b)] $X\in r(Y)$ y $Y\in r(X)$ si y solo si $X\sim Y$; $\sim$ es de equivalencia y $<$ es un
+orden estricto compatible con $\sim$.
+\item[c)] Tricotomía: para todos $X,Y$, vale exactamente una de $X\sim Y$, $X<Y$, $Y<X$. Para tres
+elementos hay exactamente trece configuraciones.
+\end{itemize}
+\end{prop}
+\Lean{prop115a, prop117}
+
+\begin{teo}[Caracterización] \label{S.T lineal}
+$r$ es un sistema de rayos si y solo si $r(X)=\{Y:r(Y)\subseteq r(X)\}$ para todo $X$ y la relación
+$r(Y)\subseteq r(X)$ es total. Es decir, los rayos son exactamente los segmentos iniciales
+$\{Y:Y\preceq X\}$ de un preorden total $\preceq$ en $\sigma$. En particular todo conjunto es
+linealizable con $r(X)=\sigma$: la propiedad está en la elección de $r$, no en $\sigma$.
+\end{teo}
+
+\begin{proof}
+Si $r$ es un sistema de rayos, $Y\in r(X)\Rightarrow r(Y)\subseteq r(X)$, y si $r(Y)\subseteq
+r(X)$ entonces $Y\in r(Y)\subseteq r(X)$; la totalidad es la tricotomía. Recíprocamente, si
+$Y\notin r(X)$, no vale $r(Y)\subseteq r(X)$, luego $r(X)\subseteq r(Y)$ por totalidad, y la
+inclusión es estricta.
+\end{proof}
+\Lean{lin\_iff, lin\_trivial}
+
+\begin{defi}
+Si $X,Y,Z$ son dos a dos no equivalentes, $Y$ \textit{está entre} $X$ y $Z$ si $X<Y<Z$ o $Z<Y<X$;
+el intervalo es $]X,Z[=\{Y:X<Y<Z\}$, vacío si $Z<X$ o $Z\sim X$.
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Problemas abiertos}
+\subsection*{Problemas abiertos de las secciones 9 a 14}
+\begin{enumerate}
+\item Si no existe $m(A,C)$ y no $CuA$, ¿hay siempre $B\in(A)_C$ con $B\ncong A$?
+(Teorema~\ref{S.T riqueza}.)
+\item ¿Vale $|t_*(A)|_c\ge\aleph_0$ en todo modelo con pares sin $m$? (Vale en LibreP.)
+\item La Proposición~\ref{S.P iso}.b tiene prueba en el texto, sin teorema Lean propio.
+\end{enumerate}

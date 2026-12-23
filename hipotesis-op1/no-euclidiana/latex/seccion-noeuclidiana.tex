@@ -1,0 +1,335 @@
+% =====================================================================
+%  Sección: Fondos ideales y geometrías no euclidianas
+%  Va en la Parte II, después de \section{Paralelismo} (sec.paralelismo) y antes de
+%  \section{Orden y grupo II de Hilbert} (sec.orden). Rótulos con prefijo NE.
+%  Usa las macros del consolidado; agrega solo \Kl (nombre del modelo de Klein) y \LinO.
+% =====================================================================
+\providecommand{\Kl}{\mathrm{Klein}}
+\providecommand{\LinO}{\Lin_{\Omega}}
+
+\newpage
+\section{Fondos ideales y geometrías no euclidianas}\label{sec.noeuclid}
+
+La Sección~\ref{sec.hilbert} mide puntos, rectas y planos sobre un fondo que es un objeto del modelo.
+Esta sección muestra que, sobre un fondo así, la geometría plana es siempre proyectiva (elíptica, en
+su forma de incidencia), y que las geometrías con paralelas, la afín y la hiperbólica, aparecen
+sobre un \textit{fondo ideal}: un fondo que no es objeto del modelo y que se reconoce por los
+objetos que tiene encima. El fondo ideal es una definición; no se agrega ningún axioma. Todos los
+resultados valen en cualquier nivel de $\Z$, y los ejemplos se dan en niveles negativos.
+
+\subsection{Sobre un fondo que es objeto, el plano es proyectivo}
+
+Por la Proposición~\ref{O.P corte}, que solo usa Ax2 y Ax4, dos rectas distintas de un plano
+sobre un fondo que es objeto siempre se cortan en un punto sobre ese fondo: la geometría plana sobre
+él es proyectiva en todo modelo. De ahí sale que, con esa lectura, no hay paralelas.
+
+\begin{coro}[Sin paralelas sobre un fondo que es objeto] \label{NE.C sin paralelas}
+En todo modelo del sistema mínimo: si $o\,u\,P$, $o\,u\,\ell$, $P\,u\,\ell'$ y $\ell'\pll\ell$,
+entonces $P\,u\,\ell$. Por lo tanto, leída sobre un fondo que es objeto, la parte a) de la
+Definición~\ref{8.D Playfair} (existencia de Playfair) falla en todo modelo.
+\end{coro}
+\Lean{playfair\_existencia\_falla\_sobre\_fondo}
+\begin{proof}
+$o$ está debajo de $\ell'$ y de $\ell$, así que existe $m(\ell',\ell)$. Por la
+Proposición~\ref{8.P paralelas}.c, $\ell'\pll\ell$ implica $\ell'\ns\ell$, y dos objetos no
+secantes con $m$ son congruentes. Entonces $P\,u\,\ell'\cong\ell$.
+\end{proof}
+
+\noindent Esto es coherente con el Teorema~\ref{OF.T local}: sobre cada fondo que es objeto,
+$\Af\K$ y $\Dos\,\K$ tienen la misma geometría que $\Lin\K$.
+
+\subsection{Fondos reales e ideales}
+
+Recordemos el ínfimo ideal $\mu(A,B)=d(A,B)-\varepsilon(A,B)$ (Definición~\ref{6.D mu}) y la fórmula
+unificada $\delta(A\Up B)=\delta A+\delta B-\mu(A,B)$ (Teorema~\ref{6.T formula unificada}), que
+valen para todo par, con o sin $m$.
+
+\begin{defi}[Fondo] \label{NE.D fondo}
+Sea $n\in\Z$ cualquiera. Un \textit{fondo de nivel $n$} es un conjunto $F\subset\C$ tal que:
+\begin{itemize}
+\item[F1)] si $X\in F$ y $X\,u\,Y$, entonces $Y\in F$;
+\item[F2)] todo $X\in F$ cumple $\delta X\ge n+1$;
+\item[F3)] para $X,Y\in F$, $\mu(X,Y)\ge n$;
+\item[F4)] todo $X\in F$ tiene debajo un objeto de $F$ de nivel $n+1$.
+\end{itemize}
+Los objetos de $F$ de nivel $n+1$, $n+2$, $n+3$ y $n+4$ son los \textit{puntos}, las
+\textit{rectas}, los \textit{planos} y los \textit{espacios} sobre $F$. El fondo es \textit{real}
+si hay un objeto debajo de todos los de $F$, e \textit{ideal} si no lo hay.
+\end{defi}
+\Lean{Fondo, Fondo.Real, Fondo.Ideal, Fondo.Punto, Fondo.Recta, Fondo.Plano, Fondo.Espacio3}
+
+\noindent Un fondo ideal existe solo a través de los objetos que tiene encima, como los puntos del
+infinito de la geometría proyectiva. La condición F3 dice que dos objetos sobre el fondo ``se
+cortan'', exista o no $m$, a nivel $n$ o más.
+
+\begin{ejem}[El fondo de la Sección~\ref{sec.hilbert} es real] \label{NE.E real}
+Si $o$ es un objeto de nivel $n$, el conjunto $F_o$ de los $X$ con $o\,u\,X$ y $\delta X>n$ es un fondo
+real de nivel $n$: F1 es la transitividad de $u$; F3 vale porque $o$ es cota inferior común, así que
+$\mu(X,Y)=m(X,Y)\ge n$; F4 sale de las cadenas de la Definición~\ref{3.D u}. Sus puntos, rectas y
+planos son los de la Definición~\ref{7.D fondo}. (Prueba en el texto; no formalizado.)
+\end{ejem}
+
+\begin{defi}[Ventana generada sobre un fondo] \label{NE.D generado}
+La ventana $[F,\Omega]$ es \textit{generada} si para todos $X,Y\in F$ con $X\,u\,\Omega$, $Y\,u\,X$ e
+$Y\ncong X$ hay un punto $q$ sobre $F$ con $q\,u\,X$ y $q$ no debajo de $Y$.
+\end{defi}
+\Lean{Fondo.Generado}
+
+\begin{lema}[Un punto sube un nivel] \label{NE.L sube}
+Con Ax2, Ax4 y Ax5: si $X\in F$, $p$ es un punto sobre $F$ y $p$ no está debajo de $X$, entonces
+$\delta(X\Up p)=\delta X+1$.
+\end{lema}
+\Lean{Fondo.sube\_uno}
+\begin{proof}
+Por la fórmula unificada y F3, $\delta(X\Up p)=\delta X+(n+1)-\mu(X,p)\le\delta X+1$. Si fuera
+$\delta(X\Up p)=\delta X$, entonces $X\cong X\Up p$ y $p$ estaría debajo de $X$.
+\end{proof}
+
+\begin{teo}[Grupo I de Hilbert sobre todo fondo] \label{NE.T GI}
+Con el sistema mínimo, sobre todo fondo $F$, real o ideal, de cualquier nivel $n\in\Z$, valen
+GI1--GI5 del Teorema~\ref{7.T GI1-5}, con puntos, rectas y planos sobre $F$. En todo espacio
+$\Omega$ sobre $F$ cuya ventana $[F,\Omega]$ es generada valen además GI6, GI7 y GI8.
+\end{teo}
+\Lean{Fondo.GI1, Fondo.GI2, Fondo.GI3, Fondo.GI4, Fondo.GI5, Fondo.GI6, Fondo.GI7\_recta, Fondo.GI7\_plano, Fondo.GI8}
+\begin{proof}[Idea]
+Es la prueba de la Sección~\ref{sec.hilbert} con el Lema~\ref{NE.L sube} en lugar de la fórmula con
+el fondo: GI1 y GI3 aplican el lema una y dos veces; GI2 y GI4 salen de que un objeto del mismo
+nivel que $p\Up q$ (o $p\Up q\Up s$) que está encima es congruente con él; GI5 de que $p\Up q$ es el
+supremo. GI7 y GI8 eligen puntos uno a uno con la generación. Para GI6, dos planos distintos de
+$\Omega$ con un punto común $p$ tienen $M=n+4$ y, por el Ax4, $m=n+2$; el ínfimo es una recta sobre
+$F$ (F1, porque $p$ está debajo) y la generación le da un segundo punto.
+\end{proof}
+
+\begin{prop}[Sin paralelas sobre un fondo real] \label{NE.P real}
+Si $F$ es real, $P$ es un punto y $\ell$ una recta sobre $F$ con $P$ no debajo de $\ell$, ninguna
+$\ell'$ con $P\,u\,\ell'$ cumple $\ell'\pll\ell$.
+\end{prop}
+\Lean{Fondo.real\_sin\_paralelas}
+
+\begin{defi}[Existencia de Playfair sobre un fondo] \label{NE.D Playfair}
+El fondo $F$ \textit{cumple la existencia de Playfair} si para todo plano $\pi$, toda recta
+$\ell\,u\,\pi$ y todo punto $P\,u\,\pi$ que no está debajo de $\ell$, todos sobre $F$, hay una recta
+$\ell'$ sobre $F$ con $P\,u\,\ell'$, $\ell'\,u\,\pi$ y $\ell'\pll\ell$. La unicidad vale siempre
+(Teorema~\ref{8.T Playfair unicidad}).
+\end{defi}
+\Lean{Fondo.PlayfairExiste}
+
+\subsection{La familia $\LinO$: el espacio proyectivo con una región visible}
+
+Sean $\K$ un cuerpo, $V=\K^{(\Z)}$ y las colas $S_a$ del Modelo~\ref{M.Lin}. Para un conjunto
+$\Omega\subset V$ no vacío, la \textit{región visible}, sea
+\[
+\LinO=\{\,W\in\Lin\K:\ W\cap\Omega\ne\emptyset\,\},
+\]
+con la inclusión y la dimensión relativa de $\Lin\K$.
+
+\begin{teo}[La familia $\LinO$] \label{NE.T omega}
+Para todo cuerpo $\K$ y todo $\Omega\ne\emptyset$, $\LinO$ cumple el sistema mínimo y tiene objetos en
+todos los niveles de $\Z$.
+\end{teo}
+\Lean{sistema\_omega, omega\_todo\_nivel}
+\begin{proof}[Idea]
+Los objetos forman un conjunto cerrado hacia arriba en $\Lin\K$: el supremo es la suma y, si hay
+cota inferior común $X$, la intersección contiene a $X\cap\Omega\ne\emptyset$ y es el ínfimo; la
+fórmula de Grassmann relativa da el Ax4. Si $A$ y $B$ no tienen cota inferior común, $A\cap B$ no
+tiene vectores de $\Omega$, y con $x\in A\cap\Omega$, $y\in B\cap\Omega$ los objetos
+$(A\cap B)+\gen{x}$ y $(A\cap B)+\gen{y}$ son un par no secante debajo de $A$ y $B$: es el Ax5.
+Formalmente, $\LinO$ es un orden graduado afín, igual que $\Af\K$ y $\Dos\,\K$.
+\end{proof}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Región $\Omega$} & \textbf{Modelo} & \textbf{Geometría sobre un fondo ideal} \\ \hline
+$V$ & $\Lin\K$ & no hay fondos ideales: proyectiva (elíptica) \\
+$f(0)\ne0$ & $\Af\K$ & afín: una paralela \\
+$f(0)\ne0$, $f(1)\ne0$ & $\Dos\,\K$ & no secantes no transitiva \\
+$q(f)<0$ (Definición~\ref{NE.D klein}) & $\Kl$ & hiperbólica (Beltrami--Klein) \\
+$\K$ finito & finitas & $PG(2,q)$, $AG(2,q)$, Klein finito \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{El modelo de Klein: geometría hiperbólica en niveles negativos}
+
+\begin{defi}[Modelo de Klein] \label{NE.D klein}
+Sobre $\K=\Q$, sea $q(f)=-f(0)^2+\sum_{i\ne0}f(i)^2$ (forma de Lorentz) y
+$\Omega_H=\{f:q(f)<0\}$, los vectores \textit{temporales}. El \textit{modelo de Klein} es
+$\Kl=\Lin_{\Omega_H}$ (Modelo~\ref{M.klein}).
+\end{defi}
+\Lean{qL, OmegaH, Klein, sistema\_klein}
+
+\noindent Para $a\le0$ los vectores de la cola $S_a$ tienen $f(0)=0$, así que $q\ge0$: $S_a$ no es
+objeto de $\Kl$ (\lean{fondo\_ideal}). Sobre ella, el plano $S_a+\gen{e_0,e_1,e_2}$ es el disco de
+Klein $x_1^2+x_2^2<x_0^2$.
+
+\begin{teo}[Hilbert hiperbólico sobre un fondo ideal] \label{NE.T klein}
+Sea $a\le0$ y $F_a$ el conjunto de los objetos de $\Kl$ que contienen a $S_a$. Entonces $F_a$ es un
+fondo ideal de nivel $a$, toda ventana sobre $F_a$ es generada y $S_a+\gen{e_0,e_1,e_2,e_3}$ es un
+espacio sobre $F_a$. En consecuencia valen GI1--GI8 sobre $F_a$, con puntos en el nivel $a+1$ y el
+espacio en el nivel $a+4$. Con $a=-5$, todo ocurre en los niveles $-4$ a $-1$.
+\end{teo}
+\Lean{fondoKlein, fondoKlein\_ideal, fondoKlein\_generado, espacio\_klein, klein\_hilbert\_fondo\_ideal, klein\_hilbert\_negativo}
+\begin{proof}[Idea]
+F3: $\mu(X,Y)$ es la dimensión relativa de $X\cap Y\supset S_a$, que es al menos $a$
+(\lean{infimoIdeal\_eq\_mu}). F4: si $v\in X$ es temporal, $S_a+\gen{v}$ es un punto debajo de $X$.
+Es ideal: un objeto debajo de los puntos $S_a+\gen{e_0}$ y $S_a+\gen{2e_0+e_1}$ tendría un vector
+temporal con $f(1)=0$ y $f(0)=2f(1)$, es decir con $f(0)=0$, imposible. La generación sale de que
+$\Omega_H$ es abierta en rectas (\lean{abierto\_klein}): si $q(w)<0$, para todo $x$ hay $t\ne0$ con
+$q(w+tx)=q(w)+2tB(w,x)+t^2q(x)<0$ (basta $t$ positivo y pequeño). Si $Y\subsetneq X$, se toma $w\in Y$
+temporal y $x\in X\setminus Y$; entonces $w+tx$ es temporal, está en $X$ y no en $Y$.
+\end{proof}
+
+\begin{ejem}[Por un punto pasan dos no secantes y ninguna paralela] \label{NE.E klein}
+Sea $a\le0$; con $a=-4$ los puntos tienen nivel $-3$, las rectas $-2$ y el plano $-1$. Sobre $S_a$:
+\begin{itemize}
+\item $P=S_a+\gen{e_0}$, el centro del disco;
+\item $\ell=S_a+\gen{5e_0+3e_1,\,e_2}$, la cuerda $3x_0=5x_1$, que no pasa por $P$;
+\item $\ell_1=S_a+\gen{e_0,e_2}$, que corta a $\ell$ en $\gen{e_2}$, un punto exterior
+($q(e_2)=1$): \textit{ultraparalela};
+\item $\ell_2=S_a+\gen{e_0,3e_1+4e_2}$, que corta a $\ell$ en $\gen{5e_0+3e_1+4e_2}$, en el borde
+($q=0$): \textit{paralela asintótica};
+\item $\Pi=S_a+\gen{e_0,e_1,e_2}$, el plano.
+\end{itemize}
+$\ell_1\ne\ell_2$ pasan por $P$, están en $\Pi$ y son no secantes con $\ell$; y ningún objeto que
+pasa por $P$ es paralelo a $\ell$.
+\end{ejem}
+\Lean{klein\_plano\_hiperbolico, klein\_niveles\_negativos}
+
+\noindent Lo último es un caso del siguiente teorema general.
+
+\begin{teo}[Firma hiperbólica] \label{NE.T firma}
+En todo modelo del sistema mínimo: si $P\,u\,C$, $P\,u\,C'$, $C\ncong C'$, $C\ns D$ y $C'\ns D$,
+entonces ningún objeto $E$ con $P\,u\,E$ cumple $E\pll D$.
+\end{teo}
+\Lean{dos\_no\_secantes\_ninguna\_paralela, ninguna\_paralela\_por\_P}
+\begin{proof}
+Supongamos $C\pll D$. Entonces $d(C,C')=d(D,C')=\delta C'$, porque $C'\ns D$
+(Proposición~\ref{6.P nosecantes}.c), y como $\delta C=\delta C'$, eso es $C\ns C'$. Pero $P$ está
+debajo de las dos, así que tienen $m$ y son congruentes: contradicción. Para un $E$ cualquiera por
+$P$ con $E\pll D$, $E$ es no secante con $D$ y no es congruente con $C$ o con $C'$; se aplica lo
+anterior al par formado por $E$ y ese objeto.
+\end{proof}
+
+\begin{coro}[Playfair en Klein] \label{NE.C klein}
+Para $a\le0$, el fondo ideal $F_a$ de $\Kl$ no cumple la existencia de Playfair
+(Definición~\ref{NE.D Playfair}). La unicidad vale, de forma vacía: por un punto exterior pasan al
+menos dos no secantes (de hecho infinitas, en el texto) y ninguna paralela por dirección. La paralela de Bolyai y Lobachevsky (la
+asintótica) es, en esta teoría, una no secante.
+\end{coro}
+\Lean{klein\_no\_playfair}
+
+\subsection{Asintóticas y ultraparalelas, solo con incidencia}\label{NE.S asint}
+
+En el Ejemplo~\ref{NE.E klein}, $\ell_1$ y $\ell_2$ son no secantes con $\ell$, pero de distinta
+clase: $\ell_1$ corta a $\ell$ en un punto exterior al disco (ultraparalela) y $\ell_2$ en un punto
+del borde (asintótica). Ese punto común no es un objeto, así que no se puede nombrar directamente.
+Se lo reconoce desde un punto fuera del plano, como en la prueba clásica del teorema de Desargues,
+y alcanza la incidencia: no hacen falta el orden ni axiomas nuevos.
+
+\begin{defi}[Concurrencia vista desde un punto] \label{NE.D concurre}
+Sea $F$ un fondo. Dos objetos $A,B$ \textit{se cortan sobre $F$} si hay un punto $p$ sobre $F$ con
+$p\,u\,A$ y $p\,u\,B$. Dados objetos $O,\ell,m,k$, la recta $k$ \textit{concurre con $\ell$ y $m$
+vista desde $O$} si todo objeto $T$ con $T\,u\,(O\Up\ell)$ y $T\,u\,(O\Up m)$ cumple
+$T\,u\,(O\Up k)$.
+\end{defi}
+\Lean{Fondo.Corta, Fondo.Concurre}
+
+\noindent En un modelo lineal, los objetos debajo de $O\Up\ell$ y de $O\Up m$ son los que están
+dentro de $O+(\ell\cap m)$; la condición dice que $O+k$ contiene a $O+(\ell\cap m)$, es decir, que
+$k$ pasa por el punto común de $\ell$ y $m$, sea o no un objeto.
+
+\begin{defi}[Ultraparalelas y asintóticas] \label{NE.D asint}
+Sean $F$ un fondo, $\pi$ un plano y $\ell,m$ rectas sobre $F$, distintas, contenidas en $\pi$ y que
+no se cortan sobre $F$. Un \textit{punto exterior} es un punto $O$ sobre $F$ que no está en $\pi$.
+Desde un punto exterior $O$, el punto común de $\ell$ y $m$ es \textit{ultraideal} si hay una recta
+$n$ de $\pi$ sobre $F$ (una \textit{polar}) que corta sobre $F$ a toda recta de $\pi$ que concurre
+con $\ell$ y $m$ vista desde $O$. Si hay puntos exteriores, $\ell$ y $m$ son
+\textit{ultraparalelas} si el punto común es ultraideal desde todo punto exterior, y
+\textit{asintóticas} si no lo es desde ninguno.
+\end{defi}
+\Lean{Fondo.UltraEn, Fondo.NoSecantesEn, Fondo.Exterior, Fondo.Ultraparalelas, Fondo.Asintoticas, Fondo.no\_ambas}
+
+\noindent Las dos clases se excluyen. Que no dependan del punto exterior elegido es parte de lo que
+se prueba en el modelo.
+
+\begin{teo}[Asintóticas y ultraparalelas en Klein] \label{NE.T asint}
+Sea $a\le0$ y $F_a$ el fondo ideal del Teorema~\ref{NE.T klein}, con el plano
+$\Pi=S_a+\gen{e_0,e_1,e_2}$ y las rectas del Ejemplo~\ref{NE.E klein}.
+\begin{itemize}
+\item[a)] Hay puntos exteriores a $\Pi$, por ejemplo $S_a+\gen{2e_0+e_3}$. Vista desde cualquiera
+de ellos, una recta $k$ de $\Pi$ concurre con dos rectas $\ell,m$ de $\Pi$ si y solo si
+$k\supset\ell\cap m$.
+\item[b)] $\ell$ y $\ell_1$ son ultraparalelas: se cortan en $S_a+\gen{e_2}$, y la recta
+$n_0=S_a+\gen{e_0,e_1}$ corta sobre $F_a$ a toda recta de $\Pi$ que contiene a $e_2$.
+\item[c)] $\ell$ y $\ell_2$ son asintóticas: se cortan en $S_a+\gen{c}$ con $c=5e_0+3e_1+4e_2$, del
+borde ($q(c)=0$), y ninguna recta de $\Pi$ corta sobre $F_a$ a todas las rectas de $\Pi$ que
+contienen a $c$.
+\end{itemize}
+Con $a=-4$ las rectas están en el nivel $-2$ y el plano en el nivel $-1$.
+\end{teo}
+\Lean{concurre\_iff, exterior\_existe, polar\_e2, borde\_c, klein\_asintoticas\_ultraparalelas, klein\_asintoticas\_negativo}
+\begin{proof}[Idea]
+a) Si $O$ es un punto exterior, $O\cap\Pi=S_a$ por dimensiones. Por la ley modular de los
+subespacios, $(O+\ell)\cap(O+m)=O+(\ell\cap m)$ y $(O+k)\cap\Pi=k$. El objeto $O+(\ell\cap m)$ está
+debajo de $O+\ell$ y de $O+m$; si también está debajo de $O+k$, entonces
+$\ell\cap m\subset(O+k)\cap\Pi=k$. El recíproco es inmediato.
+
+b) Sea $k\supset S_a+\gen{e_2}$ una recta de $\Pi$ y $w\in k$ temporal. Al restarle su componente en
+$e_2$ queda $w'\in k\cap n_0$ con $q(w')\le q(w)<0$, así que $S_a+\gen{w'}$ es un punto sobre $F_a$
+debajo de $k$ y de $n_0$. (En el plano proyectivo, $n_0$ es la polar de $e_2$ respecto de $q$.)
+
+c) Sea $n$ una recta de $\Pi$. Si $c\in n$, alguno de $e_1,e_2$ no está en $n$, y la recta
+$k=S_a+\gen{c,r}$ con ese $r$ corta a $n$ solo en $S_a+\gen{c}$, que no tiene vectores temporales.
+Si $c\notin n$, se toma $y\in n$ temporal y $x\in n$ fuera de $S_a+\gen{y}$; el vector
+$z=B(c,y)\,x-B(c,x)\,y$ está en $n$ y en el plano tangente $B(c,\cdot)=0$, y no es múltiplo de $c$,
+así que $q(z)>0$. Para $t>0$ pequeño, $r=z+t\,y$ cumple $q(r)\ge0$ y $B(c,r)\ne0$; la recta
+$k=S_a+\gen{c,r}$ es un objeto (contiene un vector temporal $r+s\,c$) y corta a $n$ solo en
+$S_a+\gen{r}$, sin vectores temporales. En ambos casos $k$ pasa por $c$ y no se corta con $n$ sobre
+$F_a$.
+\end{proof}
+
+\noindent Así, la paralela de Bolyai y Lobachevsky del Corolario~\ref{NE.C klein} se reconoce dentro
+de la teoría: es una no secante asintótica. Todo ocurre en niveles negativos y sin agregar axiomas; el orden (Sección~\ref{sec.orden}) no se usa.
+
+\subsection{El modelo afín sobre su fondo ideal: Playfair completo}
+
+\begin{teo}[Playfair en $\Af\K$] \label{NE.T afin}
+Sea $\K$ un cuerpo y $a\le0$. En $\Af\K$, la cola $S_a$ está dentro de $H$ y no es objeto. Sean
+$\pi$, $\ell$ y $P$ objetos que contienen a $S_a$, de niveles $a+3$, $a+2$ y $a+1$, con
+$\ell\subset\pi$, $P\subset\pi$ y $P\not\subset\ell$. Entonces $\ell'=P+(\ell\cap H)$ contiene a $S_a$,
+tiene nivel $a+2$, pasa por $P$, está en $\pi$ y cumple $\ell'\pll\ell$. Con la unicidad
+(Teorema~\ref{8.T Playfair unicidad}), por $P$ pasa exactamente una paralela a $\ell$.
+\end{teo}
+\Lean{afin\_playfair\_existencia}
+\begin{proof}[Idea]
+$\ell\cap H$ tiene nivel $a+1$ y corta a $P$ en $S_a$, así que $\ell'$ tiene nivel
+$(a+1)+(a+1)-a=a+2$. Si $\ell'$ y $\ell$ tuvieran un vector común fuera de $H$, su intersección
+contendría estrictamente a $\ell\cap H$ y sería $\ell$, de donde $\ell=\ell'$ y $P$ estaría en $\ell$.
+Así no tienen cota inferior común, y su suma está en $\pi$ y sube un nivel: son no secantes, que en
+$\Af\K$ es lo mismo que paralelas (Proposición~\ref{8.P modelos}.b).
+\end{proof}
+
+\subsection{Resumen}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|>{\raggedright\arraybackslash}p{6.4cm}|}
+\hline
+\textbf{Fondo} & \textbf{Modelo} & \textbf{Paralelas a $\ell$ por un punto exterior} \\ \hline
+real & todos & ninguna: el plano es proyectivo \\
+ideal $S_a$ & $\Af\K$ & exactamente una (Playfair completo) \\
+ideal $S_a$ & $\Kl$ & ninguna; infinitas no secantes (hiperbólica) \\
+ideal $S_a$ & $\Dos\,\K$ & a lo sumo una; puede haber dos no secantes \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{obs}[Geometrías finitas y lo que no entra] \label{NE.O finitas}
+Con $\K$ finito, el Teorema~\ref{NE.T omega} da modelos finitos en cada ventana. En el plano
+$PG(2,q)$ sobre un fondo ideal, con la región formada por los puntos interiores de una cónica
+($q$ impar), por un punto visible pasan $(q+1)/2$ o $(q+3)/2$ rectas no secantes con una recta dada
+(verificado por enumeración para $q=5,7,11$; no formalizado): es la versión finita de la firma
+hiperbólica. Para $q=3$ falla GI7. En cambio, la geometría de la esfera (elíptica doble) no es un
+modelo: dos puntos antípodas están en infinitos círculos máximos y no tienen una menor cota superior
+común, así que falla el Ax2.
+\end{obs}

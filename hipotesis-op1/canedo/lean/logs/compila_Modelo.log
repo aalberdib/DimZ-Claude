@@ -1,0 +1,56 @@
+Canedo/Modelo.lean:101:90: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Canedo/Modelo.lean:101:90: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Canedo/Modelo.lean:195:0: warning: automatically included section variable(s) unused in theorem `Dimz.CMC.adm_entre`:
+  [Nonempty P]
+  [Nonempty N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty P] [Nonempty N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Modelo.lean:199:0: warning: automatically included section variable(s) unused in theorem `Dimz.CMC.adm_sup`:
+  [Nonempty P]
+  [Nonempty N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty P] [Nonempty N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Modelo.lean:203:0: warning: automatically included section variable(s) unused in theorem `Dimz.CMC.adm_inf`:
+  [Nonempty P]
+  [Nonempty N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty P] [Nonempty N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Modelo.lean:221:55: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [vec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Canedo/Modelo.lean:238:0: warning: automatically included section variable(s) unused in theorem `Dimz.CMC.existe_paso`:
+  [Nontrivial N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Modelo.lean:330:0: warning: automatically included section variable(s) unused in theorem `Dimz.CMC.neg_fresco`:
+  [Nonempty P]
+  [Nonempty N]
+  [Nontrivial N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty P] [Nonempty N] [Nontrivial N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Modelo.lean:339:0: warning: automatically included section variable(s) unused in theorem `Dimz.CMC.pos_fresco`:
+  [Nonempty P]
+  [Nonempty N]
+  [Nontrivial N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty P] [Nonempty N] [Nontrivial N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

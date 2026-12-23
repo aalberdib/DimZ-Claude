@@ -1,0 +1,2826 @@
+% =====================================================================
+%  Dimensiones en Z -- Opción 1: versión didáctica y autocontenida
+%  (desde ZFC hasta el paralelismo, con el grupo I de Hilbert generalizado)
+%
+%  Este archivo es una versión NUEVA y autocontenida del documento consolidado
+%  hipotesis-op1/consolidado/latex/Dimensiones_Z_opcion1_consolidado.tex,
+%  que no se modifica. Tampoco se modifica el paper oficial.
+%
+%  Respaldo formal: proyecto Lean en hipotesis-op1/consolidado/lean/
+%  (Lean 4, Mathlib; "lake build" sin errores ni sorry). Cada resultado
+%  verificado lleva al pie una línea "Lean:" con el archivo y el nombre del
+%  teorema; la tabla del Apéndice B se comprobó contra los fuentes.
+%
+%  Compilar: pdflatex, makeindex, pdflatex, pdflatex.
+% =====================================================================
+\documentclass[11pt,openany]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[letterpaper,hmargin=1.15in,vmargin=1.05in,headheight=14pt]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{longtable,array,booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{newunicodechar}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{₀}{\ensuremath{{}_0}}
+\newunicodechar{₁}{\ensuremath{{}_1}}
+\newunicodechar{₂}{\ensuremath{{}_2}}
+\usepackage{makeidx}
+\makeindex
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Dimensiones en $\mathbb{Z}$ -- opción 1, versión didáctica}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2.5em
+
+% --- Entornos: un solo contador por capítulo ---
+\theoremstyle{plain}
+\newtheorem{teo}{Teorema}[chapter]
+\newtheorem{prop}[teo]{Proposición}
+\newtheorem{lema}[teo]{Lema}
+\newtheorem{coro}[teo]{Corolario}
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}[teo]{Ejemplo}
+\newtheorem{contra}[teo]{Contraejemplo}
+\newtheorem{ejer}{Ejercicio}[chapter]
+\theoremstyle{remark}
+\newtheorem{obs}[teo]{Observación}
+\newtheorem*{nota}{Nota}
+
+% Axiomas: entorno con nombre propio (Ax1, Ax2, ...)
+\newtheoremstyle{axstyle}{6pt}{6pt}{\itshape}{}{\bfseries}{.}{0.5em}{\thmnote{#3}}
+\theoremstyle{axstyle}
+\newtheorem*{axioma}{Axioma}
+
+% Cajas
+\newtcolorbox{intuicion}[1][]{breakable,enhanced,colback=blue!3,colframe=blue!45!black,
+  boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={Intuición geométrica},fonttitle=\bfseries\small,#1}
+\newtcolorbox{eleccion}[1][]{breakable,enhanced,colback=orange!4,colframe=orange!60!black,
+  boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={Uso del axioma de elección},fonttitle=\bfseries\small,#1}
+\newtcolorbox{historia}[1][]{breakable,enhanced,colback=gray!5,colframe=gray!60!black,
+  boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={Nota histórica},fonttitle=\bfseries\small,#1}
+
+% --- Macros ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{K}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\Up}{\mathbin{\uparrow}}
+\newcommand{\Dn}{\mathbin{\downarrow}}
+\newcommand{\pll}{\parallel}
+\newcommand{\npll}{\nparallel}
+\newcommand{\ntt}{\mathrel{\not\!t}}
+\newcommand{\cov}{\mathrel{\lessdot}}
+\newcommand{\nle}{\not\le}
+\newcommand{\Dir}{\mathrm{Dir}}
+\newcommand{\Lin}{\mathrm{Lin}}
+\newcommand{\Af}{\mathrm{Af}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Zfin}{\Z^{(\N)}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+% \Lean{archivo}{nombres}: línea gris con el respaldo formal
+\newcommand{\Lean}[2]{\par{\noindent\raggedright\footnotesize\textcolor{gray!70!black}{Lean:
+  \texttt{#1} --- \texttt{#2}}\par}\smallskip}
+\newcommand{\defin}[1]{\textbf{#1}\index{#1}}
+\newcommand{\Ax}[1]{\textbf{Ax#1}}
+
+\title{\textbf{Dimensiones en $\mathbb{Z}$}\\[4pt]
+\Large La hipótesis de la opción 1, desde ZFC hasta el paralelismo\\[4pt]
+\large Versión didáctica y autocontenida, con el grupo I de Hilbert generalizado}
+\author{Elaborado para Andrés Alberdi a partir del documento consolidado de la opción 1}
+\date{18 de diciembre de 2026}
+
+\begin{document}
+\pagenumbering{roman}
+\maketitle
+
+\tableofcontents
+
+\chapter*{Prefacio}
+\addcontentsline{toc}{chapter}{Prefacio}
+
+\section*{Qué es este documento}
+
+Este texto desarrolla, desde los axiomas de la teoría de conjuntos, una teoría de la
+\emph{dimensión entera}: una manera de organizar objetos geométricos en \emph{niveles}
+indexados por $\Z$, en la que existen objetos de ``dimensión $-3$'' tanto como de
+``dimensión $5$'', y en la que, aun así, se recuperan las leyes de incidencia de la geometría
+euclidiana (el grupo I de axiomas de Hilbert) en cualquier nivel y en cualquier dimensión.
+
+El contenido es el mismo del documento consolidado de la \emph{opción 1} (secciones 1 a 8 del
+programa, hasta el paralelismo, con el grupo I de Hilbert incluido), pero escrito para que se
+pueda leer sin conocer ningún documento previo:
+\begin{itemize}
+\item se parte de ZFC y se define todo lo que se usa (relaciones, cocientes, órdenes, retículos,
+órdenes graduados, el grupo $\Zfin$ y su identificación con $\Q_+$, subespacios vectoriales);
+\item cada definición viene con su motivación en $\R^n$, con ejemplos que la cumplen y con
+contraejemplos que muestran por qué cada hipótesis es necesaria;
+\item las demostraciones son completas o están escritas paso a paso; cuando una verificación
+es larga y puramente mecánica (por ejemplo, que un modelo concreto cumple un axioma en todos los
+casos) se da el argumento central y se remite a la verificación formal en Lean;
+\item cada capítulo termina con ejercicios cortos.
+\end{itemize}
+
+\section*{A quién está dirigido}
+
+A un estudiante que aprobó cursos de teoría de conjuntos, geometría euclidiana y álgebra
+abstracta. Se supone conocido: el lenguaje de conjuntos y funciones, la inducción en $\N$, la
+noción de grupo, anillo, cuerpo y espacio vectorial (con la dimensión y la fórmula de
+Grassmann), el teorema fundamental de la aritmética, y los axiomas de incidencia de la geometría
+del espacio. Todo lo demás se define.
+
+\section*{Cómo leerlo}
+
+\begin{itemize}
+\item El capítulo~\ref{cap:prelim} fija el marco conjuntista y los conceptos de orden. Quien ya
+los conozca puede saltarlo y volver cuando un término no le resulte familiar (el glosario del
+Apéndice~\ref{ap:glosario} y el índice alfabético ayudan).
+\item El capítulo~\ref{cap:intuicion} no tiene definiciones formales: explica con $\R^2$, $\R^3$ y
+$\R^4$ por qué la teoría tiene la forma que tiene, en particular por qué aparecen niveles
+negativos y por qué hay que distinguir ``cortarse'' de ``ser paralelas''. Conviene leerlo antes
+de la teoría y volver a él después.
+\item Los capítulos~\ref{cap:conglomerados} a~\ref{cap:paralelismo} son la teoría. Los axiomas
+aparecen en este orden: D0--D2 (estructura), Ax1 (coherencia), Ax2 (incidencia), Ax3
+(construcción), Ax4 (modularidad) y Ax5 (dirección).
+\item Los recuadros azules (\emph{intuición geométrica}) no forman parte de la teoría formal; los
+recuadros naranjas indican dónde interviene el axioma de elección; los grises, notas históricas.
+\end{itemize}
+
+\section*{Verificación formal}
+
+Casi todos los resultados están demostrados también en el asistente de pruebas Lean~4 (con la
+biblioteca Mathlib), en el proyecto \texttt{hipotesis-op1/consolidado/lean/}. Al pie de cada
+resultado verificado figura una línea gris
+\begin{center}
+\footnotesize\textcolor{gray!70!black}{Lean: \texttt{archivo} --- \texttt{nombre del teorema}}
+\end{center}
+y el Apéndice~\ref{ap:lean} reúne la correspondencia completa. Se comprobó que cada nombre
+citado existe en esos archivos. Los pocos resultados que no tienen un teorema Lean propio se
+señalan expresamente. La verificación formal no es necesaria para leer el texto: todas las
+demostraciones están aquí.
+
+\section*{Sobre el axioma de elección}
+
+La teoría se desarrolla en ZFC, pero casi nada usa el axioma de elección (AC). Los lugares donde
+aparece se indican en recuadros naranjas; el principal es la elección de un representante para
+cada clase de congruencia, que se evita trabajando en el conjunto cociente. Ver la
+sección~\ref{sec:AC}.
+
+\section*{Relación con documentos anteriores}
+
+Este texto no presupone el paper original ``Dimensiones en $\Z$'' ni el documento consolidado de
+la opción 1. Se mencionan solo en notas históricas y en el Apéndice~\ref{ap:historia}, que
+explica qué cambió respecto de ellos y qué se agregó aquí.
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+% =====================================================================
+\chapter{Preliminares desde ZFC}\label{cap:prelim}
+% =====================================================================
+
+Este capítulo fija el lenguaje. Trabajamos en la teoría de conjuntos de Zermelo--Fraenkel con
+el axioma de elección (ZFC). No repetimos los axiomas; solo indicamos qué construcciones usamos y
+de qué axiomas provienen, y definimos los conceptos de orden que el resto del texto necesita.
+
+\section{Pares, relaciones y funciones}
+
+El \defin{par ordenado} de Kuratowski es $(a,b)=\{\{a\},\{a,b\}\}$; cumple
+$(a,b)=(c,d)\iff a=c\wedge b=d$. El \defin{producto cartesiano} $X\times Y$ es el conjunto de los
+pares $(x,y)$ con $x\in X$, $y\in Y$; existe por los axiomas del par, de la unión, del conjunto
+potencia y de separación (es un subconjunto de $\mathcal P(\mathcal P(X\cup Y))$).
+
+Una \defin{relación} entre $X$ e $Y$ es un subconjunto $R\subset X\times Y$; escribimos $xRy$ en
+lugar de $(x,y)\in R$. Una \defin{función} $f:X\to Y$ es una relación tal que para cada $x\in X$
+hay exactamente un $y$ con $(x,y)\in f$, que se escribe $f(x)$. La \defin{imagen inversa} de
+$S\subset Y$ es $f^{-1}(S)=\{x\in X: f(x)\in S\}$ y la imagen de $T\subset X$ es
+$f(T)=\{f(x):x\in T\}$.
+
+Usamos el conjunto $\N=\{0,1,2,\dots\}$ (axioma del infinito) con el principio de inducción y el
+\emph{principio del buen orden}: todo subconjunto no vacío de $\N$ tiene mínimo. Usamos
+$\Z$, $\Q$ y $\R$ con sus propiedades usuales; en la sección~\ref{sec:Z} recordamos lo que
+necesitamos de $\Z$.
+
+\section{Relaciones de equivalencia y cocientes}
+
+\begin{defi}
+Una relación $\sim$ en $X$ (es decir, $\sim\ \subset X\times X$) es una \defin{relación de
+equivalencia} si es reflexiva ($x\sim x$), simétrica ($x\sim y\Rightarrow y\sim x$) y transitiva
+($x\sim y\wedge y\sim z\Rightarrow x\sim z$). La \defin{clase} de $x$ es
+$\overline{x}=\{y\in X: y\sim x\}$, y el \defin{conjunto cociente} es
+$X/{\sim}=\{\overline{x}:x\in X\}$.
+\end{defi}
+
+El cociente existe por separación: es el subconjunto de $\mathcal P(X)$ formado por los $S$ tales
+que $S=\overline{x}$ para algún $x\in X$. La \defin{proyección canónica} $\pi:X\to X/{\sim}$,
+$\pi(x)=\overline{x}$, es sobreyectiva.
+
+\begin{prop}\label{prop:particion}
+Las clases de una equivalencia forman una partición de $X$: son no vacías, cubren $X$, y dos
+clases o son iguales o son disjuntas. Además $\overline x=\overline y\iff x\sim y$.
+\end{prop}
+\begin{proof}
+$x\in\overline x$ por reflexividad. Si $z\in\overline x\cap\overline y$, entonces $z\sim x$ y
+$z\sim y$; por simetría y transitividad $x\sim y$, y entonces todo $w\sim x$ cumple $w\sim y$, es
+decir $\overline x\subset\overline y$; por simetría vale la otra inclusión. La última afirmación se
+sigue de lo anterior.
+\end{proof}
+
+\begin{lema}[Paso al cociente]\label{lema:paso-cociente}
+Sea $f:X\to Y$ una función constante en cada clase ($x\sim x'\Rightarrow f(x)=f(x')$). Existe una
+única $\bar f:X/{\sim}\to Y$ con $\bar f\circ\pi=f$.
+\end{lema}
+\begin{proof}
+Definimos $\bar f=\{(\overline x,f(x)):x\in X\}$. Es una función: si $\overline x=\overline{x'}$,
+entonces $x\sim x'$ y $f(x)=f(x')$. La unicidad se sigue de que $\pi$ es sobreyectiva.
+\end{proof}
+
+\noindent La definición de $\bar f$ no requiere elegir representantes: es una relación definida
+por separación a partir de $f$. Este hecho simple es el que nos permitirá evitar el axioma de
+elección en casi todo el texto.
+
+\begin{ejem}
+En $\Z$, $a\equiv b\pmod n$ es una equivalencia; el cociente es $\Z/n\Z$. La función
+$a\mapsto a^2\bmod n$ es constante en las clases y pasa al cociente.
+\end{ejem}
+
+\begin{contra}
+En $\R$, la relación $x\approx y\iff|x-y|<1$ es reflexiva y simétrica pero no transitiva
+($0\approx0{,}6\approx1{,}2$ y $0\not\approx1{,}2$); no define un cociente.
+\end{contra}
+
+\section{Preórdenes y órdenes parciales}
+
+\begin{defi}
+Una relación $\preceq$ en $X$ es un \defin{preorden} si es reflexiva y transitiva. Es un
+\defin{orden parcial} si además es antisimétrica ($x\preceq y\wedge y\preceq x\Rightarrow x=y$).
+El \defin{núcleo} de un preorden es la relación $x\approx y\iff (x\preceq y\wedge y\preceq x)$.
+En un orden parcial, $x<y$ significa $x\le y$ y $x\ne y$.
+\end{defi}
+
+\begin{prop}[El cociente de un preorden es un orden]\label{prop:cociente-preorden}
+Sea $\preceq$ un preorden en $X$ con núcleo $\approx$. Entonces $\approx$ es una equivalencia, y en
+$X/{\approx}$ la relación $\overline x\le\overline y\iff x\preceq y$ está bien definida y es un
+orden parcial.
+\end{prop}
+\begin{proof}
+El núcleo es reflexivo y transitivo porque $\preceq$ lo es, y simétrico por definición. Está bien
+definida: si $x\approx x'$, $y\approx y'$ y $x\preceq y$, entonces
+$x'\preceq x\preceq y\preceq y'$. Reflexividad y transitividad pasan al cociente. Antisimetría: si
+$\overline x\le\overline y\le\overline x$, entonces $x\approx y$, es decir
+$\overline x=\overline y$.
+\end{proof}
+
+\begin{ejem}
+En $\Z\setminus\{0\}$, ``$a$ divide a $b$'' es un preorden que no es orden ($2\mid-2$ y
+$-2\mid2$). Su núcleo es $a\approx b\iff b=\pm a$, y el cociente es el conjunto de los enteros
+positivos ordenado por divisibilidad.
+\end{ejem}
+
+\begin{defi}
+Sea $(P,\le)$ un orden parcial y $S\subset P$. Una \defin{cota superior} de $S$ es un $u$ con
+$s\le u$ para todo $s\in S$; una \defin{cota inferior} se define dualmente. El
+\defin{supremo} de $S$, si existe, es una cota superior que es menor o igual que todas las cotas
+superiores; el \defin{ínfimo} se define dualmente. Para dos elementos escribimos $a\vee b$ (supremo)
+y $a\wedge b$ (ínfimo). Un \defin{elemento maximal} de $S$ es uno sin elementos estrictamente
+mayores en $S$; el \defin{máximo} es una cota superior de $S$ que pertenece a $S$.
+\end{defi}
+
+El supremo, si existe, es único (dos supremos son $\le$ uno del otro). Un conjunto puede tener cotas
+superiores minimales y no tener supremo:
+
+\begin{contra}[La corbata]\label{contra:corbata}
+Sea $P=\{0,a,b,c,d,1\}$ con $0<a,b$; $a,b<c,d$; $c,d<1$ (y lo que se sigue por transitividad).
+Las cotas superiores de $\{a,b\}$ son $c,d,1$; las minimales son $c$ y $d$, que no son
+comparables, así que $a\vee b$ no existe.
+\begin{center}
+\begin{tikzpicture}[scale=0.8,every node/.style={circle,fill,inner sep=1.3pt}]
+\node[label=below:$0$] (0) at (0,0) {};
+\node[label=left:$a$] (a) at (-1,1) {}; \node[label=right:$b$] (b) at (1,1) {};
+\node[label=left:$c$] (c) at (-1,2) {}; \node[label=right:$d$] (d) at (1,2) {};
+\node[label=above:$1$] (1) at (0,3) {};
+\draw (0)--(a)--(c)--(1)--(d)--(b)--(0); \draw (a)--(d); \draw (b)--(c);
+\end{tikzpicture}
+\end{center}
+\end{contra}
+
+\section{Los enteros y el principio del buen orden}\label{sec:Z}
+
+$\Z$ se construye en ZF como el cociente de $\N\times\N$ por $(a,b)\sim(c,d)\iff a+d=b+c$ (la
+clase de $(a,b)$ representa $a-b$). Usamos su estructura de anillo ordenado.
+
+\begin{lema}[Buen orden en $\Z$]\label{lema:buen-orden}
+Todo subconjunto no vacío de $\Z$ acotado superiormente tiene máximo; todo subconjunto no vacío
+acotado inferiormente tiene mínimo.
+\end{lema}
+\begin{proof}
+Si $S\ne\emptyset$ y $s\le b$ para todo $s\in S$, el conjunto $\{b-s:s\in S\}\subset\N$ es no
+vacío y tiene un mínimo $b-s_0$; entonces $s_0$ es el máximo de $S$. El otro caso es dual.
+\end{proof}
+
+\noindent Esta prueba no usa el axioma de elección: el máximo está determinado por $S$.
+
+\section{Retículos y modularidad}
+
+\begin{defi}
+Un orden parcial es un \defin{semirretículo superior} si todo par tiene supremo, y un
+\defin{retículo} si todo par tiene supremo e ínfimo. Un retículo es \defin{modular} si cumple la
+\defin{ley modular de Dedekind}:
+\[
+a\le c\ \Longrightarrow\ a\vee(b\wedge c)=(a\vee b)\wedge c,
+\]
+y \defin{distributivo} si $a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)$ para todos $a,b,c$.
+\end{defi}
+
+\noindent En todo retículo, si $a\le c$ vale $a\vee(b\wedge c)\le(a\vee b)\wedge c$ (los dos
+términos del supremo de la izquierda están debajo de $a\vee b$ y de $c$). La ley modular pide la
+igualdad. Todo retículo distributivo es modular.
+
+\begin{ejem}[Divisibilidad]
+$(\N_{>0},\mid)$ es un retículo distributivo: $a\vee b=\operatorname{mcm}(a,b)$ y
+$a\wedge b=\operatorname{mcd}(a,b)$. En términos de exponentes primos, el supremo toma el máximo
+de los exponentes y el ínfimo el mínimo, y la distributividad es la de $\max$ y $\min$ en $\Z$.
+\end{ejem}
+
+\begin{ejem}[Subespacios]\label{ej:subespacios}
+Los subespacios de un espacio vectorial $V$ forman un retículo con $U\vee W=U+W$ y
+$U\wedge W=U\cap W$. Es modular: si $U\subset X$, todo $x\in(U+W)\cap X$ se escribe $x=u+w$ con
+$w=x-u\in X\cap W$, de donde $x\in U+(W\cap X)$. No es distributivo si $\dim V\ge2$: en $\R^2$, con
+tres rectas distintas $L_1,L_2,L_3$ por el origen,
+$L_1\cap(L_2+L_3)=L_1\ne\{0\}=(L_1\cap L_2)+(L_1\cap L_3)$. Este es el ``rombo'' $M_3$:
+\begin{center}
+\begin{tikzpicture}[scale=0.8,every node/.style={circle,fill,inner sep=1.3pt}]
+\node[label=below:$\{0\}$] (0) at (0,0) {};
+\node[label=left:$L_1$] (a) at (-1.3,1) {}; \node[label=above:$L_2$] (b) at (0,1) {};
+\node[label=right:$L_3$] (c) at (1.3,1) {};
+\node[label=above:$\R^2$] (1) at (0,2) {};
+\draw (0)--(a)--(1)--(b)--(0)--(c)--(1);
+\end{tikzpicture}
+\end{center}
+\end{ejem}
+
+\begin{contra}[El pentágono y el hexágono]\label{contra:hexagono}
+El pentágono $N_5$: $0<a<c<1$, $0<b<1$, con $b$ incomparable con $a$ y $c$. Con $a\le c$:
+$a\vee(b\wedge c)=a\vee0=a$ y $(a\vee b)\wedge c=1\wedge c=c\ne a$. No es modular.
+El \emph{hexágono} $0<a_1<a_2<1$, $0<b_1<b_2<1$ (cada $a_i$ incomparable con cada $b_j$) tampoco
+es modular por la misma razón, y tiene la ventaja de que todas sus cadenas maximales tienen la
+misma longitud. En él $a_1\vee b_1=1$ y $a_1\wedge b_1=0$, pese a que $a_1,b_1$ están ``a un paso''
+del $0$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8,every node/.style={circle,fill,inner sep=1.3pt}]
+\node[label=below:$0$] (0) at (0,0) {};
+\node[label=left:$a_1$] (a1) at (-1,1) {}; \node[label=left:$a_2$] (a2) at (-1,2) {};
+\node[label=right:$b_1$] (b1) at (1,1) {}; \node[label=right:$b_2$] (b2) at (1,2) {};
+\node[label=above:$1$] (1) at (0,3) {};
+\draw (0)--(a1)--(a2)--(1)--(b2)--(b1)--(0);
+\end{tikzpicture}
+\end{center}
+\end{contra}
+
+\section{Órdenes graduados}\label{sec:graduados}
+
+\begin{defi}
+Sea $(P,\le)$ un orden parcial. $b$ \defin{cubre} a $a$, $a\cov b$, si $a<b$ y no hay $c$ con
+$a<c<b$. Una función $r:P\to\Z$ es un \defin{rango} si es estrictamente monótona
+($a<b\Rightarrow r(a)<r(b)$) y \emph{sin huecos}: si $a<b$ hay $c$ con $a\le c\le b$ y
+$r(c)=r(a)+1$. Un \defin{orden graduado} es un par $(P,r)$ con $r$ un rango.
+\end{defi}
+
+\begin{prop}\label{prop:graduado}
+Sea $(P,r)$ un orden graduado.
+\begin{itemize}
+\item[a)] Si $a\le b$ y $r(a)=r(b)$, entonces $a=b$.
+\item[b)] $a\cov b\iff a<b\wedge r(b)=r(a)+1$.
+\item[c)] Si $a\le b$ con $r(b)-r(a)=k$, hay una cadena $a=c_0\cov c_1\cov\cdots\cov c_k=b$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) Si $a<b$ sería $r(a)<r(b)$. b) Si $a\cov b$, ``sin huecos'' da $c$ con $a\le c\le b$ y
+$r(c)=r(a)+1$; $c\ne a$, así que $c=b$. Recíprocamente, si $a<c<b$ entonces
+$r(a)<r(c)<r(b)$, imposible si $r(b)=r(a)+1$. c) Inducción en $k$: si $k=0$, $a=b$ por a); si
+$k>0$, ``sin huecos'' da $c_1$ con $a\cov c_1\le b$ y $r(b)-r(c_1)=k-1$.
+\end{proof}
+
+\begin{ejem}
+$\Z^n$ con el orden coordenada a coordenada y $r(v)=v_1+\dots+v_n$ es graduado; $v\cov w$ si y
+solo si $w=v+e_i$ para algún vector canónico $e_i$.
+\end{ejem}
+
+\begin{contra}
+$(\Q,\le)$ no tiene cubrimientos (entre dos racionales hay otro), así que no admite rango.
+\end{contra}
+
+\section{El grupo \texorpdfstring{$\Zfin$}{Z^(N)} y los racionales positivos}\label{sec:Zfin}
+
+\begin{defi}
+$\Zfin$ es el conjunto de las funciones $v:\N\to\Z$ de \defin{soporte finito}
+($\supp v=\{i:v_i\ne0\}$ finito), con la suma coordenada a coordenada, el orden
+$v\le w\iff\forall i\ (v_i\le w_i)$ y el \defin{grado} $\deg v=\sum_i v_i$. Escribimos $e_i$ para
+la función que vale $1$ en $i$ y $0$ fuera, y $v\vee w$, $v\wedge w$ para el máximo y el mínimo
+coordenada a coordenada.
+\end{defi}
+
+\begin{prop}\label{prop:Zfin}
+$(\Zfin,\le)$ es un retículo distributivo, $\deg$ es un rango, $v\cov w\iff w=v+e_i$ para algún
+$i$, y
+\[\deg(v\vee w)+\deg(v\wedge w)=\deg v+\deg w.\]
+\end{prop}
+\begin{proof}
+$v\vee w$ y $v\wedge w$ tienen soporte finito y son el supremo y el ínfimo coordenada a
+coordenada. La distributividad y la igualdad $\max(a,b)+\min(a,b)=a+b$ valen en cada coordenada.
+Si $v<w$, $\deg w-\deg v=\sum(w_i-v_i)>0$; y tomando $i$ con $v_i<w_i$, $c=v+e_i$ cumple
+$v\le c\le w$, $\deg c=\deg v+1$.
+\end{proof}
+
+Sea $p_0=2$, $p_1=3$, $p_2=5,\dots$ la sucesión de los primos. Por el teorema fundamental de la
+aritmética, cada $q\in\Q_+$ (racional positivo) se escribe de modo único como
+$q=\prod_i p_i^{v_i}$ con $v\in\Zfin$. Esta biyección $\Q_+\to\Zfin$ convierte el producto en
+suma, y el orden de $\Zfin$ en la \emph{divisibilidad racional}: $q\le q'$ si y solo si $q'/q$ es
+un entero positivo. El grado se convierte en $\Omega(a)-\Omega(b)$ para $q=a/b$ irreducible, donde
+$\Omega(n)$ es la cantidad de factores primos de $n$ contados con multiplicidad. Por ejemplo
+$\deg(12)=3$, $\deg(1)=0$, $\deg(1/2)=-1$, $\deg(5/49)=-1$.
+
+\section{Espacios vectoriales y dimensión relativa}\label{sec:vect}
+
+Recordamos la \defin{fórmula de Grassmann}: si $U,W$ son subespacios de dimensión finita,
+$\dim(U+W)+\dim(U\cap W)=\dim U+\dim W$. Para un cuerpo $\K$, sea $\K^{(\Z)}$ el espacio de las
+funciones $\Z\to\K$ de soporte finito, con base $(e_i)_{i\in\Z}$, y sea
+$S_n=\gen{e_i:i<n}$ (las ``colas''). Un subespacio $W$ es \defin{conmensurable} si
+$S_a\subset W\subset S_b$ para algunos $a\le b$. Su \defin{dimensión relativa} es
+\[\delta(W)=a+\dim(W/S_a),\]
+que no depende de $a$: si $S_{a'}\subset S_a\subset W$, $\dim(W/S_{a'})=\dim(W/S_a)+(a-a')$. Así
+$\delta(S_n)=n$, y $\delta$ toma todos los valores enteros. Para $U,W$ conmensurables, $U+W$ y
+$U\cap W$ son conmensurables y, aplicando Grassmann a los cocientes por una cola común,
+\[\delta(U+W)+\delta(U\cap W)=\delta(U)+\delta(W).\]
+Este espacio es el modelo de ``$\R^n$ con dimensiones negativas'' que usaremos como guía.
+
+\section{El axioma de elección en este texto}\label{sec:AC}
+
+El axioma de elección (AC) afirma que toda familia de conjuntos no vacíos tiene una función de
+elección. En este texto:
+\begin{itemize}
+\item \emph{No se usa} para obtener máximos y mínimos de conjuntos de enteros
+(Lema~\ref{lema:buen-orden}), ni para pasar funciones al cociente
+(Lema~\ref{lema:paso-cociente}), ni para construir cadenas de longitud finita (un número finito
+de elecciones se justifica por inducción en ZF), ni para construir los modelos.
+\item \emph{Se usaría} para definir las operaciones $\Up$ y $\Dn$ como funciones $\C\times\C\to\C$
+(elegir un representante en cada clase de congruencia). Lo evitamos definiendo esas operaciones
+en el cociente (capítulo~\ref{cap:flechas}).
+\item La verificación en Lean usa lógica clásica de modo global (los teoremas dependen del
+axioma \texttt{Classical.choice}); eso es una característica de la formalización, no de las
+demostraciones del texto.
+\end{itemize}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Pruebe que el núcleo de un preorden es la mayor equivalencia contenida en él.\end{ejer}
+\begin{ejer} En la corbata, ¿tiene $\{c,d\}$ ínfimo? ¿Y $\{a,c\}$?\end{ejer}
+\begin{ejer} Pruebe que en un retículo distributivo vale la ley modular.\end{ejer}
+\begin{ejer} En $\Zfin$, calcule $v\vee w$, $v\wedge w$ y verifique la fórmula de grados para
+$v=2e_0-e_3$, $w=e_0+e_1+e_3$. Tradúzcalo a $\Q_+$.\end{ejer}
+\begin{ejer} En $\K^{(\Z)}$, calcule $\delta(S_0+\gen{e_3})$ y $\delta\big(S_2\cap(S_0+\gen{e_0+e_5,\,e_1})\big)$.
+\end{ejer}
+
+% =====================================================================
+\chapter{La idea geométrica}\label{cap:intuicion}
+% =====================================================================
+
+Este capítulo no contiene definiciones formales. Su objetivo es que el lector llegue a los
+axiomas sabiendo qué quieren capturar. Todo lo que aquí se afirma de $\R^n$ es geometría
+elemental.
+
+\section{Niveles e incidencia en el espacio}
+
+En la geometría del espacio hay puntos, rectas y planos, y una relación de incidencia ``yace
+en''. Hilbert (1899) organiza sus propiedades en el \emph{grupo I} de axiomas, que en su forma
+usual dicen:
+\begin{itemize}
+\item[I1.] Por dos puntos distintos pasa una recta.
+\item[I2.] Por dos puntos distintos pasa a lo sumo una recta.
+\item[I3.] Toda recta tiene al menos dos puntos, y hay tres puntos no alineados.
+\item[I4.] Por tres puntos no alineados pasa un plano; todo plano tiene un punto.
+\item[I5.] Por tres puntos no alineados pasa a lo sumo un plano.
+\item[I6.] Si dos puntos de una recta yacen en un plano, toda la recta yace en él.
+\item[I7.] Si dos planos tienen un punto común, tienen otro punto común.
+\item[I8.] Hay cuatro puntos no coplanares.
+\end{itemize}
+(La numeración varía entre ediciones; en el capítulo~\ref{cap:hilbert} usaremos una propia.)
+
+Podemos pensar en cada clase de objetos como un \emph{nivel}: puntos en el nivel $0$, rectas en
+el $1$, planos en el $2$, el espacio en el $3$. La dimensión es el nivel. La incidencia entre
+niveles consecutivos (punto en recta, recta en plano) es la relación básica, que llamaremos $t$;
+la incidencia general (punto en plano) se obtiene encadenando pasos de $t$, y la llamaremos $u$.
+
+\section{Supremo, ínfimo y la fórmula de Grassmann}
+
+Dos subvariedades afines $U,W$ de $\R^n$ tienen un \emph{supremo} $U\vee W$: la menor variedad
+afín que las contiene. Si se cortan, la intersección $U\cap W$ es su \emph{ínfimo}, y vale la
+fórmula de Grassmann afín
+\[\dim(U\vee W)=\dim U+\dim W-\dim(U\cap W).\]
+Por ejemplo, dos rectas que se cortan en un punto generan un plano: $1+1-0=2$.
+
+\begin{intuicion}
+En la teoría, el supremo será $M$ (el nivel del menor objeto que está encima de ambos), el
+ínfimo será $m$ (el nivel del mayor objeto que está debajo de ambos), y la fórmula de Grassmann
+será el \emph{axioma modular} Ax4: $M=\delta A+\delta B-m$ cuando $m$ existe.
+\end{intuicion}
+
+\section{Cuando la intersección es vacía}
+
+¿Qué pasa si $U\cap W=\emptyset$? Una tentación es decir que $\emptyset$ tiene dimensión $-1$.
+Veamos tres casos en $\R^3$:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\toprule
+Par & $\dim(U\vee W)$ & con $\dim\emptyset=-1$ & ¿coincide? \\ \midrule
+dos puntos distintos & $1$ & $0+0+1=1$ & sí \\
+dos rectas que se cruzan (alabeadas) & $3$ & $1+1+1=3$ & sí \\
+dos rectas paralelas distintas & $2$ & $1+1+1=3$ & \textbf{no} \\
+\bottomrule
+\end{tabular}
+\end{center}
+La convención $\dim\emptyset=-1$ funciona para pares ``en posición general'' pero falla para las
+paralelas. La razón es conocida: en el plano proyectivo dos paralelas \emph{sí} se cortan, en un
+punto del infinito. Si usamos la dimensión de la \emph{intersección proyectiva}, que llamaremos
+$\mu$, la fórmula vuelve a valer:
+\[\dim(U\vee W)=\dim U+\dim W-\mu(U,W).\]
+Para dos paralelas $\mu=0$ (un punto del infinito); para dos alabeadas $\mu=-1$ (ni siquiera en el
+infinito se cortan); para dos puntos distintos $\mu=-1$.
+
+\section{Dirección común}
+
+La intersección proyectiva de dos variedades afines disjuntas está formada por sus puntos del
+infinito comunes, es decir, por las \emph{direcciones comunes}. Si $\vec U$ y $\vec W$ son los
+espacios de direcciones (subespacios vectoriales), sea
+\[d(U,W)=\dim(\vec U\cap\vec W).\]
+Si $U$ y $W$ se cortan, $U\cap W$ es una variedad de dirección $\vec U\cap\vec W$, así que
+$d=\dim(U\cap W)$. Si son disjuntas, sus direcciones comunes forman en el infinito un espacio
+proyectivo de dimensión $d-1$. En los dos casos
+\[\mu=d-\varepsilon,\qquad \varepsilon=\begin{cases}0&\text{si se cortan,}\\1&\text{si no.}\end{cases}\]
+\begin{center}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{lccccc}
+\toprule
+Par (en $\R^3$ o $\R^4$) & $\dim U,\dim W$ & $d$ & $\varepsilon$ & $\mu$ & $\dim(U\vee W)$ \\ \midrule
+dos rectas que se cortan & $1,1$ & $0$ & $0$ & $0$ & $2$ \\
+dos puntos distintos & $0,0$ & $0$ & $1$ & $-1$ & $1$ \\
+dos rectas alabeadas & $1,1$ & $0$ & $1$ & $-1$ & $3$ \\
+dos rectas paralelas & $1,1$ & $1$ & $1$ & $0$ & $2$ \\
+recta paralela a un plano, fuera de él & $1,2$ & $1$ & $1$ & $0$ & $3$ \\
+dos planos disjuntos de $\R^4$, una dirección común & $2,2$ & $1$ & $1$ & $0$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{intuicion}
+En la teoría no hay vectores: la dirección común se detecta con pares de objetos
+\emph{paralelos} debajo de $U$ y $W$. Si $L=\vec U\cap\vec W$, las variedades $p+L\subset U$ y
+$q+L\subset W$ son paralelas (o iguales), y $d$ es el mayor nivel de un par así. Dos objetos del
+mismo nivel son \emph{paralelos} si son iguales o si no se cortan y generan un objeto de un solo
+nivel más (como dos rectas de un plano). El \emph{axioma de dirección} Ax5 pedirá que dos objetos
+que no se cortan tengan al menos un par paralelo debajo, y se demostrará la fórmula unificada
+$M=\delta A+\delta B-\mu$.
+\end{intuicion}
+
+\section{Por qué niveles negativos}
+
+En la geometría clásica los niveles van de $0$ (puntos) a $n$ (el espacio). Queremos una teoría
+en la que la jerarquía no tenga ni fondo ni techo: todo objeto está contenido en objetos de un
+nivel más y contiene objetos de un nivel menos (axioma D1). Hay dos razones.
+
+\begin{enumerate}
+\item \emph{Homogeneidad.} Ningún nivel es privilegiado: un ``punto'' no es un objeto de nivel
+$0$, sino un objeto \emph{un nivel por encima} de otro objeto que hace de fondo. Si el fondo es
+de nivel $-1$, se recupera la geometría usual; si es de nivel $-5$, los puntos están en el nivel
+$-4$, las rectas en el $-3$, y así sucesivamente.
+\item \emph{Construcción.} El axioma Ax3 pedirá que, dado $A$ debajo de $B$, haya objetos de
+\emph{cualquier} nivel menor que $B$ que, junto con $A$, generen $B$. En $\R^3$ esto es falso (dos
+puntos no generan un plano), pero es cierto cuando debajo de los puntos hay infinitos niveles en
+los que ``caben'' objetos cada vez más pequeños.
+\end{enumerate}
+
+\begin{ejem}[La guía principal: $\Lin\R$]
+En el espacio $\R^{(\Z)}$ de la sección~\ref{sec:vect}, los subespacios conmensurables con la
+dimensión relativa $\delta$ forman una jerarquía con niveles en todo $\Z$. Si $o\subset\Omega$
+con $\delta(\Omega)-\delta(o)=4$, los subespacios entre $o$ y $\Omega$ corresponden a los
+subespacios de $\Omega/o\cong\R^4$, es decir, a la geometría proyectiva de dimensión $3$: los
+``puntos sobre $o$'' son los $W$ con $\delta W=\delta o+1$, las rectas los de
+$\delta o+2$, y los planos los de $\delta o+3$. Así, cada \emph{ventana} $[o,\Omega]$ es una copia
+del espacio proyectivo, en cualquier nivel.
+\end{ejem}
+
+\begin{ejem}[Un fondo en $\Q_+$]
+En $\Q_+$ con el grado $\deg$ y la divisibilidad racional (sección~\ref{sec:Zfin}), tomemos el
+fondo $o=1/7$, de nivel $-1$. Los objetos que están ``un nivel por encima'' de $o$ son
+$p/7$ con $p$ primo: $2/7$, $3/7$, $5/7$, $1$ (porque $1=7/7$), $11/7$, \dots{} Son los
+``puntos'' sobre este fondo. Las ``rectas'' sobre $o$ son los $q$ con $o\le q$ y $\deg q=1$,
+por ejemplo $6/7$ o $2$; la recta $6/7$ contiene exactamente los puntos $2/7$ y $3/7$.
+\end{ejem}
+
+Este cambio de punto de vista (geometría \emph{relativa a un fondo}) es la clave del
+capítulo~\ref{cap:hilbert}: los ocho axiomas del grupo I se cumplen sobre cualquier fondo, en
+cualquier nivel entero y en cualquier dimensión.
+
+\section{Dos guías: proyectiva y afín}
+
+Tendremos dos tipos de modelos de la teoría completa:
+\begin{itemize}
+\item \emph{Sin paralelas}: todo par de objetos tiene una cota inferior común (siempre ``se
+cortan''). Son la versión proyectiva: $\Lin\K$, $\Q_+$ y sus variantes. En ellos $m$ existe
+siempre, $\mu=m$ y la fórmula unificada es la de Grassmann.
+\item \emph{Con paralelas}: hay pares sin cota inferior común. Son la versión afín: el modelo
+afín $\Af\K$ (los subespacios conmensurables no contenidos en un hiperplano fijo, que hace de
+``hiperplano del infinito'') y el modelo LibreP dentro de $\Q_+$.
+\end{itemize}
+Ambos tipos son modelos de los mismos axiomas. La teoría no decide si hay paralelas o no: el
+axioma Ax5 solo regula cómo se comportan cuando las hay.
+
+% =====================================================================
+\chapter{Estructuras de Conglomerado}\label{cap:conglomerados}
+% =====================================================================
+
+\section{Conglomerados y niveles}
+
+\begin{defi}[Conglomerado]\label{def:conglomerado}
+Un \defin{conglomerado} es un par $(\C,\delta)$ donde $\C$ es un conjunto no vacío y
+$\delta:\C\to\Z$ es una función. Los elementos de $\C$ se llaman \defin{objetos} y $\delta(A)$ es
+el \defin{nivel} (o \emph{dimensión}) de $A$. Para $x\in\Z$, el \defin{$\Z$-espacio} de nivel $x$
+es $[x]=\delta^{-1}(\{x\})$.
+\end{defi}
+
+La relación ``tener el mismo nivel'' es una equivalencia cuyas clases son los $[x]$ no vacíos
+(Proposición~\ref{prop:particion}); el cociente se identifica con la imagen de $\delta$.
+
+\begin{defi}[Estructura de Conglomerado]\label{def:estructura}
+Una \defin{estructura de conglomerado} es una terna $(\C,\delta,t)$ donde $(\C,\delta)$ es un
+conglomerado y $t\subset\C\times\C$ es una relación (``$AtB$'': \emph{$A$ yace en $B$}, o
+\emph{$B$ cubre a $A$}) que cumple:
+\begin{itemize}
+\item[\textbf{D0)}] si $AtB$, entonces $\delta(B)=\delta(A)+1$;
+\item[\textbf{D1)}] para todo $A$ hay $B$ con $AtB$ y hay $C$ con $CtA$;
+\item[\textbf{D2)}] para todo $A$ de nivel $x$ hay $B'\in[x+1]$ con $A\ntt B'$ y hay
+$C'\in[x-1]$ con $C'\ntt A$.
+\end{itemize}
+Para $A\in[x]$ escribimos $t^*(A)=\{B:AtB\}\subset[x+1]$ y $t_*(A)=\{C:CtA\}\subset[x-1]$.
+\end{defi}
+\Lean{Dimz/Seccion1.lean}{class EstructuraConglomerado}
+
+\begin{intuicion}
+D0: $t$ sube exactamente un nivel (punto en recta, recta en plano). D1: no hay ni fondo ni techo;
+todo objeto está en algo y contiene algo. D2: ningún objeto está en \emph{todos} los objetos del
+nivel siguiente, ni contiene a todos los del nivel anterior (una recta no contiene todos los
+puntos).
+\end{intuicion}
+
+En términos de $t^*$ y $t_*$: D1 dice que son no vacíos y D2 que no son todo el nivel adyacente.
+
+\section{Ejemplos}
+
+\begin{ejem}[$\Q_+$, el modelo de Canedo]\label{ej:Qmas}
+$\C=\Q_+$, $\delta=\deg$ (sección~\ref{sec:Zfin}), y $q\,t\,q'$ si y solo si $q'=pq$ para algún
+primo $p$. D0 es claro. D1: $q\,t\,2q$ y $q/2\,t\,q$. D2: $q'=\tfrac43q$ está en el nivel
+$\delta(q)+1$ (sube $2$ y baja $1$) y $q'/q=4/3$ no es primo; del mismo modo $\tfrac34q$ está en
+el nivel $\delta(q)-1$ y no yace en $q$. Escrito en $\Zfin$: $v\,t\,w\iff w=v+e_i$.
+\end{ejem}
+
+\begin{ejem}[$\Z\times\Z$]\label{ej:ZZ}
+$\C=\Z^2$, $\delta(a,b)=a+b$, y $(a,b)\,t\,(a',b')$ si $(a',b')=(a+1,b)$ o $(a,b+1)$. Cumple
+D0--D2 (por ejemplo, $(a+2,b-1)$ está en el nivel siguiente y no cubre a $(a,b)$).
+\end{ejem}
+
+\begin{ejem}[Dos cadenas: $\Z\times\{0,1\}$]\label{ej:ZBool}
+$\C=\Z\times\{0,1\}$, $\delta(n,c)=n$, $(n,c)\,t\,(n+1,c)$. Cada nivel tiene dos objetos, uno de
+cada ``color''; $t$ sube sin cambiar de color. D2 se cumple: $(n+1,1-c)$ no cubre a $(n,c)$.
+\end{ejem}
+
+\begin{ejem}[$\Q^\times$, racionales no nulos con signo]\label{ej:Qsigno}
+$\C=\Q\setminus\{0\}$, $\delta(q)=\deg|q|$, y $q\,t\,q'$ si y solo si $q'/q=\pm p$ con $p$ primo.
+Cumple D0--D2 como $\Q_+$. Es un caso del modelo de un dominio de factorización única (DFU) de
+Canedo: los asociados ($q$ y $-q$) tendrán el mismo comportamiento frente a $t$.
+\end{ejem}
+
+\begin{ejem}[$\Lin\K$]\label{ej:Lin}
+$\C$ es el conjunto de los subespacios conmensurables de $\K^{(\Z)}$, $\delta$ la dimensión
+relativa (sección~\ref{sec:vect}), y $W\,t\,W'$ si $W\subset W'$ y $\delta(W')=\delta(W)+1$. D1: si
+$S_a\subset W\subset S_b$, tomando $j\ge b$ se tiene $W\,t\,(W+\gen{e_j})$, y un hiperplano de $W$
+que contenga a $S_{a-1}$ yace en $W$. D2 se deja como ejercicio
+(Ejercicio~\ref{ejer:LinD2}).
+\end{ejem}
+
+\begin{contra}[Sin D2: una sola cadena]\label{contra:cadena}
+$\C=\Z$, $\delta(n)=n$, $n\,t\,(n+1)$. Cumple D0 y D1 pero no D2: cada nivel tiene un solo objeto,
+y $n$ yace en todos los objetos del nivel siguiente.
+\end{contra}
+
+\begin{contra}[Sin D1: geometría proyectiva finita]\label{contra:ventana}
+$\C$ el conjunto de subespacios de $\K^4$, $\delta(W)=\dim W-1$ (dimensión proyectiva), $t$ la
+inclusión con dimensión una unidad mayor. Los niveles van de $-1$ ($\{0\}$) a $3$ ($\K^4$). Falla
+D1: nada cubre a $\K^4$ y nada yace en $\{0\}$. Es la geometría proyectiva clásica: veremos que la
+teoría la contiene como \emph{ventana} (capítulo~\ref{cap:hilbert}) y no como modelo global.
+\end{contra}
+
+\begin{contra}[Sin D0]
+En $\N_{>0}$ con $\delta=\Omega$ y $t$ = ``divide propiamente'', falla D0: $2\,t\,8$ y
+$\Omega(8)=3\ne\Omega(2)+1$.
+\end{contra}
+
+\section{Primeras consecuencias}
+
+\begin{prop}\label{prop:niveles}
+Sea $(\C,\delta,t)$ una estructura de conglomerado.
+\begin{itemize}
+\item[a)] $\delta$ es sobreyectiva: $[x]\ne\emptyset$ para todo $x\in\Z$.
+\item[b)] Todo $[x]$ tiene al menos dos objetos.
+\item[c)] Si $A\in[x]$ y $x\le y$, hay una cadena $A=D_x\,t\,D_{x+1}\,t\cdots t\,D_y$ con
+$D_i\in[i]$. Si $z\le x$, hay una cadena $E_z\,t\cdots t\,E_x=A$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+c) Por inducción en $y-x$, usando D1 para dar cada paso (son finitas elecciones, sin AC).
+a) $\C\ne\emptyset$; tomamos $A$ y aplicamos c) hacia arriba o hacia abajo.
+b) Sea $A\in[x]$. Por D2 hay $C'\in[x-1]$ con $C'\ntt A$, y por D1 hay $B$ con $C'\,t\,B$; por D0,
+$B\in[x]$. Como $C'\,t\,B$ y no $C'\,t\,A$, se tiene $B\ne A$.
+\end{proof}
+\Lean{Dimz/Seccion1.lean}{prop4\_delta\_sobreyectiva, prop6\_elementos\_diferentes, prop7\_escala\_arriba, prop8\_escala\_abajo}
+
+\begin{historia}
+En el paper original ``Dimensiones en $\Z$'' estas definiciones son las Defs.~1--7 y las
+Props.~1--8. Allí se introduce además la proyección $p:\C\to\C/{\equiv}$ y el levantamiento
+$[\;]$ de $\delta$; aquí lo reemplazamos por la notación $[x]=\delta^{-1}(x)$, que es equivalente.
+\end{historia}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En el Ejemplo~\ref{ej:ZZ}, describa $t^*(0,0)$ y $t_*(0,0)$.\end{ejer}
+\begin{ejer} ¿Cumple D2 el conjunto $\Z\times\{0,1\}$ si $t$ también permite cambiar de color al
+subir? ¿Por qué?\end{ejer}
+\begin{ejer}\label{ejer:LinD2} En $\Lin\K$, dado $W$ con $S_a\subset W\subset S_b$, encuentre
+$W'$ en el nivel $\delta(W)+1$ que no contenga a $W$ y $W''$ en el nivel $\delta(W)-1$ no
+contenido en $W$. (Pista: si $H\subset W$ es un hiperplano que contiene a $S_{a-1}$ y $j,k\ge b$,
+pruebe con $H+\gen{e_j,e_k}$; para $W''$, con un subespacio de codimensión $2$ en $W$ más
+$\gen{e_j}$.)\end{ejer}
+\begin{ejer} ¿Es cada $[x]$ necesariamente infinito en una estructura de conglomerado? Justifique
+con uno de los ejemplos.\end{ejer}
+
+% =====================================================================
+\chapter{Congruencia y el axioma de coherencia}\label{cap:congruencia}
+% =====================================================================
+
+En $\R^3$ una recta queda determinada por sus puntos, y un plano por sus rectas. En una
+estructura de conglomerado abstracta esto no tiene por qué pasar: dos objetos distintos del
+mismo nivel pueden tener exactamente los mismos objetos debajo. Este capítulo da nombre a esa
+situación y fija el primer axioma, que obliga a que ``lo que está debajo'' controle ``lo que está
+encima''.
+
+\section{Semicongruencia y congruencia}
+
+\begin{defi}[Semicongruencia y congruencia]\label{def:cong}
+Sean $A,A'\in[x]$.
+\begin{itemize}
+\item $A$ es \defin{semicongruente} con $A'$, y escribimos $A\prec A'$, si
+$t_*(A)\subset t_*(A')$: todo lo que yace en $A$ yace en $A'$.
+\item $A$ es \defin{congruente} con $A'$, y escribimos $A\cong A'$, si $t_*(A)=t_*(A')$.
+\end{itemize}
+Solo se comparan objetos del mismo nivel.
+\end{defi}
+\Lean{Dimz/Seccion2.lean}{Semicong, Cong, obs2\_1}
+
+Es inmediato que $A\cong A'$ si y solo si $A\prec A'$ y $A'\prec A$, que $\prec$ es reflexiva y
+transitiva (es un preorden en cada nivel) y que $\cong$ es su núcleo, por lo tanto una relación de
+equivalencia (Proposición~\ref{prop:cociente-preorden}).
+
+\begin{intuicion}
+En $\R^3$ con $t$ = ``yace en, con dimensión una unidad mayor'', $t_*(\ell)$ es el conjunto de
+puntos de la recta $\ell$. Dos rectas con los mismos puntos son la misma recta, y si los puntos de
+$\ell$ están entre los de $\ell'$, entonces $\ell=\ell'$. En geometría, pues, $\prec$ y $\cong$
+son la igualdad. Lo interesante de la teoría abstracta es que no se exige esto: se permiten
+objetos distintos ``indistinguibles desde abajo''.
+\end{intuicion}
+
+\begin{ejem}[En $\Q_+$ la congruencia es la igualdad]\label{ej:cong-Qmas}
+En $\Q_+$, $t_*(q)=\{q/p: p\text{ primo}\}$. Supongamos $t_*(q)\subset t_*(q')$ con
+$\delta(q)=\delta(q')$. Entonces $q/2=q'/p$ y $q/3=q'/p'$ para ciertos primos $p,p'$. Dividiendo,
+$3/2=p'/p$, es decir $3p=2p'$, y por factorización única $p=2$, $p'=3$; luego $q'=q$. Así $\prec$
+y $\cong$ son la igualdad. Observe que el argumento usa que se puede dividir por cualquier primo:
+en $\Q_+$ no hay ``fondo''.
+\end{ejem}
+
+\begin{ejem}[$\Z\times\Z$ y $\Z\times\{0,1\}$]
+En $\Z^2$, $t_*(a,b)=\{(a-1,b),(a,b-1)\}$. Si $t_*(a,b)\subset t_*(c,d)$ con $a+b=c+d$, ambos
+conjuntos tienen dos elementos y son iguales; si $(a-1,b)=(c,d-1)$ y $(a,b-1)=(c-1,d)$ se obtiene
+$c=a-1$ y $c=a+1$, absurdo; luego $(a,b)=(c,d)$. En $\Z\times\{0,1\}$,
+$t_*(n,c)=\{(n-1,c)\}$ y también $\cong$ es la igualdad.
+\end{ejem}
+
+\begin{ejem}[En $\Q^\times$ hay congruentes distintos]\label{ej:cong-signo}
+En $\Q^\times$ (Ejemplo~\ref{ej:Qsigno}), $t_*(q)=\{\pm q/p:p\text{ primo}\}=t_*(-q)$. Luego
+$q\cong-q$ y $q\ne-q$: la congruencia es estrictamente más gruesa que la igualdad. El argumento del
+Ejemplo~\ref{ej:cong-Qmas}, aplicado a valores absolutos, muestra que $q\cong q'$ si y solo si
+$q'=\pm q$.
+\end{ejem}
+\Lean{Dimz/ModeloLibre.lean}{cong\_sin\_igualdad}
+
+\begin{ejem}[En $\Lin\K$ la congruencia es la igualdad]
+En $\Lin\K$, $t_*(W)$ es el conjunto de hiperplanos conmensurables de $W$. Por D2 y D1, $W$
+tiene al menos dos de ellos distintos, $H_1\ne H_2$, y entonces $H_1+H_2=W$ (la suma contiene
+estrictamente a $H_1$, que tiene codimensión $1$). Si $t_*(W)\subset t_*(W')$, se sigue
+$W=H_1+H_2\subset W'$, y como ambos tienen la misma dimensión relativa, $W=W'$.
+\end{ejem}
+
+\section{El axioma de coherencia}
+
+\begin{axioma}[Ax1 (coherencia)]
+Sean $A,B\in[x]$ y $C\in[x+1]$. Si $B\,t\,C$ y $A\prec B$, entonces $A\,t\,C$.
+\end{axioma}
+\Lean{Dimz/Seccion2.lean}{class Ax1}
+
+\noindent En palabras: si todo lo que está debajo de $A$ está debajo de $B$, entonces todo lo que
+está encima de $B$ está encima de $A$. Con los operadores $t^*$, $t_*$:
+\[\textbf{Ax1}\iff\Big(t_*(A)\subset t_*(B)\ \Longrightarrow\ t^*(B)\subset t^*(A)\Big)
+\quad\text{para } A,B \text{ del mismo nivel.}\]
+\Lean{Dimz/Ax1c.lean}{ax1\_iff\_ax1c}
+
+\begin{intuicion}
+Piense en $A$ y $B$ como rectas de $\R^3$ y en $C$ como un plano. Si los puntos de $A$ están entre
+los de $B$, todo plano que contiene a $B$ contiene a $A$. En $\R^n$ esto es trivial porque
+$A\prec B$ implica $A=B$; el axioma pide que, aun cuando la teoría permita $A\ne B$, la
+información de abajo hacia arriba sea coherente.
+\end{intuicion}
+
+\begin{ejem}
+En todo modelo donde $\prec$ es la igualdad ($\Q_+$, $\Z^2$, $\Z\times\{0,1\}$, $\Lin\K$), Ax1 se
+cumple trivialmente. En $\Q^\times$: si $t_*(q)\subset t_*(q')$ entonces $q'=\pm q$, y
+$t^*(q)=\{\pm pq\}=t^*(-q)$; también se cumple.
+\end{ejem}
+
+\begin{contra}[El duplicado del $0$: falla Ax1]\label{contra:duplicado}
+Sea $\C=\Zfin\cup\{a_0'\}$, donde $a_0'$ es un objeto nuevo de nivel $0$. Sobre $\Zfin$ la
+relación $t$ es la de $\Q_+$ ($v\,t\,v+e_i$). Para el objeto nuevo:
+\[t_*(a_0')=\{-e_i:i\in\N\}=t_*(0),\qquad t^*(a_0')=\{e_0\}.\]
+Se cumplen D0, D1 y D2 (por ejemplo, $e_1$ está en el nivel $1$ y no cubre a $a_0'$, y
+$e_0-2e_1$ está en el nivel $-1$ y no yace en $a_0'$). Pero $a_0'\cong 0$ y $0\,t\,e_1$, mientras
+que $a_0'\ntt e_1$. Falla Ax1 con $A=a_0'$, $B=0$, $C=e_1$.
+
+Este modelo cumple todos los demás axiomas del sistema que construiremos
+(Teorema~\ref{teo:independencia}): Ax1 no se deduce de los otros.
+\end{contra}
+\Lean{Dimz/Indep/Duplicado.lean, Dimz/Indep/Tabla.lean}{Dup, dup\_falla\_ax1, tabla\_ax1}
+
+\section{Consecuencias}
+
+\begin{prop}\label{prop:cong}
+Sea $(\C,\delta,t)$ una estructura de conglomerado.
+\begin{itemize}
+\item[a)] (Con Ax1.) Si $A\cong B$ y $B\,t\,C$, entonces $A\,t\,C$.
+\item[b)] (Sin Ax1.) Todo nivel $[x]$ tiene dos elementos no congruentes.
+\item[c)] $\cong$ es de equivalencia y $\prec$ es un preorden en cada nivel cuyo núcleo es
+$\cong$.
+\item[d)] (Con Ax1.) Si $A\cong B$ y $C\cong D$, entonces $C\,t\,A\iff D\,t\,B$.
+\item[e)] (Sin Ax1.) Si $A\cong B$, entonces $C\,t\,A\iff C\,t\,B$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) Es Ax1, ya que $A\cong B$ implica $A\prec B$.
+
+b) Sea $A\in[x]$. Por D2 hay $C'\in[x-1]$ con $C'\ntt A$. Por D1 hay $B$ con $C'\,t\,B$, y por D0,
+$B\in[x]$. Entonces $C'\in t_*(B)\setminus t_*(A)$, así que $t_*(A)\ne t_*(B)$: $A\not\cong B$.
+
+c) La inclusión de conjuntos es reflexiva y transitiva; la igualdad es la inclusión en ambos
+sentidos.
+
+e) $C\,t\,A\iff C\in t_*(A)=t_*(B)\iff C\,t\,B$.
+
+d) Si $C\,t\,A$, por e) $C\,t\,B$, y por a) aplicada a $D\cong C$, $D\,t\,B$. El recíproco es
+simétrico.
+\end{proof}
+\Lean{Dimz/Seccion2.lean}{prop9a, prop9b, prop10\_cong\_equivalencia, prop11\_semicong\_orden, prop12\_cong\_compatible\_t, cong\_compatible\_t\_derecha}
+
+\begin{obs}
+La parte d) es la que permite definir $t$ entre \emph{clases} de congruencia, y es donde se usa
+Ax1. En el duplicado del $0$ (Contraejemplo~\ref{contra:duplicado}) falla: $a_0'\cong0$,
+$e_1\cong e_1$, $0\,t\,e_1$ y $a_0'\ntt e_1$.
+\end{obs}
+
+\begin{historia}
+En el paper original estas son las Defs.~8--9, el Ax1 y las Props.~9--12. La forma ``$t_*(A)\subset
+t_*(B)\Rightarrow t^*(B)\subset t^*(A)$'' corrige el enunciado de la Prop.~69 original, que en su
+redacción literal no es equivalente a Ax1 (hay un contraejemplo de tres colores,
+\lean{ax1\_no\_implica\_ax1cTexto}, en \lean{Dimz/Ax1c.lean}).
+\end{historia}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Pruebe que en $\Q_+$ también $\prec$ es la igualdad, sin usar la simetría.\end{ejer}
+\begin{ejer} Construya, a partir de $\Z\times\{0,1\}$, una estructura de conglomerado con dos
+objetos congruentes distintos en cada nivel. ¿Cumple Ax1?\end{ejer}
+\begin{ejer} En el duplicado del $0$, ¿es $a_0'\prec0$? ¿Es $0\prec a_0'$? ¿Qué parte de la
+Proposición~\ref{prop:cong} falla y cuál sigue valiendo?\end{ejer}
+
+% =====================================================================
+\chapter{La relación $u$ y el orden entre clases}\label{cap:u}
+% =====================================================================
+
+La relación $t$ solo conecta niveles adyacentes. Para hablar de ``$A$ está contenido en $B$''
+cuando $B$ está varios niveles arriba, encadenamos pasos de $t$. Así nace la relación $u$, que
+hará el papel de la inclusión de subespacios.
+
+\section{Definición y ejemplos}
+
+\begin{defi}[Relación $u$]\label{def:u}
+Sean $A\in[x]$ y $B\in[y]$. Decimos que $A\,u\,B$ (``$A$ está debajo de $B$'') si $x\le y$ y
+existe una familia $(D_i)_{x\le i\le y}$ con
+\[D_i\in[i],\qquad D_x\cong A,\qquad D_y\cong B,\qquad D_i\,t\,D_{i+1}\ \ (x\le i<y).\]
+Es decir: hay una cadena de pasos de $t$ que empieza en un congruente de $A$ y termina en un
+congruente de $B$.
+\end{defi}
+\Lean{Dimz/Seccion3.lean}{U}
+
+\begin{intuicion}
+Para un punto $P$ y un plano $\pi$ de $\R^3$: $P\in\pi$ si y solo si hay una recta $\ell$ con
+$P\in\ell\subset\pi$, es decir, una cadena $P\,t\,\ell\,t\,\pi$. La relación $u$ es la inclusión
+leída a través de cadenas de cubrimientos. Se usan congruentes en los extremos porque, como vimos,
+$t$ no distingue entre objetos congruentes.
+\end{intuicion}
+
+\begin{ejem}[$u$ en los modelos]\label{ej:u-modelos}
+\begin{itemize}
+\item En $\Q_+$: $q\,u\,q'$ si y solo si $q'/q\in\N$, es decir, si los exponentes de $q$ son
+menores o iguales que los de $q'$ coordenada a coordenada. En efecto, $q'/q=p_1\cdots p_k$ se
+recorre multiplicando un primo por paso. Por ejemplo $\tfrac{3}{7^2}\,u\,\tfrac{3\cdot5}{7}$, ya
+que el cociente es $35$.
+\item En $\Z^2$: $(a,b)\,u\,(c,d)$ si y solo si $a\le c$ y $b\le d$.
+\item En $\Z\times\{0,1\}$: $(n,c)\,u\,(m,c')$ si y solo si $n\le m$ y $c=c'$.
+\item En $\Q^\times$: $q\,u\,q'$ si y solo si $q'/q\in\Z$ (se admite el signo).
+\item En $\Lin\K$: $W\,u\,W'$ si y solo si $W\subset W'$. Si $W\subset W'$, el cociente $W'/W$ tiene
+dimensión finita $\delta(W')-\delta(W)$; una bandera de subespacios de $W'/W$ da la cadena.
+\end{itemize}
+\end{ejem}
+
+\section{$u$ es un preorden}
+
+\begin{prop}\label{prop:u}
+Sean $A\in[x]$, $B\in[y]$, $C\in[z]$.
+\begin{itemize}
+\item[a)] Si $A\,t\,B$, entonces $A\,u\,B$.
+\item[b)] Si $A\cong B$, entonces $A\,u\,B$. Además, $(x=y\ \wedge\ A\,u\,B)\iff A\cong B$, y
+$(A\,u\,B\ \wedge\ B\,u\,A)\iff A\cong B$.
+\item[c)] $u$ es compatible con $\cong$: si $A\,u\,D$ y $A\cong B$, entonces $B\,u\,D$; si
+$C\,u\,A$ y $A\cong B$, entonces $C\,u\,B$.
+\item[d)] $u$ es reflexiva y transitiva.
+\item[e)] Para todo $y\ge x$ hay $B\in[y]$ con $A\,u\,B$, y para todo $z\le x$ hay $C\in[z]$ con
+$C\,u\,A$.
+\item[f)] (Con Ax1.) Si $y=x+1$, entonces $A\,u\,B\iff A\,t\,B$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) La familia $D_x=A$, $D_{x+1}=B$.
+
+b) Si $A\cong B$ (luego $x=y$), la familia de un solo término $D_x=A$ sirve. Si $x=y$ y $A\,u\,B$,
+la familia tiene un solo término $D_x$ con $D_x\cong A$ y $D_x\cong B$, luego $A\cong B$. Si
+$A\,u\,B$ y $B\,u\,A$, entonces $x\le y\le x$ y aplicamos lo anterior.
+
+c) La misma familia sirve, porque $\cong$ es transitiva.
+
+d) Reflexiva por b). Transitiva: sea $C\,u\,A$ con cadena $E_z\,t\cdots t\,E_x$, $E_z\cong C$,
+$E_x\cong A$, y $A\,u\,B$ con cadena $D_x\,t\cdots t\,D_y$, $D_x\cong A$, $D_y\cong B$. Si $z=x$,
+entonces $C\cong A$ y por c) $C\,u\,B$. Si $z<x$, como $E_x\cong A\cong D_x$ se tiene
+$t_*(E_x)=t_*(D_x)$; luego $E_{x-1}\,t\,D_x$ y la familia
+\[E_z\,t\,E_{z+1}\,t\cdots t\,E_{x-1}\,t\,D_x\,t\cdots t\,D_y\]
+prueba $C\,u\,B$. (Note que no se usa Ax1: se pega por abajo, donde la congruencia sí controla
+$t$.)
+
+e) Es la Proposición~\ref{prop:niveles} c).
+
+f) Si $A\,t\,B$, por a). Si $A\,u\,B$ con cadena $D_x\,t\,D_{x+1}$, $D_x\cong A$, $D_{x+1}\cong B$:
+por Ax1 (Proposición~\ref{prop:cong} a), $A\,t\,D_{x+1}$; y como $t_*(D_{x+1})=t_*(B)$, $A\,t\,B$.
+\end{proof}
+\Lean{Dimz/Seccion3.lean}{prop13a, prop13b, prop13c, prop13d, prop14a, prop14b, prop15a, prop15b, prop15c, prop16a, prop16b, prop13\_nota}
+
+\begin{contra}[Sin Ax1, $u$ no coincide con $t$ en niveles adyacentes]
+En el duplicado del $0$, $a_0'\,u\,e_1$ (la cadena $0\,t\,e_1$ empieza en $0\cong a_0'$), pero
+$a_0'\ntt e_1$.
+\end{contra}
+
+\section{Órbitas}
+
+\begin{defi}[Órbitas]\label{def:orbitas}
+Para $A\in\C$ e $y,z\in\Z$:
+\[u^*(A)_y=\{B\in[y]:A\,u\,B\},\qquad u_*(A)_z=\{C\in[z]:C\,u\,A\}.\]
+Para varios objetos se toma la intersección:
+$u^*(A_0,\dots,A_n)_y=\bigcap_i u^*(A_i)_y$ y $u_*(A_0,\dots,A_n)_z=\bigcap_i u_*(A_i)_z$.
+Las \defin{órbitas} $u^*(\cdot)$ y $u_*(\cdot)$ son las uniones sobre todos los niveles: $u^*(A,B)$
+es el conjunto de las \emph{cotas superiores comunes} de $A$ y $B$, y $u_*(A,B)$ el de las
+\emph{cotas inferiores comunes}.
+\end{defi}
+\Lean{Dimz/Seccion3.lean}{uSup, uInf, uSup2, uInf2, orbSup, orbInf, orbSup2, orbInf2}
+
+\begin{prop}\label{prop:orbitas}
+\begin{itemize}
+\item[a)] Si $u^*(X,Y)_k\ne\emptyset$, entonces $\max\{\delta X,\delta Y\}\le k$; si
+$u_*(X,Y)_k\ne\emptyset$, entonces $k\le\min\{\delta X,\delta Y\}$.
+\item[b)] $u^*(A)_{\delta A}=u_*(A)_{\delta A}=\{B\in[\delta A]: B\cong A\}$.
+\item[c)] Si $A\cong A'$, entonces $u^*(A)_k=u^*(A')_k$ y $u_*(A)_k=u_*(A')_k$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) $A\,u\,B$ implica $\delta A\le\delta B$. b) Proposición~\ref{prop:u} b). c)
+Proposición~\ref{prop:u} c).
+\end{proof}
+\Lean{Dimz/Seccion3.lean}{obs3\_10, obs3\_12, obs3\_14}
+
+\begin{contra}[$u^*(A)_{\delta A}$ no es $\{A\}$]
+En $\Q^\times$, $u^*(2)_1=\{2,-2\}$. La igualdad $u^*(A)_x=\{A\}$, que aparece en la Obs.~3.14 del
+paper original, solo vale cuando la congruencia es la igualdad.
+\end{contra}
+
+\begin{ejem}[Cotas comunes en $\Q_+$]
+En $\Q_+$, $u^*(12,\tfrac{5}{2})$ es el conjunto de los $q$ cuyos exponentes dominan a los de
+$12=2^2\cdot3$ y a los de $\tfrac52=2^{-1}\cdot5$: los múltiplos enteros de
+$2^2\cdot3\cdot5=60$. La de menor nivel es $60$, de nivel $4$. Y $u_*(12,\tfrac52)$ son los $q$ con
+$12/q,\ \tfrac{5}{2}/q\in\N$: los $q$ que dividen a $2^{-1}=\tfrac12$ en este sentido; el de
+mayor nivel es $\tfrac12$, de nivel $-1$.
+\end{ejem}
+
+\section{El cociente por la congruencia}\label{sec:cociente}
+
+Como $u$ es un preorden con núcleo $\cong$ (Proposición~\ref{prop:u} b, d), el
+Lema~\ref{lema:paso-cociente} y la Proposición~\ref{prop:cociente-preorden} dan un orden parcial
+en el conjunto de clases.
+
+\begin{teo}[El cociente es un orden graduado]\label{teo:cociente}
+Sea $(\C,\delta,t)$ una estructura de conglomerado y $\overline{\C}=\C/{\cong}$, con clase
+$\overline{A}$. Entonces:
+\begin{itemize}
+\item[a)] $\overline{A}\le\overline{B}\iff A\,u\,B$ define un orden parcial en $\overline{\C}$
+(no depende de los representantes).
+\item[b)] $\bar\delta(\overline{A})=\delta(A)$ está bien definido y es estrictamente creciente:
+$\overline{A}<\overline{B}\Rightarrow\bar\delta\overline{A}<\bar\delta\overline{B}$.
+\item[c)] Si $\overline{A}\le\overline{B}$ y $\delta A\le k\le\delta B$, hay $\overline{D}$ con
+$\overline{A}\le\overline{D}\le\overline{B}$ y $\bar\delta\overline{D}=k$.
+\item[d)] Cada nivel de $\overline{\C}$ tiene al menos dos elementos; ninguno es máximo ni mínimo.
+\item[e)] (Con Ax1.) $\overline{B}$ cubre a $\overline{A}$ en el orden si y solo si $A\,t\,B$, y
+esto no depende de los representantes.
+\end{itemize}
+\end{teo}
+\begin{proof}
+a) La Proposición~\ref{prop:u} c) da la independencia de representantes, y b), d) de esa
+proposición dan que es un orden parcial.
+b) $\delta$ es constante en cada clase. Si $A\,u\,B$ y $\delta A=\delta B$, entonces $A\cong B$
+(Proposición~\ref{prop:u} b), es decir $\overline{A}=\overline{B}$; luego
+$\overline{A}<\overline{B}$ implica $\delta A<\delta B$.
+d) Proposición~\ref{prop:cong} b) y Proposición~\ref{prop:u} e).
+c) Los términos $D_k$ de la cadena que define $A\,u\,B$.
+e) Si $\overline{B}$ cubre a $\overline{A}$, por c) $\delta B=\delta A+1$, y por
+Proposición~\ref{prop:u} f), $A\,t\,B$. Recíprocamente, si $A\,t\,B$ y
+$\overline{A}\le\overline{X}\le\overline{B}$, el nivel de $X$ es $\delta A$ o $\delta B$ y por b)
+$\overline{X}$ es una de las dos clases. La independencia de representantes es la
+Proposición~\ref{prop:cong} d).
+\end{proof}
+\Lean{Dimz/Cociente.lean}{Clase, mk\_eq, δC, U\_congr, partialOrder}
+
+\begin{eleccion}
+Pasar al cociente no requiere AC: $\overline{\C}$ es un conjunto de clases (separación y
+partes), y las funciones definidas sobre representantes que no dependen de ellos pasan al
+cociente sin elegir nada (Lema~\ref{lema:paso-cociente}). Lo que sí requeriría AC es
+\emph{volver} del cociente a $\C$ eligiendo un representante en cada clase; por eso en adelante
+las operaciones se definen entre clases.
+\end{eleccion}
+
+\paragraph{Convención.} En adelante escribimos $A\le B$ en lugar de $A\,u\,B$ y trabajamos, cuando
+convenga, en el cociente: identificamos objetos congruentes. Todos los enunciados de los capítulos
+siguientes son invariantes por congruencia (los niveles, $u$, $m$, $M$, las órbitas), de modo que
+la identificación es inocua. En los modelos donde $\cong$ es la igualdad ($\Q_+$, $\Lin\K$, los
+modelos de exponentes) no hay nada que identificar.
+
+\section{Del orden a la estructura: una receta para construir modelos}
+
+El Teorema~\ref{teo:cociente} tiene un recíproco útil: casi cualquier orden graduado ``sin
+bordes'' es una estructura de conglomerado que cumple Ax1. Esto es lo que usaremos para construir
+todos los modelos y contraejemplos.
+
+\begin{teo}[Receta]\label{teo:receta}
+Sea $(P,\le)$ un conjunto parcialmente ordenado no vacío con una función $r:P\to\Z$ tal que:
+\begin{itemize}
+\item[(mono)] $a<b\Rightarrow r(a)<r(b)$;
+\item[(inter)] si $a<b$, hay $c$ con $a\le c\le b$ y $r(c)=r(a)+1$;
+\item[(arriba/abajo)] todo $a$ tiene un $b\ge a$ con $r(b)=r(a)+1$ y un $c\le a$ con
+$r(c)=r(a)-1$;
+\item[(no arriba/no abajo)] todo $a$ tiene un $b$ con $r(b)=r(a)+1$ y $a\nle b$, y un $c$ con
+$r(c)=r(a)-1$ y $c\nle a$;
+\item[(sep)] si $r(a)=r(a')$ y todo $c\le a$ con $r(c)=r(a)-1$ cumple $c\le a'$, entonces
+$a\le a'$.
+\end{itemize}
+Sea $\delta=r$ y $a\,t\,b\iff a\le b\ \wedge\ r(b)=r(a)+1$. Entonces $(P,\delta,t)$ es una
+estructura de conglomerado que cumple Ax1, la congruencia es la igualdad, y $a\,u\,b\iff a\le b$.
+\end{teo}
+\begin{proof}
+D0 por definición; D1 por (arriba/abajo); D2 por (no arriba/no abajo). Si $a\prec a'$, todo
+$c$ de $t_*(a)$ cumple $c\le a'$, y por (sep) $a\le a'$; como tienen el mismo rango, (mono) da
+$a=a'$. Así $\prec$ y $\cong$ son la igualdad y Ax1 es trivial. Finalmente, $a\,u\,b$ implica
+$a\le b$ por transitividad de $\le$ a lo largo de la cadena; y si $a\le b$, aplicando (inter)
+$r(b)-r(a)$ veces se construye la cadena (inducción en $r(b)-r(a)$, usando (mono) para ver que
+si $r(a)=r(b)$ entonces $a=b$).
+\end{proof}
+\Lean{Dimz/Indep/OrdenGrad.lean}{class OrdenGrad, toEstructura, semicong\_eq, cong\_iff, ax1, u\_iff}
+
+\begin{ejem}
+$\Zfin$ con el orden coordenada a coordenada y $r=\deg$ cumple la receta: (sep) se prueba como
+en el Ejemplo~\ref{ej:cong-Qmas}. También la cumplen el retículo de subespacios conmensurables y
+$\Z^2$.
+\end{ejem}
+
+\begin{contra}[Sin (sep): el duplicado del $0$]
+Ordene $\Zfin\cup\{a_0'\}$ poniendo, además del orden de $\Zfin$, $c\le a_0'$ para todo $c\le-e_i$
+(algún $i$) y $a_0'\le d$ para todo $d\ge e_0$. Con $r(a_0')=0$ se cumplen todas las condiciones
+de la receta salvo (sep): $a_0'$ y $0$ tienen los mismos elementos debajo en el nivel $-1$, pero
+$a_0'\nle0$. La estructura que resulta es el Contraejemplo~\ref{contra:duplicado}, donde falla
+Ax1 y $a_0'\cong0$ con $a_0'\ne0$.
+\end{contra}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En $\Q_+$, describa $u^*(\tfrac{2}{3},\tfrac{9}{4})_k$ para cada $k$. ¿Cuál es el
+menor $k$ con $u^*\ne\emptyset$?\end{ejer}
+\begin{ejer} Pruebe que en $\Z\times\{0,1\}$ dos objetos de distinto color no tienen cotas
+superiores comunes.\end{ejer}
+\begin{ejer} Verifique la condición (sep) en $\Z^2$ con el orden producto y $r(a,b)=a+b$.\end{ejer}
+
+% =====================================================================
+\chapter{Los enteros $m$ y $M$ y el axioma de incidencia}\label{cap:incidencia}
+% =====================================================================
+
+En $\R^n$, dos subespacios afines $U,W$ que se cortan tienen una intersección $U\cap W$ y un
+generado $U\vee W$, y vale la fórmula de Grassmann. En la teoría abstracta no hay intersección ni
+suma; hay cotas comunes. Este capítulo define los niveles de la ``mejor'' cota inferior y de la
+``mejor'' cota superior de dos objetos, y fija el axioma que garantiza que la mejor cota superior
+exista.
+
+\section{Definiciones}
+
+\begin{defi}
+Para $X\subset\C$ sea $\delta(X)=\{\delta(A):A\in X\}\subset\Z$.
+\end{defi}
+
+\begin{prop}\label{prop:cotas-niveles}
+Si $A_i\in[x_i]$ para $0\le i\le n$, entonces $\delta(u_*(A_0,\dots,A_n))$ está acotado
+superiormente por $\min_ix_i$ y $\delta(u^*(A_0,\dots,A_n))$ está acotado inferiormente por
+$\max_ix_i$. En consecuencia, si el primero es no vacío tiene máximo, y si el segundo es no vacío
+tiene mínimo.
+\end{prop}
+\begin{proof}
+La cota es la Proposición~\ref{prop:orbitas} a). La existencia del máximo y del mínimo es el
+Lema~\ref{lema:buen-orden} (principio del buen orden en $\Z$; no se usa AC).
+\end{proof}
+\Lean{Dimz/OrdenAlt.lean}{bddAbove\_orbInf2O, mVal\_isGreatestO, MValO\_isLeast}
+
+\begin{defi}[$m$ y $M$, opción 1]\label{def:mM}
+Sean $A,B\in\C$.
+\begin{itemize}
+\item[a)] Si $u_*(A,B)\ne\emptyset$, $m(A,B)=\max\delta(u_*(A,B))$: el mayor nivel de una cota
+inferior común. Si $u_*(A,B)=\emptyset$ decimos que \defin{$m(A,B)$ no existe}.
+\item[b)] Si $u^*(A,B)\ne\emptyset$, $M(A,B)=\min\delta(u^*(A,B))$: el menor nivel de una cota
+superior común.
+\end{itemize}
+\end{defi}
+\Lean{Dimz/Seccion4.lean, Dimz/OrdenAlt.lean}{mVal, mExiste, MValO}
+
+\begin{intuicion}
+En $\R^3$, con niveles iguales a la dimensión afín y el vacío en el nivel $-1$: para dos rectas que
+se cortan en un punto, $m=0$ y $M=2$ (el plano que generan); para dos rectas que se cruzan,
+$m=-1$ (el vacío es la única cota inferior) y $M=3$; para dos rectas paralelas distintas, $m=-1$ y
+$M=2$. Este último caso es el que rompe la fórmula de Grassmann y el que motiva el capítulo de
+paralelismo. Si se quita el vacío (como en el modelo afín del Apéndice~\ref{ap:modelos}), las
+paralelas pasan a ser pares \emph{sin} $m$.
+\end{intuicion}
+
+\begin{ejem}[$m$ y $M$ en $\Q_+$]\label{ej:mM-Qmas}
+En $\Q_+$ (exponentes en $\Zfin$), las cotas inferiores comunes de $a$ y $b$ son las que están
+debajo del mínimo coordenada a coordenada $a\wedge b$, y las superiores, encima del máximo
+$a\vee b$. Luego $m(a,b)=\deg(a\wedge b)$ y $M(a,b)=\deg(a\vee b)$, y siempre existen. Con
+$a=12=2^2\cdot3$ y $b=\tfrac52=2^{-1}\cdot5$:
+\[a\wedge b=2^{-1}=\tfrac12,\quad a\vee b=2^2\cdot3\cdot5=60,\quad m=-1,\quad M=4.\]
+Note que $m+M=3=\delta(12)+\delta(\tfrac52)$: es la fórmula de grados de la
+sección~\ref{sec:Zfin}.
+\end{ejem}
+
+\begin{ejem}[$m$ y $M$ en $\Lin\K$]
+En $\Lin\K$, $m(U,W)=\delta(U\cap W)$ y $M(U,W)=\delta(U+W)$: la mayor cota inferior común es la
+intersección y la menor cota superior es la suma. La fórmula de Grassmann relativa
+(sección~\ref{sec:vect}) da $m+M=\delta U+\delta W$.
+\end{ejem}
+
+\begin{ejem}[Un par sin $m$]\label{ej:sin-m-LibreP}
+En el modelo $\mathrm{LibreP}$ (Apéndice~\ref{ap:modelos}): los racionales positivos de la forma
+$2s$, $3s$ o $6s$ con $s$ sin factores $2$ ni $3$, con el orden y el nivel de $\Q_+$. Los objetos
+$2$ y $3$ no tienen cotas inferiores comunes (una cota común tendría exponentes de $2$ y de $3$
+menores o iguales que $0$, y por lo tanto sería de la forma $s$, que no está en el modelo). Así
+$m(2,3)$ no existe, y $M(2,3)=\delta(6)=2$.
+\end{ejem}
+
+\begin{prop}\label{prop:mM-basico}
+Sean $A\in[x]$, $B\in[y]$.
+\begin{itemize}
+\item[a)] $m(A,B)$ existe $\iff u_*(A,B)\ne\emptyset$; $M(A,B)$ está definido $\iff
+u^*(A,B)\ne\emptyset$.
+\item[b)] $\max\{x,y\}\le M(A,B)$, y $m(A,B)\le\min\{x,y\}$ si existe.
+\item[c)] Si $A\cong B$, $m(A,B)=x=M(A,B)$. Si $A\le B$, $m(A,B)=x$ y $M(A,B)=y$.
+\item[d)] Si $x=y$ y $A\not\cong B$, entonces $M(A,B)>x$, y $m(A,B)<x$ si existe.
+\item[e)] $m(A,B)=m(B,A)$ y $M(A,B)=M(B,A)$.
+\item[f)] Si $A\le B$: si $m(A,C)$ existe, también $m(B,C)$, y $m(A,C)\le m(B,C)$; y
+$M(A,C)\le M(B,C)$ cuando ambos están definidos.
+\item[g)] Si $A\cong B$, todo lo anterior vale igual para $A$ y para $B$:
+$m(A,C)=m(B,C)$ y $M(A,C)=M(B,C)$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) y e) son la definición. b) Proposición~\ref{prop:cotas-niveles}. c) Si $A\le B$, $A$ es cota
+inferior común de nivel $x$ y $B$ es cota superior común de nivel $y$; se aplica b). d) Si $M=x$,
+hay $E\in[x]$ con $A\le E$ y $B\le E$, y por la Proposición~\ref{prop:u} b), $A\cong E\cong B$.
+Igual para $m$. f) Toda cota inferior común de $A$ y $C$ lo es de $B$ y $C$ (transitividad), y
+toda cota superior común de $B$ y $C$ lo es de $A$ y $C$. g) Las órbitas no cambian
+(Proposición~\ref{prop:orbitas} c).
+\end{proof}
+\Lean{Dimz/OrdenAlt.lean}{obs4\_4O, obs4\_6O, obs4\_7O, obs4\_8O, obs4\_9O, obs4\_10O, prop24aO, prop24bO, prop25O}
+
+\section{El axioma de incidencia}
+
+\begin{axioma}[Ax2 (incidencia)]
+Para todos $A,B\in\C$ existe $E\in\C$ con $\max\{\delta A,\delta B\}\le\delta E$ tal que
+\[u^*(A,B)_z=u^*(E)_z\qquad\text{para todo } z\ge\max\{\delta A,\delta B\}.\]
+\end{axioma}
+\Lean{Consolidado/Sistema.lean}{Ax2bLibre, ax2bLibre\_iff}
+
+\noindent En palabras: las cotas superiores comunes de $A$ y $B$ son exactamente los objetos que
+están encima de un cierto $E$. En el lenguaje del cociente (Teorema~\ref{teo:cociente}):
+\[\textbf{Ax2}\iff\text{todo par de clases tiene supremo en } \overline{\C}.\]
+En efecto, si $E$ es como en Ax2, $E$ es cota superior común (pues $E\in u^*(E)_{\delta E}$) y
+está debajo de todas las demás; recíprocamente, el supremo cumple la igualdad de órbitas.
+
+\begin{intuicion}
+Dos subespacios de $\R^n$ generan un subespacio, el menor que los contiene: dos puntos distintos
+generan una recta, un punto y una recta que no lo contiene generan un plano. Ax2 pide exactamente
+esto, en todos los niveles.
+\end{intuicion}
+
+\begin{teo}[Consecuencias de Ax2]\label{teo:Ax2-derivados}
+Supongamos Ax2. Para todos $A,B\in\C$:
+\begin{itemize}
+\item[0)] $u^*(A,B)\ne\emptyset$; por lo tanto $M(A,B)$ siempre está definido.
+\item[b)] Si $E$ es como en Ax2, entonces $\delta(E)=M(A,B)$, $A\le E$ y $B\le E$.
+\item[a)] Si $m(A,B)$ existe, hay $D\in[m(A,B)]$ tal que $u_*(A,B)_z=u_*(D)_z$ para todo
+$z\le\min\{\delta A,\delta B\}$. Es decir: si hay una cota inferior común, hay un ínfimo.
+\end{itemize}
+\end{teo}
+\begin{proof}
+0) y b). Sea $E$ el de Ax2 y $z=\delta E$. Como $E\in u^*(E)_z=u^*(A,B)_z$, se tiene $A\le E$,
+$B\le E$ y $u^*(A,B)\ne\emptyset$, luego $M(A,B)\le\delta E$. Si $F\in u^*(A,B)_w$, entonces
+$w\ge\max$ y $F\in u^*(E)_w$, es decir $E\le F$ y $\delta E\le w$. Así $\delta E=M(A,B)$.
+
+a) Sea $D\in u_*(A,B)$ de nivel $m=m(A,B)$. Dado $X\in u_*(A,B)$, aplicamos b) al par $(X,D)$:
+hay $E'$, cota superior común de $X$ y $D$, que está debajo de toda cota superior común de ambos.
+Como $A$ y $B$ son cotas superiores comunes de $X$ y $D$, $E'\le A$ y $E'\le B$; así
+$E'\in u_*(A,B)$ y $\delta E'\le m=\delta D$. Como $D\le E'$, la Proposición~\ref{prop:u} b) da
+$E'\cong D$, y por lo tanto $X\le D$. Esto prueba $u_*(A,B)_z\subset u_*(D)_z$; la otra inclusión
+es la transitividad, porque $D\le A$ y $D\le B$.
+\end{proof}
+\Lean{Consolidado/Sistema.lean, Dimz/Indep/Abstracto.lean}{axiomas\_derivados, ax2b\_cota, ax2b\_ax2a, ax2O\_iff\_ax2b}
+
+\begin{obs}
+La parte a) dice que el ínfimo existe \emph{si hay alguna cota inferior común}: no se pide que
+todo par tenga ínfimo. Esta asimetría es deliberada; es la que deja lugar a las paralelas.
+\end{obs}
+
+\begin{coro}\label{coro:fundamental}
+Bajo Ax2, para todos $A,B$:
+\begin{itemize}
+\item[a)] hay $E\in[M(A,B)]$ con $A,B\le E$ y $E\le F$ para toda cota superior común $F$; todo
+$E'\in[M(A,B)]$ con $A,B\le E'$ es congruente con $E$;
+\item[b)] si $m(A,B)$ existe, hay $D\in[m(A,B)]$ con $D\le A,B$ y $X\le D$ para toda cota inferior
+común $X$; todo $D'\in[m(A,B)]$ con $D'\le A,B$ es congruente con $D$;
+\item[c)] $M(A,B)=\min\{w\ge\max\{\delta A,\delta B\}:u^*(A,B)_w\ne\emptyset\}$ y, si existe,
+$m(A,B)=\max\{w\le\min\{\delta A,\delta B\}:u_*(A,B)_w\ne\emptyset\}$.
+\end{itemize}
+\end{coro}
+\begin{proof}
+a) y b) por el Teorema~\ref{teo:Ax2-derivados}: si $E'$ es otra cota de ese nivel, $E\le E'$ con
+igual nivel, luego $E\cong E'$. c) Reformulación de la definición con la
+Proposición~\ref{prop:mM-basico} b).
+\end{proof}
+\Lean{Dimz/OrdenAlt.lean}{prop21aO, prop21bO, prop22aO, prop22bO, prop22cO, prop23O, prop26aO, prop26bO, prop27aO, prop27bO, prop28aO, prop28bO}
+
+\section{Contraejemplos}
+
+\begin{contra}[Dos cadenas: falla Ax2 sin remedio]\label{contra:ZBool-Ax2}
+En $\Z\times\{0,1\}$ los objetos $(0,0)$ y $(0,1)$ no tienen ninguna cota superior común
+(Ejercicio del capítulo~\ref{cap:u}): ni siquiera se cumple la parte 0) del
+Teorema~\ref{teo:Ax2-derivados}.
+\end{contra}
+
+\begin{contra}[La corbata: hay cotas superiores pero no hay mínima]\label{contra:corbata-Ax2}
+Sea $\mathrm{Corb}=\{0,a,b,c,d,1\}$ la corbata del Contraejemplo~\ref{contra:corbata}, con
+rango $0,1,1,2,2,3$, y sea $P=\mathrm{Corb}\times\Zfin$ con el orden producto y rango suma. $P$
+cumple la receta del Teorema~\ref{teo:receta} (el factor $\Zfin$ elimina los bordes de la corbata).
+Los objetos $(a,0)$ y $(b,0)$ tienen dos cotas superiores comunes minimales, $(c,0)$ y $(d,0)$,
+incomparables: no hay supremo y falla Ax2.
+Este modelo cumple todos los demás axiomas del sistema (Teorema~\ref{teo:independencia}).
+\end{contra}
+\Lean{Dimz/Indep/Tabla.lean}{tabla\_ax2b}
+
+\begin{historia}
+En el paper original el axioma de incidencia tenía tres cláusulas (Ax2.0, Ax2.a, Ax2.b) con
+inclusiones $\subset$, y $M$ se definía por una fórmula: $M=\delta A+\delta B-m$ si existe $m$, y
+$M=\max\{\delta A,\delta B\}+1$ si no existe. En la \emph{opción 1} se define $M$ por el orden
+(Definición~\ref{def:mM}), Ax2.0 y Ax2.a pasan a ser teoremas, y la primera fórmula se convierte
+en el axioma modular (capítulo~\ref{cap:modular}). La segunda fórmula es falsa en modelos del
+sistema: en LibreP, $10=2\cdot5$ y $21=3\cdot7$ no tienen $m$, ambos son de nivel $2$, y su menor
+cota superior común es $210$, de nivel $4\ne2+1$. Con las inclusiones originales, además, la
+prueba de la Prop.~21.b del original tenía un paso que no se seguía; con la igualdad el problema
+desaparece. El Ax2 original equivale al de la opción 1 más la coincidencia de las dos definiciones
+de $M$.
+\end{historia}
+\Lean{Dimz/Opcion1.lean, Dimz/Paralelismo.lean}{ax2O\_iff\_sinFormula, ax2\_iff\_sinFormula}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Calcule $m$ y $M$ en $\Q_+$ para $(\tfrac{7}{4},\,6)$ y verifique $m+M=\delta A+\delta B$.
+\end{ejer}
+\begin{ejer} En $\Z^2$, calcule $m$ y $M$ de $(3,0)$ y $(0,3)$. ¿Se cumple Ax2?\end{ejer}
+\begin{ejer} Pruebe que si $A\le B$ entonces $B$ es el supremo de $\{A,B\}$, sin usar Ax2.\end{ejer}
+\begin{ejer} En LibreP, pruebe que $2\cdot5$ y $3\cdot7$ no tienen cota inferior común y que $210$
+es su menor cota superior común.\end{ejer}
+
+% =====================================================================
+\chapter{Las operaciones $\Up$ y $\Dn$}\label{cap:flechas}
+% =====================================================================
+
+El Corolario~\ref{coro:fundamental} dice que, bajo Ax2, dos objetos tienen una menor cota
+superior común, única salvo congruencia, y una mayor cota inferior común cuando tienen alguna.
+Les damos nombre.
+
+\begin{defi}[Flechas]\label{def:flechas}
+Supongamos Ax2 y sean $A,B\in\C$.
+\begin{itemize}
+\item[a)] $A\Up B$ es la clase de congruencia de cualquier $E\in[M(A,B)]$ con $A\le E$ y $B\le E$
+(Corolario~\ref{coro:fundamental} a). Está definida para todo par.
+\item[b)] Si $m(A,B)$ existe, $A\Dn B$ es la clase de cualquier $D\in[m(A,B)]$ con $D\le A$ y
+$D\le B$.
+\end{itemize}
+Así $\delta(A\Up B)=M(A,B)$ y $\delta(A\Dn B)=m(A,B)$. En el cociente $\overline{\C}$
+(Teorema~\ref{teo:cociente}), $A\Up B=A\vee B$ es el supremo, y $A\Dn B=A\wedge B$ es el ínfimo
+cuando existe alguna cota inferior común.
+\end{defi}
+\Lean{Dimz/OrdenAlt.lean, Hilbert/Puente.lean}{flechaArribaO, arriba\_specO, flechaAbajoO, arribaO\_le, le\_abajoO, isGLB\_abajo}
+
+\begin{eleccion}
+Si se quisiera que $A\Up B$ fuera un \emph{objeto} de $\C$ (y no una clase), habría que elegir
+un representante de cada clase $\{E\in[M(A,B)]:A,B\le E\}$, simultáneamente para todos los pares:
+eso es una función de elección sobre una familia en general infinita de conjuntos no vacíos, es
+decir, AC. Al definir $A\Up B$ como clase no se elige nada. En los modelos donde $\cong$ es la
+igualdad, la clase tiene un solo elemento y la distinción desaparece. Cuando en el texto se
+escribe ``sea $E=A\Up B$'', debe leerse ``sea $E$ un elemento de la clase $A\Up B$'': es una sola
+elección, que es lícita en ZF.
+\end{eleccion}
+
+\begin{ejem}[Flechas en los modelos]
+En $\Q_+$, $a\Up b=\mathrm{mcm}(a,b)$ y $a\Dn b=\mathrm{mcd}(a,b)$, con la extensión natural a
+exponentes negativos: coordenada a coordenada, máximo y mínimo de los exponentes. Por ejemplo,
+$12\Up\tfrac52=60$ y $12\Dn\tfrac52=\tfrac12$. En $\Lin\K$, $U\Up W=U+W$ y $U\Dn W=U\cap W$. En
+$\Q^\times$, $6\Up(-4)$ es la clase $\{12,-12\}$.
+\end{ejem}
+
+\begin{prop}[Propiedades de las flechas]\label{prop:flechas}
+Supongamos Ax2. Para $A,B,C,D\in\C$ (y suponiendo que existen los $\Dn$ que aparecen):
+\begin{itemize}
+\item[a)] $A\Up A=A$; $A\le A\Up B$ y $B\le A\Up B$; $A\le B\iff A\Up B=B$; $A\Up B=B\Up A$;
+$(A\Up B)\Up C=A\Up(B\Up C)$. Duales para $\Dn$.
+\item[b)] (Monotonía) Si $A\le B$ y $C\le D$, entonces $A\Up C\le B\Up D$, y $A\Dn C\le B\Dn D$.
+\item[c)] (Propiedad fundamental) $C=A\Up B$ si y solo si $A\le C$, $B\le C$ y $C\le X$ para
+toda cota superior común $X$. Dual para $\Dn$.
+\item[d)] Si $z\ge\max\{\delta A,\delta B\}$, $u^*(A\Up B)_z=u^*(A)_z\cap u^*(B)_z$; si
+$z\le\min\{\delta A,\delta B\}$, $u_*(A\Dn B)_z=u_*(A)_z\cap u_*(B)_z$.
+\item[e)] Si $A\le C$, entonces $M(A\Up B,C)=M(B,C)$.
+\end{itemize}
+Todas las igualdades son en el cociente, es decir, salvo congruencia.
+\end{prop}
+\begin{proof}
+En el cociente, $\Up$ es el supremo binario y $\Dn$ el ínfimo; a), b) y c) son propiedades
+generales de supremos e ínfimos en un orden parcial (asociatividad: ambos lados son el supremo de
+$\{A,B,C\}$). d) es la definición de Ax2 y el Teorema~\ref{teo:Ax2-derivados} a). e) Las cotas
+superiores comunes de $A\Up B$ y $C$ son las de $A$, $B$ y $C$, que, como $A\le C$, son las de $B$
+y $C$.
+\end{proof}
+\Lean{Dimz/OrdenAlt.lean, Dimz/Cociente.lean, Dimz/Ax45.lean}{prop29aO, prop29bO, prop29cO, prop29dO, prop29eO, prop30aO, prop30eO, prop31aO, prop33aO, prop35aO, prop36aO, prop38aO, prop39aO, prop39bO, arriba\_assoc\_cociente, MValO\_arriba\_de\_u}
+
+\begin{contra}[Las flechas no distribuyen]
+En $\Lin\K$, sean $S$ una cola, $X=S+\gen{e_0}$, $Y=S+\gen{e_1}$, $Z=S+\gen{e_0+e_1}$ (con $S$ que
+no contenga a $e_0,e_1$). Entonces $X\Up Y=Y\Up Z=X\Up Z=S+\gen{e_0,e_1}$ y
+$X\Dn Y=X\Dn Z=Y\Dn Z=S$. Luego
+\[X\Dn(Y\Up Z)=X\ne S=(X\Dn Y)\Up(X\Dn Z).\]
+Es el \emph{rombo} $M_3$ (Ejemplo~\ref{ej:subespacios}). En $\Q_+$, en cambio, $\Up$ y $\Dn$
+distribuyen (máximo y mínimo de enteros distribuyen).
+\end{contra}
+\Lean{Dimz/Lineal.lean, Dimz/Exponentes.lean}{rombo, respuesta\_negativa}
+
+\begin{historia}
+En el paper original las flechas son la Def.~15 y sus propiedades las Props.~29--39. La Prop.~40
+del original decía: a) si existe $m$, $\delta(A\Up B)=\delta A+\delta B-\delta(A\Dn B)$; b) si no
+existe, $\delta(A\Up B)=\max\{\delta A,\delta B\}+1$. En la opción 1, a) es el axioma modular
+(capítulo~\ref{cap:modular}) y b) es falsa (Historia del capítulo~\ref{cap:incidencia}); ambas
+quedan cubiertas por la fórmula unificada (Teorema~\ref{teo:formula-unificada}).
+\end{historia}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Calcule en $\Q_+$: $\tfrac{9}{10}\Up\tfrac{4}{3}$, $\tfrac{9}{10}\Dn\tfrac{4}{3}$ y
+verifique que la suma de sus niveles es $\delta(\tfrac9{10})+\delta(\tfrac43)$.\end{ejer}
+\begin{ejer} Pruebe la asociatividad de $\Up$ directamente a partir de la propiedad
+fundamental.\end{ejer}
+\begin{ejer} Dé un ejemplo en $\Q^\times$ de dos objetos $A\ne A'$ con $A\Up B=A'\Up B$ como
+clases para todo $B$.\end{ejer}
+
+% =====================================================================
+\chapter{El axioma de construcción}\label{cap:construccion}
+% =====================================================================
+
+Los axiomas anteriores no impiden que la estructura tenga ``fondo'' o ``techo'' relativos: por
+ejemplo, que debajo de un objeto haya muy pocas cosas. El axioma de construcción dice que siempre
+hay suficientes objetos, en cualquier nivel, para \emph{generar} un objeto dado a partir de otro
+que está debajo, y para \emph{cortarlo} con algo de cualquier nivel.
+
+\section{El axioma}
+
+\begin{axioma}[Ax3 (construcción)]
+Sean $x<y$, $A\in[x]$, $B\in[y]$ con $A\le B$.
+\begin{itemize}
+\item[a)] Para todo $z<y$ hay $C\in[z]$ con $B=A\Up C$.
+\item[b)] Para todo $w>x$ hay $D\in[w]$ tal que $m(B,D)$ existe y $A=B\Dn D$.
+\end{itemize}
+\end{axioma}
+\Lean{Dimz/OrdenAlt.lean}{Ax3O}
+
+En el cociente: (a) todo $B$ es el supremo de cualquier $A<B$ con algún objeto de cualquier nivel
+$z<\delta B$ prefijado; (b) todo $A$ es el ínfimo de cualquier $B>A$ con algún objeto de cualquier
+nivel $w>\delta A$ prefijado. La siguiente forma evita las flechas, y es la que se usa para
+verificar el axioma en modelos.
+
+\begin{prop}[Ax3 en forma de orden]\label{prop:Ax3-orden}
+Supongamos Ax2. Ax3 equivale a: para $A\in[x]$, $B\in[y]$, $x<y$, $A\le B$,
+\begin{itemize}
+\item[a)] para todo $z<y$ hay $C\in[z]$, $C\le B$, tal que todo $X$ con $A\le X$ y $C\le X$
+cumple $B\le X$;
+\item[b)] para todo $w>x$ hay $D\in[w]$, $A\le D$, tal que todo $X$ con $X\le B$ y $X\le D$
+cumple $X\le A$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) ``$B=A\Up C$'' significa que $A,C\le B$ y que $B$ está debajo de toda cota superior común de
+$A$ y $C$ (Proposición~\ref{prop:flechas} c); como $A\le B$ es dato, es exactamente la condición
+escrita. b) ``$A=B\Dn D$'' significa que $A\le B$, $A\le D$ (en particular existe $m(B,D)$) y que
+toda cota inferior común de $B$ y $D$ está debajo de $A$.
+\end{proof}
+\Lean{Dimz/Opcion1.lean, Dimz/Paralelismo.lean, Dimz/Indep/Abstracto.lean, Dimz/Indep/Caja.lean}{ax3O\_iff\_orden, Ax3Orden, ax3O\_iff\_ax3Orden, Ax3a, Ax3b, ax3Orden\_iff}
+
+\begin{intuicion}
+En $\R^3$, sea $A$ un punto de un plano $B$. Con $z=1$, (a) pide una recta $C\subset B$ con
+$A\vee C=B$: cualquier recta de $B$ que no pase por $A$. Con $w=1$, (b) pide una recta $D$ por
+$A$ con $B\cap D=A$: cualquier recta por $A$ que no esté en $B$. Pero Ax3 pide esto para
+\emph{todos} los niveles: con $w=3$, un objeto de dimensión $3$ que corte al plano $B$ exactamente
+en el punto $A$ (imposible en $\R^3$, posible en $\R^5$); con $z=-5$, un objeto de nivel $-5$
+que junto con $A$ genere $B$. Ax3 dice que la estructura no tiene techo (parte b) ni fondo
+(parte a). Ninguna geometría de dimensión finita lo cumple; el espacio $\K^{(\Z)}$ sí.
+\end{intuicion}
+
+\begin{ejem}[Ax3 en $\Q_+$, con números]\label{ej:Ax3-Qmas}
+Sean $A=\tfrac{3}{7^2}$ (nivel $-1$) y $B=\tfrac{3\cdot5}{7}$ (nivel $1$); $A\le B$ porque
+$B/A=35$.
+\begin{itemize}
+\item[a)] Con $z=-3$: busquemos $C$ de nivel $-3$ con $\mathrm{mcm}(A,C)=B$. Tomamos un primo que
+no aparece, $11$, y $C=B/11^4=\tfrac{3\cdot5}{7\cdot11^4}$, de nivel $1-4=-3$. Coordenada a
+coordenada, $\max(A,C)$ tiene exponente $1$ en $3$, $1$ en $5$, $-1$ en $7$ y $0$ en $11$: es $B$.
+\item[b)] Con $w=2$: $D=A\cdot13^3=\tfrac{3\cdot13^3}{7^2}$, de nivel $-1+3=2$; $\min(B,D)$ tiene
+exponente $1$ en $3$, $0$ en $5$, $-2$ en $7$ y $0$ en $13$: es $A$.
+\end{itemize}
+En general, en $\Zfin$: para (a), $c=b-k\,e_j$ con $j$ fuera de los soportes y $k=y-z$; para (b),
+$d=a+k\,e_j$ con $k=w-x$. Esta construcción usa que hay infinitos primos y que los exponentes
+pueden ser negativos.
+\end{ejem}
+\Lean{Dimz/ModeloLibre.lean}{consistencia}
+
+\begin{ejem}[Ax3 en $\Lin\K$]
+(a) Si $A\subset B$, $\delta B-\delta A=k$, $z<\delta B$: elegimos $w_1,\dots,w_k$ que completan
+una base de $B$ módulo $A$, y un subespacio $A'\subset A$ de nivel $z-k$ que contenga una cola
+(existe porque $A$ contiene colas $S_a$ y estas tienen subespacios conmensurables de todo nivel
+$\le a$). Entonces $C=A'+\gen{w_1,\dots,w_k}$ tiene nivel $z$ y $A+C=B$. (b) Si
+$S_a\subset A\subset B\subset S_b$ y $w>\delta A$: $D=A+\gen{e_j:b\le j<b+w-\delta A}$ tiene nivel
+$w$ y $B\cap D=A$, porque los $e_j$ con $j\ge b$ son independientes de $B$.
+\end{ejem}
+\Lean{Dimz/Lineal.lean}{sistema\_lineal}
+
+\section{Contraejemplos}
+
+\begin{contra}[$\Z\times\Z$ no cumple Ax3]\label{contra:ZZ-Ax3}
+En $\Z^2$ (orden producto, rango $a+b$), sean $A=(0,0)$, $B=(1,1)$ y $z=1$. Un $C$ de nivel $1$ es
+$(a,1-a)$, y $A\Up C=(\max(a,0),\max(1-a,0))$. Para que sea $(1,1)$ haría falta $a=1$ y $1-a=1$:
+imposible. Falla Ax3.a. Intuitivamente, $\Z^2$ es ``demasiado pequeño'': solo tiene dos
+direcciones.
+\end{contra}
+\Lean{Dimz/Seccion6.lean}{ZZ\_no\_ax3}
+
+\begin{contra}[Cajas: Ax3.a y Ax3.b son independientes]\label{contra:cajas}
+Sea $\mathrm{Caja}_{\ge0}$ el conjunto de los $v\in\Zfin$ con $v_i\ge0$ para todo $i\ge2$ (las
+coordenadas $0$ y $1$ son libres), con el orden coordenada a coordenada y $\delta=\deg$. Es un
+retículo (máximo y mínimo coordenada a coordenada se quedan en la caja) y cumple la receta.
+\begin{itemize}
+\item Falla Ax3.a con $A=0$, $B=e_0+e_1$, $z=0$: si $C\le B$, entonces $C_i\le0$ para $i\ge2$ y,
+por estar en la caja, $C_i=0$; para que $\max(C,0)=B$ hace falta $C_0=C_1=1$, y entonces
+$\delta C=2\ne0$. Se cumple Ax3.b (se puede subir por las coordenadas $i\ge2$).
+\item En la caja opuesta $\mathrm{Caja}_{\le0}$ ($v_i\le0$ para $i\ge2$) falla Ax3.b con $A=0$,
+$B=e_0+e_1$, $w=1$: si $D\ge0$, entonces $D_i=0$ para $i\ge2$, así que $D\in\{e_0,e_1\}$ y
+$B\Dn D=D\ne0$. Se cumple Ax3.a.
+\end{itemize}
+Ambas cajas cumplen todos los demás axiomas del sistema.
+\end{contra}
+\Lean{Dimz/Indep/Caja.lean, Dimz/Indep/Tabla.lean}{sMas\_falla\_ax3a, sMenos\_falla\_ax3b, sMas\_resto, sMenos\_resto, tabla\_ax3a, tabla\_ax3b}
+
+\section{Consecuencias}
+
+\begin{prop}\label{prop:Ax3-consecuencias}
+Supongamos Ax2 y Ax3. Sea $A\in[x]$.
+\begin{itemize}
+\item[a)] Para todo $y>x$ hay $B\in[y]$ con $A\nle B$; para todo $z<x$ hay $C\in[z]$ con
+$C\nle A$.
+\item[b)] Si $x<y$ y $A\le B\in[y]$, hay $C\in[x]$ con $B=A\Up C$ y $C\ne A$, y hay $D\in[y]$ con
+$A=B\Dn D$ y $D\ne B$.
+\item[c)] Para todo $y$ hay $B\in[y]$ tal que $m(A,B)$ existe.
+\item[d)] Si $x<y$ y $x<z$, hay $B\in[y]$ y $C\in[z]$ con $A=B\Dn C$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) Sea $F\in[x-1]$ con $F\le A$ (D1). Aplicamos Ax3.b al par $F<A$ con $w=y$: hay $D\in[y]$ con
+$A\Dn D=F$. Si fuera $A\le D$, tendríamos $A\Dn D=A\ne F$. Luego $A\nle D$. Para la segunda parte,
+sea $G\in[x+1]$ con $A\le G$, y aplicamos Ax3.a al par $A<G$ con $z$: hay $C\in[z]$ con
+$A\Up C=G$; si fuera $C\le A$, sería $A\Up C=A\ne G$.
+
+b) Ax3.a con $z=x$ da $C\in[x]$ con $A\Up C=B$; si $C=A$, $A\Up C=A\ne B$. Ax3.b con $w=y$ da
+$D\in[y]$ con $B\Dn D=A$; si $D=B$, $B\Dn D=B\ne A$.
+
+c) Por la Proposición~\ref{prop:u} e) hay $B\in[y]$ comparable con $A$; entonces $m(A,B)$ existe
+(Proposición~\ref{prop:mM-basico} c).
+
+d) Sea $B\in[y]$ con $A\le B$ (Proposición~\ref{prop:u} e). Ax3.b con $w=z$ da $C\in[z]$ con
+$B\Dn C=A$.
+\end{proof}
+\Lean{Dimz/OrdenAlt.lean}{prop37O, prop41aO, prop41bO, prop42O, prop43O}
+
+\begin{obs}
+La parte a) generaliza D2, que la da solo para $y=x+1$ y $z=x-1$: Ax3 garantiza que un
+objeto nunca está debajo de todo un nivel superior ni encima de todo un nivel inferior, a
+cualquier distancia.
+\end{obs}
+
+\begin{historia}
+Ax3 se mantiene literalmente igual que en el paper original; lo que cambia es el significado de
+$\Up$, que ahora es el de la opción 1. En el sistema original, Ax2 y Ax3 juntos obligan a que $m$
+exista para todo par, lo que contradice la Obs.~6.5 original (según la cual habría pares sin $m$).
+En la opción 1 la Obs.~6.5 vuelve a ser cierta: hay modelos de todo el sistema con pares sin $m$
+(LibreP y el modelo afín, Apéndice~\ref{ap:modelos}).
+\end{historia}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En $\Q_+$, con $A=2$ y $B=2\cdot3\cdot5$, encuentre $C$ de nivel $-2$ con
+$A\Up C=B$ y $D$ de nivel $4$ con $B\Dn D=A$.\end{ejer}
+\begin{ejer} En $\Z^2$, ¿se cumple Ax3.b? Dé una prueba o un contraejemplo.\end{ejer}
+\begin{ejer} En $\mathrm{Caja}_{\le0}$, verifique Ax3.a para $A=0$, $B=e_0+e_1$ y $z=-1$.\end{ejer}
+\begin{ejer} Pruebe que en la geometría proyectiva de $\K^4$ (Contraejemplo~\ref{contra:ventana})
+falla Ax3.b aun restringida a los niveles $-1,\dots,3$.\end{ejer}
+
+% =====================================================================
+\chapter{El axioma modular}\label{cap:modular}
+% =====================================================================
+
+\section{El axioma}
+
+\begin{axioma}[Ax4 (modular)]
+Si $m(A,B)$ existe, entonces $M(A,B)=\delta(A)+\delta(B)-m(A,B)$.
+\end{axioma}
+\Lean{Dimz/Opcion1.lean}{class ModularO}
+
+Con Ax2, y escrito con las flechas: si $A$ y $B$ tienen una cota inferior común,
+\[\delta(A\Up B)+\delta(A\Dn B)=\delta A+\delta B.\]
+\Lean{Dimz/Opcion1.lean}{formula\_modularO, modular\_iff\_formula}
+
+\begin{intuicion}
+Es la fórmula de Grassmann, $\dim(U+W)+\dim(U\cap W)=\dim U+\dim W$, leída con niveles. En $\R^3$
+(dimensión afín, vacío en $-1$): dos rectas que se cortan en un punto generan un plano, $2+0=1+1$;
+dos rectas que se cruzan generan el espacio, $3+(-1)=1+1$. Para dos rectas paralelas distintas la
+fórmula falla, $2+(-1)\ne1+1$: por eso Ax4 solo se pide \emph{cuando existe} $m$, y las paralelas
+se tratan aparte (capítulo~\ref{cap:paralelas}).
+\end{intuicion}
+
+\begin{ejem}
+En $\Q_+$ es la fórmula de grados $\deg(a\vee b)+\deg(a\wedge b)=\deg a+\deg b$, que vale porque
+$\max(s,t)+\min(s,t)=s+t$ en cada coordenada (sección~\ref{sec:Zfin}). En $\Lin\K$ es la fórmula de
+Grassmann relativa (sección~\ref{sec:vect}). Con números: en $\Q_+$,
+$\delta(60)+\delta(\tfrac12)=4+(-1)=3+0=\delta(12)+\delta(\tfrac52)$.
+\end{ejem}
+
+\begin{contra}[El hexágono: falla Ax4]\label{contra:hexagono-Ax4}
+Sea $\mathrm{Hex}$ el hexágono del Contraejemplo~\ref{contra:hexagono}, con rangos $0$ (el $0$),
+$1$ ($a_1,b_1$), $2$ ($a_2,b_2$), $3$ (el $1$), y $P=\mathrm{Hex}\times\Zfin$ con el orden
+producto y rango suma. Para $A=(a_1,0)$ y $B=(b_1,0)$: $A\Up B=(1,0)$, de nivel $3$, y
+$A\Dn B=(0,0)$, de nivel $0$. Entonces $M(A,B)=3\ne1+1-0$. Este modelo cumple todos los demás
+axiomas del sistema: Ax4 no se deduce de ellos.
+\end{contra}
+\Lean{Dimz/Indep/Tabla.lean}{tabla\_ax4}
+
+\section{Consecuencias}
+
+\begin{prop}[Rombo y ley de cadenas]\label{prop:rombo-cadenas}
+Supongamos Ax2 y Ax4. Sean $A\le A'$ y $B$ tales que $m(A,B)$ existe.
+\begin{itemize}
+\item[a)] (Rombo) $M(A,B)-\delta A=\delta B-m(A,B)$. Si $\delta A=\delta B$, entonces
+$M(A,B)=\delta A+1\iff m(A,B)=\delta A-1$.
+\item[b)] (Ley de cadenas) $m(A',B)$ existe, las diferencias $m(A',B)-m(A,B)$ y
+$M(A',B)-M(A,B)$ son $\ge0$, y su suma es $\delta A'-\delta A$.
+\item[c)] Si $\delta A'=\delta A+1$, sube exactamente uno de los dos, $m$ o $M$, y en una unidad.
+\item[d)] $M(A',B)-M(A,B)\le\delta A'-\delta A$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) Es Ax4 reordenado. Si $\delta A=\delta B=x$, $M=2x-m$, y $M=x+1\iff m=x-1$.
+
+b) Toda cota inferior común de $A$ y $B$ lo es de $A'$ y $B$, así que $m(A',B)$ existe y
+$m(A,B)\le m(A',B)$; toda cota superior común de $A'$ y $B$ lo es de $A$ y $B$, así que
+$M(A,B)\le M(A',B)$ (Proposición~\ref{prop:mM-basico} f). Restando las dos instancias de Ax4,
+\[\big(M(A',B)-M(A,B)\big)+\big(m(A',B)-m(A,B)\big)=\delta A'-\delta A.\]
+
+c) y d) Dos enteros $\ge0$ que suman $1$ son $0$ y $1$; si suman $k$, cada uno es $\le k$.
+\end{proof}
+\Lean{Dimz/Ax45.lean}{rombo, mismo\_nivel, ley\_cadenas, alternativa\_cubrimiento, subida\_acotada}
+
+\begin{intuicion}
+Ley de cadenas en $\R^3$: sea $B$ una recta y $A\subset A'$ un punto dentro de una recta. Si $A$
+no está en $B$ y $A'$ corta a $B$, al pasar de $A$ a $A'$ sube $m$ (de $-1$ a $0$) y $M$ se queda
+igual (el plano). Si $A'$ se cruza con $B$, sube $M$ (de $2$ a $3$) y $m$ se queda en $-1$. Nunca
+suben los dos.
+\end{intuicion}
+
+\begin{teo}[Ley modular de Dedekind]\label{teo:dedekind}
+Supongamos Ax2 y Ax4. Si $A\le C$ y existen $m(A,B)$ y $m(B,C)$, entonces existe $m(A\Up B,C)$ y
+\[A\Up(B\Dn C)=(A\Up B)\Dn C.\]
+\end{teo}
+\begin{proof}
+Sean $L=A\Up(B\Dn C)$ y $R=(A\Up B)\Dn C$. Como $A\le A\Up B$ y $A\le C$, $A$ es cota inferior
+común de $A\Up B$ y $C$, así que $R$ existe. Además $L\le R$: $A\le A\Up B$ y
+$B\Dn C\le B\le A\Up B$ dan $L\le A\Up B$; $A\le C$ y $B\Dn C\le C$ dan $L\le C$.
+
+Calculemos niveles con Ax4. Las cotas inferiores comunes de $A$ y $B\Dn C$ son las de $A$, $B$ y
+$C$, que (por $A\le C$) son las de $A$ y $B$; luego $A\Dn(B\Dn C)=A\Dn B$. Por Ax4 aplicado a
+$(A,B\Dn C)$, a $(B,C)$ y a $(A,B)$:
+\begin{align*}
+\delta L&=\delta A+\delta(B\Dn C)-\delta(A\Dn B)
+=\delta A+\delta B+\delta C-\delta(B\Up C)-\delta(A\Dn B),\\
+\delta R&=\delta(A\Up B)+\delta C-\delta\big((A\Up B)\Up C\big)
+=\delta A+\delta B-\delta(A\Dn B)+\delta C-\delta(B\Up C),
+\end{align*}
+donde usamos $(A\Up B)\Up C=B\Up C$ (porque $A\le C$). Así $\delta L=\delta R$, y como $L\le R$, la
+Proposición~\ref{prop:u} b) da $L=R$ (en el cociente).
+\end{proof}
+\Lean{Dimz/Ax45.lean}{ley\_modular\_dedekind}
+
+\begin{contra}[Sin Ax4 falla Dedekind]
+En el hexágono, con $A=a_1\le C=a_2$ y $B=b_1$: $A\Up(B\Dn C)=a_1\Up0=a_1$ y
+$(A\Up B)\Dn C=1\Dn a_2=a_2$.
+\end{contra}
+
+\section{Modelos sin paralelas: modular no es distributivo}
+
+Cuando todo par tiene $m$, el cociente es un retículo (Ax2 y Teorema~\ref{teo:Ax2-derivados}), y
+por el Teorema~\ref{teo:dedekind} es \emph{modular}. Los modelos de exponentes ($\Q_+$ y sus
+variantes) son además \emph{distributivos}: máximo y mínimo de enteros distribuyen. ¿Son todos los
+modelos sin paralelas de esta forma? No.
+
+\begin{teo}[No todo modelo es de exponentes]\label{teo:no-exponentes}
+$\Lin\K$ cumple Ax1--Ax5 y todo par tiene $m$, pero no existe ninguna función
+$\varphi:\Lin\K\to\Z^{(I)}$ (para ningún conjunto $I$) que conserve y refleje el orden y el nivel.
+\end{teo}
+\begin{proof}
+Que $\Lin\K$ cumple el sistema y que todo par tiene $m$ (la intersección) se ve en el
+Apéndice~\ref{ap:modelos}. Supongamos que existe $\varphi$ con $A\le B\iff\varphi A\le\varphi B$
+y $\deg\varphi A=\delta A$. Tomemos el rombo del Contraejemplo ``Las flechas no distribuyen''
+(capítulo~\ref{cap:flechas}): $S$ de nivel $n-1$; $X,Y,Z$ distintos de nivel $n$, los tres
+encima de $S$; y $T=X+Y$ de nivel $n+1$, encima de los tres. Como $\varphi$ refleja el orden, es
+inyectiva. En $\Z^{(I)}$, si $v\le w$ y $\deg w=\deg v+1$, entonces $w-v$ tiene coordenadas
+$\ge0$ que suman $1$: es un vector de la base. Luego $\varphi X=\varphi S+e_i$,
+$\varphi Y=\varphi S+e_j$, $\varphi Z=\varphi S+e_k$ con $i,j,k$ distintos. Como
+$\varphi T\ge\varphi X,\varphi Y$, la diferencia $\varphi T-\varphi S$ tiene coordenadas $\ge1$ en
+$i$ y en $j$ y suma $2$: es $e_i+e_j$. Pero también $\varphi T\ge\varphi Z$, que exige coordenada
+$\ge1$ en $k$: contradicción.
+\end{proof}
+\Lean{Dimz/Exponentes.lean, Dimz/Lineal.lean}{respuesta\_negativa, respuesta\_negativa\_Q, rombo, sistema\_lineal}
+
+\begin{historia}
+En el paper original la igualdad $M=\delta A+\delta B-m$ era parte de la \emph{definición} de $M$
+(Def.~14). En la opción 1, $M$ se define por el orden y esa igualdad pasa a ser un axioma: no se
+deduce de los demás (hexágono). La pregunta de si todo modelo sin paralelas es de exponentes la
+respondió negativamente el estudio de representación (Lin $\K$, diciembre de 2026).
+\end{historia}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} Verifique la ley de cadenas en $\Q_+$ con $A=2$, $A'=2\cdot7$, $B=3\cdot7$.\end{ejer}
+\begin{ejer} En $\Lin\K$, dé $A\le A'$ y $B$ tales que al pasar de $A$ a $A'$ suba $m$, y otros en
+que suba $M$.\end{ejer}
+\begin{ejer} Pruebe que en un retículo distributivo no puede haber un rombo $M_3$.\end{ejer}
+
+% =====================================================================
+\chapter{Paralelas y el axioma de dirección}\label{cap:paralelas}
+% =====================================================================
+
+El axioma modular solo dice algo de los pares que tienen una cota inferior común. Este capítulo
+trata los pares que no la tienen: en geometría afín, las rectas paralelas. La idea es que, aunque
+$A$ y $B$ no se corten, comparten una \emph{dirección}, y el nivel de esa dirección común ocupa el
+lugar de $m(A,B)$ en la fórmula de Grassmann.
+
+\section{Paralelas y dirección común}
+
+\begin{defi}[Paralelas]\label{def:paralelas}
+$C$ y $D$ son \defin{paralelas}, $C\pll D$, si $\delta C=\delta D$ y, o bien $C\cong D$, o bien
+$m(C,D)$ no existe y $M(C,D)=\delta C+1$.
+\end{defi}
+\Lean{Dimz/Direccion.lean}{ParaleloO}
+
+\begin{intuicion}
+Dos rectas paralelas distintas del plano no se cortan y generan el plano, que tiene un nivel más.
+Dos rectas que se cruzan en $\R^3$ tampoco se cortan, pero generan el espacio, dos niveles más:
+no son paralelas. La definición copia exactamente esta diferencia. Cada objeto se considera
+paralelo a sí mismo.
+\end{intuicion}
+
+\begin{defi}[Dirección común]\label{def:dir}
+Para $A,B\in\C$,
+\[\Dir(A,B)=\{\delta C:\ C\le A,\ D\le B,\ C\pll D\}\]
+es el conjunto de niveles en que hay un par paralelo con un miembro debajo de $A$ y el otro debajo
+de $B$. Está acotado por $\min\{\delta A,\delta B\}$. Si no es vacío, el \defin{nivel de la
+dirección común} es $d(A,B)=\max\Dir(A,B)$ (Lema~\ref{lema:buen-orden}).
+\end{defi}
+\Lean{Dimz/Direccion.lean}{dirSet, dComun, dirSet\_le}
+
+Si $m(A,B)$ existe, $\Dir(A,B)\ne\emptyset$: $A\Dn B$ es paralela a sí misma, y $m(A,B)\in\Dir(A,B)$.
+
+\begin{ejem}[Paralelas en el modelo afín]\label{ej:paralelas-afin}
+En el modelo afín $\Af\K$ (Apéndice~\ref{ap:modelos}) los objetos son los subespacios
+conmensurables $W$ de $\K^{(\Z)}$ que no están contenidos en el hiperplano
+$H=\{f:f(0)=0\}$ (el ``hiperplano del infinito''). Sean $U=S_1$ y $W=S_0+\gen{e_0+e_1}$, ambos de
+nivel $1$. Su intersección es $S_0\subset H$, y toda cota inferior común estaría dentro de $S_0$:
+no hay ninguna en el modelo, así que $m(U,W)$ no existe. Su suma es $S_2$, de nivel $2$. Luego
+$U\pll W$: son ``rectas paralelas'' que solo se encuentran en el infinito.
+\end{ejem}
+\Lean{Dimz/ModeloAfin.lean}{afin\_sin\_m, sistema\_afin}
+
+\begin{ejem}[Paralelas en LibreP]\label{ej:paralelas-LibreP}
+En LibreP (los racionales $2s$, $3s$, $6s$ con $s$ coprimo con $6$): $2$ y $3$ son de nivel $1$, no
+tienen cota inferior común y $2\Up3=6$ es de nivel $2$. Luego $2\pll3$. Más en general, si
+$A=2a$ y $B=3b$ (con $a,b$ coprimos con $6$), sea $z=\mathrm{mcd}(a,b)$; entonces $C=2z\le A$,
+$D=3z\le B$ y $C\pll D$, así que $\delta(z)+1\in\Dir(A,B)$.
+\end{ejem}
+
+\section{El axioma de dirección}
+
+\begin{axioma}[Ax5 (dirección)]
+Si $m(A,B)$ no existe, entonces $\Dir(A,B)\ne\emptyset$.
+\end{axioma}
+\Lean{Dimz/Indep/Abstracto.lean}{Ax5i}
+
+\noindent Es decir: dos objetos que no se cortan tienen, debajo, un par de paralelas. En
+$\R^3$, dos rectas que se cruzan contienen puntos, y dos puntos distintos son paralelos (de nivel
+$0$, sin punto común, generan una recta).
+
+\begin{contra}[El gancho: falla Ax5]\label{contra:gancho}
+Sea $\mathrm{Gan}=\{0,x,y,T\}$ con $0<x<T$, $y<T$ (y nada más), rangos $0,1,1,2$, y
+$P=\mathrm{Gan}\times\Zfin$ con el orden producto y rango suma. Sean $A=(0,v)$ y $B=(y,w)$. Toda
+cota inferior de $A$ es de la forma $(0,v')$ y toda cota inferior de $B$ es $(y,w')$; no hay cotas
+comunes, así que $m(A,B)$ no existe. Si $C=(0,v')$ y $D=(y,w')$ tuvieran el mismo nivel $L$, entonces
+$\deg v'=L$ y su supremo sería $(T,v'\vee w')$, de nivel
+$2+\deg(v'\vee w')\ge2+\deg v'=L+2$, y no $L+1$. Nunca son paralelas: $\Dir(A,B)=\emptyset$. Este modelo cumple todos los demás axiomas.
+\end{contra}
+\Lean{Dimz/Indep/SepProducto.lean, Dimz/Indep/Tabla.lean}{gancho\_falla\_ax5i, tabla\_ax5i}
+
+\section{El lema del paso}
+
+El resultado técnico central del capítulo construye un par paralelo ``más alto'' a partir de uno
+dado. Trabajamos en el cociente, donde $\Up$ y $\Dn$ son supremo e ínfimo, y usamos una y otra
+vez la siguiente observación.
+
+\begin{lema}[Entre dos niveles consecutivos]\label{lema:entre}
+Si $X\le Y\le Z$ y $\delta Z=\delta X+1$, entonces $Y=X$ o $Y=Z$.
+\end{lema}
+\begin{proof}
+$\delta X\le\delta Y\le\delta Z$, así que $\delta Y$ es $\delta X$ o $\delta Z$, y por la
+Proposición~\ref{prop:u} b), $Y=X$ o $Y=Z$.
+\end{proof}
+
+\begin{lema}[Paso]\label{lema:paso}
+Supongamos Ax2 y Ax4. Sean $C\le A$, $D\le B$, $C\pll D$, $C\ne D$, y supongamos $D\nle A$.
+Sean $E=C\Up D$, $A'=A\Up E$ y $J=A'\Dn B$. Entonces:
+\begin{itemize}
+\item[a)] $\delta A'=\delta A+1$, $D\le J\le B$, $A\Up B=A'\Up B$,
+$\delta J=\delta A+\delta B+1-M(A,B)$, y toda cota inferior común de $A$ y $B$ está debajo de
+$J$.
+\item[b)] Si además $A$ y $B$ no tienen cotas inferiores comunes, entonces
+$\delta J\in\Dir(A,B)$.
+\end{itemize}
+\end{lema}
+\begin{proof}
+Como $C\pll D$ y $C\ne D$, no hay cota inferior común de $C$ y $D$, y $\delta E=\delta C+1$.
+
+\emph{Paso 1: $E\Dn A=C$.} El ínfimo existe porque $C\le E$ y $C\le A$. Se tiene
+$C\le E\Dn A\le E$; si fuera $E\Dn A=E$, sería $D\le E\le A$, contra la hipótesis. Por el
+Lema~\ref{lema:entre}, $E\Dn A=C$.
+
+\emph{Paso 2: $\delta A'=\delta A+1$.} Por Ax4 aplicado a $(A,E)$:
+$\delta A'=\delta A+\delta E-\delta C=\delta A+1$.
+
+\emph{Paso 3: $J$.} El ínfimo $J=A'\Dn B$ existe porque $D\le E\le A'$ y $D\le B$; así
+$D\le J\le B$. Además $A\Up B=A'\Up B$: como $C\le A$ y $D\le B$, $E\le A\Up B$, luego
+$A'\le A\Up B$ y $A'\Up B\le A\Up B$; la otra desigualdad es $A\le A'$. Por Ax4 aplicado a
+$(A',B)$,
+\[\delta J=\delta A'+\delta B-M(A',B)=\delta A+1+\delta B-M(A,B).\]
+Si $X\le A$ y $X\le B$, entonces $X\le A'$ y $X\le B$, luego $X\le J$. Esto prueba a).
+
+\emph{Paso 4: $J\Dn E=D$} (bajo la hipótesis de b). Existe porque $D\le J$, $D\le E$. Si fuera
+$J\Dn E=E$, tendríamos $C\le E\le J\le B$ y $C\le A$: una cota inferior común de $A$ y $B$. Por
+el Lema~\ref{lema:entre}, $J\Dn E=D$.
+
+\emph{Paso 5: $K=J\Up E$ tiene nivel $\delta J+1$ y $K\le A'$.} Ax4 en $(J,E)$:
+$\delta K=\delta J+\delta E-\delta D=\delta J+1$. Y $J\le A'$, $E\le A'$.
+
+\emph{Paso 6: $C'=K\Dn A$ tiene nivel $\delta J$.} Existe porque $C\le E\le K$ y $C\le A$. Sea
+$T=K\Up A$; como $K,A\le A'$ y $\delta A'=\delta A+1$, por el Lema~\ref{lema:entre} $T=A$ o
+$T=A'$. Si $T=A$, entonces $J\le K\le A$ y $J\le B$: otra vez una cota inferior común. Luego
+$T=A'$ y por Ax4 en $(K,A)$:
+\[\delta C'=\delta K+\delta A-\delta A'=(\delta J+1)+\delta A-(\delta A+1)=\delta J.\]
+
+\emph{Paso 7: $C'\pll J$.} Tenemos $C'\le A$, $J\le B$ y $\delta C'=\delta J$. Una cota inferior
+común de $C'$ y $J$ lo sería de $A$ y $B$: no hay, así que $m(C',J)$ no existe (en particular
+$C'\ne J$). Sea $U=C'\Up J$; como $C',J\le K$, $J\le U\le K$, y $U\ne J$ (si no, $C'\le J$ sería
+cota común). Por el Lema~\ref{lema:entre}, $U=K$, de nivel $\delta J+1=\delta C'+1$. Así
+$C'\pll J$ y $\delta J\in\Dir(A,B)$.
+\end{proof}
+\Lean{Dimz/Indep/Abstracto.lean}{paso}
+
+\begin{intuicion}
+En $\R^3$, sea $A$ un plano, $B$ una recta paralela a $A$ que no está en $A$, $C\in A$ y $D\in B$
+dos puntos. Entonces $E$ es la recta $CD$, $A'$ es todo el espacio, y $J=A'\Dn B=B$. El lema dice
+que $\delta J=2+1+1-M(A,B)=4-3=1$ es un nivel de paralelas debajo de $A$ y $B$: en efecto, $B$ y
+su trasladada dentro de $A$ son paralelas de nivel $1$. Así $d(A,B)=1$: la dirección común es la
+de $B$.
+\end{intuicion}
+
+\section{Las partes derivadas del axioma de dirección}
+
+En el paper original, el axioma de dirección tenía tres partes. Las dos últimas resultan ser
+teoremas.
+
+\begin{teo}[Ax5.ii y Ax5.iii]\label{teo:Ax5-derivado}
+Supongamos Ax2 y Ax4.
+\begin{itemize}
+\item[ii)] Si $m(A,B)$ existe, $d(A,B)=m(A,B)$.
+\item[iii)] Si $m(A,B)$ no existe y $\Dir(A,B)\ne\emptyset$, entonces
+$M(A,B)=\delta A+\delta B-d(A,B)+1$.
+\end{itemize}
+\end{teo}
+\begin{proof}
+ii) Ya sabemos que $m=m(A,B)\in\Dir(A,B)$. Supongamos que hay $z\in\Dir(A,B)$ con $z>m$, dado por
+$C\le A$, $D\le B$, $C\pll D$ de nivel $z$. Si $C=D$, sería una cota inferior común de nivel
+$z>m$: imposible. Si $D\le A$, también $D$ sería cota común de nivel $z$. Luego $C\ne D$ y
+$D\nle A$, y el Lema~\ref{lema:paso} da $J$ con $D\le J$ y, usando Ax4 ($M=\delta A+\delta B-m$),
+$\delta J=m+1$. Como $\delta D=z\ge m+1=\delta J$ y $D\le J$, resulta $D=J$; y como $A\Dn B$ es
+cota común, $A\Dn B\le J=D$. Intercambiando los papeles ($C\nle B$ por el mismo argumento),
+$A\Dn B\le C$. Entonces $A\Dn B$ es cota inferior común de $C$ y $D$, lo que contradice $C\pll D$,
+$C\ne D$. Luego $d(A,B)=m$.
+
+iii) Sea $N=\delta A+\delta B+1-M(A,B)$. Si $z\in\Dir(A,B)$ con par $C\pll D$, entonces $C\ne D$ y
+$D\nle A$ (cualquiera de las dos cosas daría una cota común de $A$ y $B$). El Lema~\ref{lema:paso}
+a) da $D\le J$ con $\delta J=N$, así que $z=\delta D\le N$. El Lema~\ref{lema:paso} b) da
+$N\in\Dir(A,B)$. Luego $d(A,B)=N$, que es la fórmula.
+\end{proof}
+\Lean{Dimz/Indep/Abstracto.lean, Dimz/Indep/Tabla.lean}{ax5ii\_de, ax5iii\_de, axDireccion\_iff\_ax5i, dep\_ax5}
+
+\begin{defi}[Ínfimo ideal]\label{def:mu}
+$\varepsilon(A,B)=0$ si $m(A,B)$ existe y $\varepsilon(A,B)=1$ si no. El \defin{ínfimo ideal} es
+$\mu(A,B)=d(A,B)-\varepsilon(A,B)$.
+\end{defi}
+\Lean{Dimz/Negativos.lean}{infimoIdeal}
+
+\begin{teo}[Fórmula unificada]\label{teo:formula-unificada}
+Con Ax2, Ax4 y Ax5, para todo par $A,B$:
+\[\delta(A\Up B)=M(A,B)=\delta A+\delta B-d(A,B)+\varepsilon(A,B)=\delta A+\delta B-\mu(A,B).\]
+\end{teo}
+\begin{proof}
+Si $m$ existe, es Ax4 con $d=m$ (Teorema~\ref{teo:Ax5-derivado} ii) y $\varepsilon=0$. Si no,
+Ax5 da $\Dir\ne\emptyset$ y se aplica iii) con $\varepsilon=1$.
+\end{proof}
+\Lean{Dimz/Direccion.lean, Dimz/Ax45.lean, Consolidado/Sistema.lean}{formula\_unificada, MValO\_formula\_mu, formula\_unificada\_minimo}
+
+\begin{intuicion}
+$\mu$ es la dimensión del ``corte'' en el espacio proyectivo, contando el infinito. Dos rectas que
+se cruzan en $\R^3$: $d=0$ (comparten una dirección de puntos), $\varepsilon=1$, $\mu=-1$, y
+$M=1+1-(-1)=3$. Dos rectas paralelas: $d=1$, $\mu=0$ (se cortan en un punto del infinito),
+$M=1+1-0=2$.
+\end{intuicion}
+
+\begin{coro}[Paralelas fuertes]\label{coro:fuertes}
+Si $m(A,B)$ no existe, entonces $M(A,B)\ge\max\{\delta A,\delta B\}+1$ (basta Ax2). Con Ax4 y Ax5,
+$M(A,B)=\max\{\delta A,\delta B\}+1$ si y solo si $d(A,B)=\min\{\delta A,\delta B\}$.
+\end{coro}
+\begin{proof}
+Si $\delta A\ge\delta B$ y $M=\delta A$, entonces $A\le A\Up B$ con igual nivel, $A\Up B=A$, y
+$B\le A$ sería cota común. La equivalencia: $M=\delta A+\delta B-d+1=\max+\min-d+1$.
+\end{proof}
+\Lean{Dimz/Ax45.lean, Dimz/Direccion.lean}{MValO\_sin\_m, sin\_m\_fuerte\_iff, obs8\_7\_paralelas\_fuertes}
+
+\begin{ejem}
+En LibreP, $10=2\cdot5$ y $21=3\cdot7$ (nivel $2$, sin $m$): por el
+Ejemplo~\ref{ej:paralelas-LibreP} con $z=1$, $1\in\Dir$; la fórmula da
+$d=2+2+1-\delta(210)=1$, y $M=4>\max+1$. No es un par ``fuerte'': sus únicas paralelas debajo son
+puntos ($2\pll3$), como dos rectas que se cruzan.
+\end{ejem}
+
+\section{Monotonía}
+
+\begin{prop}[Monotonía y ley de cadenas general]\label{prop:cadenas-general}
+Con Ax2, Ax4, Ax5 y $A\le A'$:
+\begin{itemize}
+\item[a)] $\Dir(A,B)\subset\Dir(A',B)$ y $d(A,B)\le d(A',B)$;
+\item[b)] $\mu(A,B)\le\mu(A',B)$ y $M(A,B)\le M(A',B)$;
+\item[c)] $\big(\mu(A',B)-\mu(A,B)\big)+\big(M(A',B)-M(A,B)\big)=\delta A'-\delta A$; en
+particular, si $\delta A'=\delta A+1$ sube exactamente uno de los dos, en una unidad;
+\item[d)] (Caso mixto) si $\delta A'=\delta A+1$, $m(A,B)$ no existe y $m(A',B)$ sí, entonces
+$m(A',B)=d(A,B)$ y $M(A',B)=M(A,B)$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) Un par paralelo debajo de $A$ y $B$ está debajo de $A'$ y $B$. b) Para $M$, la
+Proposición~\ref{prop:mM-basico} f). Para $\mu$: si ambos pares tienen $m$, $m$ es monótono; si
+ninguno, $d$ es monótono por a); si $A$ no tiene $m$ con $B$ y $A'$ sí,
+$\mu(A,B)=d(A,B)-1<d(A,B)\le d(A',B)=m(A',B)=\mu(A',B)$. (El caso restante es imposible: si
+$m(A,B)$ existe, $m(A',B)$ también.) c) Restar las fórmulas unificadas para $(A,B)$ y $(A',B)$.
+d) En el caso mixto, b) muestra que $\mu$ sube al menos $1$; por c), sube exactamente $1$ y $M$ no
+cambia: $m(A',B)=\mu(A',B)=\mu(A,B)+1=d(A,B)$.
+\end{proof}
+\Lean{Dimz/Ax45.lean}{dirSet\_mono, dComun\_mono\_ax5, infimoIdeal\_mono, ley\_cadenas\_general, MValO\_lipschitz, alternativa\_general, caso\_mixto}
+
+\begin{contra}[El caso mixto necesita $\delta A'=\delta A+1$]\label{contra:caso-mixto}
+En LibreP, sean $A=2$, $B=3$, $A'=30$. Entonces $A\le A'$, $m(A,B)$ no existe, $m(A',B)=1$
+(pues $3\le30$) y $d(A,B)=1$; pero $M(A,B)=\delta6=2$ y $M(A',B)=\delta30=3$. La afirmación
+$M(A',B)=M(A,B)$ falla porque $\delta A'=\delta A+2$.
+\end{contra}
+
+\section{El sistema de axiomas}\label{sec:sistema}
+
+\begin{defi}[Sistema mínimo y sistema completo]\label{def:sistemas}
+El \defin{sistema mínimo} de la opción 1 es: D0--D2, Ax1, Ax2, Ax3.a, Ax3.b (en la forma de la
+Proposición~\ref{prop:Ax3-orden}), Ax4 y Ax5. El \defin{sistema completo} agrega como axiomas
+Ax2.0, Ax2.a (Teorema~\ref{teo:Ax2-derivados}) y Ax5.ii, Ax5.iii
+(Teorema~\ref{teo:Ax5-derivado}).
+\end{defi}
+\Lean{Consolidado/Sistema.lean}{SistemaMinimo, SistemaCompleto}
+
+\begin{teo}[Equivalencia]\label{teo:equivalencia}
+Una estructura de conglomerado cumple el sistema completo si y solo si cumple el sistema mínimo.
+\end{teo}
+\begin{proof}
+Los Teoremas~\ref{teo:Ax2-derivados} y~\ref{teo:Ax5-derivado} y la
+Proposición~\ref{prop:Ax3-orden}.
+\end{proof}
+\Lean{Consolidado/Sistema.lean}{completo\_iff\_minimo, axiomas\_derivados}
+
+\begin{teo}[El sistema original implica el mínimo]\label{teo:oficial-minimo}
+Todo modelo de los axiomas Ax1, Ax2 y Ax3 del paper original es modelo del sistema mínimo.
+\end{teo}
+\Lean{Dimz/SistemaOpcion1.lean, Consolidado/Sistema.lean}{oficial\_implica\_opcion1, oficial\_implica\_minimo}
+
+\begin{teo}[Independencia]\label{teo:independencia}
+Los seis enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes: para cada uno hay una
+estructura de conglomerado que lo falla y cumple los otros cinco. Y hay un modelo de los seis.
+\end{teo}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|p{6.6cm}|l|}
+\hline
+\textbf{Falla} & \textbf{Modelo} & \textbf{Dónde} \\ \hline
+Ax1 & $\Zfin$ con el $0$ duplicado & Contraej.~\ref{contra:duplicado} \\
+Ax2 & Corbata $\times\,\Zfin$ & Contraej.~\ref{contra:corbata-Ax2} \\
+Ax3.a & $\mathrm{Caja}_{\ge0}$ & Contraej.~\ref{contra:cajas} \\
+Ax3.b & $\mathrm{Caja}_{\le0}$ & Contraej.~\ref{contra:cajas} \\
+Ax4 & Hexágono $\times\,\Zfin$ & Contraej.~\ref{contra:hexagono-Ax4} \\
+Ax5 & Gancho $\times\,\Zfin$ & Contraej.~\ref{contra:gancho} \\ \hline
+ninguno & $\Zfin$ ($\Q_+$) & Ejemplo~\ref{ej:Ax3-Qmas} \\ \hline
+\end{tabular}
+\end{center}
+\Lean{Dimz/Indep/Tabla.lean}{tabla\_consistencia, tabla\_ax1, tabla\_ax2b, tabla\_ax3a, tabla\_ax3b, tabla\_ax4, tabla\_ax5i}
+
+\begin{obs}
+Todos los modelos de la tabla son órdenes graduados construidos con la receta del
+Teorema~\ref{teo:receta}, multiplicando una pieza finita por $\Zfin$ para eliminar los bordes. No
+se estudió la independencia de D0, D1 y D2.
+\end{obs}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En LibreP, calcule $d(2\cdot5^2,\ 3\cdot5\cdot7)$ y verifique la fórmula
+unificada.\end{ejer}
+\begin{ejer} En el modelo afín, ¿son paralelas $S_1$ y $S_0+\gen{e_0+e_2}$? ¿Y $S_1$ y
+$S_0+\gen{e_1}$?\end{ejer}
+\begin{ejer} Pruebe que la relación ``$\delta A=\delta B$ y $A\pll B$'' es simétrica y reflexiva.
+¿Es transitiva? (Véase el capítulo~\ref{cap:paralelismo}.)\end{ejer}
+
+% =====================================================================
+\chapter{El grupo I de Hilbert generalizado}\label{cap:hilbert}
+% =====================================================================
+
+Hilbert organizó la geometría euclidiana en grupos de axiomas; el grupo I (incidencia) tiene ocho
+enunciados sobre puntos, rectas y planos. Recordémoslos en la forma clásica:
+\begin{itemize}
+\item[I1, I2)] Por dos puntos distintos pasa una recta, y solo una.
+\item[I3, I4)] Por tres puntos no colineales pasa un plano, y solo uno.
+\item[I5)] Si dos puntos distintos de una recta están en un plano, toda la recta está en él.
+\item[I6)] Si dos planos tienen un punto común, tienen otro.
+\item[I7)] Toda recta tiene al menos dos puntos; todo plano, tres no colineales.
+\item[I8)] Hay cuatro puntos no coplanares.
+\end{itemize}
+El objetivo de este capítulo es probar que estos ocho enunciados valen en todo modelo del
+sistema mínimo, extendidos a cualquier dimensión ($\R^n$) y a cualquier nivel entero, incluidos
+los negativos. Para eso hay que decidir \emph{qué} es un punto, una recta y un plano.
+
+\begin{historia}
+Este requisito lo fijó el autor de la teoría (17 de diciembre de 2026): \emph{``NECESITO que se
+cumplan los 8 axiomas del primer grupo de Hilbert, eso es mandatorio, pero extendiendo los
+conceptos tanto a $R^n$ como a dimensiones negativas, los axiomas pueden cambiar. Por eso es tan
+importante la relación $t$ y Ax3.''}
+\end{historia}
+
+En todo el capítulo trabajamos en el cociente $\C/\!\cong$ (Teorema~\ref{teo:cociente}): ``$p\ne
+q$'' significa $p\not\cong q$ y ``$p$ yace en $x$'' significa $p\le x$. Rigen Ax2, Ax3 y Ax4; Ax1
+solo aparece en la Proposición~\ref{prop:punto-t} y Ax5 no se usa.
+
+\section{Por qué no basta una lectura global}\label{sec:global}
+
+La lectura más ingenua sería: punto $=$ objeto de nivel $0$, recta $=$ de nivel $1$, plano $=$
+de nivel $2$. No funciona.
+
+\begin{prop}[Dos puntos con $m$ en una recta]\label{prop:recta-m}
+Con Ax4, dos objetos distintos $a,b$ de nivel $0$ con $m(a,b)$ existente están debajo de un
+objeto común de nivel $1$ si y solo si $m(a,b)=-1$.
+\end{prop}
+\begin{proof}
+Por Ax4, $\delta(a\Up b)=0+0-m(a,b)$. Si $r$ es de nivel $1$ con $a,b\le r$, entonces
+$a<a\Up b\le r$ y el Lema~\ref{lema:entre} da $a\Up b=r$, así que $-m=1$. Recíprocamente, si
+$m=-1$, $r=a\Up b$ tiene nivel $1$.
+\end{proof}
+\Lean{Hilbert/Global.lean}{recta\_iff\_m}
+
+\begin{prop}[Cortes tan profundos como se quiera]\label{prop:corte-profundo}
+Con Ax3, para todo $a$ de nivel $0$ y todo $k\ge1$ hay $b$ de nivel $0$ con $m(a,b)=-k$.
+\end{prop}
+\begin{proof}
+Por la Proposición~\ref{prop:u} e) hay $x\le a$ de nivel $-k$. Por Ax3.b aplicado a $x<a$ con
+$w=0$ hay $b$ de nivel $0$ con $x=a\Dn b$.
+\end{proof}
+\Lean{Hilbert/Global.lean}{pares\_corte\_profundo}
+
+\noindent Así, I1 ``global'' es falso en todo modelo: el $b$ con $m(a,b)=-2$ no comparte recta
+con $a$. Lo mismo pasa con I3 e I6. En cambio, I2, I4, I5, I7 e I8 globales sí valen.
+\Lean{Hilbert/Global.lean}{no\_hilbert\_I1, no\_hilbert\_I3, no\_hilbert\_I6, hilbert\_I2, hilbert\_I4, hilbert\_I5, hilbert\_I7\_recta, hilbert\_I7\_plano, hilbert\_I8}
+
+\begin{intuicion}
+En $\mathrm{Lin}\,\R$ el objeto $S_0$ (nivel $0$) juega el papel del origen, pero hay otros
+objetos de nivel $0$ que no lo contienen: por ejemplo $S_{-2}+\gen{e_5,e_6}$. Con $S_0$ se corta en
+$S_{-2}$, de nivel $-2$, y genera $S_1+\gen{e_5,e_6}$, de nivel $2$: no hay ``recta'' (nivel $1$)
+que contenga a ambos. Los dos ``puntos'' viven en espacios distintos. La salida es fijar un
+\emph{fondo} común.
+\end{intuicion}
+
+\section{Fondos, puntos y ventanas}
+
+\begin{defi}[Objetos sobre un fondo]\label{def:fondo}
+Sea $o$ un objeto (el \defin{fondo}) de nivel $d=\delta o\in\Z$ cualquiera. Sobre $o$:
+\begin{itemize}
+\item $p$ es un \defin{punto} si $o\le p$ y $\delta p=d+1$;
+\item $r$ es una \defin{recta} si $o\le r$ y $\delta r=d+2$;
+\item $\pi$ es un \defin{plano} si $o\le\pi$ y $\delta\pi=d+3$;
+\item $\Omega$ es un \defin{espacio de dimensión} $n$ si $o\le\Omega$ y $\delta\Omega=d+n+1$. La
+\defin{ventana} $[o,\Omega]$ es el conjunto de los $x$ con $o\le x\le\Omega$.
+\end{itemize}
+Tres puntos son \defin{colineales} si yacen en una misma recta sobre $o$; cuatro son
+\defin{coplanares} si yacen en un mismo plano sobre $o$.
+\end{defi}
+\Lean{Hilbert/Generalizado.lean}{Punto, Recta, Plano, EspacioN, ColSobre, CopSobre}
+
+\noindent El fondo hace el papel del ``vacío'' de la geometría clásica. Con $d=-1$ y $n=3$ se
+recupera la lectura usual: puntos en $[0]$, rectas en $[1]$, planos en $[2]$, espacio en $[3]$.
+Con $n$ arbitrario se tiene $\R^n$, y con $d$ negativo la misma geometría desplazada hacia abajo.
+
+\begin{ejem}[Un fondo en $\Q_+$]\label{ej:fondo-Qmas}
+Sobre el fondo $o=1$ ($d=0$), los puntos son los primos, las rectas son los productos de dos
+primos (con repetición, como $4$), y los planos son los productos de tres. Sobre el fondo
+$o=1/30$ ($d=-3$), los puntos son $p/30$ con $p$ primo, o $1/15$, $1/10$, $1/6$ (quitar un primo
+del denominador). La geometría sobre $1/30$ es una copia de la geometría sobre $1$ trasladada por
+multiplicación por $1/30$, y sus puntos tienen nivel $-2$.
+\end{ejem}
+
+\begin{prop}[Los puntos son los $t$-sucesores del fondo]\label{prop:punto-t}
+Con Ax1: $p$ es un punto sobre $o$ si y solo si $o\,t\,p$.
+\end{prop}
+\begin{proof}
+Es la Proposición~\ref{prop:u} a) y f): entre niveles consecutivos, $o\le p$ equivale a $o\,t\,p$.
+\end{proof}
+\Lean{Hilbert/Modelos.lean}{punto\_iff\_t}
+
+\noindent Así, la relación primitiva $t$ es exactamente la relación ``punto sobre el fondo''.
+(La formalización Lean declara también Ax2 y Ax3 como hipótesis del enunciado, pero la prueba solo
+usa Ax1.)
+
+\begin{lema}[Agregar un punto sube un nivel]\label{lema:sup-punto}
+Con Ax2 y Ax4: si $o\le x$ y $p$ es un punto sobre $o$ con $p\nle x$, entonces $x\Dn p=o$ y
+$\delta(x\Up p)=\delta x+1$.
+\end{lema}
+\begin{proof}
+El ínfimo $g=x\Dn p$ existe porque $o$ es cota inferior común, y $o\le g\le p$. No es $g=p$,
+porque $p\nle x$. Por el Lema~\ref{lema:entre}, $g=o$. Por Ax4,
+$\delta(x\Up p)=\delta x+(d+1)-d$.
+\end{proof}
+\Lean{Hilbert/Generalizado.lean}{glb\_punto, δ\_sup\_punto}
+
+\section{GI1--GI5 sobre todo fondo}
+
+\begin{teo}[GI1--GI5]\label{teo:GI1-5}
+Sea $o$ un fondo cualquiera.
+\begin{itemize}
+\item[GI1)] Si $p\ne q$ son puntos sobre $o$, $p\Up q$ es una recta sobre $o$ que contiene a $p$ y
+a $q$.
+\item[GI2)] Toda recta sobre $o$ que contiene a dos puntos distintos $p,q$ es $p\Up q$.
+\item[GI3)] Si $p,q,s$ son puntos sobre $o$ no colineales, $p\Up q\Up s$ es un plano sobre $o$ que
+los contiene.
+\item[GI4)] Todo plano sobre $o$ que contiene a tres puntos no colineales $p,q,s$ es
+$p\Up q\Up s$.
+\item[GI5)] Si dos puntos distintos de una recta $r$ yacen en $\pi$, entonces $r$ yace en $\pi$.
+\end{itemize}
+\end{teo}
+\begin{proof}
+GI1) Dos puntos distintos de igual nivel no son comparables (Proposición~\ref{prop:u} b), así que
+$q\nle p$ y el Lema~\ref{lema:sup-punto} da $\delta(p\Up q)=d+2$; además $o\le p\le p\Up q$.
+
+GI2) Si $p,q\le r$, entonces $p\Up q\le r$ y ambos tienen nivel $d+2$, luego son iguales.
+
+GI3) Primero, $p\ne q$: si $p=q$, por GI1 (o por la Proposición~\ref{prop:u} e) si también
+$p=s$) habría una recta que contiene a los tres. Por GI1, $p\Up q$ es una recta; $s\nle p\Up q$
+porque los tres no son colineales. El Lema~\ref{lema:sup-punto} da nivel $d+3$.
+
+GI4) Como en GI2: $p\Up q\Up s\le\pi$ y ambos tienen nivel $d+3$.
+
+GI5) Por GI2, $r=p\Up q$, y $p,q\le\pi$ implica $p\Up q\le\pi$.
+\end{proof}
+\Lean{Hilbert/Generalizado.lean}{GI1, GI2, GI3, GI4, GI5, ne\_of\_noCol, punto\_ne\_le}
+
+\begin{teo}[GI6 en forma de recta]\label{teo:GI6-recta}
+Si $\Omega$ es un espacio de dimensión $3$ sobre $o$ y $\pi\ne\sigma$ son planos sobre $o$ con
+$\pi,\sigma\le\Omega$ y un punto común $p$, entonces $\pi\Dn\sigma$ es una recta sobre $o$ que
+contiene a $p$.
+\end{teo}
+\begin{proof}
+Como $\sigma\nle\pi$ (igual nivel, distintos), $\pi<\pi\Up\sigma\le\Omega$, y
+$\delta\Omega=\delta\pi+1$; por el Lema~\ref{lema:entre}, $\pi\Up\sigma=\Omega$, de nivel $d+4$.
+Ax4 da $\delta(\pi\Dn\sigma)=(d+3)+(d+3)-(d+4)=d+2$. Además $o,p\le\pi\Dn\sigma$.
+\end{proof}
+\Lean{Hilbert/Generalizado.lean}{GI6\_recta}
+
+\section{Ventanas generadas y GI6--GI8}
+
+GI6, GI7 e I8 piden que haya \emph{suficientes} puntos. Esto no es automático.
+
+\begin{contra}[Una recta con un solo punto]\label{contra:degenerada}
+En $\Q_+$, sobre el fondo $1$, el objeto $4=2^2$ es una recta. Sus puntos son los primos $p$ con
+$p\mid4$: solo $2$. GI7 falla para esta recta. La ventana $[1,2^4]$ es una cadena: cada nivel
+tiene un único objeto.
+\end{contra}
+\Lean{Hilbert/Modelos.lean}{degenerada\_no\_generada}
+
+\begin{defi}[Ventana generada]\label{def:generada}
+La ventana $[o,x]$ es \defin{generada por sus puntos} si para todo $y$ con $o\le y\le x$ e $y\ne x$
+hay un punto $q$ sobre $o$ con $q\le x$ y $q\nle y$.
+\end{defi}
+\Lean{Hilbert/Generalizado.lean}{Separa}
+
+\noindent Es decir, ningún objeto propio de la ventana contiene todos sus puntos. En $\Q_+$,
+$[1,30]$ es generada (sus puntos $2,3,5$ no caben en $6$, $10$, $15$, ni en los primos) y $[1,16]$
+no lo es (el $8$ contiene al único punto $2$).
+
+\begin{lema}[Ventanas generadas elementales]\label{lema:separa}
+\begin{itemize}
+\item[a)] $[o,o]$ es generada; si $p$ es un punto sobre $o$, $[o,p]$ es generada.
+\item[b)] Si $[o,a]$ es generada y $p$ es un punto sobre $o$, $[o,a\Up p]$ es generada.
+\end{itemize}
+\end{lema}
+\begin{proof}
+a) En $[o,o]$ no hay $y\ne o$; en $[o,p]$ el único $y\ne p$ es $o$, y $q=p$ sirve.
+
+b) Sea $o\le y\le a\Up p$, $y\ne a\Up p$. Si $p\nle y$, sirve $q=p$. Si $p\le y$, entonces
+$a\nle y$ (si no, $a\Up p\le y$). Sea $g=y\Dn a$; $o\le g\le a$ y $g\ne a$. Como $[o,a]$ es
+generada hay un punto $q\le a$ con $q\nle g$. Si fuera $q\le y$, tendríamos $q\le y\Dn a=g$.
+Luego $q\nle y$, y $q\le a\le a\Up p$.
+\end{proof}
+\Lean{Hilbert/Generalizado.lean}{separa\_fondo, separa\_punto, separa\_sup}
+
+\begin{teo}[Herencia]\label{teo:herencia}
+Con Ax2 y Ax4: si $[o,\Omega]$ es generada y $o\le x\le\Omega$, entonces $[o,x]$ es generada.
+\end{teo}
+\begin{proof}
+Por inducción en $n=\delta\Omega-\delta x$. Si $n=0$, $x=\Omega$. Supongamos el resultado para
+$n$ y sea $\delta\Omega-\delta x=n+1$. Sea $o\le y\le x$, $y\ne x$; buscamos un punto de $[o,x]$
+fuera de $y$.
+
+Como $x\ne\Omega$ y $[o,\Omega]$ es generada, hay un punto $r\le\Omega$ con $r\nle x$. Sea
+$x'=x\Up r$; por el Lema~\ref{lema:sup-punto}, $\delta x'=\delta x+1$, y por hipótesis inductiva
+$[o,x']$ es generada. También $r\nle y$, y $y'=y\Up r$ tiene nivel $\delta y+1<\delta x'$; así
+$y'\ne x'$ y $o\le y'\le x'$. Hay entonces un punto $q\le x'$ con $q\nle y'$; en particular
+$q\nle y$ y $q\ne r$. Si $q\le x$, terminamos.
+
+Si $q\nle x$: la recta $\ell=q\Up r$ (GI1) cumple $\ell\Up x=x'$ (pues $q,r\le x'$ y
+$x\le\ell\Up x$, $r\le\ell\Up x$). Por Ax4 aplicado a $\ell$ y $x$,
+\[\delta(\ell\Dn x)=(d+2)+\delta x-(\delta x+1)=d+1,\]
+así que $g=\ell\Dn x$ es un punto sobre $o$, con $g\le x$. Veamos que $g\nle y$. Como $r\nle x$,
+$r\nle g$, y por GI1 $g\Up r$ es una recta debajo de $\ell$; luego $g\Up r=\ell$ (GI2). Si fuera
+$g\le y$, tendríamos $q\le\ell=g\Up r\le y\Up r=y'$, contradicción.
+\end{proof}
+\Lean{Hilbert/Generalizado.lean}{sep\_hered\_aux, sep\_hered}
+
+\begin{intuicion}
+El caso difícil de la prueba es una figura plana: el punto $q$ está fuera de $x$, se traza la recta
+$qr$ y se toma su intersección $g$ con $x$. Es la ``proyección desde $r$''. El axioma modular
+garantiza que esa intersección es un punto.
+\end{intuicion}
+
+\begin{teo}[GI6--GI8 en espacios generados]\label{teo:GI6-8}
+Sea $\Omega$ un espacio de dimensión $3$ sobre $o$ con $[o,\Omega]$ generada.
+\begin{itemize}
+\item[GI6)] Si dos planos distintos de $\Omega$ tienen un punto común $p$, tienen otro punto común.
+\item[GI7)] Toda recta de $\Omega$ tiene dos puntos distintos; todo plano de $\Omega$ tiene tres
+puntos no colineales.
+\item[GI8)] $\Omega$ tiene cuatro puntos no coplanares.
+\end{itemize}
+\end{teo}
+\begin{proof}
+GI7) Sea $r\le\Omega$ una recta. Por el Teorema~\ref{teo:herencia}, $[o,r]$ es generada. Como
+$o\ne r$, hay un punto $p\le r$; como $p\ne r$ (niveles distintos), hay un punto $q\le r$ con
+$q\nle p$, es decir $q\ne p$. Para un plano $\pi$: igual se obtienen $p\ne q$ en $\pi$; por GI1,
+$p\Up q$ es una recta, distinta de $\pi$, y hay un punto $s\le\pi$ con $s\nle p\Up q$; por GI2,
+$p,q,s$ no son colineales.
+
+GI6) Por el Teorema~\ref{teo:GI6-recta}, $r=\pi\Dn\sigma$ es una recta que contiene a $p$; por
+GI7 tiene otro punto $q\ne p$, que está en $\pi$ y en $\sigma$.
+
+GI8) Como en GI7, se obtienen sucesivamente $p$, $q\nle p$, $s\nle p\Up q$ y $t\nle p\Up q\Up s$,
+todos debajo de $\Omega$ (en cada paso el objeto anterior tiene nivel menor que $\Omega$). Por
+GI4, $p,q,s,t$ no son coplanares.
+\end{proof}
+\Lean{Hilbert/Generalizado.lean}{GI6, GI7\_recta, GI7\_plano, GI8}
+
+\section{Existencia en todo nivel y toda dimensión}
+
+Aquí entra el Ax3, tal como pedía el requisito.
+
+\begin{teo}[Existencia de espacios generados]\label{teo:existencia}
+Con Ax2, Ax3 y Ax4: sobre todo fondo $o$ y para todo $n\in\N$ hay un espacio $\Omega$ de dimensión
+$n$ sobre $o$ con $[o,\Omega]$ generada. Además, para todo $d\in\Z$ hay un fondo de nivel $d$ (si
+$\C\ne\emptyset$).
+\end{teo}
+\begin{proof}
+Probamos por inducción en $k\in\N$ que hay $\Omega_k\ge o$ de nivel $d+k$ con $[o,\Omega_k]$
+generada. Para $k=0$, $\Omega_0=o$ (Lema~\ref{lema:separa} a). Dado $\Omega_k$, buscamos un punto
+$p$ sobre $o$ con $p\nle\Omega_k$:
+\begin{itemize}
+\item si $o<\Omega_k$, Ax3.b aplicado a $o<\Omega_k$ con $w=d+1$ da $p$ de nivel $d+1$ con
+$o=\Omega_k\Dn p$; si fuera $p\le\Omega_k$, sería $\Omega_k\Dn p=p\ne o$;
+\item si $o=\Omega_k$, cualquier $p\ge o$ de nivel $d+1$ (Proposición~\ref{prop:u} e) sirve.
+\end{itemize}
+Entonces $\Omega_{k+1}=\Omega_k\Up p$ tiene nivel $d+k+1$ (Lema~\ref{lema:sup-punto}) y su
+ventana es generada (Lema~\ref{lema:separa} b). El espacio de dimensión $n$ es $\Omega_{n+1}$.
+Para el fondo de nivel $d$: dado cualquier objeto $a$, la Proposición~\ref{prop:u} e) da un objeto
+de nivel $d$ encima o debajo de $a$.
+\end{proof}
+\Lean{Hilbert/Generalizado.lean}{existe\_espacio, existe\_fondo, espacio\_hilbert\_en\_todo\_nivel}
+
+\begin{teo}[Grupo I de Hilbert en el sistema mínimo]\label{teo:hilbert}
+Todo modelo no vacío del sistema mínimo tiene, para cada $d\in\Z$, un fondo $o$ de nivel $d$ y un
+espacio $\Omega$ de dimensión $3$ sobre $o$ con ventana generada, en el que valen GI1--GI8. Lo
+mismo para espacios de cualquier dimensión $n$.
+\end{teo}
+\begin{proof}
+Teoremas~\ref{teo:existencia}, \ref{teo:GI1-5} y~\ref{teo:GI6-8}.
+\end{proof}
+\Lean{Consolidado/Sistema.lean}{hilbert\_grupo\_I}
+
+\noindent La relación $t$ es la incidencia entre niveles consecutivos
+(Proposición~\ref{prop:punto-t}) y Ax3.b es el axioma que garantiza que siempre hay un punto
+nuevo para subir de dimensión.
+
+\section{Modelos}
+
+\begin{ejem}[$\Q_+$]
+Sobre todo fondo hay espacios generados: sobre $1$, la ventana $[1,2\cdot3\cdot5\cdot7]$ es un
+espacio de dimensión $3$ generado, con puntos $2,3,5,7$; sus rectas son $6,10,14,15,21,35$ y sus
+planos $30,42,70,105$. Es la geometría de un tetraedro, pero las rectas tienen solo dos puntos:
+es una geometría finita muy pobre. Ventanas más grandes, como $[1,(2\cdot3\cdot5\cdot7)^2]$, no
+son generadas.
+\end{ejem}
+\Lean{Hilbert/Modelos.lean}{canedo\_hilbert, degenerada\_no\_generada}
+
+\begin{ejem}[$\mathrm{Lin}\,\R$: el modelo de $\R^n$ con niveles negativos]
+Si $U\le W$ son subespacios conmensurables, la ventana $[U,W]$ es isomorfa al retículo de
+subespacios de $W/U$, un espacio vectorial de dimensión $\delta W-\delta U$. Toda ventana es
+generada: un subespacio propio $Y$ de $W/U$ no contiene a todas las rectas vectoriales de
+$W/U$. Una ventana de altura $4$ es la geometría proyectiva del espacio $\R^4/\text{(fondo)}$, es
+decir, el espacio proyectivo de dimensión $3$, donde las rectas tienen infinitos puntos. El fondo
+puede tener cualquier nivel.
+\end{ejem}
+\Lean{Hilbert/Modelos.lean}{lin\_complementos, lin\_hilbert}
+
+\begin{ejem}[LibreP]
+Cumple GI1--GI8 en espacios generados de todo nivel y, además, tiene pares sin $m$
+(capítulo~\ref{cap:paralelas}).
+\end{ejem}
+\Lean{Hilbert/Modelos.lean}{libreP\_hilbert}
+
+\begin{historia}[title={Nota histórica: la base elegida}]
+Se consideraron dos formas de cerrar el grupo I. La adoptada (decisión del autor, 18 de diciembre
+de 2026) es la de este capítulo: GI1--GI5 sobre todo fondo, GI6--GI8 en los espacios generados,
+que existen en todo nivel y toda dimensión; no se agrega ningún axioma. La alternativa descartada
+era un axioma de \emph{complementos relativos}: toda ventana es generada. $\mathrm{Lin}\,K$ lo
+cumple, pero $\Q_+$ no (Contraejemplo~\ref{contra:degenerada}), así que se perderían los modelos
+aritméticos.
+\end{historia}
+\Lean{Hilbert/Modelos.lean}{toda\_ventana\_generada, canedo\_no\_complementos}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En $\Q_+$ sobre el fondo $1/6$, describa los puntos, las rectas y un espacio generado
+de dimensión $2$.\end{ejer}
+\begin{ejer} Pruebe directamente que $[1,2^2\cdot3]$ no es generada en $\Q_+$. ¿Qué axioma de
+Hilbert falla en ella?\end{ejer}
+\begin{ejer} En $\mathrm{Lin}\,\R$ sea $o=S_{-1}$. Dé tres puntos no colineales sobre $o$ y el
+plano que generan.\end{ejer}
+\begin{ejer} Use el Teorema~\ref{teo:herencia} para probar que en una ventana generada todo objeto
+$x$ es el supremo de los puntos que contiene.\end{ejer}
+
+% =====================================================================
+\chapter{Paralelismo}\label{cap:paralelismo}
+% =====================================================================
+
+El capítulo~\ref{cap:paralelas} definió las paralelas para calcular $M$. Aquí se estudian como
+relación geométrica: sus propiedades, su transitividad y el postulado de Playfair (``por un punto
+exterior a una recta pasa una única paralela'').
+
+Hay que distinguir dos nociones: \emph{no tener cota inferior común} y \emph{ser paralelas}
+(Definición~\ref{def:paralelas}), que agrega igualdad de nivel y $M=\delta+1$.
+
+\section{El operador $p$}
+
+\begin{defi}\label{def:p}
+Para $A\in\C$ y $y\in\Z$, $p(A)_y=\{B\in[y]:\ m(A,B)\text{ no existe}\}$ y $p(A)=\bigcup_y
+p(A)_y$. Decimos que $B$ \defin{no corta} a $A$ si $B\in p(A)$.
+\end{defi}
+
+\begin{prop}\label{prop:p}
+\begin{itemize}
+\item[a)] $B\in p(A)\iff A\in p(B)$; si $B\in p(A)$, entonces $A\not\cong B$ y $A,B$ no son
+comparables.
+\item[b)] Si $B\in p(A)$, $C\le B$ y $D\le A$, entonces $C\in p(D)$.
+\item[c)] Si $A\cong C$, entonces $p(A)=p(C)$.
+\item[d)] Si $X\le Y$, entonces $p(Y)\subset p(X)$. En particular $p(A\Up B)\subset p(A)\cap p(B)$
+y, si $m(A,B)$ existe, $p(A)\cup p(B)\subset p(A\Dn B)$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+Todo se sigue de que $m(X,Y)$ existe si y solo si $X$ e $Y$ tienen una cota inferior común
+(Proposición~\ref{prop:mM-basico} a). a) Es simétrico; si $A\le B$ o $A\cong B$, $A$ es cota
+común. b) Una cota común de $C$ y $D$ lo sería de $B$ y $A$. c) Proposición~\ref{prop:mM-basico}
+g). d) Es b) con $D=X$, $A=Y$ y $C=B$; luego se aplica a $A\le A\Up B$ y a $A\Dn B\le A$.
+\end{proof}
+
+\begin{obs}
+Estos enunciados (Proposiciones 44--47 del texto original) no tienen un teorema Lean propio; su
+prueba se reduce a resultados verificados.
+\end{obs}
+\Lean{Dimz/OrdenAlt.lean, Dimz/Seccion3.lean}{prop22cO, prop25O, prop15c}
+
+\begin{contra}[Dos objetos que no se cortan no generan ``un nivel más'']\label{contra:obs87}
+El texto original afirmaba: si $B\in p(A)$, entonces $\delta(A\Up B)=\max\{\delta A,\delta B\}+1$.
+Es falso. En el modelo \emph{Bloques} (Apéndice~\ref{ap:modelos}) sean $Q_0=e_{(0,1)}-e_{(0,0)}$ y
+$Q_1=e_{(1,1)}-e_{(1,0)}$, de nivel $0$. No tienen cota inferior común (una tendría exponentes
+negativos en los dos bloques), y su supremo coordenada a coordenada es $e_{(0,1)}+e_{(1,1)}$, de
+nivel $2$. Con Ax5 también falla: en LibreP, $10$ y $21$ son de nivel $2$, no se cortan, y
+$\delta(210)=4$. Lo correcto es el Corolario~\ref{coro:fuertes}.
+\end{contra}
+\Lean{Dimz/Opcion1.lean}{obs8\_7\_falla}
+
+\begin{intuicion}
+Es el análogo de dos planos de $\R^4$ que no se cortan y comparten una sola dirección: generan todo
+$\R^4$ (en proyectivo, dos niveles más arriba que cada uno), no un espacio de dimensión $3$.
+\end{intuicion}
+
+\section{Propiedades de las paralelas}
+
+\begin{prop}[Propiedades de $\pll$]\label{prop:pll}
+\begin{itemize}
+\item[a)] $\pll$ es reflexiva, simétrica y compatible con $\cong$.
+\item[b)] Si $C\pll D$ y $m(C,D)$ existe, entonces $C\cong D$. Es decir, dos paralelas distintas no
+se cortan.
+\item[c)] Con Ax2, Ax4 y Ax5: $A\pll B\iff\delta A=\delta B=d(A,B)$.
+\item[d)] Si $A\le B$, entonces $d(A,B)=\delta A$.
+\item[e)] $d$ es simétrica, compatible con $\cong$ y, con Ax5, monótona.
+\end{itemize}
+\end{prop}
+\begin{proof}
+a) y b) son inmediatas de la definición. c) Si $A\pll B$, el par $(A,B)$ da
+$\delta A\in\Dir(A,B)$, y $d\le\min=\delta A$. Recíprocamente, si $\delta A=\delta B=d(A,B)$: si
+$m(A,B)$ existe, $m=d=\delta A$ (Teorema~\ref{teo:Ax5-derivado}) y $A\Dn B$ tiene el nivel de $A$,
+así que $A\cong B$; si no existe, la fórmula unificada da $M=\delta A+\delta A-\delta A+1$.
+d) $m(A,B)=\delta A$ y se aplica el Teorema~\ref{teo:Ax5-derivado} ii) (o directamente: $A\pll
+A$ da $\delta A\in\Dir$). e) Proposición~\ref{prop:cadenas-general} a).
+\end{proof}
+\Lean{Dimz/Direccion.lean, Dimz/Ax45.lean}{paraleloO\_refl, paraleloO\_symm, paraleloO\_cong, paraleloO\_con\_m, paraleloO\_iff\_ax5, dComun\_de\_u, paralelas\_bajo\_m, dComun\_comm, dComun\_cong, dComun\_mono}
+
+\begin{contra}[Sin Ax5, $d$ no es monótona]
+En Bloques sean $R_0=-2e_{(0,0)}$, $R_1=-2e_{(1,0)}$ (nivel $-2$) y $\mathbf 0$ (nivel $0$). Se
+tiene $R_0\le\mathbf0$. Pero $\Dir(R_0,R_1)=\emptyset$: si $C\le R_0$ y $D\le R_1$, entonces
+$C_{(0,0)}\le-2$ y $D_{(0,0)}\ge0$ (los negativos de $D$ están en el bloque $1$), así que el
+supremo $C\vee D$ tiene nivel $\ge\delta C+2$ y nunca son paralelas. En cambio
+$d(\mathbf0,R_1)=-2$. Esto prueba además que Bloques no cumple Ax5.
+\end{contra}
+\Lean{Dimz/Direccion.lean, Dimz/Ax45.lean}{no\_axDireccion, dComun\_no\_monotona}
+
+\section{Transitividad y postulado de Playfair}
+
+\begin{teo}[La transitividad implica la unicidad]\label{teo:unicidad}
+Si $\pll$ es transitiva, por cada objeto $P$ pasa a lo sumo una paralela a $D$: si $P\le C$,
+$P\le C'$, $C\pll D$ y $C'\pll D$, entonces $C\cong C'$. (No usa ningún axioma.)
+\end{teo}
+\begin{proof}
+Por simetría y transitividad, $C\pll C'$; como $P$ es cota inferior común, $m(C,C')$ existe y la
+Proposición~\ref{prop:pll} b) da $C\cong C'$.
+\end{proof}
+\Lean{Dimz/Ax45.lean}{unicidad\_de\_transitividad}
+
+\begin{contra}[Sin Ax5, el paralelismo no es transitivo]\label{contra:bloques-pll}
+En Bloques sean $P_0=-e_{(0,0)}$, $P_1=-e_{(1,0)}$, $P_2=-e_{(0,1)}$ (nivel $-1$) y
+$P_t=-e_{(0,0)}-e_{(0,1)}$ (nivel $-2$). $P_0$ y $P_1$ no tienen cota común (bloques distintos) y
+su supremo es $\mathbf0$, de nivel $0$: son paralelas. Igual $P_2\pll P_1$. Pero $P_0$ y $P_2$ se
+cortan en $P_t$ y son distintas: no son paralelas. Además $P_t\le P_0$, $P_t\le P_2$, y ambas
+son paralelas a $P_1$: dos paralelas distintas a $P_1$ por un mismo ``punto''.
+\end{contra}
+\Lean{Dimz/Paralelismo.lean, Dimz/Ax45.lean}{Bloques, P₀, P₁, P₂, Pt, sin\_m\_bloques, paralelo\_no\_transitivo, dos\_paralelas\_por\_un\_punto}
+
+\begin{prop}[Paralelismo en LibreP]\label{prop:LibreP-pll}
+En LibreP, que cumple el sistema mínimo y tiene pares sin $m$:
+\begin{itemize}
+\item[a)] $\pll$ es transitiva y vale la unicidad de Playfair;
+\item[b)] falla la existencia: $P=2\cdot5/7^2$ tiene nivel $0=\delta(2)-1$ y no hay ninguna
+paralela a $2$ que pase por $P$.
+\end{itemize}
+\end{prop}
+\begin{proof}
+Las paralelas distintas en LibreP son exactamente los pares $\{2z,3z\}$ (con $z$ coprimo con
+$6$): un objeto de la forma $2a$ solo es paralelo, además de a sí mismo, a $3a$, y viceversa. De
+ahí a). Para b), las paralelas a $2$ son $2$ y $3$, y ninguna es múltiplo de $P$ (el exponente de
+$5$ es $1$ en $P$ y $0$ en ambas).
+\end{proof}
+\Lean{Dimz/Ax5LibreP.lean}{resumen\_paralelismo, sin\_paralela\_por\_Pq}
+
+\begin{obs}
+En $\Q_+$, en los modelos de exponentes y en $\mathrm{Lin}\,K$ todos los pares tienen $m$, así que
+$\pll$ coincide con $\cong$. En el modelo afín hay paralelas en el sentido usual
+(Ejemplo~\ref{ej:paralelas-afin}).
+\end{obs}
+
+\begin{nota}[Problema abierto]
+No se sabe si el sistema mínimo (con Ax5) implica la transitividad de $\pll$. Si la implica, la
+unicidad de Playfair es un teorema (Teorema~\ref{teo:unicidad}). La existencia de Playfair no se
+sigue del sistema mínimo (Proposición~\ref{prop:LibreP-pll}); si se la quiere, hay que agregarla
+como axioma o restringirla a ventanas adecuadas.
+\end{nota}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+\begin{ejer} En Bloques, encuentre dos objetos de nivel $1$ que no se cortan y cuyo supremo
+tiene nivel $3$.\end{ejer}
+\begin{ejer} En el modelo afín $\Af\R$ sea $P=S_{-1}+\gen{e_0+e_2}$ (nivel $0$). Encuentre una
+paralela a $S_1$ que contenga a $P$. (Sugerencia: agregue $e_{-1}$.)\end{ejer}
+
+% =====================================================================
+\appendix
+\chapter{Catálogo de modelos}\label{ap:modelos}
+% =====================================================================
+
+Todos los modelos de este apéndice son órdenes graduados con la estructura de conglomerado que
+da la receta del Teorema~\ref{teo:receta}: $t$ es la relación de cubrimiento, $\le$ es el orden y
+$\delta$ el rango. Para cada uno se indica dónde aparece en el texto y qué axiomas cumple.
+
+\section{Modelos del sistema mínimo}
+
+\paragraph{$\Q_+$ y $\Zfin$ (modelo aritmético).} Objetos: los racionales positivos, o
+equivalentemente los vectores de exponentes $v\in\Zfin$ (funciones $\N\to\Z$ de soporte finito,
+una coordenada por primo). $\delta(v)=\sum_iv_i$; $A\le B$ si $B/A$ es entero (coordenada a
+coordenada); $A\,t\,B$ si $B=A\cdot p$ con $p$ primo; $\cong$ es la igualdad. Ínfimo: $\gcd$;
+supremo: $\mathrm{mcm}$ (mínimo y máximo de exponentes). Cumple el sistema mínimo y todo par tiene
+$m$; es distributivo. Ejemplos~\ref{ej:Qmas}, \ref{ej:mM-Qmas}, \ref{ej:Ax3-Qmas}.
+\Lean{Dimz/ModeloLibre.lean, Consolidado/Sistema.lean}{Libre, consistencia, minimo\_canedo}
+
+\paragraph{DFU y $\Q^\times$.} Sea $R$ un dominio de factorización única con cuerpo de fracciones
+$F$. Objetos: $F^\times$; $\delta$ es el número de factores irreducibles con signo (los del
+denominador cuentan negativo); $A\,t\,B$ si $B=A\pi$ con $\pi$ irreducible. Dos elementos
+asociados ($A=\varepsilon B$, $\varepsilon$ unidad) son congruentes y distintos. Con $R=\Z$ se
+obtiene $\Q^\times$ (Ejemplo~\ref{ej:Qsigno}): $q\cong-q$. Cumple el sistema mínimo, con $\cong$
+distinta de la igualdad. La formalización usa pares (exponentes, unidad).
+\Lean{Dimz/ModeloLibre.lean, Dimz/SistemaOpcion1.lean, Consolidado/Sistema.lean}{cong\_sin\_igualdad, consistencia\_sistema\_opcion1\_dfu, minimo\_dfu}
+
+\paragraph{$\Lin\K$ (subespacios conmensurables).} Sección~\ref{sec:vect} y
+Ejemplo~\ref{ej:Lin}. Objetos: subespacios $W$ de $\K^{(\Z)}$ con $S_a\subset W\subset S_b$
+para algunos $a\le b$; $\delta(W)=a+\dim(W/S_a)$; orden: inclusión; ínfimo: intersección;
+supremo: suma. Cumple el sistema mínimo, todo par tiene $m$, no es distributivo (contiene un rombo
+$M_3$) y toda ventana es generada. Es el modelo de $\R^n$ con niveles negativos.
+\Lean{Dimz/Lineal.lean, Consolidado/Sistema.lean, Hilbert/Modelos.lean}{sistema\_lineal, rombo, minimo\_lineal, lin\_complementos}
+
+\paragraph{Modelo afín $\Af\K$.} Objetos: los $W\in\Lin\K$ que no están contenidos en el
+hiperplano $H=\{f: f(0)=0\}$. Es $\Lin\K$ menos ``lo que está en el infinito'': dos objetos cuya
+intersección cae dentro de $H$ no tienen cota inferior común en el modelo (son paralelos o se
+cruzan). Cumple el sistema mínimo y tiene pares sin $m$. Ejemplo~\ref{ej:paralelas-afin}.
+\Lean{Dimz/ModeloAfin.lean, Consolidado/Sistema.lean}{sistema\_afin, afin\_sin\_m, consistencia\_afin, minimo\_afin}
+
+\paragraph{LibreP.} Dentro de $\Q_+$, los números $2s$, $3s$, $6s$ con $s$ coprimo con $6$ (en
+exponentes: $v_0,v_1\in\{0,1\}$, no ambos $0$; las demás coordenadas libres). Orden, $\delta$ y
+$t$ heredados de $\Q_+$. Los pares $2a$, $3b$ no tienen cota inferior común. Cumple el sistema
+mínimo, tiene pares sin $m$ ($2\pll3$, $M(2,3)=2$, $d=1$), el paralelismo es transitivo y falla
+la existencia de Playfair. Ejemplos~\ref{ej:sin-m-LibreP}, \ref{ej:paralelas-LibreP},
+Contraejemplo~\ref{contra:caso-mixto}, Proposición~\ref{prop:LibreP-pll}.
+\Lean{Dimz/ModeloLibreP.lean, Dimz/Ax5LibreP.lean, Consolidado/Sistema.lean, Hilbert/Modelos.lean}{consistencia\_sistema\_opcion1\_con\_paralelas, resumen\_paralelismo, minimo\_libreP, libreP\_hilbert}
+
+\section{Modelos que fallan algún axioma}
+
+\paragraph{Bloques.} Objetos: vectores $v:\{0,1\}\times\N\to\Z$ de soporte finito (dos bloques
+de infinitas coordenadas) cuyos exponentes negativos están todos en un mismo bloque. Orden
+coordenada a coordenada, $\delta=\sum v$. Dos objetos con negativos en bloques distintos no tienen
+cota inferior común, pero sí supremo. Cumple Ax1--Ax4 y falla Ax5. Contraejemplos~\ref{contra:obs87}
+y~\ref{contra:bloques-pll}.
+\Lean{Dimz/Paralelismo.lean, Dimz/Opcion1.lean, Dimz/Direccion.lean}{Bloques, consistencia\_opcion1, no\_axDireccion}
+
+\paragraph{Separadores de la independencia.} Cada uno falla exactamente un axioma
+(Teorema~\ref{teo:independencia}):
+\begin{itemize}
+\item duplicado del $0$ (falla Ax1): Contraejemplo~\ref{contra:duplicado};
+\item corbata $\times\Zfin$ (falla Ax2): Contraejemplos~\ref{contra:corbata}
+y~\ref{contra:corbata-Ax2};
+\item $\mathrm{Caja}_{\ge0}$ y $\mathrm{Caja}_{\le0}$ (fallan Ax3.a y Ax3.b):
+Contraejemplo~\ref{contra:cajas};
+\item hexágono $\times\Zfin$ (falla Ax4): Contraejemplos~\ref{contra:hexagono}
+y~\ref{contra:hexagono-Ax4};
+\item gancho $\times\Zfin$ (falla Ax5): Contraejemplo~\ref{contra:gancho}.
+\end{itemize}
+\Lean{Dimz/Indep/Tabla.lean}{tabla\_consistencia, tabla\_ax1, tabla\_ax2b, tabla\_ax3a, tabla\_ax3b, tabla\_ax4, tabla\_ax5i}
+
+\paragraph{$\Z\times\Z$ y $\Z\times\{0,1\}$.} $\Z\times\Z$ con el orden producto
+(Ejemplo~\ref{ej:ZZ}) cumple Ax1, Ax2, Ax4 y Ax5 pero no Ax3 (Contraejemplo~\ref{contra:ZZ-Ax3}):
+faltan ``primos nuevos''. $\Z\times\{0,1\}$ (Ejemplo~\ref{ej:ZBool}) falla Ax2
+(Contraejemplo~\ref{contra:ZBool-Ax2}).
+\Lean{Dimz/Seccion6.lean, Dimz/SistemaOpcion1.lean}{ZZ\_no\_ax3, ZZ\_opcion1}
+
+\section{Representación}
+
+Los modelos en los que todo par tiene $m$ son, en el cociente, retículos graduados modulares (la
+dirección ``modelo $\Rightarrow$ retículo'' está verificada en Lean). Los de exponentes ($\Q_+$, DFU) son distributivos.
+$\Lin\K$ muestra que no todo modelo sin paralelas es de exponentes
+(Teorema~\ref{teo:no-exponentes}).
+
+% =====================================================================
+\chapter{Correspondencia con Lean}\label{ap:lean}
+% =====================================================================
+
+Todos los enunciados de este texto marcados con una línea gris ``Lean:'' están formalizados y
+verificados en el asistente de pruebas Lean~4, en el proyecto
+\texttt{hipotesis-op1/consolidado/lean/} (librerías \texttt{Dimz}, \texttt{Hilbert} y
+\texttt{Consolidado}). La compilación completa no tiene errores ni pruebas pendientes
+(\texttt{sorry}), y los teoremas dependen solo de los axiomas estándar de Lean
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); el segundo es la versión de
+Lean del axioma de elección.
+
+La tabla siguiente reúne todas esas líneas, en el orden del texto. Cada nombre se verificó
+contra las declaraciones del proyecto Lean: existe y está en uno de los archivos indicados.
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{6.7cm}|}
+\hline
+\textbf{En el texto} & \textbf{Archivo} & \textbf{Nombres Lean} \\ \hline
+\endhead
+Def.~\ref{def:estructura} & \texttt{Dimz/Seccion1.lean} & \texttt{class EstructuraConglomerado} \\ \hline
+Prop.~\ref{prop:niveles} & \texttt{Dimz/Seccion1.lean} & \texttt{prop4\_delta\_sobreyectiva}, \texttt{prop6\_elementos\_diferentes}, \texttt{prop7\_escala\_arriba}, \texttt{prop8\_escala\_abajo} \\ \hline
+Def.~\ref{def:cong} & \texttt{Dimz/Seccion2.lean} & \texttt{Semicong}, \texttt{Cong}, \texttt{obs2\_1} \\ \hline
+Ej.~\ref{ej:cong-signo} & \texttt{Dimz/ModeloLibre.lean} & \texttt{cong\_sin\_igualdad} \\ \hline
+Ax1 (coherencia) & \texttt{Dimz/Seccion2.lean} & \texttt{class Ax1} \\ \hline
+Ax1 (coherencia) & \texttt{Dimz/Ax1c.lean} & \texttt{ax1\_iff\_ax1c} \\ \hline
+Contraej.~\ref{contra:duplicado} & \texttt{Dimz/Indep/Duplicado.lean}, \texttt{Dimz/Indep/Tabla.lean} & \texttt{Dup}, \texttt{dup\_falla\_ax1}, \texttt{tabla\_ax1} \\ \hline
+Prop.~\ref{prop:cong} & \texttt{Dimz/Seccion2.lean} & \texttt{prop9a}, \texttt{prop9b}, \texttt{prop10\_cong\_equivalencia}, \texttt{prop11\_semicong\_orden}, \texttt{prop12\_cong\_compatible\_t}, \texttt{cong\_compatible\_t\_derecha} \\ \hline
+Def.~\ref{def:u} & \texttt{Dimz/Seccion3.lean} & \texttt{U} \\ \hline
+Prop.~\ref{prop:u} & \texttt{Dimz/Seccion3.lean} & \texttt{prop13a}, \texttt{prop13b}, \texttt{prop13c}, \texttt{prop13d}, \texttt{prop14a}, \texttt{prop14b}, \texttt{prop15a}, \texttt{prop15b}, \texttt{prop15c}, \texttt{prop16a}, \texttt{prop16b}, \texttt{prop13\_nota} \\ \hline
+Def.~\ref{def:orbitas} & \texttt{Dimz/Seccion3.lean} & \texttt{uSup}, \texttt{uInf}, \texttt{uSup2}, \texttt{uInf2}, \texttt{orbSup}, \texttt{orbInf}, \texttt{orbSup2}, \texttt{orbInf2} \\ \hline
+Prop.~\ref{prop:orbitas} & \texttt{Dimz/Seccion3.lean} & \texttt{obs3\_10}, \texttt{obs3\_12}, \texttt{obs3\_14} \\ \hline
+Teo.~\ref{teo:cociente} & \texttt{Dimz/Cociente.lean} & \texttt{Clase}, \texttt{mk\_eq}, \texttt{δC}, \texttt{U\_congr}, \texttt{partialOrder} \\ \hline
+Teo.~\ref{teo:receta} & \texttt{Dimz/Indep/OrdenGrad.lean} & \texttt{class OrdenGrad}, \texttt{toEstructura}, \texttt{semicong\_eq}, \texttt{cong\_iff}, \texttt{ax1}, \texttt{u\_iff} \\ \hline
+Prop.~\ref{prop:cotas-niveles} & \texttt{Dimz/OrdenAlt.lean} & \texttt{bddAbove\_orbInf2O}, \texttt{mVal\_isGreatestO}, \texttt{MValO\_isLeast} \\ \hline
+Def.~\ref{def:mM} & \texttt{Dimz/Seccion4.lean}, \texttt{Dimz/OrdenAlt.lean} & \texttt{mVal}, \texttt{mExiste}, \texttt{MValO} \\ \hline
+Prop.~\ref{prop:mM-basico} & \texttt{Dimz/OrdenAlt.lean} & \texttt{obs4\_4O}, \texttt{obs4\_6O}, \texttt{obs4\_7O}, \texttt{obs4\_8O}, \texttt{obs4\_9O}, \texttt{obs4\_10O}, \texttt{prop24aO}, \texttt{prop24bO}, \texttt{prop25O} \\ \hline
+Ax2 (incidencia) & \texttt{Consolidado/Sistema.lean} & \texttt{Ax2bLibre}, \texttt{ax2bLibre\_iff} \\ \hline
+Teo.~\ref{teo:Ax2-derivados} & \texttt{Consolidado/Sistema.lean}, \texttt{Dimz/Indep/Abstracto.lean} & \texttt{axiomas\_derivados}, \texttt{ax2b\_cota}, \texttt{ax2b\_ax2a}, \texttt{ax2O\_iff\_ax2b} \\ \hline
+Cor.~\ref{coro:fundamental} & \texttt{Dimz/OrdenAlt.lean} & \texttt{prop21aO}, \texttt{prop21bO}, \texttt{prop22aO}, \texttt{prop22bO}, \texttt{prop22cO}, \texttt{prop23O}, \texttt{prop26aO}, \texttt{prop26bO}, \texttt{prop27aO}, \texttt{prop27bO}, \texttt{prop28aO}, \texttt{prop28bO} \\ \hline
+Contraej.~\ref{contra:corbata-Ax2} & \texttt{Dimz/Indep/Tabla.lean} & \texttt{tabla\_ax2b} \\ \hline
+Contraej.~\ref{contra:corbata-Ax2} & \texttt{Dimz/Opcion1.lean}, \texttt{Dimz/Paralelismo.lean} & \texttt{ax2O\_iff\_sinFormula}, \texttt{ax2\_iff\_sinFormula} \\ \hline
+Def.~\ref{def:flechas} & \texttt{Dimz/OrdenAlt.lean}, \texttt{Hilbert/Puente.lean} & \texttt{flechaArribaO}, \texttt{arriba\_specO}, \texttt{flechaAbajoO}, \texttt{arribaO\_le}, \texttt{le\_abajoO}, \texttt{isGLB\_abajo} \\ \hline
+Prop.~\ref{prop:flechas} & \texttt{Dimz/OrdenAlt.lean}, \texttt{Dimz/Cociente.lean}, \texttt{Dimz/Ax45.lean} & \texttt{prop29aO}, \texttt{prop29bO}, \texttt{prop29cO}, \texttt{prop29dO}, \texttt{prop29eO}, \texttt{prop30aO}, \texttt{prop30eO}, \texttt{prop31aO}, \texttt{prop33aO}, \texttt{prop35aO}, \texttt{prop36aO}, \texttt{prop38aO}, \texttt{prop39aO}, \texttt{prop39bO}, \texttt{arriba\_assoc\_cociente}, \texttt{MValO\_arriba\_de\_u} \\ \hline
+Prop.~\ref{prop:flechas} & \texttt{Dimz/Lineal.lean}, \texttt{Dimz/Exponentes.lean} & \texttt{rombo}, \texttt{respuesta\_negativa} \\ \hline
+Ax3 (construcción) & \texttt{Dimz/OrdenAlt.lean} & \texttt{Ax3O} \\ \hline
+Prop.~\ref{prop:Ax3-orden} & \texttt{Dimz/Opcion1.lean}, \texttt{Dimz/Paralelismo.lean}, \texttt{Dimz/Indep/Abstracto.lean}, \texttt{Dimz/Indep/Caja.lean} & \texttt{ax3O\_iff\_orden}, \texttt{Ax3Orden}, \texttt{ax3O\_iff\_ax3Orden}, \texttt{Ax3a}, \texttt{Ax3b}, \texttt{ax3Orden\_iff} \\ \hline
+Ej.~\ref{ej:Ax3-Qmas} & \texttt{Dimz/ModeloLibre.lean} & \texttt{consistencia} \\ \hline
+Ej.~\ref{ej:Ax3-Qmas} & \texttt{Dimz/Lineal.lean} & \texttt{sistema\_lineal} \\ \hline
+Contraej.~\ref{contra:ZZ-Ax3} & \texttt{Dimz/Seccion6.lean} & \texttt{ZZ\_no\_ax3} \\ \hline
+Contraej.~\ref{contra:cajas} & \texttt{Dimz/Indep/Caja.lean}, \texttt{Dimz/Indep/Tabla.lean} & \texttt{sMas\_falla\_ax3a}, \texttt{sMenos\_falla\_ax3b}, \texttt{sMas\_resto}, \texttt{sMenos\_resto}, \texttt{tabla\_ax3a}, \texttt{tabla\_ax3b} \\ \hline
+Prop.~\ref{prop:Ax3-consecuencias} & \texttt{Dimz/OrdenAlt.lean} & \texttt{prop37O}, \texttt{prop41aO}, \texttt{prop41bO}, \texttt{prop42O}, \texttt{prop43O} \\ \hline
+Ax4 (modular) & \texttt{Dimz/Opcion1.lean} & \texttt{class ModularO} \\ \hline
+Ax4 (modular) & \texttt{Dimz/Opcion1.lean} & \texttt{formula\_modularO}, \texttt{modular\_iff\_formula} \\ \hline
+Contraej.~\ref{contra:hexagono-Ax4} & \texttt{Dimz/Indep/Tabla.lean} & \texttt{tabla\_ax4} \\ \hline
+Prop.~\ref{prop:rombo-cadenas} & \texttt{Dimz/Ax45.lean} & \texttt{rombo}, \texttt{mismo\_nivel}, \texttt{ley\_cadenas}, \texttt{alternativa\_cubrimiento}, \texttt{subida\_acotada} \\ \hline
+Teo.~\ref{teo:dedekind} & \texttt{Dimz/Ax45.lean} & \texttt{ley\_modular\_dedekind} \\ \hline
+Teo.~\ref{teo:no-exponentes} & \texttt{Dimz/Exponentes.lean}, \texttt{Dimz/Lineal.lean} & \texttt{respuesta\_negativa}, \texttt{respuesta\_negativa\_Q}, \texttt{rombo}, \texttt{sistema\_lineal} \\ \hline
+Def.~\ref{def:paralelas} & \texttt{Dimz/Direccion.lean} & \texttt{ParaleloO} \\ \hline
+Def.~\ref{def:dir} & \texttt{Dimz/Direccion.lean} & \texttt{dirSet}, \texttt{dComun}, \texttt{dirSet\_le} \\ \hline
+Ej.~\ref{ej:paralelas-afin} & \texttt{Dimz/ModeloAfin.lean} & \texttt{afin\_sin\_m}, \texttt{sistema\_afin} \\ \hline
+Ax5 (dirección) & \texttt{Dimz/Indep/Abstracto.lean} & \texttt{Ax5i} \\ \hline
+Contraej.~\ref{contra:gancho} & \texttt{Dimz/Indep/SepProducto.lean}, \texttt{Dimz/Indep/Tabla.lean} & \texttt{gancho\_falla\_ax5i}, \texttt{tabla\_ax5i} \\ \hline
+Lema~\ref{lema:paso} & \texttt{Dimz/Indep/Abstracto.lean} & \texttt{paso} \\ \hline
+Teo.~\ref{teo:Ax5-derivado} & \texttt{Dimz/Indep/Abstracto.lean}, \texttt{Dimz/Indep/Tabla.lean} & \texttt{ax5ii\_de}, \texttt{ax5iii\_de}, \texttt{axDireccion\_iff\_ax5i}, \texttt{dep\_ax5} \\ \hline
+Def.~\ref{def:mu} & \texttt{Dimz/Negativos.lean} & \texttt{infimoIdeal} \\ \hline
+Teo.~\ref{teo:formula-unificada} & \texttt{Dimz/Direccion.lean}, \texttt{Dimz/Ax45.lean}, \texttt{Consolidado/Sistema.lean} & \texttt{formula\_unificada}, \texttt{MValO\_formula\_mu}, \texttt{formula\_unificada\_minimo} \\ \hline
+Cor.~\ref{coro:fuertes} & \texttt{Dimz/Ax45.lean}, \texttt{Dimz/Direccion.lean} & \texttt{MValO\_sin\_m}, \texttt{sin\_m\_fuerte\_iff}, \texttt{obs8\_7\_paralelas\_fuertes} \\ \hline
+Prop.~\ref{prop:cadenas-general} & \texttt{Dimz/Ax45.lean} & \texttt{dirSet\_mono}, \texttt{dComun\_mono\_ax5}, \texttt{infimoIdeal\_mono}, \texttt{ley\_cadenas\_general}, \texttt{MValO\_lipschitz}, \texttt{alternativa\_general}, \texttt{caso\_mixto} \\ \hline
+Def.~\ref{def:sistemas} & \texttt{Consolidado/Sistema.lean} & \texttt{SistemaMinimo}, \texttt{SistemaCompleto} \\ \hline
+Teo.~\ref{teo:equivalencia} & \texttt{Consolidado/Sistema.lean} & \texttt{completo\_iff\_minimo}, \texttt{axiomas\_derivados} \\ \hline
+Teo.~\ref{teo:oficial-minimo} & \texttt{Dimz/SistemaOpcion1.lean}, \texttt{Consolidado/Sistema.lean} & \texttt{oficial\_implica\_opcion1}, \texttt{oficial\_implica\_minimo} \\ \hline
+Teo.~\ref{teo:independencia} & \texttt{Dimz/Indep/Tabla.lean} & \texttt{tabla\_consistencia}, \texttt{tabla\_ax1}, \texttt{tabla\_ax2b}, \texttt{tabla\_ax3a}, \texttt{tabla\_ax3b}, \texttt{tabla\_ax4}, \texttt{tabla\_ax5i} \\ \hline
+Prop.~\ref{prop:recta-m} & \texttt{Hilbert/Global.lean} & \texttt{recta\_iff\_m} \\ \hline
+Prop.~\ref{prop:corte-profundo} & \texttt{Hilbert/Global.lean} & \texttt{pares\_corte\_profundo} \\ \hline
+Prop.~\ref{prop:corte-profundo} & \texttt{Hilbert/Global.lean} & \texttt{no\_hilbert\_I1}, \texttt{no\_hilbert\_I3}, \texttt{no\_hilbert\_I6}, \texttt{hilbert\_I2}, \texttt{hilbert\_I4}, \texttt{hilbert\_I5}, \texttt{hilbert\_I7\_recta}, \texttt{hilbert\_I7\_plano}, \texttt{hilbert\_I8} \\ \hline
+Def.~\ref{def:fondo} & \texttt{Hilbert/Generalizado.lean} & \texttt{Punto}, \texttt{Recta}, \texttt{Plano}, \texttt{EspacioN}, \texttt{ColSobre}, \texttt{CopSobre} \\ \hline
+Prop.~\ref{prop:punto-t} & \texttt{Hilbert/Modelos.lean} & \texttt{punto\_iff\_t} \\ \hline
+Lema~\ref{lema:sup-punto} & \texttt{Hilbert/Generalizado.lean} & \texttt{glb\_punto}, \texttt{δ\_sup\_punto} \\ \hline
+Teo.~\ref{teo:GI1-5} & \texttt{Hilbert/Generalizado.lean} & \texttt{GI1}, \texttt{GI2}, \texttt{GI3}, \texttt{GI4}, \texttt{GI5}, \texttt{ne\_of\_noCol}, \texttt{punto\_ne\_le} \\ \hline
+Teo.~\ref{teo:GI6-recta} & \texttt{Hilbert/Generalizado.lean} & \texttt{GI6\_recta} \\ \hline
+Contraej.~\ref{contra:degenerada} & \texttt{Hilbert/Modelos.lean} & \texttt{degenerada\_no\_generada} \\ \hline
+Def.~\ref{def:generada} & \texttt{Hilbert/Generalizado.lean} & \texttt{Separa} \\ \hline
+Lema~\ref{lema:separa} & \texttt{Hilbert/Generalizado.lean} & \texttt{separa\_fondo}, \texttt{separa\_punto}, \texttt{separa\_sup} \\ \hline
+Teo.~\ref{teo:herencia} & \texttt{Hilbert/Generalizado.lean} & \texttt{sep\_hered\_aux}, \texttt{sep\_hered} \\ \hline
+Teo.~\ref{teo:GI6-8} & \texttt{Hilbert/Generalizado.lean} & \texttt{GI6}, \texttt{GI7\_recta}, \texttt{GI7\_plano}, \texttt{GI8} \\ \hline
+Teo.~\ref{teo:existencia} & \texttt{Hilbert/Generalizado.lean} & \texttt{existe\_espacio}, \texttt{existe\_fondo}, \texttt{espacio\_hilbert\_en\_todo\_nivel} \\ \hline
+Teo.~\ref{teo:hilbert} & \texttt{Consolidado/Sistema.lean} & \texttt{hilbert\_grupo\_I} \\ \hline
+Teo.~\ref{teo:hilbert} & \texttt{Hilbert/Modelos.lean} & \texttt{canedo\_hilbert}, \texttt{degenerada\_no\_generada} \\ \hline
+Teo.~\ref{teo:hilbert} & \texttt{Hilbert/Modelos.lean} & \texttt{lin\_complementos}, \texttt{lin\_hilbert} \\ \hline
+Teo.~\ref{teo:hilbert} & \texttt{Hilbert/Modelos.lean} & \texttt{libreP\_hilbert} \\ \hline
+Teo.~\ref{teo:hilbert} & \texttt{Hilbert/Modelos.lean} & \texttt{toda\_ventana\_generada}, \texttt{canedo\_no\_complementos} \\ \hline
+Prop.~\ref{prop:p} & \texttt{Dimz/OrdenAlt.lean}, \texttt{Dimz/Seccion3.lean} & \texttt{prop22cO}, \texttt{prop25O}, \texttt{prop15c} \\ \hline
+Contraej.~\ref{contra:obs87} & \texttt{Dimz/Opcion1.lean} & \texttt{obs8\_7\_falla} \\ \hline
+Prop.~\ref{prop:pll} & \texttt{Dimz/Direccion.lean}, \texttt{Dimz/Ax45.lean} & \texttt{paraleloO\_refl}, \texttt{paraleloO\_symm}, \texttt{paraleloO\_cong}, \texttt{paraleloO\_con\_m}, \texttt{paraleloO\_iff\_ax5}, \texttt{dComun\_de\_u}, \texttt{paralelas\_bajo\_m}, \texttt{dComun\_comm}, \texttt{dComun\_cong}, \texttt{dComun\_mono} \\ \hline
+Prop.~\ref{prop:pll} & \texttt{Dimz/Direccion.lean}, \texttt{Dimz/Ax45.lean} & \texttt{no\_axDireccion}, \texttt{dComun\_no\_monotona} \\ \hline
+Teo.~\ref{teo:unicidad} & \texttt{Dimz/Ax45.lean} & \texttt{unicidad\_de\_transitividad} \\ \hline
+Contraej.~\ref{contra:bloques-pll} & \texttt{Dimz/Paralelismo.lean}, \texttt{Dimz/Ax45.lean} & \texttt{Bloques}, \texttt{P₀}, \texttt{P₁}, \texttt{P₂}, \texttt{Pt}, \texttt{sin\_m\_bloques}, \texttt{paralelo\_no\_transitivo}, \texttt{dos\_paralelas\_por\_un\_punto} \\ \hline
+Prop.~\ref{prop:LibreP-pll} & \texttt{Dimz/Ax5LibreP.lean} & \texttt{resumen\_paralelismo}, \texttt{sin\_paralela\_por\_Pq} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/ModeloLibre.lean}, \texttt{Consolidado/Sistema.lean} & \texttt{Libre}, \texttt{consistencia}, \texttt{minimo\_canedo} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/ModeloLibre.lean}, \texttt{Dimz/SistemaOpcion1.lean}, \texttt{Consolidado/Sistema.lean} & \texttt{cong\_sin\_igualdad}, \texttt{consistencia\_sistema\_opcion1\_dfu}, \texttt{minimo\_dfu} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/Lineal.lean}, \texttt{Consolidado/Sistema.lean}, \texttt{Hilbert/Modelos.lean} & \texttt{sistema\_lineal}, \texttt{rombo}, \texttt{minimo\_lineal}, \texttt{lin\_complementos} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/ModeloAfin.lean}, \texttt{Consolidado/Sistema.lean} & \texttt{sistema\_afin}, \texttt{afin\_sin\_m}, \texttt{consistencia\_afin}, \texttt{minimo\_afin} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/ModeloLibreP.lean}, \texttt{Dimz/Ax5LibreP.lean}, \texttt{Consolidado/Sistema.lean}, \texttt{Hilbert/Modelos.lean} & \texttt{consistencia\_sistema\_opcion1\_con\_paralelas}, \texttt{resumen\_paralelismo}, \texttt{minimo\_libreP}, \texttt{libreP\_hilbert} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/Paralelismo.lean}, \texttt{Dimz/Opcion1.lean}, \texttt{Dimz/Direccion.lean} & \texttt{Bloques}, \texttt{consistencia\_opcion1}, \texttt{no\_axDireccion} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/Indep/Tabla.lean} & \texttt{tabla\_consistencia}, \texttt{tabla\_ax1}, \texttt{tabla\_ax2b}, \texttt{tabla\_ax3a}, \texttt{tabla\_ax3b}, \texttt{tabla\_ax4}, \texttt{tabla\_ax5i} \\ \hline
+Ap.~\ref{ap:modelos} & \texttt{Dimz/Seccion6.lean}, \texttt{Dimz/SistemaOpcion1.lean} & \texttt{ZZ\_no\_ax3}, \texttt{ZZ\_opcion1} \\ \hline
+\end{longtable}
+}
+
+% =====================================================================
+\chapter{Glosario de notación}\label{ap:glosario}
+% =====================================================================
+
+{\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{3.3cm}|p{8.4cm}|p{2.4cm}|}
+\hline
+\textbf{Notación} & \textbf{Significado} & \textbf{Dónde} \\ \hline
+\endhead
+$\N,\Z,\Q,\R$ & naturales (con $0$), enteros, racionales, reales & Cap.~\ref{cap:prelim} \\ \hline
+$\Zfin$ & funciones $\N\to\Z$ de soporte finito & Sec.~\ref{sec:Zfin} \\ \hline
+$S_n$, $\gen{X}$ & cola $\gen{e_i:i<n}$; subespacio generado & Sec.~\ref{sec:vect} \\ \hline
+$(\C,\delta,t)$ & estructura de conglomerado: objetos, nivel, relación primitiva & Def.~\ref{def:estructura} \\ \hline
+$[x]$ & $\delta^{-1}(x)$, objetos de nivel $x$ & Def.~\ref{def:estructura} \\ \hline
+$t^*(A)$, $t_*(A)$ & objetos $B$ con $A\,t\,B$; con $B\,t\,A$ & Cap.~\ref{cap:conglomerados} \\ \hline
+$A\prec B$, $A\cong B$ & semicongruencia, congruencia & Def.~\ref{def:cong} \\ \hline
+$A\,u\,B$, $A\le B$ & cadena de $t$ de $A$ a $B$ (orden en el cociente) & Def.~\ref{def:u} \\ \hline
+$u^*(A)$, $u_*(A)$, $u^*(A,B)$ & órbitas superior e inferior, de uno o dos objetos & Def.~\ref{def:orbitas} \\ \hline
+$\C/\!\cong$ & cociente por la congruencia & Teo.~\ref{teo:cociente} \\ \hline
+$m(A,B)$, $M(A,B)$ & mayor nivel de cota inferior común; menor de cota superior común & Def.~\ref{def:mM} \\ \hline
+$A\Up B$, $A\Dn B$ & flechas: supremo e ínfimo (como clases) & Def.~\ref{def:flechas} \\ \hline
+$p(A)$ & objetos que no cortan a $A$ (sin $m$) & Def.~\ref{def:p} \\ \hline
+$C\pll D$ & paralelas & Def.~\ref{def:paralelas} \\ \hline
+$\Dir(A,B)$, $d(A,B)$ & niveles de pares paralelos debajo; su máximo & Def.~\ref{def:dir} \\ \hline
+$\varepsilon(A,B)$, $\mu(A,B)$ & $0$ o $1$ según exista $m$; ínfimo ideal $d-\varepsilon$ & Def.~\ref{def:mu} \\ \hline
+$o$, $[o,\Omega]$ & fondo; ventana & Def.~\ref{def:fondo} \\ \hline
+D0, D1, D2 & axiomas de la estructura de conglomerado & Def.~\ref{def:estructura} \\ \hline
+Ax1 & coherencia & Cap.~\ref{cap:congruencia} \\ \hline
+Ax2 (Ax2.0, Ax2.a) & incidencia (y sus consecuencias) & Cap.~\ref{cap:incidencia} \\ \hline
+Ax3.a, Ax3.b & construcción & Cap.~\ref{cap:construccion} \\ \hline
+Ax4 & modular (Grassmann) & Cap.~\ref{cap:modular} \\ \hline
+Ax5 (Ax5.ii, Ax5.iii) & dirección (y sus consecuencias) & Cap.~\ref{cap:paralelas} \\ \hline
+GI1--GI8 & grupo I de Hilbert sobre un fondo & Cap.~\ref{cap:hilbert} \\ \hline
+\end{longtable}}
+
+% =====================================================================
+\chapter{Relación con el texto original y problemas abiertos}\label{ap:historia}
+% =====================================================================
+
+\section{Relación con el texto original}
+
+Este texto desarrolla la \emph{opción 1} del trabajo ``Dimensiones en $\Z$'': $M(A,B)$ se define
+por el orden (el menor nivel de una cota superior común) y no por una fórmula. Respecto del texto
+original:
+\begin{itemize}
+\item Las secciones 1--3 (estructura, congruencia, relación $u$) no cambian de contenido; aquí se
+reordenan y se agregan pruebas completas, el cociente y la receta de los órdenes graduados.
+\item La fórmula de la antigua Definición~14.a pasa a ser el axioma modular Ax4. Ax2 se reduce a
+una forma libre de la que Ax2.0 y Ax2.a son teoremas.
+\item El axioma de dirección se reduce a su parte i); ii) y iii) son teoremas
+(Teorema~\ref{teo:Ax5-derivado}).
+\item Todo modelo del sistema original es modelo del sistema mínimo
+(Teorema~\ref{teo:oficial-minimo}).
+\item La lectura global de los Ejemplos 3--10 originales se reemplaza por el grupo I de Hilbert
+relativo a un fondo (capítulo~\ref{cap:hilbert}).
+\item Caen la Observación~8.7 (Contraejemplo~\ref{contra:obs87}) y la Observación~3.14 en su
+forma original; la Proposición~69 original no es equivalente a Ax1.
+\end{itemize}
+
+\section{Correcciones respecto del documento consolidado}
+
+Al reescribir las pruebas completas se encontraron dos puntos que el documento consolidado
+enuncia de forma incompleta:
+\begin{enumerate}
+\item El caso mixto de la ley de cadenas general (``$m(A',B)=d(A,B)$ y $M(A',B)=M(A,B)$'') necesita
+la hipótesis $\delta A'=\delta A+1$, que la formalización Lean sí tiene. Sin ella es falso
+(Contraejemplo~\ref{contra:caso-mixto}).
+\item La proposición ``los puntos son los $t$-sucesores del fondo'' solo usa Ax1, aunque se
+enuncie con Ax2 y Ax3 (Proposición~\ref{prop:punto-t}).
+\end{enumerate}
+Además, el teorema de las partes derivadas del axioma de dirección, que allí tiene solo una idea
+de prueba, aquí tiene prueba completa (Lema~\ref{lema:paso} y Teorema~\ref{teo:Ax5-derivado}).
+
+\section{Problemas abiertos}
+
+\begin{enumerate}
+\item Si el sistema mínimo implica la transitividad de $\pll$, y con ella la unicidad de Playfair.
+\item Si conviene agregar la existencia de Playfair, que el sistema mínimo no implica (LibreP).
+\item La independencia de D0, D1 y D2 respecto del resto.
+\item Las Proposiciones~44--47 originales (Proposición~\ref{prop:p}) tienen prueba en el texto pero
+no un teorema Lean propio.
+\item Las secciones 9 en adelante del texto original quedan fuera del alcance de este documento.
+\end{enumerate}
+
+\printindex
+
+\end{document}

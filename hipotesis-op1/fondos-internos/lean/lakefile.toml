@@ -1,0 +1,28 @@
+name = "fondosinternos"
+defaultTargets = ["FondosInternos"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_lib]]
+name = "Dimz"
+globs = ["Dimz.+"]
+
+[[lean_lib]]
+name = "Transitividad"
+globs = ["Transitividad.+"]
+
+[[lean_lib]]
+name = "NoEuclidiana"
+globs = ["NoEuclidiana.+"]
+
+[[lean_lib]]
+name = "FondosInternos"
+globs = ["FondosInternos.+"]

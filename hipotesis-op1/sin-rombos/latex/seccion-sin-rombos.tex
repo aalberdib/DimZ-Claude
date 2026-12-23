@@ -1,0 +1,159 @@
+% =====================================================================
+% Subsección para la Sección "Defecto de distributividad" (sec.distrib),
+% a continuación de la subsección "Dónde vale". Cierra el problema abierto 1
+% del Apéndice C. Usa las macros del preámbulo del consolidado.
+% =====================================================================
+\subsection{Subretículos sin rombos en $\Lin\K$, $\Af\K$ y $\Dos\,\K$}\label{sec.sinrombos}
+
+En $\Lin\K$, $\Af\K$ y $\Dos\,\K$ ningún $\mathrm{Arriba}(L)$ es distributivo. Esta subsección
+describe, en cualquier nivel entero, todos sus subretículos sin rombos: son exactamente los que,
+localmente, están generados por puntos independientes sobre la cota. Primero se definen los
+subretículos coordenados en cualquier $\mathrm{Arriba}(L)$; luego se prueba la caracterización y se
+aplica a los tres modelos. No se usa ningún axioma nuevo: todo sale del Ax4 (valuación modular) y de
+la existencia de puntos, que en estos modelos es una propiedad del modelo.
+
+\begin{defi}[Puntos, independencia, subretículo coordenado] \label{R.D punto}
+Sea $L\in\C$, de cualquier nivel.
+\begin{itemize}
+\item Un \textit{punto sobre $L$} es un $p$ con $L\,u\,p$ y $\delta p=\delta L+1$.
+\item Para una familia finita $S$ de objetos de $\mathrm{Arriba}(L)$ sea
+$J_L(S)=L\Up\bigUp_{x\in S}x$, con $J_L(\emptyset)=L$.
+\item Un conjunto finito $P$ de puntos sobre $L$ es \textit{independiente} si
+$\delta J_L(P)=\delta L+|P|$.
+\item Si $P$ es independiente, su \textit{subretículo coordenado} es
+$\mathcal C_L(P)=\{J_L(S):S\subseteq P\}$.
+\end{itemize}
+\end{defi}
+\Lean{Resto.SinRombos.Punto, J, Indep, coord}
+
+\noindent En $\Lin\K$ los puntos sobre $L$ son los $L+\gen{w}$ con $w\notin L$, y $\mathcal C_L(P)$ es la
+familia de los subespacios generados por $L$ y por una parte de un conjunto fijo de direcciones.
+
+\begin{prop}[El subretículo coordenado] \label{R.P coordenado}
+Sea $P$ un conjunto independiente de puntos sobre $L$.
+\begin{itemize}
+\item[a)] Para todo $S\subseteq P$, $S$ es independiente: $\delta J_L(S)=\delta L+|S|$.
+\item[b)] Para $S,T\subseteq P$: $J_L(S)\Up J_L(T)\cong J_L(S\cup T)$ y
+$J_L(S)\Dn J_L(T)\cong J_L(S\cap T)$.
+\item[c)] $\mathcal C_L(P)$ es un subretículo de $\mathrm{Arriba}(L)$ con $D\equiv0$; por lo tanto no
+contiene rombos. Es isomorfo al retículo de las partes de $P$, con $\delta J_L(S)=\delta L+|S|$.
+\item[d)] (\textit{Maximalidad}) Si $\mathcal G$ es un subretículo sin rombos que contiene a
+$\mathcal C_L(P)$ y $X\in\mathcal G$ cumple $L\,u\,X\,u\,J_L(P)$, entonces
+$X\cong J_L(\{p\in P: p\,u\,X\})\in\mathcal C_L(P)$.
+\end{itemize}
+\end{prop}
+\Lean{Indep.v\_sub, Indep.sub, J\_union, inf\_J, distribEn\_coord, sin\_rombo\_coord, inf\_J\_filter, maximal\_coord}
+\begin{proof}[Idea]
+a) Un punto sube a lo sumo un nivel: si $L\,u\,X$, el Ax4 da
+$\delta(X\Up p)=\delta X+\delta p-\delta(X\Dn p)\le\delta X+1$ porque $L\,u\,X\Dn p$. Entonces
+$\delta J_L(P)\le\delta J_L(S)+|P\setminus S|$ y $\delta J_L(S)\le\delta L+|S|$; como
+$\delta J_L(P)=\delta L+|P|$, las dos desigualdades son igualdades.
+b) La primera es la asociatividad del supremo. Para la segunda, $J_L(S\cap T)$ está debajo de los dos;
+por el Ax4 y a),
+$\delta(J_L(S)\Dn J_L(T))=\delta L+|S|+|T|-|S\cup T|=\delta L+|S\cap T|$, y dos objetos comparables
+del mismo nivel son congruentes.
+c) Por b), $S\mapsto J_L(S)$ lleva $\cup$ y $\cap$ a $\Up$ y $\Dn$; como la unión y la intersección
+de conjuntos distribuyen, la ley $A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$ vale en $\mathcal C_L(P)$, y
+por el Teorema~\ref{R.T defecto}.d, $D=0$. El Corolario~\ref{R.C dedekind} da la ausencia de rombos.
+La aplicación es inyectiva: si $J_L(S)\cong J_L(T)$, b) y a) dan $|S\cap T|=|S|=|T|$, luego $S=T$.
+d) En $\mathcal G$ vale la distributividad (Corolario~\ref{R.C dedekind}), así que
+$X\cong X\Dn J_L(P)\cong\bigUp_{p\in P}(X\Dn p)$ (con $L$ como término inicial). Cada $X\Dn p$ está
+entre $L$ y el punto $p$, luego es $L$ o $p$, y es $p$ exactamente cuando $p\,u\,X$.
+\end{proof}
+
+\begin{defi}[Atomicidad relativa] \label{R.D relatom}
+Un modelo es \textit{relativamente atómico} si, para todos $B\,u\,Y$ con $Y\,u\,X$ y $Y\not\cong X$,
+hay un punto $p$ sobre $B$ con $p\,u\,X$ y $p\not\!u\,Y$.
+\end{defi}
+\Lean{Resto.SinRombos.RelAtom, relAtom\_red}
+
+\noindent En todo retículo graduado modular de la receta (Teorema~\ref{A.T receta}), en particular
+en $\Lin\K$, esto vale: si $Y<X$ hay $C$ con $Y<C\le X$ y $\delta C=\delta Y+1$ (sin
+huecos), y el cubrimiento da un punto $p$ sobre $B$ con $p\le C$ y $p\not\le Y$. En $\Lin\K$ es
+simplemente $p=B+\gen{w}$ con $w\in X\setminus Y$.
+
+\begin{teo}[Caracterización de los subretículos sin rombos] \label{R.T sinrombos}
+Sea el modelo relativamente atómico y $\mathcal L$ un subretículo de $\mathrm{Arriba}(L)$, con $L$ de
+cualquier nivel. Son equivalentes:
+\begin{itemize}
+\item[i)] $\mathcal L$ no contiene rombos;
+\item[ii)] $D(A,B,C)=0$ para todos $A,B,C\in\mathcal L$;
+\item[iii)] $\mathcal L$ es \textit{localmente coordenado}: para toda familia finita $F\subseteq\mathcal L$
+hay un conjunto independiente $P$ de puntos sobre $L$ con $F\subseteq\mathcal C_L(P)$.
+\end{itemize}
+Además $P$ puede elegirse con $J_L(P)\cong J_L(F)$. Si $\mathcal L$ es finito, iii) dice que
+$\mathcal L\subseteq\mathcal C_L(P)$ para un solo $P$.
+\end{teo}
+\Lean{caracterizacion, caracterizacion\_finita, existe\_base, extension, levanta, inf'\_sup\_eq, distribEn\_conBase}
+\begin{proof}[Idea]
+i)$\Leftrightarrow$ii) es el Corolario~\ref{R.C dedekind}. iii)$\Rightarrow$i): un rombo $(P_0,X,Y,Z,T)$
+de $\mathcal L$ tendría $X,Y,Z$ en un $\mathcal C_L(P)$, donde $D=0$, mientras que
+$D(X,Y,Z)>0$ (Proposición~\ref{R.P rombo}).
+
+ii)$\Rightarrow$iii). Agregar $L$ a $\mathcal L$ no cambia $D=0$, porque $D$ se anula si dos de los tres
+son comparables (Proposición~\ref{R.P suficientes}). Se prueba, por inducción en $|F|$ y para
+toda cota $L$ del subretículo, que hay $P$ independiente con $J_L(P)\cong J_L(F)$ y cada miembro de
+$F$ igual a un $J_L(S)$. Se elige $A\in F$ y $F'=F\setminus\{A\}$.
+\begin{itemize}
+\item \textit{Debajo de $A$}: la hipótesis aplicada a $\{C\Dn A: C\in F'\}$ con cota $L$ da $P_1$; con la
+atomicidad relativa se agregan puntos $Q_3$ sobre $L$ hasta llegar a $A$, uno por nivel. Entonces
+$P_1\cup Q_3$ es independiente y $J_L(P_1\cup Q_3)\cong A$.
+\item \textit{Encima de $A$}: la hipótesis aplicada a $\{C\Up A: C\in F'\}$ con cota $A$ da puntos $q$
+sobre $A$.
+\item \textit{Bajar los puntos}: para cada $q$ sea $X$ el ínfimo de los $C\in F'$ con $q\,u\,C\Up A$
+(si no hay ninguno, basta un punto $p$ sobre $L$ con $p\,u\,q$ y $p\not\!u\,A$).
+Por la ley distributiva $n$-aria (Teorema~\ref{R.T ie}.b), $q\,u\,X\Up A$, y por la ley modular
+$X\Dn A$ está estrictamente debajo de $X\Dn q$. La atomicidad relativa da un punto $p$ sobre $L$
+con $p\,u\,X\Dn q$ y $p\not\!u\,A$; entonces $p\Up A\cong q$ y $p\,u\,C$ para todo $C$ con
+$q\,u\,C\Up A$.
+\end{itemize}
+Sea $P$ la unión de $P_1\cup Q_3$ y de los puntos bajados. Por el Ax4 su nivel es
+$\delta A+(\text{número de }q)=\delta L+|P|$: es independiente. Para $C\in F'$ sea $R=J_L(S)$ con $S$
+formado por los puntos de $C\Dn A$ y los bajados de los $q$ de $C\Up A$. Entonces $R\,u\,C$,
+$R\Dn A\cong C\Dn A$ y $R\Up A\cong C\Up A$, así que el Ax4 da $\delta R=\delta C$ y $R\cong C$.
+Ningún paso usa el signo de los niveles.
+\end{proof}
+
+\begin{teo}[$\Af\K$ y $\Dos\,\K$] \label{R.T afin dosH}
+Sea $L$ un objeto de $\Af\K$ o de $\Dos\,\K$ (Modelos~\ref{M.afin} y~\ref{M.DosH}), de cualquier nivel.
+\begin{itemize}
+\item[a)] (\textit{Reducción}) Todo subespacio conmensurable $X\supseteq L$ es objeto del modelo. Por
+lo tanto $\mathrm{Arriba}(L)$ en $\Af\K$ (o en $\Dos\,\K$) es el mismo conjunto ordenado que en $\Lin\K$,
+con el mismo $\Up$ (la suma), el mismo $\Dn$ (la intersección) y el mismo nivel.
+\item[b)] $\mathrm{Arriba}(L)$ contiene un rombo de altura $2$: si $L\subseteq S_n$, los puntos
+$L+\gen{e_n}$, $L+\gen{e_{n+1}}$, $L+\gen{e_n+e_{n+1}}$ con piso $L$ y techo $L+\gen{e_n,e_{n+1}}$.
+Ningún $\mathrm{Arriba}(L)$ es distributivo, a diferencia de LibreP (Teorema~\ref{R.T libreP}).
+\item[c)] Los subretículos sin rombos de $\mathrm{Arriba}(L)$ son exactamente los localmente coordenados
+(Teorema~\ref{R.T sinrombos}), y cada $\mathcal C_L(P)$ es maximal entre ellos dentro de
+$[L,J_L(P)]$ (Proposición~\ref{R.P coordenado}.d).
+\end{itemize}
+\end{teo}
+\Lean{esAfin\_of\_le, esDosH\_of\_le, arribaAfin, arribaDosH, glb\_afin, glb\_dosH, rombo\_sobre, diamante\_de\_tres, afin\_rombo\_sobre, dosH\_rombo\_sobre, lin\_arriba\_no\_distrib, caracterizacion\_lin, caracterizacion\_afin, caracterizacion\_dosH, maximal\_lin}
+\begin{proof}[Idea]
+a) $L$ tiene un vector $f$ con $f(0)\ne0$ (y $f(1)\ne0$ en $\Dos\,\K$), y $X\supseteq L$ lo contiene.
+En estos modelos $u$ es la inclusión y $\cong$ la igualdad (Teorema~\ref{A.T receta}), así que
+$\mathrm{Arriba}(L)$ es el intervalo de los subespacios que contienen a $L$; la intersección de dos de
+ellos contiene a $L$ y es su $m$. b) Los tres puntos son distintos dos a dos (se comparan las
+coordenadas $n$ y $n+1$) y el tercero está en el supremo de los otros dos; el Ax4 da los ínfimos
+$\cong L$ y los supremos $\cong L+\gen{e_n,e_{n+1}}$. c) $\Lin\K$ es relativamente atómico.
+\end{proof}
+
+\noindent \textit{Lectura lineal.} En $\Lin\K$, los puntos $L+\gen{w_1},\dots,L+\gen{w_k}$ son
+independientes exactamente cuando $w_1,\dots,w_k$ son linealmente independientes módulo $L$ (los dos
+lados dicen $\dim\big((L+\gen{w_1,\dots,w_k})/L\big)=k$). Así, un subretículo de $\mathrm{Arriba}(L)$
+no tiene rombos si y solo si cada parte finita suya está formada por subespacios
+$L+\gen{w_j:j\in S}$ generados por partes de un mismo conjunto de vectores independientes módulo $L$:
+una \textit{referencia coordenada local}. En la lectura geométrica de $\Af\K$, son las familias de
+subespacios por $L$ que se pueden escribir en una misma referencia de direcciones; tres rectas de un
+plano por $L$ ya forman un rombo. Los pares sin $m$ no intervienen: un rombo tiene cota inferior
+común.
+
+\begin{ejem}[En niveles negativos] \label{R.E sinrombos}
+En $\Dos\,\K$ (y en $\Af\K$) sea $L_0=S_{-5}+\gen{e_0+e_1}$, de nivel $-4$. Los puntos
+$p=L_0+\gen{e_2}$, $q=L_0+\gen{e_3}$ y $r=L_0+\gen{e_2+e_3}$ tienen nivel $-3$ y forman un rombo con
+piso $L_0$ y techo $p\Up q$ de nivel $-2$, así que $\mathrm{Arriba}(L_0)$ no es distributivo. El
+conjunto $\{p,q\}$ es independiente y $\mathcal C_{L_0}(\{p,q\})=\{L_0,p,q,p\Up q\}$, de niveles
+$-4,-3,-3,-2$, no tiene rombos. Por el Teorema~\ref{R.T afin dosH}.b, lo mismo ocurre sobre cualquier
+cota, de cualquier nivel.
+\end{ejem}
+\Lean{ejemplo\_negativo, L0\_nivel, L0\_dosH, L0\_afin}

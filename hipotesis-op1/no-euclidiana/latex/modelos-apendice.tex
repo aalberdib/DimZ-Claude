@@ -1,0 +1,48 @@
+% =====================================================================
+%  Apéndice A (Definición de los modelos): dos modelos nuevos.
+%  Van en "Modelos del sistema mínimo", después del Modelo DosH (M.DosH) y antes de LibreP.
+% =====================================================================
+\providecommand{\Kl}{\mathrm{Klein}}
+\providecommand{\LinO}{\Lin_{\Omega}}
+
+\begin{modelo}[$\LinO$: el espacio proyectivo con una región visible] \label{M.omega}
+\textit{Datos:} un cuerpo $\K$ y un conjunto no vacío $\Omega\subset V=\K^{(\Z)}$.
+\textit{Objetos:} los $W\in\Lin\K$ que contienen algún vector de $\Omega$.
+\textit{Nivel, $t$, orden:} los de $\Lin\K$ restringidos; $\Up$ es la suma y, cuando hay cota
+inferior común, $\Dn$ es la intersección.
+\textit{Niveles negativos:} si $f\in\Omega$ y $a$ es menor que todo índice del soporte de $f$,
+$S_a+\gen{f}$ tiene nivel $a+1$; hay objetos en todo nivel de $\Z$.
+\textit{Casos:} $\Omega=V$ da $\Lin\K$; $\{f(0)\ne0\}$ da $\Af\K$; $\{f(0)\ne0,f(1)\ne0\}$ da $\Dos\,\K$;
+$\{q<0\}$ da el modelo de Klein (Modelo~\ref{M.klein}).
+\textit{Cumple:} el sistema mínimo, para todo $\K$ y todo $\Omega\ne\emptyset$
+(Teorema~\ref{NE.T omega}).
+\end{modelo}
+\Lean{LinOmega, sistema\_omega, omega\_todo\_nivel}
+
+\begin{modelo}[$\Kl$: el modelo de Klein de la geometría hiperbólica] \label{M.klein}
+\textit{Objetos:} los $W\in\Lin\Q$ que contienen un vector temporal, $q(f)<0$, con
+$q(f)=-f(0)^2+\sum_{i\ne0}f(i)^2$. Es $\Lin_{\Omega_H}$ con $\Omega_H=\{q<0\}$.
+\textit{Nivel, $t$, orden:} los de $\Lin\Q$ restringidos.
+\textit{Niveles negativos:} para $a\le0$, $S_a+\gen{e_0}$ tiene nivel $a+1$; la cola $S_a$ no es
+objeto y es un fondo ideal.
+\textit{Lectura geométrica:} sobre la cola $S_a$ ($a\le0$), la ventana hasta
+$S_a+\gen{e_0,\dots,e_k}$ es el modelo de Beltrami--Klein del espacio hiperbólico de dimensión $k$:
+los puntos son las rectas vectoriales temporales.
+\textit{Cumple:} el sistema mínimo; GI1--GI8 sobre todo fondo real (donde el plano es proyectivo) y
+sobre el fondo ideal $S_a$ (Teorema~\ref{NE.T klein}). \textit{Muestra:} por un punto exterior a
+una recta pasan dos (de hecho infinitas) no secantes y ninguna paralela (Ejemplo~\ref{NE.E klein}).
+\end{modelo}
+\Lean{Klein, sistema\_klein, fondo\_ideal, klein\_hilbert\_fondo\_ideal, klein\_plano\_hiperbolico}
+
+% --- Filas para la tabla de modelos del Apéndice A (después de la fila de \Dos\,\K) ---
+% $\LinO$ & sí & según $\Omega$ & -- & incluye $\Lin$, $\Af$, $\Dos$, Klein \\ \hline
+% $\Kl$ & sí & sí & no & geometría hiperbólica \\ \hline
+
+% --- Filas para la tabla de correspondencia con Lean (Apéndice B), después de 8.T DosH ---
+% Corolario~\ref{NE.C sin paralelas} & \lean{playfair\_existencia\_falla\_sobre\_fondo} \\ \hline
+% Definiciones~\ref{NE.D fondo}--\ref{NE.D Playfair}, Lema~\ref{NE.L sube} & \lean{Fondo}, \lean{Fondo.Generado}, \lean{Fondo.PlayfairExiste}, \lean{Fondo.sube\_uno} \\ \hline
+% Teorema~\ref{NE.T GI}, Proposición~\ref{NE.P real} & \lean{Fondo.GI1}, \dots, \lean{Fondo.GI8}, \lean{Fondo.real\_sin\_paralelas} \\ \hline
+% Teorema~\ref{NE.T omega} & \lean{sistema\_omega}, \lean{omega\_todo\_nivel} \\ \hline
+% Teorema~\ref{NE.T klein} & \lean{fondoKlein}, \lean{fondoKlein\_ideal}, \lean{fondoKlein\_generado}, \lean{abierto\_klein}, \lean{klein\_hilbert\_fondo\_ideal}, \lean{klein\_hilbert\_negativo} \\ \hline
+% Ejemplo~\ref{NE.E klein}, Teorema~\ref{NE.T firma}, Corolario~\ref{NE.C klein} & \lean{klein\_plano\_hiperbolico}, \lean{dos\_no\_secantes\_ninguna\_paralela}, \lean{ninguna\_paralela\_por\_P}, \lean{klein\_no\_playfair} \\ \hline
+% Teorema~\ref{NE.T afin} & \lean{afin\_playfair\_existencia} \\ \hline

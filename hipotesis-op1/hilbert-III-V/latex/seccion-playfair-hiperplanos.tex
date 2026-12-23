@@ -1,0 +1,60 @@
+% Para integrar en la sección «Fondos ideales y geometrías no euclidianas» (04c-noeuclidiana.tex),
+% después del Teorema NE.T afin. Usa las macros del consolidado (\Lin, \Af, \Dos, \LinO, \pll, \ns,
+% \Lean, \lean). Fuente Lean: hipotesis-op1/hilbert-III-V/lean/NoEuclidiana/DosHiperplanos.lean.
+
+\subsection{Playfair completo pide exactamente un hiperplano quitado}
+
+Sea $\Omega_k=\{f\in V:\ f(i)\neq0 \text{ para } 0\le i<k\}$, es decir, el espacio sin los $k$
+hiperplanos coordenados $x_0=0,\dots,x_{k-1}=0$. Con $k=0$ se obtiene $\Lin\K$, con $k=1$ el modelo
+afín $\Af\K$ y con $k=2$ el modelo $\Dos\,\K$. Para $a\le0$ la cola $S_a$ no tiene vectores de
+$\Omega_k$ si $k\ge1$, y el conjunto de los objetos que la contienen es un fondo de nivel $a$.
+
+\begin{teo}[Playfair y el número de hiperplanos quitados] \label{NE.T kH}
+Sea $\K=\Q$ y $a\le0$ cualquiera.
+\begin{itemize}
+\item[a)] ($k=0$) En $\Lin\K$ dos paralelas por dirección son congruentes: por un punto exterior a una
+recta no pasa ninguna paralela.
+\item[b)] ($k=1$) En $\Af\K$, sobre el fondo ideal $S_a$, por un punto exterior a una recta pasa
+exactamente una paralela (Teorema~\ref{NE.T afin}).
+\item[c)] ($k\ge2$) Si $\Omega\subset V$ no tiene vectores con $f(0)=0$ ni con $f(1)=0$ (en
+particular $\Omega=\Omega_k$ con $k\ge2$), el fondo de la cola $S_a$ es ideal y \textbf{no} cumple la
+existencia de Playfair: hay un plano, una recta y un punto exterior sobre el fondo, de niveles
+$a+3$, $a+2$ y $a+1$, tales que por el punto no pasa ninguna paralela por dirección a la recta.
+\end{itemize}
+Así, en la familia $\Omega_k$, la existencia de Playfair sobre el fondo ideal vale si y solo si
+$k=1$: Playfair completo corresponde a quitar exactamente un hiperplano.
+\end{teo}
+\Lean{lin\_sin\_paralelas, afin\_playfair\_existencia, fondoOmega, dos\_hiperplanos\_no\_playfair,
+omegaK\_no\_playfair, dosH\_no\_playfair\_negativo}
+
+\begin{proof}[Idea]
+a) Todo par de objetos de $\Lin\K$ tiene cota inferior común, y dos paralelas con $m$ son
+congruentes. b) Es el Teorema~\ref{NE.T afin}. c) Sea $z$ un vector con coordenadas $0,0,1$ en los
+índices $0,1,2$ (para $\Omega_k$, $z=e_2+\dots+e_k$). En el plano $\Pi=S_a+\gen{e_0,e_1,z}$ se toman
+\[
+P=S_a+\gen{e_0+e_1+2z},\qquad \ell=S_a+\gen{2e_1+z,\ 2e_0+z},
+\]
+\[
+\ell_1=S_a+\gen{e_0+e_1+2z,\ 2e_1+z},\qquad \ell_2=S_a+\gen{e_0+e_1+2z,\ 2e_0+z}.
+\]
+En coordenadas $(x_0:x_1:x_2)$, $\ell$ es $x_0+x_1=2x_2$, $\ell_1$ es $3x_0+x_1=2x_2$ y $\ell_2$
+es $x_0+3x_1=2x_2$. Un vector común a $\ell_1$ y $\ell$ tiene $x_0=0$, y uno común a $\ell_2$ y
+$\ell$ tiene $x_1=0$: los dos cortes caen en los hiperplanos quitados, así que $\ell_1\ns\ell$ y
+$\ell_2\ns\ell$. Como $\ell_1\neq\ell_2$ pasan por $P$, ninguna recta por $P$ es paralela por
+dirección a $\ell$ (dos no secantes distintas por un punto excluyen la paralela). El fondo es ideal
+porque los puntos $S_a+\gen{e_0+e_1+2z}$ y $S_a+\gen{2e_0+2e_1+2z}$ solo comparten vectores con
+$x_0=0$.
+\end{proof}
+
+\begin{obs}
+La construcción de c) usa solo dos hiperplanos; los demás hiperplanos quitados no estorban mientras
+los vectores $e_0+e_1+2z$ y $2e_0+2e_1+2z$ sigan en la región. Todo ocurre en los niveles
+$a+1$, $a+2$, $a+3$ con $a\le0$ cualquiera; con $a=-4$, el punto está en el nivel $-3$, las rectas
+en el $-2$ y el plano en el $-1$ (\lean{dosH\_no\_playfair\_negativo}). Trasladando los índices
+($e_i\mapsto e_{i+s}$) se obtiene un modelo isomorfo con el mismo resultado en cualquier nivel.
+\end{obs}
+
+\noindent\textbf{Abierto.} En los análogos finitos ($\mathbb{F}_2^6$, con $0$ a $3$ hiperplanos
+quitados) dos rectas son paralelas por dirección si y solo si tienen la misma traza en cada
+hiperplano quitado. Para $k=1$ es la Proposición~\ref{8.P modelos}.b; para $k\ge2$ en el modelo
+infinito no está probado.

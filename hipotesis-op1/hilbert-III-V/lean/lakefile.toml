@@ -1,0 +1,27 @@
+name = "h3"
+defaultTargets = ["HilbertIIIV"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_lib]]
+name = "HilbertIIIV"
+globs = ["HilbertIIIV.+"]
+
+[[lean_lib]]
+name = "Resto"
+globs = ["Resto.+"]
+
+[[lean_lib]]
+name = "Orden"
+globs = ["Orden.+"]
+
+[[lean_lib]]
+name = "Hilbert"
+globs = ["Hilbert.+"]

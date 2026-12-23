@@ -1,0 +1,2 @@
+lake build Abiertos.Abiertos Abiertos.Resumen (sin Minimo): Build completed successfully (18499 jobs)
+Abiertos/Minimo.lean y Abiertos/Resumen.lean verificados con lake env lean (el proceso lake se queda sin memoria al recompilar Consolidado.Sistema en este contenedor de 15 GB)

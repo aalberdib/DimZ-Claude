@@ -1,0 +1,126 @@
+% Para integrar en la sección de Hilbert, después de «El plano es $K^2$»
+% (hilbert-III-V/latex/seccion-plano-K2.tex) y antes de «Orden y continuidad en coordenadas».
+% Otros cambios que pide: ver cambios-consolidado-espacio-Kn.md en esta misma carpeta.
+% Fuente Lean: hipotesis-op1/espacio-Kn/lean/EspacioKn/{Espacio,Modulo,Objetos,Total,Unico,Real,Modelos}.lean.
+
+\subsection{El espacio es $K^n$}\label{H.S espacio Kn}
+
+Sea $[o,\Omega]$ una ventana generada con tres puntos por recta, sobre un fondo de cualquier nivel
+$\delta o\in\Z$, y sea $\delta\Omega=\delta o+n+1$. Se fija un \emph{hiperplano impropio}: un objeto
+$I$ de la ventana con $\delta I=\delta\Omega-1$. Los puntos de la ventana que no están en $I$ son los
+\emph{puntos afines}. Se fijan dos puntos afines $O\ne E$; $K$ es el conjunto de puntos afines de la
+recta $O\Up E$, y $V$ el de todos los puntos afines. El plano (Teorema~\ref{H.T plano K2}) es el caso
+$n=2$, donde $I$ es la recta impropia.
+
+Se supone $n\ge2$ y que todo plano de la ventana cumple Desargues. Si $n\ge3$ eso no es una hipótesis: es el
+Teorema~\ref{H.T vy}.
+
+\begin{lema}[Prisma] \label{H.L prisma}
+Sean $A,B,C$ puntos afines no alineados y $A',B',C'$ puntos afines con $B'\ne C'$, tales que $B'$ está
+en la paralela a $A\Up B$ por $A'$ y $C'$ en la paralela a $A\Up C$ por $A'$. Si $B,C,B',C'$ están en
+un plano que no contiene a $A$, las rectas $B\Up C$ y $B'\Up C'$ son paralelas.
+\end{lema}
+\Lean{EspAf.prisma}
+\begin{proof}
+Sea $s$ el supremo de las direcciones de $A\Up B$ y $A\Up C$. Por modularidad, la dirección de
+$B'\Up C'$ está en $(A'\Up s)\Dn I=s$, luego en el plano $\sigma=A\Up B\Up C$. También está en el plano
+$\rho$ de $B,C,B',C'$. Como $A$ no está en $\rho$, por el Ax4 $\sigma\Dn\rho=B\Up C$. Entonces la
+dirección de $B'\Up C'$ está en $B\Up C$ y en $I$: es la de $B\Up C$.
+\end{proof}
+
+\begin{teo}[Las operaciones no dependen del plano] \label{H.T sin plano}
+La suma $X+Y$ con origen $O$ y el producto $a\cdot X$ dan el mismo resultado en todos los planos de la
+ventana que contienen los puntos. En particular, la recta $O\Up E$ tiene un solo anillo de división
+$K$, el mismo para todos los planos que la contienen.
+\end{teo}
+\Lean{EspAf.T\_indep, EspAf.hm\_transporte, EspAf.mul\_indep, EspAf.Kc\_add, EspAf.Kc\_mul}
+\begin{proof}[Idea]
+Fuera de la recta en juego el paralelogramo se construye con supremos e ínfimos en los que solo
+interviene $I$, no el plano. Sobre la recta hace falta un punto auxiliar; si se toma uno en cada
+plano, el Lema~\ref{H.L prisma}, aplicado dos veces, muestra que dan la misma imagen.
+\end{proof}
+
+\begin{teo}[Veblen--Young: el espacio es $K^n$] \label{H.T espacio Kn}
+Con esa suma y ese producto, $V$ es un espacio vectorial a izquierda sobre $K$ de dimensión
+$n=\delta\Omega-\delta o-1$. Hay una biyección lineal $\Phi:V\to K^n$ con estas propiedades.
+\begin{enumerate}
+\item A cada objeto $y$ de la ventana que no está en $I$ le corresponde el conjunto
+$\Phi(\{P\in V: P\le y\})$. Esto da un isomorfismo de orden entre esos objetos y los subespacios
+afines no vacíos de $K^n$, y la dimensión del subespacio de $y$ es $\delta y-\delta o-1$.
+\item Los objetos de $[o,I]$ corresponden, también por un isomorfismo de orden, a los subespacios
+vectoriales de $K^n$; el de $d$ tiene dimensión $\delta d-\delta o$.
+\item Un objeto $d$ de $[o,I]$ está en $y$ si y solo si su subespacio vectorial está contenido en la
+dirección del subespacio afín de $y$.
+\item La recta por $X\ne P$ es $\{\Phi(X)+a(\Phi(P)-\Phi(X)):a\in K\}$.
+\end{enumerate}
+\end{teo}
+\Lean{EspAf.sumaE\_asoc, EspAf.mulE\_sumaE, EspAf.rectasE, EspAf.isoAfin, EspAf.dim\_subesp,
+EspAf.dim\_total, EspAf.isoDirec, EspAf.direccion\_subesp, EspAf.espacio\_Kn,
+espacio\_Kn\_en\_ventana}
+\begin{proof}[Idea]
+\textit{Espacio vectorial.} Cada axioma en el que intervienen puntos de un mismo plano con $O$ y $E$ ya
+está probado en el plano. Quedan dos: $(X+Y)+Z=X+(Y+Z)$ cuando $O,X,Y,Z$ no están en un plano, y
+$a(P+Q)=aP+aQ$ cuando $O,E,P,Q$ no lo están. En el primero los puntos son vértices de un
+paralelepípedo, y el Lema~\ref{H.L prisma}, usado dos veces, da que el octavo vértice es el mismo por
+los dos caminos. En el segundo, el lema muestra que en el plano $O\Up P\Up Q$ multiplicar por $a$ es la
+homotecia que lleva $P$ a $aP$, y las homotecias del plano son aditivas.
+
+\textit{Objetos.} Los puntos afines de $y$ son cerrados bajo $c(P_1-P_2)+P_3$, porque $B-A+Q$ está en
+la paralela a $A\Up B$ por $Q$. Como la ventana es generada y toda recta tiene tres puntos, $y$ es el
+supremo de sus puntos afines, así que el subespacio determina a $y$. Para ver que todo subespacio
+afín $W$ aparece, se toma un objeto $y$ de nivel máximo con sus puntos afines en $W$. Si hubiera
+$Q\in W$ fuera de $y$, todo punto afín $Z$ de $y\Up Q$ estaría en $W$: la recta $Q\Up Z$ corta a $y$
+en un punto (Ax4), y si ese punto está en $I$, $Z-Q$ es múltiplo de una diferencia de puntos de $y$.
+Eso contradice que $y$ sea máximo. Cada punto que se agrega sube en uno el nivel y la dimensión.
+\end{proof}
+
+\begin{teo}[Un solo anillo por ventana] \label{H.T anillo unico}
+Si $O'\ne E'$ son otros dos puntos afines, $a\mapsto O'+a\,(E'-O')$ es un isomorfismo del anillo de la
+recta $O\Up E$ en el de la recta $O'\Up E'$.
+\end{teo}
+\Lean{EspAf.sumaE\_origen, EspAf.mulE\_origen, EspAf.anillo\_unico}
+\begin{proof}[Idea]
+La suma con origen $O'$ es $X-O'+Y$, y la homotecia de centro $O'$ que lleva $E'$ a $O'+a(E'-O')$ es
+$X\mapsto O'+a(X-O')$: las dos conservan las rectas por $O'$, son aditivas y coinciden en $E'$, así
+que son iguales por la unicidad de Artin.
+\end{proof}
+
+\begin{teo}[Las hipótesis son necesarias y suficientes] \label{H.T vy completo}
+Sea $[o,\Omega]$ una ventana de altura $N=\delta\Omega-\delta o\ge4$, sobre un fondo de cualquier nivel.
+Son equivalentes:
+\begin{enumerate}
+\item la ventana es generada y toda recta tiene tres puntos;
+\item hay un anillo de división $K$ tal que $[o,\Omega]$ es isomorfa, como conjunto ordenado, al
+retículo de todos los subespacios de $K^N$.
+\end{enumerate}
+\end{teo}
+\Lean{EspAf.isoTotal, nivel\_dim, ventana\_de\_subespacios, veblen\_young}
+\begin{proof}[Idea]
+De 1 a 2: a $y$ se le asocia el subespacio de $K\times V$ generado por los pares $(1,P)$, con $P$ punto
+afín de $y$, y $(0,P)$, con $P$ en las direcciones de $y$. El Teorema~\ref{H.T espacio Kn} da que es
+un isomorfismo, y $\dim(K\times V)=n+1=N$. De 2 a 1: en una cadena máxima de subespacios la dimensión
+sube $N$ veces en uno y el nivel sube en total $N$, así que nivel y dimensión coinciden salvo la
+constante $\delta o$; un vector fuera de un subespacio da el punto que falta, y entre las rectas
+generadas por $x$ y por $y$ está la generada por $x+y$.
+\end{proof}
+
+\begin{prop}[Con orden y continuidad, $\R^n$] \label{H.P Rn}
+Si valen AxO1 y AxO2 y la recta $O\Up E$ cumple Dedekind, entonces $K\cong\R$ y los puntos afines son
+$\R^n$, con sus rectas y sus subespacios afines, en cualquier nivel.
+\end{prop}
+\Lean{EspAf.espacio\_de\_anillo, espacio\_Rn}
+
+\begin{prop}[En el modelo lineal] \label{H.P lin Kn}
+Sea $\K$ un cuerpo. Para todo $m\in\Z$ y todo $N\ge0$ hay en $\Lin\K$ una ventana de altura $N$ sobre un
+fondo de nivel $m$. En toda ventana de $\Lin\K$ de altura $n+1\ge4$, en cualquier nivel, también
+negativo, el anillo $K$ es isomorfo a $\K$ y los puntos afines son $\K^n$, con sus rectas y sus
+subespacios afines. En particular, en $\Lin\R$ son $\R^n$.
+\end{prop}
+\Lean{lin\_ventanas\_en\_todo\_nivel, lin\_ventana\_Kn, lin\_espacio\_Kn}
+
+\begin{obs}
+No se agrega ningún axioma. Ser generada y tener tres puntos por recta son propiedades de la ventana,
+y el Teorema~\ref{H.T vy completo} dice que no se puede pedir menos. Para $n=2$ hay que suponer
+Desargues: hay ventanas-plano que no lo cumplen en todo nivel (Teorema~\ref{H.T nodes}). Para $n=1$ la
+ventana es una recta sola, y sus niveles no determinan una suma ni un producto.
+\end{obs}

@@ -1,0 +1,1077 @@
+% =====================================================================
+%  Dimensiones en Z -- Propuesta 6.1
+%  VERSIÓN ALTERNATIVA de las secciones 4, 5 y 6 con la HIPÓTESIS OPCIÓN 1
+%  (M por el orden: M(A,B) = min delta(u^*(A,B))).
+%
+%  Este archivo NO reemplaza al paper oficial (dimz/paper/Propuesta_6.1_utf8.tex,
+%  que no se modifica). La definición oficial de M no cambia mientras el autor
+%  no lo decida.
+%
+%  Convenciones de marcado:
+%    \op{...}     (azul)  texto nuevo o cambiado por la opción 1
+%    \elim{...}   (rojo)  enunciado que deja de valer o se elimina en la opción 1
+%    \errata{...} (verde) errata del texto oficial corregida (no depende de la opción 1)
+%    Entorno notaop: comentario sobre lo que cambia y por qué.
+%  Cada resultado lleva en un comentario "% Lean:" el teorema que lo respalda.
+%  Archivos Lean (proyecto dimz-inicio): dimz/lean/OrdenAlt.lean, Opcion1.lean,
+%  Direccion.lean, SistemaOpcion1.lean, Obs65.lean.  Sufijo O = versión con M por el orden.
+%  Modelo LibreP: hipotesis-op1/lean/Dimz/ModeloLibreP.lean (este repositorio).
+%
+%  Numeración: se conserva la del PDF oficial (Def. 13-15, Prop. 17-43, Ax. 2-3,
+%  Ejem. 2). Lo nuevo (Ax. 4, Ax. 5, Def. 16, Teo. 17, Cor. 18) va al final de la sección 6.
+% =====================================================================
+\documentclass[12pt]{report}
+
+% --- Paquetes del documento oficial (inputenc en utf8) ---
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[normalem]{ulem}
+\usepackage{etoolbox}
+\AtBeginEnvironment{align}{\setcounter{equation}{0}}
+\usepackage{upgreek}
+% --- Añadidos para esta versión alternativa ---
+\usepackage{xcolor}
+\usepackage{longtable}
+
+% --- Entornos (contadores globales, como en el oficial) ---
+\theoremstyle{plain}
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}[teo]{Corolario}
+\newtheorem{lema}[teo]{Lema}
+\newtheorem{axiom}{Axioma}
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}{Ejemplo}
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{nota}{Nota}
+\newtheorem*{notaop}{\textcolor{blue}{Nota (opción 1)}}
+
+% --- Macros ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\op}[1]{\textcolor{blue}{#1}}
+\newcommand{\elim}[1]{\textcolor{red}{#1}}
+\newcommand{\errata}[1]{\textcolor{teal}{#1}}
+\newcommand{\tagop}{\textcolor{blue}{\textbf{[Cambia en la opción 1]}}\ }
+\newcommand{\tagelim}{\textcolor{red}{\textbf{[Eliminada en la opción 1]}}\ }
+\newcommand{\tagigual}{\textcolor{gray}{\textbf{[Sin cambios]}}\ }
+
+% --- Referencias a las secciones 1 a 3 del oficial (números globales del PDF oficial) ---
+\newlabel{1.D.Conglomerado}{{1}{}}
+\newlabel{1.P.Delta no vacia}{{1}{}}
+\newlabel{1.D.Brackets}{{4}{}}
+\newlabel{1.D.Definicion t}{{5}{}}
+\newlabel{1.P.Escala hacia abajo}{{8}{}}
+\newlabel{2.P.Prop Ini Congruencia}{{9}{}}
+\newlabel{2.P.Cong de eq}{{10}{}}
+\newlabel{3.D.Definicion u}{{10}{}}
+\newlabel{3.D.Definicion u*}{{11}{}}
+\newlabel{3.D Orbitas}{{12}{}}
+\newlabel{3.P Prop Basicas de u}{{13}{}}
+\newlabel{3.P Compatibilidad de u con cong}{{14}{}}
+\newlabel{3.P Rel u de orden}{{15}{}}
+\newlabel{3.P Existencias para u}{{16}{}}
+
+\title{Dimensiones en $\Z$ \\[0.5em]
+\large Secciones 4, 5 y 6 reescritas con la hipótesis opción 1 \\
+($M$ por el orden: $M(A,B)=min\,\delta(u^*(A,B))$)}
+\author{Versión alternativa de trabajo de la Propuesta 6.1 (no oficial)}
+\date{16 de diciembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\addcontentsline{toc}{section}{Presentación de esta versión}
+\section*{Presentación de esta versión}
+
+Este documento reescribe las secciones 4 a 6 de la Propuesta 6.1 bajo la \textit{hipótesis opción 1}: el entero $M(A,B)$ deja de definirse por la fórmula de la Definición \ref{4.D Definicion M y m} oficial y pasa a ser el nivel mínimo de las cotas superiores comunes, $M(A,B)=min\,\delta(u^*(A,B))$, de modo dual a $m(A,B)=max\,\delta(u_*(A,B))$. El texto oficial no se modifica; esta es una versión paralela para comparar.
+
+El sistema de axiomas de la opción 1 es: D0--D2, Ax1 (sin cambios), Ax2 en su versión opción 1 (Ax2.0, Ax2.a y Ax2.b con igualdades), Ax3 con el nuevo $\uparrow$, y dos axiomas nuevos al final de la sección 6: Ax4 (modular) y Ax5 (dirección).
+
+\medskip
+\noindent\textbf{Cómo leer las marcas.}
+\begin{itemize}
+	\item \op{Texto en azul}: nuevo o cambiado por la opción 1. Los enunciados o pruebas que cambian llevan además la etiqueta \tagop.
+	\item \elim{Texto en rojo}: enunciado oficial que deja de valer y se elimina; se conserva su número para no alterar la numeración. Lleva la etiqueta \tagelim.
+	\item \errata{Texto en verde}: errata del texto oficial corregida aquí; no depende de la opción 1.
+	\item Lo que no tiene marca se copia del texto oficial.
+\end{itemize}
+
+Los números (Definiciones 13--15, Proposiciones 17--43, Axiomas 2--3, Ejemplo 2) coinciden con los del PDF oficial; las referencias a las secciones 1 a 3 usan también los números oficiales. Cada resultado lleva en el código fuente un comentario con el teorema de Lean que lo respalda (sin \texttt{sorry}; axiomas estándar). Al final hay una tabla de correspondencias.
+
+% =====================================================================
+\newpage
+\setcounter{teo}{12}
+\setcounter{prop}{16}
+\setcounter{axiom}{1}
+\setcounter{ejem}{1}
+
+\addcontentsline{toc}{section}{4. Axiomas de Incidencia}
+\section*{4. Axiomas de Incidencia}
+
+En esta sección se estudiarán primero la acción de $\delta$ sobre conjuntos finitos y su relación con $u^*$ y $u_*$, dando pie a los operadores $m$ y $M$, esto derivará en nuevos axiomas de incidencia minimizados a $u^*$ y $u_*$ como relaciones solamente binarias, que permitirán a su vez construcciones más avanzadas de objetos de Conglomerados, como se reflejan en las observaciones y propiedades de la presente sección y siguientes. Los Axiomas de Incidencia se nombran así porque permiten determinar las modalidades de incidencia de dos elementos de $\Z$-espacios cualquiera.
+
+\op{En la opción 1, $M$ se define por el orden, de forma dual a $m$: $m$ es el máximo de los niveles de las cotas inferiores comunes y $M$ el mínimo de los niveles de las cotas superiores comunes.}
+
+\addcontentsline{toc}{subsection}{Definciones de m y M}
+\subsection*{Definiciones de m y M}
+
+% Lean: (Def. 13 es teoría de conjuntos; en Lean se usa Set.image δ)
+\begin{defi} \label{4.D Definicion de dim de un conjunto}
+	Supongamos $X \subset \mathcal{C}$, definimos la imagen de $X$ por $\delta$ conforme la Definición \ref{1.D.Conglomerado}, como la imagen del conjunto bajo una función:\\
+	$\delta(X)=\{w \in \Z : (\exists A \in X)(\delta(A)=w)\}$
+\end{defi}
+
+Observamos lo siguiente, usando conocidos resultados en teoría de conjuntos:
+
+\begin{obs} $X = \emptyset \Leftrightarrow \delta(X) = \emptyset$, dado que la función $\delta \ne \emptyset$ por la Proposición \ref{1.P.Delta no vacia}.
+\end{obs}
+
+\begin{obs} Por la observación anterior, sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde	$(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, usando las Definiciones \ref{3.D Orbitas} tenemos que: \\
+	$\delta(u_*(A_i: 0 \le i \le n))=\delta(\bigcup_{z \in \Z} u_*(A_i: 0 \le i \le n)_z) \ne \emptyset$ si y solo si \\
+	$\bigcup_{z \in \Z} u_*(A_i: 0 \le i \le n)_z=u_*(A_i: 0 \le i \le n) \ne \emptyset$\\
+Además, con las mismas suposiciones y de manera similar, tenemos que:\\
+	$\delta(u^*(A_i: 0 \le i \le n))=\delta(\bigcup_{z \in \Z} u^*(A_i: 0 \le i \le n)_z) \ne \emptyset$ si y solo si\\
+ 	$\bigcup_{z \in \Z} u^*(A_i: 0 \le i \le n)_z=u^*(A_i: 0 \le i \le n) \ne \emptyset$
+\end{obs}
+
+% Lean: bddAbove_orbInf2O (a); cota inferior de δ(u^*) usada en MValO_isLeast (b)  [OrdenAlt.lean]
+\begin{prop} \label{4.P Restricciones de delta de u} \tagigual
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, entonces se cumple lo siguiente:
+	\begin{itemize}
+		\item[a)] $\delta(u_*(A_i: 0 \le i \le n)) \subset \{w \in \Z : w \le min\{x_i: 0 \le i \le n\} \}$
+		\item[b)] $\delta(u^*(A_i: 0 \le i \le n)) \subset \{w \in \Z : w \ge max\{x_i: 0 \le i \le n\} \}$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, entonces:
+	\begin{itemize}
+		\item[a)] Supongamos $z \in \delta(u_*(A_i: 0 \le i \le n))$, entonces, por definición \ref{4.D Definicion de dim de un conjunto}, tenemos que existe $C \in u_*(A_i: 0 \le i \le n)$ tal que $\delta(C)=z$, esto implica que $C \in [z]$ y que $C \in \bigcup_{w \in \Z} u_*(A_i: 0 \le i \le n)_w$ por Definiciones \ref{1.D.Brackets} y \ref{3.D Orbitas}.\\
+		De donde $C \in [z]$ y $\exists w \in \Z$ tal que $C \in u_*(A_i: 0 \le i \le n)_w$\\
+		Así $C \in [z]$ y $C \in [w]$ tal que $C \in \bigcap_{i \in \{0,\dots,n\}} u_*(A_i)_w$, por definición \ref{3.D.Definicion u*}\\
+		Por tanto $C \in [z]$, $z=w$ y $\forall i \in \{0,\dots,n\}$, $C \in u_*(A_i)_z$, por el recíproco de la Obs 1.9 y definición de $\bigcap$.\\
+		Aplicando $n$-veces la Obs 3.1, tenemos que $\forall i \in \{0,\dots,n\}$, $z \le x_i$ y tenemos que	$z \le min\{x_i: 0 \le i \le n\}$, así $z \in \{w \in \Z : w \le min\{x_i: 0 \le i \le n\} \}$
+		\item[b)] Supongamos $z \in \delta(u^*(A_i: 0 \le i \le n))$, entonces, por definición \ref{4.D Definicion de dim de un conjunto}, tenemos que existe $C \in u^*(A_i: 0 \le i \le n)$ tal que $\delta(C)=z$, esto implica que $C \in [z]$ y que $C \in \bigcup_{w \in \Z} u^*(A_i: 0 \le i \le n)_w$ por Definiciones \ref{1.D.Brackets} y \ref{3.D Orbitas}.\\
+		De donde $C \in [z]$ y $\exists w \in \Z$ tal que $C \in u^*(A_i: 0 \le i \le n)_w$\\
+		Así $C \in [z]$ y $C \in [w]$ tal que $C \in \bigcap_{i \in \{0,\dots,n\}} u^*(A_i)_w$, por definición \ref{3.D.Definicion u*}\\
+		Por tanto $C \in [z]$, $z=w$ y $\forall i \in \{0,\dots,n\}$, $C \in u^*(A_i)_z$, por el recíproco de la Obs 1.9 y definición de $\bigcap$.\\
+		Aplicando $n$-veces la Obs 3.1, tenemos que $\forall i \in \{0,\dots,n\}$, $z \ge x_i$ y tenemos que	$z \ge max\{x_i: 0 \le i \le n\}$, así $z \in \{w \in \Z : w \ge max\{x_i: 0 \le i \le n\} \}$
+	\end{itemize}
+\end{proof}
+
+% Lean: mVal_isGreatestO [OrdenAlt.lean]
+\begin{prop} \label{4.P. Existencia de m} \tagigual
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$ y $\delta(u_*(A_i: 0 \le i \le n)) \ne \emptyset$,\\
+	entonces existe $m \in \Z$ tal que
+	$m=max\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \}$
+\end{prop}
+
+\begin{proof}
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, además suponemos que \\ $\delta(u_*(A_i: 0 \le i \le n)) \ne \emptyset$, así tenemos
+	$\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \} \ne \emptyset$.\\
+	Por Proposición \ref{4.P Restricciones de delta de u} se tiene que:
+	\begin{align*}
+	z \in \delta(u_*(A_i: 0 \le i \le n)) &\Rightarrow z \in \{w \in \Z : w \le min\{x_i: 0 \le i \le n\} \}\\
+	&\Rightarrow z \le min\{x_i: 0 \le i \le n\}
+	\end{align*}
+	Por tanto $min\{x_i: 0 \le i \le n\}$ es una cota superior de \\
+	$\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \}$, de donde existe $m \in \Z$ tal que\\
+	$m=max\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \}$, por el principio del buen orden.
+\end{proof}
+
+% Lean: MValO_isLeast [OrdenAlt.lean]
+\begin{obs}[\op{Existencia de $M$, dual de la Proposición \ref{4.P. Existencia de m}}] \op{Con las mismas hipótesis, si $\delta(u^*(A_i: 0 \le i \le n)) \ne \emptyset$, entonces existe\\ $min\{w \in \Z : w \in \delta(u^*(A_i: 0 \le i \le n)) \}$, pues por la Proposición \ref{4.P Restricciones de delta de u}.b el entero $max\{x_i: 0 \le i \le n\}$ es una cota inferior de ese conjunto y se aplica el principio del buen orden.}
+\end{obs}
+
+\begin{ejem}
+	Tomando $n=2$ en la Proposición \ref{4.P. Existencia de m}, si $A, B \in \mathcal{C}$, con $\delta(u_*(A,B )) \ne \emptyset$ entonces existe $m=max\{w \in \Z : w \in \delta(u_*(A,B)) \}$
+\end{ejem}
+
+\begin{obs}
+	Notamos que el entero $m$ en ejemplo anterior depende solamente de los objetos $A,B \in \mathcal{C}$, \op{y lo mismo ocurre con el mínimo de la observación dual,} así podemos tener la siguiente definición.
+\end{obs}
+
+% Lean: mVal (a); MValO := sInf δ(orbSup2) (b)  [OrdenAlt.lean]; MValO_eq_MSup
+\begin{defi} \label{4.D Definicion M y m} \tagop
+	Sean los objetos $A,B \in \mathcal{C}$, definimos los siguientes enteros:
+	\begin{itemize}
+		\item[a)] Si $\delta(u_*(A,B)) \ne \emptyset$, definimos:\\
+		$m(A,B) = max\{w \in \Z : w \in \delta(u_*(A,B)) \}$.\\
+		Si $\delta(u_*(A,B)) = \emptyset$, definimos que $m(A,B)$ no existe.
+		\item[b)] \op{Si $\delta(u^*(A,B)) \ne \emptyset$, definimos:\\
+		$M(A,B) = min\{w \in \Z : w \in \delta(u^*(A,B)) \}$.}
+	\end{itemize}
+\end{defi}
+
+\begin{notaop}
+	La Definición oficial decía: a) si $\delta(u_*(A,B)) \ne \emptyset$, $m(A,B)=max\{\dots\}$ y \elim{$M(A,B)=\delta(A)+\delta(B)-m(A,B)$}; b) si $\delta(u_*(A,B)) = \emptyset$, $m(A,B)$ no existe y \elim{$M(A,B)=max\{\delta(A),\delta(B)\}+1$}.
+	En la opción 1, $m$ no cambia y $M$ se define por el orden. La fórmula de a) pasa a ser el Axioma 4 (modular, sección 6); la fórmula de b) se elimina porque es falsa en modelos de la opción 1 (ver la Proposición 20). El nuevo $M$ es exactamente el valor que la Obs 4.1 oficial le atribuía a $M$. El $M$ de la opción 1 siempre está definido gracias al Ax2.0.
+\end{notaop}
+
+\begin{obs}
+	Observemos que los enteros en la definición son únicos, ya que tanto el máximo como \op{el mínimo} en $\Z$ son únicos.
+\end{obs}
+
+% Lean: mExiste (definición) [OrdenAlt.lean]
+\begin{prop} \label{4.P existe m ssi u* no vacio} \tagigual
+	Sean $A, B \in \mathcal{C}$, entonces se cumple que:
+	\begin{align}
+		\exists m(A,B) &\Longleftrightarrow u_*(A,B) \ne \emptyset\\
+		&\Longleftrightarrow \delta(u_*(A,B)) \ne \emptyset
+	\end{align}
+\end{prop}
+
+\begin{proof}
+	Sean $A,B \in \mathcal{C}$, entonces:\\
+	$\exists m(A,B)$, si y solo si existe $max\{ z\in \Z: z \in \delta(u_*(A,B)) \}$ por Definición \ref{4.D Definicion M y m}\\
+	Lo que equivale a $\{ z\in \Z: z \in \delta(u_*(A,B)) \} \ne \emptyset$ por Principio del Buen Orden en $\Z$ \\
+	esto se cumple si y solo si $\delta(u_*(A,B)) \ne \emptyset$, así:
+	\begin{align*}
+	(\exists z \in \Z)(z \in \delta(u_*(A,B))) & \Longleftrightarrow (\exists z \in \Z)(\exists C \in u_*(A,B))(\delta(C)=z)\\
+	& \Longleftrightarrow (\exists \delta(C) \in \Z)(\exists C \in u_*(A,B))
+	\end{align*}
+	esto se cumple si y solo si $u_*(A,B) \ne \emptyset$, lo que demuestra el bicondicional (1)\\
+	Por otra parte, la Observación inmediatamente después de la Definición \ref{4.D Definicion de dim de un conjunto} demuestra la bicondicional (2).
+\end{proof}
+
+\begin{notaop}
+	Del mismo modo, $M(A,B)$ está definido si y solo si $u^*(A,B) \ne \emptyset$. El Ax2.0 garantiza que esto ocurre para todo par.
+\end{notaop}
+
+% Lean: OPCIÓN 1: la Proposición 20 deja de valer (comentario en OrdenAlt.lean).
+%       20.a falsa: Bloques, pareja Q sin m con M = 2 (obs8_7_falla, MValO_Q) [Opcion1.lean]
+%       20.b equivalente al axioma modular: modular_iff_def14_con_m, modular_iff_formula [Opcion1.lean]
+\begin{prop} \label{4.P Ecuaciones fundamentales con M y m} \tagelim
+	\elim{Sean $A \in [x]$ y $B \in [y]$:
+	\begin{itemize}
+		\item[a)] Si $\nexists m(A,B)$, entonces $M(A,B)=max\{x,y\}+1$
+		\item[b)] Si $\exists m(A,B)$, entonces $M(A,B)=y+x-m(A,B)$
+	\end{itemize}}
+\end{prop}
+
+\begin{notaop}
+	En el texto oficial esta proposición era inmediata a partir de la Definición \ref{4.D Definicion M y m}. Con $M$ por el orden ya no lo es:
+	\begin{itemize}
+		\item[a)] Es falsa en la opción 1. En el modelo \textit{Bloques}, que cumple Ax1, Ax2, Ax3 y Ax4 de la opción 1, hay dos objetos de nivel $0$ sin $m$ cuyo $M$ es $2$, y no $0+1=1$. En el espacio afín ocurre lo mismo con dos rectas que se cruzan sin cortarse: su menor cota común es todo el espacio de dimensión 3. Lo que sobrevive de a) es el Corolario \ref{6.C paralelas fuertes} de la sección 6, para parejas con dirección común máxima.
+		\item[b)] No se deduce del orden: pasa a ser el Axioma \ref{6.A Ax4 modular} (modular).
+	\end{itemize}
+	Se conserva el número 20 para no alterar la numeración.
+\end{notaop}
+
+% Lean: Ax2O (campos cota, ax2a, ax2b) [OrdenAlt.lean]; ax2_iff_reforzadoO, ax2a_igualdadO, Ax2O.ax2b_reforzado;
+%       ax2_iff_sinFormula, ax2O_iff_sinFormula [Opcion1.lean]; oficial_implica_opcion1 [SistemaOpcion1.lean]
+\begin{axiom} [Axioma de incidencia o Ax2, \op{versión opción 1}] Sean $A, B \in \mathcal{C}$:
+	\begin{itemize}
+		\item[\op{0)}] \op{$u^*(A,B) \ne \emptyset$.}
+		\item[a)] Si $\exists m(A,B)$ entonces existe $D \in [m(A,B)]$ tal que:\\
+		 $(\forall z \le min\{\delta(A),\delta(B)\})(u_*(A,B)_z \op{=} u_*(D)_z)$
+		\item[b)] Existe $E \in [M(A,B)]$ tal que: $(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z \op{=} u^*(E)_z)$
+	\end{itemize}
+\end{axiom}
+
+\begin{notaop}
+	\begin{itemize}
+		\item[1.] El Ax2.0 es nuevo. En el texto oficial $M$ existía siempre por definición; con $M$ por el orden hace falta postular que todo par tiene alguna cota superior común. Los modelos ZBool e Y del trabajo en Lean fallan justamente el Ax2.0 (\texttt{ZBool\_no\_ax2O}, \texttt{Y\_no\_ax2O}).
+		\item[2.] En a) y b) la inclusión $\subset$ del texto oficial se reemplaza por la igualdad (versión adoptada el 16/12). Con la igualdad, tomando $z=m(A,B)$ en a) se obtiene $D \in u_*(A,B)$, es decir $DuA$ y $DuB$; y tomando $z=M(A,B)$ en b), $AuE$ y $BuE$. Con solo $\subset$ nada garantizaba eso, y la prueba oficial de la Proposición \ref{4.P Prop fundamental de m y M (antes def)}.b tenía un paso que no se seguía. La igualdad equivale a la inclusión más $DuA \wedge DuB$ (resp. $AuE \wedge BuE$).
+		\item[3.] El Ax2 oficial equivale al Ax2 de la opción 1 más la condición ``el $M$ por el orden coincide con el $M$ por la fórmula''. Por eso todo modelo del sistema oficial es modelo de la opción 1, y los modelos de Canedo en $\Q_+$ y en DFU cumplen ambos sistemas.
+	\end{itemize}
+\end{notaop}
+
+% Lean: prop21aO (a), prop21bO (b) [OrdenAlt.lean]
+\begin{prop} \label{4.P Prop fundamental de m y M (antes def)} \tagop
+	Sean $A,B \in \mathcal{C}$, entonces:
+	\begin{itemize}
+		\item[a)] Si $\exists m(A,B)$ entonces $m(A,B) = max\{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \}$
+		\item[b)] $M(A,B) = min\{w \ge max\{\delta(A),\delta(B)\}: u^*(A,B)_w \ne \emptyset \}$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$:
+	\begin{itemize}
+		\item[a)] Si $\exists m(A,B)$ entonces por la Proposición \ref{4.P existe m ssi u* no vacio} tenemos que $\delta(u_*(A,B)) \ne \emptyset$, así por la Definición \ref{4.D Definicion M y m} tenemos que:\\
+		$m(A,B)=max\{w \in \Z :w \in \delta(u_*(A,B)) \}$.\\
+		Para probar que $m(A,B) = max\{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \}$, deberíamos solamente verificar que\\
+		$\{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \}=\{w \in \Z :w \in \delta(u_*(A,B)) \}$\\
+		Veamos las siguientes equivalencias lógicas:\\
+		$z \in \{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \} \subset \Z$ si y solo si\\
+		$z \le min\{\delta(A),\delta(B)\}$ y $u_*(A,B)_z \ne \emptyset$ si y solo si\\
+		$z \le min\{\delta(A),\delta(B)\}$ y $\exists C \in u_*(A,B)_z$ si y solo si\\
+		$z \le min\{\delta(A),\delta(B)\}$ y $\exists C \in u_*(A,B)$ con $\delta(C)=z$ si y solo si\\
+		$z \in \Z$ con $z \in \delta(u_*(A,B))$ (por la Definición \ref{4.D Definicion de dim de un conjunto} \errata{y la Proposición \ref{4.P Restricciones de delta de u}.a}), si y solo si\\
+		$z \in \{w \in \Z :w \in \delta(u_*(A,B)) \}$
+		\item[b)] \op{Por el Ax2.0, $u^*(A,B) \ne \emptyset$, luego $\delta(u^*(A,B)) \ne \emptyset$ y por la Definición \ref{4.D Definicion M y m}.b tenemos que:\\
+		$M(A,B)=min\{w \in \Z :w \in \delta(u^*(A,B)) \}$.\\
+		Basta verificar que $\{w \ge max\{\delta(A),\delta(B)\}: u^*(A,B)_w \ne \emptyset \}=\{w \in \Z :w \in \delta(u^*(A,B)) \}$, lo que se obtiene con las mismas equivalencias de a), cambiando $u_*$ por $u^*$, $min$ por $max$, $\le$ por $\ge$ y usando la Proposición \ref{4.P Restricciones de delta de u}.b en lugar de la \ref{4.P Restricciones de delta de u}.a.}
+	\end{itemize}
+\end{proof}
+
+\begin{notaop}
+	La prueba oficial de b) distinguía si existe o no $m(A,B)$, usaba la Proposición \ref{4.P Ecuaciones fundamentales con M y m} y el Ax2.b, y tenía un paso que no se seguía. En la opción 1, b) es la Definición \ref{4.D Definicion M y m}.b reescrita, exactamente como a) lo es para $m$; ya no usa el Ax2.b.
+\end{notaop}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Si $x,y,z,w\in\Z$ tales que $z \le \{x,y\} \le w$ con $A \in [x]$ y $B \in [y]$, tenemos:
+
+% Lean: obs4_1_mO, obs4_1_MO; obs4_4O; obs4_6O; obs4_7O; obs4_8O; obs4_9O; obs4_10O [OrdenAlt.lean]
+%       Obs 4.2.a = Ax4: formula_modularO [Opcion1.lean]; Obs 4.2.b falsa: obs8_7_falla [Opcion1.lean]
+\begin{description}
+	\item [Obs 4.1] Conforme la Obs 3.10, la definición \ref{4.D Definicion M y m} y la Proposición \ref{4.P Prop fundamental de m y M (antes def)}, se tiene que:\\
+	$M(A,B)=min\{k \in\Z : u^*(A,B)_k \ne \emptyset\}$\\
+	$m(A,B)=max\{k \in\Z : u_*(A,B)_k \ne \emptyset\}$\\
+	\op{En la opción 1 la parte de $M$ es la propia Definición \ref{4.D Definicion M y m}.b.}
+	\item[Obs 4.2] \tagop\ \op{Suponiendo que $x \le y$:}\\
+	\op{a) Si $\exists m(A,B)$ entonces $M(A,B)=x+y-m(A,B)$: ya no se deduce de la definición; es el Axioma \ref{6.A Ax4 modular} (sección 6).}\\
+	\elim{b) Si $\nexists m(A,B)$ entonces $M(A,B)=y+1$: se elimina (ver la nota de la Proposición \ref{4.P Ecuaciones fundamentales con M y m}).}
+	\item [Obs 4.3] $m(A,B) \in \Z$ en caso que exista. $M(A,B) \in \Z$ siempre existe por \op{Ax2.0}.
+	\item [Obs 4.4] Si existe $m(A,B)$, entonces $m(A,B) \le \{x,y\} \le M(A,B)$ pues $m(A,B)$ se elige entre los $z \in \Z$ tal que $z \le \{x,y\}$ y $M(A,B)$ se elige entre los $w \in \Z$ tal que $\{x,y\} \le w$. \op{La desigualdad $\{x,y\} \le M(A,B)$ vale también cuando no existe $m(A,B)$, por la Proposición \ref{4.P Restricciones de delta de u}.b.}
+	\item [Obs 4.5] Si $x=y$ entonces $m(A,B) \le x \le M(A,B)$ por la Obs 4.4 \errata{(la parte de $m$, cuando $m(A,B)$ existe)}.
+	\item [Obs 4.6] Si $A \cong B$ entonces $m(A,B) = x = M(A,B)$ por la Proposición \ref{3.P Compatibilidad de u con cong} y la Definición \ref{4.D Definicion M y m}.
+	\item [Obs 4.7]  Si $AtB$ entonces $y=x+1$, $m(A,B) = x < y = M(A,B)$ por la Obs 4.4 \errata{y la Obs 4.8, pues $AtB$ implica $AuB$ (Proposición \ref{3.P Prop Basicas de u}.a)}.
+	\item [Obs 4.8] Si $AuB$ entonces $m(A,B) = x \le y = M(A,B)$ por la Obs 4.4 y la Obs 3.1. \op{En la opción 1: $A \in u_*(A,B)_x$ y $B \in u^*(A,B)_y$, y por la Proposición \ref{4.P Restricciones de delta de u} ningún nivel de $u_*(A,B)$ supera $x$ ni ningún nivel de $u^*(A,B)$ es menor que $y$.}
+	\item [Obs 4.9] Si $A,B \in [x]$ y $A \ncong B$ entonces $M(A,B) > x$ \op{por la Definición \ref{4.D Definicion M y m}.b: si $M(A,B)=x$, existiría $C \in [x]$ con $AuC$ y $BuC$, de donde $A \cong C \cong B$ por la Proposición \ref{3.P Prop Basicas de u}.c}. \\
+	Si $\exists m(A,B)$ tal que $A \ncong B$ entonces $m(A,B) < x$\\
+	\op{por la Proposición \ref{4.P.A y B en x implican congruentes}} (\elim{la justificación oficial ``pues $M(A,B)=2x-m(A,B)>x$'' usaba la fórmula de $M$, que ya no es la definición}).
+	\item [Obs 4.10] Se observa que  $m(A,B)=m(B,A)$ y que $M(A,B)=M(B,A)$ directamente de la definición \ref{4.D Definicion M y m} y la Proposición \ref{4.P Prop fundamental de m y M (antes def)} \op{(en la opción 1, porque $u^*(A,B)=u^*(B,A)$ y $u_*(A,B)=u_*(B,A)$, por la Obs 3.9)}.
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+Si $x,y\in\Z$, se tienen las siguientes proposiciones:
+
+% Lean: prop22aO, prop22bO, prop22cO [OrdenAlt.lean]
+\begin{prop} \label{4.P.Prop basicas de M y m} \tagop\ (\op{cambia solo la prueba de b}))
+	Si $A \in [x]$ y $B \in [y]$ tenemos que:\\
+	a) Si $\exists m(A,B)$ entonces $(\exists D \in [m(A,B)])(DuA \wedge DuB)$\\
+	b) $(\exists C \in [M(A,B)])(AuC \wedge BuC)$\\
+	c) Si $(\exists z \in \Z)(\exists D \in [z])(DuA \wedge DuB)$, entonces $\exists m(A,B)$
+\end{prop}
+
+\begin{proof}
+	Si $A \in [x]$ y $B \in [y]$ tenemos:
+	\item [a)] Si $\exists m(A,B)$ entonces existe $max\{z \in\Z : u_*(A,B)_z \ne \emptyset\}$ por Obs 4.1.\\
+	Por tanto $u_*(A,B)_{m(A,B)} \ne \emptyset$, con $u_*(A,B)_{m(A,B)} \subset [m(A,B)]$ por Obs 3.11\\
+	Así $(\exists D \in [m(A,B)])(D \in u_*(A,B)_{m(A,B)})$\\
+	Por tanto $(\exists D \in [m(A,B)])(DuA \wedge DuB)$ por Obs 3.9.
+	\item [b)] \op{Por Ax2.0 y la Definición \ref{4.D Definicion M y m}.b, $M(A,B)=min\{w \in \Z: w \in \delta(u^*(A,B))\}$; como el mínimo pertenece al conjunto, existe $C \in u^*(A,B)$ con $\delta(C)=M(A,B)$ (Definición \ref{4.D Definicion de dim de un conjunto}).}\\
+	\op{Así $C \in u^*(A,B)_{M(A,B)}$, con $u^*(A,B)_{M(A,B)} \subset [M(A,B)]$ por Obs 3.11.}\\
+	Por tanto $(\exists C \in [M(A,B)])(AuC \wedge BuC)$ por Obs 3.9.
+	\item [c)] Si $(\exists z \in \Z)(\exists D \in [z])(DuA \wedge DuB)$, entonces
+	$(\exists D \in [z])(D \in u_*(A,B)_z)$ por Obs 3.9, así $u_*(A,B)_z \ne \emptyset$.\\
+	Luego $\{w \in\Z : u_*(A,B)_w \ne \emptyset\} \ne \emptyset$\\
+	Además todos los $w \in \Z$ tales que $u_*(A,B)_w$ esté bien definido, conforme la Definición \ref{3.D.Definicion u*}, deben cumplir $w \le \{x,y\}$, por la Obs 3.10.\\
+	Así, por el Principio de la Buena Ordenación, siempre se puede tomar el máximo de un subconjunto no vacío de $\Z$ acotado superiormente, por consiguiente existe $max\{w \in\Z : u_*(A,B)_w \ne \emptyset\}$\\
+	Por tanto $\exists m(A,B)$ por la Obs 4.1.
+\end{proof}
+
+% Lean: prop23O [OrdenAlt.lean]
+\begin{prop} \label{4.P.A y B en x implican congruentes} \tagigual
+	Si $A,B \in [x]$ y $\exists m(A,B)$ con $m(A,B) = x$ entonces $A \cong B$ \footnote{De donde $A \ncong B \Rightarrow m(A,B) < x$}.
+\end{prop}
+
+\begin{proof}
+	Si $A,B \in [x]$ y $\exists m(A,B)$, con $m(A,B) = x$\\
+	Por tanto $(\exists D \in [x])(DuA \wedge DuB)$ por la Proposición \ref{4.P.Prop basicas de M y m}.a.\\
+	Luego, por la Proposición \ref{3.P Prop Basicas de u}.c, tenemos que $D\cong A$ y $D \cong B$, por tanto $A \cong B$, usando la Proposición \ref{2.P.Cong de eq}.
+\end{proof}
+
+% Lean: prop24aO, prop24bO [OrdenAlt.lean]
+\begin{prop} \label{4.P.Desigualdades con m y M} \tagigual
+	Si $A \in [x]$, $B \in [y]$ con $AuB$ y además $z \in\Z$ tal que $C \in [z]$ con $z \ge \{x,y\}$ tenemos que:\\
+	a)Si existe $m(A,C)$, entonces existe $m(B,C)$ y además $m(A,C) \le m(B,C)$\\
+	b)$M(A,C) \le M(B,C)$
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$, $B \in [y]$ y $AuB$, además sea $z \in\Z$ tal que $C \in [z]$ con $z \ge \{x,y\}$
+	\item [a)] Si existe $m(A,C)$ entonces $(\exists D \in [m(A,C)])(DuA \wedge DuC)$ y como $AuB$, se sigue que $DuB$ por Proposición \ref{3.P Rel u de orden}.c\\
+	Así: $(\exists D \in [m(A,C)])(DuB \wedge DuC)$, luego $D \in u_*(B,C)_{m(A,C)}$\\
+	Por definición de $m(B,C)$ y Obs 4.1, como $u_*(B,C)_{m(A,C)} \ne \emptyset$,\\
+	se sigue que $m(A,C) \le m(B,C)$, por la Obs 3.10.
+	\item [b)] $(\exists E \in [M(B,C)])(BuE \wedge CuE)$ por la Proposición \ref{4.P.Prop basicas de M y m}.b, \\
+	como $AuB$ por hipótesis, se sigue que $AuE$ por Proposición \ref{3.P Rel u de orden}.c\\
+	Así: $(\exists E \in [M(B,C)])(AuE \wedge CuE)$, luego $E \in u^*(A,C)_{M(B,C)}$\\
+	Por definición de $M(A,C)$ y Obs 4.1, como $u^*(A,C)_{M(B,C)} \ne \emptyset$,\\
+	se sigue que $M(A,C) \le M(B,C)$, por la Obs 3.10.
+\end{proof}
+
+\begin{notaop}
+	La prueba de b) no cambia, pero en la opción 1 es directa: $M(A,C)$ es por definición el menor nivel de una cota superior común de $A$ y $C$.
+\end{notaop}
+
+% Lean: prop25O [OrdenAlt.lean]
+\begin{prop} \label{4.P.Congruencia implica igualdad de m y M con un tercero} \tagigual
+	Si $A,B \in [x]$, con $A \cong B$ y sea cualquier $z \in \Z$ tal que $C \in [z]$ tenemos:\\
+	a) $m(A,C) = m(B,C)$ si existen\\
+	b) $M(A,C) = M(B,C)$
+\end{prop}
+
+\begin{proof}
+	Sean $A,B \in [x]$, con $A \cong B$, además sea $z \in\Z$ tal que $C \in [z]$
+	\item [a)] Sea un entero $y \le min\{x,z\}$, tenemos:\\
+	$(\forall D \in [y])(DuA \Leftrightarrow DuB)$, aplicando dos veces la Proposición \ref{3.P Compatibilidad de u con cong}.b, ya que $A \cong B$ por hipótesis.\\
+	Luego $u_*(A)_y=u_*(B)_y$ entonces $u_*(A)_y \cap u_*(C)_y = u_*(B)_y \cap u_*(C)_y$\\
+	Así, $(\forall y \le min\{x,z\})(u_*(A,C)_y=u_*(B,C)_y)$ por Obs 3.9.\\
+	Por tanto, tenemos que $u_*(A,C)_y, u_*(B,C)_y$ son ambos vacíos o ninguno es vacío para todo $y \le min\{x,z\}$, de donde, por la Obs 4.1 se cumple solo una de las siguientes afirmaciones:\\
+	 i) $(\exists m(A,C))\wedge (\exists m(B,C))$\\
+	 ii) $(\nexists m(A,C)) \wedge (\nexists m(B,C))$\\
+	En el caso i), se cumple que $m(A,C)=m(B,C)$, pues los conjuntos\\ $\{k \in \Z:u_*(A,C)_k \errata{\ne \emptyset}\}$ y $\{k \in \Z:u_*(B,C)_k \errata{\ne \emptyset}\}$ coinciden y usamos la Obs 4.1.
+	\item [b)]  Sea un entero $y \ge max\{x,z\}$, tenemos:\\
+	$(\forall E \in [y])(AuE \Leftrightarrow BuE)$, aplicando dos veces la Proposición \ref{3.P Compatibilidad de u con cong}.a ya que $A \cong B$ por hipótesis.\\
+	Luego $u^*(A)_y=u^*(B)_y$ entonces $u^*(A)_y \cap u^*(C)_y = u^*(B)_y \cap u^*(C)_y$\\
+	Así, $(\forall y \ge max\{x,z\})(u^*(A,C)_y=u^*(B,C)_y)$ por Obs 3.9.\\
+	Como los conjuntos $\{k \in \Z:u^*(A,C)_k \errata{\ne \emptyset}\}$ y $\{k \in \Z:u^*(B,C)_k \errata{\ne \emptyset}\}$ coinciden, usando la Obs 4.1. tenemos $M(A,C)=M(B,C)$.
+\end{proof}
+
+% Lean: prop26aO, prop26bO [OrdenAlt.lean]
+\begin{prop} \label{4.P Propiedad de m y M para unicidad} \tagigual
+	Sean $A \in [x]$, $B \in [y]$:
+	\item [a)] Si $\exists m(A,B)$ entonces se cumple:\\
+	$(\exists D \in [m(A,B)])(\forall C \in [z])(CuA \wedge CuB \Rightarrow CuD)$ donde $z \le m(A,B)$
+	\item [b)] $(\exists E \in [M(A,B)])(\forall C \in [z])(AuC \wedge BuC \Rightarrow EuC)$ donde $M(A,B) \le z$
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$, $B \in [y]$:
+	\item [a)] Si $\exists m(A,B)$, por Propiedad \ref{4.P Prop fundamental de m y M (antes def)}.a y Definición \ref{4.D Definicion M y m}, tenemos que\\
+	$\exists max\{w \le min\{x,y\}:u_*(A,B)_w \ne \emptyset \} \in \Z$, lo que significa que el conjunto\\
+	$\{w \le min\{x,y\}:u_*(A,B)_w \ne \emptyset \}$ no es vacío por definición de $max$.\\
+	Así $\exists w \le min\{x,y\}$ tal que $u_*(A,B)_w \ne \emptyset$ y por Definición \ref{4.D Definicion M y m} y Ax2:\\
+	$(\exists m(A,B) \le min\{x,y\})(\exists D \in [m(A,B)])(\forall z \le min\{x,y\})(u_*(A,B)_z \subset u_*(D)_z)$\\
+	Luego: $\exists D \in [m(A,B)]$ tal que	$(\forall z \le min\{x,y\})(u_*(A)_z \cap u_*(B)_z \subset u_*(D)_z)$ (*)\\
+	Por otra parte, sea $z \in \Z$ tal que $z \le m(A,B)$ entonces $z \le \{x,y\}$ por definición de $max$, y sea $C \in [z]$ (siempre existe un tal $C$, pues $[z] \ne \emptyset$)\\
+	Si suponemos que $(CuA \wedge CuB)$, entonces $C \in u_*(A)_z \wedge C \in u_*(B)_z$\\
+	Así $C \in u_*(A)_z \cap u_*(B)_z$, por (*) tenemos que $C \in u_*(D)_z$, de donde $CuD$\\
+	Resumiendo todo lo mencionado, se cumple que:\\
+	$(\exists D \in [m(A,B)])(\forall C \in [z])(CuA \wedge CuB \Rightarrow CuD)$ donde $z \le m(A,B)$.
+	\item [b)] Por \op{Ax2.0, la} Definición \ref{4.D Definicion M y m} y Ax2\op{.b}, $(\exists M(A,B) \ge max\{x,y\})(\exists E \in [M])(\forall z \ge max\{x,y\})(u^*(A,B)_z \subset u^*(E)_z)$\\
+	Además por \op{la Obs 4.4} $M=M(A,B) \ge max\{x,y\}$\\
+	Luego $\exists E \in [M(A,B)]$ tal que $(\forall z \ge max\{x,y\})(u^*(A)_z \cap u^*(B)_z \subset u^*(E)_z)$ (*)\\
+	Sea $z \ge M(A,B) \ge max\{x,y\}$ y sea $C \in [z]$ (siempre existe un tal $C$, pues $[z] \ne \emptyset$)\\
+	Si suponemos que $(AuC \wedge BuC)$, entonces $C \in u^*(A)_z \wedge C \in u^*(B)_z$\\
+	Así $C \in u^*(A)_z \cap u^*(B)_z$, por (*) tenemos que $C \in u^*(E)_z$, de donde $EuC$\\
+	Resumiendo todo lo mencionado, se cumple que:\\
+	$(\exists E \in [M(A,B)])(\forall C \in [z])(AuC \wedge BuC \Rightarrow EuC)$ donde $M(A,B) \le z$.
+\end{proof}
+
+\begin{notaop}
+	Las pruebas usan solo la inclusión $\subset$, que se sigue de la igualdad del Ax2 de la opción 1. Además, por esa igualdad (con $z=m(A,B)$ y $z=M(A,B)$), el $D$ de a) cumple $DuA$ y $DuB$, y el $E$ de b) cumple $AuE$ y $BuE$.
+\end{notaop}
+
+% Lean: prop27aO, prop27bO [OrdenAlt.lean]
+\begin{prop} \label{4.P.Unicidades para flechas} \tagigual
+	Sean $A \in [x]$ y $B \in [y]$
+	\item [a)] Si $\exists m(A,B)$, considerando la existencia de $D \in [m(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.a, si $(\exists D' \in [m(A,B)])(D'uA \wedge D'uB)$ entonces $D \cong D'$.
+	\item [b)] Considerando la existencia de $E \in [M(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.b,\\ si $(\exists E' \in [M(A,B)])(AuE'\wedge BuE')$ entonces $E \cong E'$.
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$:
+	\item [a)] Supongamos $\exists m(A,B)$ y  $D \in [m(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.a\\
+	si $(\exists D' \in [m(A,B)])(D'uA \wedge D'uB)$\\
+	Aplicando la Proposición \ref{4.P Propiedad de m y M para unicidad}.a y como $m(A,B) \le m(A,B)$, entonces tenemos  $D'uD$\\
+	Por tanto $D \cong D'$ por la Proposición \ref{3.P Prop Basicas de u}.c ya que $\delta(D')=\delta(D)$.
+	\item [b)] Supongamos $E \in [M(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.b \\
+	y supongamos $(\exists E' \in [M(A,B)])(AuE' \wedge BuE')$\\
+	Aplicando la Proposición \ref{4.P Propiedad de m y M para unicidad}.b  y como $M(A,B) \le M(A,B)$, entonces tenemos $EuE'$\\
+	Por tanto $E \cong E'$ por la Proposición \ref{3.P Prop Basicas de u}.c ya que $\delta(E')=\delta(E)$
+\end{proof}
+
+% Lean: prop28aO, prop28bO [OrdenAlt.lean]
+\begin{prop} \label{4.P u* subconj u* grande} \tagop\ (\op{cambia solo la cita de b}))
+	Sean $A,B \in \mathcal{C}$, entonces:
+	\begin{itemize}
+		\item[a)] $u_*(A,B) \subset \underset{D \in [m(A,B)]}{\bigcup} u_*(D)$
+		\item[b)] $u^*(A,B) \subset \underset{D \in [M(A,B)]}{\bigcup} u^*(D)$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A,B \in \mathcal{C}$, entonces:
+	\begin{itemize}
+		\item[a)] Primero tomemos el caso $\nexists m(A,B)$, esto significa que $\delta(u_*(A,B))=\emptyset$, por la Definición \ref{4.D Definicion M y m}.	Luego $ \{ w \in \Z: (\exists C \in u_*(A,B) ) ( \delta(C) = w ) \} = \emptyset$ por la Definición \ref{4.D Definicion de dim de un conjunto}, así $u_*(A,B) = \emptyset$ y se cumple que\\
+		$u_*(A,B) \subset \underset{D \in [m(A,B)]}{\bigcup} u_*(D)$.\\
+		Ahora supongamos que $\exists m(A,B)$ \\
+		Sea $C \in u_*(A,B)$, entonces $\exists z \in \Z$ tal que $C \in u_*(A,B)_z$, por Definición \ref{3.D.Definicion u*}, así $z=\delta(C)$ con $CuA$ y $CuB$, luego $z \le min\{\delta(A),\delta(B)\}$ y entonces por Ax2 existe $D \in [m(A,B)]$ tal que: $u_*(A,B)_z \subset u_*(D)_z$, por tanto $CuD$, así $ \exists z \in \Z $ tal que $ C \in u_*(D)_z $ y en consecuencia $C \in u_*(D)$\\
+		Finalmente $C \in \underset{D \in [m(A,B)]}{\bigcup} u_*(D)$  y se cumple que\\
+		$u_*(A,B) \subset \underset{D \in [m(A,B)]}{\bigcup} u_*(D)$.
+
+		\item[b)] Sea $ C \in u^*(A,B) $ entonces $\exists x \in \Z$ tal que $ C \in u^*(A,B)_x $, es decir que $AuC$ y $BuC$, con $C \in [\delta(C)]$ y $\delta(C)=x$, por Definición \ref{3.D.Definicion u*}.\\
+		Vemos de aquí que $ x \ge \delta(A)$ y $x \ge \delta(B)$ por Definición \ref{3.D.Definicion u}, es decir $ x \ge max\{\delta(A),\delta(B)\} $\\
+		Por Ax2\op{.b (cuya igualdad implica la inclusión)}, $\exists E \in [M(A,B)]$ tal que:\\
+		$(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z \subset u^*(E)_z)$.\\
+		Como $x$ es tal que $ x \ge max\{\delta(A),\delta(B)\} $, entonces $ u^*(A,B)_x \subset u^*(E)_x $, por tanto $ C \in u^*(E)_x $ y $ C \in u^*(E) = \bigcup_{z \in \Z} u^*(E)_z$.\\
+		Así $C \in \underset{D \in [M(A,B)]}{\bigcup} u^*(D)$.\\
+		Finalmente concluimos que $u^*(A,B) \subset \underset{D \in [M(A,B)]}{\bigcup} u^*(D)$
+	\end{itemize}
+\end{proof}
+
+% =====================================================================
+\newpage
+
+\addcontentsline{toc}{section}{5. Operadores $\uparrow$ y $\downarrow$}
+\section*{5. Operadores $\uparrow$ y $\downarrow$}
+
+En la presente sección se postulan los dos operadores $\uparrow$ y $\downarrow$, junto con varias propiedades y observaciones, que permiten construir nuevos objetos a partir de elementos definidos en las Estructuras de Conglomerado.
+
+\op{En la opción 1, $A \uparrow B$ es la menor cota superior común de $A$ y $B$ (módulo $\cong$), y $A \downarrow B$ la mayor cota inferior común; los dos operadores son duales (Proposición \ref{5.P Propiedad fundamental de Flechas}). Casi toda la sección se mantiene: lo que cambia es la Proposición \ref{5.P Ecuaciones de delta de flecha arriba}, que dependía de la fórmula de $M$.}\\
+
+Sean $x,y,z \in \Z$:
+
+% Lean: flechaArribaO, flechaAbajoO, arriba_specO, abajo_specO [OrdenAlt.lean]; flechas_duales [Opcion1.lean]
+\begin{defi} \label{5.D.Definiciones de flechas} \tagigual
+	Sean $A \in [x]$, $B \in [y]$:
+	\item [a)] Si $\exists m(A,B)$, por las Proposiciones \ref{4.P Propiedad de m y M para unicidad}.a y \ref{4.P.Unicidades para flechas}.a, existe un único $D \in [m(A,B)]$ tal que $DuA \wedge DuB$.  Denominamos $A \downarrow B$ a este único $D$ \footnote{Se aclara que es único considerando $\cong$-equivalencia}.
+	\item [b)] Por las Proposiciones \ref{4.P Propiedad de m y M para unicidad}.b y \ref{4.P.Unicidades para flechas}.b, existe un único $E \in [M(A,B)]$ tal que\\
+	$AuE \wedge BuE$. Denominamos $A \uparrow B$ a este único $E$ \footnote{Se aclara que también es único considerando $\cong$-equivalencia}.
+\end{defi}
+
+\begin{notaop}
+	El texto de la definición no cambia, pero $\uparrow$ sí: ahora $A \uparrow B$ vive en el nivel $M(A,B)=min\,\delta(u^*(A,B))$. La existencia de $D$ y $E$ con $DuA \wedge DuB$ y $AuE \wedge BuE$ la dan las Proposiciones \ref{4.P.Prop basicas de M y m}.a y \ref{4.P.Prop basicas de M y m}.b (o la igualdad del Ax2).
+\end{notaop}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Si $A \in [x]$, $B \in [y]$, tenemos:
+
+% Lean: obs5_1_MO, obs5_1_mO, obs5_7O, obs5_8O [OrdenAlt.lean]
+\begin{description}
+	\item [Obs 5.1] Los conjuntos cociente $(u_*(A,B)_{m(A,B)})/\cong$ y $(u^*(A,B)_{M(A,B)})/\cong$ tienen cardinalidad 1 por las Proposiciones \ref{4.P Propiedad de m y M para unicidad} y \ref{4.P.Unicidades para flechas} \footnote{La Obs 5.1 es equivalente a la Proposición \ref{4.P.Unicidades para flechas}}
+	\item [Obs 5.2] Por Obs 4.3 siempre existe $M(A,B)$ \op{(es decir, por el Ax2.0)}, por tanto $A \uparrow B$ está bien definida.
+	\item [Obs 5.3] $A \uparrow B$ tiene sentido solamente si $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$.
+	\item [Obs 5.4] $A \downarrow B$ tiene sentido solamente si $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$ y $\exists m(A,B)$
+	\item [Obs 5.5] Por la Proposición \ref{4.P.Prop basicas de M y m}.c y la Obs 5.4, se tiene que $A \downarrow B$ tiene sentido si existen $z \in \Z$ y $D \in [z]$ tales que $DuA \wedge DuB$.
+	\item [Obs 5.6] $(A \uparrow B) \in [M(A,B)]$, $(A \downarrow B) \in [m(A,B)]$ por Definición \errata{\ref{5.D.Definiciones de flechas}} de $\uparrow$ y $\downarrow$, es decir: $\delta(A \uparrow B)=M(A,B)$ y $\delta(A \downarrow B)=m(A,B)$
+	\item [Obs 5.7] Si $\exists m(A,B)$ y $\exists D \in [m(A,B)]$ tales que $DuA, DuB$, \\
+	entonces $D \cong (A \downarrow B)$ por definición \ref{5.D.Definiciones de flechas}.a de $\downarrow$.
+	\item [Obs 5.8] Si $\exists E \in [M(A,B)]$ tales que $AuE, BuE$, \\
+	entonces $E \cong (A \uparrow B)$ por definición \ref{5.D.Definiciones de flechas}.b de $\uparrow$.
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+Si $A \in [x]$, $B \in [y]$, se tienen las siguientes proposiciones:
+
+% Lean: prop29aO, prop29bO, prop29cO, prop29dO, prop29eO [OrdenAlt.lean]
+\begin{prop} \label{5.P.Proposiciones basicas de flecha arriba} \tagigual
+	a) $(A \uparrow A) \cong A$\\
+	b) $Au(A \uparrow B)$ y $Bu(A \uparrow B)$\\
+	c) $AuB \Leftrightarrow (A\uparrow B) \cong B$\\
+	d) $(A \uparrow B) \cong (B \uparrow A)$ \\
+	e) $A \cong B \Leftrightarrow (A \uparrow B) \cong A$
+\end{prop}
+
+\begin{proof}
+	Si $A \in [x]$, $B \in [y]$:
+	\item [a)] Por definición de $\uparrow$, $(A\uparrow A) \in [x]$ tal que $Au(A \uparrow A)$\\
+	De donde, por Proposición \ref{3.P Prop Basicas de u}.c se tiene $(A \uparrow A) \cong A$
+	\item [b)] Por definición \ref{5.D.Definiciones de flechas} de $\uparrow$, $(A \uparrow B) \in [M(A,B)]$, tal que $Au(A \uparrow B)$ y $Bu(A \uparrow B)$
+	\item [c)] Si $AuB$ entonces $M(A,B)=y$ por Obs 4.8, así existen $(A \uparrow B), B \in [M(A,B)]$ tales que $Bu(A \uparrow B)$ y $BuB$, por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.b, $(A \uparrow B) \cong B$.\\
+	Recíprocamente, si $(A \uparrow B) \cong B$, entonces por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.\errata{b}, tenemos que\\ $Au(A \uparrow B)$, luego $AuB$ por Proposición \ref{3.P Compatibilidad de u con cong}.
+	\item [d)] Por definición \ref{5.D.Definiciones de flechas} de $B \uparrow A$, es el único $E$ respecto a $\cong$ tal que $E \in [M(A,B)]$ con $AuE$ y $BuE$, como $M(A,B)=M(B,A)$ por la Obs \errata{4.10} y por la unicidad se tiene: $(A \uparrow B) \cong (B \uparrow A)$
+	\item [e)] 	Supongamos que $A,B \in [x]$:
+	\begin{description}
+		\item[($\Leftarrow$)] Si $(A \uparrow B) \cong A$, entonces\\
+		como $(A \uparrow B) \in [M(A,B)]$ por Obs 5.6\\
+		$min\{w \in \Z: u^*(A,B)_w \ne \emptyset\} = x$ por definición \ref{4.D Definicion M y m} de $M(A,B)$ \op{(en la opción 1, esta es literalmente la Definición \ref{4.D Definicion M y m}.b)}.\\
+		Así $u^*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u^*(A,B)_x)$\\
+		por tanto $C \in [x], AuC, BuC$, por definición \ref{3.D.Definicion u*} de $ u^*(A,B)_x$ \\
+		esto implica que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Rightarrow$)] 	Si $A \cong B$ entonces $AuB$ por la Proposición \ref{3.P Prop Basicas de u}.b\\
+		Así, $(A \uparrow B) \cong B$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.c. y $A \cong B$, entonces $(A \uparrow B) \cong A$.
+	\end{description}
+\end{proof}
+
+% Lean: prop30aO, prop30bO, prop30cO, prop30dO, prop30eO [OrdenAlt.lean]
+\begin{prop} \label{5.P.Propiedades basicas de flecha abajo} \tagigual
+	Si $\exists m(A,B)$, entonces se tiene lo siguiente:\\
+	a) $(A \downarrow A) \cong A$\\
+	b) $(A \downarrow B)uA$ y $(A \downarrow B)uB$\\
+	c) $AuB \Leftrightarrow (A \downarrow B) \cong A$\\
+	d) $A \downarrow B \cong B \downarrow A$ \\
+	e) $A \cong B \Leftrightarrow (A \downarrow B) \cong B$
+\end{prop}
+
+\begin{proof}
+	Si $A \in [x]$, $B \in [y]$, tales que $\exists m(A,B)$, tenemos:
+	\item [a)] Por definición \ref{5.D.Definiciones de flechas} de $\downarrow$, $(A \downarrow A) \in [x]$ tal que $(A \downarrow A)uA$\\
+	De donde, por Proposición \ref{3.P Prop Basicas de u}.c se tiene $A \downarrow A \cong A$
+	\item [b)] Por definición \ref{5.D.Definiciones de flechas} de $\downarrow$, $(A \downarrow B) \in [m(A,B)]$, tal que $(A \downarrow B)uA$ y $(A \downarrow B)uB$
+	\item [c)] Si $AuB$ entonces $m(A,B)=x$ por Obs 4.8, así existen $(A \downarrow B),A \in [m(A,B)]$ tales que $(A \downarrow B)uA$, $(A \downarrow B)uB$ y $AuA$ por la Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.a, $(A \downarrow B) \cong A$.\\
+	Recíprocamente, si $(A \downarrow B) \cong \errata{A}$, entonces por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.\errata{b}, tenemos que\\ $(A \downarrow B)u\errata{B}$, luego $AuB$ por Proposición \ref{3.P Compatibilidad de u con cong}.
+	\item [d)] Por definición \ref{5.D.Definiciones de flechas} de $B \downarrow A$ es el único $D$ respecto a $\cong$ tal que $D \in [m(B,A)]$ con $DuA$ y $DuB$, como $m(A,B)=m(B,A)$ por la Obs \errata{4.10} y por la unicidad se tiene: $(A \downarrow B) \cong (B \downarrow A)$
+	\item [e)] 	Supongamos que $A,B \in [x]$ tal que $\exists m(A,B)$:
+	\begin{description}
+		\item[($\Leftarrow$)] Si $(A \downarrow B) \cong A$, entonces\\
+		como $(A \downarrow B) \in [m(A,B)]$ por Obs 5.6\\
+		$max\{z \in \Z: u_*(A,B)_z \ne \emptyset\} = x$ por la Proposición \ref{4.P Prop fundamental de m y M (antes def)}.a de $m(A,B)$.\\
+		Así $u_*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u_*(A,B)_x)$\\
+		por tanto $C \in [x], CuA, CuB$, por definición \ref{3.D.Definicion u*} de $ u_*(A,B)_x$ \\
+		esto implica que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Rightarrow$)] Si $A \cong B$ entonces $AuB$ por la Proposición \ref{3.P Prop Basicas de u}.b\\
+		Así, $(A \downarrow B) \cong A$ por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.c y $A \cong B$ entonces $(A \downarrow B) \cong B$.
+	\end{description}
+\end{proof}
+
+% Lean: prop31aO, prop31bO [OrdenAlt.lean]
+\begin{prop} \label{5.P.Congruencia implica congruencia de flechas} \tagigual
+	Si $z \in \Z$ tal que, $A,B \in [x]$, $C \in [z]$ y $A \cong B$ entonces:
+	\item [a)] Si $\exists m(A,C)$ y $\exists m(B,C)$ entonces $(A \downarrow C) \cong (B \downarrow C)$
+	\item [b)] $(A \uparrow C) \cong (B \uparrow C)$.
+\end{prop}
+
+\begin{proof}
+	Si $z \in \Z$ tal que $A,B \in [x]$, $C \in [z]$ y $A \cong B$:
+	\item [a)] Si $\exists m(A,C)$ y $\exists m(B,C)$ entonces se cumple que $m(A,C) = m(B,C)$ por Proposición \ref{4.P.Congruencia implica igualdad de m y M con un tercero}.a.\\
+	Por definición \ref{5.D.Definiciones de flechas} $A \downarrow C$ es el único $D$ respecto a $\cong$, tal que\\
+	$D \in [m(A,C)]$ con $DuA$ y $DuC$\\
+	Como $A \cong B$, entonces se cumple que $D \in [m(B,C)]$ tal que $DuB$ y $DuC$ por Proposición \ref{3.P Compatibilidad de u con cong}.b.\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.a, tenemos $D \cong (B \downarrow C)$\\
+	Por tanto $(A \downarrow C) \cong (B \downarrow C)$
+	\item [b)] Se cumple que $M(A,C) = M(B,C)$ por Proposición \ref{4.P.Congruencia implica igualdad de m y M con un tercero}.b.\\
+	Por definición \ref{5.D.Definiciones de flechas} $A \uparrow C$ es el único $E$ respecto a $\cong$, tal que\\
+	$E \in [M(A,C)]$ con $AuE$ y $CuE$, \\
+	Como $A \cong B$, entonces se cumple que $E \in [M(B,C)]$ tal que $BuE$ y $CuE$ por Proposición \ref{3.P Compatibilidad de u con cong}.a.\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.b, tenemos $E \cong (B \uparrow C)$\\
+	Por tanto $(A \uparrow C) \cong (B \uparrow C)$
+\end{proof}
+
+% Lean: prop32aO, prop32bO [OrdenAlt.lean]
+\begin{prop} \label{5.P Congruencia implica igualdad de M y m} \tagigual
+	Sean $x,y,z,w \in \Z$, $A \in [x]$, $B \in [y]$, $C \in [z]$, $D \in [w]$
+	\begin{itemize}
+		\item[a)] Si $(A \uparrow B) \cong (C \uparrow D)$, entonces $M(A,B)=M(C,D)$.
+		\item[\errata{b)}] Si además $\exists m(A,B)$ y $\exists m(C,D)$, se tiene que $(A \downarrow B) \cong (C \downarrow D)$, entonces $m(A,B)=m(C,D)$.
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z,w \in \Z$, $A \in [x]$, $B \in [y]$, $C \in [z]$, $D \in [w]$
+	\begin{itemize}
+		\item[a)] Si $(A \uparrow B) \cong (C \uparrow D)$, entonces\\
+		$A u (A \uparrow B) \cong (C \uparrow D)$, luego $Au(C \uparrow D)$, por Proposición \ref{3.P Compatibilidad de u con cong}.b, de la misma manera tenemos que $Bu(C \uparrow D)$. Además se tiene que $(C \uparrow D) \in [M(C,D)]$ por la Obs 5.6. \\
+		Así, se cumple:	$Au(C \uparrow D) \in [M(C,D)]$ y $Bu(C \uparrow D) \in [M(C,D)]$\\
+		Por definición \ref{3.D.Definicion u*}.b de $u^*$: $(C \uparrow D) \in u^*(A,B)_{M(C,D)}$.\\
+		Por tanto $M(A,B) \le M(C,D)$, por Proposición \ref{4.P Prop fundamental de m y M (antes def)}.b, ya que $M(A,B)$ es mín.\\
+		De manera similar, usando $Cu(A \uparrow B)$ y $Du(A \uparrow B)$ en el razonamiento anterior, se obtiene que $M(C,D) \le M(A,B)$.\\
+		Finalmente $M(A,B) = M(C,D)$ en $\Z$.
+		\item[b)] Si además $\exists m(A,B)$ y $\exists m(C,D)$, se tiene que $(A \downarrow B) \cong (C \downarrow D)$, entonces\\
+		$(C \downarrow D) \cong (A \downarrow B) u A$, luego $(C \downarrow D)uA$, por Proposición \ref{3.P Compatibilidad de u con cong}.a, de la misma manera tenemos que $(C \downarrow D)uB$. Además se tiene que $(C \errata{\downarrow} D) \in [m(C,D)]$ por la Obs 5.6. \\
+		Así, se cumple:	$(C \downarrow D)uA$, $(C \downarrow D)uB$ y $(C \downarrow D) \in [m(C,D)]$\\
+		Por definición \ref{3.D.Definicion u*}.a de $u_*$: $(C \downarrow D) \in u_*(A,B)_{m(C,D)}$.\\
+		Por tanto $m(A,B) \ge m(C,D)$, por Proposición \ref{4.P Prop fundamental de m y M (antes def)}.a, ya que $m(A,B)$ es max.\\
+		De manera similar, usando $(A \downarrow B)uC$ y $(A \downarrow B)uD$ en el razonamiento anterior, se obtiene que $m(C,D) \ge m(A,B)$.\\
+		Finalmente $m(A,B) = m(C,D)$ en $\Z$.
+	\end{itemize}
+\end{proof}
+
+% Lean: prop33aO (vale para todo z), prop33bO [OrdenAlt.lean]
+\begin{prop} \label{5.P. Operadores u* de flecha arriba y abajo} \tagigual
+	Sean $x,y \in \Z$, $A \in [x]$ y $B\in[y]$, entonces:
+	\begin{itemize}
+		\item[a)] Si $z \ge \{x,y\}$, $u^*(A\uparrow B)_z= u^*(A)_z\cap u^*(B)_z$
+		\item[b)] Si $w \le \{x,y\}$ y $\exists m(A,B)$, $u_*(A\downarrow B)_{\errata{w}}= u_*(A)_{\errata{w}} \cap u_*(B)_{\errata{w}}$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+		Sean $x,y \in \Z$, $A \in [x]$ y $B\in[y]$, entonces:
+	\begin{itemize}
+		\item[a)] Si $z \ge \{x,y\}$, tenemos las siguientes equivalencias:
+		\begin{align*}
+		D \in u^*(A\uparrow B)_z&\Leftrightarrow D \in [z] \wedge (A \uparrow B)uD \text{ por Definición \ref{3.D.Definicion u*}}\\
+		 &\Leftrightarrow D \in [z] \wedge AuD \wedge BuD \text{ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b y \errata{Proposición \ref{5.P Propiedad de flechas con u}.a}}\\
+		  &\Leftrightarrow D \in \{C \in [z]: AuC, BuC\}\\
+		  &\Leftrightarrow D \in u^*(A,B)_z= u^*(A)_z\cap u^*(B)_z \text{ por Obs 3.9}
+		\end{align*}
+		\item[b)] Si $w \le \{x,y\}$, tenemos las siguientes equivalencias:
+		\begin{align*}
+		D \in u_*(A\downarrow B)_w &\Leftrightarrow D \in [w] \wedge Du(A \downarrow B) \text{ por Definición \ref{3.D.Definicion u*}}\\
+		&\Leftrightarrow D \in [w] \wedge DuA \wedge DuB \text{ por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b y \errata{Proposición \ref{5.P Propiedad de flechas con u}.b}}\\
+		&\Leftrightarrow D \in \{C \in [w]: CuA, CuB\}\\
+		&\Leftrightarrow D \in u_*(A,B)_w= u_*(A)_w\cap u_*(B)_w \text{ por Obs 3.9}
+		\end{align*}
+	\end{itemize}
+\end{proof}
+
+\begin{notaop}
+	En la opción 1, a) es justamente el Ax2.b con $E = A \uparrow B$ (Obs 5.8). La dirección ``$\Leftarrow$'' de cada equivalencia usa la Proposición \ref{5.P Propiedad de flechas con u}, que se prueba enseguida y no depende de esta.
+\end{notaop}
+
+% Lean: prop34aO, prop34bO [OrdenAlt.lean]
+\begin{prop} \label{5.P Propiedad de flechas con u} \tagigual
+	Sean $A,B,C \in \mathcal{C}$, se cumple:
+	\begin{itemize}
+		\item[a)] Si $AuC$ y $BuC$, entonces $(A \uparrow B) u C$
+		\item[b)] Si además $\exists m(A,B)$, con $CuA$ y $CuB$, entonces $Cu (A \downarrow B)$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A,B,C \in \mathcal{C}$, entonces tememos:
+	\begin{itemize}
+		\item[a)] Sean $AuC$ y $BuC$, \op{entonces $\delta(C) \ge M(A,B)$ por la Proposición \ref{4.P Prop fundamental de m y M (antes def)}.b, y} esto significa que $\exists D \in [M(A,B)]$ tal que $DuC$, por Proposición \ref{4.P Propiedad de m y M para unicidad}.b y aplicando también la Proposición \ref{4.P.Unicidades para flechas}.b (de donde se deriva la definición \ref{5.D.Definiciones de flechas}.b), tenemos que $D \cong (A \uparrow B)$, entonces $(A \uparrow B) u C$ por la Proposición \ref{3.P Compatibilidad de u con cong}.a.
+		\item[b)] Si $\exists m(A,B)$, con $CuA$ y $CuB$, esto significa que $\exists D \in [m(A,B)]$ tal que $CuD$, por Proposición \ref{4.P Propiedad de m y M para unicidad}.a y aplicando también la Proposición \ref{4.P.Unicidades para flechas}.a, (de donde se deriva la definición \ref{5.D.Definiciones de flechas}.a), tenemos que $D \cong (A \downarrow B)$, entonces $Cu(A \downarrow B)$ por la Proposición \ref{3.P Compatibilidad de u con cong}.b.
+	\end{itemize}
+\end{proof}
+
+% Lean: prop35aO, prop35bO [OrdenAlt.lean]
+\begin{prop} \label{5.P u se preserva en flechas con otro objeto} \tagigual
+	Sean $A,B,C \in \mathcal{C}$, tal que $AuB$ entonces:
+	\begin{itemize}
+		\item[a)] Si $\exists m(A,C)$ y $\exists m(B,C)$ se cumple $(A \downarrow C) u (B \downarrow C)$
+		\item[b)] $(A \uparrow C) u (B \uparrow C)$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A,B,C \in \mathcal{C}$, tal que $AuB$ entonces:
+	\begin{itemize}
+		\item[a)] Si $\exists m(A,C)$ y $\exists m(B,C)$ entonces\\
+		Por Propiedades \ref{5.P.Propiedades basicas de flecha abajo} y \ref{3.P Rel u de orden} tenemos que: $(A \downarrow C) u A$ entonces $(A \downarrow C) u B$\\
+		Además $(A \downarrow C) u C$, por tanto $(A \downarrow C) u (B \downarrow C)$ por \errata{Proposición \ref{5.P Propiedad de flechas con u}.b}.
+		\item[b)] 	Por Propiedades \ref{5.P.Proposiciones basicas de flecha arriba} y \ref{3.P Rel u de orden} tenemos que: $B u (B \uparrow C)$ entonces $A u (B \uparrow C)$\\
+		Además $C u (B \uparrow C)$, por tanto $(A \uparrow C) u (B \uparrow C)$ por \errata{Proposición \ref{5.P Propiedad de flechas con u}.a}.
+	\end{itemize}
+\end{proof}
+
+% Lean: prop36aO, prop36bO [OrdenAlt.lean]
+\begin{prop} \label{5.P Flechas compatibles con u} \tagigual
+	Sean $A,B,C,D \in \mathcal{C}$ tales que $AuB$ y $CuD$, entonces se cumple:
+	\begin{itemize}
+		\item[a)] $(A \uparrow C) u(B \uparrow D)$
+		\item[b)] Si además $\exists m(A,C)$ y $\exists m(B,D)$, entonces $(A \downarrow C) u(B \downarrow D)$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A,B,C,D \in \mathcal{C}$ tales que $AuB$ y $CuD$, entonces::
+	\begin{itemize}
+		\item[a)] Por las Proposiciones \ref{3.P Rel u de orden} y \ref{5.P.Proposiciones basicas de flecha arriba}.b tenemos que $AuB u (B \uparrow D)$ y $CuD u (B \uparrow D)$.
+		Por tanto $(A \uparrow C) u(B \uparrow D)$ por la Proposición \ref{5.P Propiedad de flechas con u}.a
+		\item[b)] Si además $\exists m(A,C)$ y $\exists m(B,D)$, entonces por las Proposiciones \ref{3.P Rel u de orden} y \ref{5.P.Propiedades basicas de flecha abajo}.b tenemos que \errata{$(A \downarrow C)uAuB$ y $(A \downarrow C)uCuD$}. Así $(A \downarrow C) u(B \downarrow D)$ por la Proposición \ref{5.P Propiedad de flechas con u}.b
+	\end{itemize}
+\end{proof}
+
+\begin{notaop}
+	La existencia de $m(B,D)$ en b) se sigue de la de $m(A,C)$ (Proposición \ref{4.P.Prop basicas de M y m}.c con el testigo $A \downarrow C$); así lo enuncia la versión en Lean.
+\end{notaop}
+
+% Lean: prop37aO, prop37bO, prop37O (usan Ax3O); caso adyacente sin Ax3: prop37_adyacenteO [OrdenAlt.lean]
+\begin{prop} \label{5.P u cumple D2} \tagop\ (\op{cambia la prueba})
+	Si $x \in \Z$, con $A \in \mathcal{C}$ y $\delta(A)=x$  entonces:
+	\item[a)] $(\forall y > x)(\exists B \in [y])(B \notin u^*(A)_y)$
+	\item[b)] $(\forall y < x)(\exists B \in [y])(B \notin u_*(A)_y)$
+\end{prop}
+
+\begin{proof}
+	\op{Esta prueba usa el Axioma de Construcción (Ax3, sección 6, versión opción 1).}
+	Si $x \in \Z$, con $A \in \mathcal{C}$ y $\delta(A)=x$ entonces:
+	\item[a)] \op{Sea $y > x$. Por la Proposición \ref{3.P Existencias para u}.a existe $C \in [y+1]$ tal que $AuC$.\\
+	Por Ax3.a, como $y < y+1$, existe $B \in [y]$ tal que $C \cong (A \uparrow B)$.\\
+	Supongamos que $AuB$; entonces $(A \uparrow B) \cong B$ por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.c, de donde $C \cong B$ y $y+1 = \delta(C) = \delta(B) = y$, absurdo. Por tanto $B \notin u^*(A)_y$.}
+	\item[b)] \op{Sea $y < x$. Por la Proposición \ref{3.P Existencias para u}.b existe $C \in [y-1]$ tal que $CuA$.\\
+	Por Ax3.b (aplicado a $C u A$, con $y > y-1$), existe $B \in [y]$ tal que $\exists m(A,B)$ y $C \cong (A \downarrow B)$.\\
+	Supongamos que $BuA$; entonces $(B \downarrow A) \cong B$ por la Proposición \ref{5.P.Propiedades basicas de flecha abajo}.c y $(A \downarrow B) \cong (B \downarrow A)$ por la \ref{5.P.Propiedades basicas de flecha abajo}.d, de donde $C \cong B$ y $y-1 = \delta(C) = \delta(B) = y$, absurdo. Por tanto $B \notin u_*(A)_y$.}
+\end{proof}
+
+\begin{notaop}
+	El enunciado no cambia. La prueba oficial tomaba un $z>y$ cualquiera y citaba la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b donde corresponde la \ref{5.P.Proposiciones basicas de flecha arriba}.c (y la \ref{5.P.Propiedades basicas de flecha abajo}.b donde corresponden c y d). Aquí se toma $y+1$ (resp. $y-1$) y se usa el Ax3 de la opción 1, que en b) incluye la existencia de $m$. Como en el oficial, la prueba usa un axioma que se enuncia recién en la sección 6. Sin Ax3, el caso de niveles adyacentes ($y=x\pm 1$) ya se sigue de D2 y Ax1.
+\end{notaop}
+
+% Lean: prop38aO, prop38bO [OrdenAlt.lean]
+\begin{prop} \label{5.P Escalabilidad de flechas} \tagigual
+	Sean $A,B,C,D,E \in \mathcal{C}$ tales que $DuB$ y $EuC$, se cumple que:
+	\begin{itemize}
+		\item[a)] Si $(B \uparrow C) u A$ entonces $(D \uparrow E) uA$
+		\item[b)] Si además $\exists m(B,C)$ y $\exists m(D,E)$, se cumple $Au(D \downarrow E)$ entonces $A u (B \downarrow C)$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A,B,C,D,E \in \mathcal{C}$ tales que $DuB$ y $EuC$, entonces:
+	\begin{itemize}
+		\item[a)] Por Proposición \ref{5.P Flechas compatibles con u}.a, tenemos que $(D \uparrow E)u(B \uparrow C)$, si además $(B \uparrow C) u A$ entonces $(D \uparrow E) uA$ por Proposición \ref{3.P Rel u de orden}.c.
+		\item[b)] Si $\exists m(B,C)$ y $\exists m(D,E)$, por Proposición \ref{5.P Flechas compatibles con u}.b, tenemos que
+		$(D \downarrow E)u(B \downarrow C)$, si además $Au(D \downarrow E)$ entonces $Au(B \downarrow C)$ por Proposición \ref{3.P Rel u de orden}.c.
+	\end{itemize}
+\end{proof}
+
+% Lean: prop39aO, prop39bO [OrdenAlt.lean]; dualidad_mM, flechas_duales [Opcion1.lean]
+\begin{prop} \label{5.P Propiedad fundamental de Flechas} \tagigual
+	Sean $A,B,C \in \mathcal{C}$, entonces:
+	\item[a)] Se cumple que [$AuC$, $BuC$ y $(\forall D \in \mathcal{C})(AuD \wedge BuD \Rightarrow CuD)$] si y solo si\\
+	$C \cong (A \uparrow B)$
+	\item[b)] Si además $\exists m(A,B)$ se cumple que [$CuA$, $CuB$ y $(\forall D \in \mathcal{C})(DuA \wedge Du\errata{B} \Rightarrow DuC)$] si y solo si $C \cong (A \downarrow B)$
+\end{prop}
+
+\begin{proof}
+	Sean $A,B,C \in \mathcal{C}$, entonces:
+	\item[a $\Rightarrow$)] Supongamos que se cumple que $AuC$, $BuC$, entonces por la Proposición \ref{5.P Propiedad de flechas con u}.a tenemos que $(A \uparrow B)uC$. Por otra parte, si se cumple $(\forall D \in \mathcal{C})(AuD \wedge BuD \Rightarrow CuD)$, entonces aplicando a $A \uparrow B$ tenemos que $A u (A \uparrow B)$ y $B u(A \uparrow B)$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b, de donde tenemos que $Cu(A \uparrow B)$. Así $C \cong (A \uparrow B)$ por la Proposición \ref{3.P Prop Basicas de u}.d.
+	\item[a $\Leftarrow$)] Si suponemos $C \cong (A \uparrow B)$, entonces $AuC$, $BuC$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b \errata{y la Proposición \ref{3.P Compatibilidad de u con cong}}. Además sea $D \in \mathcal{C}$ tal que $AuD$ y $BuD$, entonces $CuD$ por la Proposición \ref{5.P Propiedad de flechas con u}.a \errata{y la Proposición \ref{3.P Compatibilidad de u con cong}}. Por tanto $(\forall D \in \mathcal{C})(AuD \wedge BuD \Rightarrow CuD)$.
+	\item[b)] Si además $\exists m(A,B)$ tenemos que:
+	\item[b $\Rightarrow$)] Supongamos que se cumple que $CuA$, $CuB$, entonces por la Proposición \ref{5.P Propiedad de flechas con u}.b tenemos que $Cu(A \downarrow B)$. Por otra parte, si se cumple $(\forall D \in \mathcal{C})(DuA \wedge DuB \Rightarrow DuC)$, entonces aplicando a $A \downarrow B$ tenemos que $(A \downarrow B)uA$ y $(A \downarrow B)uB$ por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b, de donde tenemos que $(A \downarrow B)uC$. Así $C \cong (A \downarrow B)$ por la Proposición \ref{3.P Prop Basicas de u}.d.
+	\item[b $\Leftarrow$)] Si $C \cong (A \downarrow B)$, entonces $CuA$ y $CuB$, por la Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b \errata{y la Proposición \ref{3.P Compatibilidad de u con cong}}. Además sea $D \in \mathcal{C}$ tal que $DuA$ y $DuB$, entonces $DuC$ por la Proposición \ref{5.P Propiedad de flechas con u}.b \errata{y la Proposición \ref{3.P Compatibilidad de u con cong}}. Por tanto $(\forall D \in \mathcal{C})(DuA \wedge DuB \Rightarrow DuC)$.
+\end{proof}
+
+\begin{notaop}
+	En la opción 1 esta proposición describe exactamente lo que son las flechas: $A \uparrow B$ es la menor cota superior común y $A \downarrow B$ la mayor cota inferior común, y $m$ y $M$ son duales (al invertir el orden $u$, $m$ y $M$ se intercambian, y también $\downarrow$ y $\uparrow$).
+\end{notaop}
+
+% Lean: 40.a: formula_modularO, modular_iff_formula [Opcion1.lean]  (requiere el axioma modular)
+%       40.b falsa: obs8_7_falla (Bloques, pareja Q) [Opcion1.lean]; la reemplaza formula_unificada [Direccion.lean]
+\begin{prop} \label{5.P Ecuaciones de delta de flecha arriba} \tagop
+	Sean $A,B \in \mathcal{C}$, entonces:
+	\item[a)] Si $\exists m(A,B)$ \op{y se cumple el Axioma \ref{6.A Ax4 modular} (sección 6)}, $\delta(A \uparrow B)=\delta(A) + \delta(B) - \delta(A \downarrow B)$
+	\item[\elim{b)}] \elim{Si $\nexists m(A,B)$, $\delta(A \uparrow B) = max\{\delta(A),\delta(B)\}+1$} \tagelim
+\end{prop}
+
+\begin{proof}
+		Sean $A,B \in \mathcal{C}$, entonces:
+	\item[a)] Si $\exists m(A,B)$, se cumple que:\\
+	$M(A,B) = \delta(A) + \delta(B) -m(A,B)$, por \op{el Axioma \ref{6.A Ax4 modular}}\\
+	Así tenemos que $\delta(A \uparrow B)=\delta(A) + \delta(B) - \delta(A \downarrow B)$, por la Obs 5.6.
+\end{proof}
+
+\begin{notaop}
+	En el oficial, a) y b) salían de la Proposición \ref{4.P Ecuaciones fundamentales con M y m}, que ya no vale. a) se conserva usando el Ax4; de hecho a) para todo par con $m$ \emph{equivale} al Ax4. b) se elimina: es falsa en el modelo \textit{Bloques} (dos objetos de nivel $0$ sin $m$ con $\delta(A \uparrow B)=2$). Su lugar lo toma la fórmula unificada del Teorema \ref{6.T formula unificada}, que vale para toda pareja bajo Ax4 y Ax5:
+	\[
+	\delta(A \uparrow B) = \delta(A) + \delta(B) - d(A,B) + \varepsilon(A,B),
+	\]
+	con $\varepsilon=0$ si existe $m(A,B)$ y $\varepsilon=1$ si no. La parte de b) que sobrevive es el Corolario \ref{6.C paralelas fuertes}.
+\end{notaop}
+
+% =====================================================================
+\newpage
+
+\addcontentsline{toc}{section}{6. Axiomas de construcción}
+\section*{6. Axiomas de construcción}
+
+En la presente sección, se plantearán dos axiomas, para el uso adecuado de los operadores $\uparrow$ y $\downarrow$, permitiendo la identificación de los nuevos $\Z$-espacios construidos, en el marco de un comportamiento adecuado del conglomerado.
+
+\op{En la opción 1 se mantiene el Axioma de Construcción con el nuevo $\uparrow$ y se agregan al final de la sección dos axiomas: el Axioma 4 (modular), que recupera la fórmula de $M$ cuando existe $m$, y el Axioma 5 (dirección), que fija $M$ cuando no existe $m$.}\\
+
+Sean $x,y,z,w \in \Z$:
+
+% Lean: Ax3O (campos ax3a, ax3b) [OrdenAlt.lean]; ax3O_iff_orden (Ax3O es autodual) [Opcion1.lean];
+%       ax3O_de_ax3 [SistemaOpcion1.lean]; el modelo ZZ cumple Ax1, Ax2O pero no Ax3O (ZZ_opcion1)
+\begin{axiom} [Axioma de Construcción o Ax3, \op{versión opción 1}]
+	Sean $x<y$, con $A \in [x]$ y $B \in [y]$ tales que $AuB$:
+	\item[a)] $(\forall z < y)(\exists C \in [z])(B \cong (A \uparrow C))$
+	\item[b)] $(\forall w > x)(\exists D \in [w])(\op{\exists m(B,D)} \wedge A \cong (B \downarrow D))$
+\end{axiom}
+
+\begin{notaop}
+	El texto es el oficial, con dos diferencias: $\uparrow$ es el de la opción 1 (menor cota superior común), y en b) se escribe explícitamente $\exists m(B,D)$, que en el oficial quedaba implícito y se reconocía en la Obs 6.6. Este Ax3 es autodual: al invertir el orden $u$, a) y b) se intercambian. El Ax3 oficial implica el de la opción 1.
+\end{notaop}
+
+\addcontentsline{toc}{subsection}{Observaciones}
+\subsection*{Observaciones}
+
+% Lean: obs6_1O, obs6_2O, obs6_3O, obs6_6_textoO [OrdenAlt.lean];
+%       Obs 6.5: consistencia_opcion1 (Bloques: Ax1, Ax2O, Ax3O, ModularO, con pareja sin m) [Opcion1.lean];
+%                consistencia_sistema_opcion1_con_paralelas (LibreP: Ax1-Ax5 con parejas sin m) [hipotesis-op1/lean/Dimz/ModeloLibreP.lean];
+%                en el sistema oficial es falsa: mExiste_siempre [Obs65.lean]
+\begin{description}
+	\item[Obs 6.1] Conforme la terminología de Ax3.a tenemos que $CuB$, por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b \errata{y la Proposición \ref{3.P Compatibilidad de u con cong}}
+	\item[Obs 6.2] Conforme la terminología de Ax3.b tenemos que $AuD$, por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b \errata{y la Proposición \ref{3.P Compatibilidad de u con cong}}
+	\item[Obs 6.3] Conforme la terminología de Ax3, no se puede dar que cada uno de los siguientes tres conjuntos $\{A,B\}$, $\{C,B\}$ o $\{D,A\}$ sean subconjuntos de un solo $\Z$-espacio.
+	\item[Obs 6.4] Ax3 está bien establecido, debido a que los $\Z$-espacios no son vacíos y a que cada uno de estos tiene al menos dos elementos no congruentes por Proposición \ref{2.P.Prop Ini Congruencia}.b. \op{Además el sistema de la opción 1 es consistente: los modelos de Canedo en $\Q_+$ y en DFU cumplen todos sus axiomas.}
+	\item[Obs 6.5] \tagop\ Ax3 \textit{no implica} que dados cualquiera $x,y \in \Z$, $A \in [x]$ y $B \in [y]$ exista $m(A,B)$. \op{En la opción 1 esta observación vuelve a ser verdadera y está demostrada: hay modelos de Ax1, Ax2, Ax3 y Ax4 de la opción 1 con parejas sin $m$ (el modelo \textit{Bloques}), e incluso modelos de los cinco axiomas con parejas sin $m$ (el modelo \textit{LibreP}: en $\Q_+$, los números $2s$, $3s$ y $6s$ con $s$ coprimo con $6$; ahí $2$ y $3$ no tienen $m$). En el sistema oficial, en cambio, Ax2 y Ax3 obligan a que $m(A,B)$ exista siempre, de modo que la Obs 6.5 oficial era falsa.}
+	\item[Obs 6.6] El Ax3.b, implica que $\exists m(B,D)$, conforme la terminología de ese Axioma. \op{En la opción 1 esto es parte del enunciado del Ax3.b (y también se sigue de la Obs 5.4).}
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+% Lean: prop41aO, prop41bO [OrdenAlt.lean]
+\begin{prop} \label{6.P.Existencia no congruente} \tagop\ (\op{cambia la prueba})
+	Sean $A \in [x]$ y $B \in [y]$ con $x<y$ y $AuB$, entonces
+	\item[a)] $(\exists C \in [x])(B \cong (A \uparrow C) \wedge A \ncong C )$
+	\item[b)] $(\exists D \in [y])(A \cong (B \downarrow D) \wedge B \ncong D)$
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$ con $x<y$ y $AuB$, entonces
+	\item[a)] Por Ax3.a \op{(con $z=x<y$)} $(\exists C \in [x])(B \cong (A \uparrow C))$\\
+	\op{Si suponemos $A \cong C$, entonces $(A \uparrow C) \cong (A \uparrow A)$ por las Proposiciones \ref{5.P.Proposiciones basicas de flecha arriba}.d y \ref{5.P.Congruencia implica congruencia de flechas}.b, y $(A \uparrow A) \cong A$ por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.a; de donde $A \cong B$ por Proposición \ref{2.P.Cong de eq}.}
+	Esto implica que $x=y$, que es contradictorio.\\
+	Por tanto $A \ncong C$
+	\item[b)] Por Ax3.b \op{(con $w=y>x$)} $(\exists D \in [y])(\op{\exists m(B,D)} \wedge A \cong (B \downarrow D))$\\
+	\op{Si suponemos $B \cong D$, como existen $m(D,B)$ (Obs 4.10) y $m(B,B)$ (Obs 4.6), la Proposición \ref{5.P.Congruencia implica congruencia de flechas}.a da $(D \downarrow B) \cong (B \downarrow B)$; con las Proposiciones \ref{5.P.Propiedades basicas de flecha abajo}.d y \ref{5.P.Propiedades basicas de flecha abajo}.a, $(B \downarrow D) \cong B$, de donde $B \cong A$ por Proposición \ref{2.P.Cong de eq}.}
+	Esto implica que $x=y$, que es contradictorio.\\
+	Por tanto $B \ncong D$
+\end{proof}
+
+\begin{notaop}
+	La prueba oficial usaba las Proposiciones \ref{5.P.Proposiciones basicas de flecha arriba}.e y \ref{5.P.Propiedades basicas de flecha abajo}.e, que también valen en la opción 1 porque $A$ y $C$ (resp. $B$ y $D$) están en el mismo nivel. La versión de arriba sigue la prueba en Lean, que solo usa congruencia de flechas.
+\end{notaop}
+
+% Lean: prop42O [OrdenAlt.lean]
+\begin{prop} \label{6.P.Existe B en y tal que existe m} \tagigual
+	Para cualquiera $x,y \in \Z$, dado $A \in [x]$ existe $B \in [y]$ tal que $\exists m(A,B)$
+\end{prop}
+
+\begin{proof}
+	Sean $x,y \in \Z$ y $A \in [x]$, además, sea $z \in \Z$ tal que $z<\{x,y\}$.\\
+	Por Proposición \ref{3.P Existencias para u}.b, existe $C \in [z]$ tal que $CuA$\\
+	Luego, por Ax3.b, como $y>z$ existe $B \in [y]$ tal que \op{$\exists m(A,B)$ y} $C \cong (A \downarrow B)$\\
+	Por tanto $\exists m(A,B)$ \op{(directamente del Ax3.b de la opción 1)}. \footnote{Se observa que Obs. 6.5 y Proposición \ref{6.P.Existe B en y tal que existe m} no se contradicen.}
+\end{proof}
+
+% Lean: prop43O [OrdenAlt.lean]
+\begin{prop} \label{5.P Existen B y C que son flechabajo de A} \tagigual \footnote{Esta Proposición fue sugerida por Carla Maldonado como complemento de la Proposición \ref{6.P.Existe B en y tal que existe m}.}
+	Sean $x,y,z \in \Z$, tales que $x<y$ y $x<z$, además sea $A \in \mathcal{C}$ tal que $\delta(A)=x$, entonces existen $B,C \in \mathcal{C}$ con $\delta(B)=y$ y $\delta(C)=z$ tales que \op{$\exists m(B,C)$ y} $A \cong (B \downarrow C)$.
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z \in \Z$, tales que $x<y$ y $x<z$, además sea $A \in \mathcal{C}$ tal que $\delta(A)=x$, entonces, por Proposición \ref{3.P Existencias para u}.a existe $B \in \mathcal{C}$ con $\delta(B)=y$ tal que $AuB$.\\
+	Además se cumplen las condiciones para aplicar el Ax3.b, por tanto $\exists C \in [z]$ tal que \op{$\exists m(B,C)$ y} $A \cong (B \downarrow C)$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\addcontentsline{toc}{subsection}{Axiomas de modularidad y de dirección (opción 1)}
+\subsection*{\op{Axiomas de modularidad y de dirección (opción 1)}}
+
+\op{Con $M$ por el orden, ni la fórmula $M=\delta(A)+\delta(B)-m$ (cuando existe $m$) ni el valor de $M$ cuando no existe $m$ se deducen de los axiomas anteriores. Los dos axiomas siguientes los fijan. Todo este apartado es nuevo.}
+
+% Lean: class ModularO (campo modular) [Opcion1.lean]; modular_iff_def14_con_m, modular_iff_formula, formula_modularO, modular_of_formula;
+%       modularO_de_ax2 (el Ax2 oficial implica Ax4) [SistemaOpcion1.lean]
+\begin{axiom} [\op{Axioma modular o Ax4}] \label{6.A Ax4 modular}
+	\op{Sean $A, B \in \mathcal{C}$. Si $\exists m(A,B)$, entonces $M(A,B) = \delta(A) + \delta(B) - m(A,B)$.}
+\end{axiom}
+
+\begin{notaop}
+	Es la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b oficial (antes, parte de la definición de $M$), ahora como axioma. Equivale a la Proposición \ref{5.P Ecuaciones de delta de flecha arriba}.a para todo par con $m$. El Ax2 oficial lo implica.
+\end{notaop}
+
+% Lean: ParaleloO, paraleloO_refl, paraleloO_symm, dirSet, dComun, dirSet_le, bddAbove_dirSet, dComun_mem, dComun_le [Direccion.lean]
+\begin{defi} [\op{Paralelismo y dirección común}] \label{6.D Paralelismo y direccion comun}
+	\op{Sean $A,B,C,D \in \mathcal{C}$.
+	\begin{itemize}
+		\item[a)] Decimos que $C$ y $D$ son \textit{paralelos}, y escribimos $C \parallel D$, si $\delta(C)=\delta(D)$ y además $C \cong D$, o bien $\nexists m(C,D)$ y $M(C,D)=\delta(C)+1$.
+		\item[b)] Llamamos \textit{niveles de dirección común} de $A$ y $B$ al conjunto
+		\[
+		\mathrm{Dir}(A,B) = \{\delta(C) : C,D \in \mathcal{C},\ CuA,\ DuB,\ C \parallel D\}.
+		\]
+		\item[c)] Si $\mathrm{Dir}(A,B) \ne \emptyset$, definimos el \textit{nivel de la dirección común} $d(A,B) = max\, \mathrm{Dir}(A,B)$.
+	\end{itemize}}
+\end{defi}
+
+\begin{obs}[\op{sobre la Definición \ref{6.D Paralelismo y direccion comun}}]
+	\op{\begin{itemize}
+		\item[i)] $\mathrm{Dir}(A,B) \subset \{w \in \Z : w \le min\{\delta(A),\delta(B)\}\}$, pues $CuA$ y $DuB$ con $\delta(C)=\delta(D)$. Por el principio del buen orden, $d(A,B)$ existe cuando $\mathrm{Dir}(A,B)\ne\emptyset$, y $d(A,B) \le min\{\delta(A),\delta(B)\}$.
+		\item[ii)] $\parallel$ es reflexiva y simétrica (Obs 4.10).
+		\item[iii)] Si $\exists m(A,B)$, entonces $m(A,B) \in \mathrm{Dir}(A,B)$ (con $C=D=A\downarrow B$), luego $m(A,B) \le d(A,B)$.
+		\item[iv)] Dos objetos paralelos no congruentes son ``disjuntos'' (sin $m$) y su $\uparrow$ sube un solo nivel; en el espacio afín son subespacios paralelos de la misma dimensión, y $d(A,B)$ es la dimensión de la dirección común de $A$ y $B$.
+	\end{itemize}}
+\end{obs}
+
+% Lean: class AxDireccion (campos existe, con_m, sin_m) [Direccion.lean]; axDireccion_de_m_siempre, axDireccion_de_ax3 [SistemaOpcion1.lean];
+%       independencia: Bloques.no_axDireccion, Bloques.dirSet_R [Direccion.lean]
+\begin{axiom} [\op{Axioma de dirección o Ax5}] \label{6.A Ax5 direccion}
+	\op{Sean $A, B \in \mathcal{C}$:
+	\begin{itemize}
+		\item[a)] $\mathrm{Dir}(A,B) \ne \emptyset$, es decir, existen $C \parallel D$ con $CuA$ y $DuB$.
+		\item[b)] Si $\exists m(A,B)$, entonces $d(A,B) = m(A,B)$.
+		\item[c)] Si $\nexists m(A,B)$, entonces $M(A,B) = \delta(A) + \delta(B) - d(A,B) + 1$.
+	\end{itemize}}
+\end{axiom}
+
+\begin{notaop}
+	El Ax5 es independiente de Ax1, Ax2, Ax3 y Ax4 de la opción 1: el modelo \textit{Bloques} cumple esos cuatro y no el Ax5, porque tiene una pareja sin ninguna dirección común. En un modelo donde $m$ existe siempre, el Ax5 se cumple automáticamente; por eso los modelos del sistema oficial lo cumplen.
+\end{notaop}
+
+% Lean: formula_unificada, formula_infimo_ideal [Direccion.lean]
+\begin{teo} [\op{Fórmula unificada de dimensiones}] \label{6.T formula unificada}
+	\op{Bajo Ax2 (opción 1), Ax4 y Ax5, para todo $A,B \in \mathcal{C}$:
+	\[
+	\delta(A \uparrow B) = \delta(A) + \delta(B) - d(A,B) + \varepsilon(A,B),
+	\qquad
+	\varepsilon(A,B)=\begin{cases} 0 & \text{si } \exists m(A,B),\\ 1 & \text{si } \nexists m(A,B).\end{cases}
+	\]
+	Equivalentemente, con el \textit{ínfimo ideal} $\mu(A,B) = d(A,B) - \varepsilon(A,B)$, se tiene $\delta(A \uparrow B) = \delta(A) + \delta(B) - \mu(A,B)$ para toda pareja.}
+\end{teo}
+
+\begin{proof}
+	\op{Por la Obs 5.6, $\delta(A \uparrow B) = M(A,B)$. Si $\exists m(A,B)$, por el Ax4 $M(A,B) = \delta(A)+\delta(B)-m(A,B)$ y por el Ax5.b $m(A,B)=d(A,B)$; así $\delta(A \uparrow B) = \delta(A)+\delta(B)-d(A,B)+0$. Si $\nexists m(A,B)$, el Ax5.c da directamente $M(A,B) = \delta(A)+\delta(B)-d(A,B)+1$. La forma con $\mu$ es una reescritura.}
+\end{proof}
+
+\begin{notaop}
+	El ínfimo ideal $\mu$ es el valor que $m$ ``debería'' tener para que la fórmula de la Definición \ref{4.D Definicion M y m}.a oficial valga para toda pareja. En el espacio afín: dos rectas paralelas distintas tienen $d=1$, $\varepsilon=1$, $\mu=0$ y $\delta(A\uparrow B)=1+1-0=2$ (el plano que las contiene); dos rectas que se cruzan en el espacio tienen $d=0$, $\varepsilon=1$, $\mu=-1$ y $\delta(A\uparrow B)=1+1-(-1)=3$. En ambos casos $\mu$ es la dimensión del corte de sus clausuras proyectivas (el vacío tiene dimensión $-1$).
+\end{notaop}
+
+% Lean: obs8_7_paralelas_fuertes [Direccion.lean]
+\begin{coro} [\op{Lo que sobrevive de la Proposición \ref{5.P Ecuaciones de delta de flecha arriba}.b}] \label{6.C paralelas fuertes}
+	\op{Bajo Ax2 (opción 1) y Ax5, si $\nexists m(A,B)$ y $d(A,B) = min\{\delta(A),\delta(B)\}$ (paralelas fuertes), entonces $\delta(A \uparrow B) = max\{\delta(A),\delta(B)\}+1$.}
+\end{coro}
+
+\begin{proof}
+	\op{Por la Obs 5.6 y el Ax5.c, $\delta(A \uparrow B) = \delta(A)+\delta(B)-min\{\delta(A),\delta(B)\}+1 = max\{\delta(A),\delta(B)\}+1$.}
+\end{proof}
+
+\begin{notaop}
+	Fuera de la sección 6: la Obs 8.7 oficial, que afirmaba $\delta(A\uparrow B)=max\{\delta(A),\delta(B)\}+1$ para toda pareja sin $m$, deja de valer en general en la opción 1 (falla en \textit{Bloques}); vale exactamente en el caso de este corolario.
+\end{notaop}
+
+% =====================================================================
+\newpage
+\addcontentsline{toc}{section}{Resumen de cambios y correspondencia con Lean}
+\section*{Resumen de cambios y correspondencia con Lean}
+
+{\sloppy Archivos Lean del proyecto dimz-inicio: \texttt{OrdenAlt}, \texttt{Opcion1}, \texttt{Direccion}, \texttt{SistemaOpcion1}, \texttt{Obs65} (carpeta \texttt{dimz/lean}). Modelo \textit{LibreP}: \texttt{hipotesis-op1/lean/Dimz/ModeloLibreP.lean}. El sufijo \texttt{O} indica la versión con $M$ por el orden.\par}
+
+{\small\sloppy
+\begin{longtable}{p{2.8cm}p{5.2cm}p{6.6cm}}
+\textbf{Resultado} & \textbf{En la opción 1} & \textbf{Teorema en Lean} \\ \hline
+\endhead
+Def. 13, Props. 17--19 & Sin cambios & \texttt{bddAbove\_orbInf2O}, \texttt{mVal\_isGreatestO}, \texttt{MValO\_isLeast} \\
+Def. 14 & b) nueva: $M=min\,\delta(u^*(A,B))$ & \texttt{MValO}, \texttt{MValO\_eq\_MSup} \\
+Prop. 20 & \elim{Eliminada}: a) falsa, b) pasa a Ax4 & \texttt{obs8\_7\_falla}, \texttt{modular\_iff\_def14\_con\_m} \\
+Ax2 & Ax2.0 nuevo; a) y b) con igualdad & \texttt{Ax2O}, \texttt{ax2\_iff\_reforzadoO}, \texttt{ax2\_iff\_sinFormula}, \texttt{oficial\_implica\_opcion1} \\
+Prop. 21 & a) igual; b) prueba nueva (casi la definición) & \texttt{prop21aO}, \texttt{prop21bO} \\
+Obs 4.1--4.10 & 4.2.a = Ax4, 4.2.b eliminada; 4.3, 4.4, 4.8, 4.9, 4.10 con justificación nueva & \texttt{obs4\_1\_MO}, \texttt{obs4\_4O}, \texttt{obs4\_8O}, \texttt{obs4\_9O}, \texttt{obs4\_10O} \\
+Props. 22--28 & Iguales; nuevas pruebas de 22.b y ajustes de cita en 26.b, 28.b & \texttt{prop22aO}--\texttt{prop28bO} \\
+Def. 15, Obs 5.1--5.8 & Iguales ($\uparrow$ = menor cota superior común) & \texttt{flechaArribaO}, \texttt{arriba\_specO}, \texttt{obs5\_7O}, \texttt{obs5\_8O} \\
+Props. 29--36, 38, 39 & Iguales (erratas corregidas en verde) & \texttt{prop29aO}--\texttt{prop39bO}, \texttt{dualidad\_mM}, \texttt{flechas\_duales} \\
+Prop. 37 & Igual; prueba nueva con Ax3 de la opción 1 & \texttt{prop37aO}, \texttt{prop37bO}, \texttt{prop37\_adyacenteO} \\
+Prop. 40 & a) bajo Ax4; b) \elim{eliminada} & \texttt{formula\_modularO}, \texttt{obs8\_7\_falla} \\
+Ax3 & Mismo texto, nuevo $\uparrow$, $\exists m(B,D)$ explícito & \texttt{Ax3O}, \texttt{ax3O\_iff\_orden}, \texttt{ax3O\_de\_ax3} \\
+Obs 6.1--6.4, 6.6 & Iguales & \texttt{obs6\_1O}, \texttt{obs6\_2O}, \texttt{obs6\_3O}, \texttt{obs6\_6\_textoO} \\
+Obs 6.5 & Vuelve a ser verdadera & \texttt{consistencia\_opcion1}, \texttt{consistencia\_sistema\_opcion1\_\-con\_\-paralelas} (oficial: \texttt{mExiste\_siempre}) \\
+Props. 41--43 & Iguales; 41 con prueba nueva & \texttt{prop41aO}, \texttt{prop41bO}, \texttt{prop42O}, \texttt{prop43O} \\
+Ax4 (nuevo) & Modular & \texttt{ModularO}, \texttt{modularO\_de\_ax2} \\
+Def. 16 (nueva) & $\parallel$, $\mathrm{Dir}$, $d$ & \texttt{ParaleloO}, \texttt{dirSet}, \texttt{dComun}, \texttt{mVal\_le\_dComun} \\
+Ax5 (nuevo) & Dirección & \texttt{AxDireccion}, \texttt{Bloques.no\_axDireccion} \\
+Teo. 17 (nuevo) & Fórmula unificada & \texttt{formula\_unificada}, \texttt{formula\_infimo\_ideal} \\
+Cor. 18 (nuevo) & Paralelas fuertes & \texttt{obs8\_7\_paralelas\_fuertes} \\
+\end{longtable}
+}
+
+Modelos: Canedo $\Q_+$ y DFU cumplen todo (\texttt{consistencia\_sistema\_opcion1}, \texttt{consistencia\_sistema\_opcion1\_dfu}); ZZ falla Ax3; ZBool e Y fallan Ax2.0; \textit{Bloques} falla Ax5; \textit{LibreP} cumple los cinco axiomas con parejas sin $m$.
+
+\end{document}

@@ -1,0 +1,115 @@
+\subsubsection*{Un modelo sin envolvente modular y sin la propiedad del triángulo}
+
+Las geometrías siguientes no son retículos: dos objetos disjuntos no tienen cota inferior común. Al
+multiplicarlas por $\Lin\Q$ dan modelos del sistema completo, con niveles en todo $\Z$, donde la
+propiedad del haz falla; con una configuración inicial adecuada también falla la del triángulo. No se
+agrega ningún axioma.
+
+\begin{defi}[Geometría de bloques] \label{FI.D bloques}
+Una \textit{geometría de bloques} es un conjunto $E$ de puntos con una familia de subconjuntos, los
+\textit{bloques}, tales que: (i) tres puntos distintos están en exactamente un bloque; (ii) dos bloques
+distintos que comparten un punto comparten otro, es decir, comparten $0$ o $2$ puntos; cada bloque tiene
+al menos tres puntos y no es todo $E$, y $E$ tiene al menos tres puntos. Sus \textit{planos} son los
+puntos, los pares de puntos (las rectas), los bloques y $E$, con rango $1,2,3,4$ y el orden de la
+inclusión.
+\end{defi}
+
+\begin{teo}[Geometría de bloques por un modelo modular] \label{FI.T bloques}
+Sea $G$ una geometría de bloques y $Q$ un modelo graduado modular, por ejemplo $\Lin\Q$. El producto
+$G\times Q$, con el orden coordenada a coordenada y el nivel suma del rango y el nivel de $Q$, cumple
+Ax1, Ax2, Ax3, Ax4 y Ax5, con niveles en todo $\Z$. Dos objetos tienen cota inferior común si y solo si
+sus planos en $G$ se cortan; así, dos rectas disjuntas de $G$ en la misma capa son un par ideal.
+\end{teo}
+\Lean{RedLocal, producto, producto\_sistema, cota\_prod, GeoBloques.instRedLocal, rk\_sup\_pt, modular\_inter, mu\_estricto', mu\_par'}
+\begin{proof}[Idea]
+En $G$ el supremo es la clausura de la unión, y agregar un punto de afuera sube el rango en uno: un
+punto y otro dan una recta, una recta y un punto dan el bloque de los tres por (i), y un bloque y un
+punto de afuera dan $E$, porque otro bloque que lo contuviera compartiría tres puntos con él. Si dos
+planos se cortan, la intersección es un plano y vale la ley modular: dos rectas que se cortan dan
+$2+2=3+1$; una recta y un bloque, $2+3=4+1$; dos bloques, $3+3=4+2$, porque por (ii) comparten una
+recta. Con $\mu(a,b)=r(a)+r(b)-r(a\Up b)$, agregar un punto a $a$ no baja $\mu$, de donde sale la
+monotonía; si $a,b$ se cortan en $x$ y $c\le a$, $d\le b$ no se cortan, agregar $x$ a $c$ y a $d$ sube $\mu$ al menos en uno,
+de donde sale la desigualdad estricta. Para dos planos disjuntos, el par paralelo es un par de
+puntos, las dos rectas coplanares, los dos bloques, o, para una recta $\ell$ y un bloque $A$ disjuntos,
+$\ell$ y la recta en que el bloque de $\ell$ y un punto de $A$ corta a $A$, que existe por (ii). Con eso
+el producto con $Q$ es un orden graduado afín (como $\Af\K$, LibreP o $\LinO$): $Q$ da los objetos de
+abajo, las salidas y los ínfimos de su coordenada, y el criterio de los órdenes graduados afines da el
+sistema completo.
+\end{proof}
+
+\begin{ejem}[La geometría de Witt] \label{FI.E witt}
+Los $22$ puntos y los $77$ bloques de $6$ puntos (hexadas) del sistema de Steiner $S(3,6,22)$, que se
+obtiene del código de Golay: de los octetos que contienen dos puntos fijos, se quitan esos dos. Tres
+puntos están en exactamente una hexada y dos hexadas comparten $0$ o $2$ puntos, así que es una geometría
+de bloques. Estas dos propiedades se comprueban por cálculo dentro de Lean, sin axiomas extra.
+\end{ejem}
+\Lean{Witt.W, Witt.hTres, Witt.hDos, Witt.hUnico, Witt.G}
+
+\begin{teo}[Sin haz y sin envolvente modular] \label{FI.T witt}
+En el modelo $W_{22}\times\Lin\Q$ (Teorema~\ref{FI.T bloques}), para todo $n\in\Z$ hay cuatro objetos de
+nivel $n+1$ que rompen la propiedad del haz (Definición~\ref{FI.D haz}): cuatro rectas disjuntas
+$p,q,s,s'$ de $W_{22}$, en una misma capa, con $p\cup q$, $p\cup s$, $p\cup s'$, $q\cup s$ y
+$q\cup s'$ cada una dentro de una hexada y $s\cup s'$ no. Por el Teorema~\ref{FI.T haz}.c, este modelo
+no tiene envolvente modular.
+\end{teo}
+\Lean{arriba\_eq', alin\_iff\_sup, Witt.M\_sistema, Witt.witt\_haz\_falla, Witt.witt\_no\_haz, Witt.witt\_sin\_envolvente, Witt.witt\_pares\_ideales}
+\begin{proof}[Idea]
+En una capa, dos rectas son alineables si y solo si su supremo es un bloque, y no lo son si es $E$. Las
+cinco hexadas y el bloque de $s$ y un punto de $s'$, que no contiene al otro punto de $s'$, se
+comprueban por cálculo. Ni $s$ ni $s'$ están en la hexada de $p\cup q$.
+\end{proof}
+
+\noindent En $W_{22}$ la propiedad del triángulo sí vale para todo triángulo de rectas de una misma
+capa: se comprobó por cálculo, fuera de Lean, recorriendo todos los triángulos de rectas. Para que
+falle hace falta otra configuración.
+
+\begin{teo}[Configuración de cinco rectas] \label{FI.T config}
+Sea $G$ una geometría de bloques con cinco rectas disjuntas $p,q,r,s,s'$ (diez puntos distintos) tales
+que la unión de dos de ellas está en un bloque para los nueve pares distintos de $\{s,s'\}$, la unión
+$s\cup s'$ no está en ningún bloque, y $r$ no está en el bloque de $p\cup q$. Entonces en $G\times\Lin\Q$,
+para todo $n\in\Z$, las cinco rectas en una misma capa de nivel $n+1$ forman un triángulo $p,q,r$ con
+$s,s'\in T_n(p,q,r)$ no alineables: la propiedad del triángulo falla.
+\end{teo}
+\Lean{Config5, triangulo\_falla\_nivel, triangulo\_falla}
+
+\begin{prop}[Completación libre] \label{FI.P libre}
+Sea una configuración de puntos y bloques en la que dos bloques distintos comparten a lo sumo dos
+puntos, cada bloque tiene al menos tres puntos y deja alguno afuera, y hay al menos cuatro puntos.
+Entonces se extiende a una geometría de bloques en la que los bloques iniciales conservan sus puntos
+iniciales, y todo bloque que contiene cuatro puntos iniciales es uno de los iniciales. En particular,
+existe una geometría de bloques con la configuración de cinco rectas del Teorema~\ref{FI.T config}.
+\end{prop}
+\Lean{Libre.mem, Libre.etapa, Libre.Inv, Libre.inv\_paso, Libre.geo, Libre.cuatro\_ini, Libre.completacion, Diez.hip}
+\begin{proof}[Idea]
+Los puntos y bloques llevan nombre: los iniciales; un punto nuevo por cada par de bloques, que está
+solo en esos dos; y un bloque nuevo por cada terna de puntos, que contiene solo esa terna y los puntos
+nuevos que se le agreguen. Así la pertenencia queda fijada por el nombre, y las etapas
+$k=0,1,2,\dots$ solo deciden qué nombres existen. En cada etapa se agregan a la vez: (a) un bloque por
+cada terna de puntos existentes que no está en ningún bloque; (b) un punto por cada par de bloques
+existentes que comparten exactamente un punto. Ningún paso hace que dos bloques compartan tres
+puntos: un bloque nuevo de (a) solo tiene su terna entre los puntos existentes, y un punto nuevo de (b)
+está solo en sus dos bloques, que antes compartían un punto. Cada punto nuevo de (b) tiene además, en
+sus dos bloques, otro punto común más viejo. La geometría límite es la unión de las etapas. Toda terna
+aparece en alguna etapa y recibe bloque en la siguiente; es único, porque dos bloques con tres puntos
+comunes ya los compartirían en una etapa. Si dos bloques del límite compartieran exactamente un punto,
+lo compartirían exactamente en una etapa en que existen los dos y el punto, y el paso (b) de esa etapa
+les daría otro. Un bloque nuevo contiene solo tres puntos iniciales, los de su terna; por eso los
+bloques con cuatro puntos iniciales son los iniciales. Con los diez puntos y los nueve bloques de cuatro
+puntos (las uniones de dos rectas salvo $s\cup s'$), las hipótesis y la configuración se comprueban
+por cálculo.
+\end{proof}
+
+\begin{coro}[El sistema mínimo no da la propiedad del triángulo] \label{FI.C sin envolvente}
+En todo nivel $n\in\Z$ hay modelos del sistema completo (Ax1 a Ax5) donde
+\begin{itemize}
+\item[a)] la propiedad del haz falla y no hay envolvente modular ($W_{22}\times\Lin\Q$);
+\item[b)] la propiedad del triángulo falla (la completación libre de la configuración de cinco rectas
+por $\Lin\Q$).
+\end{itemize}
+Así, la propiedad del triángulo, y con ella la descripción de los fondos ideales por un subespacio
+oculto, no sale del sistema mínimo.
+\end{coro}
+\Lean{Witt.witt\_sin\_envolvente, Diez.triangulo\_no\_sale}
+
+\noindent Todo el Corolario está probado en Lean, sin axiomas nuevos. No se conoce una geometría de
+bloques finita con la configuración de cinco rectas.

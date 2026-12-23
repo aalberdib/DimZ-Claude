@@ -1,0 +1,176 @@
+% Sección de orden para el documento consolidado (opción 1).
+% Fragmento sin preámbulo: se incluye con \input{seccion-orden}.
+% Notación: δ = nivel, A ↑ B = supremo, A ↓ B = ínfimo. Todo vale sobre fondos de cualquier nivel.
+
+\section{Orden: separación y el grupo II de Hilbert}\label{sec:orden}
+
+En esta sección se trabaja en el marco del sistema mínimo: un retículo con nivel $\delta$
+estrictamente monótono y modular, $\delta(A\uparrow B)+\delta(A\downarrow B)=\delta A+\delta B$.
+No se usa ningún axioma distributivo. Todos los enunciados valen sobre un fondo $o$ de nivel
+$\delta o\in\mathbb{Z}$ arbitrario, también negativo.
+
+\subsection{Puntos, rectas y planos sobre un fondo}
+
+\begin{definicion}
+Sea $o$ un objeto (el \emph{fondo}). Un \emph{punto} sobre $o$ es un $X\ge o$ con
+$\delta X=\delta o+1$; una \emph{recta}, un $\ell\ge o$ con $\delta\ell=\delta o+2$; un
+\emph{plano}, un $P\ge o$ con $\delta P=\delta o+3$. Los puntos de la recta $\ell$ son los puntos
+sobre $o$ que están bajo $\ell$.
+\end{definicion}
+
+\begin{lema}[Lean: \texttt{pto\_inf}, \texttt{sup\_eq\_rec}, \texttt{corte}]
+Dos puntos distintos $X,Y$ sobre $o$ cumplen $X\downarrow Y=o$ y $X\uparrow Y$ es la única recta
+que los contiene. Dos rectas distintas de un plano se cortan en un punto.
+\end{lema}
+
+\begin{proof}[Idea]
+$o\le X\downarrow Y<X$ fuerza $\delta(X\downarrow Y)=\delta o$; la modularidad da
+$\delta(X\uparrow Y)=\delta o+2$. Para dos rectas $\ell\neq m$ de $P$:
+$\ell<\ell\uparrow m\le P$ da $\delta(\ell\uparrow m)=\delta o+3$ y, por modularidad,
+$\delta(\ell\downarrow m)=\delta o+1$.
+\end{proof}
+
+Así, sobre cada fondo dos rectas coplanares siempre se cortan: la geometría de un fondo es
+\emph{proyectiva}. En una recta proyectiva el orden natural no es una relación ternaria
+(«estar entre») sino la \emph{separación} de dos pares de puntos.
+
+\subsection{El axioma de orden}
+
+Se agrega una sola relación primitiva, $AB\,/\!/\,CD$ («$C$ y $D$ separan a $A$ y $B$»), entre
+cuatro puntos de una misma recta sobre un mismo fondo.
+
+\begin{axioma}[AxO: orden]\label{ax:orden}
+\begin{enumerate}
+\item[(AxO.1)] \textbf{Separación.} En cada recta sobre cada fondo:
+ \begin{enumerate}
+ \item si $AB/\!/CD$, los cuatro puntos son distintos;
+ \item si $AB/\!/CD$, entonces $BA/\!/CD$ y $CD/\!/AB$;
+ \item si $AB/\!/CD$, entonces no $AC/\!/BD$;
+ \item si $A,B,C,D$ son distintos, vale $AB/\!/CD$, $AC/\!/BD$ o $AD/\!/BC$;
+ \item si $AB/\!/CD$ y $AC/\!/BE$, entonces $AB/\!/DE$;
+ \item dados $A,B,C$ distintos, existe $D$ con $AB/\!/CD$.
+ \end{enumerate}
+\item[(AxO.2)] \textbf{Perspectividad.} Si $\ell,m$ son rectas de un plano $P$ y $Z$ es un punto
+ de $P$ fuera de $\ell$ y de $m$, la proyección $X\mapsto (Z\uparrow X)\downarrow m$ lleva
+ separaciones de $\ell$ a separaciones de $m$.
+\end{enumerate}
+\end{axioma}
+
+(AxO.1) son los axiomas de separación de Coxeter para la recta proyectiva real (Lean:
+\texttt{Sep}, \texttt{AxO1}); (AxO.2) es su axioma de perspectividad (Lean: \texttt{AxO2}).
+
+\subsection{Carta afín y orden de Hilbert}
+
+\begin{definicion}[Lean: \texttt{Afin}, \texttt{EntreAf}]
+Se fija en el plano $P$ una recta $h$ (la recta impropia). Un punto de $P$ es \emph{afín} si no
+está en $h$. Para puntos afines, $B$ \emph{está entre} $A$ y $C$ si
+$AC\,/\!/\,B\,X_\infty$, con $X_\infty=(A\uparrow C)\downarrow h$.
+\end{definicion}
+
+\begin{lema}[paso unidimensional; Lean: \texttt{Sep.sep\_parte}]
+Si $FX/\!/PR$ y $Q$ es otro punto de la recta, entonces $FX/\!/PQ$ o $FX/\!/QR$.
+\end{lema}
+
+\begin{proof}[Idea]
+Si no $FX/\!/PQ$, la totalidad da $FP/\!/XQ$ o $FQ/\!/XP$; en cada caso la transitividad
+(con $FX/\!/PR$) produce $FX/\!/QR$.
+\end{proof}
+
+\begin{teorema}[Grupo II de Hilbert en toda carta; Lean: \texttt{hilbert\_II1},
+\texttt{hilbert\_II2}, \texttt{hilbert\_II3}, \texttt{hilbert\_densidad}, \texttt{hilbert\_II4}]
+Con AxO, en toda carta afín de todo plano sobre todo fondo:
+\begin{enumerate}
+\item[II.1] si $B$ está entre $A$ y $C$, los tres son puntos afines distintos de una recta y $B$
+ está entre $C$ y $A$;
+\item[II.2] dados $A\neq C$ afines, hay un punto afín $B$ de la recta $A\uparrow C$ con $C$ entre
+ $A$ y $B$;
+\item[II.3] de tres puntos afines distintos de una recta, exactamente uno está entre los otros
+ dos;
+\item[II.4] (Pasch) si una recta $\ell\neq h$ del plano no pasa por los vértices del triángulo
+ $ABC$ y corta el lado $AB$ en un punto entre $A$ y $B$, corta el lado $AC$ o el lado $BC$ en un
+ punto interior.
+\end{enumerate}
+Además, entre dos puntos afines distintos siempre hay otro.
+\end{teorema}
+
+\begin{proof}[Idea]
+II.1 son las simetrías de la separación. II.2 y la densidad salen de la existencia (AxO.1.f)
+aplicada a ternas que contienen $X_\infty$. II.3: la totalidad sobre $\{A,B,C,X_\infty\}$ da al
+menos uno y la exclusión a lo sumo uno.
+
+II.4: sea $Z=\ell\downarrow h$, el punto impropio de $\ell$. Como $D=\ell\downarrow(A\uparrow B)$ es
+afín, $Z$ no está en $A\uparrow B$. Hay tres casos.
+(a) $Z$ está en $A\uparrow C$: se proyecta $A\uparrow B$ sobre $B\uparrow C$ desde $Z$; $A$ va a
+$C$, $B$ queda fijo, $D$ va a $\ell\downarrow(B\uparrow C)$ y el punto impropio de $A\uparrow B$ va
+al de $B\uparrow C$, de modo que AxO.2 da el punto interior en $BC$.
+(b) $Z$ está en $B\uparrow C$: lo mismo hacia $A\uparrow C$.
+(c) En otro caso se proyecta $A\uparrow B$ sobre $A\uparrow C$; $B$ va a
+$B'=(Z\uparrow B)\downarrow(A\uparrow C)$ y queda $F$ entre $A$ y $B'$. El paso unidimensional con
+$Q=C$ da $F$ entre $A$ y $C$, o $F$ entre $B'$ y $C$; en el segundo caso, proyectar de vuelta
+$A\uparrow C$ sobre $B\uparrow C$ desde $Z$ da el punto interior en $BC$.
+\end{proof}
+
+\subsection{Orden y distributividad}
+
+\begin{proposicion}[Lean: \texttt{D\_tres\_puntos}, \texttt{dos\_puntos\_si\_D0},
+\texttt{orden\_vacio\_si\_D0}]
+Tres puntos distintos de una recta tienen defecto de distributividad $D=1$. Si $D=0$ en una terna
+de puntos de una recta, dos de ellos coinciden; si $D=0$ en todas esas ternas, AxO vale con la
+separación vacía y ninguna carta tiene dos puntos afines en una recta.
+\end{proposicion}
+
+El orden de Hilbert existe, por tanto, exactamente donde $D>0$: en los modelos distributivos
+(Canedo, exponentes, ortantes) AxO se cumple pero es vacío.
+
+\subsection{El modelo $\mathrm{Lin}\,\mathbb{Q}$ en todo nivel}
+
+En $\mathrm{Lin}\,\mathbb{Q}$ (subespacios conmensurables de $\mathbb{Q}^{(\mathbb{Z})}$, niveles en
+todo $\mathbb{Z}$), sobre un fondo $o$ cada punto es $o+\langle x\rangle$.
+
+\begin{definicion}[Lean: \texttt{linSep}]
+$AB/\!/CD$ si hay $a\in A$, $b\in B$ independientes módulo $o=A\downarrow B$, $c\in C$ y $d\in D$
+con $c\equiv\alpha a+\beta b$, $d\equiv\gamma a+\delta b$ (mód $o$) y $\alpha\beta\gamma\delta<0$.
+Es el signo de la razón doble: en coordenadas homogéneas $u_A,\dots,u_D$ de la recta,
+$AB/\!/CD\iff\det(u_A,u_C)\det(u_B,u_D)\det(u_A,u_D)\det(u_B,u_C)<0$.
+\end{definicion}
+
+\begin{teorema}[Lean: \texttt{lin\_AxO1}, \texttt{lin\_AxO2}, \texttt{lin\_hilbert\_II4},
+\texttt{lin\_entre\_no\_vacio}]
+$\mathrm{Lin}\,\mathbb{Q}$ cumple AxO.1 y AxO.2 sobre todo fondo. En consecuencia cumple II.1–II.4
+en toda carta, y el orden no es vacío en ningún nivel: sobre el fondo $S_n$, para todo
+$n\in\mathbb{Z}$, hay tres puntos afines con uno entre los otros dos.
+\end{teorema}
+
+\begin{proof}[Idea]
+AxO.1: se eligen coordenadas $\kappa$ en la recta (\texttt{base\_exists}, \texttt{kap}); la
+separación coincide con el signo de la razón doble (\texttt{sepEn\_iff}), y este cumple los
+axiomas de Coxeter por la relación de Plücker
+$\det(a,b)\det(c,d)=\det(a,c)\det(b,d)-\det(a,d)\det(b,c)$ (\texttt{sepVec\_sep}).
+AxO.2: cada vector de $\ell$ se escribe $y+tz$ módulo $o$ con $y\in m$ y $z$ en el centro $Z$;
+las proyecciones de los testigos conservan los coeficientes $\alpha,\beta,\gamma,\delta$.
+\end{proof}
+
+\subsection{Por qué AxO es un axioma}
+
+\begin{teorema}[Lean: \texttt{sep\_cuatro}, \texttt{F3\_cuatro\_puntos},
+\texttt{AxO1\_no\_se\_deduce}]
+Una recta con tres puntos distintos y a lo sumo cuatro no admite separación.
+$\mathrm{Lin}\,\mathbb{F}_3$ cumple el sistema completo de la opción 1 y, sobre el fondo $S_n$ de
+cualquier nivel $n$, la recta $S_{n+2}$ tiene exactamente cuatro puntos. Por lo tanto ninguna
+relación cumple AxO.1 en $\mathrm{Lin}\,\mathbb{F}_3$.
+\end{teorema}
+
+\begin{proof}[Idea]
+Con $A,B,C$ distintos, la existencia da $D$ con $AB/\!/CD$ y $D'$ con $AC/\!/BD'$; ambos deben ser
+el cuarto punto, y la exclusión impide las dos separaciones a la vez.
+\end{proof}
+
+En consecuencia AxO.1 no se deduce del sistema, y tampoco puede reemplazarse por una definición
+a partir del orden $\le$ que valga en todos los modelos: en $\mathrm{Lin}\,\mathbb{F}_3$ no existe
+ninguna relación que lo cumpla. AxO agrega una sola relación primitiva, con las dos cláusulas
+AxO.1 y AxO.2. No se ha comprobado en Lean si AxO.2 se deduce de AxO.1 junto con el sistema.
+
+\paragraph{Verificación.} Biblioteca Lean \texttt{Orden} (archivos \texttt{Separacion},
+\texttt{SepVec}, \texttt{Pasch}, \texttt{ModeloLin}, \texttt{Independencia}): compila sin
+\texttt{sorry}, y los resultados citados usan solo los axiomas estándar \texttt{propext},
+\texttt{Classical.choice} y \texttt{Quot.sound}.

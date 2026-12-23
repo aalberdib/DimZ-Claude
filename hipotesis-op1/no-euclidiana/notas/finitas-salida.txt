@@ -1,0 +1,12 @@
+q=3 proyectivo (Lin): puntos visibles=13, rectas-objeto=13, GI7=True, no secantes por P (cantidad: casos)={0: 117}
+q=3 afín (x0≠0): puntos visibles=9, rectas-objeto=12, GI7=True, no secantes por P (cantidad: casos)={1: 72}
+q=3 Klein finito (interior de una cónica): puntos visibles=3, rectas-objeto=9, GI7=False, no secantes por P (cantidad: casos)={2: 3, 3: 12}
+q=5 proyectivo (Lin): puntos visibles=31, rectas-objeto=31, GI7=True, no secantes por P (cantidad: casos)={0: 775}
+q=5 afín (x0≠0): puntos visibles=25, rectas-objeto=30, GI7=True, no secantes por P (cantidad: casos)={1: 600}
+q=5 Klein finito (interior de una cónica): puntos visibles=10, rectas-objeto=25, GI7=True, no secantes por P (cantidad: casos)={3: 70, 4: 120}
+q=7 proyectivo (Lin): puntos visibles=57, rectas-objeto=57, GI7=True, no secantes por P (cantidad: casos)={0: 2793}
+q=7 afín (x0≠0): puntos visibles=49, rectas-objeto=56, GI7=True, no secantes por P (cantidad: casos)={1: 2352}
+q=7 Klein finito (interior de una cónica): puntos visibles=21, rectas-objeto=49, GI7=True, no secantes por P (cantidad: casos)={4: 357, 5: 504}
+q=11 proyectivo (Lin): puntos visibles=133, rectas-objeto=133, GI7=True, no secantes por P (cantidad: casos)={0: 16093}
+q=11 afín (x0≠0): puntos visibles=121, rectas-objeto=132, GI7=True, no secantes por P (cantidad: casos)={1: 14520}
+q=11 Klein finito (interior de una cónica): puntos visibles=55, rectas-objeto=121, GI7=True, no secantes por P (cantidad: casos)={6: 2695, 7: 3300}

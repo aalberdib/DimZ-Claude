@@ -1,0 +1,7 @@
+'Dimz.Sato.LinOmega.paraleloDir_iff_trazas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.LinOmega.trazas_comunes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.LinOmega.paraleloDir_de_trazas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.LinOmega.dComun_traza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.paraleloDir_iff_trazas_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.omegaK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.Sato.dimRel_Hi' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1233 @@
+% =====================================================================
+%  Capítulos 07: versión conjuntista, clases y cardinalidad
+% =====================================================================
+\chapter{La versión conjuntista de los axiomas}\label{cap:conjuntista}
+% =====================================================================
+
+Hasta aquí los axiomas se enunciaron con relaciones: $t$, $u$, $\cong$, y los operadores $\Up$
+y $\Dn$. Muchas veces es más cómodo pensar en \emph{conjuntos}: el conjunto de los objetos que
+están debajo de $A$, el de los que, junto con $B$, generan $A$, el de los que cortan a $B$
+exactamente en $A$. En este capítulo se definen dos familias de conjuntos, $w_*$ y $w^*$, que
+refinan las órbitas $u_*$ y $u^*$, y se reescriben los axiomas como afirmaciones sobre conjuntos:
+inclusiones, igualdades y conjuntos no vacíos. No se agrega nada al sistema: es el mismo
+contenido, dicho de otra manera, y esa manera prepara el estudio de clases, separaciones y
+cardinales de los dos capítulos siguientes.
+
+En este capítulo y en los dos siguientes, $\C$ es un modelo del sistema mínimo
+(Definición~\ref{def:sistemas}): una estructura de conglomerado que cumple Ax1, Ax2, Ax3.a,
+Ax3.b, Ax4 y Ax5. Por el Teorema~\ref{thm:base}, esto equivale a una preestructura con el
+Axioma~D y Ax1--Ax5. Cuando un resultado usa menos axiomas se indica. Los niveles $x,y,z,w$
+recorren \emph{todo} $\Z$: ningún enunciado supone niveles no negativos.
+
+\section{Los conjuntos $w_*$ y $w^*$}
+
+Recuerde las órbitas del Capítulo~\ref{cap:u}: $u_*(A)_z$ es el conjunto de objetos de nivel $z$
+que están debajo de $A$, y $u^*(A)_z$ el de los que están encima. Los conjuntos nuevos miran, en
+lugar de un objeto, un \emph{par}: cuáles objetos completan a $B$ para obtener $A$, hacia arriba
+o hacia abajo.
+
+\begin{defi}[Conjuntos $w_*$ y $w^*$]\label{cj:w}
+Para $A,B\in\C$ y $z\in\Z$ se definen
+\[
+\begin{aligned}
+w_*(A,B)_z&=\{C\in[z]:\ A\cong B\Up C\},\\
+w^*(A,B)_z&=\{C\in[z]:\ \text{existe } m(B,C)\ \text{y}\ A\cong B\Dn C\},
+\end{aligned}
+\]
+y sus uniones sobre todos los niveles: $w_*(A,B)=\bigcup_{z\in\Z}w_*(A,B)_z$ y
+$w^*(A,B)=\bigcup_{z\in\Z}w^*(A,B)_z$. Llamamos a $w_*(A,B)$ el \defin{conjunto de complementos
+hacia arriba} de $B$ en $A$, y a $w^*(A,B)$ el \defin{conjunto de complementos hacia abajo}.
+\end{defi}
+
+\noindent En $w^*$ se pide explícitamente que exista $m(B,C)$, porque $B\Dn C$ solo está definido
+en ese caso (Definición~\ref{def:flechas}). En $w_*$ no hace falta: por Ax2, $B\Up C$ existe
+siempre.
+
+\begin{intuicion}
+En $\R^3$, sea $A$ un plano por el origen y $B$ una recta contenida en $A$. Las rectas $C$ con
+$B+C=A$ son las rectas de $A$ distintas de $B$: forman $w_*(A,B)_1$. Hacia abajo, si $B$ es un
+plano y $A$ una recta de $B$, los planos $C$ con $B\cap C=A$ son los planos que contienen a $A$ y
+son distintos de $B$: forman $w^*(A,B)_2$. En resumen, $w_*(A,B)$ son los objetos que
+``completan'' a $B$ hasta $A$, y $w^*(A,B)$ los que ``cortan'' a $B$ justo en $A$.
+\end{intuicion}
+
+\begin{obs}\label{cj:obsw}
+Para todo $z$:
+\begin{itemize}
+\item[a)] $w_*(A,B)_z\subseteq u_*(A)_z$ y $w^*(A,B)_z\subseteq u^*(A)_z$;
+\item[b)] si $w_*(A,B)_z\neq\emptyset$, entonces $B\,u\,A$; si $w^*(A,B)_z\neq\emptyset$,
+entonces $A\,u\,B$.
+\end{itemize}
+En efecto, si $A\cong B\Up C$, entonces $C\,u\,B\Up C\cong A$ y $B\,u\,B\Up C\cong A$
+(Proposición~\ref{prop:flechas}); y si $A\cong B\Dn C$, entonces $A\cong B\Dn C\,u\,C$ y
+$A\cong B\Dn C\,u\,B$.
+\end{obs}
+\Lean{obs11\_5a, obs11\_5b, obs11\_4a, obs11\_4b}
+
+\noindent Así, $w_*(A,B)$ solo es interesante cuando $B$ está debajo de $A$, y $w^*(A,B)$ cuando
+$B$ está encima de $A$.
+
+\begin{negativos}
+En $\Q_+$ (Modelo~\ref{mod:Q}) sean $A=1/6$, de nivel $-2$, y $B=1/30$, de nivel $-3$. Como
+$(1/6)/(1/30)=5$ es entero, $B\,u\,A$. Escribamos los objetos por sus exponentes en los primos
+$2,3,5,\dots$: $A=(-1,-1,0,0,\dots)$ y $B=(-1,-1,-1,0,\dots)$. Un objeto $C=(c_0,c_1,c_2,\dots)$
+cumple $\mathrm{mcm}(B,C)=A$ si y solo si
+\[
+\max(-1,c_0)=-1,\quad \max(-1,c_1)=-1,\quad \max(-1,c_2)=0,\quad \max(0,c_i)=0\ (i\ge3),
+\]
+es decir $c_0\le-1$, $c_1\le-1$, $c_2=0$ y $c_i\le0$ para $i\ge3$. Por lo tanto:
+\begin{itemize}
+\item $w_*(A,B)_{-2}=\{1/6\}$: el propio $A$ (con $c_0=c_1=-1$ y lo demás $0$);
+\item $w_*(A,B)_{-3}=\{1/12,\ 1/18,\ 1/42,\ 1/66,\dots\}$, los $1/(6p)$ con $p\neq5$ primo; por
+ejemplo $\mathrm{mcm}(1/30,1/12)=1/6$;
+\item $w_*(A,B)_{z}\neq\emptyset$ para todo $z\le-2$, y $w_*(A,B)_z=\emptyset$ para $z>-2$.
+\end{itemize}
+Note que $B=1/30$ no está en $w_*(A,B)_{-3}$: su exponente en $5$ es $-1$. Hacia abajo,
+$w^*(B,A)$ son los $C$ con $\mathrm{mcd}(1/6,C)=1/30$. Por ejemplo, en el nivel $-2$ están $1/15$,
+$1/10$ y $7/30$: $\mathrm{mcd}(1/6,1/15)=\mathrm{mcd}(1/6,1/10)=\mathrm{mcd}(1/6,7/30)=1/30$.
+\end{negativos}
+
+\begin{prop}\label{cj:propw}
+Sean $A,B\in\C$.
+\begin{itemize}
+\item[a)] Si $w_*(A,B)_z=w_*(B,A)_z$ y alguno de los dos no es vacío, entonces $A\cong B$. Lo mismo
+vale con $w^*$ en lugar de $w_*$.
+\item[b)] $A\cong B$ si y solo si $w_*(A,B)_z=u_*(A)_z$ para todo $z$; y si y solo si
+$w^*(A,B)_z=u^*(A)_z$ para todo $z$.
+\item[c)] $A\cong B$ si y solo si $w_*(A,B)=u_*(A)$; y si y solo si $w^*(A,B)=u^*(A)$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Si los dos conjuntos son iguales y uno no es vacío, los dos son no vacíos. Por la
+Observación~\ref{cj:obsw}.b, $w_*(A,B)_z\ne\emptyset$ da $B\,u\,A$ y $w_*(B,A)_z\ne\emptyset$ da
+$A\,u\,B$. Como $u$ es antisimétrica módulo $\cong$ (Capítulo~\ref{cap:u}), $A\cong B$. Con $w^*$
+el argumento es el mismo.
+
+b) Para $w_*$. Supongamos $A\cong B$ y sea $C\in u_*(A)_z$. Entonces $C\,u\,B$, y por la
+Proposición~\ref{prop:flechas}, $B\Up C\cong B\cong A$; luego $C\in w_*(A,B)_z$. La otra inclusión
+es la Observación~\ref{cj:obsw}.a. Recíprocamente, supongamos $w_*(A,B)_z=u_*(A)_z$ para todo
+$z$. Con $z=\delta A$: $A\in u_*(A)_{\delta A}=w_*(A,B)_{\delta A}$, así que $A\cong B\Up A$ y
+por lo tanto $B\,u\,A$. Ahora con $z=\delta B$: $B\in u_*(A)_{\delta B}=w_*(A,B)_{\delta B}$, así
+que $A\cong B\Up B\cong B$.
+
+Para $w^*$, el argumento es dual. Si $A\cong B$ y $A\,u\,C$, entonces $B$ es una cota inferior
+común de $B$ y de $C$; por la Proposición~\ref{prop:basicas}.b existe $m(B,C)$, y
+$B\Dn C\cong B\cong A$. La vuelta es como antes, usando $A\in u^*(A)_{\delta A}$ y luego
+$B\in u^*(A)_{\delta B}$.
+
+c) Las uniones sobre los niveles son iguales si y solo si lo son nivel por nivel, porque cada
+$[z]$ es disjunto de los demás. Así c) es b).
+\end{proof}
+\Lean{prop66a, prop66b, prop67a, prop67b, prop68a}
+
+\begin{ejem}
+En $\Q_+$, con $A=B=1/30$, la parte b) dice que $w_*(1/30,1/30)_z=u_*(1/30)_z$: todo $C$ que
+divide a $1/30$ (en el sentido de que $(1/30)/C$ es entero) cumple $\mathrm{mcm}(1/30,C)=1/30$. Es
+la propiedad conocida del mínimo común múltiplo, leída en niveles negativos.
+\end{ejem}
+
+\section{Los axiomas en términos de conjuntos}
+
+Ahora se traduce cada axioma a un enunciado sobre conjuntos. Ax4 y Ax5 ya son enunciados sobre
+números ($M$, $m$ y el conjunto $\Dir$), así que la traducción interesa para Ax1, Ax2 y Ax3.
+
+\begin{prop}\label{cj:axiomas}
+Sobre una estructura de conglomerado:
+\begin{itemize}
+\item[a)] Ax1 equivale a: para todos $A,B\in\C$,
+\[
+t_*(A)\subseteq t_*(B)\ \Longrightarrow\ t^*(B)\subseteq t^*(A).
+\]
+\item[b)] Con $M$ definido por el orden (Definición~\ref{def:Mm}), Ax2 equivale a: para todos
+$A,B$ existe $E\in[M(A,B)]$ con $u^*(A,B)=u^*(E)$, como igualdad de órbitas, sin restringir los
+niveles.
+\item[c)] Ax3 equivale a: si $A\,u\,B$ y $\delta A<\delta B$, entonces
+\[
+w_*(B,A)_z\neq\emptyset\ \text{para todo } z<\delta B
+\qquad\text{y}\qquad
+w^*(A,B)_w\neq\emptyset\ \text{para todo } w>\delta A .
+\]
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Primero, la hipótesis $t_*(A)\subseteq t_*(B)$ obliga a que $A$ y $B$ tengan el mismo nivel.
+En efecto, por D1 existe algún $C\in t_*(A)$; por D0, $\delta A=\delta C+1$; y como $C\in t_*(B)$,
+también $\delta B=\delta C+1$. Entonces $t_*(A)\subseteq t_*(B)$ es exactamente la semicongruencia
+$A\prec B$. Ax1 dice: si $A\prec B$ y $B\,t\,C$, entonces $A\,t\,C$; es decir, todo
+$C\in t^*(B)$ está en $t^*(A)$. Eso es la inclusión $t^*(B)\subseteq t^*(A)$. Las dos lecturas
+dicen lo mismo, así que son equivalentes.
+
+b) Supongamos Ax2 y sea $E$ el objeto que da el axioma. Por el Teorema~\ref{thm:derivadosAx2},
+$\delta E=M(A,B)$. Toda cota superior común de $A$ y $B$ está en un nivel
+$\ge\max\{\delta A,\delta B\}$, y toda cota superior de $E$ está en un nivel
+$\ge\delta E\ge\max\{\delta A,\delta B\}$. En esos niveles Ax2 dice que los dos conjuntos
+coinciden, y en los niveles menores los dos son vacíos. Luego $u^*(A,B)=u^*(E)$.
+Recíprocamente, si $u^*(A,B)=u^*(E)$, entonces $E\in u^*(E)=u^*(A,B)$, así que $E$ es cota
+superior común y $\delta E\ge\max\{\delta A,\delta B\}$; la igualdad nivel por nivel es Ax2.
+Además $E$ está debajo de toda cota superior común, de modo que su nivel es el menor posible:
+$\delta E=M(A,B)$.
+
+c) Basta leer las definiciones. Que $w_*(B,A)_z$ no sea vacío dice que hay $C\in[z]$ con
+$B\cong A\Up C$: es Ax3.a con ese $z$. Que $w^*(A,B)_w$ no sea vacío dice que hay $D\in[w]$ con
+$m(B,D)$ y $A\cong B\Dn D$: es Ax3.b con ese $w$ (Axioma~\ref{ax:3}).
+\end{proof}
+\Lean{prop69, ax1\_iff\_ax1c, prop70b, reforzado\_iff\_orbitasO, ax2bLibre\_iff, prop71}
+
+\begin{intuicion}
+La parte a) dice algo natural de $\R^n$: si todo lo que está inmediatamente debajo de $A$ también
+está debajo de $B$ (en el mismo nivel), entonces $A$ ``es más pequeño o igual'' que $B$, y todo lo
+que está inmediatamente encima de $B$ también está encima de $A$. Las inclusiones van en
+\emph{sentidos opuestos}: subir en un lado es bajar en el otro.
+\end{intuicion}
+
+\begin{contra}[La inclusión no puede ir en el mismo sentido]\label{cj:ztres}
+Uno podría pensar que Ax1 equivale a ``$t_*(A)\subseteq t_*(B)\Rightarrow t^*(A)\subseteq
+t^*(B)$'', con las dos inclusiones en el mismo sentido. No es así. Considere la estructura con
+objetos $(x,s)$, $x\in\Z$, $s\in\{a,b,c\}$, nivel $\delta(x,s)=x$, y
+\[
+(x,s)\,t\,(x+1,s')\iff s\to s' \text{ es una de las flechas } a\to a,\ a\to b,\ b\to b,\ c\to c .
+\]
+D0 vale por definición. D1 vale porque $s\to s$ siempre es flecha. D2 vale: desde $(x,a)$ no se
+sube a $(x+1,c)$ y no se baja desde $(x-1,b)$; desde $(x,b)$ no se sube a $(x+1,a)$ y no se baja
+desde $(x-1,c)$; desde $(x,c)$ no se sube a $(x+1,a)$ y no se baja desde $(x-1,a)$. La
+estructura cumple Ax1 (es una verificación finita sobre las flechas). Ahora tome, en el nivel
+$-4$, $A=(-4,a)$ y $B=(-4,b)$:
+\[
+t_*(A)=\{(-5,a)\}\subseteq\{(-5,a),(-5,b)\}=t_*(B),\qquad
+t^*(A)=\{(-3,a),(-3,b)\}\not\subseteq\{(-3,b)\}=t^*(B).
+\]
+Las inclusiones correctas son las de la Proposición~\ref{cj:axiomas}.a: $t^*(B)\subseteq
+t^*(A)$. El mismo ejemplo funciona en cualquier nivel $x\in\Z$.
+\end{contra}
+\Lean{ax1c\_falla, ZTres\_ax1c}
+
+\begin{negativos}
+La parte c) con un ejemplo. En $\Q_+$, $A=1/30$ (nivel $-3$) está debajo de $B=1/6$ (nivel $-2$).
+Ax3.a pide que $w_*(B,A)_z\ne\emptyset$ para todo $z<-2$. Lo verificamos en el nivel $-3$, con un
+objeto distinto de $A$: $\mathrm{mcm}(1/30,1/12)=1/6$, así que $1/12\in w_*(1/6,1/30)_{-3}$; y en
+el nivel $-7$, $1/(6\cdot 7^5)\in w_*(1/6,1/30)_{-7}$, porque $\mathrm{mcm}(1/30,\,1/(6\cdot
+7^5))=1/6$. Ax3.b pide que $w^*(A,B)_w\ne\emptyset$ para todo $w>-3$: en el nivel $5$, por
+ejemplo, $C=7^8/5$ cumple $\mathrm{mcd}(1/6,7^8/5)=1/30$ y $\delta C=8-1=7$; para obtener nivel
+$5$ basta $C=7^6/5$, de nivel $5$, con el mismo máximo común divisor.
+\end{negativos}
+
+\begin{defi}[Conglomerado de incidencia]\label{cj:incidencia}
+Un \defin{conglomerado de incidencia} es una estructura de conglomerado que es modelo del sistema
+mínimo (Definición~\ref{def:sistemas}).
+\end{defi}
+\Lean{SistemaMinimo, minimo\_canedo, minimo\_dfu, minimo\_lineal, minimo\_libreP}
+
+\noindent Son conglomerados de incidencia $\Q_+$ (Modelo~\ref{mod:Q}), los cuerpos de fracciones
+de los dominios de factorización única (Modelo~\ref{mod:DFU}), $\Lin\K$ (Modelo~\ref{mod:Lin}) y
+LibreP (Modelo~\ref{mod:LibreP}). Todos tienen objetos en todos los niveles enteros, en particular
+en todos los niveles negativos.
+
+\begin{resumen}
+\begin{itemize}
+\item $w_*(A,B)_z$ son los objetos de nivel $z$ que, junto con $B$, generan $A$; $w^*(A,B)_z$
+los que cortan a $B$ exactamente en $A$.
+\item $w_*(A,B)\subseteq u_*(A)$ y $w^*(A,B)\subseteq u^*(A)$; son no vacíos solo si $B\,u\,A$
+(respectivamente $A\,u\,B$).
+\item $A\cong B$ si y solo si $w_*(A,B)=u_*(A)$, si y solo si $w^*(A,B)=u^*(A)$.
+\item Ax1 es una inclusión con sentidos opuestos: $t_*(A)\subseteq t_*(B)\Rightarrow
+t^*(B)\subseteq t^*(A)$; con el mismo sentido no vale.
+\item Ax2 es una igualdad de órbitas, y Ax3 dice que los conjuntos $w_*$ y $w^*$ no son vacíos en
+todos los niveles que tienen sentido, también los negativos.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+En $\Q_+$, con $A=1/6$ y $B=1/30$, describa $w_*(A,B)_{-4}$ y verifique que
+$u_*(A)_{-4}=u_*(B)_{-4}\sqcup w_*(A,B)_{-4}$. (Sugerencia: $u_*(1/6)_{-4}$ son los $1/(6pq)$
+con $p,q$ primos.)
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\K$ (Modelo~\ref{mod:Lin}), sean $A=S_{-1}$ y $B=S_{-2}$. Pruebe que para todo
+$z\le-2$ el subespacio $C=S_{z-1}+\gen{e_{-2}}$ tiene nivel $z$ y está en $w_*(A,B)_z$. ¿Qué es
+$w_*(A,B)_{-1}$?
+\end{ejer}
+
+\begin{ejer}
+Pruebe directamente, sin usar la Proposición~\ref{cj:propw}, que si $A\cong A'$ entonces
+$w_*(A,B)_z=w_*(A',B)_z$ y $w^*(A,B)_z=w^*(A',B)_z$ para todo $z$.
+\end{ejer}
+
+\begin{ejer}
+En la estructura del Contraejemplo~\ref{cj:ztres}, verifique Ax1 revisando las nueve posibles
+ternas de etiquetas $(s_A,s_B,s_C)$: si toda flecha que llega a $s_A$ también llega a $s_B$, y
+$s_B\to s_C$ es flecha, entonces $s_A\to s_C$ es flecha.
+\end{ejer}
+
+% =====================================================================
+\chapter{Clases, separaciones y subestructuras}\label{cap:clases}
+% =====================================================================
+
+En el capítulo anterior se miró, para un par $B\,u\,A$, qué objetos completan a $B$ hasta $A$.
+Ahora se fija un objeto $C$ y se agrupan los objetos de un nivel según el supremo que forman con
+$C$: dos objetos están en la misma clase si ``se ven igual desde $C$''. Esto da una relación de
+equivalencia $e_C$ en cada nivel, cuyas clases describen cuánta información sobre un objeto se
+pierde al juntarlo con $C$. Después se parte cada nivel en piezas disjuntas usando $u_*$, $w_*$ y
+el operador $p$ (Definición~\ref{def:p}), se estudian las subestructuras, las funciones que
+respetan $t$ y las funciones entre conglomerados definidas salvo congruencia.
+
+\section{La relación $e_C$}
+
+\begin{defi}[Relación $e_C$ y clases $(A)_C$]\label{cl:eC}
+Fijado $C\in\C$, para $A,B$ del mismo nivel se escribe $A\,e_C\,B$ si $A\Up C\cong B\Up C$. Para
+$A\in[x]$, su \defin{clase respecto de $C$} es
+\[
+(A)_C=\{B\in[x]:\ B\Up C\cong A\Up C\}.
+\]
+\end{defi}
+
+\begin{intuicion}
+En $\R^3$, fije una recta $C$ por el origen. Dos rectas $A$ y $B$ están en la misma clase si
+generan con $C$ el mismo subespacio. Si $A\ne C$, $A+C$ es un plano $\pi$, y $(A)_C$ son todas
+las rectas de $\pi$ distintas de $C$. Si $A=C$, la clase es solo $C$. Así, ``mirar desde $C$''
+pierde exactamente la información de en qué dirección de $\pi$ está $A$.
+\end{intuicion}
+
+\begin{prop}\label{cl:propeC}
+$e_C$ es una relación de equivalencia en cada nivel $[x]$, y $(A)_C$ es la clase de $A$.
+\end{prop}
+
+\begin{proof}
+$e_C$ se define como ``tener la misma imagen salvo congruencia'' por la función $X\mapsto X\Up C$,
+y $\cong$ es de equivalencia. Por lo tanto $e_C$ es reflexiva, simétrica y transitiva. La clase de
+$A$ es, por definición, $(A)_C$.
+\end{proof}
+\Lean{prop72}
+
+\begin{prop}\label{cl:clases}
+Sean $A,C,D,E\in\C$.
+\begin{itemize}
+\item[a)] $(A)_C\subseteq(A)_{C\Up D}$.
+\item[b)] Si $E\in(A)_C$, entonces $(A\Up E)\Up C\cong A\Up C$.
+\item[c)] Si $A\,u\,C$, entonces $(A)_C=u_*(C)_{\delta A}$.
+\item[d)] Si $C\,u\,A$, entonces $(A)_C=w_*(A,C)_{\delta A}=\{B:B\cong A\}$.
+\item[e)] Si $A,B,C\in[x]$: $B\in(A)_C$ y $C\in(A)_B$ si y solo si
+$A\Up B\cong A\Up C\cong B\Up C$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+En el cociente $\C/\!\cong$, $\Up$ es el supremo para $u$ (Definición~\ref{def:flechas}); por eso
+es asociativo, conmutativo e idempotente salvo congruencia, y compatible con $\cong$.
+
+a) Si $B\in(A)_C$, entonces $B\Up(C\Up D)\cong(B\Up C)\Up D\cong(A\Up C)\Up D\cong A\Up(C\Up D)$.
+
+b) Como $E\Up C\cong A\Up C$:
+$(A\Up E)\Up C\cong A\Up(E\Up C)\cong A\Up(A\Up C)\cong(A\Up A)\Up C\cong A\Up C$.
+
+c) Si $A\,u\,C$, entonces $A\Up C\cong C$. Para $B\in[\delta A]$, la condición $B\Up C\cong C$
+equivale a $B\,u\,C$ (Proposición~\ref{prop:flechas}). Luego $(A)_C=u_*(C)_{\delta A}$.
+
+d) Si $C\,u\,A$, entonces $A\Up C\cong A$. Si $B\Up C\cong A$ con $\delta B=\delta A$, entonces
+$B\,u\,B\Up C\cong A$ con el mismo nivel, y $B\cong A$. Recíprocamente, si $B\cong A$, entonces
+$B\Up C\cong A\Up C\cong A$. La igualdad con $w_*(A,C)_{\delta A}=\{B\in[\delta A]:A\cong C\Up B\}$
+es la misma cuenta.
+
+e) $B\in(A)_C$ dice $B\Up C\cong A\Up C$, y $C\in(A)_B$ dice $C\Up B\cong A\Up B$. Como
+$B\Up C\cong C\Up B$, las dos juntas dicen exactamente que los tres supremos son congruentes.
+\end{proof}
+\Lean{prop74a, prop74b\_corregida, prop74c, prop74d, prop73\_falla, prop75}
+
+\begin{negativos}
+En $\Q_+$, con exponentes en $2,3,5,\dots$:
+\begin{itemize}
+\item \emph{Caso c).} $A=1/30$ (nivel $-3$) está debajo de $C=1/6$ (nivel $-2$). Entonces
+$(1/30)_{1/6}=u_*(1/6)_{-3}=\{1/12,1/18,1/30,1/42,\dots\}$, los $1/(6p)$ con $p$ primo.
+\item \emph{Caso d).} Con los papeles cambiados, $A=1/6$ y $C=1/30$: $(1/6)_{1/30}=\{1/6\}$.
+\item \emph{Caso general.} $A=1/6$ y $C=1/10$, ambos de nivel $-2$ e incomparables. Su supremo es
+$\mathrm{mcm}(1/6,1/10)=1/2$, de nivel $-1$. Un $B=(b_0,b_1,b_2,\dots)$ de nivel $-2$ cumple
+$\mathrm{mcm}(B,1/10)=1/2$ si y solo si $b_0\le-1$, $b_1\le0$, $b_2=0$ y $b_i\le0$ para $i\ge3$.
+Así
+\[
+(1/6)_{1/10}=\{1/4,\ 1/6,\ 1/14,\ 1/22,\ 1/26,\dots\}.
+\]
+Por ejemplo $\mathrm{mcm}(1/4,1/10)=1/2$. La clase tiene objetos no congruentes con $A$.
+\end{itemize}
+\end{negativos}
+
+\begin{obs}\label{cl:obsclases}
+La parte b) no puede reforzarse a $(A)_C\subseteq(A\Up E)_C$. Si $E\in(A)_C$ y $E\not\cong A$,
+entonces $\delta(A\Up E)>\delta A$ (dos objetos distintos del mismo nivel tienen supremo de nivel
+mayor), de modo que $(A)_C$ y $(A\Up E)_C$ están en niveles distintos y son disjuntos. Como
+$(A)_C$ no es vacío, no está contenido en $(A\Up E)_C$. Esto ocurre en todo modelo que tenga un
+tal $E$; en el ejemplo anterior, $E=1/4$, $A\Up E=1/2$, y $(1/2)_{1/10}$ está en el nivel $-1$.
+\end{obs}
+\Lean{prop74b\_falla}
+
+\subsection{El tamaño de una clase}
+
+¿Cuándo tiene $(A)_C$ objetos no congruentes con $A$? En el ejemplo de $\R^3$, cuando $A\neq C$;
+en general, la respuesta depende de si $C$ está debajo de $A$. El teorema siguiente da la
+respuesta cuando existe $m(A,C)$; el caso sin $m$ se completa en el Teorema~\ref{card:clases}.
+
+\begin{teo}[Tamaño de $(A)_C$, primera parte]\label{cl:riqueza}
+Sean $A,C\in\C$.
+\begin{itemize}
+\item[a)] Si $C\,u\,A$, la clase $(A)_C$ es la clase de congruencia de $A$. Todo $A$ tiene un tal
+$C$ en cada nivel menor que $\delta A$.
+\item[b)] Si existe $m(A,C)$ y $C$ no está debajo de $A$, hay $B\in(A)_C$ con $B\not\cong A$.
+\end{itemize}
+\end{teo}
+
+\begin{proof}
+a) La primera afirmación es la Proposición~\ref{cl:clases}.d. Que existan tales $C$ en todo
+nivel menor es una propiedad de $u$ (Capítulo~\ref{cap:u}): para todo $z\le\delta A$ hay
+$C\in[z]$ con $C\,u\,A$.
+
+b) Paso 1. Sean $L=A\Dn C$ y $E=A\Up C$. Como $C$ no está debajo de $A$, $A\Up C\not\cong A$, y
+por lo tanto $\delta A<\delta E$. Además $L\,u\,A\,u\,E$, de modo que $L\,u\,E$ y
+$\delta L\le\delta A<\delta E$.
+
+Paso 2. Aplicamos Ax3.a al par $L\,u\,E$ con el nivel $z=\delta A<\delta E$: hay
+$B\in[\delta A]$ con $E\cong L\Up B$.
+
+Paso 3. Veamos que $B\Up C\cong E$. Por un lado $B\,u\,E$ y $C\,u\,E$, así que $B\Up C\,u\,E$. Por
+otro lado $L\,u\,C\,u\,B\Up C$ y $B\,u\,B\Up C$, así que $E\cong L\Up B\,u\,B\Up C$. Luego
+$B\Up C\cong E=A\Up C$, es decir, $B\in(A)_C$.
+
+Paso 4. Si fuera $B\cong A$, como $L\,u\,A$ tendríamos $E\cong L\Up B\cong L\Up A\cong A$, con
+$\delta E>\delta A$: imposible. Luego $B\not\cong A$.
+\end{proof}
+\Lean{prop73\_falla, prop73\_corregida}
+
+\begin{negativos}
+Siga la prueba con $A=1/6$ y $C=1/10$ en $\Q_+$ (nivel $-2$). Paso 1: $L=\mathrm{mcd}=1/30$
+(nivel $-3$) y $E=\mathrm{mcm}=1/2$ (nivel $-1$). Paso 2: los $B$ de nivel $-2$ con
+$\mathrm{mcm}(1/30,B)=1/2$ son $1/4$ y los $1/(2p)$ con $p\ge7$ primo; por ejemplo $B=1/4$. Note
+que $1/6$ no aparece: $\mathrm{mcm}(1/30,1/6)=1/6$. Paso 3: $\mathrm{mcm}(1/4,1/10)=1/2$. Paso 4:
+$1/4\neq1/6$.
+\end{negativos}
+
+\noindent El caso $A\,u\,C$ está incluido en b), porque entonces existe $m(A,C)=\delta A$. En los
+modelos donde todo par tiene $m$ ($\Q_+$, DFU, $\Lin\K$), la parte b) cubre todos los pares en
+que $C$ no está debajo de $A$. El caso sin $m$, que aparece en LibreP y en $\Af\K$, necesita el
+lema de corte y se completa en el Teorema~\ref{card:clases}: en todo modelo, $(A)_C$ tiene un
+objeto no congruente con $A$ si y solo si $C$ no está debajo de $A$.
+
+\section{Separación de $u_*$, de $[x]$ y de $\C$}
+
+Si $B\,t\,A$, todo lo que está debajo de $A$ se reparte en dos grupos: lo que ya estaba debajo de
+$B$, y lo que completa a $B$ hasta $A$. En $\R^3$: si $B$ es una recta de un plano $A$, toda recta
+de $A$ o es $B$ o, junto con $B$, genera $A$.
+
+\begin{prop}[Separación]\label{cl:sep}
+Sean $A,B\in\C$ con $B\,t\,A$ y sea $x\in\Z$. Con uniones disjuntas ($\sqcup$):
+\begin{itemize}
+\item[a)] $u_*(A)_x=u_*(B)_x\sqcup w_*(A,B)_x$;
+\item[b)] $u_*(A)=u_*(B)\sqcup w_*(A,B)$;
+\item[c)] $[x]=u_*(B)_x\sqcup w_*(A,B)_x\sqcup([x]-u_*(A)_x)$, y
+$\C=u_*(B)\sqcup w_*(A,B)\sqcup(\C-u_*(A))$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+Todo se reduce a la afirmación siguiente: para todo $C$, $C\,u\,A$ si y solo si vale exactamente
+una de las dos condiciones $C\,u\,B$, $A\cong B\Up C$.
+
+\emph{Si vale alguna, $C\,u\,A$.} Si $C\,u\,B$, por transitividad $C\,u\,A$ (pues $B\,u\,A$). Si
+$A\cong B\Up C$, entonces $C\,u\,B\Up C\cong A$.
+
+\emph{Si $C\,u\,A$, vale alguna.} Como $B\,u\,A$ y $C\,u\,A$, también $B\Up C\,u\,A$, y
+$\delta B\le\delta(B\Up C)\le\delta A=\delta B+1$ (D0). Si $\delta(B\Up C)=\delta B$, entonces
+$B\,u\,B\Up C$ en el mismo nivel, así que $B\Up C\cong B$ y $C\,u\,B$. Si
+$\delta(B\Up C)=\delta A$, entonces $B\Up C\,u\,A$ en el mismo nivel, y $B\Up C\cong A$.
+
+\emph{No valen las dos.} Si $C\,u\,B$, entonces $B\Up C\cong B$; si además $A\cong B\Up C$,
+sería $A\cong B$, con niveles distintos.
+
+Con esto, a) es la afirmación en el nivel $x$, b) es a) unida sobre los niveles, y c) agrega el
+complemento de $u_*(A)$.
+\end{proof}
+\Lean{sep\_nucleo, prop76, prop84, prop80}
+
+\noindent En particular, con Ax1 (que identifica $u$ con $t$ entre niveles consecutivos),
+\[
+t_*(A)=u_*(A)_{\delta B}=\{X:X\cong B\}\sqcup w_*(A,B)_{\delta B}.
+\]
+Los predecesores inmediatos de $A$ son los congruentes con $B$ y los que completan a $B$ hasta $A$.
+
+\begin{negativos}
+En $\Q_+$, $B=1/30\;t\;A=1/6$ (se multiplica por el primo $5$). En el nivel $-3$:
+$u_*(1/6)_{-3}$ son los $1/(6p)$; $u_*(1/30)_{-3}=\{1/30\}$; y $w_*(1/6,1/30)_{-3}$ son los
+$1/(6p)$ con $p\ne5$. La partición de la parte a) es $\{1/30\}\sqcup\{1/12,1/18,1/42,\dots\}$.
+En el nivel $-4$: $u_*(1/6)_{-4}$ son los $1/(6pq)$; los que tienen $5\in\{p,q\}$ son
+$u_*(1/30)_{-4}$, y los demás forman $w_*(1/6,1/30)_{-4}$.
+\end{negativos}
+
+\section{Refinamiento por el operador $p$}
+
+El operador $p$ (Definición~\ref{def:p}) recoge los objetos que no tienen cota inferior común con
+uno dado: $p(B)_x=\{C\in[x]:\nexists\,m(B,C)\}$. Cada pieza de la separación anterior se divide
+según si sus objetos están o no en $p(B)$.
+
+\begin{defi}[Piezas finas]\label{cl:refin}
+Para $A,B\in\C$ y $x\in\Z$:
+\[
+\begin{aligned}
+up_*(A,B)_x&=u_*(A)_x\cap p(B)_x, & un_*(A,B)_x&=u_*(A)_x-p(B)_x,\\
+wp_*(A,B)_x&=w_*(A,B)_x\cap p(B)_x, & wn_*(A,B)_x&=w_*(A,B)_x-p(B)_x,\\
+cp_*(A,B)_x&=([x]-u_*(A)_x)\cap p(B)_x, & cn_*(A,B)_x&=([x]-u_*(A)_x)-p(B)_x,
+\end{aligned}
+\]
+y $cp^*(A,B)_x$, $cn^*(A,B)_x$ igual que $cp_*$ y $cn_*$, con $u^*(A)_x$ en lugar de $u_*(A)_x$.
+Uniendo sobre $x$ se obtienen las versiones globales $up$, $un$, $wp$, $wn$, $cp_*$, $cn_*$. La
+letra $p$ indica ``dentro de $p(B)$'' y la letra $n$ ``fuera de $p(B)$''.
+\end{defi}
+
+\noindent Cada par $(\,\cdot p,\ \cdot n\,)$ es una partición disjunta del conjunto
+correspondiente, porque todo objeto está o no está en $p(B)_x$. Además
+$w^*(A,B)_x\cap p(B)_x=\emptyset$, porque $w^*$ ya exige que exista $m(B,\cdot)$. Si $B\,t\,A$,
+juntando con la Proposición~\ref{cl:sep}.c y usando que $u_*(B)_x\cap p(B)_x=\emptyset$ (un
+objeto debajo de $B$ tiene a sí mismo como cota inferior común con $B$):
+\[
+[x]=u_*(B)_x\sqcup wp_*(A,B)_x\sqcup wn_*(A,B)_x\sqcup cp_*(A,B)_x\sqcup cn_*(A,B)_x .
+\]
+En los modelos donde todo par tiene $m$ ($\Q_+$, $\Lin\K$, la familia de ortantes) el operador
+$p$ es vacío y las piezas ``$p$'' desaparecen; el refinamiento solo dice algo en modelos como
+$\Af\K$, $\Dos\,\K$ y LibreP.
+
+\begin{prop}[El nivel de $A$]\label{cl:nivelA}
+Sean $A,B\in\C$ con $B\,u\,A$, y sea $\bar A=\{X:X\cong A\}$. En el nivel $\delta A$:
+\begin{itemize}
+\item[a)] $up_*(A,B)_{\delta A}=\emptyset$ y $un_*(A,B)_{\delta A}=\bar A$;
+\item[b)] $wp_*(A,B)_{\delta A}=\emptyset$ y $wn_*(A,B)_{\delta A}=w_*(A,B)_{\delta A}=\bar A$;
+\item[c)] $cp_*(A,B)_{\delta A}=cp^*(A,B)_{\delta A}=p(B)_{\delta A}$ y
+$cn_*(A,B)_{\delta A}=cn^*(A,B)_{\delta A}=[\delta A]-(\bar A\cup p(B)_{\delta A})$.
+\end{itemize}
+Si $B$ no está debajo de $A$, entonces $w_*(A,B)_{\delta A}=\emptyset$.
+\end{prop}
+
+\begin{proof}
+Hay dos hechos básicos. Primero, en el nivel $\delta A$ se tiene
+$u_*(A)_{\delta A}=u^*(A)_{\delta A}=\bar A$. Segundo, todo $X\cong A$ tiene a $B$ debajo, así que
+$B$ es cota inferior común de $B$ y $X$, existe $m(B,X)$, y $X\notin p(B)$; es decir,
+$\bar A\cap p(B)_{\delta A}=\emptyset$.
+
+a) $up_*=\bar A\cap p(B)_{\delta A}=\emptyset$ y $un_*=\bar A-p(B)_{\delta A}=\bar A$.
+
+b) Veamos $w_*(A,B)_{\delta A}=\bar A$. Si $X\in w_*(A,B)_{\delta A}$, entonces
+$X\,u\,B\Up X\cong A$ con el mismo nivel, y $X\cong A$. Si $X\cong A$, como $B\,u\,A$, se tiene
+$B\Up X\cong B\Up A\cong A$. Lo demás es como en a).
+
+c) $[\delta A]-u_*(A)_{\delta A}=[\delta A]-\bar A$, y lo mismo con $u^*$. Al cortar con
+$p(B)_{\delta A}$, que es disjunto de $\bar A$, queda $p(B)_{\delta A}$; al quitar $p(B)$ queda
+$[\delta A]-(\bar A\cup p(B)_{\delta A})$.
+
+Por último, si $w_*(A,B)_{\delta A}\ne\emptyset$, la Observación~\ref{cj:obsw} da $B\,u\,A$.
+\end{proof}
+\Lean{prop77d, prop79d, prop78c, prop78f}
+
+\begin{negativos}
+En LibreP (Modelo~\ref{mod:LibreP}), para $k\in\N$ tome $A=2/7^k$ (nivel $1-k$),
+$B=2/(5\cdot7^k)$ (nivel $-k$, y $B\,t\,A$) y $C=3/7^k$ (nivel $1-k$). Con $k=3$ los niveles son
+$-2$, $-3$ y $-2$. No existe $m(B,C)$: una cota inferior común tendría exponente $\le0$ en $2$ (por
+$C$) y $\le0$ en $3$ (por $B$), y en LibreP esos dos exponentes no pueden ser $0$ a la vez. Así
+$C\in cp_*(A,B)_{1-k}=p(B)_{1-k}$, y este conjunto no es vacío.
+
+La hipótesis $B\,u\,A$ de la parte a) es necesaria: con $A=2/7^k$ y $B=3/7^k$, que no tienen $m$,
+se tiene $A\in u_*(A)_{1-k}\cap p(B)_{1-k}=up_*(A,B)_{1-k}$. (En Lean se verifica el caso $k=0$;
+el caso general es la traslación de nivel, multiplicando por $7^{-k}$, que es un automorfismo de
+LibreP.)
+\end{negativos}
+\Lean{prop78c\_texto\_falla, prop78f\_texto\_falla, prop77d\_texto\_falla}
+
+\section{Subestructuras}
+
+Un subconjunto de un conglomerado hereda el nivel y la relación $t$, pero no necesariamente los
+axiomas: al quitar objetos pueden desaparecer las cadenas que daban $u$, y con ellas los supremos y
+las construcciones de Ax3.
+
+\begin{defi}[Subconglomerado y subestructura]\label{cl:sub}
+Sea $\mathcal U\subseteq\C$ no vacío, con $\delta_{\mathcal U}=\delta|_{\mathcal U}$ y
+$t_{\mathcal U}=t\cap(\mathcal U\times\mathcal U)$.
+\begin{itemize}
+\item[a)] $(\mathcal U,\delta_{\mathcal U})$ es un \defin{subconglomerado}.
+\item[b)] $(\mathcal U,\delta_{\mathcal U},t_{\mathcal U})$ es una \defin{subestructura} si cumple
+D0, D1 y D2.
+\item[c)] Una subestructura es un \defin{subconglomerado de incidencia} si es modelo del sistema
+mínimo con las nociones calculadas \emph{dentro} de $\mathcal U$: $\cong_{\mathcal U}$,
+$u_{\mathcal U}$ (cadenas de $t_{\mathcal U}$ dentro de $\mathcal U$), $M_{\mathcal U}$,
+$m_{\mathcal U}$, $\Up_{\mathcal U}$, $\Dn_{\mathcal U}$ y $d_{\mathcal U}$.
+\end{itemize}
+\end{defi}
+
+\begin{obs}\label{cl:obssub}
+$u_{\mathcal U}\subseteq u\cap(\mathcal U\times\mathcal U)$: una cadena dentro de $\mathcal U$ es
+una cadena en $\C$. La inclusión puede ser estricta, porque la cadena de $\C$ que une dos objetos
+de $\mathcal U$ puede pasar por objetos que no están en $\mathcal U$. Por eso $M_{\mathcal U}$ y
+$m_{\mathcal U}$ no tienen por qué coincidir con $M$ y $m$.
+\end{obs}
+
+\begin{negativos}
+En $\Q_+$, los números $2^a3^b$ ($a,b\in\Z$) forman una subestructura: es $\Z^2$ con
+$t$ = sumar $1$ a una coordenada (Modelo~\ref{mod:ZZ}). Cumple Ax1, Ax2, Ax4 y Ax5, pero no Ax3.
+Por ejemplo, $A=1/12=2^{-2}3^{-1}$ (nivel $-3$) está debajo de $B=1/2$ (nivel $-1$). En $\Q_+$
+hay objetos $C$ de nivel $-3$ con $\mathrm{mcm}(1/12,C)=1/2$, por ejemplo $C=1/70$. Dentro de la
+subestructura no hay ninguno: si $C=2^a3^b$ cumple $\max(-2,a)=-1$ y $\max(-1,b)=0$, entonces $a=-1$
+y $b=0$, y el nivel de $C$ es $-1$, no $-3$. Así falla Ax3.a, y la subestructura no es un
+subconglomerado de incidencia. Con dos direcciones no se puede bajar dos niveles por caminos
+distintos.
+\end{negativos}
+\Lean{ZZ\_opcion1, ZZ\_no\_ax3}
+
+\section{Relaciones que preservan o transforman la dimensión}
+
+Sean $(\C,\delta,t)$, $(\mathcal A,\gamma,t')$ y $(\mathcal B,\epsilon,t'')$ estructuras de
+conglomerado. Una relación $\varphi\subseteq\C\times\mathcal A$ es \defin{p-dim} (preserva la
+dimensión) si
+\[
+(A,X)\in\varphi\ \Longrightarrow\ \delta A=\gamma X ;
+\]
+el par $(\varphi,f)$, con $f:\Z\to\Z$, es \defin{t-dim} (transforma la dimensión) si
+$(A,X)\in\varphi\Rightarrow\gamma X=f(\delta A)$. La identidad es p-dim; la relación inversa de una
+p-dim es p-dim; la composición de dos relaciones p-dim es p-dim; y toda relación p-dim es t-dim
+con $f=\mathrm{id}$. Ninguna de estas afirmaciones usa axiomas: son cuentas con igualdades de
+niveles.
+
+\begin{defi}[Relación-T]\label{cl:relT}
+Una relación $\varphi\subseteq\C\times\mathcal A$ es una \defin{relación-T} si
+$A\,t\,B$, $(A,X)\in\varphi$ y $(B,Y)\in\varphi$ implican $X\,t'\,Y$.
+\end{defi}
+
+\begin{ejem}[Traslación de nivel]\label{cl:traslacion}
+En $\Q_+$, para un racional $s$ fijo, $\varphi(q)=s\,q$ es una función biyectiva y
+$q\,t\,q'\iff sq\,t\,sq'$ (multiplicar por un primo conmuta con multiplicar por $s$). Es t-dim
+con $f(x)=x+\delta(s)$. Con $s=1/30$ baja todos los niveles en $3$: lleva $1/6$ (nivel $-2$) a
+$1/180$ (nivel $-5$).
+\end{ejem}
+
+\begin{ejem}[El cociente de $\Q^\times$ sobre $\Q_+$]
+La función $\varphi:\Q^\times\to\Q_+$, $\varphi(q)=|q|$, va del Modelo~\ref{mod:DFU} (con $R=\Z$)
+al Modelo~\ref{mod:Q}. Es p-dim, sobreyectiva, y $q\,t\,q'\iff|q|\,t\,|q'|$, porque multiplicar por
+un irreducible $\pm p$ es, en valor absoluto, multiplicar por el primo $p$. Por la proposición
+siguiente, $\varphi$ refleja la congruencia: $q\cong q'$ si y solo si $|q|=|q'|$. Por ejemplo
+$-1/30\cong1/30$, ambos de nivel $-3$.
+\end{ejem}
+
+\begin{prop}\label{cl:iso}
+Sea $\varphi:\C\to\mathcal A$ una función que es relación-T.
+\begin{itemize}
+\item[a)] Si $A\,t\,B$, entonces $\gamma(\varphi B)=\gamma(\varphi A)+1$; toda cadena de $t$ en
+$\C$ se lleva en una cadena de $t'$ en $\mathcal A$ que sube un nivel en cada paso.
+\end{itemize}
+Si además $\varphi$ es sobreyectiva y $A\,t\,B\Leftrightarrow\varphi(A)\,t'\,\varphi(B)$:
+\begin{itemize}
+\item[b)] $A\cong B\Leftrightarrow\varphi A\cong\varphi B$, y $A\,u\,B\Leftrightarrow\varphi A\,u'\,
+\varphi B$.
+\item[c)] Si $\C$ y $\mathcal A$ cumplen Ax2, $\varphi(A\Up B)\cong\varphi A\Up\varphi B$.
+\item[d)] En las condiciones de c), si existe $m(A,B)$, existe $m(\varphi A,\varphi B)$ y
+$\varphi(A\Dn B)\cong\varphi A\Dn\varphi B$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Si $A\,t\,B$, entonces $\varphi A\,t'\,\varphi B$, y D0 en $\mathcal A$ da
+$\gamma(\varphi B)=\gamma(\varphi A)+1$. Una cadena se lleva paso a paso.
+
+b) Se prueba con detalle en la Proposición~\ref{card:iso} del capítulo siguiente: por la
+sobreyectividad, los predecesores de $\varphi A$ son las imágenes de los predecesores de $A$, y
+las cadenas se transportan en los dos sentidos por a).
+
+c) Por b), $\varphi$ induce un isomorfismo de orden entre los cocientes $\C/\!\cong$ y
+$\mathcal A/\!\cong$, y $\Up$ es el supremo; los isomorfismos de orden respetan supremos. En
+detalle: $\varphi A$ y $\varphi B$ están debajo de $\varphi(A\Up B)$, así que
+$\varphi A\Up\varphi B\,u'\,\varphi(A\Up B)$. Por la sobreyectividad,
+$\varphi A\Up\varphi B=\varphi X$ para algún $X$; por b), $A\,u\,X$ y $B\,u\,X$, luego
+$A\Up B\,u\,X$ y $\varphi(A\Up B)\,u'\,\varphi X$. Los dos objetos están uno debajo del otro, y
+son congruentes.
+
+d) Es el dual. $\varphi(A\Dn B)$ es cota inferior común de $\varphi A$ y $\varphi B$, así que existe
+$m(\varphi A,\varphi B)$ (Proposición~\ref{prop:basicas}.b). Si $\varphi X$ es una cota inferior
+común, por b) $X$ lo es de $A$ y $B$, y $X\,u\,A\Dn B$; luego
+$\varphi X\,u'\,\varphi(A\Dn B)$. Así $\varphi(A\Dn B)$ es la mayor cota inferior común.
+\end{proof}
+\Lean{prop91b\_cong, prop91b\_u, prop91c, prop91d}
+
+\section{Funciones de conglomerado}
+
+En un conglomerado los objetos congruentes son indistinguibles para todas las nociones de la
+teoría. Por eso las funciones naturales entre conglomerados no están definidas objeto por objeto,
+sino salvo congruencia.
+
+\begin{defi}[c-función]\label{cl:cfun}
+Una \defin{c-función} $f:\C\to\mathcal A$ es una relación $f\subseteq\C\times\mathcal A$ tal que
+todo $A$ tiene alguna imagen, y si $A\cong B$, $(A,X)\in f$ y $(B,Y)\in f$, entonces $X\cong Y$.
+Es \emph{inyectiva} si $f(A)\cong f(B)\Rightarrow A\cong B$; \emph{sobreyectiva} si todo
+$X\in\mathcal A$ es imagen de algún objeto; \emph{biyectiva} si es ambas cosas; e
+\emph{invertible} si la relación inversa $h$ es una c-función con $h(X)\cong A\Leftrightarrow
+f(A)\cong X$.
+\end{defi}
+
+\noindent Una c-función es biyectiva si y solo si es invertible. La congruencia componente a
+componente entre relaciones $r,s\subseteq\C_1\times\dots\times\C_n$ es una relación de
+equivalencia. Todo esto es teoría de conjuntos sobre el cociente por $\cong$ (una c-función es,
+en el fondo, una función entre los cocientes) y no usa los axiomas.
+
+\begin{ejem}
+La relación $f=\{(q,X):X\in\Q^\times,\ |X|=|q|\}$ de $\Q^\times$ en sí mismo asigna a cada $q$
+los dos objetos $\pm q$. No es una función, pero es una c-función: $q$ y $-q$ son congruentes. Es
+biyectiva y su inversa es ella misma.
+\end{ejem}
+
+\begin{resumen}
+\begin{itemize}
+\item $e_C$ agrupa los objetos de un nivel que tienen el mismo supremo con $C$; su clase $(A)_C$
+es la clase de congruencia de $A$ si $C\,u\,A$, y es más grande si $C$ no está debajo de $A$ y
+existe $m(A,C)$.
+\item Si $B\,t\,A$, cada nivel se separa en tres piezas disjuntas: lo que está debajo de $B$, lo que
+completa a $B$ hasta $A$, y lo que no está debajo de $A$.
+\item El operador $p$ refina esa separación; solo dice algo en modelos con pares sin $m$, como
+LibreP, también en niveles negativos.
+\item Una subestructura puede perder Ax3: en $\Z^2\subset\Q_+$ no se baja de $1/2$ a $1/12$ por
+un camino distinto.
+\item Una función sobreyectiva que preserva y refleja $t$ preserva y refleja $\cong$, $u$, $\Up$ y
+$\Dn$; las c-funciones son funciones entre cocientes.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+En $\Q_+$, calcule $(1/6)_{1/10}$ completo, como en el ejemplo del texto, y luego
+$(1/6)_{1/15}$. ¿Cuál de los dos contiene a $1/9$?
+\end{ejer}
+
+\begin{ejer}
+En $\Lin\K$ (Modelo~\ref{mod:Lin}), sean $A=S_{-3}$ y $C=S_{-2}$. Describa $(A)_C$. ¿Y
+$(C)_A$?
+\end{ejer}
+
+\begin{ejer}
+En LibreP, sea $B=2/(5\cdot7^k)$ con $k\in\N$. Pruebe que $p(B)_{1-k}$ es el conjunto de los
+$3s$ con $s$ sin factores $2$ ni $3$ y $\delta s=-k$.
+\end{ejer}
+
+\begin{ejer}
+Use la traslación del Ejemplo~\ref{cl:traslacion} con $s=1/30$ y la Proposición~\ref{cl:iso}
+para probar que $M(A/30,B/30)=M(A,B)-3$ para todos $A,B\in\Q_+$. (Note que la traslación es
+t-dim, no p-dim; adapte el enunciado.)
+\end{ejer}
+
+\begin{ejer}
+Pruebe la parte b) de la Proposición~\ref{cl:sep} a partir de la parte a), y deduzca que, si
+$B\,t\,A$, todo predecesor inmediato $X$ de $A$ cumple $X\cong B$ o $A\cong B\Up X$, y no ambas.
+\end{ejer}
+
+% =====================================================================
+\chapter{Cardinalidad, el lema de corte y conjuntos linealizables}\label{cap:cardinal}
+% =====================================================================
+
+Este capítulo responde preguntas de tamaño. ¿Cuántos objetos no congruentes hay en un nivel?
+¿Cuántos predecesores inmediatos tiene un objeto? ¿Qué valores puede tomar $M(A,B)$ cuando $B$
+recorre el nivel de $A$? La herramienta central es el \emph{lema de corte}: debajo de todo objeto
+$A$, y para todo $L$ por debajo de él, hay un predecesor inmediato de $A$ que ``corta'' a $L$ sin
+contenerlo. Con él se completan dos resultados que antes necesitaban que todo par tuviera $m$. Al
+final se estudian los conjuntos linealizables, una noción de orden que no usa los axiomas.
+
+Los cardinales se usan en el sentido del Capítulo~\ref{cap:prelim}: $|X|\le|Y|$ si hay una función
+inyectiva de $X$ en $Y$, y $\aleph_0=|\N|$.
+
+\section{Cardinalidad módulo congruencia}
+
+Como los objetos congruentes son indistinguibles, conviene contarlos una sola vez.
+
+\begin{defi}[c-cardinalidad]\label{card:ccard}
+Para $\mathcal U\subseteq\C$, la \defin{c-cardinalidad} de $\mathcal U$ es
+\[
+|\mathcal U|_c=|\{\bar A:A\in\mathcal U\}|,
+\]
+el cardinal de la imagen de $\mathcal U$ en el cociente $\C/\!\cong$.
+\end{defi}
+
+\begin{prop}\label{card:propccard}
+Sean $\mathcal U,\mathcal V\subseteq\C$.
+\begin{itemize}
+\item[a)] Si $\mathcal U\subseteq\mathcal V$, entonces $|\mathcal U|_c\le|\mathcal V|_c$.
+\item[b)] $|\mathcal U|_c\le|\mathcal U|$.
+\item[c)] Una c-función biyectiva de $\mathcal U$ en $\mathcal V$ da $|\mathcal U|_c=|\mathcal V|_c$.
+\end{itemize}
+En DFU (Modelo~\ref{mod:DFU}) la desigualdad de b) puede ser estricta, porque hay objetos
+congruentes y distintos.
+\end{prop}
+
+\begin{proof}
+a) La imagen de $\mathcal U$ en el cociente está contenida en la de $\mathcal V$. b) La proyección
+$A\mapsto\bar A$ de $\mathcal U$ sobre su imagen es sobreyectiva, y una sobreyección no aumenta
+el cardinal. c) Una c-función biyectiva induce una biyección entre las imágenes en los cocientes.
+\end{proof}
+\Lean{prop109, prop110, minimo\_dfu}
+
+\begin{negativos}
+En $\Q^\times$, $\mathcal U=\{1/30,-1/30\}$ tiene $|\mathcal U|=2$ y $|\mathcal U|_c=1$: los dos
+objetos son de nivel $-3$ y congruentes.
+\end{negativos}
+
+\begin{teo}[Cada nivel es infinito]\label{card:xinf}
+Para todo $x\in\Z$, $|[x]|_c\ge\aleph_0$.
+\end{teo}
+
+\begin{proof}
+Sea $A\in[x]$ (el nivel no es vacío, Capítulo~\ref{cap:preestructura}). Para cada $n\in\N$ tome
+$B_n$ con $A\,u\,B_n$ y $\delta B_n=x+n+1$ (existe por las propiedades de $u$,
+Capítulo~\ref{cap:u}). Como $x<\delta B_n$, Ax3.a aplicado a $A\,u\,B_n$ con el nivel $z=x$ da
+$A_n\in[x]$ con $B_n\cong A\Up A_n$. Si $A_i\cong A_j$, entonces
+$B_i\cong A\Up A_i\cong A\Up A_j\cong B_j$, y comparando niveles $x+i+1=x+j+1$, es decir $i=j$.
+Así $n\mapsto\bar A_n$ es una función inyectiva de $\N$ en el cociente de $[x]$.
+\end{proof}
+\Lean{prop112, prop112\_infinito}
+
+\begin{eleccion}
+La prueba elige, para cada $n$, un $B_n$ y un $A_n$. Elegir un objeto en cada uno de una
+sucesión de conjuntos no vacíos es una aplicación del axioma de elección (basta su forma
+numerable). En Lean esto queda registrado en el uso del axioma estándar \lean{Classical.choice}
+(Apéndice~\ref{ap:lean}).
+\end{eleccion}
+
+\begin{negativos}
+En $\Q_+$, el nivel $-3$ contiene los $1/(pqr)$ con $p,q,r$ primos, que son infinitos y dos a dos
+distintos. En $\Lin\K$, el nivel $-3$ contiene $S_{-3}$ y los subespacios $S_{-4-j}+\gen{e_{-4},
+e_{-3-j}+e_{-4-j}}$, \dots; la prueba del teorema da una familia así en cualquier modelo, sin
+conocer su forma.
+\end{negativos}
+
+\begin{teo}[Predecesores inmediatos, con todo par con $m$]\label{card:tinfAx1}
+Sea $A\in\C$, con Ax1.
+\begin{itemize}
+\item[a)] Si todo par de objetos tiene $m$, entonces $|t_*(A)|_c\ge\aleph_0$.
+\item[b)] En LibreP, $|t_*(A)|_c\ge\aleph_0$ para todo $A$.
+\end{itemize}
+\end{teo}
+
+\begin{proof}
+a) Se construyen dos sucesiones, $(L_n)$ debajo de $A$ y $(B_n)$ en $t_*(A)$.
+
+\emph{Inicio.} Sea $L_0$ con $L_0\,t\,A$ (D1).
+
+\emph{Paso.} Dado $L_n$ con $L_n\,u\,A$ y $\delta L_n<\delta A$, Ax3.a aplicado a $L_n\,u\,A$
+con $z=\delta A-1$ da $B_n\in[\delta A-1]$ con $A\cong L_n\Up B_n$. Entonces $B_n\,u\,A$ y, con
+Ax1, $B_n\in t_*(A)$. Como todo par tiene $m$, existe $L_{n+1}=L_n\Dn B_n$, que está debajo de
+$L_n$ y de $B_n$.
+
+\emph{Propiedad clave.} Para $k<m$, $L_m\,u\,L_{k+1}\,u\,B_k$.
+
+\emph{Inyectividad.} Si $B_k\cong B_m$ con $k<m$, entonces $L_m\,u\,B_m$, y
+$A\cong L_m\Up B_m\cong B_m$, imposible porque $\delta B_m=\delta A-1$. Así $n\mapsto\bar B_n$ es
+inyectiva.
+
+b) Si $A$ está en LibreP y $p\ge5$ es primo, $A/p$ sigue en LibreP (no cambian los exponentes de
+$2$ y $3$), tiene un nivel menos y $A/p\,t\,A$. Los $A/p$ son dos a dos distintos, y en LibreP la
+congruencia es la igualdad.
+\end{proof}
+\Lean{prop113\_sin\_paralelas, prop113\_libreP}
+
+\noindent La parte a) cubre $\Q_+$, DFU y $\Lin\K$ (Modelos~\ref{mod:Q}, \ref{mod:DFU},
+\ref{mod:Lin}). La cota vale en todo modelo del sistema mínimo, con o sin pares sin $m$
+(Teorema~\ref{card:tinf}), y para probarlo hace falta el lema de corte.
+
+\begin{negativos}
+En $\Lin\K$, sea $A=S_{-3}$. Para $j\ge1$, sea $W_j=\{f\in S_{-3}:f(-4)=f(-4-j)\}$. Cada $W_j$
+contiene a $S_{-4-j}$ (sus vectores tienen las dos coordenadas nulas), es un hiperplano de
+$S_{-3}$, y por lo tanto tiene nivel $-4$ y $W_j\,t\,S_{-3}$. Son distintos: el vector
+$e_{-4}+e_{-4-j}$ está en $W_j$ y no en $W_{j'}$ si $j'\ne j$. Junto con $S_{-4}$ dan infinitos
+predecesores inmediatos de $S_{-3}$, para cualquier cuerpo $\K$, también finito.
+\end{negativos}
+
+\section{El lema de corte}\label{card:seccorte}
+
+En esta sección $\C$ es un modelo del sistema mínimo y los niveles recorren todo $\Z$. Se usan
+Ax2, Ax3.a, Ax4 y Ax5; Ax4 solo a través del Teorema~\ref{thm:valordir} (valor de la dirección
+común). Recuerde que $t_*(A)=\{B:\delta B=\delta A-1,\ B\,t\,A\}$ es el conjunto de
+\defin{predecesores inmediatos} de $A$.
+
+\begin{intuicion}
+En $\R^3$, sea $A$ el espacio entero y $L$ una recta. Entre los planos (predecesores inmediatos
+de $A$) hay muchos que contienen a $L$, pero también hay planos que no la contienen y la cortan en
+un punto. El lema de corte dice que esto último ocurre siempre: hay un predecesor inmediato de $A$
+que no contiene a $L$ pero tiene algo en común con $L$. Cuando hay pares sin $m$, como en una
+geometría afín, no basta con tomar cualquier predecesor que no contenga a $L$: podría ser paralelo
+a $L$ y no cortarla.
+\end{intuicion}
+
+\begin{lema}[Predecesor inmediato por encima]\label{card:coatomo}
+Si $X\,u\,A$ y $\delta X<\delta A$, existe $Y\in t_*(A)$ con $X\,u\,Y$. No usa axiomas.
+\end{lema}
+
+\begin{proof}
+Por la definición de $u$ (Definición~\ref{def:u}) hay una sucesión
+$D_{\delta X}\,t\,D_{\delta X+1}\,t\cdots t\,D_{\delta A}$ con $D_{\delta X}\cong X$ y
+$D_{\delta A}\cong A$. Tome $Y=D_{\delta A-1}$. El tramo inicial de la sucesión prueba $X\,u\,Y$.
+Además $Y\,t\,D_{\delta A}$, es decir $Y\in t_*(D_{\delta A})$; como $D_{\delta A}\cong A$,
+$t_*(D_{\delta A})=t_*(A)$, y $Y\in t_*(A)$.
+\end{proof}
+\Lean{coatomo\_sobre}
+
+\begin{lema}[Supremo con un cubrimiento]\label{card:cubre}
+Si $X\,u\,E$, $\delta E=\delta X+1$, $C\,u\,E$ y $C$ no está debajo de $X$, entonces
+$X\Up C\cong E$.
+\end{lema}
+
+\begin{proof}
+Se tiene $X\,u\,X\Up C\,u\,E$, así que $\delta(X\Up C)$ es $\delta X$ o $\delta E$. Si fuera
+$\delta X$, entonces $X\Up C\cong X$ y $C\,u\,X$, contra la hipótesis. Luego
+$\delta(X\Up C)=\delta E$, y como $X\Up C\,u\,E$ con el mismo nivel, $X\Up C\cong E$.
+\end{proof}
+\Lean{arriba\_cubre}
+
+\begin{teo}[Lema de corte]\label{card:corte}
+Si $L\,u\,A$ y $\delta L<\delta A$, existe $B\in t_*(A)$ tal que $L$ no está debajo de $B$ y
+existe $m(L,B)$.
+\end{teo}
+
+\begin{proof}
+Sea $x=\delta A$.
+
+\emph{Paso 1: un primer candidato.} Como $x-2<x$, Ax3.a aplicado a $L\,u\,A$ da $F\in[x-2]$ con
+$A\cong L\Up F$. En particular $F\,u\,A$.
+
+\emph{Paso 2: un candidato con $m$.} Buscamos un objeto $F_2$ con
+\[
+F_2\,u\,A,\qquad \delta F_2<x,\qquad A\,u\,L\Up F_2,\qquad \text{existe } m(L,F_2).
+\]
+Si existe $m(L,F)$, sirve $F_2=F$. Si no existe, usamos Ax5 y el Teorema~\ref{thm:valordir}:
+\[
+x=\delta(L\Up F)=\delta L+\delta F-d(L,F)+1,
+\]
+y hay $X\,u\,L$ e $Y\,u\,F$ con $X\ns Y$ y $\delta X=\delta Y=d(L,F)$. Tomamos $F_2=F\Up X$.
+Calculemos su nivel. El par $F,X$ no tiene $m$: una cota inferior común de $F$ y $X$ estaría
+debajo de $L$ y de $F$. El par \nsnombre\ $Y\ns X$ está debajo de $F$ y de $X$, así que
+$d(F,X)\ge\delta X$; y $d(F,X)\le\min\{\delta F,\delta X\}\le\delta X$. Luego $d(F,X)=\delta X$, y
+\[
+\delta F_2=\delta F+\delta X-d(F,X)+1=\delta F+1=x-1 .
+\]
+Además $F_2\,u\,A$ (porque $F\,u\,A$ y $X\,u\,L\,u\,A$); $L\Up F\,u\,L\Up F_2$ (porque $F\,u\,F_2$),
+así que $A\cong L\Up F\,u\,L\Up F_2$; y $X$ es una cota inferior común de $L$ y de $F_2$, así que
+existe $m(L,F_2)$.
+
+\emph{Paso 3: subir a un predecesor inmediato.} Por el Lema~\ref{card:coatomo}, como
+$F_2\,u\,A$ y $\delta F_2<x$, hay $B\in t_*(A)$ con $F_2\,u\,B$.
+
+\emph{Paso 4: verificación.} Si $L$ estuviera debajo de $B$, también lo estaría $L\Up F_2$, y con
+ella $A$ (porque $A\,u\,L\Up F_2$); pero $A$ tiene un nivel más que $B$. Y una cota inferior común
+de $L$ y $F_2$ es cota inferior común de $L$ y $B$, así que existe $m(L,B)$.
+\end{proof}
+\Lean{lema\_corte}
+
+\begin{negativos}
+El paso 2 hace falta. En LibreP, fije $k\in\N$ y tome $A=6/7^k$ (nivel $2-k$) y $L=2/7^k$ (nivel
+$1-k$); con $k=4$ los niveles son $-2$ y $-3$. Ax3.a puede dar $F=3/(5\cdot7^k)$ (nivel $-k$, es
+decir $x-2$), porque $\mathrm{mcm}(2/7^k,\,3/(5\cdot7^k))=6/7^k$; y no existe $m(L,F)$ (uno tiene
+el factor $2$ y el otro el $3$). Del mismo modo, el predecesor $3/7^k\in t_*(A)$ no contiene a $L$,
+pero tampoco tiene $m$ con él.
+
+Sigamos la prueba. La fórmula da $2-k=(1-k)+(-k)-d+1$, es decir $d(L,F)=-k$. Un par
+\nsnombre\ en ese nivel es $X=2/(5\cdot7^k)$ debajo de $L$ e $Y=3/(5\cdot7^k)=F$. Entonces
+$F_2=F\Up X=6/(5\cdot7^k)$, de nivel $1-k=x-1$, y $B=F_2$ ya está en $t_*(A)$. En efecto, $L$ no
+divide a $B$ en el sentido del orden ($B/L=3/5$ no es entero) y
+$L\Dn B=\mathrm{mcd}(2/7^k,\,6/(5\cdot7^k))=2/(5\cdot7^k)$ existe. Con $k=4$:
+$A=6/2401$, $L=2/2401$, $B=6/12005$ y $L\Dn B=2/12005$, de niveles $-2$, $-3$, $-3$ y $-4$.
+\end{negativos}
+
+\subsection{Las clases $(A)_C$ en todo modelo}
+
+El lema de corte permite completar el Teorema~\ref{cl:riqueza} cuando no existe $m(A,C)$.
+
+\begin{teo}[Tamaño de $(A)_C$]\label{card:clases}
+Para todos $A,C\in\C$, la clase $(A)_C$ (Definición~\ref{cl:eC}) contiene algún $B\not\cong A$ si y
+solo si $C$ no está debajo de $A$. Más precisamente:
+\begin{itemize}
+\item[a)] si $C\,u\,A$, la clase $(A)_C$ es la clase de congruencia de $A$;
+\item[b)] si existe $m(A,C)$ y $C$ no está debajo de $A$, hay $B\in(A)_C$ con $B\not\cong A$;
+\item[c)] si no existe $m(A,C)$, hay $B\in(A)_C$ con $B\not\cong A$.
+\end{itemize}
+\end{teo}
+
+\begin{proof}
+a) y b) son el Teorema~\ref{cl:riqueza}. Para c), sea $E=A\Up C$. Como no existe $m(A,C)$, $C$ no
+está debajo de $A$ ni $A$ debajo de $C$ (cualquiera de los dos sería cota inferior común); por lo
+tanto $\delta A<\delta E$ y $\delta C<\delta E$. Basta encontrar $B\in[\delta A]$, $B\not\cong A$,
+con $B\Up C\cong E$.
+
+\emph{Caso $\delta E=\delta A+1$.} El lema de corte aplicado a $C\,u\,E$ da $B\in t_*(E)$ tal que
+$C$ no está debajo de $B$ y existe $m(C,B)$. Entonces $\delta B=\delta E-1=\delta A$. Además
+$B\not\cong A$: si fuera $B\cong A$, existiría $m(C,A)$. Por el Lema~\ref{card:cubre} (con $X=B$),
+$B\Up C\cong E$.
+
+\emph{Caso $\delta E>\delta A+1$.} Sea $d=d(A,C)$ y sean $X\,u\,A$, $Q\,u\,C$ con $X\ns Q$ y
+$\delta X=\delta Q=d$ (Ax5 y Proposición~\ref{prop:cadenasgeneral}). El par $Q,A$ no tiene $m$
+(una cota inferior común estaría debajo de $C$ y de $A$), y el par $X\ns Q$ está debajo de $Q$ y de
+$A$; como en el lema de corte, $d(Q,A)=d$ y, por el Teorema~\ref{thm:valordir},
+\[
+\delta(Q\Up A)=\delta Q+\delta A-d+1=\delta A+1<\delta E .
+\]
+Ahora $Q\,u\,C\,u\,E$, y Ax3.a aplicado a $Q\,u\,E$ con el nivel $\delta A<\delta E$ da
+$B\in[\delta A]$ con $E\cong Q\Up B$. Si fuera $B\cong A$, tendríamos $E\cong Q\Up A$, de nivel
+$\delta A+1<\delta E$: imposible. Por último, $B\Up C\,u\,E$ (porque $B\,u\,E$ y $C\,u\,E$), y como
+$Q\,u\,C$, se tiene $E\cong Q\Up B\,u\,C\Up B$. Luego $B\Up C\cong E=A\Up C$.
+\end{proof}
+\Lean{clase\_completa, clase\_sin\_m, clase\_completa\_minimo}
+
+\noindent En particular, $e_C$ coincide con la congruencia en el nivel de $A$ exactamente cuando
+$C\,u\,A$. El resultado vale con o sin pares \nsnombre, y en todo nivel.
+
+\begin{negativos}
+Los dos casos de c) en LibreP.
+\begin{itemize}
+\item \emph{Primer caso.} $A=2/7^3$ y $C=3/7^3$ (nivel $-2$), sin $m$, con $E=6/7^3$ (nivel $-1$).
+El lema de corte da $B=6/(5\cdot7^3)$, de nivel $-2$: $\mathrm{mcm}(6/(5\cdot7^3),\,3/7^3)=6/7^3$,
+y $C\Dn B=3/(5\cdot7^3)$ existe. La clase completa es $(A)_C=\{2/7^3\}\cup\{6/(p\cdot7^3):p\ge5
+\text{ primo}\}$.
+\item \emph{Segundo caso.} Multiplicando por $1/13^2$ (una traslación de nivel de LibreP) el par
+$10/49$, $3/7$ de nivel $0$, se obtiene $A=10/(49\cdot169)$ y $C=3/(7\cdot169)$, ambos de nivel
+$-2$ y sin $m$. Su supremo es $E=30/(7\cdot169)$, de nivel $0=\delta A+2$, y $d(A,C)=-3$. En la
+prueba, $X=2/(49\cdot169)$ y $Q=3/(49\cdot169)$ (nivel $-3$), $Q\Up A=30/(49\cdot169)$ tiene nivel
+$-1$, y un $B$ adecuado es $B=10/(77\cdot169)$, de nivel $-2$: $\mathrm{mcm}(B,C)=30/(7\cdot169)=E$
+y $B\neq A$.
+\end{itemize}
+\end{negativos}
+
+\subsection{Relaciones que preservan $t$}
+
+Aquí se completa la prueba de la Proposición~\ref{cl:iso}.b. Note que no usa ningún axioma del
+sistema, solo D0 y D1.
+
+\begin{prop}\label{card:iso}
+Sea $\varphi:\C\to\mathcal A$ una función sobreyectiva entre estructuras de conglomerado con
+$A\,t\,B\Leftrightarrow\varphi(A)\,t'\,\varphi(B)$. Entonces, para todos $A,B\in\C$,
+\[
+A\cong B\iff\varphi A\cong\varphi B,\qquad A\,u\,B\iff\varphi A\,u'\,\varphi B .
+\]
+\end{prop}
+
+\begin{proof}
+\emph{Congruencia, ida.} Supongamos $A\cong B$. Sea $C\,t\,A$ (D1); entonces $C\,t\,B$, y por D0 en
+$\mathcal A$, $\varphi A$ y $\varphi B$ están los dos en el nivel de $\varphi C$ más uno. Todo
+predecesor de $\varphi A$ es de la forma $\varphi Z$ (sobreyectividad), y
+\[
+\varphi Z\,t'\,\varphi A\iff Z\,t\,A\iff Z\,t\,B\iff\varphi Z\,t'\,\varphi B .
+\]
+Luego $t_*(\varphi A)=t_*(\varphi B)$ y $\varphi A\cong\varphi B$.
+
+\emph{Congruencia, vuelta.} Si $\varphi A\cong\varphi B$, las mismas equivalencias leídas al revés
+dan $t_*(A)=t_*(B)$. Como $t_*(A)$ no es vacío (D1), D0 da $\delta A=\delta B$, y $A\cong B$.
+
+\emph{Relación $u$, ida.} Una sucesión $D_{\delta A}\,t\cdots t\,D_{\delta B}$ de $A$ a $B$ se lleva
+en $\varphi D_{\delta A}\,t'\cdots t'\,\varphi D_{\delta B}$, que sube un nivel por paso; sus
+extremos son congruentes a $\varphi A$ y $\varphi B$ por la parte anterior.
+
+\emph{Relación $u$, vuelta.} Una sucesión $E_j$ de $\varphi A$ a $\varphi B$ se levanta eligiendo
+$P_j$ con $\varphi P_j=E_j$ (una elección finita). Como $\varphi$ refleja $t$, $P_j\,t\,P_{j+1}$;
+como refleja $\cong$, la sucesión empieza en un objeto congruente a $A$ y termina en uno congruente
+a $B$.
+\end{proof}
+\Lean{prop91b\_cong, prop91b\_u}
+
+\subsection{Cardinalidad de $t_*(A)$ en todo modelo}
+
+\begin{teo}[Infinitos predecesores inmediatos]\label{card:tinf}
+Para todo $A\in\C$, $|t_*(A)|_c\ge\aleph_0$. Vale en todo modelo del sistema mínimo, tenga o no
+pares sin $m$, y no usa Ax1.
+\end{teo}
+
+\begin{proof}
+Es la prueba del Teorema~\ref{card:tinfAx1}.a con el lema de corte en lugar de Ax3.a.
+
+\emph{Inicio.} Sea $L_0$ con $L_0\,u\,A$ y $\delta L_0=\delta A-1$.
+
+\emph{Paso.} Dado $L_n$ con $L_n\,u\,A$ y $\delta L_n<\delta A$, el lema de corte da
+$B_n\in t_*(A)$ tal que $L_n$ no está debajo de $B_n$ y existe $m(L_n,B_n)$. Se pone
+$L_{n+1}=L_n\Dn B_n$. Así $L_{n+1}\,u\,L_n\,u\,A$, y por inducción $L_m\,u\,B_k$ para todo $k<m$
+(porque $L_m\,u\,L_{k+1}\,u\,B_k$).
+
+\emph{Inyectividad.} Si $B_k\cong B_m$ con $k<m$, entonces $L_m\,u\,B_k\cong B_m$, contra la
+elección de $B_m$. Luego $n\mapsto\bar B_n$ es inyectiva.
+\end{proof}
+\Lean{tInf\_infinito, tInf\_infinito\_cociente, tInf\_infinito\_minimo}
+
+\noindent Ax3.a da un predecesor que no contiene a $L_n$, pero en presencia de pares
+\nsnombre\ ese predecesor puede no tener $m$ con $L_n$, como el $3/7^k$ del ejemplo del lema de
+corte. El lema de corte resuelve exactamente ese problema.
+
+\section{Valores de $M$ y $m$ en un nivel}
+
+Fijado $A$, ¿qué valores toma $M(A,B)$ cuando $B$ recorre el nivel de $A$? En $\R^n$, dos
+subespacios de la misma dimensión $k$ generan un subespacio de dimensión entre $k$ y $2k$ (o $n$).
+En un conglomerado no hay techo: el valor puede ser cualquier entero $\ge\delta A$.
+
+\begin{teo}[Espectro de $M$]\label{card:espectro}
+Para todo $A\in\C$,
+\[
+\{M(A,B):\ B\in[\delta A]\}=\{y\in\Z:\ y\ge\delta A\},
+\]
+y para $y>\delta A$ se puede tomar $B\not\cong A$. Si además existe $m(A,B)$, por Ax4
+$m(A,B)=2\,\delta A-M(A,B)$.
+\end{teo}
+
+\begin{proof}
+Siempre $M(A,B)\ge\max\{\delta A,\delta B\}=\delta A$, y $M(A,A)=\delta A$. Sea $y>\delta A$ y sea
+$G$ con $A\,u\,G$ y $\delta G=y$ (Capítulo~\ref{cap:u}). Por las consecuencias de Ax3
+(Capítulo~\ref{cap:construccion}: si $A\,u\,G$ con $\delta A<\delta G$, hay $B\in[\delta A]$,
+$B\not\cong A$, con $G\cong A\Up B$), se tiene $M(A,B)=\delta(A\Up B)=\delta G=y$. La última
+afirmación es Ax4 con $\delta B=\delta A$: $M=\delta A+\delta A-m$.
+\end{proof}
+\Lean{espectroM, espectroM\_eq}
+
+\begin{negativos}
+En $\Q_+$, sea $A=1/30$ (nivel $-3$). Para $n\in\N$ tome $B_n=7^n/11^{n+3}$, de nivel
+$n-(n+3)=-3$. Entonces $\mathrm{mcm}(1/30,B_n)=7^n$, de nivel $n$, y
+$\mathrm{mcd}(1/30,B_n)=1/(30\cdot11^{n+3})$, de nivel $-6-n=2(-3)-n$. Para los valores $-2$ y
+$-1$ sirven $B=1/42$ (mcm $1/6$, mcd $1/210$) y $B=1/154$ (mcm $1/2$, mcd $1/2310$). Así $M(1/30,B)$
+toma todos los valores $\ge-3$, y $m(1/30,B)$ todos los valores $\le-3$.
+\end{negativos}
+
+\begin{coro}\label{card:constante}
+Ningún nivel $x$ tiene $M$ constante sobre los pares no congruentes: hay pares con $M=x+1$ y con
+$M=x+2$. Con Ax4, ningún nivel tiene $m$ constante (y existente) sobre esos pares.
+\end{coro}
+
+\begin{proof}
+Tome $A\in[x]$ y aplique el Teorema~\ref{card:espectro} con $y=x+1$ y con $y=x+2$. Si existiera
+$m$ en los dos pares, valdría $x-1$ y $x-2$ respectivamente.
+\end{proof}
+\Lean{no\_hay\_Mxk, no\_hay\_mxk}
+
+\section{Conjuntos linealizables}
+
+Esta última sección no usa los axiomas de conglomerado. Estudia una manera de ordenar un conjunto
+mediante ``rayos'': a cada elemento se le asigna el conjunto de los que están ``antes'' que él.
+
+\begin{intuicion}
+En la recta real, el rayo de $x$ es $r(x)=(-\infty,x]$. Si $y\in r(x)$, el rayo de $y$ está dentro
+del de $x$; si $y\notin r(x)$, el rayo de $x$ está estrictamente dentro del de $y$. La definición
+siguiente toma estas dos propiedades como punto de partida.
+\end{intuicion}
+
+\begin{defi}[Conjunto linealizable]\label{lin:def}
+Un conjunto no vacío $\sigma$ es \defin{linealizable} con \defin{rayos}
+$r:\sigma\to\mathcal P(\sigma)$ si para todos $X,Y\in\sigma$:
+\[
+Y\in r(X)\Rightarrow r(Y)\subseteq r(X),\qquad Y\notin r(X)\Rightarrow r(X)\subsetneq r(Y).
+\]
+Se escribe $X\sim Y$ si $r(X)=r(Y)$, y $X<Y$ si $r(X)\subsetneq r(Y)$.
+\end{defi}
+
+\begin{prop}\label{lin:prop}
+Sea $\sigma$ linealizable.
+\begin{itemize}
+\item[a)] $X\in r(X)$; en particular $r(X)\neq\emptyset$.
+\item[b)] $X\in r(Y)$ y $Y\in r(X)$ si y solo si $X\sim Y$; $\sim$ es de equivalencia y $<$ es un
+orden estricto compatible con $\sim$.
+\item[c)] (\emph{Tricotomía}) Para todos $X,Y$, vale exactamente una de $X\sim Y$, $X<Y$, $Y<X$.
+Para tres elementos hay exactamente trece configuraciones.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Si fuera $X\notin r(X)$, la segunda condición con $Y=X$ daría $r(X)\subsetneq r(X)$.
+
+b) Si $X\in r(Y)$ y $Y\in r(X)$, la primera condición da $r(X)\subseteq r(Y)$ y
+$r(Y)\subseteq r(X)$. Recíprocamente, si $r(X)=r(Y)$, por a) $X\in r(X)=r(Y)$ y $Y\in r(X)$. La
+relación $\sim$ es la igualdad de rayos, luego de equivalencia; $<$ es la inclusión estricta de
+rayos, que es irreflexiva y transitiva, y solo depende de los rayos, luego es compatible con $\sim$.
+
+c) Si $Y\in r(X)$, entonces $r(Y)\subseteq r(X)$: o son iguales ($X\sim Y$) o la inclusión es
+estricta ($Y<X$). Si $Y\notin r(X)$, entonces $X<Y$. Las tres posibilidades se excluyen, porque
+son tres relaciones distintas entre dos conjuntos. Para tres elementos $X,Y,Z$, una configuración
+es una manera de agruparlos en clases de $\sim$ y ordenar las clases: una sola clase (1 manera),
+dos clases (elegir el elemento que queda solo y el orden de las dos clases: $3\cdot2=6$ maneras), o
+tres clases (los $3!=6$ órdenes). En total $1+6+6=13$.
+\end{proof}
+\Lean{prop115a, prop117}
+
+\begin{teo}[Caracterización]\label{lin:caract}
+$r$ es un sistema de rayos si y solo si, para todo $X$,
+\[
+r(X)=\{Y:\ r(Y)\subseteq r(X)\}
+\]
+y la relación ``$r(Y)\subseteq r(X)$'' es total. Es decir, los rayos son exactamente los segmentos
+iniciales $\{Y:Y\preceq X\}$ de un preorden total $\preceq$ en $\sigma$. En particular todo conjunto
+es linealizable con $r(X)=\sigma$ para todo $X$: la propiedad está en la elección de $r$, no en
+$\sigma$.
+\end{teo}
+
+\begin{proof}
+Si $r$ es un sistema de rayos: si $Y\in r(X)$, entonces $r(Y)\subseteq r(X)$; y si
+$r(Y)\subseteq r(X)$, entonces $Y\in r(Y)\subseteq r(X)$ por la Proposición~\ref{lin:prop}.a.
+La totalidad es la tricotomía. Recíprocamente, supongamos las dos condiciones. Si $Y\in r(X)$,
+la igualdad da $r(Y)\subseteq r(X)$. Si $Y\notin r(X)$, no vale $r(Y)\subseteq r(X)$; por la
+totalidad, $r(X)\subseteq r(Y)$, y la inclusión es estricta porque los rayos son distintos.
+\end{proof}
+\Lean{lin\_iff, lin\_trivial}
+
+\begin{negativos}
+Dos ejemplos con niveles negativos.
+\begin{itemize}
+\item En $\Lin\K$, el conjunto de colas $\sigma=\{S_n:n\in\Z\}$ con $r(S_n)=\{S_k:k\le n\}$ es
+linealizable; $\sim$ es la igualdad, y $S_{-5}<S_{-3}<S_0$.
+\item En $\Q_+$, con $r(q)=\{q':\delta q'\le\delta q\}$, todo el modelo es linealizable; ahora
+$q\sim q'$ significa ``mismo nivel'': $1/30\sim1/42$ (nivel $-3$) y $1/30<1/6$. El preorden total
+es ``tener nivel menor o igual''.
+\end{itemize}
+\end{negativos}
+
+\begin{defi}[Estar entre]\label{lin:entre}
+Si $X,Y,Z$ son dos a dos no equivalentes, $Y$ \defin{está entre} $X$ y $Z$ si $X<Y<Z$ o $Z<Y<X$.
+El \defin{intervalo} es $]X,Z[=\{Y:X<Y<Z\}$, vacío si $Z<X$ o $Z\sim X$.
+\end{defi}
+
+\noindent Por ejemplo, en las colas de $\Lin\K$, $]S_{-5},S_{-2}[=\{S_{-4},S_{-3}\}$.
+
+\begin{resumen}
+\begin{itemize}
+\item Contando salvo congruencia, cada nivel, también cada nivel negativo, tiene al menos
+$\aleph_0$ objetos.
+\item El lema de corte: si $L\,u\,A$ con $\delta L<\delta A$, hay un predecesor inmediato de $A$
+que no contiene a $L$ y tiene cota inferior común con $L$. Con pares sin $m$ se necesita Ax5.
+\item Con el lema de corte, en todo modelo: $(A)_C$ tiene objetos no congruentes con $A$ si y
+solo si $C$ no está debajo de $A$, y todo objeto tiene infinitos predecesores inmediatos.
+\item $M(A,\cdot)$ toma en el nivel de $A$ todos los valores $\ge\delta A$; ningún nivel tiene $M$
+ni $m$ constante.
+\item Un conjunto linealizable es un conjunto con un preorden total, dado por sus segmentos
+iniciales.
+\end{itemize}
+\end{resumen}
+
+\section*{Ejercicios}
+\addcontentsline{toc}{section}{Ejercicios}
+
+\begin{ejer}
+En $\Q_+$, siga la prueba del Teorema~\ref{card:xinf} con $A=1/30$: elija $B_n=7^{n+1}/30$ y
+encuentre un $A_n$ de nivel $-3$ con $\mathrm{mcm}(1/30,A_n)=B_n$. Verifique que los $A_n$ son
+distintos.
+\end{ejer}
+
+\begin{ejer}
+En LibreP, con $A=6/7^k$ y $L=3/7^k$, siga la prueba del lema de corte y encuentre un $B\in t_*(A)$
+que no contenga a $L$ y tenga $m$ con $L$. Escriba los niveles con $k=5$.
+\end{ejer}
+
+\begin{ejer}
+Pruebe que en un modelo donde todo par tiene $m$,
+$\{m(A,B):B\in[\delta A]\}=\{y\in\Z:y\le\delta A\}$. Dé, en $\Lin\K$ con $A=S_{-2}$, un $B$ de
+nivel $-2$ con $m(A,B)=-6$.
+\end{ejer}
+
+\begin{ejer}
+Escriba explícitamente las trece configuraciones de tres elementos $X,Y,Z$ de un conjunto
+linealizable.
+\end{ejer}
+
+\begin{ejer}
+Sea $\sigma=\Z$ con $r(n)=\{k\in\Z:k\le n\}$. Pruebe que es linealizable y que el intervalo
+$]-7,-3[$ tiene tres elementos. ¿Qué sistema de rayos da el preorden trivial (todos equivalentes)?
+\end{ejer}

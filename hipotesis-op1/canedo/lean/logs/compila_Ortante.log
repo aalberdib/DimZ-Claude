@@ -1,0 +1,181 @@
+Canedo/Ortante.lean:63:13: warning: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+Canedo/Ortante.lean:73:13: warning: `Finsupp.coe_sub` has been deprecated: Use `FunLike.coe_sub` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Sub F]
+    [inst_2 : (a : α) → Sub (β a)] [IsSubApply F] (f g : F), ⇑(f - g) = ⇑f - ⇑g
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G), ⇑(g₁ - g₂) = ⇑g₁ - ⇑g₂
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_sub` to `FunLike.coe_sub x`).
+Canedo/Ortante.lean:128:34: warning: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.single_apply, Ne.symm hij] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Canedo/Ortante.lean:134:39: warning: This simp argument is unused:
+  Ne.symm hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.single_apply, hij] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Canedo/Ortante.lean:182:15: warning: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+Canedo/Ortante.lean:208:19: warning: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+Canedo/Ortante.lean:268:0: warning: automatically included section variable(s) unused in theorem `Dimz.Ortante.distributiva`:
+  [Rico τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Rico τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Ortante.lean:287:10: warning: `Finset.sum_apply'` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_8} {α : Type u_9} {ι : Type u_10} {β : α → Type u_11} [inst : DFunLike F α β]
+    [inst_1 : (a : α) → AddCommMonoid (β a)] [inst_2 : AddCommMonoid F] [IsZeroApply F] [IsAddApply F] (s : Finset ι)
+    (f : ι → F) (x : α), (∑ i ∈ s, f i) x = ∑ i ∈ s, (f i) x
+instead of
+  ∀ {α : Type u_1} {ι : Type u_2} {A : Type u_4} [inst : AddCommMonoid A] {s : Finset α} {f : α → ι →₀ A} (i : ι),
+    (∑ k ∈ s, f k) i = ∑ k ∈ s, (f k) i
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply'` to `sum_apply x`).
+Canedo/Ortante.lean:288:18: warning: `Finsupp.neg_apply` has been deprecated: Use `neg_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Neg (β a)} {inst_2 : Neg F} [self : IsNegApply F] (f : F) (x : α), (-f) x = -f x
+instead of
+  ∀ {ι : Type u_1} {G : Type u_6} [inst : NegZeroClass G] (g : ι →₀ G) (a : ι), (-g) a = -g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.neg_apply` to `neg_apply x`).
+Canedo/Ortante.lean:311:15: warning: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+Canedo/Ortante.lean:331:10: warning: `Finset.sum_apply'` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_8} {α : Type u_9} {ι : Type u_10} {β : α → Type u_11} [inst : DFunLike F α β]
+    [inst_1 : (a : α) → AddCommMonoid (β a)] [inst_2 : AddCommMonoid F] [IsZeroApply F] [IsAddApply F] (s : Finset ι)
+    (f : ι → F) (x : α), (∑ i ∈ s, f i) x = ∑ i ∈ s, (f i) x
+instead of
+  ∀ {α : Type u_1} {ι : Type u_2} {A : Type u_4} [inst : AddCommMonoid A] {s : Finset α} {f : α → ι →₀ A} (i : ι),
+    (∑ k ∈ s, f k) i = ∑ k ∈ s, (f k) i
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply'` to `sum_apply x`).
+Canedo/Ortante.lean:355:15: warning: `Finsupp.coe_zero` has been deprecated: Use `FunLike.coe_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Zero F]
+    [inst_2 : (a : α) → Zero (β a)] [IsZeroApply F], ⇑0 = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M], ⇑0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_zero` to `FunLike.coe_zero x`).
+Canedo/Ortante.lean:448:30: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s̲diff
+Canedo/Ortante.lean:446:0: warning: automatically included section variable(s) unused in theorem `Dimz.Ortante.fresco_abajo`:
+  [Rico τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Rico τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Ortante.lean:458:32: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s̲diff
+Canedo/Ortante.lean:470:32: warning: This simp argument is unused:
+  hkj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.single_apply, Ne.symm hkj, hne, Ne.symm hne] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Canedo/Ortante.lean:470:50: warning: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.single_apply, hkj, Ne.symm hkj, Ne.symm hne] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Canedo/Ortante.lean:480:30: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s̲diff
+Canedo/Ortante.lean:478:0: warning: automatically included section variable(s) unused in theorem `Dimz.Ortante.fresco_arriba`:
+  [Rico τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Rico τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Canedo/Ortante.lean:539:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Canedo/Ortante.lean:540:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Canedo/Ortante.lean:552:17: warning: Definition `Dimz.EstructuraConglomerado.congSetoid` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+Canedo/Ortante.lean:558:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Canedo/Ortante.lean:556:6: warning: Variable name `i2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Canedo/Ortante.lean:556:27: warning: Variable name `i3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

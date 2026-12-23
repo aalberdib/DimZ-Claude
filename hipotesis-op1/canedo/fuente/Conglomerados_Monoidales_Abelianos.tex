@@ -1,0 +1,190 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[english]{babel}
+\usepackage{amsfonts}
+\usepackage{amsmath,amsthm}
+\usepackage{amssymb}
+\usepackage{color}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definición}
+\newtheorem{observacion}{Observación}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\newtheorem{ejemplo}{Ejemplo}
+
+
+\title{Conglomerados Monoidales Conmutativos}
+\author{Marcos Canedo}
+\date{October 2023}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+    En este documento se definen los conglomerados monoidales conmutativos, que resultan ser conglomerados que no poseen paralelismo. Ejemplos de ellos son espacios vectoriales de dimensión infinita con una forma bilineal no degenerada con ciertas propiedades especiales, espacios vectoriales que se descomponen en una suma de dos espacios de dimensión infinita, como en el caso de un espacio vectorial con su dual y dominios de factorización única.
+\end{abstract}
+\section{Introducción}
+HABLAR AQUI DE LA MOTIVACION DETRAS DE ENTENDER LAS DIMENSIONES NEGATIVAS EN LA GEOMETRIA Y COMO TENER DIMENSION SIGNADA PUEDE FACILITAR ALGUNOS CALCULOS
+
+Hablar aquí de los anteriores trabajos, de Andrés, los papers que hice y como este pretende generalizar los anteriores trabajos en uno solo.
+
+\section{Conglomerados Monoidales Conmutativos}
+\subsection{Monoide Libre Conmutativo de un Conjunto}
+Nuestro principal objeto de estudio serán los \textit{monoides libres conmutativos} de un conjunto $X$, los cuales se pueden entender como sumas formales de sus elementos con coeficientes en los números naturales. Tomamos aquí la definición dada en \cite{nlab_free_2021}. Para una definición mucho más general en el caso no conmutativo ver \cite[sec. 1.12]{clifford_algebraic_1961}, para ver estos monoides en el contexto de dominios de factorización única, ver \cite[p.\,73]{chapman_arithmetical_2005}, y para el contexto de la Teoría Homotópica de Tipos, ver \cite[Thm. 2.3]{choudhury_free_2023}. Se puede ver una aplicación de estos monoides en la geometría tórica y el álgebra combinatorial conmutativa en \cite{madden_course_2006}.
+\begin{definition}
+Sea $X$ un conjunto. Definimos el monoide libre conmutativo asociado al conjunto $X$ como: 
+$$\mathbb{N}[X]=\{\alpha:X\to\mathbb{N} \mid \alpha \text{ función con soporte finito}\}$$
+\end{definition}
+Una función $\alpha:X\to\mathbb{N}$ tiene soporte finito si $supp(\alpha)=\{x\in X\mid \alpha(x)\neq0\}$ es finito.
+Por otro lado, observamos que podemos denotar los elementos de $\mathbb{N}[X]$ como sumas formales:
+$$\alpha:=\sum_{x\in X}{\alpha(x)\cdot x}$$
+
+Aquí podemos identificar cada elemento $y\in X$ con su correspondiente función:
+$$y(x)= 
+\left\{ \begin{array}{lcc} 
+1 & si & x=y \\ \\ 
+0 & si & x\neq y 
+\end{array} \right.$$
+
+Del mismo modo, denotaremos la función característica de un subconjunto $Y\subseteq X$ por el mismo conjunto, es decir:
+$$Y(x)= 
+\left\{ \begin{array}{lcc} 
+1 & si & x\in Y \\ \\ 
+0 & si & x\not\in Y 
+\end{array} \right.$$
+Notar que si $Y$ es de soporte finito $supp(Y)=\{y_1,...,y_n\}$ entonces $Y=y_1+...+y_n$.
+Observar que $Y\in \mathbb{N}[X]$ si y sólo si $Y$ es finito.
+\subsection{$\delta$-Funciones}
+\begin{definition}
+    Sea $V$ un monoide abeliano.
+    Se define el monoide abeliano dual de $V$ como:
+    $$V^{\vee}:=\text{Hom}(V,\mathbb{N})$$
+    donde $f:M\to N$ es homomorfismo de monoides abelianos si $f(a+b)=f(a)+f(b)$ para $a,b\in M$ y además $f(0)=0$.
+\end{definition}
+La siguiente proposición esta fuertemente en inspirada en el teorema de descomposición de Hahn de medidas:
+\begin{proposicion}
+    Sea $d\in \text{Hom}(V,\mathbb{Z})$ entonces existen $d_{+},d_{-},d_{0}\in V^{\vee}$ tal que $d=d_{+}+d_{-}+d_{0}$.
+\end{proposicion}
+\begin{proof}
+  Consideremos los conjuntos $X_{+}=\{x\in X\mid d(x)>0\}$, $X_{-}=\{x\in X\mid d(x)<0\}$ y $X_{0}=\{x\in X\mid d(x)=0\}$, luego definimos $d_{+}=X_{+}d$, $d_{-}=-X_{-}d$ y $d_{0}=X_{0}d$.
+\end{proof}
+\begin{corolario}
+    Sea $(\mathbb{N}[X],d)$ un conglomerado monoidal conmutativo. Entonces $$\mathbb{N}[X]=\mathbb{N}[X_+]\oplus \mathbb{N}[X_{-}]$$
+    Además todo elemento $x\in \mathbb{N}[X]$ se puede escribir como: 
+    $$x=\sum_{i}{a_i\alpha_i}+\sum_{j}{b_{j}\beta_{j}}$$
+    Donde $\alpha_i\in \mathbb{N}[X_+]$, $\beta_{j}\in \mathbb{N}[X_{-}]$ y $a_i,b_j \in\mathbb{N}$.\\
+    Además se tiene que:
+    $$d(x)=\sum_{i}{a_i}-\sum_{j}{b_{j}}$$
+\end{corolario}
+\begin{observacion}
+  Si $d\in Hom(\mathbb{N}[X],\mathbb{Z})$ es sobreyectivo entonces los conjuntos $X_+$ y $X_{-}$ son infinitos.
+\end{observacion}
+\begin{observacion}
+    Podemos suponer que $d_0=0$ pues podemos tomar el subconjunto $Y=X_{+}\cup X_{-}$ de $X$ y restringirnos a $\mathbb{N}[Y]$.
+\end{observacion}
+\begin{definition}
+    Si $d\in Hom(V,\mathbb{Z})$ es sobreyectivo tal que $d_0=0$ entonces diremos que $d$ es una $\delta$-función sobre $V$.
+\end{definition}
+\begin{definition}
+    Dado un conjunto infinito $X$ y una $\delta$-función en $\mathbb{N}[X]$ tal que:
+    $$d(x)= 
+\left\{ \begin{array}{lcc} 
+1 & si & x\in X_{+} \\ \\ 
+-1 & si & x\in X_{-} 
+\end{array} \right.$$
+    En tal caso, llamaremos al par $(\mathbb{N}[X],d)$ un conglomerado monoidal abeliano.
+\end{definition}
+
+
+\subsection{Ejemplos}
+\begin{ejemplo}
+    Consideremos un anillo conmutativo $R$ que es DFU. Entonces todo elemento $x\in R$ que no es nulo ni una unidad tiene una factorización única salvo unidades:
+    $$x=u\prod_{i=1}^{n}{p_{i}^{e_{i}}}$$
+    donde $u$ es una unidad, los $p_i$ son irreducibles y $e_i>0$. Si decimos que $x\sim y$ si y sólo si $xR=yR$ entonces estamos pidiendo que $x,y$ tienen la misma factorización salvo una unidad. Luego tomando $R':=R/\sim$ con la operación de multiplicación, se tiene que $R'\cong M(P)$ donde $P$ es el conjunto de ideales generados por los elementos irreducibles de $R$.\\
+    Para cada ideal primo $p\in R$ se tiene una valuación $v_p$ definida en $R$. Si definimos por $d=\sum_{p\in P}{v_p}$ entonces obtenemos una función bien definida que cuenta la cantidad de primos en la descomposición prima de cada elemento de $R$, contando multiplicidades. Por el otro lado, visto en $M(P)$ es simplemente la función que suma todas las coordenadas de su elemento correspondiente. Observar que $d$ se extiende naturalmente al cuerpo de fracciones $K$ de $R$ contando multiplicidades negativas para los denominadores de las fracciones. Esto se corresponde con el grupo de Grothendieck de M(P) y $d$ se extiende naturalmente a este grupo como la suma de coordenadas, que ahora pueden ser negativas.
+\end{ejemplo}
+\begin{ejemplo}\label{ejortogonal}
+    Consideremos $\mathbb{Z}^{\infty}:=\bigoplus_{n\in\mathbb{Z}}{\mathbb{Z}e_n}$ y sea $d$ el funcional lineal tal que $d(e_n)=1$ si $n\geq0$ y $d(e_n)=-1$ en otro caso, en este caso se tiene que $d$ es $\delta$-función. Ahora bien consideremos un subespacio vectorial de dimensión finita $V$ en $\mathbb{Z}^{\infty}$. Entonces este se puede descomponer como una suma $V=V_{+}\oplus V_{-}$ donde $V_{+}=V\cap \bigoplus_{n\in\mathbb{N}}{\mathbb{Z}e_n}$ es decir, el espacio vectorial generado por los vectores que tienen imagen positiva bajo $d$. Similarmente se define $V_{-}$. Es clara la descomposición y luego observar que todo espacio vectorial en $\mathbb{Z}^{\infty}$ se escribe como una suma ortogonal de un espacio positivo y otro negativo con respecto a $d$. Podemos así definir la función $\delta(V)=dimV_{+}-dimV_{-}$ la cual es una $\delta$-función de $M(X)$ para $X$ el conjunto de submodulos libres de $\mathbb{Z}^{\infty}$ de rango finito.
+\end{ejemplo}
+\begin{ejemplo}
+    Consideremos $V$ un espacio vectorial de dimensión infinita con un producto bilineal no degenerado positivo. Consideremos ahora $V^{*}$ su espacio dual. Entonces observar que en $V^{*}\times V$ podemos descomponer los espacios de nuevo de la manera como en el ejemplo \ref{ejortogonal} y obtener una $\delta$-función de la misma manera.
+\end{ejemplo}
+
+\begin{ejemplo}
+    Consideremos nuevamente $V=\mathbb{R}^{\infty}$ y sea $b$ una forma bilineal no degenerada sobre $V$. Ahora bien, podemos particionar $V$ nuevamente en dos espacios $V_{+}=\{x\in V\mid b(x,x)>0\}$ y $V_{-}=\{x\in V\mid b(x,x)<0\}$. Luego podemos definir una $\delta$-función de manera similar al ejemplo \ref{ejortogonal}, siempre y cuando $V_{+}$ y $V_{-}$ tengan dimensión infinita.
+\end{ejemplo}
+
+\section{El Retículo de un Conglomerado Monoidal Conmutativo}
+\subsection{Orden}
+AQUI CITAR \cite{madden_lecture_2006}
+
+Sea $M(X)$ un conglomerado abeliano. Sean $\alpha,\beta\in M(X)$. \\Definimos la relación:
+$$\alpha\prec\beta\Longleftrightarrow (\exists x\in X_+)(\beta=\alpha+x)\vee(\exists x\in X_{-})(\alpha=\beta+x)$$
+Esta relación induce el orden parcial:
+$$\alpha\leq\beta\Longleftrightarrow (\exists x\in M(X_{+}))(\exists y\in M(X_{-}))(\beta+y=\alpha+y)$$
+Observar que si $\alpha\in M(X_{+})$ entonces $\alpha=\sum_{i}{a_i\alpha_i}$ con $\alpha_{i}\in X_+$, $a_i\in \mathbb{N}$. Luego se tiene que $d(x)=\sum_{i}{a_{i}}$, por lo cual no es dificil ver que para $x\in M(X)$ se tiene que $x=\alpha + \beta$ con $\alpha\in M(X_+)$, $\beta\in M(X_{-})$ de donde se tiene que $d(x)=d(\alpha)-d(\beta)$.\\
+De esto se sigue que:
+$$\alpha\leq\beta\Longrightarrow d(\alpha)\leq d(\beta)$$
+\subsection{Supremos e Infimos}
+\begin{definition}
+Dados los elementos: 
+$$x=\sum_{i}{a_i\alpha_i}+\sum_{j}{b_{j}\beta_{j}}$$
+$$x'=\sum_{i}{a'_i\alpha'_i}+\sum_{j}{b'_{j}\beta'_{j}}$$
+    Donde $\alpha_i,\alpha'_i\in M(X_{+})$, $\beta_{j},\beta'_{j}\in M(X_{-})$ y $a_i,b_j, a'_i,b'_j \in\mathbb{N}$.\\
+Se definen:
+$$x\vee x'=\sum_{i}{max\{a_i,a'_i\}\alpha_i}+\sum_{j}{min\{b_{j},b'_{j}\}\beta_{j}}$$
+$$x\wedge x'=\sum_{i}{min\{a_i,a'_i\}\alpha_i}+\sum_{j}{max\{b_{j},b'_{j}\}\beta_{j}}$$
+\end{definition}
+\begin{observacion}
+Si $\uparrow x=\{y\in M(X)\mid y\geq x\}$ y $\downarrow x=\{y\in M(X)\mid y\leq x\}$ entonces las siguientes igualdades son conocidas:
+    $$\uparrow (x\vee x')=\uparrow (x)\cap \uparrow (x')$$
+    $$\downarrow (x\vee x')=\downarrow (x)\cap \downarrow (x')$$
+\end{observacion}
+\begin{proposicion}
+    Se tiene la igualdad fundamental:
+    $$d(x\vee x')+d(x\wedge x')=d(x)+d(x')$$
+\end{proposicion}
+\begin{corolario}
+    Si $x\prec x'$ entonces $d(x')=d(x)+1$.
+\end{corolario}
+\begin{corolario}
+    Sean $x,y,z\in M(X)$ tal que $z\prec x$, $y\prec x$. Entonces $x=y\vee z$.
+\end{corolario}
+\begin{corolario}
+    Si para todo $y\prec x$ se tiene que $y\prec x'$ entonces $x=x'$.
+\end{corolario}
+
+\begin{proposicion}
+    La relación $\prec$ es una $t$ relación considerando a $d$ una función de dimensión.
+\end{proposicion}
+\begin{proof}
+    Primero mostremos que se cumple la propiedad D1:\\
+    Sea $x\in M(X)$ entonces tomar $\alpha\in M(X_{+})$, $\beta\in M(X_{-})$, luego $x+\beta\prec x\prec x+\alpha$.\\
+    Ahora mostremos la propiedad D2:\\
+    Usando lo anterior tenemos que para $x\in M(X)$ existen $y,z\in M(X)$ tal que $z\prec x\prec y$. Ahora consideramos $\alpha\in X_{+}$, $\beta\in X_{-}$ con $\alpha+\beta\neq 0$ y observar que $d(w+\alpha+\beta)=d(w)$ para todo $w\in M(X)$ y además:
+    $$z+\alpha+\beta\not\prec x\not\prec y+\alpha+\beta$$
+    con lo que se concluye que $\prec$ es una $t$ relación.
+\end{proof}
+\begin{proposicion}
+    Sea $\alpha\leq\beta$. Entonces para cada $z<d(\beta)$ y cada $w>d(\alpha)$ existen $x\in M(X_{+})$, $y\in M(X_{-})$ con $d(x)=z$ y $d(y)=w$ tal que:
+    $$\beta=\alpha\vee x$$
+    $$\alpha=\beta\wedge y$$
+\end{proposicion}
+\begin{proof}
+    Consideremos $S$ el soporte de $\alpha,\beta$. Ahora bien consideremos elementos que no estén en el soporte. Observar que para $x_1,...,x_n\in X_{-}$ se tiene que:
+    $$\beta=(\beta+x_1+...+x_n)\vee \alpha$$
+    Además se tiene que $d(\beta+x_1+...+x_n)=d(\beta)-n$. Dualmente si tomamos $x_1,...,x_n\in X_{+}$ se tiene que:
+    $$\alpha=(\alpha+x_1+...+x_n)\wedge\beta$$
+    y además $d(\alpha+x_1+...+x_n)=d(\alpha)+n$.
+\end{proof}
+
+\section{Conclusiones}
+Las proposiciones ... muestran el Axioma de Coherencia\\
+Las proposiciones ... muestran los Axiomas de Incidencia\\
+Las proposiciones ... muestran los Axiomas de Construcción\\
+Esto nos permite concluir que los Conglomerados Abelianos son conglomerados en el sentido de ... que no poseen paralelismo.
+
+\bibliographystyle{abbrv}
+\bibliography{dzbib1}
+
+\end{document}

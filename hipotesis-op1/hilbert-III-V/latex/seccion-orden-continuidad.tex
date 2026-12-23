@@ -1,0 +1,65 @@
+% Para integrar en la sección de Hilbert, a continuación de «Coordenadas: el anillo de división de
+% un plano desarguesiano» (Teoremas H.T anillo, H.T anillo ventana).
+% Fuente Lean: hipotesis-op1/hilbert-III-V/lean/HilbertIIIV/{OrdenAnillo,Continuidad,ContinuidadAnillo}.lean.
+
+\subsection{Orden y continuidad en coordenadas}
+
+Sea $\pi$ un plano desarguesiano con recta impropia $h$, $O\neq E$ puntos afines, $L=O\vee E$ y
+$X_\infty=L\wedge h$. Supongamos AxO1 y AxO2. Un punto afín $r\neq O$ de $L$ es \emph{positivo} si el
+par $O,X_\infty$ no separa $E$ de $r$, es decir, si $r$ está del lado de $O$ donde está $E$.
+
+\begin{teo}[Orden en coordenadas] \label{H.T anillo ordenado}
+Con AxO1 y AxO2, el anillo de división de $L$ (Teorema~\ref{H.T anillo}) es un anillo de división
+ordenado cuyos positivos son los puntos del lado de $E$. En particular su característica no es $2$.
+En una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, esto vale en todo
+plano y en cualquier nivel $\delta o\in\mathbb Z$, sin hipótesis sobre el número de puntos: la
+separación ya hace infinitas las rectas.
+\end{teo}
+\Lean{dos\_lados, entre\_trans, infinitos, persp2, sep\_suma, sep\_mul, uno\_mas\_uno, pos\_tri,
+pos\_add, pos\_mul, anillo\_ordenado, infinitas\_de\_orden, anillo\_ordenado\_en\_ventana}
+
+\begin{proof}[Idea]
+Sumar un elemento fijo y multiplicar por uno no nulo, restringidos a $L$, son la composición de dos
+perspectividades: de $L$ a $h$ desde un punto afín $Z$ y de $h$ a $L$ desde otro $Z'$. Por AxO2
+conservan la separación y fijan $X_\infty$. Si $a,b$ son positivos y $O$ separara $E$ de $a+b$,
+entonces separaría $a$ de $a+b$; trasladando por $-a$, el punto $-a$ quedaría entre $O$ y $b$, lo
+que contradice que $O$ separa $-a$ de $b$ (pues $-a$ no es positivo y $b$ sí). El producto es igual, multiplicando por
+$a^{-1}$. La tricotomía sale de que la homotecia de razón $-1$ intercambia $r$ y $-r$, y la
+característica $2$ queda excluida porque la traslación por $E$ sería una involución que no respeta
+el orden de un punto entre $O$ y $E$.
+\end{proof}
+
+En la recta $L$ ordenada así se enuncian, sin congruencia, las dos formas de continuidad.
+\emph{Arquímedes}: para todo positivo $a$ y todo $b$ existe $n$ con $b\le n\,a$, donde $n\,a$ se
+obtiene llevando $n$ veces el segmento $Oa$ desde $O$ por traslaciones. \emph{Dedekind}: todo
+conjunto no vacío de puntos de $L$ acotado superiormente tiene supremo. Ambas son propiedades del
+plano, no axiomas nuevos.
+
+\begin{teo}[Continuidad en coordenadas] \label{H.T continuidad}
+En la situación del Teorema~\ref{H.T anillo ordenado}:
+\begin{itemize}
+\item si vale Arquímedes, el anillo de $L$ es conmutativo (un cuerpo) y se sumerge en $\mathbb R$
+conservando suma, producto y orden;
+\item si vale Dedekind, vale Arquímedes y el anillo de $L$ es isomorfo a $\mathbb R$ como cuerpo
+ordenado.
+\end{itemize}
+Ambas afirmaciones valen en cualquier nivel.
+\end{teo}
+\Lean{conm\_de\_arq, arq\_de\_completo, real\_de\_arq, real\_de\_completo, campo\_de\_arq,
+real\_de\_completa, continuidad\_en\_ventana}
+
+\begin{proof}[Idea]
+La conmutatividad es el teorema de Hilbert: los elementos $k/N$ con $k\in\mathbb Z$, $N\in\mathbb N$
+son centrales y, por Arquímedes, aproximan a cualquier $x$ con error menor que $1/N$. Si
+$x=c+u$, $y=c'+v$ con $c,c'$ centrales, entonces $xy-yx=uv-vu$, cuyo valor absoluto es menor que
+$2/N^2$; tomando $N$ grande se obtiene $xy=yx$. Un cuerpo ordenado arquimediano se sumerge en
+$\mathbb R$, y si además es completo la inmersión es un isomorfismo. Dedekind implica Arquímedes: si
+los múltiplos $n\,a$ estuvieran acotados, su supremo $m$ cumpliría $m-a\ge n\,a$ para todo $n$.
+\end{proof}
+
+\begin{obs}
+Así, el orden de Hilbert (grupo II) equivale en coordenadas a que el anillo sea ordenado, y la
+continuidad (grupo V) a que sea un subcuerpo de $\mathbb R$ (Arquímedes) o $\mathbb R$ mismo
+(Dedekind). Con un cuerpo conmutativo vale el teorema de Pappus en el plano (resultado clásico, no
+formalizado aquí). La congruencia (grupo III) no interviene en esta construcción.
+\end{obs}

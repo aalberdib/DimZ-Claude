@@ -1,0 +1,174 @@
+% =====================================================================
+% Fondos descritos por sus puntos (prefijo de rótulos FI).
+% Va dentro de la Sección \ref{sec.noeuclid}, inmediatamente antes de
+% \subsection{Resumen}. Usa solo las macros del preámbulo del consolidado.
+% =====================================================================
+\subsection{Fondos descritos por sus puntos}
+
+La Definición~\ref{NE.D fondo} usa solo objetos del modelo, pero los fondos ideales de los ejemplos se
+presentaron con un subespacio de $\Lin\K$ que no es objeto, la cola $S_a$. Esta subsección muestra
+que un fondo se reconoce con la sola relación $u$ y el nivel, a partir de sus puntos; que en la
+familia $\LinO$ todo fondo no degenerado tiene un subespacio oculto, único, y que su fondo máximo
+se describe con tres puntos; y que sin la hipótesis de no degeneración la respuesta a la pregunta
+del Apéndice~\ref{ap.abiertos} es negativa, ya en $\Lin\K$. No se agrega ningún axioma y todo
+vale en cualquier nivel $n\in\Z$.
+
+\begin{defi}[Puntos alineables] \label{FI.D alineables}
+Sea $n\in\Z$. Dos objetos $p,q$ de nivel $n+1$ son \textit{alineables sobre $n$} si hay un objeto
+$L$ con $p\,u\,L$, $q\,u\,L$ y $\delta L\le n+2$. Una \textit{familia de puntos sobre $n$} es un
+conjunto $P$ de objetos de nivel $n+1$ alineables dos a dos, y $\Up P$ es el conjunto de los
+objetos $X$ con $p\,u\,X$ para algún $p\in P$.
+\end{defi}
+\Lean{Alineables, FamiliaPuntos, FamiliaPuntos.fondo}
+
+\begin{lema}[Alineables es F3] \label{FI.L alineables}
+Con Ax2, Ax4 y Ax5, dos objetos $p,q$ de nivel $n+1$ son alineables sobre $n$ si y solo si
+$\mu(p,q)\ge n$. Además $\mu$ es monótona en los dos lugares: si $A\,u\,A'$ y $B\,u\,B'$, entonces
+$\mu(A,B)\le\mu(A',B')$.
+\end{lema}
+\Lean{alineables\_iff\_mu, infimoIdeal\_comm', infimoIdeal\_mono2}
+\begin{proof}
+Por la fórmula unificada (Teorema~\ref{6.T formula unificada}), $M(p,q)=2n+2-\mu(p,q)$, y $M(p,q)$
+es el menor nivel de las cotas superiores comunes; $p\Up q$ lo alcanza. La monotonía es la de la
+Proposición~\ref{6.P cadenas general}.b en cada lugar, con la simetría de $\mu$.
+\end{proof}
+
+\begin{teo}[Un fondo es una familia de puntos] \label{FI.T puntos}
+Con el sistema mínimo y $n\in\Z$ cualquiera:
+\begin{itemize}
+\item[a)] Si $P$ es una familia de puntos sobre $n$, $\Up P$ es un fondo de nivel $n$. Sus puntos
+son los objetos congruentes con algún elemento de $P$, y es ideal si y solo si ningún objeto está
+debajo de todos los elementos de $P$.
+\item[b)] Todo fondo $F$ de nivel $n$ es $\Up P_F$, donde $P_F$ es el conjunto de sus puntos, que es
+una familia de puntos sobre $n$. En particular $F$ es ideal si y solo si ningún objeto está debajo
+de todos sus puntos.
+\end{itemize}
+Así, los fondos de nivel $n$ son exactamente los conjuntos $\Up P$, con $P$ un conjunto de objetos de
+nivel $n+1$ que están, dos a dos, debajo de un objeto de nivel $n+2$.
+\end{teo}
+\Lean{FamiliaPuntos.fondo, FamiliaPuntos.puntos\_del\_fondo, FamiliaPuntos.ideal\_iff, Fondo.puntos, Fondo.fondo\_de\_sus\_puntos, Fondo.fondo\_iff, Fondo.ideal\_iff\_puntos}
+\begin{proof}
+a) F1 es la transitividad de $u$, F2 sale de $\delta p=n+1\le\delta X$ y F4 de que cada $X\in\Up P$
+tiene debajo su $p$. Para F3, si $p\,u\,X$ y $q\,u\,Y$, el Lema~\ref{FI.L alineables} da
+$n\le\mu(p,q)\le\mu(X,Y)$. Un punto $s$ de $\Up P$ tiene debajo un $p\in P$ del mismo nivel, así que
+$p\cong s$. Si $o$ está debajo de todo $P$, está debajo de todo $\Up P$, y al revés porque
+$P\subset\Up P$. b) Por F4, cada $X\in F$ tiene debajo un punto de $F$; por F1, todo objeto encima de
+un punto de $F$ está en $F$. Por F3 y el Lema~\ref{FI.L alineables}, los puntos son alineables dos a
+dos.
+\end{proof}
+
+\begin{ejem}[El fondo real de un objeto] \label{FI.E real}
+Si $o$ es un objeto de nivel $n$, los objetos $p$ con $o\,u\,p$ y $\delta p=n+1$ son alineables
+sobre $n$: $o$ es cota inferior común, así que $\mu(p,q)=m(p,q)\ge n$. Su fondo es el conjunto de los
+$X$ con $o\,u\,X$ y $\delta X>n$, porque entre $o$ y un tal $X$ hay un objeto de nivel $n+1$ (las
+cadenas de la Definición~\ref{3.D u}), y es real. Esto formaliza el Ejemplo~\ref{NE.E real}.
+\end{ejem}
+\Lean{familiaDe, fondoDe, punto\_entre, mem\_fondoDe, fondoDe\_real}
+
+\begin{defi}[Fondo no degenerado y triángulo] \label{FI.D triangulo}
+Un fondo $F$ es \textit{no degenerado} si tiene tres puntos $p,q,r$ con $p\ncong q$ y $r$ no debajo
+de $p\Up q$; se dice que $p,q,r$ forman un \textit{triángulo} de $F$. Si todos los puntos de $F$
+están debajo de una misma recta sobre $F$, $F$ es degenerado. Para objetos $p,q,r$ de nivel $n+1$,
+$T_n(p,q,r)$ es el conjunto de los objetos de nivel $n+1$ alineables sobre $n$ con $p$, con $q$ y
+con $r$. El modelo tiene la \textit{propiedad del triángulo} si, para todo triángulo $p,q,r$ (de
+puntos alineables dos a dos, con $p\ncong q$ y $r$ no debajo de $p\Up q$), los elementos de
+$T_n(p,q,r)$ son alineables dos a dos.
+\end{defi}
+\Lean{Fondo.NoDegenerado, Fondo.degenerado\_de\_recta, ptsTri, TrianguloCerrado}
+
+\noindent La propiedad del triángulo es una propiedad de los modelos, no un axioma nuevo: el
+Teorema~\ref{FI.T estrella} la demuestra en toda la familia $\LinO$, y no se sabe si se deduce del
+sistema mínimo (Apéndice~\ref{ap.abiertos}).
+
+\begin{teo}[El fondo máximo] \label{FI.T maximo}
+Supongamos la propiedad del triángulo. Sea $F$ un fondo no degenerado de nivel $n$ y $p,q,r$ un
+triángulo de $F$. Entonces:
+\begin{itemize}
+\item[a)] $\widehat F=\Up T_n(p,q,r)$ es un fondo de nivel $n$ que contiene a $F$;
+\item[b)] todo fondo de nivel $n$ que contiene a $F$ está contenido en $\widehat F$;
+\item[c)] $\widehat F$ no depende del triángulo elegido.
+\end{itemize}
+Así, $F$ está en un único fondo máximo, descrito con tres de sus puntos y la relación $u$.
+\end{teo}
+\Lean{familiaTri, Fondo.maximo, Fondo.sub\_tri, Fondo.tri\_unico}
+\begin{proof}
+a) Por la propiedad del triángulo, $T_n(p,q,r)$ es una familia de puntos y el
+Teorema~\ref{FI.T puntos}.a da el fondo. b) Si $G\supset F$ tiene nivel $n$ y $X\in G$, por F4 hay
+un punto $s$ de $G$ debajo de $X$; como $p,q,r$ también son puntos de $G$, por F3 y el
+Lema~\ref{FI.L alineables} $s$ es alineable con los tres, así que $s\in T_n(p,q,r)$. a) es el caso
+$G=F$. c) Para otro triángulo $p',q',r'$ de $F$, cada uno de los dos fondos contiene a $F$ y, por b),
+está dentro del otro.
+\end{proof}
+
+\begin{teo}[El subespacio oculto en $\LinO$] \label{FI.T estrella}
+Sean $\K$ un cuerpo, $\Omega\ne\emptyset$ y $n\in\Z$.
+\begin{itemize}
+\item[a)] (\textit{Estrella}) Si $p,q,r$ son subespacios conmensurables de dimensión relativa $n+1$
+que se cortan dos a dos en dimensión $\ge n$, con $p\ne q$ y $r\not\subset p+q$, todo subespacio $s$
+de dimensión $n+1$ que corta a $p$, $q$ y $r$ en dimensión $\ge n$ contiene a $p\cap q$.
+\item[b)] $\LinO$ tiene la propiedad del triángulo.
+\item[c)] Si $F$ es un fondo no degenerado de $\LinO$ de nivel $n$ y $p\ncong q$ son dos de sus
+puntos, $S=p\cap q$ tiene dimensión relativa $n$, está contenido en todos los objetos de $F$ y no
+depende del par elegido: es el \textit{subespacio oculto} de $F$.
+\item[d)] $F$ es ideal si y solo si $S$ no es objeto de $\LinO$, es decir, si $S\cap\Omega=\emptyset$.
+\item[e)] En ese caso, los objetos que contienen a $S$ forman un fondo $F_S$ de nivel $n$, y
+$F_S=\widehat F=\Up T_n(p,q,r)$ para todo triángulo $p,q,r$ de $F$.
+\end{itemize}
+\end{teo}
+\Lean{dicotomia, estrella, trianguloCerrado\_omega, estrella\_fondo, oculto\_unico, ideal\_iff\_oculto, fondoOculto, fondo\_sub\_oculto, triangulo\_eq\_oculto}
+\begin{proof}[Idea]
+a) Primero una dicotomía: si $s$ corta a $p\ne q$ en dimensión $\ge n$, entonces $p\cap q\subset s$ o
+$s\subset p+q$. En efecto, si $p\cap q\not\subset s$, los subespacios $s\cap p$ y $p\cap q$ de $p$
+son distintos y de dimensión $n$, así que suman $p$; entonces $p+q\subset s+q$, y las dos sumas
+tienen dimensión $n+2$, de donde $s\subset p+q$. Aplicada a $r$, la dicotomía da $p\cap q\subset r$.
+Aplicada a $s$ con los pares $(p,q)$ y $(p,r)$: si $s$ no contiene a $p\cap q=p\cap r$, queda
+$s\subset(p+q)\cap(p+r)=p$, y entonces $s=p$. b) y c) siguen de a), porque en $\LinO$ el ínfimo ideal es
+la dimensión de la intersección (\lean{infimoIdeal\_eq\_mu}) y todo objeto de $F$ tiene debajo un
+punto de $F$. d) Si $S$ es objeto, está debajo de todo $F$; si un objeto $o$ está debajo de todo
+$F$, $o\subset p\cap q=S$ y un vector de $\Omega$ en $o$ está en $S$. e) Si $X\supset S$ y $v\in X$ es
+de $\Omega$, $S+\gen{v}$ es un punto de nivel $n+1$ debajo de $X$, alineable con $p$, $q$ y $r$.
+\end{proof}
+
+\begin{coro}[Los modelos] \label{FI.C modelos}
+\begin{itemize}
+\item[a)] En $\Lin\K$ ($\Omega=V$) todo fondo no degenerado es real.
+\item[b)] En la región afín $\Omega=\{f:f(0)\ne0\}$, un fondo no degenerado es ideal si y solo si su
+subespacio oculto está dentro del hiperplano $f(0)=0$: los fondos ideales son los del infinito.
+\item[c)] En $\Kl$, para $a\le0$, el fondo ideal $F_a$ del Teorema~\ref{NE.T klein} es no degenerado,
+dos puntos distintos cualesquiera de $F_a$ se cortan exactamente en $S_a$, $F_a=\Up T_a(p,q,r)$ para
+todo triángulo $p,q,r$ de $F_a$, y todo fondo de nivel $a$ que contiene a $F_a$ es $F_a$. Con $a=-5$,
+los puntos tienen nivel $-4$.
+\end{itemize}
+\end{coro}
+\Lean{linK\_no\_degenerado\_real, afin\_ideal\_iff, fondoKlein\_noDegenerado, klein\_oculto, klein\_triangulo, klein\_maximo, klein\_triangulo\_negativo}
+
+\noindent En el modelo de Klein, entonces, el fondo ideal $F_a$ se reconoce dentro del modelo: es el
+fondo de los objetos encima de algún objeto de nivel $a+1$ alineable con tres puntos no alineados,
+por ejemplo $S_a+\gen{e_0}$, $S_a+\gen{2e_0+e_1}$ y $S_a+\gen{2e_0+e_2}$, sin nombrar la cola $S_a$.
+
+\begin{ejem}[Un fondo ideal degenerado en $\Lin\K$] \label{FI.E haz}
+Sea $n\in\Z$ y, para cada entero $j\le n+1$, $H_j=S_j+W_{[j+1,\,n+2)}$, el hiperplano de la cola
+$S_{n+2}$ formado por los vectores con coordenada $j$ nula. Los $H_j$ tienen dimensión relativa $n+1$
+y están en $S_{n+2}$, de dimensión $n+2$, así que son alineables dos a dos. Su fondo
+$F=\Up\{H_j\}$, de nivel $n$, es:
+\begin{itemize}
+\item[a)] \textit{ideal}: ningún subespacio conmensurable está debajo de todos sus objetos, porque
+uno así contendría una cola $S_a$ y, con $j=\min\{a,n+2\}-1$, el vector $e_j\in S_a$ estaría en $H_j$;
+\item[b)] \textit{degenerado}: todos sus puntos están en la recta $S_{n+2}$.
+\end{itemize}
+\end{ejem}
+\Lean{haz, fondoHaz, haz\_ideal, haz\_sin\_oculto, haz\_degenerado, linK\_fondo\_ideal\_degenerado}
+
+\noindent En consecuencia, la afirmación de que $\Lin\K$ no tiene fondos ideales vale para los fondos
+no degenerados (Corolario~\ref{FI.C modelos}.a), y la pregunta de si todo fondo ideal proviene de un
+subespacio oculto tiene respuesta negativa en general (Ejemplo~\ref{FI.E haz}) y afirmativa, en
+$\LinO$, para los fondos no degenerados (Teorema~\ref{FI.T estrella}). Sobre un fondo degenerado no hay
+plano: no aplican GI3, GI4, GI7 ni GI8, de modo que la geometría de interés vive en los fondos no
+degenerados.
+
+\begin{obs}[Otros modelos] \label{FI.O otros}
+La prueba de la estrella solo usa que el nivel es estrictamente monótono y cumple
+$\delta(A\vee B)+\delta(A\wedge B)=\delta A+\delta B$ en un retículo ambiente con los mismos supremos. Por
+eso vale también en los modelos de exponentes, ortantes y LibreP, que viven en $\Zfin$ con el orden
+coordenada a coordenada (argumento en el texto; formalizado solo para $\LinO$).
+\end{obs}

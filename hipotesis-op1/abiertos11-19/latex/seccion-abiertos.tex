@@ -1,0 +1,162 @@
+% =====================================================================
+%  Sección para el consolidado: el lema de corte y sus consecuencias en las secciones de clases
+%  (A)_C, relaciones entre conglomerados y c-cardinalidad.
+%  Notas para la integración (no se imprimen):
+%   * Lugar sugerido: justo antes de la sección «Cardinalidad módulo congruencia»
+%     (sec.ccard), o como subsección al final de «Clases (A)_C y separaciones» (sec.clases).
+%   * El Teorema A.T clases sustituye al Teorema S.T riqueza (lo contiene como caso b) y
+%     agrega el caso sin m). El Teorema A.T tinf sustituye al Teorema S.T tinf (vale en todo
+%     modelo). La Proposición S.P iso.b pasa a tener Lean: prop91b_cong, prop91b_u
+%     (ver A.P iso b, que puede quedar como prueba de S.P iso.b).
+%   * En «Problemas abiertos» (ap.abiertos) se cierran los ítems 1 y 2 y la parte de
+%     S.P iso.b del ítem 5.
+%   * Usa solo macros del preámbulo (\C, \Z, \N, \Up, \Dn, \ns, \nsnombre, \lean, \Lean) y las
+%     etiquetas 3.P Rel u de orden, 6.D paralelas, 6.D direccion, 6.A Ax5, 6.T Ax5 derivado,
+%     6.D sistemas, S.D eC, S.T riqueza, S.D relT, S.P iso, S.D ccard, S.T tinf, M.LibreP.
+%  Lean: hipotesis-op1/abiertos11-19/lean, biblioteca Abiertos (Abiertos, Minimo, Resumen).
+%  Los 11 resultados usan solo propext, Classical.choice y Quot.sound; ninguno tiene sorry.
+%  Ningún enunciado supone niveles no negativos.
+% =====================================================================
+
+\newpage
+\section{El lema de corte}\label{sec.corte}
+
+En esta sección $\C$ es un modelo del sistema mínimo (Definición~\ref{6.D sistemas}) y los niveles
+recorren todo $\Z$. Se usan Ax2, Ax3.a, Ax4 y Ax5; Ax4 solo a través del
+Teorema~\ref{6.T Ax5 derivado}. Escribimos $t_*(A)=\{B:\delta B=\delta A-1,\ BtA\}$ para el
+conjunto de \textit{predecesores inmediatos} de $A$.
+
+\begin{lema}[Predecesor inmediato por encima] \label{A.L coatomo}
+Si $XuA$ y $\delta X<\delta A$, existe $Y\in t_*(A)$ con $XuY$. No usa axiomas.
+\end{lema}
+\Lean{coatomo\_sobre}
+
+\begin{proof}
+Por la definición de $u$ hay una sucesión $D_{\delta X}\,t\,D_{\delta X+1}\,t\cdots t\,D_{\delta A}$
+con $D_{\delta X}\cong X$ y $D_{\delta A}\cong A$. Basta tomar $Y=D_{\delta A-1}$: el tramo inicial
+de la sucesión da $XuY$, y $Y\,t\,D_{\delta A}\cong A$ da $YtA$.
+\end{proof}
+
+\begin{lema} \label{A.L cubre}
+Si $XuE$, $\delta E=\delta X+1$, $CuE$ y no $CuX$, entonces $X\Up C\cong E$.
+\end{lema}
+\Lean{arriba\_cubre}
+
+\begin{proof}
+$X\,u\,X\Up C\,u\,E$. Si $\delta(X\Up C)=\delta X$, entonces $X\Up C\cong X$ y $CuX$; luego
+$\delta(X\Up C)=\delta E$ y $X\Up C\cong E$.
+\end{proof}
+
+\begin{teo}[Lema de corte] \label{A.T corte}
+Si $LuA$ y $\delta L<\delta A$, existe $B\in t_*(A)$ tal que $L$ no está debajo de $B$ y existe
+$m(L,B)$.
+\end{teo}
+\Lean{lema\_corte}
+
+\begin{proof}
+Sea $x=\delta A$. Por Ax3.a hay $F\in[x-2]$ con $A\cong L\Up F$; en particular $FuA$. Primero
+buscamos $F_2$ con
+\[
+F_2\,u\,A,\qquad \delta F_2<x,\qquad A\,u\,L\Up F_2,\qquad \exists\, m(L,F_2).
+\]
+Si existe $m(L,F)$, sirve $F_2=F$. Si no, por Ax5 y el Teorema~\ref{6.T Ax5 derivado},
+$x=\delta(L\Up F)=\delta L+\delta F-d(L,F)+1$, y hay $X\,u\,L$, $Y\,u\,F$ con $X\ns Y$ y
+$\delta X=\delta Y=d(L,F)$. Tomamos $F_2=F\Up X$. El par $F,X$ no tiene $m$ (una cota común
+estaría debajo de $L$ y de $F$), y el par $Y\ns X$ está debajo de $F$ y de $X$, así que
+$d(F,X)=\delta X$ y
+\[
+\delta F_2=\delta F+\delta X-d(F,X)+1=\delta F+1=x-1 .
+\]
+Además $F_2\,u\,A$ (porque $F$ y $X$ lo están), $L\Up F\,u\,L\Up F_2$ y $X$ es una cota inferior
+común de $L$ y $F_2$.
+
+Por el Lema~\ref{A.L coatomo} hay $B\in t_*(A)$ con $F_2\,u\,B$. Si $L$ estuviera debajo de $B$,
+también lo estaría $L\Up F_2$, y con ella $A$, que tiene un nivel más que $B$. Una cota inferior
+común de $L$ y $F_2$ es cota inferior común de $L$ y $B$, así que existe $m(L,B)$.
+\end{proof}
+
+\begin{ejem}
+El paso de $F$ a $F_2$ hace falta. En LibreP (Modelo~\ref{M.LibreP}), con $A=6$ y $L=2$, Ax3.a
+puede dar $F=3/5$, pues $2\Up(3/5)=6$, y no existe $m(2,3/5)$. Del mismo modo, el predecesor
+$3\in t_*(6)$ no contiene a $2$ pero tampoco tiene $m$ con él. Un $B$ como el del lema es, por
+ejemplo, $6/5$, con $2\Dn(6/5)=2/5$.
+\end{ejem}
+
+\subsection*{Clases $(A)_C$}
+
+\begin{teo}[Tamaño de $(A)_C$] \label{A.T clases}
+Para todos $A,C\in\C$, la clase $(A)_C$ (Definición~\ref{S.D eC}) contiene algún $B\ncong A$ si y
+solo si $C$ no está debajo de $A$. Más precisamente:
+\begin{itemize}
+\item[a)] Si $CuA$, la clase $(A)_C$ es la clase de congruencia de $A$.
+\item[b)] Si existe $m(A,C)$ y no $CuA$, hay $B\in(A)_C$ con $B\ncong A$.
+\item[c)] Si no existe $m(A,C)$, hay $B\in(A)_C$ con $B\ncong A$.
+\end{itemize}
+\end{teo}
+\Lean{clase\_completa, clase\_sin\_m, clase\_completa\_minimo}
+
+\begin{proof}
+a) y b) son el Teorema~\ref{S.T riqueza}. c) Sea $E=A\Up C$. Como no hay $m(A,C)$, $C$ no está
+debajo de $A$ ni $A$ debajo de $C$, y $\delta A<\delta E$, $\delta C<\delta E$. Basta encontrar
+$B\in[\delta A]$, $B\ncong A$, con $B\Up C\cong E$.
+
+\textit{Caso $\delta E=\delta A+1$.} El lema de corte aplicado a $CuE$ da $B\in t_*(E)$ con $C$ no
+debajo de $B$ y con $m(C,B)$. Entonces $\delta B=\delta A$, $B\ncong A$ (si no, existiría
+$m(C,A)$) y $B\Up C\cong E$ por el Lema~\ref{A.L cubre}.
+
+\textit{Caso $\delta E>\delta A+1$.} Sea $d=d(A,C)$ y sean $X\,u\,A$, $Q\,u\,C$ con $X\ns Q$ y
+$\delta X=\delta Q=d$ (Ax5). El par $Q,A$ no tiene $m$ y $X\ns Q$ está debajo de ellos, así que
+$d(Q,A)=d$ y $\delta(Q\Up A)=\delta A+1<\delta E$. Por Ax3.a aplicado a $Q\,u\,E$ hay
+$B\in[\delta A]$ con $E\cong Q\Up B$. Si fuera $B\cong A$, tendríamos $E\cong Q\Up A$, de nivel
+$\delta A+1$. Por último $B\Up C\,u\,E$, y $Q\,u\,C$ da $E\cong Q\Up B\,u\,B\Up C$, así que
+$B\Up C\cong E=A\Up C$.
+\end{proof}
+
+\noindent En particular, $e_C$ es la congruencia en el nivel de $A$ exactamente cuando $CuA$. El
+resultado vale con o sin pares \nsnombre, y en todo nivel.
+
+\subsection*{Relaciones que preservan $t$}
+
+\begin{prop}[Proposición~\ref{S.P iso}.b] \label{A.P iso b}
+Sea $\varphi:\C\to\mathcal A$ una función sobreyectiva entre estructuras de conglomerado con
+$AtB\Leftrightarrow\varphi(A)\,t'\,\varphi(B)$. Entonces, para todos $A,B\in\C$,
+\[
+A\cong B\iff\varphi A\cong\varphi B,\qquad AuB\iff\varphi A\,u'\,\varphi B .
+\]
+No usa axiomas, solo D0 y D1.
+\end{prop}
+\Lean{prop91b\_cong, prop91b\_u}
+
+\begin{proof}
+Congruencia. Si $A\cong B$, sea $CtA$ (D1); entonces $CtB$ y, por D0 en $\mathcal A$, $\varphi A$
+y $\varphi B$ están en el nivel de $\varphi C$ más uno. Todo predecesor de $\varphi A$ es
+$\varphi Z$ (sobreyectividad), y $\varphi Z\,t'\,\varphi A\Leftrightarrow ZtA\Leftrightarrow
+ZtB\Leftrightarrow\varphi Z\,t'\,\varphi B$. El recíproco es igual, leyendo las equivalencias al
+revés.
+
+Relación $u$. Una sucesión $D_{\delta A}\,t\cdots t\,D_{\delta B}$ de $A$ a $B$ se lleva en
+$\varphi D_{\delta A}\,t'\cdots t'\,\varphi D_{\delta B}$, y los extremos siguen siendo congruentes
+a $\varphi A$ y $\varphi B$. Recíprocamente, una sucesión $E_j$ de $\varphi A$ a $\varphi B$ se
+levanta eligiendo $P_j$ con $\varphi P_j=E_j$: como $\varphi$ refleja $t$, $P_j\,t\,P_{j+1}$; y
+como refleja $\cong$, $P$ empieza en un objeto congruente a $A$ y termina en uno congruente a $B$.
+\end{proof}
+
+\subsection*{Cardinalidad de $t_*(A)$}
+
+\begin{teo} \label{A.T tinf}
+Para todo $A\in\C$, $|t_*(A)|_c\ge\aleph_0$ (Definición~\ref{S.D ccard}). Vale en todo modelo del
+sistema mínimo, tenga o no pares sin $m$; no usa Ax1.
+\end{teo}
+\Lean{tInf\_infinito, tInf\_infinito\_cociente, tInf\_infinito\_minimo}
+
+\begin{proof}
+Sea $L_0$ con $L_0\,u\,A$ y $\delta L_0=\delta A-1$. Dado $L_n$ con $L_n\,u\,A$ y $\delta
+L_n<\delta A$, el lema de corte da $B_n\in t_*(A)$ con $L_n$ no debajo de $B_n$ y con $m(L_n,B_n)$;
+ponemos $L_{n+1}=L_n\Dn B_n$. Así $L_{n+1}\,u\,L_n\,u\,A$, y por inducción $L_m\,u\,B_k$ para todo
+$k<m$. Si $B_k\cong B_m$ con $k<m$, entonces $L_m\,u\,B_m$, contra la elección de $B_m$. Luego
+$n\mapsto\bar B_n$ es inyectiva.
+\end{proof}
+
+\noindent Es la prueba del Teorema~\ref{S.T tinf}.a, donde el paso «$B_n$ dado por Ax3.a» se
+sustituye por el lema de corte: Ax3.a da un predecesor que no contiene a $L_n$, pero en presencia de
+pares \nsnombre\ ese predecesor puede no tener $m$ con $L_n$, como el $3$ del ejemplo anterior.

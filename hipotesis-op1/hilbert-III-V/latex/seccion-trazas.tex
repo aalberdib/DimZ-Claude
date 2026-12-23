@@ -1,0 +1,42 @@
+% Para integrar en la subsección «Playfair completo pide exactamente un hiperplano quitado»
+% (NE.S kH), después de la observación sobre los análogos finitos; reemplaza el párrafo que dice
+% que para k>=2 queda abierto, y retira el ítem «Paralelas y trazas» del Apéndice C.
+% Fuente Lean: hipotesis-op1/hilbert-III-V/lean/NoEuclidiana/Trazas.lean.
+
+\begin{teo}[Paralelas y trazas] \label{NE.T trazas}
+Sea $\K$ un cuerpo, $I\subset\mathbb Z$ finito no vacío, $H_i=\{f:\ f(i)=0\}$ y
+$\Omega_I=\{f:\ f(i)\neq0 \text{ para todo } i\in I\}$. En $\LinO$ con $\Omega=\Omega_I$, para dos
+objetos $C$, $D$ de cualquier nivel:
+\[
+C\pll D \iff \delta C=\delta D \ \text{ y }\ C\cap H_i=D\cap H_i \ \text{ para todo } i\in I.
+\]
+Además, si $C\neq D$ son paralelas, todas sus trazas coinciden con $T=C\cap D$, que tiene un nivel
+menos que $C$ y está contenido en todos los hiperplanos quitados. Con $I=\{0,\dots,k-1\}$ se obtiene
+la familia $\Omega_k$ para todo $k\ge1$; con $k=1$, la Proposición~\ref{8.P modelos}.b.
+\end{teo}
+\Lean{dComun\_omega, dComun\_traza, paraleloDir\_de\_trazas, trazas\_comunes,
+paraleloDir\_iff\_trazas, omegaK\_eq, paraleloDir\_iff\_trazas\_K}
+
+\begin{proof}[Idea]
+Se usa $d(C,X)=\dim(C\cap X)+\varepsilon$, con $\varepsilon=0$ si $C\cap X$ tiene un vector de
+$\Omega$ y $\varepsilon=1$ si no (dimensiones relativas).
+
+($\Leftarrow$) Si $C\neq D$ tienen la misma traza en $H_i$, esa traza está en $C\cap D$ y las dos
+tienen un nivel menos que $C$; luego todas las trazas son $T=C\cap D$. Para todo $X$: si $C\cap X$
+tiene un vector de $\Omega$, ese vector no está en $T$ y $\dim(C\cap X)=\dim(T\cap X)+1$; si no,
+todo vector de $C\cap X$ fuera de $T$ estaría fuera de todos los $H_i$, es decir en $\Omega$, así
+que $C\cap X=T\cap X$. En los dos casos $d(C,X)=\dim(T\cap X)+1$, y lo mismo vale para $D$.
+
+($\Rightarrow$) Con $X=C$ se obtiene que $T=C\cap D$ tiene un nivel menos que $C$. Si $T\not\subset
+H_i$, sea $U=C\cap H_i$ y $X=U+\gen{w}$, con $w\in\Omega$ fuera de $C+D$ (coordenada $1$ en cada
+$i\in I$ y en un índice lejano). Entonces $X\cap C=U$, sin vectores de $\Omega$, y
+$X\cap D=T\cap H_i$, de dos niveles menos que $C$: $d(C,X)=\delta C$ y $d(D,X)\le\delta C-1$,
+contra el paralelismo. Luego $T\subset H_i$ y, por niveles, $C\cap H_i=T=D\cap H_i$.
+\end{proof}
+
+\begin{obs}
+La prueba no usa que $\K$ sea infinito. Con $k=0$ no hay paralelas distintas, y la condición de
+trazas sería vacía; por eso se pide $I$ no vacío. Junto con el Teorema~\ref{NE.T kH}: con $k\ge2$
+las paralelas se describen igual que en el modelo afín (misma traza en cada hiperplano quitado);
+lo que se pierde es la existencia de una paralela por cada punto exterior.
+\end{obs}

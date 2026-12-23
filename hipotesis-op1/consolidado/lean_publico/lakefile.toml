@@ -1,0 +1,106 @@
+name = "consolidado"
+defaultTargets = ["Dimz", "Hilbert", "Consolidado", "Canedo", "IndepD", "BaseMin", "Congruencia", "Resto", "DistribMin", "Secciones", "Abiertos", "Orden", "OrdenFinal", "Transitividad", "OperadorP", "NoEuclidiana", "SinRombos", "PaschAxO2", "Ax1Orden", "FondosInternos", "HilbertIIIV", "OrdenFondos", "OrdenLinK"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_lib]]
+name = "Dimz"
+globs = ["Dimz.+"]
+
+[[lean_lib]]
+name = "Hilbert"
+globs = ["Hilbert.+"]
+
+[[lean_lib]]
+name = "Consolidado"
+globs = ["Consolidado.+"]
+
+[[lean_lib]]
+name = "Canedo"
+globs = ["Canedo.+"]
+
+[[lean_lib]]
+name = "Resto"
+globs = ["Resto.+"]
+
+[[lean_lib]]
+name = "IndepD"
+globs = ["IndepD.+"]
+
+[[lean_lib]]
+name = "Secciones"
+globs = ["Secciones.+"]
+
+[[lean_lib]]
+name = "Orden"
+globs = ["Orden.+"]
+
+[[lean_lib]]
+name = "Transitividad"
+globs = ["Transitividad.+"]
+
+[[lean_lib]]
+name = "DistribMin"
+globs = ["DistribMin.+"]
+
+[[lean_lib]]
+name = "Congruencia"
+globs = ["Congruencia.+"]
+
+[[lean_lib]]
+name = "BaseMin"
+globs = ["BaseMin.+"]
+
+[[lean_lib]]
+name = "Abiertos"
+globs = ["Abiertos.+"]
+
+[[lean_lib]]
+name = "OrdenFinal"
+globs = ["OrdenFinal.+"]
+
+[[lean_lib]]
+name = "OperadorP"
+globs = ["OperadorP.+"]
+
+[[lean_lib]]
+name = "NoEuclidiana"
+globs = ["NoEuclidiana.+"]
+
+[[lean_lib]]
+name = "SinRombos"
+globs = ["SinRombos.+"]
+
+[[lean_lib]]
+name = "PaschAxO2"
+globs = ["PaschAxO2.+"]
+
+[[lean_lib]]
+name = "Ax1Orden"
+globs = ["Ax1Orden.+"]
+
+[[lean_lib]]
+name = "FondosInternos"
+globs = ["FondosInternos.+"]
+
+[[lean_lib]]
+name = "HilbertIIIV"
+globs = ["HilbertIIIV.+"]
+
+[[lean_lib]]
+name = "OrdenFondos"
+globs = ["OrdenFondos.+"]
+
+[[lean_lib]]
+name = "OrdenLinK"
+globs = ["OrdenLinK.+"]
