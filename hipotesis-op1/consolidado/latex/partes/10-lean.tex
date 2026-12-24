@@ -4,11 +4,11 @@
 
 El proyecto Lean que acompaña a este documento está organizado en bibliotecas:
 \texttt{Dimz} (estructura, axiomas, operadores, modelos e independencia), \texttt{Hilbert} (grupo I
-sobre un fondo y ventanas-plano sin Desargues), \texttt{HilbertIIIV} (Desargues espacial y en todo plano de un espacio; anillo de coordenadas), \texttt{Consolidado} (sistema mínimo y resumen), \texttt{Canedo} (modelo monoidal y
+sobre un fondo y ventanas-plano sin Desargues), \texttt{HilbertIIIV} (Desargues espacial y en todo plano de un espacio; anillo de coordenadas con tres puntos por recta, planos pequeños, el plano $K^2$, el anillo de $\Lin\K$, orden y continuidad en coordenadas), \texttt{EspacioKn} (el espacio $K^n$ y el teorema de Veblen--Young completo), \texttt{CongruenciaIII} (grupo III de Hilbert en coordenadas), \texttt{Consolidado} (sistema mínimo y resumen), \texttt{Canedo} (modelo monoidal y
 familia de ortantes), \texttt{IndepD} y \texttt{BaseMin} (base mínima: Axioma~D, normalización y D0--D2 como teoremas), \texttt{Resto} (retículo, defecto
 de distributividad y regularidad pivotal), \texttt{DistribMin} (recíproco de Dedekind, condición mínima estructural y distributividad de LibreP), \texttt{SinRombos} (subretículos sin rombos), \texttt{Secciones} (Secciones~\ref{sec.conjuntista}
 a~\ref{sec.lineal}), \texttt{Orden} y \texttt{OrdenFinal} (separación, grupo II y orden en cada modelo), \texttt{OrdenLinK} (orden en $\Lin\K$ para todo cuerpo), \texttt{PaschAxO2} (Pasch en las cartas equivale a (O2)), \texttt{OrdenFondos} (orden entre fondos y coherencia entre niveles), \texttt{Ax1Orden} (Ax1 con orden), \texttt{OperadorP} (pares sin cota inferior común), \texttt{Transitividad}
-(paralelismo), \texttt{NoEuclidiana} (fondos ideales, modelos afín y de Klein), \texttt{FondosInternos} (fondos descritos por sus puntos, subespacio oculto), \texttt{Congruencia} (propiedad fundamental de la congruencia y familias finitas) y
+(paralelismo), \texttt{NoEuclidiana} (fondos ideales, modelos afín y de Klein), \texttt{FondosInternos} (fondos descritos por sus puntos, subespacio oculto, propiedad del haz, modelos sin envolvente modular y completación libre), \texttt{Congruencia} (propiedad fundamental de la congruencia y familias finitas) y
 \texttt{Abiertos} (lema de corte). Cada resultado formalizado lleva al pie el nombre de su teorema; la tabla reúne los
 principales.
 
@@ -34,8 +34,29 @@ Teoremas~\ref{7.T GI1-5}--\ref{7.T existencia} & \lean{GI1}, \dots, \lean{GI8}, 
 Proposición~\ref{O.P corte} & \lean{corte}, \lean{corte\_eq} \\ \hline
 Teorema~\ref{7.T sistema minimo} & \lean{hilbert\_grupo\_I} \\ \hline
 Teoremas~\ref{H.T desesp}, \ref{H.T vy} & \lean{desargues\_espacial}, \lean{paso\_espacial}, \lean{desargues\_plano}, \lean{desargues\_en\_ventana} \\ \hline
-Teoremas~\ref{H.T grupo}, \ref{H.T anillo}, \ref{H.T anillo ventana} & \lean{desargues\_paralelas}, \lean{grupo}, \lean{subgrupo}, \lean{uniq}, \lean{anillo}, \lean{libre\_de\_puntos}, \lean{anillo\_en\_ventana}, \lean{anillo\_en\_ventana\_inf} \\ \hline
 Teorema~\ref{H.T nodes} & \lean{instProducto}, \lean{producto\_sistema}, \lean{existe\_nivel}, \lean{Sub.generada\_plano}, \lean{desargues\_inc\_de\_ventana}, \lean{ventana\_plano\_sin\_desargues}, \lean{ventana\_plano\_sin\_desargues\_lin} \\ \hline
+Teorema~\ref{H.T grupo} & \lean{desargues\_paralelas}, \lean{tr\_unico}, \lean{tercera\_paralela}, \lean{T\_rep}, \lean{T\_cambio}, \lean{T\_conm}, \lean{T\_comp}, \lean{T\_inv}, \lean{grupo}, \lean{subgrupo} \\ \hline
+Teorema~\ref{H.T anillo} & \lean{desargues\_centro}, \lean{libre\_por\_O}, \lean{Hm\_comp}, \lean{Hm\_inv}, \lean{Hm\_dil}, \lean{Hm\_suma}, \lean{uniq}, \lean{mul\_asoc}, \lean{suma\_mul}, \lean{mul\_inv}, \lean{anillo}, \lean{esAnillo} \\ \hline
+Teorema~\ref{H.T anillo ventana} & \lean{desPl\_de\_ventana}, \lean{puntos\_de\_ventana}, \lean{carta\_en\_ventana}, \lean{anillo\_en\_ventana\_tres} \\ \hline
+Proposición~\ref{H.T finitos} & \lean{conm\_de\_finita}, \lean{orden\_potencia\_primo} \\ \hline
+Proposición~\ref{H.T orden2} & \lean{desPl\_orden2}, \lean{anillo\_orden2} \\ \hline
+Proposición~\ref{H.T pequenos} & \lean{lin\_generada}, \lean{lin\_tresPuntos}, \lean{lin\_card}, \lean{lin\_anillo}, \lean{planos\_en\_todo\_nivel} \\ \hline
+Teorema~\ref{H.T plano K2} & \lean{T\_dir}, \lean{resta\_val}, \lean{dif\_O}, \lean{modulo}, \lean{linea\_O}, \lean{rectas}, \lean{base}, \lean{plano\_K2}, \lean{plano\_K2\_en\_ventana\_tres} \\ \hline
+Teorema~\ref{H.T anillo LinK} & \lean{vec\_existe}, \lean{indep}, \lean{suma\_vec}, \lean{mul\_vec}, \lean{psi\_biy}, \lean{anillo\_K}, \lean{anillo\_lin\_K}, \lean{anillo\_lin\_real} \\ \hline
+Teorema~\ref{H.T anillo ordenado} & \lean{dos\_lados}, \lean{entre\_trans}, \lean{infinitos}, \lean{persp2}, \lean{sep\_suma}, \lean{sep\_mul}, \lean{uno\_mas\_uno}, \lean{pos\_tri}, \lean{pos\_add}, \lean{pos\_mul}, \lean{anillo\_ordenado}, \lean{infinitas\_de\_orden}, \lean{anillo\_ordenado\_en\_ventana} \\ \hline
+Teorema~\ref{H.T continuidad} & \lean{conm\_de\_arq}, \lean{arq\_de\_completo}, \lean{real\_de\_arq}, \lean{real\_de\_completo}, \lean{campo\_de\_arq}, \lean{real\_de\_completa}, \lean{continuidad\_en\_ventana} \\ \hline
+Lema~\ref{H.L prisma} & \lean{EspAf.prisma} \\ \hline
+Teorema~\ref{H.T sin plano} & \lean{EspAf.T\_indep}, \lean{EspAf.hm\_transporte}, \lean{EspAf.mul\_indep}, \lean{EspAf.Kc\_add}, \lean{EspAf.Kc\_mul} \\ \hline
+Teorema~\ref{H.T espacio Kn} & \lean{EspAf.sumaE\_asoc}, \lean{EspAf.mulE\_sumaE}, \lean{EspAf.rectasE}, \lean{EspAf.isoAfin}, \lean{EspAf.dim\_subesp}, \lean{EspAf.dim\_total}, \lean{EspAf.isoDirec}, \lean{EspAf.direccion\_subesp}, \lean{EspAf.espacio\_Kn}, \lean{espacio\_Kn\_en\_ventana} \\ \hline
+Teorema~\ref{H.T anillo unico} & \lean{EspAf.sumaE\_origen}, \lean{EspAf.mulE\_origen}, \lean{EspAf.anillo\_unico} \\ \hline
+Teorema~\ref{H.T vy completo} & \lean{EspAf.isoTotal}, \lean{nivel\_dim}, \lean{ventana\_de\_subespacios}, \lean{veblen\_young} \\ \hline
+Proposición~\ref{H.P Rn} & \lean{EspAf.espacio\_de\_anillo}, \lean{espacio\_Rn} \\ \hline
+Proposición~\ref{H.P lin Kn} & \lean{lin\_ventanas\_en\_todo\_nivel}, \lean{lin\_ventana\_Kn}, \lean{lin\_espacio\_Kn} \\ \hline
+Teorema~\ref{H.T congruencia} & \lean{entre\_iff}, \lean{conmutativo}, \lean{pitagorico}, \lean{existe\_III}, \lean{congruencia\_iff}, \lean{congruencia\_en\_ventana} \\ \hline
+Proposición~\ref{H.P congruencia partes} & \lean{sin\_transporte\_carta}, \lean{Coo.sin\_transporte}, \lean{Coo.transporte\_iff}, \lean{representacion} \\ \hline
+Teorema~\ref{H.T congruencia dato} & \lean{congruencia\_no\_unica}, \lean{no\_invariante}, \lean{ortogonalidad\_de\_III}, \lean{iota\_determina}, \lean{perp\_iff} \\ \hline
+Corolario~\ref{H.C congruencia continuidad} & \lean{congruencia\_arq}, \lean{congruencia\_completa} \\ \hline
+Ejemplo~\ref{H.E congruencia} & \lean{no\_racional}, \lean{si\_real} \\ \hline
 Proposición~\ref{8.P p} & \lean{prop11\_2a}, \lean{prop11\_2b}, \lean{prop11\_2c}, \lean{prop11\_2d}, \lean{prop11\_2\_minimo} \\ \hline
 Proposición~\ref{8.P paralelas} & \lean{paraleloDir\_equiv}, \lean{dirLe\_trans}, \lean{cadena\_dir}, \lean{paraleloO\_de\_dir} \\ \hline
 Teorema~\ref{8.T Playfair unicidad} & \lean{playfair\_unicidad} \\ \hline
@@ -65,6 +86,7 @@ Definición~\ref{FI.D haz}, Teorema~\ref{FI.T haz} & \lean{PropHaz}, \lean{en\_d
 Definición~\ref{FI.D bloques}, Teorema~\ref{FI.T bloques} & \lean{RedLocal}, \lean{producto}, \lean{producto\_sistema}, \lean{cota\_prod}, \lean{GeoBloques.instRedLocal}, \lean{rk\_sup\_pt}, \lean{modular\_inter}, \lean{mu\_estricto'}, \lean{mu\_par'} \\ \hline
 Ejemplo~\ref{FI.E witt}, Teorema~\ref{FI.T witt} & \lean{Witt.G}, \lean{Witt.M\_sistema}, \lean{Witt.witt\_haz\_falla}, \lean{Witt.witt\_no\_haz}, \lean{Witt.witt\_sin\_envolvente}, \lean{Witt.witt\_pares\_ideales} \\ \hline
 Teorema~\ref{FI.T config} & \lean{Config5}, \lean{triangulo\_falla\_nivel}, \lean{triangulo\_falla} \\ \hline
+Proposición~\ref{FI.P libre}, Corolario~\ref{FI.C sin envolvente} & \lean{Libre.etapa}, \lean{Libre.inv\_paso}, \lean{Libre.geo}, \lean{Libre.cuatro\_ini}, \lean{Libre.completacion}, \lean{Diez.hip}, \lean{Diez.triangulo\_no\_sale} \\ \hline
 Teorema~\ref{O.T hilbert II} & \lean{hilbert\_II1}, \lean{hilbert\_II2}, \lean{hilbert\_II3}, \lean{hilbert\_II4} \\ \hline
 Teorema~\ref{O.T D} & \lean{D\_tres\_puntos}, \lean{dos\_puntos\_si\_D0}, \lean{orden\_vacio\_si\_D0} \\ \hline
 Teoremas~\ref{O.T lin}, \ref{O.T F3} & \lean{lin\_AxO1}, \lean{lin\_AxO2}, \lean{lin\_entre\_no\_vacio}, \lean{AxO1\_no\_se\_deduce} \\ \hline

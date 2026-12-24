@@ -138,7 +138,10 @@ isomorfa al retículo de subespacios de $\K^n\cong S_{a+n}/S_a$ (de $\R^n$ si $\
 $\R^n$ aparece en todas las alturas de $\Z$, también por completo en niveles negativos.
 \textit{Cumple:} el sistema mínimo; es modular pero \textbf{no} distributivo (contiene un rombo
 $M_3$: tres rectas de un plano por el origen); \textit{toda} ventana es generada, y toda ventana de
-altura 4 es un espacio proyectivo tridimensional que cumple GI1--GI8.
+altura 4 es un espacio proyectivo tridimensional que cumple GI1--GI8. \textit{Coordenadas:} el
+anillo de coordenadas de cada plano es $\K$ y los puntos afines de cada ventana son $\K^n$, en todo
+nivel (Teorema~\ref{H.T anillo LinK}, Proposición~\ref{H.P lin Kn}); con $|\K|=2,3,4,5$ da planos de
+orden $2$ a $5$ en todo nivel (Proposición~\ref{H.T pequenos}).
 \textit{Todos los pares con $m$:} si todo par tiene $m$, el cociente es un retículo modular graduado
 por $\delta$ (Teorema~\ref{R.T valuado}); recíprocamente, todo retículo graduado modular con las
 propiedades de cubrimiento y de salida es un modelo en el que todo par tiene $m$
@@ -242,14 +245,14 @@ en las dos); $\cong$ es la igualdad.
 \textit{Pares sin $m$:} dos objetos tienen cota inferior común si y solo si sus planos en $G$ se cortan.
 \textit{Niveles negativos:} los de $\Lin\Q$; $(x,S_a)$ tiene nivel $r(x)+a$, para todo $a\in\Z$.
 \textit{Ejemplos:} $G=W_{22}$, los $22$ puntos y las $77$ hexadas del sistema de Steiner $S(3,6,22)$
-(Ejemplo~\ref{FI.E witt}); o la geometría de la completación libre (Proposición~\ref{FI.P libre},
-prueba en papel).
+(Ejemplo~\ref{FI.E witt}); o la geometría de la completación libre de la configuración de cinco rectas
+(Proposición~\ref{FI.P libre}).
 \textit{Cumple:} el sistema completo, Ax1--Ax5 (Teorema~\ref{FI.T bloques}), con pares sin $m$.
 \textit{Muestra:} con $W_{22}$, falla la propiedad del haz en todo nivel y no hay envolvente modular
 (Teorema~\ref{FI.T witt}); con la completación libre, falla la propiedad del triángulo
-(Teorema~\ref{FI.T config}).
+(Teorema~\ref{FI.T config}, Corolario~\ref{FI.C sin envolvente}).
 \end{modelo}
-\Lean{producto\_sistema, Witt.M\_sistema, Witt.witt\_sin\_envolvente, triangulo\_falla}
+\Lean{producto\_sistema, Witt.M\_sistema, Witt.witt\_sin\_envolvente, triangulo\_falla, Diez.triangulo\_no\_sale}
 
 \subsection{Modelos que fallan algún axioma}
 
@@ -323,7 +326,7 @@ $\LinO$ & sí & según $\Omega$ & no & según $\Omega$ & incluye $\Lin$, $\Af$, 
 $\Kl$ & sí & sí & no & no & geometría hiperbólica \\ \hline
 LibreP & sí & sí & sí$^\dagger$ & -- & pares sin $m$; orden trivial \\ \hline
 $W_{22}\times\Lin\Q$ & sí & sí & no & -- & sin envolvente modular \\ \hline
-Completación libre $\times\Lin\Q$ & sí$^\ddagger$ & sí & no & -- & falla el triángulo \\ \hline
+Completación libre $\times\Lin\Q$ & sí & sí & no & -- & falla el triángulo \\ \hline
 Bloques & falla Ax5 & sí & -- & -- & $\ns$ no transitiva \\ \hline
 Duplicado del $0$ & falla Ax1 & -- & -- & -- & independencia de Ax1 \\ \hline
 Corbata; $\Z\times\{0,1\}$ & falla Ax2 & -- & -- & -- & independencia de Ax2 \\ \hline
@@ -339,4 +342,4 @@ que todo par tiene $m$, porque dos paralelas son congruentes (Proposición~\ref{
 Teorema~\ref{NE.T kH}.a); en $\Af\K$, $\Dos\,\K$ y $\Kl$ se refiere al fondo ideal de la cola $S_a$
 (Teoremas~\ref{NE.T afin} y~\ref{NE.T kH}.c, Corolario~\ref{NE.C klein}). En LibreP falla en el ejemplo
 de la Proposición~\ref{8.P modelos}.c y no se conoce un fondo donde valga.
-$^\dagger$Sobre toda cota (Teorema~\ref{R.T libreP}). $^\ddagger$La geometría de la completación libre existe por una prueba en papel (Proposición~\ref{FI.P libre}); el resto está en Lean.}
+$^\dagger$Sobre toda cota (Teorema~\ref{R.T libreP}).}

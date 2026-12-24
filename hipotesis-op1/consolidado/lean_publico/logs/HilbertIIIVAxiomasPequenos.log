@@ -1,0 +1,32 @@
+@anillo_en_ventana_tres : ∀ {α : Type u_1} [inst : Lattice α] [inst_1 : Resto.Valuado α] {o π h Ω : α},
+  Generada o Ω →
+    TresPuntos o Ω →
+      Resto.Valuado.v o + 4 ≤ Resto.Valuado.v Ω →
+        Orden.Pla o π → π ≤ Ω → Orden.Rec o h → h ≤ π → ∀ {O E : α}, Coord o π h O E → EsAnillo o π h O E
+planos_en_todo_nivel : ∀ (K : Type u_1) [inst : Field K] (n : ℤ),
+  ∃ o π h O E,
+    Resto.Valuado.v o = n ∧
+      Orden.Pla o π ∧
+        Orden.Rec o h ∧ h ≤ π ∧ Coord o π h O E ∧ Nat.card (Lin o π h O E) = Nat.card K ∧ EsAnillo o π h O E
+'HilbertIIIV.Carta.tr_dos_pares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.tercera_paralela' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.T_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.T_cambio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.T_conm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.T_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.Hm_cambio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.Hm_suma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.anillo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.plano_K2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.anillo_en_ventana_tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.plano_K2_en_ventana_tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.desPl_orden2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.anillo_orden2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.conm_de_finita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.Carta.orden_potencia_primo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.lin_generada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.lin_tresPuntos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.lin_anillo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.lin_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.planos_en_todo_nivel' depends on axioms: [propext, Classical.choice, Quot.sound]

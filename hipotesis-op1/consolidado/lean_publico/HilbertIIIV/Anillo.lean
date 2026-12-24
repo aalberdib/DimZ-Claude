@@ -128,8 +128,7 @@ theorem uniq (H : Carta o π h) (hO : Afin o π h O) {E : α} (hE : Afin o π h 
   by_cases hxl : X ≤ O ⊔ E
   swap
   · rw [key x hxl]
-  obtain ⟨P, hP, hL⟩ := H.libre [O ⊔ E] (by simp) (by simpa using H.no_plano rOE.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
+  obtain ⟨P, hP, hL⟩ := H.libre1 rOE.1
   let p : Pts o π h := ⟨P, hP⟩
   have hq : ¬ (x - p).1 ≤ O ⊔ E := by
     intro hh
@@ -335,8 +334,8 @@ noncomputable def anillo (H : Carta o π h) (C : Coord o π h O E) : DivisionRin
 
 /-- **En todo nivel**: si el plano está en una ventana generada de altura ≥ 4 con tres puntos
 por recta (donde Desargues es teorema) y cada recta del plano tiene al menos 8 puntos, cada
-recta afín por dos puntos `O ≠ E` es un anillo de división. Se excluyen solo los planos finitos
-de orden 2, 3, 4 y 5. -/
+recta afín por dos puntos `O ≠ E` es un anillo de división. Caso particular de
+`anillo_en_ventana_tres` (`Pequenos.lean`), que no pide los 8 puntos. -/
 theorem anillo_en_ventana {Ω : α} (hg : Generada o Ω) (h3 : TresPuntos o Ω)
     (h4 : v o + 4 ≤ v Ω) (hπ : Pla o π) (hπΩ : π ≤ Ω) (hh : Rec o h) (hhπ : h ≤ π)
     (h8 : Puntos o π 8) (C : Coord o π h O E) : Nonempty (DivisionRing (Lin o π h O E)) :=

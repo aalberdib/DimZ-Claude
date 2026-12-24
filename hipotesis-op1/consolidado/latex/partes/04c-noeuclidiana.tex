@@ -470,7 +470,7 @@ $T_n(p,q,r)$ son alineables dos a dos.
 
 \noindent La propiedad del triángulo es una propiedad de los modelos, no un axioma nuevo: el
 Teorema~\ref{FI.T estrella} la demuestra en toda la familia $\LinO$, el Corolario~\ref{FI.C triangulo}
-en todo modelo en que todo par tiene $m$ y en LibreP, y no se deduce del sistema mínimo: hay modelos del sistema completo, en todo nivel, donde falla (Corolario~\ref{FI.C sin envolvente}; la existencia de la geometría que se usa allí está probada en papel, Proposición~\ref{FI.P libre}).
+en todo modelo en que todo par tiene $m$ y en LibreP, y no se deduce del sistema mínimo: hay modelos del sistema completo, en todo nivel, donde falla (Corolario~\ref{FI.C sin envolvente}).
 
 \begin{teo}[El fondo máximo] \label{FI.T maximo}
 Supongamos la propiedad del triángulo. Sea $F$ un fondo no degenerado de nivel $n$ y $p,q,r$ un
@@ -821,40 +821,46 @@ $s,s'\in T_n(p,q,r)$ no alineables: la propiedad del triángulo falla.
 \Lean{Config5, triangulo\_falla\_nivel, triangulo\_falla}
 
 \begin{prop}[Completación libre] \label{FI.P libre}
-Existe una geometría de bloques con la configuración de cinco rectas del Teorema~\ref{FI.T config}.
+Sea una configuración de puntos y bloques en la que dos bloques distintos comparten a lo sumo dos
+puntos, cada bloque tiene al menos tres puntos y deja alguno afuera, y hay al menos cuatro puntos.
+Entonces se extiende a una geometría de bloques en la que los bloques iniciales conservan sus puntos
+iniciales, y todo bloque que contiene cuatro puntos iniciales es uno de los iniciales. En particular,
+existe una geometría de bloques con la configuración de cinco rectas del Teorema~\ref{FI.T config}.
 \end{prop}
-\begin{proof}
-Se parte de los diez puntos y de los nueve bloques de cuatro puntos (las uniones de dos rectas salvo
-$s\cup s'$). Dos de ellos comparten una recta o nada, así que ningún par de bloques comparte tres
-puntos. Se repiten, en etapas $k=1,2,\dots$, dos pasos sobre todo lo que existe al empezar la etapa:
-(a) para cada terna de puntos que no está en ningún bloque se agrega un bloque nuevo con exactamente esos
-tres puntos; (b) para cada par de bloques que comparten exactamente un punto se agrega un punto nuevo,
-que solo está en esos dos bloques. Ningún paso hace que dos bloques compartan tres puntos: un bloque nuevo
-de (a) tiene tres puntos que no estaban en un bloque, y un punto nuevo de (b) está en dos bloques que
-antes compartían uno solo. La geometría límite es la unión de las etapas. Toda terna aparece en
-alguna etapa y recibe bloque en la siguiente, y es único porque dos bloques con tres puntos comunes ya
-los compartirían en una etapa. Si dos bloques del límite compartieran exactamente un punto, ya lo
-compartirían exactamente en una etapa en que existen los dos y el punto, y el paso (b) de esa etapa les
-daría otro. Cada bloque tiene al menos tres puntos y no es todo, porque siempre se agregan puntos nuevos.
-Por último, un bloque nuevo tiene tres puntos al nacer y después solo recibe puntos nuevos; por eso los
-únicos bloques con cuatro o más de los diez puntos iniciales son los nueve iniciales, que solo reciben
-puntos nuevos. Así, $s\cup s'$ no queda en ningún bloque y el bloque de $p\cup q$ no contiene puntos de
-$r$.
+\Lean{Libre.mem, Libre.etapa, Libre.Inv, Libre.inv\_paso, Libre.geo, Libre.cuatro\_ini, Libre.completacion, Diez.hip}
+\begin{proof}[Idea]
+Los puntos y bloques llevan nombre: los iniciales; un punto nuevo por cada par de bloques, que está
+solo en esos dos; y un bloque nuevo por cada terna de puntos, que contiene solo esa terna y los puntos
+nuevos que se le agreguen. Así la pertenencia queda fijada por el nombre, y las etapas
+$k=0,1,2,\dots$ solo deciden qué nombres existen. En cada etapa se agregan a la vez: (a) un bloque por
+cada terna de puntos existentes que no está en ningún bloque; (b) un punto por cada par de bloques
+existentes que comparten exactamente un punto. Ningún paso hace que dos bloques compartan tres
+puntos: un bloque nuevo de (a) solo tiene su terna entre los puntos existentes, y un punto nuevo de (b)
+está solo en sus dos bloques, que antes compartían un punto. Cada punto nuevo de (b) tiene además, en
+sus dos bloques, otro punto común más viejo. La geometría límite es la unión de las etapas. Toda terna
+aparece en alguna etapa y recibe bloque en la siguiente; es único, porque dos bloques con tres puntos
+comunes ya los compartirían en una etapa. Si dos bloques del límite compartieran exactamente un punto,
+lo compartirían exactamente en una etapa en que existen los dos y el punto, y el paso (b) de esa etapa
+les daría otro. Un bloque nuevo contiene solo tres puntos iniciales, los de su terna; por eso los
+bloques con cuatro puntos iniciales son los iniciales. Con los diez puntos y los nueve bloques de cuatro
+puntos (las uniones de dos rectas salvo $s\cup s'$), las hipótesis y la configuración se comprueban
+por cálculo.
 \end{proof}
 
 \begin{coro}[El sistema mínimo no da la propiedad del triángulo] \label{FI.C sin envolvente}
 En todo nivel $n\in\Z$ hay modelos del sistema completo (Ax1 a Ax5) donde
 \begin{itemize}
 \item[a)] la propiedad del haz falla y no hay envolvente modular ($W_{22}\times\Lin\Q$);
-\item[b)] la propiedad del triángulo falla (la completación libre por $\Lin\Q$).
+\item[b)] la propiedad del triángulo falla (la completación libre de la configuración de cinco rectas
+por $\Lin\Q$).
 \end{itemize}
 Así, la propiedad del triángulo, y con ella la descripción de los fondos ideales por un subespacio
 oculto, no sale del sistema mínimo.
 \end{coro}
+\Lean{Witt.witt\_sin\_envolvente, Diez.triangulo\_no\_sale}
 
-\noindent Lean prueba a) completa y, para b), que la propiedad falla en toda geometría de bloques con
-la configuración de cinco rectas; la existencia de esa geometría (Proposición~\ref{FI.P libre}) es una
-prueba en papel. No se conoce una geometría de bloques finita con esa configuración.
+\noindent Todo el Corolario está probado en Lean, sin axiomas nuevos. No se conoce una geometría de
+bloques finita con la configuración de cinco rectas.
 
 \subsection{Resumen}\label{NE.S resumen}
 

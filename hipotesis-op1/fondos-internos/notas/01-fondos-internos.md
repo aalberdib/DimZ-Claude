@@ -153,3 +153,12 @@ falta una quinta recta r (configuración de diez puntos).
 Entrega: latex/seccion-haz.tex (revisada), latex/seccion-sin-envolvente.tex,
 apendice-lean-filas-sin-envolvente.tex, cambios-consolidado-sin-envolvente.md,
 prueba-insertada-sin-envolvente.pdf (120 p.).
+
+## 12. Vuelta 6 (2026-12-22, integrada el 2026-12-23): completación libre en Lean
+
+`Completacion.lean` formaliza la completación libre (Proposición FI.P libre, ahora enunciada para toda
+configuración inicial en que dos bloques comparten a lo sumo dos puntos) y `Diez.lean` la aplica a la
+configuración de diez puntos: `Diez.triangulo_no_sale`. Con eso todo el Corolario FI.C sin envolvente está
+en Lean; ya no queda ninguna parte «en papel». Revisión del consolidado (2026-12-23): enunciado de
+`triangulo_no_sale` comprobado, compilación sin errores, 86 `#print axioms` estándar, sin `sorry`.
+Integrado en el consolidado (secciones FI, catálogo de modelos y Apéndice Lean).

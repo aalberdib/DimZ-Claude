@@ -13,6 +13,12 @@ generada de altura ≥ 4 con tres puntos por recta: `desPl_de_ventana`) y una re
   (cuarto vértice del paralelogramo `A B X'X`).
 * `tr_cambio`: la traslación queda determinada por cualquier par `X ↦ tr A B X`.
 
+**Versión para planos pequeños.** La `Carta` solo pide tres puntos por recta (antes, una elección
+libre que salía de ocho). Los puntos auxiliares se eligen caso por caso: en `T_rep` hace falta una
+tercera paralela solo si la recta tiene tres puntos afines, y entonces existe
+(`tercera_paralela`); la composición sale de la conmutatividad (`T_conm`), que en una recta con
+exactamente tres puntos afines se prueba contando. Los nombres y enunciados anteriores se conservan.
+
 No se agrega ningún axioma.
 -/
 
@@ -53,18 +59,22 @@ structure Carta (o π h : α) : Prop where
   rh : Rec o h
   hle : h ≤ π
   des : DesPl o π
-  /-- Elección genérica: hay un punto afín fuera de hasta seis objetos que no contienen a `π`.
-  Se deduce de que toda recta de `π` tenga al menos 8 puntos (`Carta.de_puntos`); excluye
-  solo los planos finitos de orden ≤ 5. -/
-  libre : ∀ L : List α, L.length ≤ 6 → (∀ l ∈ L, ¬ π ≤ l) → ∃ Z, Afin o π h Z ∧ ∀ l ∈ L, ¬ Z ≤ l
+  /-- Hay un punto afín. -/
+  punto : ∃ P, Afin o π h P
+  /-- Toda recta del plano tiene al menos tres puntos (el mínimo de un plano proyectivo). -/
+  tres : Puntos o π 3
 
 variable {o π h : α}
 
-/-- **Carta desde el número de puntos**: plano desarguesiano con un punto afín y al menos 8
-puntos por recta. -/
+/-- **Carta desde tres puntos por recta**: plano desarguesiano con un punto afín. Incluye los
+planos de orden 2, 3, 4 y 5. -/
+theorem Carta.de_tres (hπ : Pla o π) (hh : Rec o h) (hhπ : h ≤ π) (hd : DesPl o π)
+    (hA : ∃ P, Afin o π h P) (h3 : Puntos o π 3) : Carta o π h := ⟨hπ, hh, hhπ, hd, hA, h3⟩
+
+/-- Versión con 8 puntos por recta (el enunciado anterior; ahora caso particular). -/
 theorem Carta.de_puntos (hπ : Pla o π) (hh : Rec o h) (hhπ : h ≤ π) (hd : DesPl o π)
     (hA : ∃ P, Afin o π h P) (h8 : Puntos o π 8) : Carta o π h :=
-  ⟨hπ, hh, hhπ, hd, fun L hl hL => libre_de_puntos hπ hh hhπ hA L (Puntos.mono h8 (by omega)) hL⟩
+  .de_tres hπ hh hhπ hd hA (h8.mono (by omega))
 
 namespace Carta
 
@@ -129,6 +139,33 @@ theorem paralelas_corte (H : Carta o π h) {A X d Y : α} (hA : Afin o π h A) (
   have pX := H.por_dir hX hd hdh
   exact H.unico pA.2.1 pX.2.1 pA.2.2.1 pX.2.2.1 (fun e => hXA (e ▸ le_sup_left)) hd le_sup_right
     le_sup_right hY h1 h2
+
+/-! ## Elecciones que solo piden tres puntos por recta -/
+
+theorem no_plano (H : Carta o π h) {l : α} (hl : Rec o l) : ¬ π ≤ l := by
+  intro hle
+  have := v_mono hle
+  rw [H.pla.2, hl.2] at this; omega
+
+/-- Un punto afín fuera de una recta. -/
+theorem libre1 (H : Carta o π h) {l : α} (hl : Rec o l) : ∃ Z, Afin o π h Z ∧ ¬ Z ≤ l := by
+  obtain ⟨Z, hZ, hL⟩ := libre_de_puntos H.pla H.rh H.hle H.punto [l] H.tres
+    (by simpa using H.no_plano hl)
+  exact ⟨Z, hZ, by simpa using hL⟩
+
+/-- Con 8 puntos por recta se recupera la elección libre anterior (listas de hasta 6). -/
+theorem libre_de_ocho (H : Carta o π h) (h8 : Puntos o π 8) (L : List α) (hl : L.length ≤ 6)
+    (hL : ∀ l ∈ L, ¬ π ≤ l) : ∃ Z, Afin o π h Z ∧ ∀ l ∈ L, ¬ Z ≤ l :=
+  libre_de_puntos H.pla H.rh H.hle H.punto L (h8.mono (by omega)) hL
+
+/-- Un punto de una recta distinto de dos dados. -/
+theorem otro (H : Carta o π h) {l : α} (hl : Rec o l) (hlπ : l ≤ π) (a b : α) :
+    ∃ c, Pto o c ∧ c ≤ l ∧ c ≠ a ∧ c ≠ b := by
+  obtain ⟨S, hS, hS'⟩ := H.tres l hl hlπ
+  obtain ⟨c, hc, hcL⟩ := palomar S [a, b] (fun x y => x = y)
+    (fun _ _ _ _ _ _ e1 e2 => e1.trans e2.symm) (by simp only [List.length_cons, List.length_nil]; omega)
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hcL
+  exact ⟨c, (hS' c hc).1, (hS' c hc).2, hcL.1, hcL.2⟩
 
 /-! ## Desargues con centro impropio -/
 
@@ -313,11 +350,6 @@ theorem tr_cambio (H : Carta o π h) {A B X Y : α} (hA : Afin o π h A) (hB : A
 
 /-! ## Lemas de posición general -/
 
-theorem no_plano (H : Carta o π h) {l : α} (hl : Rec o l) : ¬ π ≤ l := by
-  intro hle
-  have := v_mono hle
-  rw [H.pla.2, hl.2] at this; omega
-
 theorem par_simetrica (H : Carta o π h) {Y W d : α} (hY : Afin o π h Y) (hW : Afin o π h W)
     (hd : Pto o d) (hdh : d ≤ h) (hYW : Y ≤ W ⊔ d) : W ≤ Y ⊔ d := by
   have e := rec_eq (H.por_dir hY hd hdh).2.1 (H.por_dir hW hd hdh).2.1 (sup_le hYW le_sup_right)
@@ -366,39 +398,77 @@ theorem tr_dos_pares (H : Carta o π h) {P P' Q Y : α} (hP : Afin o π h P) (hP
   by_cases hYPQ : Y ≤ P ⊔ Q
   swap
   · exact H.tr_cambio hP hP' hQ hY hPP hQl hYl hYQ hYPQ
-  set d := (P ⊔ P') ⊓ h
-  have hd := H.dir hP hP' hPP
+  -- `P, Q, Y` alineados: los dos paralelogramos se cortan con la misma recta `P'Q'`
   have hPQ : P ≠ Q := fun e => hQl (e ▸ le_sup_left)
   have hPY : P ≠ Y := fun e => hYl (e ▸ le_sup_left)
-  have rPQ := recta_afin H.pla H.rh H.hle hP hQ hPQ
-  have pQ := H.por_dir hQ hd inf_le_right
-  have pY := H.por_dir hY hd inf_le_right
-  have rPP := recta_afin H.pla H.rh H.hle hP hP' hPP
-  obtain ⟨W, hW, hWL⟩ := H.libre [P ⊔ P', Q ⊔ d, Y ⊔ d, P ⊔ Q] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rPP.1, H.no_plano pQ.2.1, H.no_plano pY.2.1, H.no_plano rPQ.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hWL
-  obtain ⟨hW1, hW2, hW3, hW4⟩ := hWL
-  have hYW : ¬ Y ≤ W ⊔ d := fun hh => hW3 (H.par_simetrica hY hW hd inf_le_right hh)
-  have ePY : P ⊔ Y = P ⊔ Q := sup_eq_rec rPQ.1 hP.1 hY.1 le_sup_left hYPQ hPY
-  have hPW : P ≠ W := fun e => hW4 (e ▸ le_sup_left)
-  have hYPW : ¬ Y ≤ P ⊔ W := fun hh =>
-    hW4 (ePY ▸ recta_simetrica hP.1 hY.1 hW.1 hPY hPW hh)
-  -- `Q ⊔ Y = P ⊔ Q` también
   have hQY : Q ≠ Y := fun e => hYQ (e ▸ le_sup_left)
+  have rPQ := recta_afin H.pla H.rh H.hle hP hQ hPQ
+  have ePY : P ⊔ Y = P ⊔ Q := sup_eq_rec rPQ.1 hP.1 hY.1 le_sup_left hYPQ hPY
   have eQY : Q ⊔ Y = P ⊔ Q := sup_eq_rec rPQ.1 hQ.1 hY.1 le_sup_right hYPQ hQY
-  have hQW : Q ≠ W := fun e => hW4 (e ▸ le_sup_right)
-  have hYQW : ¬ Y ≤ Q ⊔ W := fun hh =>
-    hW4 (eQY ▸ recta_simetrica hQ.1 hY.1 hW.1 hQY hQW hh)
-  obtain ⟨hQ', -, -, hQ'Q, -, -, dQQ, -⟩ := H.tr_spec hP hP' hQ hPP hQl
-  set Q' := tr h P P' Q
-  have eQQ : Q ⊔ Q' = Q ⊔ d := H.linea_tr hP hP' hQ hPP hQl
-  -- `W' = tr P P' W = tr Q Q' W`
-  have e1 : tr h W (tr h P P' W) Y = tr h P P' Y := H.tr_cambio hP hP' hW hY hPP hW1 hYl hYW hYPW
-  have e2 : tr h Q Q' W = tr h P P' W := H.tr_cambio hP hP' hQ hW hPP hQl hW1 hW2 hW4
-  have e3 : tr h W (tr h Q Q' W) Y = tr h Q Q' Y :=
-    H.tr_cambio hQ hQ' hW hY (Ne.symm hQ'Q) (eQQ ▸ hW2) (eQQ ▸ hYQ) (dQQ ▸ hYW) hYQW
-  rw [← e3, e2, e1]
+  obtain ⟨hQ', -, q2, -, -, -, dQQ, -⟩ := H.tr_spec hP hP' hQ hPP hQl
+  have he := H.dir hP hQ hPQ
+  have e : tr h P P' Q ⊔ (P ⊔ Q) ⊓ h = P' ⊔ (P ⊔ Q) ⊓ h :=
+    rec_eq (H.por_dir hQ' he inf_le_right).2.1 (H.por_dir hP' he inf_le_right).2.1
+      (sup_le q2 le_sup_right)
+  show (Y ⊔ (Q ⊔ tr h P P' Q) ⊓ h) ⊓ (tr h P P' Q ⊔ (Q ⊔ Y) ⊓ h) =
+    (Y ⊔ (P ⊔ P') ⊓ h) ⊓ (P' ⊔ (P ⊔ Y) ⊓ h)
+  rw [dQQ, eQY, ePY, e]
+
+/-- Si una recta tiene tres puntos afines `Y, U, V` y `Z` está fuera de ella, hay un punto afín
+fuera de esa recta y de su paralela por `Z`. (En el plano de orden 2 no hay tres puntos afines
+alineados y las dos paralelas cubren el plano afín.) -/
+theorem tercera_paralela (H : Carta o π h) {m d Y U V Z : α} (hm : Rec o m) (hmπ : m ≤ π)
+    (hd : Pto o d) (hdh : d ≤ h) (hdm : d ≤ m) (hY : Afin o π h Y) (hU : Afin o π h U)
+    (hV : Afin o π h V) (hZ : Afin o π h Z) (hYm : Y ≤ m) (hUm : U ≤ m) (hVm : V ≤ m)
+    (hZm : ¬ Z ≤ m) (hYU : Y ≠ U) (hYV : Y ≠ V) (hUV : U ≠ V) :
+    ∃ X, Afin o π h X ∧ ¬ X ≤ m ∧ ¬ X ≤ Z ⊔ d := by
+  have hZU : Z ≠ U := fun e => hZm (e ▸ hUm)
+  have hZV : Z ≠ V := fun e => hZm (e ▸ hVm)
+  have hZY : Z ≠ Y := fun e => hZm (e ▸ hYm)
+  have rZU := recta_afin H.pla H.rh H.hle hZ hU hZU
+  have rZV := recta_afin H.pla H.rh H.hle hZ hV hZV
+  have pY := H.por_dir hY rZV.2.2.2.1 inf_le_right
+  have pZ := H.por_dir hZ hd hdh
+  have nm {l : α} (hl : Z ≤ l) : l ≠ m := fun e => hZm (e ▸ hl)
+  -- `V ∉ ZU`
+  have hVZU : ¬ V ≤ Z ⊔ U := fun hh => hUV (H.unico rZU.1 hm rZU.2.1 hmπ (nm le_sup_left) hU.1
+    le_sup_right hUm hV.1 hh hVm).symm
+  -- `Y ⊔ dir ZV ≠ m`
+  have hYm' : Y ⊔ (Z ⊔ V) ⊓ h ≠ m := by
+    intro e
+    have h1 : (Z ⊔ V) ⊓ h ≤ m := e ▸ le_sup_right
+    have h2 := H.unico rZV.1 hm rZV.2.1 hmπ (nm le_sup_left) hV.1 le_sup_right hVm
+      rZV.2.2.2.1 inf_le_left h1
+    exact hV.2.2 (h2 ▸ inf_le_right)
+  have hne : Z ⊔ U ≠ Y ⊔ (Z ⊔ V) ⊓ h := by
+    intro e
+    have hYl : Y ≤ Z ⊔ U := e ▸ le_sup_left
+    exact hYU (H.unico rZU.1 hm rZU.2.1 hmπ (nm le_sup_left) hU.1 le_sup_right hUm hY.1 hYl hYm)
+  have hX := corte H.pla rZU.1 pY.2.1 rZU.2.1 pY.2.2.1 hne
+  set X := (Z ⊔ U) ⊓ (Y ⊔ (Z ⊔ V) ⊓ h) with hXdef
+  have x1 : X ≤ Z ⊔ U := inf_le_left
+  have x2 : X ≤ Y ⊔ (Z ⊔ V) ⊓ h := inf_le_right
+  have hXh : ¬ X ≤ h := by
+    intro hXh
+    have e1 := H.unico rZU.1 H.rh rZU.2.1 H.hle rZU.2.2.1 rZU.2.2.2.1 inf_le_left inf_le_right
+      hX x1 hXh
+    have e2 := H.unico pY.2.1 H.rh pY.2.2.1 H.hle pY.2.2.2.1 rZV.2.2.2.1 le_sup_right
+      inf_le_right hX x2 hXh
+    exact hVZU (H.misma_dir hZ hU hV hZU hZV (e1.symm.trans e2))
+  refine ⟨X, ⟨hX, x1.trans rZU.2.1, hXh⟩, fun hXm => ?_, fun hXZ => ?_⟩
+  · have e1 := H.unico rZU.1 hm rZU.2.1 hmπ (nm le_sup_left) hU.1 le_sup_right hUm hX x1 hXm
+    have e2 := H.unico pY.2.1 hm pY.2.2.1 hmπ hYm' hY.1 le_sup_left hYm hX x2 hXm
+    exact hYU (e2.symm.trans e1)
+  · have hne2 : Z ⊔ U ≠ Z ⊔ d := by
+      intro e
+      have h1 : d ≤ Z ⊔ U := e ▸ le_sup_right
+      have := H.unico rZU.1 hm rZU.2.1 hmπ (nm le_sup_left) hU.1 le_sup_right hUm hd h1 hdm
+      exact hU.2.2 (this ▸ hdh)
+    have e1 := H.unico rZU.1 pZ.2.1 rZU.2.1 pZ.2.2.1 hne2 hZ.1 le_sup_left le_sup_left hX x1 hXZ
+    have hYZ : Y ≤ Z ⊔ (Z ⊔ V) ⊓ h :=
+      H.par_simetrica hZ hY rZV.2.2.2.1 inf_le_right (e1 ▸ x2)
+    rw [H.linea_dir hZ hV hZV] at hYZ
+    exact hYV (H.unico rZV.1 hm rZV.2.1 hmπ (nm le_sup_left) hV.1 le_sup_right hVm hY.1 hYZ hYm)
 
 end Carta
 
@@ -422,8 +492,7 @@ namespace Carta
 theorem aux_spec (H : Carta o π h) {A B : α} (hA : Afin o π h A) (hB : Afin o π h B)
     (hAB : A ≠ B) : Afin o π h (aux o π h A B) ∧ ¬ aux o π h A B ≤ A ⊔ B := by
   have rAB := recta_afin H.pla H.rh H.hle hA hB hAB
-  obtain ⟨Z, hZ, hZL⟩ := H.libre [A ⊔ B] (by simp) (by simpa using H.no_plano rAB.1)
-  have hex : ∃ Z, Afin o π h Z ∧ ¬ Z ≤ A ⊔ B := ⟨Z, hZ, by simpa using hZL⟩
+  have hex : ∃ Z, Afin o π h Z ∧ ¬ Z ≤ A ⊔ B := H.libre1 rAB.1
   rw [aux, dif_pos hex]
   exact Classical.choose_spec hex
 
@@ -453,22 +522,36 @@ theorem T_rep (H : Carta o π h) {A B W Y : α} (hA : Afin o π h A) (hB : Afin 
   have pZ := H.por_dir hZ hd inf_le_right
   have pW := H.por_dir hW hd inf_le_right
   have pY := H.por_dir hY hd inf_le_right
-  obtain ⟨W2, hW2, hL⟩ := H.libre [A ⊔ B, Z ⊔ d, W ⊔ d, Y ⊔ d] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rAB.1, H.no_plano pZ.2.1, H.no_plano pW.2.1, H.no_plano pY.2.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
-  obtain ⟨h1, h2, h3, h4⟩ := hL
   have eA : A ⊔ d = A ⊔ B := H.linea_dir hA hB hAB
   obtain ⟨hZ', -, -, hZ'Z, -, -, dZZ, -⟩ := H.tr_spec hA hB hZ hAB hZl
   obtain ⟨hW', -, -, hW'W, -, -, dWW, -⟩ := H.tr_spec hA hB hW hAB hWl
   have eZ := H.linea_tr hA hB hZ hAB hZl
   have eW := H.linea_tr hA hB hW hAB hWl
-  have hYW2 : ¬ Y ≤ W2 ⊔ d := fun hh => h4 (H.par_simetrica hY hW2 hd inf_le_right hh)
   have hYZ : ¬ Y ≤ Z ⊔ d := by
     intro hh
     have hZA : ¬ Z ≤ A ⊔ d := eA ▸ hZl
     have := H.paralelas_corte hA hZ hd inf_le_right hZA hY.1 (by rw [eA]; exact hYl) hh
     exact hY.2.2 (this ▸ inf_le_right)
+  by_cases hWZ : W ≤ Z ⊔ d
+  swap
+  · -- `W` y `Z` en paralelas distintas: basta cambiar de `Z` a `W`
+    have a : tr h Z (tr h A B Z) W = tr h A B W := H.tr_dos_pares hA hB hZ hW hAB hZl hWl hWZ
+    have c : tr h W (tr h Z (tr h A B Z) W) Y = tr h Z (tr h A B Z) Y :=
+      H.tr_dos_pares hZ hZ' hW hY (Ne.symm hZ'Z) (eZ ▸ hWZ) (eZ ▸ hYZ) (dZZ ▸ hYW)
+    rw [← c, a]
+  -- `W` y `Z` en la misma paralela
+  have eYd : Y ⊔ d = A ⊔ B := rec_eq pY.2.1 rAB.1 (sup_le hYl inf_le_left)
+  have eWd : W ⊔ d = Z ⊔ d := rec_eq pW.2.1 pZ.2.1 (sup_le hWZ le_sup_right)
+  by_contra hUV
+  obtain ⟨hU, u1, -, hUY, -⟩ := H.tr_spec hZ hZ' hY (Ne.symm hZ'Z) (eZ ▸ hYZ)
+  obtain ⟨hV, v1, -, hVY, -⟩ := H.tr_spec hW hW' hY (Ne.symm hW'W) (eW ▸ hYW)
+  rw [dZZ, eYd] at u1
+  rw [dWW, eYd] at v1
+  obtain ⟨W2, hW2, h1, h2⟩ := H.tercera_paralela rAB.1 rAB.2.1 hd inf_le_right inf_le_left hY hU hV
+    hZ hYl u1 v1 hZl (Ne.symm hUY) (Ne.symm hVY) hUV
+  have h3 : ¬ W2 ≤ W ⊔ d := eWd ▸ h2
+  have hYW2 : ¬ Y ≤ W2 ⊔ d := fun hh => h1 (eYd ▸ H.par_simetrica hY hW2 hd inf_le_right hh)
+  apply hUV
   -- `tr Z Z' W2 = tr A B W2 = tr W W' W2`
   have a : tr h Z (tr h A B Z) W2 = tr h A B W2 := H.tr_dos_pares hA hB hZ hW2 hAB hZl h1 h2
   have b : tr h W (tr h A B W) W2 = tr h A B W2 := H.tr_dos_pares hA hB hW hW2 hAB hWl h1 h3
@@ -487,10 +570,14 @@ theorem T_spec (H : Carta o π h) {A B X : α} (hA : Afin o π h A) (hB : Afin o
   have hd := H.dir hA hB hAB
   have rAB := recta_afin H.pla H.rh H.hle hA hB hAB
   have pX := H.por_dir hX hd inf_le_right
-  obtain ⟨W, hW, hL⟩ := H.libre [A ⊔ B, X ⊔ d] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rAB.1, H.no_plano pX.2.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
+  by_cases hXl : X ≤ A ⊔ B
+  swap
+  · rw [T_fuera hAB hXl]
+    obtain ⟨hX', h1, -, hX'X, -⟩ := H.tr_spec hA hB hX hAB hXl
+    exact ⟨hX', hX'X, h1⟩
+  have eXd : X ⊔ d = A ⊔ B := rec_eq pX.2.1 rAB.1 (sup_le hXl inf_le_left)
+  obtain ⟨W, hW, hW0⟩ := H.libre1 rAB.1
+  have hL : ¬ W ≤ A ⊔ B ∧ ¬ W ≤ X ⊔ d := ⟨hW0, eXd ▸ hW0⟩
   have hXW : ¬ X ≤ W ⊔ d := fun hh => hL.2 (H.par_simetrica hX hW hd inf_le_right hh)
   rw [H.T_rep hA hB hW hX hAB hL.1 hXW]
   obtain ⟨hW', -, -, hW'W, -, -, dWW, -⟩ := H.tr_spec hA hB hW hAB hL.1
@@ -505,8 +592,7 @@ theorem T_A (H : Carta o π h) {A B : α} (hA : Afin o π h A) (hB : Afin o π h
   by_cases hAB : A = B
   · subst hAB; exact T_igual A A
   have rAB := recta_afin H.pla H.rh H.hle hA hB hAB
-  obtain ⟨W, hW, hL⟩ := H.libre [A ⊔ B] (by simp) (by simpa using H.no_plano rAB.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
+  obtain ⟨W, hW, hL⟩ := H.libre1 rAB.1
   have hd := H.dir hA hB hAB
   have hAW : ¬ A ≤ W ⊔ (A ⊔ B) ⊓ h := by
     intro hh
@@ -532,11 +618,35 @@ theorem T_cambio (H : Carta o π h) {A B X Y : α} (hA : Afin o π h A) (hB : Af
   have dXX : (X ⊔ X') ⊓ h = d := by rw [eXX]; exact (H.por_dir hX hd inf_le_right).2.2.2.2
   have pX := H.por_dir hX hd inf_le_right
   have pY := H.por_dir hY hd inf_le_right
-  obtain ⟨W, hW, hL⟩ := H.libre [A ⊔ B, X ⊔ d, Y ⊔ d] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rAB.1, H.no_plano pX.2.1, H.no_plano pY.2.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
-  obtain ⟨h1, h2, h3⟩ := hL
+  have eAB : A ⊔ d = A ⊔ B := H.linea_dir hA hB hAB
+  by_cases hXl : X ≤ A ⊔ B
+  swap
+  · -- `X` fuera de `AB`
+    have eX' : X' = tr h A B X := T_fuera hAB hXl
+    by_cases hYX : Y ≤ X ⊔ d
+    · -- `Y` en `XX'`: se calcula con `A`
+      have hAX : ¬ A ≤ X ⊔ d := fun hh => hXl (eAB ▸ H.par_simetrica hA hX hd inf_le_right hh)
+      have hYl : ¬ Y ≤ A ⊔ B := by
+        intro hh
+        have := H.paralelas_corte hA hX hd inf_le_right (eAB.symm ▸ hXl) hY.1 (eAB.symm ▸ hh) hYX
+        exact hY.2.2 (this ▸ inf_le_right)
+      rw [H.T_rep hX hX' hA hY (Ne.symm hX'X) (eXX ▸ hAX) (by rw [dXX, eAB]; exact hYl), eX',
+        H.tr_simetrico hA hB hX hAB hXl, T_fuera hAB hYl]
+    · rw [H.T_rep hA hB hX hY hAB hXl hYX, ← eX', T_fuera (Ne.symm hX'X) (eXX ▸ hYX)]
+  have eXd : X ⊔ d = A ⊔ B := rec_eq pX.2.1 rAB.1 (sup_le hXl inf_le_left)
+  by_cases hYl : Y ≤ A ⊔ B
+  swap
+  · -- `X` en `AB`, `Y` fuera: se calcula con `Y`
+    obtain ⟨hY', -, -, hY'Y, -, -, dYY, -⟩ := H.tr_spec hA hB hY hAB hYl
+    have eY := H.linea_tr hA hB hY hAB hYl
+    have hXY : ¬ X ≤ Y ⊔ d := fun hh => hYl (eXd ▸ H.par_simetrica hX hY hd inf_le_right hh)
+    have eX' : X' = tr h Y (tr h A B Y) X := H.T_rep hA hB hY hX hAB hYl hXY
+    rw [T_fuera (Ne.symm hX'X) (by rw [eXX, eXd]; exact hYl), T_fuera hAB hYl, eX']
+    exact H.tr_simetrico hY hY' hX (Ne.symm hY'Y) (eY ▸ hXY)
+  have eYd : Y ⊔ d = A ⊔ B := rec_eq pY.2.1 rAB.1 (sup_le hYl inf_le_left)
+  obtain ⟨W, hW, h1⟩ := H.libre1 rAB.1
+  have h2 : ¬ W ≤ X ⊔ d := eXd ▸ h1
+  have h3 : ¬ W ≤ Y ⊔ d := eYd ▸ h1
   have hYW : ¬ Y ≤ W ⊔ d := fun hh => h3 (H.par_simetrica hY hW hd inf_le_right hh)
   have hXW : ¬ X ≤ W ⊔ d := fun hh => h2 (H.par_simetrica hX hW hd inf_le_right hh)
   obtain ⟨hW', -, -, hW'W, -, -, dWW, -⟩ := H.tr_spec hA hB hW hAB h1
@@ -644,8 +754,70 @@ theorem fuera_par (H : Carta o π h) {P Y d : α} (hP : Afin o π h P) (hY : Afi
     (hd : Pto o d) (hdh : d ≤ h) (hPY : ¬ P ≤ Y ⊔ d) : ¬ Y ≤ P ⊔ d :=
   fun hh => hPY (H.par_simetrica hY hP hd hdh hh)
 
-/-- **Composición de traslaciones (triángulo no degenerado)**: `T B C ∘ T A B = T A C`. -/
-theorem T_comp_nc (H : Carta o π h) {A B C Y : α} (hA : Afin o π h A) (hB : Afin o π h B)
+/-- `h` tiene al menos cinco puntos (orden ≥ 4). -/
+def Cinco (o h : α) : Prop := ∃ S : Finset α, 5 ≤ S.card ∧ ∀ x ∈ S, Pto o x ∧ x ≤ h
+
+/-- Con cinco direcciones se evita cualquier lista de cuatro. -/
+theorem Cinco.fuera {o h : α} (h5 : Cinco o h) (L : List α) (hL : L.length ≤ 4) :
+    ∃ e, Pto o e ∧ e ≤ h ∧ ∀ l ∈ L, e ≠ l := by
+  obtain ⟨S, hS, hS'⟩ := h5
+  obtain ⟨e, he, heL⟩ := palomar S L (fun x y => x = y)
+    (fun _ _ _ _ _ _ e1 e2 => e1.trans e2.symm) (by omega)
+  exact ⟨e, (hS' e he).1, (hS' e he).2, heL⟩
+
+/-- **El punto auxiliar de la composición.** Con cinco direcciones, si `Y` está en una de las
+tres rectas `A ⊔ dᵢ`, el punto `(A ⊔ e) ⊓ (Y ⊔ f)`, con `e ≠ f` direcciones nuevas, está fuera de
+las seis rectas `A ⊔ dᵢ`, `Y ⊔ dᵢ`. -/
+theorem base_libre (H : Carta o π h) (h5 : Cinco o h) {A Y d1 d2 d3 : α} (hA : Afin o π h A)
+    (hY : Afin o π h Y) (hAY : A ≠ Y) (h1 : Pto o d1) (h1h : d1 ≤ h) (h2 : Pto o d2) (h2h : d2 ≤ h)
+    (h3 : Pto o d3) (h3h : d3 ≤ h) (hYd : Y ≤ A ⊔ d1 ∨ Y ≤ A ⊔ d2 ∨ Y ≤ A ⊔ d3) :
+    ∃ P, Afin o π h P ∧ (¬ P ≤ A ⊔ d1 ∧ ¬ P ≤ A ⊔ d2 ∧ ¬ P ≤ A ⊔ d3) ∧
+      ¬ P ≤ Y ⊔ d1 ∧ ¬ P ≤ Y ⊔ d2 ∧ ¬ P ≤ Y ⊔ d3 := by
+  obtain ⟨e, he, heh, heL⟩ := h5.fuera [d1, d2, d3] (by simp)
+  obtain ⟨f, hf, hfh, hfL⟩ := h5.fuera [d1, d2, d3, e] (by simp)
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at heL hfL
+  obtain ⟨e1, e2, e3⟩ := heL
+  obtain ⟨f1, f2, f3, fe⟩ := hfL
+  have pA := H.por_dir hA he heh
+  have pY := H.por_dir hY hf hfh
+  -- la dirección de `AY` es una de las tres
+  have hdir : (A ⊔ Y) ⊓ h = d1 ∨ (A ⊔ Y) ⊓ h = d2 ∨ (A ⊔ Y) ⊓ h = d3 := by
+    rcases hYd with g | g | g
+    · exact .inl (H.dir_eq hA hY hAY h1 h1h g)
+    · exact .inr (.inl (H.dir_eq hA hY hAY h2 h2h g))
+    · exact .inr (.inr (H.dir_eq hA hY hAY h3 h3h g))
+  have ne_e : (A ⊔ Y) ⊓ h ≠ e := by
+    rcases hdir with g | g | g <;> rw [g] <;> exact Ne.symm (by assumption)
+  have ne_f : (A ⊔ Y) ⊓ h ≠ f := by
+    rcases hdir with g | g | g <;> rw [g] <;> exact Ne.symm (by assumption)
+  have hYA : ¬ Y ≤ A ⊔ e := fun hh => ne_e (H.dir_eq hA hY hAY he heh hh)
+  have hAYf : ¬ A ≤ Y ⊔ f := fun hh => ne_f (by
+    rw [sup_comm]; exact H.dir_eq hY hA (Ne.symm hAY) hf hfh hh)
+  have hne : A ⊔ e ≠ Y ⊔ f := fun g => hYA (g ▸ le_sup_left)
+  have hP := corte H.pla pA.2.1 pY.2.1 pA.2.2.1 pY.2.2.1 hne
+  set P := (A ⊔ e) ⊓ (Y ⊔ f)
+  have p1 : P ≤ A ⊔ e := inf_le_left
+  have p2 : P ≤ Y ⊔ f := inf_le_right
+  have hPh : ¬ P ≤ h := by
+    intro hh
+    have a := H.unico pA.2.1 H.rh pA.2.2.1 H.hle pA.2.2.2.1 he le_sup_right heh hP p1 hh
+    have b := H.unico pY.2.1 H.rh pY.2.2.1 H.hle pY.2.2.2.1 hf le_sup_right hfh hP p2 hh
+    exact fe (b.symm.trans a)
+  have hPa : Afin o π h P := ⟨hP, p1.trans pA.2.2.1, hPh⟩
+  have hPA : A ≠ P := fun g => hAYf (g ▸ p2)
+  have hPY : Y ≠ P := fun g => hYA (g ▸ p1)
+  have dA := H.dir_eq hA hPa hPA he heh p1
+  have dY := H.dir_eq hY hPa hPY hf hfh p2
+  have kA {d : α} (hd : Pto o d) (hdh : d ≤ h) (hde : e ≠ d) : ¬ P ≤ A ⊔ d :=
+    fun hh => hde (dA.symm.trans (H.dir_eq hA hPa hPA hd hdh hh))
+  have kY {d : α} (hd : Pto o d) (hdh : d ≤ h) (hde : f ≠ d) : ¬ P ≤ Y ⊔ d :=
+    fun hh => hde (dY.symm.trans (H.dir_eq hY hPa hPY hd hdh hh))
+  exact ⟨P, hPa, ⟨kA h1 h1h e1, kA h2 h2h e2, kA h3 h3h e3⟩, kY h1 h1h f1, kY h2 h2h f2,
+    kY h3 h3h f3⟩
+
+/-- Composición de traslaciones para un triángulo no degenerado, **con cinco direcciones**.
+La versión sin esa hipótesis es `T_comp_nc`. -/
+theorem T_comp_nc5 (H : Carta o π h) (h5 : Cinco o h) {A B C Y : α} (hA : Afin o π h A) (hB : Afin o π h B)
     (hC : Afin o π h C) (hY : Afin o π h Y) (hAB : A ≠ B) (hC3 : ¬ C ≤ A ⊔ B) :
     T o π h B C (T o π h A B Y) = T o π h A C Y := by
   have hAC : A ≠ C := fun e => hC3 (e ▸ le_sup_left)
@@ -659,13 +831,21 @@ theorem T_comp_nc (H : Carta o π h) {A B C Y : α} (hA : Afin o π h A) (hB : A
   have q1 := H.por_dir hY dAB inf_le_right
   have q2 := H.por_dir hY dAC inf_le_right
   have q3 := H.por_dir hY dBC inf_le_right
-  obtain ⟨P, hP, hL⟩ := H.libre [A ⊔ B, A ⊔ C, A ⊔ (B ⊔ C) ⊓ h, Y ⊔ (A ⊔ B) ⊓ h,
-      Y ⊔ (A ⊔ C) ⊓ h, Y ⊔ (B ⊔ C) ⊓ h] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rAB.1, H.no_plano rAC.1, H.no_plano p1.2.1, H.no_plano q1.2.1,
-          H.no_plano q2.2.1, H.no_plano q3.2.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
-  obtain ⟨l1, l2, l3, l4, l5, l6⟩ := hL
+  -- casos en que no hace falta punto auxiliar
+  by_cases hAY : A = Y
+  · subst hAY; rw [H.T_A hA hB, H.T_A hB hC, H.T_A hA hC]
+  have eAB := H.linea_dir hA hB hAB
+  have eAC := H.linea_dir hA hC hAC
+  by_cases hYd : Y ≤ A ⊔ (A ⊔ B) ⊓ h ∨ Y ≤ A ⊔ (A ⊔ C) ⊓ h ∨ Y ≤ A ⊔ (B ⊔ C) ⊓ h
+  swap
+  · push Not at hYd
+    obtain ⟨y1, y2, y3⟩ := hYd
+    rw [eAB] at y1; rw [eAC] at y2
+    obtain ⟨g1, g2⟩ := H.tr_comp_gen hA hB hC hY hAB hC3 y1 y2 y3
+    rw [T_fuera hAB y1, T_fuera hBC g1, g2, T_fuera hAC y2]
+  obtain ⟨P, hP, ⟨l1, l2, l3⟩, l4, l5, l6⟩ := H.base_libre h5 hA hY hAY dAB inf_le_right dAC
+    inf_le_right dBC inf_le_right hYd
+  rw [eAB] at l1; rw [eAC] at l2
   obtain ⟨g1, g2⟩ := H.tr_comp_gen hA hB hC hP hAB hC3 l1 l2 l3
   -- los trasladados de `P`
   have eP1 : T o π h A B P = tr h A B P := T_fuera hAB l1
@@ -725,8 +905,7 @@ theorem T_inv (H : Carta o π h) {A B Y : α} (hA : Afin o π h A) (hB : Afin o 
   swap
   · exact H.T_inv_fuera hA hB hY hAB hYl
   have rAB := recta_afin H.pla H.rh H.hle hA hB hAB
-  obtain ⟨W, hW, hL⟩ := H.libre [A ⊔ B] (by simp) (by simpa using H.no_plano rAB.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
+  obtain ⟨W, hW, hL⟩ := H.libre1 rAB.1
   obtain ⟨hW', hW'W, -⟩ := H.T_spec hA hB hW hAB
   have e1 : T o π h B A (T o π h A B W) = W := H.T_inv_fuera hA hB hW hAB hL
   obtain ⟨eWW, fWW⟩ := H.linea_T hA hB hW hAB
@@ -742,43 +921,159 @@ theorem T_inv (H : Carta o π h) {A B Y : α} (hA : Afin o π h A) (hB : Afin o 
   rw [← H.T_cambio hA hB hW hY, ← H.T_cambio hB hA hW' hZ, e1]
   exact H.T_inv_fuera hW hW' hY (Ne.symm hW'W) hYW
 
-/-- **Composición de traslaciones**: `T B C ∘ T A B = T A C`, para todos `A, B, C` afines. -/
+/-! ## Conmutatividad, y de ella la composición
+
+`T O X Y = T O Y X` es inmediata si `O, X, Y` no están alineados. Si lo están y su recta tiene un
+cuarto punto afín, hay cinco direcciones y se usa `T_comp_nc5`. Si no lo tiene, los puntos afines
+de la recta son `O, X, Y` y la traslación `O ↦ X`, que es inyectiva y sin puntos fijos, lleva
+`Y` a `O`; lo mismo la traslación `O ↦ Y`. -/
+
+/-- Conmutatividad para `O, X, Y` no alineados: los dos paralelogramos coinciden. -/
+theorem T_conm_nc (H : Carta o π h) {O X Y : α} (hO : Afin o π h O) (hX : Afin o π h X)
+    (hY : Afin o π h Y) (hOX : O ≠ X) (hYl : ¬ Y ≤ O ⊔ X) :
+    T o π h O X Y = T o π h O Y X := by
+  have hOY : O ≠ Y := fun e => hYl (e ▸ le_sup_left)
+  have hXl : ¬ X ≤ O ⊔ Y := fun hh => hYl (recta_simetrica hO.1 hX.1 hY.1 hOX hOY hh)
+  rw [T_fuera hOX hYl, T_fuera hOY hXl]
+  exact inf_comm _ _
+
+/-- Cuatro puntos afines alineados dan cinco direcciones. -/
+theorem cinco_de_cuatro (H : Carta o π h) {m A B C D : α} (hm : Rec o m) (hmπ : m ≤ π)
+    (hA : Afin o π h A) (hB : Afin o π h B) (hC : Afin o π h C) (hD : Afin o π h D)
+    (hAm : A ≤ m) (hBm : B ≤ m) (hCm : C ≤ m) (hDm : D ≤ m) (hAB : A ≠ B) (hAC : A ≠ C)
+    (hAD : A ≠ D) (hBC : B ≠ C) (hBD : B ≠ D) (hCD : C ≠ D) : Cinco o h := by
+  classical
+  obtain ⟨P, hP, hPm⟩ := H.libre1 hm
+  have hmh : m ≠ h := fun e => hA.2.2 (e ▸ hAm)
+  have hd := corte H.pla hm H.rh hmπ H.hle hmh
+  have nP {X : α} (hXm : X ≤ m) : P ≠ X := fun e => hPm (e ▸ hXm)
+  have dP {X : α} (hX : Afin o π h X) (hXm : X ≤ m) := H.dir hP hX (nP hXm)
+  -- direcciones distintas desde `P`
+  have k {X Y : α} (hX : Afin o π h X) (hY : Afin o π h Y) (hXm : X ≤ m) (hYm : Y ≤ m)
+      (hXY : X ≠ Y) : (P ⊔ X) ⊓ h ≠ (P ⊔ Y) ⊓ h := by
+    intro e
+    have rPX := recta_afin H.pla H.rh H.hle hP hX (nP hXm)
+    have := H.misma_dir hP hX hY (nP hXm) (nP hYm) e
+    exact hXY (H.unico rPX.1 hm rPX.2.1 hmπ (fun g => hPm (g ▸ le_sup_left)) hX.1 le_sup_right
+      hXm hY.1 this hYm).symm
+  have k0 {X : α} (hX : Afin o π h X) (hXm : X ≤ m) : m ⊓ h ≠ (P ⊔ X) ⊓ h := by
+    intro e
+    have rPX := recta_afin H.pla H.rh H.hle hP hX (nP hXm)
+    have := H.unico rPX.1 hm rPX.2.1 hmπ (fun g => hPm (g ▸ le_sup_left)) hX.1 le_sup_right
+      hXm hd (e ▸ inf_le_left) inf_le_left
+    exact hX.2.2 (this ▸ inf_le_right)
+  refine ⟨{m ⊓ h, (P ⊔ A) ⊓ h, (P ⊔ B) ⊓ h, (P ⊔ C) ⊓ h, (P ⊔ D) ⊓ h}, ?_, ?_⟩
+  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
+      Finset.card_insert_of_notMem, Finset.card_singleton]
+    · simpa using k hC hD hCm hDm hCD
+    · simpa using ⟨k hB hC hBm hCm hBC, k hB hD hBm hDm hBD⟩
+    · simpa using ⟨k hA hB hAm hBm hAB, k hA hC hAm hCm hAC, k hA hD hAm hDm hAD⟩
+    · simpa using ⟨k0 hA hAm, k0 hB hBm, k0 hC hCm, k0 hD hDm⟩
+  · intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with e | e | e | e | e <;> rw [e]
+    · exact ⟨hd, inf_le_right⟩
+    · exact ⟨dP hA hAm, inf_le_right⟩
+    · exact ⟨dP hB hBm, inf_le_right⟩
+    · exact ⟨dP hC hCm, inf_le_right⟩
+    · exact ⟨dP hD hDm, inf_le_right⟩
+
+/-- Conmutatividad en una recta, con cinco direcciones. -/
+theorem T_conm_5 (H : Carta o π h) (h5 : Cinco o h) {O X Y : α} (hO : Afin o π h O)
+    (hX : Afin o π h X) (hY : Afin o π h Y) (hOX : O ≠ X) (hOY : O ≠ Y) (hYl : Y ≤ O ⊔ X) :
+    T o π h O X Y = T o π h O Y X := by
+  have rOX := recta_afin H.pla H.rh H.hle hO hX hOX
+  obtain ⟨P, hP, hPl⟩ := H.libre1 rOX.1
+  have eOY : O ⊔ Y = O ⊔ X := sup_eq_rec rOX.1 hO.1 hY.1 le_sup_left hYl hOY
+  have hOP : O ≠ P := fun e => hPl (e ▸ le_sup_left)
+  have hPY : P ≠ Y := fun e => hPl (e ▸ hYl)
+  -- `Q = Y − P`
+  obtain ⟨hQ, hQO, -⟩ := H.T_spec hP hY hO hPY
+  have eY : T o π h O (T o π h P Y O) P = Y := by rw [H.T_cambio hP hY hO hP, H.T_A hP hY]
+  set Q := T o π h P Y O
+  have hd := H.dir hO hX hOX
+  have eOd : O ⊔ (O ⊔ X) ⊓ h = O ⊔ X := H.linea_dir hO hX hOX
+  have hQl : ¬ Q ≤ O ⊔ X := by
+    intro hh
+    have eOQ : O ⊔ Q = O ⊔ X := sup_eq_rec rOX.1 hO.1 hQ.1 le_sup_left hh (Ne.symm hQO)
+    have h1 := (H.T_spec hO hQ hP (Ne.symm hQO)).2.2
+    rw [eY, eOQ] at h1
+    have := H.paralelas_corte hO hP hd inf_le_right (eOd.symm ▸ hPl) hY.1 (eOd.symm ▸ hYl) h1
+    exact hY.2.2 (this ▸ inf_le_right)
+  have hXQ : ¬ X ≤ O ⊔ Q := fun hh => hQl (recta_simetrica hO.1 hX.1 hQ.1 hOX (Ne.symm hQO) hh)
+  have hYP : ¬ Y ≤ O ⊔ P := fun hh => hPl (eOY ▸ recta_simetrica hO.1 hY.1 hP.1 hOY hOP hh)
+  have c1 : T o π h O X Q = T o π h O Q X := H.T_conm_nc hO hX hQ hOX hQl
+  have c2 : T o π h O X P = T o π h O P X := H.T_conm_nc hO hX hP hOX hPl
+  obtain ⟨hS, -, -, -, -, sX, -, -⟩ := H.tr_spec hO hX hQ hOX hQl
+  obtain ⟨-, -, -, -, -, sQ, -, -⟩ := H.tr_spec hO hQ hX (Ne.symm hQO) hXQ
+  rw [← T_fuera hOX hQl] at hS sX
+  rw [← T_fuera (Ne.symm hQO) hXQ, ← c1] at sQ
+  have hQP := (H.T_spec hO hQ hP (Ne.symm hQO)).1
+  have hXP := (H.T_spec hO hX hP hOX).1
+  calc T o π h O X Y = T o π h O X (T o π h O Q P) := by rw [eY]
+    _ = T o π h Q (T o π h O X Q) (T o π h O Q P) := (H.T_cambio hO hX hQ hQP).symm
+    _ = T o π h O (T o π h O X Q) P := H.T_comp_nc5 h5 hO hQ hS hP (Ne.symm hQO) sQ
+    _ = T o π h X (T o π h O X Q) (T o π h O X P) := (H.T_comp_nc5 h5 hO hX hS hP hOX sX).symm
+    _ = T o π h O Q (T o π h O X P) := by rw [c1]; exact H.T_cambio hO hQ hX hXP
+    _ = T o π h P Y (T o π h O P X) := by rw [← H.T_cambio hO hQ hP hXP, eY, c2]
+    _ = T o π h O Y X := H.T_comp_nc5 h5 hO hP hY hX hOP hYP
+
+/-- **Conmutatividad**: `T O X Y = T O Y X` para todos los puntos afines. -/
+theorem T_conm (H : Carta o π h) {O X Y : α} (hO : Afin o π h O) (hX : Afin o π h X)
+    (hY : Afin o π h Y) : T o π h O X Y = T o π h O Y X := by
+  by_cases hOX : O = X
+  · subst hOX; rw [T_igual, H.T_A hO hY]
+  by_cases hOY : O = Y
+  · subst hOY; rw [T_igual, H.T_A hO hX]
+  by_cases hXY : X = Y
+  · rw [hXY]
+  by_cases hYl : Y ≤ O ⊔ X
+  swap
+  · exact H.T_conm_nc hO hX hY hOX hYl
+  have rOX := recta_afin H.pla H.rh H.hle hO hX hOX
+  by_cases h4 : ∃ Z, Afin o π h Z ∧ Z ≤ O ⊔ X ∧ Z ≠ O ∧ Z ≠ X ∧ Z ≠ Y
+  · obtain ⟨Z, hZ, hZl, z1, z2, z3⟩ := h4
+    exact H.T_conm_5 (H.cinco_de_cuatro rOX.1 rOX.2.1 hO hX hY hZ le_sup_left le_sup_right hYl hZl
+      hOX hOY (Ne.symm z1) hXY (Ne.symm z2) (Ne.symm z3)) hO hX hY hOX hOY hYl
+  -- la recta tiene exactamente los puntos afines `O, X, Y`
+  push Not at h4
+  have ciclo {U V : α} (hU : Afin o π h U) (hV : Afin o π h V) (hOU : O ≠ U) (hOV : O ≠ V)
+      (hUl : U ≤ O ⊔ X) (hVl : V ≤ O ⊔ X)
+      (solo : ∀ Z, Afin o π h Z → Z ≤ O ⊔ X → Z = O ∨ Z = U ∨ Z = V) :
+      T o π h O U V = O := by
+    have eOU : O ⊔ U = O ⊔ X := sup_eq_rec rOX.1 hO.1 hU.1 le_sup_left hUl hOU
+    obtain ⟨hZ, hZV, hZl⟩ := H.T_spec hO hU hV hOU
+    have hZl' : T o π h O U V ≤ O ⊔ X :=
+      hZl.trans (sup_le hVl (inf_le_left.trans eOU.le))
+    rcases solo _ hZ hZl' with e | e | e
+    · exact e
+    · exfalso
+      have a := H.T_inv hO hU hV
+      have b := H.T_inv hO hU hO
+      rw [H.T_A hO hU] at b
+      rw [e, b] at a
+      exact hOV a
+    · exact absurd e hZV
+  rw [ciclo hX hY hOX hOY le_sup_right hYl (fun Z hZ hZl => by
+      by_contra hn; push Not at hn; exact hn.2.2 (h4 Z hZ hZl hn.1 hn.2.1)),
+    ciclo hY hX hOY hOX hYl le_sup_right (fun Z hZ hZl => by
+      by_contra hn; push Not at hn; exact hn.2.1 (h4 Z hZ hZl hn.1 hn.2.2))]
+
+/-- **Composición de traslaciones**: `T B C ∘ T A B = T A C`, para todos `A, B, C` afines. Sale de
+la conmutatividad y del cambio de base. -/
 theorem T_comp (H : Carta o π h) {A B C Y : α} (hA : Afin o π h A) (hB : Afin o π h B)
     (hC : Afin o π h C) (hY : Afin o π h Y) :
     T o π h B C (T o π h A B Y) = T o π h A C Y := by
-  by_cases hAB : A = B
-  · subst hAB; rw [T_igual]
-  by_cases hBC : B = C
-  · subst hBC; rw [T_igual]
-  by_cases hAC : A = C
-  · subst hAC; rw [T_igual]; exact H.T_inv hA hB hY
-  by_cases hC3 : C ≤ A ⊔ B
-  swap
-  · exact H.T_comp_nc hA hB hC hY hAB hC3
-  have rAB := recta_afin H.pla H.rh H.hle hA hB hAB
-  obtain ⟨D, hD, hL⟩ := H.libre [A ⊔ B] (by simp) (by simpa using H.no_plano rAB.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
-  have hAD : A ≠ D := fun e => hL (e ▸ le_sup_left)
-  have hBD : B ≠ D := fun e => hL (e ▸ le_sup_right)
-  have rAD := recta_afin H.pla H.rh H.hle hA hD hAD
-  have eAC : A ⊔ C = A ⊔ B := sup_eq_rec rAB.1 hA.1 hC.1 le_sup_left hC3 hAC
-  have eBC : B ⊔ C = A ⊔ B := sup_eq_rec rAB.1 hB.1 hC.1 le_sup_right hC3 hBC
-  have n1 : ¬ B ≤ A ⊔ D := by
-    intro hh
-    have : A ⊔ B = A ⊔ D := sup_eq_rec rAD.1 hA.1 hB.1 le_sup_left hh hAB
-    exact hL (this ▸ le_sup_right)
-  have n2 : ¬ C ≤ D ⊔ B := by
-    intro hh
-    have rDB := recta_afin H.pla H.rh H.hle hD hB (Ne.symm hBD)
-    have : B ⊔ C = D ⊔ B := sup_eq_rec rDB.1 hB.1 hC.1 le_sup_right hh hBC
-    exact hL (eBC ▸ this ▸ le_sup_left)
-  have n3 : ¬ C ≤ A ⊔ D := by
-    intro hh
-    have : A ⊔ C = A ⊔ D := sup_eq_rec rAD.1 hA.1 hC.1 le_sup_left hh hAC
-    exact hL (eAC ▸ this ▸ le_sup_right)
-  have hZ := (H.T_spec hA hD hY hAD).1
-  rw [← H.T_comp_nc hA hD hB hY hAD n1, H.T_comp_nc hD hB hC hZ (Ne.symm hBD) n2,
-    H.T_comp_nc hA hD hC hY hAD n3]
+  have hY1 : Afin o π h (T o π h A B Y) := by
+    by_cases hAB : A = B
+    · subst hAB; rw [T_igual]; exact hY
+    exact (H.T_spec hA hB hY hAB).1
+  rw [H.T_conm hB hC hY1, H.T_conm hA hB hY, H.T_cambio hA hY hB hC, H.T_conm hA hC hY]
+
+/-- Composición para un triángulo no degenerado (caso particular de `T_comp`). -/
+theorem T_comp_nc (H : Carta o π h) {A B C Y : α} (hA : Afin o π h A) (hB : Afin o π h B)
+    (hC : Afin o π h C) (hY : Afin o π h Y) (hAB : A ≠ B) (hC3 : ¬ C ≤ A ⊔ B) :
+    T o π h B C (T o π h A B Y) = T o π h A C Y := H.T_comp hA hB hC hY
 
 end Carta
 
@@ -867,30 +1162,7 @@ theorem suma_conm_nc (H : Carta o π h) (hO : Afin o π h O) {X Y : α} (hX : Af
 
 /-- **Conmutatividad.** -/
 theorem suma_conm (H : Carta o π h) (hO : Afin o π h O) {X Y : α} (hX : Afin o π h X)
-    (hY : Afin o π h Y) : suma o π h O X Y = suma o π h O Y X := by
-  by_cases hOX : O = X
-  · subst hOX; rw [cero_suma, H.suma_cero hO hY]
-  by_cases hYl : Y ≤ O ⊔ X
-  swap
-  · exact H.suma_conm_nc hO hX hY hOX hYl
-  have rOX := recta_afin H.pla H.rh H.hle hO hX hOX
-  obtain ⟨P, hP, hL⟩ := H.libre [O ⊔ X] (by simp) (by simpa using H.no_plano rOX.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
-  have hnP := H.neg_afin hO hP
-  set Q := suma o π h O Y (neg o π h O P)
-  have hQ : Afin o π h Q := H.suma_afin hO hY hnP
-  have hQP : suma o π h O Q P = Y := by
-    rw [H.suma_asoc hO hY hnP hP, H.neg_suma hO hP, H.suma_cero hO hY]
-  have hQl : ¬ Q ≤ O ⊔ X := by
-    intro hh
-    apply hL
-    have e : P = suma o π h O (neg o π h O Q) Y := by
-      rw [← hQP, ← H.suma_asoc hO (H.neg_afin hO hQ) hQ hP, H.neg_suma hO hQ, cero_suma]
-    rw [e]
-    exact H.suma_linea hO rOX.1 le_sup_left (H.neg_afin hO hQ) hY
-      (H.neg_linea hO rOX.1 le_sup_left hQ hh) hYl
-  rw [← hQP, ← H.suma_asoc hO hX hQ hP, H.suma_conm_nc hO hX hQ hOX hQl,
-    H.suma_asoc hO hQ hX hP, H.suma_conm_nc hO hX hP hOX hL, ← H.suma_asoc hO hQ hP hX]
+    (hY : Afin o π h Y) : suma o π h O X Y = suma o π h O Y X := H.T_conm hO hX hY
 
 /-! ## El grupo abeliano de los puntos afines -/
 

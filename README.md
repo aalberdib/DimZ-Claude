@@ -4,11 +4,11 @@ Trabajo sobre la hipótesis opción 1 de la teoría de Andrés Alberdi Baptista 
 números enteros. La opción 1 define M(A,B) por el orden, como el menor nivel de una cota superior
 común. La definición oficial del paper no cambia mientras el autor no lo decida.
 
-Instantánea tomada el 23 de diciembre de 2026 a las 14:48 UTC (10:48 en Bolivia).
+Última actualización: 24 de diciembre de 2026 a las 00:06 UTC (23 de diciembre, 20:06 en Bolivia).
 
 ## Por dónde empezar
 
-- **Consolidado vigente (120 páginas):** `hipotesis-op1/consolidado/latex/Dimensiones_Z_opcion1_consolidado.pdf`, con su `.tex` al lado.
+- **Consolidado vigente (129 páginas):** `hipotesis-op1/consolidado/latex/Dimensiones_Z_opcion1_consolidado.pdf`, con su `.tex` al lado.
 - **Lean que lo acompaña:** `hipotesis-op1/consolidado/lean_publico/`, descrito en su `LEEME.md`.
 - **Documento de trabajo «Hipótesis opción 1»:** `doc-claude/`, en PDF, Word y Markdown (14 pestañas unidas).
 

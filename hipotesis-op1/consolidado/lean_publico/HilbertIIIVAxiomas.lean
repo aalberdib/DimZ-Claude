@@ -1,6 +1,10 @@
 import HilbertIIIV.DesarguesPlano
 import HilbertIIIV.Anillo
-open HilbertIIIV
+import HilbertIIIV.Plano
+import HilbertIIIV.ContinuidadAnillo
+import HilbertIIIV.PequenosLin
+import HilbertIIIV.AnilloLin
+open HilbertIIIV Carta
 #print axioms desargues_plano
 #print axioms desargues_en_ventana
 #print axioms paso_espacial
@@ -29,3 +33,55 @@ open HilbertIIIV
 #print axioms Carta.anillo
 #print axioms Carta.anillo_en_ventana
 #print axioms Carta.anillo_en_ventana_inf
+#print axioms Carta.T_dir
+#print axioms Carta.dif_O
+#print axioms Carta.modulo
+#print axioms Carta.linea_O
+#print axioms Carta.rectas
+#print axioms Carta.base
+#print axioms Carta.plano_K2
+#print axioms plano_K2_en_ventana
+#print axioms Lados.dos_lados
+#print axioms Lados.entre_trans
+#print axioms Lados.infinitos
+#print axioms Carta.persp2
+#print axioms Carta.sep_suma
+#print axioms Carta.sep_mul
+#print axioms Carta.uno_mas_uno
+#print axioms Carta.pos_tri
+#print axioms Carta.pos_add
+#print axioms Carta.pos_mul
+#print axioms Carta.anillo_ordenado
+#print axioms infinitas_de_orden
+#print axioms anillo_ordenado_en_ventana
+#print axioms Continuidad.conm_de_arq
+#print axioms Continuidad.arq_de_completo
+#print axioms Continuidad.real_de_arq
+#print axioms Continuidad.real_de_completo
+#print axioms Carta.campo_de_arq
+#print axioms Carta.real_de_completa
+#print axioms continuidad_en_ventana
+#print axioms LinK.indep
+#print axioms LinK.suma_vec
+#print axioms LinK.mul_vec
+#print axioms LinK.psi_biy
+#print axioms LinK.anillo_K
+#print axioms anillo_lin_K
+#print axioms anillo_lin_real
+#print axioms Carta.tr_dos_pares
+#print axioms Carta.tercera_paralela
+#print axioms Carta.T_rep
+#print axioms Carta.T_conm
+#print axioms Carta.Hm_cambio
+#print axioms Carta.Hm_suma
+#print axioms anillo_en_ventana_tres
+#print axioms plano_K2_en_ventana_tres
+#print axioms desPl_orden2
+#print axioms anillo_orden2
+#print axioms Carta.conm_de_finita
+#print axioms Carta.orden_potencia_primo
+#print axioms lin_generada
+#print axioms lin_tresPuntos
+#print axioms lin_anillo
+#print axioms lin_card
+#print axioms planos_en_todo_nivel

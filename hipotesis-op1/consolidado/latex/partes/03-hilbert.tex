@@ -214,67 +214,8 @@ los tres cortes están en esa recta y en $\pi$, así que coinciden.
 
 \noindent En $\Lin\K$ cada recta tiene $|\K|+1\ge3$ puntos, así que el Teorema~\ref{H.T vy} se
 aplica en toda ventana generada de altura al menos $4$, en todo nivel. La otra mitad del teorema de
-Veblen--Young, que da coordenadas en un anillo de división, está en la
-Subsección~\ref{H.S anillo}.
-
-\subsection{Coordenadas: el anillo de división de un plano desarguesiano}\label{H.S anillo}
-
-Sea $\pi$ un plano sobre un fondo $o$ de cualquier nivel, $h\le\pi$ una recta (la recta impropia)
-y supongamos que $\pi$ cumple Desargues. Los puntos de $\pi$ que no están en $h$ son los
-\emph{puntos afines}; los de $h$, las \emph{direcciones}. Dos rectas afines son paralelas si cortan
-a $h$ en el mismo punto.
-
-\begin{teo}[Grupo de traslaciones] \label{H.T grupo}
-Fijado un punto afín $O$, sea $X+Y$ la imagen de $Y$ por la traslación que lleva $O$ a $X$
-(construida por paralelogramos). Si cada recta de $\pi$ tiene al menos ocho puntos, los puntos
-afines forman un grupo abeliano con neutro $O$, y cada recta afín por $O$ es un subgrupo.
-\end{teo}
-\Lean{desargues\_paralelas, tr\_unico, T\_comp, T\_inv, grupo, subgrupo}
-
-\begin{proof}[Idea]
-La traslación de $A$ a $B$ lleva un punto $X$ fuera de $A\Up B$ al punto $Y$ tal que $ABYX$ es
-un paralelogramo; que no dependa del paralelogramo usado es Desargues con centro en $h$
-(el ``pequeño Desargues''). Para $X$ en la recta $A\Up B$ se pasa por un punto auxiliar fuera de
-ella. Componer dos traslaciones da una traslación, y la composición es conmutativa.
-\end{proof}
-
-\begin{teo}[Anillo de división] \label{H.T anillo}
-Sean $O\neq E$ puntos afines y $L=O\Up E$. Para $a,b$ puntos afines de $L$, sea $a\cdot b$ la imagen
-de $b$ por la homotecia de centro $O$ que lleva $E$ a $a$ (y $O\cdot b=O$). Si cada recta de $\pi$
-tiene al menos ocho puntos, los puntos afines de $L$, con $+$ y $\cdot$, forman un anillo de
-división con cero $O$ y uno $E$. Esto vale en cualquier nivel $\delta o\in\Z$.
-\end{teo}
-\Lean{desargues\_centro, Hm\_comp, Hm\_inv, Hm\_dil, Hm\_suma, uniq, mul\_asoc, suma\_mul,
-mul\_inv, anillo}
-
-\begin{proof}[Idea]
-La homotecia de centro $O$ que lleva $A$ a $B$ se define por rectas paralelas, y Desargues con
-centro afín $O$ la hace independiente de las elecciones. Las homotecias se componen, se invierten,
-preservan direcciones y llevan paralelogramos en paralelogramos; por eso son aditivas, lo que da la
-distributividad izquierda. Para la derecha se usa la unicidad de Artin: un endomorfismo aditivo del
-grupo que lleva cada $X$ a la recta $O\Up X$ queda determinado por la imagen de $E$.
-\end{proof}
-
-\begin{teo}[Coordenadas en ventanas] \label{H.T anillo ventana}
-Sea $[o,\Omega]$ una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, en
-cualquier nivel. Si $\pi$ es un plano sobre $o$ contenido en $\Omega$ cuyas rectas tienen al menos ocho puntos (en
-particular, si son infinitas), cada recta afín de $\pi$ es un anillo de división con las
-operaciones anteriores.
-\end{teo}
-\Lean{desPl\_de\_ventana, libre\_de\_puntos, Carta.de\_puntos, anillo\_en\_ventana,
-anillo\_en\_ventana\_inf}
-
-\begin{obs}
-La condición de ocho puntos por recta no es un axioma: es hipótesis del teorema y solo sirve para
-elegir puntos auxiliares fuera de a lo sumo seis rectas dadas (un argumento de palomar). La cumplen
-$\R^n$, $\Q^n$ y todo $\Lin\K$ con $|\K|\ge7$, en cualquier nivel, también negativo.
-Quedan fuera solo los planos finitos de orden $2,3,4,5$, es decir los planos sobre los cuerpos de
-$2,3,4$ y $5$ elementos; para ellos el resultado clásico también vale, pero esta prueba no los
-cubre. Lo que falta para tener el teorema de Veblen--Young completo, que es clásico y aquí se cita
-sin formalizar, es identificar el plano afín con $D^2$ para el anillo de división $D$ obtenido (y la
-ventana con el espacio sobre $D$), y probar que las rectas afines, con orígenes y unidades distintos,
-dan anillos isomorfos.
-\end{obs}
+Veblen--Young, que da coordenadas en un anillo de división y el espacio $K^n$, está en las
+Subsecciones~\ref{H.S anillo}, \ref{H.S K2} y~\ref{H.S espacio Kn}.
 
 \subsection{Ventanas-plano sin Desargues}\label{H.S nodes}
 
@@ -336,6 +277,453 @@ puntos, $(p,e)$ y $(\emptyset,e')$: no tiene tres puntos por recta, y por eso no
 La frontera queda así: una ventana-plano es desarguesiana si está dentro de una ventana generada de
 altura al menos $4$ con tres puntos por recta, y puede no serlo si no lo está. Para dar coordenadas a
 un plano sin agregar axiomas basta trabajar dentro de esas ventanas (Teorema~\ref{H.T anillo ventana}).
+\end{obs}
+
+\subsection{Coordenadas: el anillo de división de un plano desarguesiano}\label{H.S anillo}
+
+Sea $\pi$ un plano sobre un fondo $o$ de cualquier nivel, $h\le\pi$ una recta (la recta impropia)
+y supongamos que $\pi$ cumple Desargues y que cada recta de $\pi$ tiene al menos tres puntos. Los
+puntos de $\pi$ que no están en $h$ son los \emph{puntos afines}; los de $h$, las
+\emph{direcciones}. Dos rectas afines son paralelas si cortan a $h$ en el mismo punto. Si cada recta
+de $\pi$ tiene $q+1$ puntos, $q$ es el \emph{orden} de $\pi$; tres puntos por recta es orden $q\ge2$,
+el mínimo posible.
+
+\begin{teo}[Grupo de traslaciones] \label{H.T grupo}
+Fijado un punto afín $O$, sea $X+Y$ la imagen de $Y$ por la traslación que lleva $O$ a $X$
+(construida por paralelogramos). Los puntos afines forman un grupo abeliano con neutro $O$, y cada
+recta afín por $O$ es un subgrupo.
+\end{teo}
+\Lean{desargues\_paralelas, tr\_unico, tercera\_paralela, T\_rep, T\_cambio, T\_conm, T\_comp, T\_inv,
+grupo, subgrupo}
+
+\begin{proof}[Idea]
+La traslación de $A$ a $B$ lleva un punto $X$ fuera de $A\Up B$ al punto $Y$ tal que $ABYX$ es
+un paralelogramo; que no dependa del paralelogramo usado es Desargues con centro en $h$
+(el ``pequeño Desargues''). Para $X$ en la recta $A\Up B$ se pasa por un punto auxiliar $W$ fuera de
+ella. Que el resultado no dependa de $W$ se ve así: si dos auxiliares están en paralelas distintas,
+se cambia de uno a otro; si están en la misma paralela y dieran imágenes distintas, la recta
+$A\Up B$ tendría tres puntos afines, luego habría una tercera paralela y se pasaría por ella.
+
+La conmutatividad $X+Y=Y+X$ es inmediata si $O,X,Y$ no están alineados. Si lo están y su recta tiene
+un cuarto punto afín, hay cinco direcciones y se descompone $Y=Q+P$ con $P,Q$ fuera de la recta. Si
+no lo tiene, los puntos afines de la recta son $O,X,Y$; la traslación $O\mapsto X$ es inyectiva y no
+fija ningún punto, así que lleva $Y$ a $O$, y lo mismo la traslación $O\mapsto Y$ con $X$: las dos
+sumas valen $O$. La composición de traslaciones sale de la conmutatividad y del cambio de base.
+\end{proof}
+
+\begin{teo}[Anillo de división] \label{H.T anillo}
+Sean $O\neq E$ puntos afines y $L=O\Up E$. Para $a,b$ puntos afines de $L$, sea $a\cdot b$ la imagen
+de $b$ por la homotecia de centro $O$ que lleva $E$ a $a$ (y $O\cdot b=O$). Los puntos afines de $L$,
+con $+$ y $\cdot$, forman un anillo de división con cero $O$ y uno $E$. Esto vale en cualquier nivel
+$\delta o\in\Z$ y en cualquier orden $q\ge2$, finito o infinito.
+\end{teo}
+\Lean{desargues\_centro, libre\_por\_O, Hm\_comp, Hm\_inv, Hm\_dil, Hm\_suma, uniq, mul\_asoc,
+suma\_mul, mul\_inv, anillo, esAnillo}
+
+\begin{proof}[Idea]
+La homotecia de centro $O$ que lleva $A$ a $B$ se define por rectas paralelas, y Desargues con
+centro afín $O$ la hace independiente de las elecciones; basta que por $O$ pasen tres rectas. Las
+homotecias se componen, se invierten, preservan direcciones y llevan paralelogramos en
+paralelogramos; por eso son aditivas, lo que da la distributividad izquierda. Para la derecha se usa
+la unicidad de Artin: un endomorfismo aditivo del grupo que lleva cada $X$ a la recta $O\Up X$ queda
+determinado por la imagen de $E$.
+\end{proof}
+
+\begin{teo}[Coordenadas en ventanas] \label{H.T anillo ventana}
+Sea $[o,\Omega]$ una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, en
+cualquier nivel. Si $\pi$ es un plano sobre $o$ contenido en $\Omega$, cada recta afín de $\pi$ es un
+anillo de división con las operaciones anteriores.
+\end{teo}
+\Lean{desPl\_de\_ventana, puntos\_de\_ventana, carta\_en\_ventana, anillo\_en\_ventana\_tres}
+
+\begin{proof}[Idea]
+Desargues en $\pi$ es el Teorema~\ref{H.T vy}, y los tres puntos en cada recta de $\pi$ son la
+hipótesis sobre la ventana. No hace falta nada más.
+\end{proof}
+
+\begin{prop}[Planos finitos] \label{H.T finitos}
+Si la recta $L$ tiene un número finito $q$ de puntos afines, el anillo es un cuerpo conmutativo y $q$
+es potencia de un primo.
+\end{prop}
+\Lean{conm\_de\_finita, orden\_potencia\_primo}
+
+\begin{proof}
+Es el teorema de Wedderburn (todo anillo de división finito es conmutativo) aplicado al anillo del
+Teorema~\ref{H.T anillo}, más el número de elementos de un cuerpo finito.
+\end{proof}
+
+\begin{prop}[Orden $2$ sin suponer Desargues] \label{H.T orden2}
+Un plano con exactamente tres puntos en cada recta cumple Desargues. Luego sus rectas afines son
+anillos de división aunque el plano no esté dentro de una ventana mayor.
+\end{prop}
+\Lean{desPl\_orden2, anillo\_orden2}
+
+\begin{proof}
+Sean $PQR$ y $P'Q'R'$ en perspectiva desde $O$, con las condiciones de no degeneración. La recta
+$O\Up P$ es $\{O,P,P'\}$ y corta a $Q\Up R$, que no pasa por $O$ ni por $P$; luego $P'\le Q\Up R$. Igual
+$Q'\le P\Up R$. La recta $P'\Up Q'$ no pasa por $O$ ni por $R$, así que corta a $O\Up R=\{O,R,R'\}$ en
+$R'$. Entonces $P',Q',R'$ están alineados, contra la hipótesis: no hay configuración que comprobar.
+\end{proof}
+
+\begin{prop}[Los planos pequeños aparecen en todo nivel] \label{H.T pequenos}
+Sea $\K$ un cuerpo cualquiera. Toda ventana de $\Lin\K$ es generada y tiene tres puntos por recta, y
+cada recta afín de cada plano de $\Lin\K$ tiene exactamente $|\K|$ puntos afines. Para todo
+$n\in\Z$ hay en $\Lin\K$ un plano de orden $|\K|$ sobre un fondo de nivel $n$. En particular, con
+$|\K|=2,3,4,5$ hay planos de orden $2$, $3$, $4$ y $5$ en todo nivel, también negativo, y en todos vale
+el Teorema~\ref{H.T anillo ventana}.
+\end{prop}
+\Lean{lin\_generada, lin\_tresPuntos, lin\_card, lin\_anillo, planos\_en\_todo\_nivel}
+
+\begin{proof}[Idea]
+Un punto sobre $o$ es $o+\gen{x}$. Entre dos puntos $o+\gen{x}$ y $o+\gen{y}$ está siempre
+$o+\gen{x+y}$, que es un tercero. Si $O=o+\gen{x}$ y la dirección de la recta es $o+\gen{z}$, los
+puntos afines son $o+\gen{x+kz}$ con $k\in\K$, todos distintos.
+\end{proof}
+
+\begin{obs}
+En un plano que no está dentro de una ventana de altura $\ge4$, Desargues es una hipótesis: desde el
+orden $9$ hay planos que no la cumplen. En orden $2$ es la Proposición~\ref{H.T orden2}. En los
+órdenes $3$, $4$ y $5$ también se cumple siempre, porque el plano de cada uno de esos órdenes es único;
+ese resultado es clásico y aquí se cita sin formalizar. No se usa en los teoremas de esta subsección.
+\end{obs}
+
+\subsection{El plano es $K^2$}\label{H.S K2}
+
+Sea $K$ el anillo de división de la recta $L=O\Up E$ (Teorema~\ref{H.T anillo}). Para $a\in K$ y
+un punto afín $P$, sea $a\cdot P$ la imagen de $P$ por la homotecia de centro $O$ que lleva $E$ a
+$a$ (y $0\cdot P=O$).
+
+\begin{teo}[Veblen--Young, parte final] \label{H.T plano K2}
+Con la suma por traslaciones y el producto $a\cdot P$, los puntos afines de $\pi$ forman un espacio
+vectorial a izquierda sobre $K$ de dimensión $2$: $E$ y cualquier punto afín $E'$ fuera de $L$ son
+una base. La biyección lineal $\Phi$ de los puntos afines en $K^2$ con $\Phi(O)=0$,
+$\Phi(E)=(1,0)$, $\Phi(E')=(0,1)$ lleva las rectas de $\pi$ exactamente a las rectas afines de
+$K^2$: para $X\neq P$,
+\[
+Z\le X\Up P \iff \Phi(Z)=\Phi(X)+a\,(\Phi(P)-\Phi(X)) \text{ para algún } a\in K .
+\]
+Esto vale en cualquier nivel $\delta o\in\mathbb Z$, y en toda ventana generada de altura $\ge4$ con
+tres puntos por recta.
+\end{teo}
+\Lean{T\_dir, resta\_val, dif\_O, modulo, linea\_O, rectas, base, plano\_K2, plano\_K2\_en\_ventana\_tres}
+
+\begin{proof}[Idea]
+Los axiomas de espacio vectorial son los del anillo, ya probados para puntos cualesquiera: la
+homotecia es aditiva, la composición de homotecias da el producto y la distributividad a derecha sale
+de la unicidad de Artin. Las traslaciones son dilataciones, así que $Z$ está en $X\Up P$ si y solo
+si $Z-X$ está en la recta por $O$ y $P-X$, cuyos puntos son los múltiplos $a\cdot(P-X)$: la homotecia
+de centro $O$ que lleva $P-X$ a $Z-X$ coincide con la que lleva $E$ a algún $a\in L$. Para la base,
+la paralela a $O\Up E'$ por $P$ corta a $L$ en un punto $x$, y $P-x$ está en $O\Up E'$; así
+$P=x\cdot E+t\cdot E'$. La independencia es porque $L$ y $O\Up E'$ solo se cortan en $O$.
+\end{proof}
+
+\begin{obs}
+Junto con el Teorema~\ref{H.T continuidad}: con AxO1 y AxO2 y Dedekind en la recta, $K\cong\mathbb R$
+y el plano es $\mathbb R^2$ con sus rectas, en cualquier nivel. En el modelo $\Lin\R$ el anillo de coordenadas es $\R$ (Teorema~\ref{H.T anillo LinK}).
+\end{obs}
+
+\subsection{El anillo de coordenadas del modelo lineal}\label{H.S anillo LinK}
+
+\begin{teo}[El anillo de $\Lin\K$ es $\K$] \label{H.T anillo LinK}
+Sea $\K$ un cuerpo cualquiera. En $\Lin\K$, para todo fondo $o$ de cualquier nivel
+$\delta o\in\mathbb Z$, todo plano $\pi$ sobre $o$, toda recta $h\le\pi$ y todo par de puntos afines
+$O\neq E$, el anillo de división de la recta $O\Up E$ (Teorema~\ref{H.T anillo}) es isomorfo a $\K$.
+En particular, en el modelo $\mathbb R^n=\Lin\mathbb R$ el anillo de coordenadas es $\mathbb R$ y cada
+plano es $\mathbb R^2$ con sus rectas afines (Teorema~\ref{H.T plano K2}), en cualquier nivel.
+\end{teo}
+\Lean{vec\_existe, indep, suma\_vec, mul\_vec, psi\_biy, anillo\_K, anillo\_lin\_K,
+anillo\_lin\_real}
+
+\begin{proof}[Idea]
+Se eligen vectores $x$ para $O$, $z$ para la dirección de $L=O\Up E$ (de modo que $x+z$ represente
+a $E$) y $u$ para otra dirección de $h$; son independientes sobre el fondo. Los puntos afines de $L$
+son los $x+kz$ con $k\in\K$. La suma de la carta se puede calcular con cualquier punto auxiliar fuera
+de $L$; con $W=x+u$, la traslación lleva $W$ a $x+kz+u$ y luego $x+k'z$ a $x+(k+k')z$. La homotecia
+de centro $O$ que lleva $E$ a $x+kz$ lleva $W$ a $x+ku$ y $x+k'z$ a $x+kk'z$. Cada paso identifica un
+punto porque su vector está en las dos rectas que se cortan en él.
+\end{proof}
+
+\subsection{Orden y continuidad en coordenadas}\label{H.S orden}
+
+Sea $\pi$ un plano desarguesiano con recta impropia $h$, $O\neq E$ puntos afines, $L=O\Up E$ y
+$X_\infty=L\Dn h$. Supongamos AxO1 y AxO2. Un punto afín $r\neq O$ de $L$ es \emph{positivo} si el
+par $O,X_\infty$ no separa $E$ de $r$, es decir, si $r$ está del lado de $O$ donde está $E$.
+
+\begin{teo}[Orden en coordenadas] \label{H.T anillo ordenado}
+Con AxO1 y AxO2, el anillo de división de $L$ (Teorema~\ref{H.T anillo}) es un anillo de división
+ordenado cuyos positivos son los puntos del lado de $E$. En particular su característica no es $2$.
+En una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, esto vale en todo
+plano y en cualquier nivel $\delta o\in\mathbb Z$, sin hipótesis sobre el número de puntos: la
+separación ya hace infinitas las rectas.
+\end{teo}
+\Lean{dos\_lados, entre\_trans, infinitos, persp2, sep\_suma, sep\_mul, uno\_mas\_uno, pos\_tri,
+pos\_add, pos\_mul, anillo\_ordenado, infinitas\_de\_orden, anillo\_ordenado\_en\_ventana}
+
+\begin{proof}[Idea]
+Sumar un elemento fijo y multiplicar por uno no nulo, restringidos a $L$, son la composición de dos
+perspectividades: de $L$ a $h$ desde un punto afín $Z$ y de $h$ a $L$ desde otro $Z'$. Por AxO2
+conservan la separación y fijan $X_\infty$. Si $a,b$ son positivos y $O$ separara $E$ de $a+b$,
+entonces separaría $a$ de $a+b$; trasladando por $-a$, el punto $-a$ quedaría entre $O$ y $b$, lo
+que contradice que $O$ separa $-a$ de $b$ (pues $-a$ no es positivo y $b$ sí). El producto es igual, multiplicando por
+$a^{-1}$. La tricotomía sale de que la homotecia de razón $-1$ intercambia $r$ y $-r$, y la
+característica $2$ queda excluida porque la traslación por $E$ sería una involución que no respeta
+el orden de un punto entre $O$ y $E$.
+\end{proof}
+
+En la recta $L$ ordenada así se enuncian, sin congruencia, las dos formas de continuidad.
+\emph{Arquímedes}: para todo positivo $a$ y todo $b$ existe $n$ con $b\le n\,a$, donde $n\,a$ se
+obtiene llevando $n$ veces el segmento $Oa$ desde $O$ por traslaciones. \emph{Dedekind}: todo
+conjunto no vacío de puntos de $L$ acotado superiormente tiene supremo. Ambas son propiedades del
+plano, no axiomas nuevos.
+
+\begin{teo}[Continuidad en coordenadas] \label{H.T continuidad}
+En la situación del Teorema~\ref{H.T anillo ordenado}:
+\begin{itemize}
+\item si vale Arquímedes, el anillo de $L$ es conmutativo (un cuerpo) y se sumerge en $\mathbb R$
+conservando suma, producto y orden;
+\item si vale Dedekind, vale Arquímedes y el anillo de $L$ es isomorfo a $\mathbb R$ como cuerpo
+ordenado.
+\end{itemize}
+Ambas afirmaciones valen en cualquier nivel.
+\end{teo}
+\Lean{conm\_de\_arq, arq\_de\_completo, real\_de\_arq, real\_de\_completo, campo\_de\_arq,
+real\_de\_completa, continuidad\_en\_ventana}
+
+\begin{proof}[Idea]
+La conmutatividad es el teorema de Hilbert: los elementos $k/N$ con $k\in\mathbb Z$, $N\in\mathbb N$
+son centrales y, por Arquímedes, aproximan a cualquier $x$ con error menor que $1/N$. Si
+$x=c+u$, $y=c'+v$ con $c,c'$ centrales, entonces $xy-yx=uv-vu$, cuyo valor absoluto es menor que
+$2/N^2$; tomando $N$ grande se obtiene $xy=yx$. Un cuerpo ordenado arquimediano se sumerge en
+$\mathbb R$, y si además es completo la inmersión es un isomorfismo. Dedekind implica Arquímedes: si
+los múltiplos $n\,a$ estuvieran acotados, su supremo $m$ cumpliría $m-a\ge n\,a$ para todo $n$.
+\end{proof}
+
+\begin{obs}
+Así, el orden de Hilbert (grupo II) equivale en coordenadas a que el anillo sea ordenado, y la
+continuidad (grupo V) a que sea un subcuerpo de $\mathbb R$ (Arquímedes) o $\mathbb R$ mismo
+(Dedekind). Con un cuerpo conmutativo vale el teorema de Pappus en el plano (resultado clásico, no
+formalizado aquí). La congruencia (grupo III) se trata en la Subsección~\ref{H.S congruencia}.
+\end{obs}
+
+\subsection{El espacio es $K^n$}\label{H.S espacio Kn}
+
+Sea $[o,\Omega]$ una ventana generada con tres puntos por recta, sobre un fondo de cualquier nivel
+$\delta o\in\Z$, y sea $\delta\Omega=\delta o+n+1$. Se fija un \emph{hiperplano impropio}: un objeto
+$I$ de la ventana con $\delta I=\delta\Omega-1$. Los puntos de la ventana que no están en $I$ son los
+\emph{puntos afines}. Se fijan dos puntos afines $O\ne E$; $K$ es el conjunto de puntos afines de la
+recta $O\Up E$, y $V$ el de todos los puntos afines. El plano (Teorema~\ref{H.T plano K2}) es el caso
+$n=2$, donde $I$ es la recta impropia.
+
+Se supone $n\ge2$ y que todo plano de la ventana cumple Desargues. Si $n\ge3$ eso no es una hipótesis: es el
+Teorema~\ref{H.T vy}.
+
+\begin{lema}[Prisma] \label{H.L prisma}
+Sean $A,B,C$ puntos afines no alineados y $A',B',C'$ puntos afines con $B'\ne C'$, tales que $B'$ está
+en la paralela a $A\Up B$ por $A'$ y $C'$ en la paralela a $A\Up C$ por $A'$. Si $B,C,B',C'$ están en
+un plano que no contiene a $A$, las rectas $B\Up C$ y $B'\Up C'$ son paralelas.
+\end{lema}
+\Lean{EspAf.prisma}
+\begin{proof}
+Sea $s$ el supremo de las direcciones de $A\Up B$ y $A\Up C$. Por modularidad, la dirección de
+$B'\Up C'$ está en $(A'\Up s)\Dn I=s$, luego en el plano $\sigma=A\Up B\Up C$. También está en el plano
+$\rho$ de $B,C,B',C'$. Como $A$ no está en $\rho$, por el Ax4 $\sigma\Dn\rho=B\Up C$. Entonces la
+dirección de $B'\Up C'$ está en $B\Up C$ y en $I$: es la de $B\Up C$.
+\end{proof}
+
+\begin{teo}[Las operaciones no dependen del plano] \label{H.T sin plano}
+La suma $X+Y$ con origen $O$ y el producto $a\cdot X$ dan el mismo resultado en todos los planos de la
+ventana que contienen los puntos. En particular, la recta $O\Up E$ tiene un solo anillo de división
+$K$, el mismo para todos los planos que la contienen.
+\end{teo}
+\Lean{EspAf.T\_indep, EspAf.hm\_transporte, EspAf.mul\_indep, EspAf.Kc\_add, EspAf.Kc\_mul}
+\begin{proof}[Idea]
+Fuera de la recta en juego el paralelogramo se construye con supremos e ínfimos en los que solo
+interviene $I$, no el plano. Sobre la recta hace falta un punto auxiliar; si se toma uno en cada
+plano, el Lema~\ref{H.L prisma}, aplicado dos veces, muestra que dan la misma imagen.
+\end{proof}
+
+\begin{teo}[Veblen--Young: el espacio es $K^n$] \label{H.T espacio Kn}
+Con esa suma y ese producto, $V$ es un espacio vectorial a izquierda sobre $K$ de dimensión
+$n=\delta\Omega-\delta o-1$. Hay una biyección lineal $\Phi:V\to K^n$ con estas propiedades.
+\begin{enumerate}
+\item A cada objeto $y$ de la ventana que no está en $I$ le corresponde el conjunto
+$\Phi(\{P\in V: P\le y\})$. Esto da un isomorfismo de orden entre esos objetos y los subespacios
+afines no vacíos de $K^n$, y la dimensión del subespacio de $y$ es $\delta y-\delta o-1$.
+\item Los objetos de $[o,I]$ corresponden, también por un isomorfismo de orden, a los subespacios
+vectoriales de $K^n$; el de $d$ tiene dimensión $\delta d-\delta o$.
+\item Un objeto $d$ de $[o,I]$ está en $y$ si y solo si su subespacio vectorial está contenido en la
+dirección del subespacio afín de $y$.
+\item La recta por $X\ne P$ es $\{\Phi(X)+a(\Phi(P)-\Phi(X)):a\in K\}$.
+\end{enumerate}
+\end{teo}
+\Lean{EspAf.sumaE\_asoc, EspAf.mulE\_sumaE, EspAf.rectasE, EspAf.isoAfin, EspAf.dim\_subesp,
+EspAf.dim\_total, EspAf.isoDirec, EspAf.direccion\_subesp, EspAf.espacio\_Kn,
+espacio\_Kn\_en\_ventana}
+\begin{proof}[Idea]
+\textit{Espacio vectorial.} Cada axioma en el que intervienen puntos de un mismo plano con $O$ y $E$ ya
+está probado en el plano. Quedan dos: $(X+Y)+Z=X+(Y+Z)$ cuando $O,X,Y,Z$ no están en un plano, y
+$a(P+Q)=aP+aQ$ cuando $O,E,P,Q$ no lo están. En el primero los puntos son vértices de un
+paralelepípedo, y el Lema~\ref{H.L prisma}, usado dos veces, da que el octavo vértice es el mismo por
+los dos caminos. En el segundo, el lema muestra que en el plano $O\Up P\Up Q$ multiplicar por $a$ es la
+homotecia que lleva $P$ a $aP$, y las homotecias del plano son aditivas.
+
+\textit{Objetos.} Los puntos afines de $y$ son cerrados bajo $c(P_1-P_2)+P_3$, porque $B-A+Q$ está en
+la paralela a $A\Up B$ por $Q$. Como la ventana es generada y toda recta tiene tres puntos, $y$ es el
+supremo de sus puntos afines, así que el subespacio determina a $y$. Para ver que todo subespacio
+afín $W$ aparece, se toma un objeto $y$ de nivel máximo con sus puntos afines en $W$. Si hubiera
+$Q\in W$ fuera de $y$, todo punto afín $Z$ de $y\Up Q$ estaría en $W$: la recta $Q\Up Z$ corta a $y$
+en un punto (Ax4), y si ese punto está en $I$, $Z-Q$ es múltiplo de una diferencia de puntos de $y$.
+Eso contradice que $y$ sea máximo. Cada punto que se agrega sube en uno el nivel y la dimensión.
+\end{proof}
+
+\begin{teo}[Un solo anillo por ventana] \label{H.T anillo unico}
+Si $O'\ne E'$ son otros dos puntos afines, $a\mapsto O'+a\,(E'-O')$ es un isomorfismo del anillo de la
+recta $O\Up E$ en el de la recta $O'\Up E'$.
+\end{teo}
+\Lean{EspAf.sumaE\_origen, EspAf.mulE\_origen, EspAf.anillo\_unico}
+\begin{proof}[Idea]
+La suma con origen $O'$ es $X-O'+Y$, y la homotecia de centro $O'$ que lleva $E'$ a $O'+a(E'-O')$ es
+$X\mapsto O'+a(X-O')$: las dos conservan las rectas por $O'$, son aditivas y coinciden en $E'$, así
+que son iguales por la unicidad de Artin.
+\end{proof}
+
+\begin{teo}[Las hipótesis son necesarias y suficientes] \label{H.T vy completo}
+Sea $[o,\Omega]$ una ventana de altura $N=\delta\Omega-\delta o\ge4$, sobre un fondo de cualquier nivel.
+Son equivalentes:
+\begin{enumerate}
+\item la ventana es generada y toda recta tiene tres puntos;
+\item hay un anillo de división $K$ tal que $[o,\Omega]$ es isomorfa, como conjunto ordenado, al
+retículo de todos los subespacios de $K^N$.
+\end{enumerate}
+\end{teo}
+\Lean{EspAf.isoTotal, nivel\_dim, ventana\_de\_subespacios, veblen\_young}
+\begin{proof}[Idea]
+De 1 a 2: a $y$ se le asocia el subespacio de $K\times V$ generado por los pares $(1,P)$, con $P$ punto
+afín de $y$, y $(0,P)$, con $P$ en las direcciones de $y$. El Teorema~\ref{H.T espacio Kn} da que es
+un isomorfismo, y $\dim(K\times V)=n+1=N$. De 2 a 1: en una cadena máxima de subespacios la dimensión
+sube $N$ veces en uno y el nivel sube en total $N$, así que nivel y dimensión coinciden salvo la
+constante $\delta o$; un vector fuera de un subespacio da el punto que falta, y entre las rectas
+generadas por $x$ y por $y$ está la generada por $x+y$.
+\end{proof}
+
+\begin{prop}[Con orden y continuidad, $\R^n$] \label{H.P Rn}
+Si valen AxO1 y AxO2 y la recta $O\Up E$ cumple Dedekind, entonces $K\cong\R$ y los puntos afines son
+$\R^n$, con sus rectas y sus subespacios afines, en cualquier nivel.
+\end{prop}
+\Lean{EspAf.espacio\_de\_anillo, espacio\_Rn}
+
+\begin{prop}[En el modelo lineal] \label{H.P lin Kn}
+Sea $\K$ un cuerpo. Para todo $m\in\Z$ y todo $N\ge0$ hay en $\Lin\K$ una ventana de altura $N$ sobre un
+fondo de nivel $m$. En toda ventana de $\Lin\K$ de altura $n+1\ge4$, en cualquier nivel, también
+negativo, el anillo $K$ es isomorfo a $\K$ y los puntos afines son $\K^n$, con sus rectas y sus
+subespacios afines. En particular, en $\Lin\R$ son $\R^n$.
+\end{prop}
+\Lean{lin\_ventanas\_en\_todo\_nivel, lin\_ventana\_Kn, lin\_espacio\_Kn}
+
+\begin{obs}
+No se agrega ningún axioma. Ser generada y tener tres puntos por recta son propiedades de la ventana,
+y el Teorema~\ref{H.T vy completo} dice que no se puede pedir menos. Para $n=2$ hay que suponer
+Desargues: hay ventanas-plano que no lo cumplen en todo nivel (Teorema~\ref{H.T nodes}). Para $n=1$ la
+ventana es una recta sola, y sus niveles no determinan una suma ni un producto.
+\end{obs}
+
+\subsection{La congruencia en coordenadas} \label{H.S congruencia}
+
+Para no confundirla con la congruencia $\cong$ de la teoría, llamamos \emph{igualdad métrica} a la
+congruencia de Hilbert: una relación $AB\equiv CD$ entre segmentos y otra entre ángulos que cumplen
+sus axiomas III.1 a III.5. No es un axioma del sistema, sino un dato adicional, como la separación.
+En esta subsección se determina qué parte de ese dato queda fijada por el anillo de coordenadas.
+
+Sea $\pi$ un plano desarguesiano con recta impropia $h$ sobre un fondo $o$ de cualquier nivel
+$\delta o\in\Z$, y supongamos AxO1 y AxO2. Sean $O\ne E$ puntos afines y $K$ el anillo de división
+ordenado de la recta $O\Up E$ (Teorema~\ref{H.T anillo ordenado}). ``Entre'' es la relación del grupo
+II; en coordenadas, $B$ está entre $A$ y $D$ si y solo si $B=A+t(D-A)$ con $0<t<1$ en $K$. Un anillo
+ordenado es \emph{pitagórico} si toda suma de dos cuadrados es un cuadrado. De los axiomas III se
+toman las formas de Hilbert; la transitividad de la igualdad de ángulos se incluye en III.4, como en su
+primera edición.
+
+\begin{teo}[El grupo III en coordenadas] \label{H.T congruencia}
+El plano $\pi$ admite una igualdad métrica con III.1--III.5 si y solo si $K$ es conmutativo y
+pitagórico. En una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta esto vale
+en todo plano y en cualquier nivel.
+\end{teo}
+\Lean{entre\_iff, conmutativo, pitagorico, existe\_III, congruencia\_iff, congruencia\_en\_ventana}
+
+\begin{proof}[Idea]
+\emph{Del grupo III al anillo.} De III.1--III.5 se obtienen los criterios de triángulos y la igualdad
+de los ángulos alternos entre paralelas; por eso la igualdad métrica es invariante por traslaciones y
+la de segmentos, por homotecias. Se obtienen también la unicidad de la perpendicular, la igualdad de
+los ángulos rectos y un marco ortonormal $e,f$, y que la aplicación lineal que lleva un marco
+ortonormal a otro igual conserva las longitudes. Sea $u=ae+bf$ unitario, es decir, igual a $e$. Las diagonales del
+rombo de lados $e$ y $u$ son perpendiculares, lo que da un $x\in K$ con $b=x(1+a)$ y $1-a=xb$; de ahí
+$ab=ba$ y $a^2+b^2=1$. Si $u'=ce+df$ también es unitario, lo es $(ac-bd)\,e+(ad+bc)\,f$, y comparar su
+inverso, calculado de dos maneras, da $ac-bd=ca-db$ y $ad+bc=da+cb$. Cambiando $d$ por $-d$ se concluye
+que $a,b$ conmutan con $c,d$. Para todo $t\in K$ hay $k>0$ tal que $ke+ktf$ es unitario; como
+$t=k^{-1}(kt)$, dos elementos cualesquiera de $K$ conmutan, y $1+t^2=(k^{-1})^2$. No se usa
+Arquímedes.
+
+\emph{Del anillo al grupo III.} Dada una base $e,f$, se declara $AB\equiv CD$ si $B-A$ y $D-C$ tienen
+igual $x^2+y^2$, e iguales los ángulos con igual cotangente
+$\langle u,w\rangle/|\det(u,w)|$. III.2--III.5 son identidades en $K$, y III.1 pide
+dividir una longitud por otra, lo que exige que $x^2+y^2$ sea un cuadrado.
+\end{proof}
+
+\begin{prop}[Qué axioma pide qué propiedad] \label{H.P congruencia partes}
+\begin{itemize}
+\item[a)] Si $K$ es conmutativo, $\pi$ tiene una igualdad métrica con III.2, III.3, III.4 y III.5.
+\item[b)] En la igualdad métrica de una base, III.1 vale si y solo si $K$ es pitagórico.
+\item[c)] Toda igualdad métrica con III.1--III.5 es la de cualquiera de sus marcos ortonormales.
+\end{itemize}
+\end{prop}
+\Lean{sin\_transporte\_carta, Coo.sin\_transporte, Coo.transporte\_iff, representacion}
+
+El anillo dice, entonces, si \emph{hay} igualdad métrica. No dice \emph{cuál} es.
+
+\begin{teo}[El dato que queda es la perpendicularidad] \label{H.T congruencia dato}
+Supongamos que $\pi$ tiene una igualdad métrica con III.1--III.5.
+\begin{itemize}
+\item[a)] Hay otra igualdad métrica en $\pi$, también con III.1--III.5, que compara de manera
+distinta dos segmentos.
+\item[b)] Existe una involución $\iota$ sin puntos fijos de los puntos de $h$ tal que dos rectas
+afines son perpendiculares si y solo si $\iota$ lleva la dirección de una a la de la otra.
+\item[c)] Dos igualdades métricas con la misma $\iota$ coinciden en todos los segmentos y ángulos.
+\end{itemize}
+Las tres afirmaciones valen en cualquier nivel.
+\end{teo}
+\Lean{congruencia\_no\_unica, no\_invariante, ortogonalidad\_de\_III, iota\_determina, perp\_iff}
+
+\begin{proof}[Idea]
+a) Si $e,f$ es un marco ortonormal, el de la base $e,2f$ da otra igualdad métrica, en la que $e$ y $f$
+ya no son iguales. Por la misma razón, ninguna es invariante por todas las biyecciones lineales de
+$K^2$. b) $\iota$ lleva la dirección de $n$ a la de su perpendicular, que es única. c) Si
+$e,f$ es ortonormal para la primera, $e\perp f$ y $e+f\perp e-f$; lo mismo vale en la segunda, y
+la segunda relación da que $e$ y $f$ tienen igual longitud. Las dos comparten un marco ortonormal y se
+aplica la Proposición~\ref{H.P congruencia partes}\,c).
+\end{proof}
+
+\begin{coro}[Con continuidad] \label{H.C congruencia continuidad}
+Con Arquímedes en la recta de coordenadas, $\pi$ admite una igualdad métrica con III.1--III.5 si y solo
+si $K$ es pitagórico. Con Dedekind siempre la admite.
+\end{coro}
+\Lean{congruencia\_arq, congruencia\_completa}
+
+\begin{ejem} \label{H.E congruencia}
+En el plano $\Q^2$ no hay ninguna igualdad métrica con III.1--III.5, porque $1+1$ no es un cuadrado en
+$\Q$; sí la hay con III.2--III.5. En $\R^2$ las hay, y cada una queda fijada por su perpendicularidad.
+Por ejemplo, sobre el fondo $S_{-5}$ de $\Lin\R$ (nivel $-5$), en el plano $S_{-2}$ y con recta impropia
+$S_{-3}$, los puntos afines son objetos de nivel $-4$ que se describen con pares $(x,y)\in\R^2$, y la
+perpendicularidad usual es $\iota(\gen{(x,y)})=\gen{(-y,x)}$.
+\end{ejem}
+\Lean{no\_racional, si\_real}
+
+\begin{obs}
+Con esto, los grupos II, III y V de Hilbert se leen en el anillo de coordenadas así: con separación, $K$
+es ordenado; admite igualdad métrica si y solo si es además conmutativo y pitagórico; con Arquímedes
+es un subcuerpo de $\R$, y con Dedekind es $\R$. La transitividad de la igualdad de ángulos se
+deduce de los demás axiomas en las ediciones posteriores de Hilbert (resultado clásico, no
+formalizado aquí). Como el anillo de coordenadas de $\Lin\K$ es $\K$ (Teorema~\ref{H.T anillo LinK}), el
+Ejemplo~\ref{H.E congruencia} vale en los planos de $\Lin\Q$ y de $\Lin\R$, en todo nivel. Aquí la igualdad métrica se estudia en cada plano; queda abierto
+cuándo las de todos los planos y niveles pueden elegirse compatibles entre sí.
 \end{obs}
 
 \subsection{Ejemplos en niveles negativos}

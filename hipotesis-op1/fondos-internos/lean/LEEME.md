@@ -34,5 +34,12 @@ en el orden Puntos, Estrella, Haz, KleinAfin, Axiomas.
 - `Witt.lean`: la geometría de Witt `S(3,6,22)` (comprobada con `decide +kernel`, sin axiomas extra);
   en `W22 × Lin ℚ` falla el haz en todo nivel y no hay envolvente modular.
 - `TrianguloFalla.lean`: con la configuración de cinco rectas, la propiedad del triángulo falla en todo
-  nivel. La existencia de esa geometría (completación libre) es prueba en papel.
-- `axiomas.log`: 80 resultados, todos solo `propext`, `Classical.choice`, `Quot.sound`; sin `sorry`.
+  nivel.
+- `Completacion.lean`: completación libre de una configuración de puntos y bloques (dos bloques comparten
+  a lo sumo dos puntos): `Libre.etapa`, `Libre.inv_paso`, `Libre.geo`, `Libre.cuatro_ini`,
+  `Libre.completacion`.
+- `Diez.lean`: la configuración de diez puntos cumple las hipótesis (`Diez.hip`, por `decide +kernel`) y
+  `Diez.triangulo_no_sale`: hay una geometría de bloques cuyo producto con `Lin ℚ` cumple el sistema y en
+  la que fallan la propiedad del triángulo y la del haz, en todo nivel, sin envolvente modular.
+- `axiomas.log`: 86 resultados, 85 con `propext`, `Classical.choice`, `Quot.sound` y uno con `propext`,
+  `Quot.sound`; sin `sorry`. Revisado e integrado en el consolidado el 2026-12-23.

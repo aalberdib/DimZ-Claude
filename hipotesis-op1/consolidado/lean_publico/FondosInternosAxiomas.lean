@@ -3,6 +3,7 @@ import FondosInternos.SinParalelas
 import FondosInternos.TrianguloReal
 import FondosInternos.PropiedadHaz
 import FondosInternos.TrianguloFalla
+import FondosInternos.Diez
 
 /-! `#print axioms` de los resultados de `FondosInternos`. -/
 
@@ -75,7 +76,7 @@ open Dimz Dimz.Sato Dimz.EstructuraConglomerado
 #print axioms Dimz.EstructuraConglomerado.ideal_sin_cota
 #print axioms Dimz.EstructuraConglomerado.vertice_alineable
 
--- Propiedad del haz (vuelta 4)
+-- Propiedad del haz
 #print axioms Dimz.EstructuraConglomerado.en_dos_rectas
 #print axioms Dimz.EstructuraConglomerado.haz_triangulo
 #print axioms Dimz.EstructuraConglomerado.haz_real
@@ -84,7 +85,7 @@ open Dimz Dimz.Sato Dimz.EstructuraConglomerado
 #print axioms Dimz.Sato.haz_omega
 #print axioms Dimz.LibreP.haz_libreP
 
--- Sin envolvente modular (vuelta 5)
+-- Sin envolvente modular
 #print axioms Dimz.SinEnvolvente.producto
 #print axioms Dimz.SinEnvolvente.producto_sistema
 #print axioms Dimz.SinEnvolvente.GeoBloques.instRedLocal
@@ -98,3 +99,11 @@ open Dimz Dimz.Sato Dimz.EstructuraConglomerado
 #print axioms Dimz.SinEnvolvente.Witt.witt_pares_ideales
 #print axioms Dimz.SinEnvolvente.triangulo_falla_nivel
 #print axioms Dimz.SinEnvolvente.triangulo_falla
+
+-- Completación libre y triángulo sin condiciones
+#print axioms Dimz.SinEnvolvente.Libre.inv_paso
+#print axioms Dimz.SinEnvolvente.Libre.geo
+#print axioms Dimz.SinEnvolvente.Libre.cuatro_ini
+#print axioms Dimz.SinEnvolvente.Libre.completacion
+#print axioms Dimz.SinEnvolvente.Diez.hip
+#print axioms Dimz.SinEnvolvente.Diez.triangulo_no_sale

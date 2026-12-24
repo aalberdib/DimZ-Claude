@@ -225,35 +225,38 @@ theorem hm_dos_pares (H : Carta o π h) {O A B X Y : α} (hO : Afin o π h O) (h
   by_cases hYAX : Y ≤ A ⊔ X
   swap
   · exact H.hm_cambio hO hA hB hX hY hOA hOB hBl hAB hXl hYl hYX hYAX
+  -- `A, X, Y` alineados: los dos cortes son con la misma recta por `B` y `X'`
   have hAX : A ≠ X := fun e => hXl (e ▸ le_sup_right)
-  have hOX : O ≠ X := fun e => hXl (e ▸ le_sup_left)
-  have hOY : O ≠ Y := fun e => hYl (e ▸ le_sup_left)
   have hAY : A ≠ Y := fun e => hYl (e ▸ le_sup_right)
   have hXY : X ≠ Y := fun e => hYX (e ▸ le_sup_right)
-  have rOA := recta_afin H.pla H.rh H.hle hO hA hOA
-  have rOX := recta_afin H.pla H.rh H.hle hO hX hOX
-  have rOY := recta_afin H.pla H.rh H.hle hO hY hOY
   have rAX := recta_afin H.pla H.rh H.hle hA hX hAX
-  obtain ⟨W, hW, hL⟩ := H.libre [O ⊔ A, O ⊔ X, O ⊔ Y, A ⊔ X] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rOA.1, H.no_plano rOX.1, H.no_plano rOY.1, H.no_plano rAX.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
-  obtain ⟨w1, w2, w3, w4⟩ := hL
-  have hOW : O ≠ W := fun e => w1 (e ▸ le_sup_left)
   have eAY : A ⊔ Y = A ⊔ X := sup_eq_rec rAX.1 hA.1 hY.1 le_sup_left hYAX hAY
   have eXY : X ⊔ Y = A ⊔ X := sup_eq_rec rAX.1 hX.1 hY.1 le_sup_right hYAX hXY
-  have hXW : X ≠ W := fun e => w4 (e ▸ le_sup_right)
-  have hYOW : ¬ Y ≤ O ⊔ W := fun hh => w3 (recta_simetrica hO.1 hY.1 hW.1 hOY hOW hh)
-  have hYAW : ¬ Y ≤ A ⊔ W := fun hh =>
-    w4 (eAY ▸ recta_simetrica hA.1 hY.1 hW.1 hAY (fun e => w4 (e ▸ le_sup_left)) hh)
-  have hYXW : ¬ Y ≤ X ⊔ W := fun hh =>
-    w4 (eXY ▸ recta_simetrica hX.1 hY.1 hW.1 hXY hXW hh)
-  obtain ⟨hX', x1, -, hX'O, -, -⟩ := H.hm_spec hO hA hB hX hOA hOB hBl hXl
-  have hXX : X ≠ hm h O A B X := H.hm_ne hO hA hB hX hOA hBl hAB hXl
-  have e1 := H.hm_cambio hO hA hB hW hY hOA hOB hBl hAB w1 hYl hYOW hYAW
-  have e2 := H.hm_cambio hO hA hB hX hW hOA hOB hBl hAB hXl w1 w2 w4
-  have e3 := H.hm_cambio hO hX hX' hW hY hOX (Ne.symm hX'O) x1 hXX w2 hYX hYOW hYXW
-  rw [← e3, e2, e1]
+  obtain ⟨hX', -, x2, -⟩ := H.hm_spec hO hA hB hX hOA hOB hBl hXl
+  have he := H.dir hA hX hAX
+  have e : hm h O A B X ⊔ (A ⊔ X) ⊓ h = B ⊔ (A ⊔ X) ⊓ h :=
+    rec_eq (H.por_dir hX' he inf_le_right).2.1 (H.por_dir hB he inf_le_right).2.1
+      (sup_le x2 le_sup_right)
+  show (O ⊔ Y) ⊓ (hm h O A B X ⊔ (X ⊔ Y) ⊓ h) = (O ⊔ Y) ⊓ (B ⊔ (A ⊔ Y) ⊓ h)
+  rw [eXY, eAY, e]
+
+/-- Una tercera recta por `O`: un punto afín fuera de dos rectas dadas por `O`. -/
+theorem libre_por_O (H : Carta o π h) {O A B : α} (hO : Afin o π h O) (hA : Afin o π h A)
+    (hB : Afin o π h B) (hOA : O ≠ A) (hOB : O ≠ B) :
+    ∃ W, Afin o π h W ∧ O ≠ W ∧ ¬ W ≤ O ⊔ A ∧ ¬ W ≤ O ⊔ B := by
+  obtain ⟨d, hd, hdh, d1, d2⟩ := H.otro H.rh H.hle ((O ⊔ A) ⊓ h) ((O ⊔ B) ⊓ h)
+  have p := H.por_dir hO hd hdh
+  obtain ⟨W, hW, hWl, w1, w2⟩ := H.otro p.2.1 p.2.2.1 O d
+  have hWh : ¬ W ≤ h := fun hh =>
+    w2 (H.unico p.2.1 H.rh p.2.2.1 H.hle p.2.2.2.1 hd le_sup_right hdh hW hWl hh)
+  have hWa : Afin o π h W := ⟨hW, hWl.trans p.2.2.1, hWh⟩
+  have dW := H.dir_eq hO hWa (Ne.symm w1) hd hdh hWl
+  have k {C : α} (hC : Afin o π h C) (hOC : O ≠ C) (hdC : d ≠ (O ⊔ C) ⊓ h) : ¬ W ≤ O ⊔ C := by
+    intro hh
+    have rOC := recta_afin H.pla H.rh H.hle hO hC hOC
+    have : O ⊔ W = O ⊔ C := sup_eq_rec rOC.1 hO.1 hW le_sup_left hh (Ne.symm w1)
+    exact hdC (by rw [← dW, this])
+  exact ⟨W, hWa, Ne.symm w1, k hA hOA d1, k hB hOB d2⟩
 
 /-- `hm O X X' O = O`. -/
 theorem hm_centro (H : Carta o π h) {O A B X : α} (hO : Afin o π h O) (hA : Afin o π h A)
@@ -338,16 +341,21 @@ theorem Hm_rep (H : Carta o π h) (K : Hom o π h O A B) {W Y : α} (hW : Afin o
   have rOZ := recta_afin H.pla H.rh H.hle hO hZ hOZ
   have rOW := recta_afin H.pla H.rh H.hle hO hW hOW
   have rOY := recta_afin H.pla H.rh H.hle hO hY hOY
-  obtain ⟨W2, hW2, hL⟩ := H.libre [O ⊔ A, O ⊔ Z, O ⊔ W, O ⊔ Y] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rOA.1, H.no_plano rOZ.1, H.no_plano rOW.1, H.no_plano rOY.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
-  obtain ⟨w1, w2, w3, w4⟩ := hL
-  have hOW2 : O ≠ W2 := fun e => w1 (e ▸ le_sup_left)
-  have hYW2 : ¬ Y ≤ O ⊔ W2 := fun hh => w4 (recta_simetrica hO.1 hY.1 hW2.1 hOY hOW2 hh)
   have hYZ : ¬ Y ≤ O ⊔ Z := fun hh => hOY (H.por_O hO hA hZ hOA hOZ hZl hY.1 hYl hh).symm
   obtain ⟨hZ', z1, -, hZ'O, -⟩ := H.hm_spec hO hA hB hZ hOA hOB hBl hZl
   obtain ⟨hW', v1, -, hW'O, -⟩ := H.hm_spec hO hA hB hW hOA hOB hBl hWl
+  by_cases hWZ : W ≤ O ⊔ Z
+  swap
+  · have a := H.hm_dos_pares hO hA hB hZ hW hOA hOB hBl hAB hZl hWl hWZ
+    have c := H.hm_dos_pares hO hZ hZ' hW hY hOZ (Ne.symm hZ'O) z1
+      (H.hm_ne hO hA hB hZ hOA hBl hAB hZl) hWZ hYZ hYW
+    rw [← c, a]
+  have eOW : O ⊔ W = O ⊔ Z := sup_eq_rec rOZ.1 hO.1 hW.1 le_sup_left hWZ hOW
+  have eOY : O ⊔ Y = O ⊔ A := sup_eq_rec rOA.1 hO.1 hY.1 le_sup_left hYl hOY
+  obtain ⟨W2, hW2, hOW2, w1, w2⟩ := H.libre_por_O hO hA hZ hOA hOZ
+  have w3 : ¬ W2 ≤ O ⊔ W := eOW ▸ w2
+  have hYW2 : ¬ Y ≤ O ⊔ W2 := fun hh =>
+    w1 (eOY ▸ recta_simetrica hO.1 hY.1 hW2.1 hOY hOW2 hh)
   have a := H.hm_dos_pares hO hA hB hZ hW2 hOA hOB hBl hAB hZl w1 w2
   have b := H.hm_dos_pares hO hA hB hW hW2 hOA hOB hBl hAB hWl w1 w3
   have c := H.hm_dos_pares hO hZ hZ' hW2 hY hOZ (Ne.symm hZ'O) z1
@@ -364,10 +372,14 @@ theorem Hm_spec (H : Carta o π h) (K : Hom o π h O A B) {X : α} (hX : Afin o 
   obtain ⟨hO, hA, hB, hOA, hOB, hBl⟩ := K
   have rOA := recta_afin H.pla H.rh H.hle hO hA hOA
   have rOX := recta_afin H.pla H.rh H.hle hO hX hOX
-  obtain ⟨W, hW, hL⟩ := H.libre [O ⊔ A, O ⊔ X] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rOA.1, H.no_plano rOX.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
+  by_cases hXl : X ≤ O ⊔ A
+  swap
+  · rw [Hm_fuera hAB hXl]
+    obtain ⟨hX', x1, -, hX'O, -⟩ := H.hm_spec hO hA hB hX hOA hOB hBl hXl
+    exact ⟨hX', hX'O, x1⟩
+  have eOX : O ⊔ X = O ⊔ A := sup_eq_rec rOA.1 hO.1 hX.1 le_sup_left hXl hOX
+  obtain ⟨W, hW, hW0⟩ := H.libre1 rOA.1
+  have hL : ¬ W ≤ O ⊔ A ∧ ¬ W ≤ O ⊔ X := ⟨hW0, eOX ▸ hW0⟩
   have hOW : O ≠ W := fun e => hL.1 (e ▸ le_sup_left)
   have hXW : ¬ X ≤ O ⊔ W := fun hh => hL.2 (recta_simetrica hO.1 hX.1 hW.1 hOX hOW hh)
   rw [H.Hm_rep ⟨hO, hA, hB, hOA, hOB, hBl⟩ hW hX hAB hL.1 hXW]
@@ -380,8 +392,7 @@ theorem Hm_A (H : Carta o π h) (K : Hom o π h O A B) : Hm o π h O A B A = B :
   · subst hAB; exact Hm_igual A A
   obtain ⟨hO, hA, hB, hOA, hOB, hBl⟩ := K
   have rOA := recta_afin H.pla H.rh H.hle hO hA hOA
-  obtain ⟨W, hW, hL⟩ := H.libre [O ⊔ A] (by simp) (by simpa using H.no_plano rOA.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
+  obtain ⟨W, hW, hL⟩ := H.libre1 rOA.1
   have hOW : O ≠ W := fun e => hL (e ▸ le_sup_left)
   have hAW : ¬ A ≤ O ⊔ W := fun hh => hL (recta_simetrica hO.1 hA.1 hW.1 hOA hOW hh)
   rw [H.Hm_rep ⟨hO, hA, hB, hOA, hOB, hBl⟩ hW hA hAB hL hAW]
@@ -401,15 +412,37 @@ theorem Hm_cambio (H : Carta o π h) (K : Hom o π h O A B) {X Y : α} (hX : Afi
   have rOA := recta_afin H.pla H.rh H.hle hO hA hOA
   have rOX := recta_afin H.pla H.rh H.hle hO hX hOX
   have rOY := recta_afin H.pla H.rh H.hle hO hY hOY
-  obtain ⟨W, hW, hL⟩ := H.libre [O ⊔ A, O ⊔ X, O ⊔ Y] (by simp)
-    (by simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-        exact ⟨H.no_plano rOA.1, H.no_plano rOX.1, H.no_plano rOY.1⟩)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hL
-  obtain ⟨w1, w2, w3⟩ := hL
+  have K0 : Hom o π h O A B := ⟨hO, hA, hB, hOA, hOB, hBl⟩
+  by_cases hXl : X ≤ O ⊔ A
+  swap
+  · -- `X` fuera de `OA`
+    have eX : Hm o π h O A B X = hm h O A B X := Hm_fuera hAB hXl
+    have hXX : X ≠ Hm o π h O A B X := eX ▸ H.hm_ne hO hA hB hX hOA hBl hAB hXl
+    by_cases hYX : Y ≤ O ⊔ X
+    · have hAX : ¬ A ≤ O ⊔ X := fun hh => hXl (recta_simetrica hO.1 hA.1 hX.1 hOA hOX hh)
+      have hYl : ¬ Y ≤ O ⊔ A := fun hh => hOY (H.por_O hO hA hX hOA hOX hXl hY.1 hh hYX).symm
+      rw [H.Hm_rep K' hA hY hXX hAX hYl, eX, H.hm_simetrico hO hA hB hX hOA hOB hBl hXl,
+        Hm_fuera hAB hYl]
+    · rw [H.Hm_rep K0 hX hY hAB hXl hYX, ← eX, Hm_fuera hXX hYX]
+  have eOX : O ⊔ X = O ⊔ A := sup_eq_rec rOA.1 hO.1 hX.1 le_sup_left hXl hOX
+  by_cases hYl : Y ≤ O ⊔ A
+  swap
+  · -- `X` en `OA`, `Y` fuera: se calcula con `Y`
+    have hXY : ¬ X ≤ O ⊔ Y := fun hh => hYl (eOX ▸ recta_simetrica hO.1 hX.1 hY.1 hOX hOY hh)
+    obtain ⟨hY', y1, -, hY'O, -⟩ := H.hm_spec hO hA hB hY hOA hOB hBl hYl
+    have hYY := H.hm_ne hO hA hB hY hOA hBl hAB hYl
+    have eX : Hm o π h O A B X = hm h O Y (hm h O A B Y) X := H.Hm_rep K0 hY hX hAB hYl hXY
+    have hXX : X ≠ Hm o π h O A B X := by
+      rw [eX]; exact H.hm_ne hO hY hY' hX hOY y1 hYY hXY
+    rw [Hm_fuera hXX (eOX ▸ hYl), Hm_fuera hAB hYl, eX]
+    exact H.hm_simetrico hO hY hY' hX hOY (Ne.symm hY'O) y1 hXY
+  have eOY : O ⊔ Y = O ⊔ A := sup_eq_rec rOA.1 hO.1 hY.1 le_sup_left hYl hOY
+  obtain ⟨W, hW, w1⟩ := H.libre1 rOA.1
+  have w2 : ¬ W ≤ O ⊔ X := eOX ▸ w1
+  have w3 : ¬ W ≤ O ⊔ Y := eOY ▸ w1
   have hOW : O ≠ W := fun e => w1 (e ▸ le_sup_left)
   have hXW : ¬ X ≤ O ⊔ W := fun hh => w2 (recta_simetrica hO.1 hX.1 hW.1 hOX hOW hh)
   have hYW : ¬ Y ≤ O ⊔ W := fun hh => w3 (recta_simetrica hO.1 hY.1 hW.1 hOY hOW hh)
-  have K0 : Hom o π h O A B := ⟨hO, hA, hB, hOA, hOB, hBl⟩
   obtain ⟨hW', v1, -, hW'O, -⟩ := H.hm_spec hO hA hB hW hOA hOB hBl w1
   have eX : Hm o π h O A B X = hm h O W (hm h O A B W) X := H.Hm_rep K0 hW hX hAB w1 hXW
   have hXX : X ≠ Hm o π h O A B X := by
@@ -462,8 +495,7 @@ theorem Hm_comp (H : Carta o π h) (K1 : Hom o π h O A B) {C : α} (K2 : Hom o 
   · exact H.Hm_comp_fuera K1 K2 K3 hY hYl
   by_cases hOY : O = Y
   · subst hOY; rw [H.Hm_O K1, H.Hm_O K2, H.Hm_O K3]
-  obtain ⟨W, hW, hL⟩ := H.libre [O ⊔ A] (by simp) (by simpa using H.no_plano rOA.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
+  obtain ⟨W, hW, hL⟩ := H.libre1 rOA.1
   have hOW : O ≠ W := fun e => hL (e ▸ le_sup_left)
   obtain ⟨hW1, hW1O, hW1l⟩ := H.Hm_spec K1 hW hOW
   have KW1 : Hom o π h O W (Hm o π h O A B W) := ⟨K1.hO, hW, hW1, hOW, Ne.symm hW1O, hW1l⟩
@@ -581,8 +613,7 @@ theorem Hm_suma (H : Carta o π h) (K : Hom o π h O A B) {X Y : α} (hX : Afin 
     unfold suma
     rw [T_fuera hOX hYl, H.Hm_tr K K.hO hX hY hOX hYl, H.Hm_O K, T_fuera (Ne.symm fXO) hfYl]
   -- `Y` en la recta `OX`: paralelogramo por un punto `W` fuera
-  obtain ⟨W, hW, hL⟩ := H.libre [O ⊔ X] (by simp) (by simpa using H.no_plano rOX.1)
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hL
+  obtain ⟨W, hW, hL⟩ := H.libre1 rOX.1
   have hOW : O ≠ W := fun e => hL (e ▸ le_sup_left)
   have hd := H.dir K.hO hX hOX
   have eOd : O ⊔ (O ⊔ X) ⊓ h = O ⊔ X := H.linea_dir K.hO hX hOX
