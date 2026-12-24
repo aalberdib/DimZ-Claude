@@ -180,5 +180,28 @@ Teorema~\ref{H.T separaciones Kn}.
 2. Congruencias compatibles entre niveles: resuelto dentro de una ventana para todos los planos y para los
    fondos del hiperplano impropio; sigue abierto para los demás fondos y para ventanas que no comparten ese
    hiperplano.
-3. Anillos de fondos distintos: esta entrega no lo toca (se trabaja aparte en `anillos-fondos/`).
+3. Anillos de fondos distintos: esta entrega no lo toca. Vale el texto de
+   `anillos-fondos/latex/cambios-consolidado-anillos-fondos.md`, que lo reemplaza por «Anillos bajo un mismo techo».
 4. Orden y congruencia en el espacio: cerrado, se quita.
+
+Al integrar las dos entregas, el apéndice queda con tres problemas, en este orden: coherencia entre
+niveles, congruencias compatibles entre niveles, anillos bajo un mismo techo.
+
+## Integración junto con `anillos-fondos/`
+
+Se probaron las dos entregas juntas en una copia del consolidado de 135 páginas: compila en 145 páginas, sin
+etiquetas repetidas ni referencias rotas.
+
+- **Orden en `03-hilbert.tex`:** «El espacio es Kⁿ», «Los anillos de fondos y alturas distintos»,
+  «La congruencia en coordenadas», «Orden y congruencia en el espacio Kⁿ», «Ejemplos en niveles negativos».
+- **Cambios que tocan el mismo archivo:** `01-presentacion.tex`, `03-hilbert.tex`, `10-lean.tex`,
+  `11-abiertos.tex` y, en `lean_publico`, `lakefile.toml` y `LEEME.md`. Ninguno reemplaza el mismo texto que otro.
+- **Agregado que solo vale con las dos entregas:** al final de la Observación `H.O orden congruencia Kn`, este
+  párrafo. Se deduce de los dos teoremas que cita y no tiene un enunciado propio en Lean:
+
+```latex
+En un modelo grueso (Definición~\ref{H.D grueso}) con separación compatible, todas las ventanas generadas de
+altura al menos $3$ tienen el mismo anillo $K$ (Teorema~\ref{H.T un anillo}). Por el
+Teorema~\ref{H.T congruencia Kn}, o todas admiten igualdad métrica, sobre todo fondo de todo nivel, o no la
+admite ninguna.
+```
