@@ -8,7 +8,7 @@ común. La definición oficial del paper no cambia mientras el autor no lo decid
 
 ## Por dónde empezar
 
-- **Consolidado vigente (135 páginas):** `hipotesis-op1/consolidado/latex/Dimensiones_Z_opcion1_consolidado.pdf`, con su `.tex` al lado.
+- **Consolidado vigente (145 páginas):** `hipotesis-op1/consolidado/latex/Dimensiones_Z_opcion1_consolidado.pdf`, con su `.tex` al lado.
 - **Lean que lo acompaña:** `hipotesis-op1/consolidado/lean_publico/`, descrito en su `LEEME.md`.
 - **Documento de trabajo «Hipótesis opción 1»:** `doc-claude/`, en PDF, Word y Markdown (14 pestañas unidas).
 
@@ -39,6 +39,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `planos-pequenos` | Anillo de coordenadas con tres puntos por recta |
 | `espacio-Kn` | Espacio igual a Kⁿ, con coordenadas en el anillo de división |
 | `anillos-fondos` | Comparación de los anillos de coordenadas de ventanas sobre fondos y alturas distintos |
+| `orden-congruencia-Kn` | Orden y congruencia (grupos II y III de Hilbert) en el espacio Kⁿ, en todo nivel |
 | `no-euclidiana` | Modelos no euclidianos, Klein y asintóticas |
 | `fondos-internos` | Fondos ideales, envolvente modular, modelo de Witt y completación libre |
 | `didactico`, `didactico2` | Versiones didácticas (la segunda, en pausa) |
