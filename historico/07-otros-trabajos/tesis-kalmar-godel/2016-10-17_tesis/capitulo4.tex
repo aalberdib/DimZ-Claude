@@ -1,0 +1,479 @@
+% Capítulo 4 ------------------------------------------------------------------
+
+\chapter{Propiedades del Cálculo de Proposiciones}
+
+\section{Introducción}
+\begin{defi}
+  Una \textit{lógica} $\mathcal{L}$ es un sistema
+  $\mathcal{L}=(P,\mathcal{V},\mathcal{D})$ que consiste en un conjunto $P$
+  (de proposiciones), un conjunto
+  \[ \mathcal{V}=\{\func{v}{P}{W}:v\ \text{es una valuación}\} \]
+  ($W$ conjunto de valores), y para cada $A\subset P$, un conjunto
+  \[ \mathcal{D}=\{\{p_1,\dots,p_n\}_A\subset P:n\in\N\}, \]
+  donde $\{p_1,\dots,p_n\}_A$ es una deducción de $p_n\in P$ a partir de
+  $A\subset P$.
+\end{defi}
+
+\begin{ejem}
+La lógica del cálculo proposicional sobre un conjunto $X$, que de ahora en
+adelante denotaremos por $\Prop(X)$, es el sistema
+$\Prop(X)=(P(X),\mathcal{V},\mathcal{D})$, donde
+\begin{align*}
+  \mathcal{V}&=\{\func{v}{P(X)}{\Z_2}:v\ \text{valuación}\}\\
+\intertext{y}
+  \mathcal{D}&=\{\{p_1,\dots,p_n\}_A\subset P(X):n\in\N, A\subset P\}
+\end{align*}
+conjunto de deducciones en $P(X)$ a partir de $A$.
+\end{ejem}
+
+\begin{obs}
+Sean $w_0\in W$, $A\subset P$, $q\in P$ y
+$\mathcal{L}=(P,\mathcal{V},\mathcal{D})$ una lógica. Si para toda
+$v\in\mathcal{V}$ y todo $p\in A$ se tiene que $v(p)=w_0$ implica que
+$v(q)=w_0$ entonces decimos que ``$p$ es una consecuencia de $A$'' y lo
+denotamos por $A\vDash q$; en particular, si $\vacio\vDash p$ entonces $p$ es
+una \textit{tautología} en $\mathcal{L}$. Si existe
+$(d_i)_{i=1}^n\in\mathcal{D}$ con $d_n=q$, decimos que ``$q$ se puede deducir a
+partir de $A$'' y lo denotamos por $A\vdash q$; en particular, si
+$\vacio\vdash q$ entonces $q$ es un \textit{teorema} en $\mathcal{L}$.
+\end{obs}
+
+\begin{defi}
+  Una lógica $\mathcal{L}$ se llama \textit{coherente} si $A\vdash p$ implica
+  que $A\vDash p$, para todo $A\subset P$ y $p\in P$.
+\end{defi}
+
+\begin{defi}
+  Una lógica $\mathcal{L}$ se llama \textit{consistente} si $A\nvdash F$, para
+  todo $A\subset P$.
+\end{defi}
+
+\begin{defi}
+  Una lógica $\mathcal{L}$ se llama \textit{adecuada} si $A\vDash p$ implica
+  que $A\vdash p$, para todo $A\subset P$ y $p\in P$.
+\end{defi}
+
+\begin{obs}
+Si $A=\vacio$ y $\mathcal{L}$ es una lógica coherente, $p$ teorema implica $p$
+válido. Y si $\mathcal{L}$ es adecuada, $p$ válido implica $p$ teorema.
+\end{obs}
+
+\section{Coherencia y Adecuación de $\Prop(X)$}
+\begin{teo}[Teorem de Coherencia]
+  Sea $A\subset P(X)$ y $p\in P(X)$. Si $A\vdash p$ entonces $A\vDash p$.
+\end{teo}
+
+\begin{proof}
+Supongamos que existe $\{p_1,\dots,p_n\}_A\in\mathcal{D}$, con $p_n=p$. Sea
+$\func{v}{P(X)}{\Z_2}$ una valuación tal que $v(A)\subset\{1\}$. Procedemos
+por
+inducción sobre $n$, la longitud de la demostración de $p$. Supongamos que
+$n=1$, entonces $p\in A\cup\mathcal{A}$, de donde $v(p)=1$.
+
+Ahora supongamos que $n>1$ y que $v(q)=1$ para todo $q\in P$ tal que $A\vdash
+q$ y $\#\mathcal{D}(q)<n$. Entonces tendremos
+$v(p_1)=v(p_2)=\dots=v(p_{n-1})=1$. Por otra parte, o bien $p_n\in
+A\cup\mathcal{A}$ lo que implica que $v(p_n)=1$, o bien existen $i,j<n$ tales
+que $p_i=p_j\Rightarrow p_n$ lo que implica que
+\[ v(p_i)=v(p_j)\Rightarrow v(p_n)=1+v(p_j)(1+v(p_n))=1 \]
+y esto implica que $v(p_j)(1+v(p_n))=0$ de donde $1+v(p_n)=0$ por lo que,
+finalmente, $v(p_n)=1$.
+\end{proof}
+
+\begin{coro}[Teorema de Consistencia]
+  $\nvdash F$ en $\Prop(X)$.
+\end{coro}
+
+\begin{proof}
+Supongamos que $\vdash F$, entonces $\vDash F$ por el Teorema de Coherencia.
+Como los axiomas son tautologías, $v(F)=1$ para toda $v\in\mathcal{V}$, esto
+implica que $\mathcal{V}=\vacio$. Pero si $X\to\Z_2$ es una aplicación con
+$X\neq\vacio$, entonces existe un homomorfismo $\func{v}{P(X)}{\Z_2}$
+(valuación) pues $P(X)$ es libre sobre $X$.
+\end{proof}
+
+\begin{ejem}
+Supongamos que $p,p\Rightarrow q\in\Con(A)$, mostraremos que $q\in\Con(A)$.
+Como $A\vDash p$ y $A\vDash p\Rightarrow q$, sea $v\in\mathcal{V}$ tal que
+para todo $a\in A$ $v(a)=1$, $v(p)=1$, y $v(p\Rightarrow q)=1$ luego
+$1=v(p)\Rightarrow v(q)$ lo que implica que
+\[  1=1+v(p)(1+v(q))=1+(1+v(q)) \]
+de donde $0=1+v(q)$ luego $v(q)=1$, así $A\vdash q$. Si $A\subset\Con(A)$ y
+$\mathcal{A}\subset\Con(A)$, entonces $A\cup\mathcal{A}\subset\Con(A)$. Si
+ponemos
+\[ \mathcal{D}=\{D\subset P(X):A\cup\mathcal{A}\subset D, p, p\Rightarrow q
+   \in D\} \]
+entonces $\Ded(A)\in\mathcal{D}$, $\Con(A)\in\mathcal{D}$, luego para todo
+$D\in\mathcal{D}$, $\Ded(A)\subset D$ implica $\Ded(A)\subset\Con(A)$.
+\end{ejem}
+
+\begin{teo}[Teorema de Deducción]
+  Sea $A\subset P(X)$ y $p,q\in P(X)$. Entonces $A\vdash p\Rightarrow
+  q$ si y sólo si $A\cup\{p\}\vdash q$.
+\end{teo}
+
+\begin{proof}
+(a) Supongamos que $A\vdash p\Rightarrow q$. Entonces existe
+$(q_i)_{i=1}^n\in\Ded(A)$ tal que $q_n=p\Rightarrow q$. Luego
+$(q_1,\dots,q_n,p,q)\in\Ded(A\cup\{p\})$ con $p\in A\cup\{p\}$ y
+$q_n=p\Rightarrow q$, por lo tanto, $A\cup\{p\}\vdash q$.
+
+(b) Supongamos que $A\cup\{p\}\vdash q$ entonces existe
+$(p_i)_{i=1}^n\in\Ded(A\cup\{p\})$ con $p_n=q$. Por inducción sobre $n$, la
+longitud de la demostración.
+
+Si $n=1$, entonces $q\in\mathcal{A}\cup A\cup\{p\}$, es decir
+$q\in\mathcal{A}\cup A$ entonces $(q,q\Rightarrow(p\Rightarrow q),p\Rightarrow
+q)\in\Ded(A)$, es decir, $A\vdash p\Rightarrow q$; si $q=p$, entonces $\vdash
+p\Rightarrow p$.
+
+Supongamos ahora que $n>1$. Por inducción $A\vdash p\Rightarrow p_i$ para
+$i=1,\dots,n-1$. Podemos suponer que $q\notin\mathcal{A}\cup A\cup\{p\}$,
+entonces existen $i,j<n$ tales que $p_i=p_j\Rightarrow q$. Supongamos que (por
+hipótesis de inducción) $A\vdash p\Rightarrow p_j$ y que $A\vdash
+p\Rightarrow(p_j\Rightarrow q)$, entonces existe una deducción
+$q_1,q_2,\dots,q_k,q_{k+1}$ a partir de $A$ tal que
+\begin{align*}
+  q_k&=p\Rightarrow p_j\\
+\intertext{y}
+  q_{k+1}&=p\Rightarrow(p_j\Rightarrow q).
+\end{align*}
+Pongamos
+\begin{alignat*}{2}
+  q_{k+2}&=(p\Rightarrow(p_j\Rightarrow q))\Rightarrow
+  ((p\Rightarrow p_j)\Rightarrow(p\Rightarrow q))
+  \qquad &(\mathcal{A}_2)\\
+  q_{k+3}&=(p\Rightarrow p_j)\Rightarrow(p\Rightarrow q)
+  \qquad &(q_{k+2}=q_{k+1}\Rightarrow q_{k+3})\\
+  q_{k+4}&=p\Rightarrow q \qquad &(q_{k+3}=q_k\Rightarrow q_{k+4})
+\end{alignat*}
+entonces $q_1,\dots,q_k,\dots,q_{k+4}$ es una demostración de $p\Rightarrow q$
+a partir de $A$.
+\end{proof}
+
+\begin{ejem}
+Vamos a probar que $\{p\Rightarrow q,q\Rightarrow r\}\vdash p\Rightarrow r$.
+Primero vemos que $\{p,p\Rightarrow q,q\Rightarrow r\}\vdash r$: he aquí una
+demostración $p$, $p\Rightarrow q$, $q$, $q\Rightarrow r$, $r$. Finalmente,
+del Teorema de Deducción resulta que $\{p\Rightarrow q,q\Rightarrow r\}\vdash
+p\Rightarrow r$.
+\end{ejem}
+
+\begin{ejem}
+Probaremos que $p\Rightarrow r\in\Ded(\{p\Rightarrow
+q,p\Rightarrow(q\Rightarrow r)\})$. La sucesión $p$, $q\Rightarrow r$,
+$p\Rightarrow q$, $r$ es una demostración de $r$, entonces $\{p,p\Rightarrow
+q,p\Rightarrow(q\Rightarrow r)\}\vdash r$, de donde, por el Teorema de
+Deducción, $\{p\Rightarrow q,p\Rightarrow(q\Rightarrow r)\}\vdash p\Rightarrow
+r$. De otra forma:
+\begin{alignat*}{2}
+  &(p\Rightarrow(q\Rightarrow r))\Rightarrow[(p\Rightarrow q)\Rightarrow
+  (p\Rightarrow r)] \qquad\qquad &(\mathcal{A}_2)\\
+  &(p\Rightarrow q)\Rightarrow(p\Rightarrow r) \qquad\qquad &(\text{MP})\\
+  &p\Rightarrow r \qquad\qquad &(\text{MP})
+\end{alignat*}
+Así si $p\Rightarrow q,p\Rightarrow(q\Rightarrow r)\in\Ded(A)$ entonces
+$p\Rightarrow r\in\Ded(A)$.
+\end{ejem}
+
+\begin{ejem}
+Tenemos que $\vdash p\Rightarrow\sim\sim p$ pues $\{p,\sim p\}\vdash F$ y
+aplicando dos veces el Teorema de Deducción, obtenemos lo propuesto.
+\end{ejem}
+
+\begin{ejem}
+Las siguientes expresiones son teoremas de $\Prop(X)$:\\
+\begin{tabular}{llcll}
+  (a) & $p\Rightarrow p\vee q$, & \hspace{.5in} & (b) &
+  $q\Rightarrow p\vee q$,\\
+  (c) & $(p\vee q)\Rightarrow(q\vee p)$, & & (d) &
+  $p\wedge q\Rightarrow p$,\\
+  (e) & $p\wedge q\Rightarrow q$, & & (f) &
+  $(p\wedge q)\Rightarrow(q\wedge p)$.
+\end{tabular}
+\end{ejem}
+
+\begin{defi}
+  Sea $A\subset P(X)$. Diremos que $A$ es \textit{consistente} si
+  $F\notin\Ded(A)$. Diremos que $A$ es \textit{consistente maximal} si $A$ es
+  consistente y todo subconjunto $T\subset P(X)$ que contiene propiamente a
+  $A$, $A\varsubsetneq T$, es inconsistente.
+\end{defi}
+
+\begin{lema}
+  Un subconjunto $A\subset P(X)$ es consistente maximal si y sólo si:
+  \begin{itemize}
+  \item[\textup{(i)}] $F\notin A$.
+  \item[\textup{(ii)}] $A=\Ded(A)$.
+  \item[\textup{(iii)}] Para todo $p\in P(X)$, $p\in A$ ï¿½$\sim p\in A$.
+  \end{itemize}
+\end{lema}
+
+\begin{proof}
+(a) Supongamos que $A$ es consistente maximal. Entonces $F\notin\Ded(A)$, pues
+$A$ es consistente, y en consecuencia $F\notin A$. Por otra parte $\Ded(A)$ es
+consistente, pues $\Ded(\Ded(A))=\Ded(A)$; como $A\subset\Ded(A)$, tendremos
+que $A=\Ded(A)$, pues $A$ es consistente maximal. Finalmente, si $p\notin A$,
+entonces $F\in\Ded(A\cup\{p\})$ o, equivalentemente, $A\cup\{p\}\vdash F$. Por
+el Teorema de Deducción, $A\vdash p\Rightarrow F$, es decir, $\sim
+p\in\Ded(A)=A$.
+
+(b) Supongamos que $A$ cumple (i), (ii), y (iii). Entonces $F\notin\Ded(A)=A$.
+Si $A\subset T$ pero $A\neq T$, entonces existe $p\in T$ tal que $p\notin A$.
+Por (iii), $\sim p\in A$ y en consecuencia $p,\sim p\in T$, de donde $p,\sim
+p,F$ es una demostración de $F$ a partir de $T$. Esto prueba que $A$ es
+consistente maximal.
+\end{proof}
+
+\begin{lema}
+  Sea $A\subset P(X)$ un subconjunto consistente. Entonces existe un
+  subconjunto consistente maximal $M$ tal que $A\subset M$.
+\end{lema}
+
+\begin{proof}
+Sea
+\[ \Sigma=\{T\subset P(X):T\supset A,F\notin\Ded(T)\}. \]
+Como $A\in\Sigma$, $\Sigma\neq\vacio$. Supongamos que $\{T_\alpha\}$ es una
+familia totalmente ordenada de miembros de $\Sigma$ y pongamos
+$T=\bigcup_\alpha T_\alpha$. Está claro que $T\subset P(X)$ y $A\subset T$. $T$
+es consistente, pues si fuera que $T\vdash F$, entonces existiría $T^n\subset
+T$, tal que $\#T^n<\infty$ y $T^n\vdash F$, además existiría $T_\alpha$ tal
+que
+$T^n\subset T_\alpha$ lo que implica que $T_\alpha\vdash F$, esto contradice
+que $T_\alpha\in\Sigma$. Así que $\Sigma$ es un conjunto ordenado inductivo.
+Por el Lema de Zorn existe $M$ un elemento maximal en $\Sigma$ tal que
+$M\subset P(X)$, y por tanto $A\subset M$ y $F\notin\Ded(M)$.
+\end{proof}
+
+\begin{teo}[Teorema de Satisfacibilidad]
+  Sea $A\subset P(X)$ un subconjunto consistente. Existe una valuación
+  $\func{v}{P(X)}{\Z_2}$ tal que $v(A)\subset\{1\}$.
+\end{teo}
+
+\begin{proof}
+Sea $M\subset P(X)$ consistente maximal tal que $A\subset M$. Dado $p\in P(X)$
+definimos $v$ por
+\[ v(p)=\begin{cases}
+          1 & \text{si }p\in M \\
+          0 & \text{si } p\notin M.
+        \end{cases} \]
+Probaremos que $v$ es una valuación (o un homomorfismo).
+
+Está claro que $v(F)=0$, pues $F\notin\Ded(M)$. Resta probar que
+$v(p\Rightarrow q)=v(p)\Rightarrow v(q)$. Si $q\in M$, entonces $p\Rightarrow
+q\in M$ pues por $\mathcal{A}_1$ se tiene $\vdash q\Rightarrow(p\Rightarrow
+q)$ de donde $\{q\}\vdash p\Rightarrow q$, entonces $p\Rightarrow
+q\in\Ded(\{q\})\subset\Ded(M)=M$ pues $M$ es consistente maximal, luego
+$p\Rightarrow q\in M$. Así
+\begin{align*}
+  v(p\Rightarrow q)=1&=1+v(p)=1+v(p)(1+1)\\
+  &=1+v(p)(1+v(q))=v(p)\Rightarrow v(q).
+\end{align*}
+
+Si $p\notin M$, entonces $p\Rightarrow q\in M$ pues $\sim p\in M$ y puesto que
+$M$ es consistente maximal se tiene que $\vdash\sim p\Rightarrow(p\Rightarrow
+q)$ de donde $\{\sim p\}\vdash p\Rightarrow q$, entonces $p\Rightarrow
+q\in\Ded(\{\sim p\})\subset\Ded(M)=M$ ya que $M$ es consistente maximal. Así
+\[ v(p\Rightarrow q)=1=1+0=1+v(p)(1+v(q))=v(p)\Rightarrow v(q). \]
+
+Si $p\in M$ y $q\notin M$, entonces $p\Rightarrow q\notin M$ (si fuera el caso
+que $p\Rightarrow q\in M$, se tendría que $q\in M$ que contradice
+$M=\Ded(M)$). Así
+\begin{align*}
+  v(p\Rightarrow q)&=0=1+1=1+v(p)(1+0)=1+v(p)(1+v(q))\\
+  &=v(p)\Rightarrow v(q).
+\end{align*}
+\end{proof}
+
+\begin{teo}[Teorema de Adecuación]
+  Sea $A\subset P(X)$ y $p\in P(X)$. Si $A\vDash p$ en $\Prop(X)$,
+  entonces $A\vdash p$ en $\Prop(X)$.
+\end{teo}
+
+\begin{proof}
+Supongamos que $A\vDash p$. Si $v$ es una valuación y $v(A)\subset\{1\}$,
+entonces $v(p)=1$. Si $A\cup\{\sim p\}$ fuese consistente, entonces existiría
+una valuación $\func{v}{P(X)}{\Z_2}$ tal que $v(A\cup\{\sim p\})\subset\{1\}$
+lo que implicaría que
+\[ 1=v(\sim p)=v(p\Rightarrow F)=v(p)\Rightarrow v(F)
+   =1+v(p)(1+0)=1+v(p)=0 \]
+lo que es una contradicción. Entonces $F\in\Ded(A\cup\{\sim p\})$ luego
+$A\cup\{\sim p\}\vdash F$ lo que implica $A\vdash\sim p\Rightarrow F$ y esto
+implica que $A\vdash\sim\sim p$. Si $(d_i)_{i=1,\dots,n}^A$ es una deducción
+de $\sim\sim p$, poniendo
+\begin{align*}
+  d_{n+1}&=\sim\sim p\Rightarrow p\\
+  d_{n+2}&=p
+\end{align*}
+tenemos que $(d_i)_{i=1,\dots,n+2}^A$ es una deducción de $p$, entonces
+$A\vdash p$.
+\end{proof}
+
+\begin{ejem}
+Si $A\vDash p$, entonces existe $A_0\subset A$ con $\#A=\aleph_0$ tal que
+$A_0\vDash p$. En efecto, si $A\vDash p$, entonces $A\vdash p$ lo que implica
+que existe $A_0\subset A$ finito tal que $A_0\vdash p$ lo que implica que
+$A_0\vDash p$. (A este resultado se le conoce con el nombre de Teorema de
+Compacidad.)
+\end{ejem}
+
+\section{Funciones de Verdad y Decidibilidad de $\Prop(X)$}
+\begin{obs}
+Supongamos que $v$ es una valuación de $P(X)$ y $r_v\subset P(X)^2$. Si
+definimos $pr_vq$ si y sólo si $v(p)=v(q)$, $r_v$ es una relación de
+equivalencia. Si $pr_vp_1$ y $qr_vq_1$, entonces $v(p)=v(p_1)$ y
+$v(q)=v(q_1)$, esto implica que $v(p)\Rightarrow v(q)=v(p_1)\Rightarrow
+v(q_1)$ lo que implica $v(p\Rightarrow q)=v(p_1\Rightarrow q_1)$, de donde
+$(p\Rightarrow q)r_v(p_1\Rightarrow q_1)$ y $r_v$ es una relación de
+congruencia para toda $v$.
+
+Si $\mathcal{V}=\{\func{v}{P(X)}{\Z_2}:v\ \text{valuación}\}$ y ponemos
+\[ r=\bigcap_{v\in\mathcal{V}}r_v, \]
+$r$ es una relación de congruencia en $P(X)$ que llamaremos
+\textit{equivalencia semántica} y la denotaremos por $\equivsem$. Como
+$p\equivsem q$ si y sólo si $v(p)=v(q)$ para toda $v\in\mathcal{V}$, entonces
+$p\equivsem q$ si y sólo si $\{p\}\vDash q$ y $\{q\}\vDash p$.
+\end{obs}
+
+\begin{defi}
+  El conjunto de clases de $P(X)$ respecto de la relación $\equivsem$,
+  $L(X)=P(X)/\equivsem$, es la $\{F,\Rightarrow\}$-álgebra llamada
+  \textit{álgebra de Lindenbaum} sobre $X$.
+\end{defi}
+
+Si $\overline{p},\overline{q}\in L(X)$, entonces
+$\overline{p}\Rightarrow\overline{q}=\overline{p\Rightarrow q}$ pues
+$v\in\mathcal{V}$ es un homomorfismo. Sea $\func{F_\imath}{\{\vacio\}}{L(X)}$
+dada por $\vacio\mapsto\overline{F}$, donde $\overline{F}=\{q\in
+P(X):q\equivsem F\}$ y $q\equivsem F$ si y sólo si $v(q)=0$ para toda $v$.
+Además sea $\func{\varphi}{P(X)}{L(X)}$ dada por $p\mapsto\overline{p}$,
+$\varphi$ es un homomorfismo pues $\varphi(p\Rightarrow
+q)=\overline{p\Rightarrow q}=\overline{p}\Rightarrow\overline{q}=
+\varphi(p)\Rightarrow\varphi(q)$.
+
+\begin{obs}
+Sea $X_n=\{x_1,\dots,x_n\}$. Si $w=w(x_1,\dots,x_n)$ es una palabra en
+$P(X_n)$, entonces $\overline{w}=\overline{w}(x_1,\dots,x_n)=\{p\in
+P(X_n):p\equivsem w\}$.
+\end{obs}
+
+\begin{obs}
+Sea $\overline{w}(x_1,\dots,x_n)\in L(X_n)$, escojamos un representante
+$w\in\overline{w}$. Si $(z_1,\dots,z_n)\in\Z_2^n$ existe una única valuación
+$\func{v}{P(X_n)}{\Z_2}$ tal que $v(x_i)=z_i$, $i=1,\dots,n$, pues
+\[ \xymatrix{X_n\ar[rr]^\sigma\ar[rd]_{v=\tau} && P(X_n)\ar[ld]^v\\
+             & \Z_2} \]
+Definamos $\overline{w}(z_1,\dots,z_n)=v(w(x_1,\dots,z_n))$, que es
+independiente de la elección del representante $w$ de $\overline{w}$. En
+efecto, si $w_1\in\overline{w}$, entonces $w_1\equivsem w$ lo que implica que
+$v(w)=v(w_1)$ para toda valuación $v$, y esto implica que
+$\overline{w}_1=\overline{w}$.
+
+Podemos entonces definir
+\begin{align*}
+  \overline{w}\colon\Z_2^n&\To\Z_2\\
+  (z_1,\dots,z_n)&\longmapsto v(w(x_1,\dots,x_n)).
+\end{align*}
+Lo anterior está bien definido pues: Supongamos que
+$\overline{w}(z_1,\dots,z_n)=\overline{w}_1(z_1,\dots,z_n)$ para todo
+$(z_1,\dots,z_n)\in\Z_2^n$, entonces
+\begin{alignat*}{3}
+  \overline{w}(z_1,\dots,z_n)&=v(w) \qquad&\text{con} \qquad v(x_i)&=z_i\\
+  \overline{w}_1(z_1,\dots,z_n)&=v(w) \qquad&\text{con} \qquad
+  v(x_i)&=z_i
+\end{alignat*}
+($i=1,\dots,n$), luego $v(w)=v(w_1)$ para toda $v\in\mathcal{V}$, esto implica
+que $w\equivsem w_1$ de donde $\overline{w}=\overline{w}_1$. Así
+\[ L(X_n)\subset\{\func{f}{\Z_2^n}{\Z_2}:f\ \text{función}\}. \]
+\end{obs}
+
+\begin{defi}
+  Una función $\func{f}{\Z_2^n}{\Z_2}$ se llama una \textit{función de
+verdad}.
+\end{defi}
+
+\begin{teo}
+  $L(X_n)$ es el conjunto de las funciones de verdad $\func{f}{\Z_2^n}{\Z_2}$.
+\end{teo}
+
+\begin{proof}
+Como $0=\overline{F}$ y $1=\overline{F\Rightarrow F}$, entonces las funciones
+constantes $0,1\in L(X_n)$. Así que el resultado es cierto para $n=0$.
+
+Si $\func{f,g}{\Z_2^n}{\Z_2}$ son funciones de verdad, definimos la función de
+verdad
+\begin{align*}
+  f\Rightarrow g\colon\Z_2^n&\To\Z_2\\
+  (z_1,\dots,z_n)&\longmapsto f(z_1,\dots,z_n)\Rightarrow g(z_1,\dots,z_n).
+\end{align*}
+Sea $u_i(x_1,\dots,x_n)=x_i\in L(X_n)$ la $i$-ésima función de coordenadas.
+
+Supongamos ahora que $n>0$; vamos a completar la prueba procediendo por
+inducción sobre $n$. Sea $\func{f}{\Z_2^n}{\Z_2}$ una función de verdad (en
+$n$ variables). Pongamos
+\begin{align*}
+  g(u_1,\dots,u_{n-1})&=f(u_1,\dots,u_{n-1},0)\\
+  h(u_1,\dots,u_{n-1})&=f(u_1,\dots,u_{n-1},1),
+\end{align*}
+entonces $g,h\in L(X_{n-1})\subset L(X_n)$. La función
+\begin{align*}
+  k\colon\Z_2^n&\To\Z_2\\
+  (u_1,\dots,u_n)&\longmapsto
+  \bigl(\sim u_n\Rightarrow g(u_1,\dots,u_{n-1})\bigr)
+  \wedge\bigl(u_n\Rightarrow h(u_1,\dots,u_{n-1})\bigr)
+\end{align*}
+pertenece a $L(X_n)$ y
+\begin{align*}
+  k(u_1,\dots,u_{n-1},0)&=(1\Rightarrow g(u_1,\dots,u_{n-1}))
+  \wedge(0\Rightarrow h(u_1,\dots,u_{n-1}))\\
+  &=g(u_1,\dots,u_{n-1})\wedge1\\
+  &=g(u_1,\dots,u_{n-1})\\
+  &=f(u_1,\dots,u_{n-1},0).
+\end{align*}
+De forma similar se obtiene que
+$k(u_1,\dots,u_{n-1},1)=f(u_1,\dots,u_{n-1},1)$. Entonces $k=f$ y, por tanto,
+$f\in L(X_n)$.
+\end{proof}
+
+\begin{lema}\label{lema34}
+  Sea $w=w(x_1,\dots,x_n)\in P(X)$. Entonces $\vDash w$ si y sólo si su
+función
+  de verdad asociada $\func{\overline{w}}{\Z_2^n}{\Z_2}$ es la constante $1$.
+\end{lema}
+
+\begin{proof}
+Supongamos que $\overline{w}=1$. Sea $\func{v}{P(X)}{\Z_2}$ una valuación de
+$P(X)$ y pongamos $a_i=v(x_i)$, entonces $\func{v|_{P(X_n)}}{P(X_n)}{\Z_2}$ es
+una valuación de $P(X_n)$ tal que $v(w)=\overline{w}(a_1,\dots,a_n)=1$.
+Entonces $v(w)=1$ para toda valuación $v$, lo que significa que $\vDash w$.
+
+Recíprocamente, supongamos que $\vDash w$. Sea $(a_1,\dots,a_n)\in\Z_2^n$.
+Entonces existe una valuación $\func{v}{P(X)}{\Z_2}$ tal que $v(x_i)=a_i$.
+(Asignamos valores arbitrarios a los elementos de
+$X\setminus\{x_1,\dots,x_n\}$.) De este modo
+$\func{v|_{P(X_n)}}{P(X_n)}{\Z_2}$, la restricción de $v$ a $P(X_n)$, es una
+valuación de $P(X_n)$ tal que $\overline{w}(a_1,\dots,a_n)=v(w)=1$. Así que
+$\overline{w}=1$.
+\end{proof}
+
+\begin{teo}
+  $\Prop(X)$ es decidible en validez.
+\end{teo}
+
+\begin{proof}
+Vamos a dar un algoritmo para decidir si $w\in P(X)$ es válida. El elemento
+$w$ es una palabra $w(x_1,\dots,x_n)$ es un conjunto finito $x_1,\dots,x_n$ de
+variables. Sea $\overline{w}=w(u_1,\dots,u_n)$ la función de verdad asociada a
+$w$. Para cada $(a_1,\dots,a_n)\in\Z_2^n$ se puede calcular
+$\overline{w}(a_1,\dots,a_n)$. Por el Lema~\ref{lema34}, si para todo
+$(a_1,\dots,a_n)\in\Z_2^n$ se tiene que $\overline{w}(a_1,\dots,a_n)=1$,
+entonces $\vDash w$.
+\end{proof}
+
+\begin{coro}
+  $\Prop(X)$ es decidible en deductibilidad.
+\end{coro}
+
+\begin{proof}
+Sea $p\in P(X)$. $\vdash p$ si y sólo si $\vDash p$.
+\end{proof}

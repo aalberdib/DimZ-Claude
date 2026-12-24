@@ -1,0 +1,374 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Enteras Pt1 complemento *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{ulem}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{lema}{Lema}
+\newtheorem{axiom}{Axioma}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\Z$}}}
+\renewcommand{\baselinestretch}{1.3}
+
+\renewcommand{\baselinestretch}{1.5}
+\pagenumbering{arabic}
+
+
+\part*{ANEXO 1\\ Resultados Taller semestre I/2018}
+
+\section*{Propiedades adicionales conforme taller I/2018}
+
+Sean $x,y,z \in \Z$:
+
+\begin{prop}
+	Si $x < y$, entonces $[x] \cap [y] = \emptyset$.\footnote{Esta proposición fue realizada en el Taller de Investigación I/2018, a sugerencia de Marcos Canedo.}
+\end{prop}
+
+\begin{proof}
+	Supongamos que $x,y \in \Z$ tal que $x < y$.\\
+	Usando reducción al absurdo, sea $A \in [x] \cap [y]$. Así $A /in [y] \Rightarrow \exists B \in [x]$ tal que $BuA$, por la Proposición 11.a.\\
+	Por definición de $u$, existe $I=\{x,x+1,...,y\}$ tal que\\
+	$(\forall i \in I)(\exists D_i \in [i])$ tales que: $A \cong D_y$, $B \cong D_x$ y $(i \ne j \Rightarrow D_i t D_{i+1})$\\
+	En particular $(y-1) \in I$ y $\exists D_{y-1}$ tal que $D_{y-1} t D_{y-1+1} \cong A$.\\
+	Como además $A \in [x]$ entonces $y-1 = x-1$, pues $D_{y-1} t A$\\
+	Por tanto $x=y$, lo que contradice nuestra suposición de $x < y$.\\
+	En consecuencia, no puede existir un tal $A \in [x] \cap [y]$, luego $[x] \cap [y] = \emptyset$.\\
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces $M(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $M(A,B)=x$, entonces\\
+		$min\{w \in \Z: u^*(A,B)_w \ne \emptyset\} = x$ por definición de $M(A,B)$.\\
+		Así $u^*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u^*(A,B)_x)$\\
+		por tanto $C \in [x], AuC, BuC$, implican que $A \cong C, B \cong C$, por Proposición 8.c.\\
+		Finalmente $A \cong B$, por Proposición 5.
+		\item[($\Leftarrow$)] Coincide con la Obs 4.7.
+	\end{description}
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces si $\exists m(A,B)$ se cumple:\\
+	$m(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$ tal que $\exists m(A,B)$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $m(A,B)=x$, entonces\\
+		$max\{z \in \Z: u_*(A,B)_z \ne \emptyset\} = x$ por definición de $m(A,B)$.\\
+		Así $u_*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u_*(A,B)_x)$\\
+		por tanto $C \in [x], CuA, CuB$, implican que $A \cong C, B \cong C$, por Proposición 8.c.\\
+		Finalmente $A \cong B$, por Proposición 5.
+		\item[($\Leftarrow$)] Coincide con la Obs 4.7.
+	\end{description} 
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces si $\exists m(A,B)$ se cumple:\\
+	$(A \downarrow B) \cong A \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$ tal que $\exists m(A,B)$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(A \downarrow B) \cong A$, entonces\\
+		como $(A \downarrow B) \in [m(A,B)$] por Obs 5.6\\
+		$max\{z \in \Z: u_*(A,B)_z \ne \emptyset\} = x$ por definición de $m(A,B)$.\\
+		Así $u_*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u_*(A,B)_x)$\\
+		por tanto $C \in [x], CuA, CuB$, por definición de $ u_*(A,B)_x$ \\
+		esto implica que $A \cong C, B \cong C$, por Proposición 8.c.\\
+		Finalmente $A \cong B$, por Proposición 5.
+		\item[($\Leftarrow$)] Coincide con la Proposición 19.e.
+	\end{description}
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(A \uparrow B) \cong A \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(A \uparrow B) \cong A$, entonces\\
+		como $(A \uparrow B) \in [M(A,B)]$ por Obs 5.6\\
+		$min\{w \in \Z: u^*(A,B)_w \ne \emptyset\} = x$ por definición de $M(A,B)$.\\
+		Así $u^*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u^*(A,B)_x)$\\
+		por tanto $C \in [x], AuC, BuC$, por definición de $ u^*(A,B)_x$ \\
+		esto implica que $A \cong C, B \cong C$, por Proposición 8.c.\\
+		Finalmente $A \cong B$, por Proposición 5.
+		\item[($\Leftarrow$)] Coincide con la Proposición 18.e.
+	\end{description}
+\end{proof}
+
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces $(A \cong B) \Leftrightarrow t^*(A) = t^*(B)$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces:\\
+		$C \in t^*(A)$ si y solo si $C \in [x+1]$ y $AtC$, por definición de $t^*(A)$\\
+		si y solo si $C \in [x+1]$ y $BtC$, por hipótesis y por Proposición 7.\\
+		si y solo si $C \in t^*(B)$ por definición de $t^*(B)$\\
+		Así: $t^*(A) = t^*(B)$.
+		\item[($\Leftarrow$)] Si $t^*(A) = t^*(B)$, entonces:\\
+		Sabemos que $(A \uparrow B) \in [M(A,B)]$ por la Obs 5.6.\\
+		Por otra parte, $(\exists C \in [x+1]): AtC$, por D1, luego $C \in t^*(A)$\\
+		entonces $C \in t^*(B)$, de donde $BtC$ por hipótesis.\\
+		Como $AtC \wedge BtC$ entonces  $(A \uparrow B)uC$, por Proposición 8a, Ax3.b y Definición 9.b.\\
+		de donde $M(A,B) \le x+1$ por la Obs 3.1 y tenemos dos posibilidades: \\
+		$M(A,B)=x$ ó $M(A,B)=x+1$, en el primer caso se cumple que $A \cong B$, consideremos el segundo caso donde $A \uparrow B \in [x+1]$.\\
+		En este caso, $(\exists D \in [x+1]) (A \uparrow B) \downarrow D \cong A$, por Ax4.b.\\
+		Luego $AtD$ con $D \in [x+1]$, por Proposición 19.b y Proposición 8.a (nota al pie).\\
+		De aquí, $D \in t^*(A)$, por definición de $t^*(A)$ y $D \in t^*(B)$ por hipótesis.\\
+		Luego $BtD$, por definición de $t^*(B)$ y considerando $Bt(A \uparrow B)$, tenemos que $Bu((\A \uparrow B) \downarrow D)$, por la definición de $\downarrow$ y el Ax3.a., además $\exists m((\A \uparrow B), D)$.\\
+		Considerando que $m((A \uparrow B),D) \ge x$, por definición de $m((A \uparrow B),D)$,\\
+		tenemos dos casos: que $m((A \uparrow B),D) = x+1$ ó que $m((A \uparrow B),D)= x$.\\
+		En el primer caso, $(A \uparrow B) \cong D$ por Proposición 5 del Anexo 1,\\
+		de donde $(A \uparrow B) \downarrow D \cong (A \uparrow B)$ por Proposición 19.a.\\
+		De esta manera $ A \cong ((A \uparrow B) \downarrow D) \cong (A \uparrow B)$ 
+		por tanto $A \cong B$ por Proposición 4 del Anexo 1.\\
+		En el segundo caso, $(A \uparrow B) \downarrow D \cong B$,\\
+		pues $Bu((A \uparrow B) \downarrow D)$ y aplicando la Proposición 3 del Anexo 1.\\
+		Así: $A \cong ((A \uparrow B) \downarrow D) \cong B$.\\
+		En todos los casos tratados: $A \cong B$
+	\end{description}
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(\forall z > x) (u^*(A)_z = u^*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(\forall z > x) (u^*(A)_z = u^*(B)_z)$, entonces\\
+		como $x+1 > x$, $u^*(A)_{x+1} = u^*(B)_{x+1}$\\
+		entonces $t^*(A)=t^*(B)$ por definición de $t^*$.\\
+		Así $A \cong B$ por Proposición 6 del Anexo 1.
+		\item[($\Leftarrow$)] Si $A \cong B$\\
+		Sea $z > x$ y sea $C \in u^*(A)_z$, entonces:\\
+		$C \in [z] \wedge AuC$ por definición de $u^*$\\
+		de aquí, $BuC$, pues $A \cong B$ y Proposición 9.a.\\
+		entonces $C \in u^*(B)_z$, por tanto $u^*(A)_z \subset u^*(B)_z$.\\
+		De manera similar vemos que $u^*(B)_z \subset u^*(A)_z$.\\
+		Por tanto: $(\forall z > x) u^*(A)_z = u^*(B)_z$.
+	\end{description}
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(\forall z > x) (u_*(A)_z = u_*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(\forall z > x) (u_*(A)_z = u_*(B)_z)$, entonces\\
+		como $x-1 < x$, $u_*(A)_{x-1} = u_*(B)_{x-1}$\\
+		entonces $t_*(A)=t_*(B)$ por definición de $t^*$.\\
+		Así $A \cong B$ por definición de $\cong$.
+		\item[($\Leftarrow$)] Si $A \cong B$\\
+		Sea $z < x$ y sea $C \in u_*(A)_z$, entonces:\\
+		$C \in [z] \wedge CuA$ por definición de $u_*$\\
+		de aquí, $CuB$, pues $A \cong B$ y Proposición 9.b.\\
+		entonces $C \in u_*(B)_z$, por tanto $u_*(A)_z \subset u_*(B)_z$.\\
+		De manera similar vemos que $u_*(B)_z \subset u_*(A)_z$.\\
+		Por tanto: $(\forall z < x) u_*(A)_z = u_*(B)_z$.
+	\end{description}
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$A \cong B \Leftrightarrow (\exists w < x) (u_*(A)_w = u_*(B)_w)$ \footnote{Esta proposición fue realizada en el Taller de Investigación I/2018, también a sugerencia de Marcos Canedo.}.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces\\
+		como existe $x-1 < x$, por las definiciones de $t_*$ y $u_*$, tenemos:\\
+		$u_*(A)_{x-1} = t_*(A) = t_*(B) = u_*(B)_{x-1}$\\
+		entonces $u_*(A)_{x-1} = u_*(B)_{x-1}$ \\
+		Así $(\exists w < x) (u_*(A)_w = u_*(B)_w)$.
+		\item[($\Leftarrow$)] Si $(\exists w < x) (u_*(A)_w = u_*(B)_w)$\\
+		Existe $D \in [w]$ tal que $DuA$ por Proposición 11.b.\\
+		Así $DuB$ por hipótesis. Así, $\exists m(A,B)$\\
+		Por tanto $Du(A \downarrow B)$ por  Ax3.a.\\
+		de aquí vemos que $m(A,B) \ge w$ por definición de $m$.\\
+		Existe $C \in [w]$ tal que $(C \uparrow D) \cong A$, por Ax4.a.\\
+		Como $Cu(C \uparrow D)$ por Proposición 18.b, entonces:\\
+		$CuA$ por Proposición 9.b. Además como $C \in [w]$, por hipótesis $CuB$.\\
+		Como $CuB$ y $DuB$, entonces $(C \uparrow D)uB$ por definición de $\uparrow$.\\
+		Así $AuB$ ya que $(C \uparrow D) \cong A$ y por Proposición 9.a.\\
+		Como $AuB$ y $A,B \in [x]$, entonces $A \cong B$ por Proposición 8.c.		
+	\end{description}
+\end{proof}
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$A \cong B \Leftrightarrow (\exists z > x) (u^*(A)_z = u^*(B)_z)$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces\\
+		$t^*(A) = t^*(B)$ por Proposición 6 del Anexo 1.\\
+		por tanto existe $x+1 > x$ y por las definiciones de $t^*$ y $u^*$, tenemos:\\
+		$u^*(A)_{x+1} = t^*(A) = t^*(B) = u^*(B)_{x+1}$\\
+		entonces $u^*(A)_{x+1} = u^*(B)_{x+1}$ \\
+		Así $(\exists z > x) (u^*(A)_z = u^*(B)_z)$.
+		\item[($\Leftarrow$)] Si $(\exists z > x) (u^*(A)_z = u^*(B)_z)$\\
+		Existe $C \in [z]$ tal que $AuC$ por Proposición 11.a.\\
+		Así $BuC$ por hipótesis.\\
+		Por tanto $(A \uparrow B)uC$ por  Ax3.b.\\
+		de aquí vemos que $z \ge M(A,B)$ por definición de $M$.\\
+		Existe $D \in [z]$ tal que $(C \downarrow D) \cong A$, por Ax4.b.\\
+		Como $(C \downarrow D)uD$ por Proposición 18.b, entonces:\\
+		$AuD$ por Proposición 9.a. Además, como $D \in [z]$, por hipótesis $BuD$.\\
+		Como $BuD$ y $BuC$, entonces $Bu(C \downarrow D)$ por definición de $\downarrow$.\\
+		Así $BuA$ ya que $(C \downarrow D) \cong A$ y por Proposición 9.b.\\
+		Como $BuA$ y $A,B \in [x]$, entonces $A \cong B$ por Proposición 8.c.		
+	\end{description}
+\end{proof}
+
+
+
+\begin{prop}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(\exists z \in \Z) (u^*(A)_z = u^*(B)_z \vee u_*(A)_z = u_*(B)_z) \\ \Leftrightarrow (\forall w \in \Z) (u^*(A)_w = u^*(B)_w \vee u_*(A)_w = u_*(B)_w)\\ \Leftrightarrow (A \cong B)$.
+\end{prop}
+
+\begin{proof}
+	Tomando en cuenta las Proposiciones 7, 8, 9 y 10 del Anexo 1, se demuestra de manera trivial, considerando las propiedades:
+	\begin{description}
+		\item[a)] $p \Rightarrow (p \vee q)$
+		\item[b)] $(p \vee F) \Rightarrow p$
+	\end{description}
+\end{proof}
+
+
+\end{document}

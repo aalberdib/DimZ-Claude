@@ -1,0 +1,292 @@
+% Parte 4 ------------------------------------------------------------------
+
+\chapter*{Lógica de Predicados y sus propiedades}
+
+\section*{Álgebras de Predicados}
+\begin{obs}
+Las álgebras de proposiciones se construyen sobre conjuntos subyacentes de
+variables proposicionales. Aquí empezaremos con un conjunto infinito $V$ a
+cuyos elementos llamaremos variables individuales y un conjunto $\mathcal{R}$
+(cuyos elementos serán llamados símbolos de relación o de predicado)
+provisto
+de una aplicación $\func{\ari}{\mathcal{R}}{\N}$.
+\end{obs}
+
+\begin{defi}
+Sea $\widetilde{P}(V,\mathcal{R})$ el álgebra libre, sobre el conjunto
+$X=\{(r,x_1,\dots,x_n):r\in\mathcal{R},\ x_i\in V,\ n=\ari(r)\}$ de
+generadores libres, de tipo $\mathcal{T}=\{F,\Rightarrow,(\forall x)|x\in
+V\}$, donde $\ari(F)=0$, $\ari(\Rightarrow)=2$, y para todo $x\in V$
+$\ari(\forall x)=1$. Diremos que $\widetilde{P}=\widetilde{P}(V,\mathcal{R})$
+es el \textit{álgebra total de primer orden} sobre $(V,\mathcal{R})$.
+Utilizaremos la notación $r(x_1,\dots,x_n)=(r,x_1,\dots,x_n)\in X$ y pondremos
+$\mathcal{R}_n=\{r\in\mathcal{R}:\ari(r)=n\}$.
+\end{defi}
+
+\begin{obs}
+Si $w\in\widetilde{P}$, $w$ es una palabra en los generadores libres de
+$\widetilde{P}$, cada uno de los cuales es de la forma $r(x_1,\dots,x_n)$. Si
+$x_1,\dots,x_m$ son las distintas variables individuales que intervienen en
+$w$, podemos pensar que $w=w(x_1,\dots,x_m)$ es una función de estas
+variables.
+\end{obs}
+
+\begin{obs}
+Se considera que las dos expresiones
+\[ (\forall x_1)w(x_1,\dots,x_m)\qquad\text{y}\qquad
+   (\forall y)w(y,x_2,\dots,x_m) \]
+son iguales si $y\notin\{x_2,\dots,x_m\}$.
+\end{obs}
+
+\begin{defi}
+  Sea $w\in\widetilde{P}$. Se llama conjunto de \textit{variables que ocurren}
+  en $w$, escrito $V(w)$, a
+  \[ V(w)=\bigcap\{U:U\subset V,\ w\in\widetilde{P}(U,\mathcal{R})\}. \]
+\end{defi}
+
+\begin{obs} 
+Se tienen las siguientes propiedades equivalentes a la definición:\\
+(i) $V(F)=\vacio$.\\ 
+(ii) Si $r\in\mathcal{R}$, $\ari(r)=n$, $x_1,\dots,x_n\in V$ entonces
+$V(r(x_1,\dots,x_n))=\{x_1,\dots,x_n\}$.\\
+(iii) Si $w_1,w_2\in\widetilde{P}$, entonces $V(w_1\Rightarrow w_2)=V(w_1)\cup
+V(w_2)$.\\
+(iv) Si $x\in V$ y $w\in\widetilde{P}$, entonces $V((\forall x)w)=\{x\}\cup
+V(w)$. 
+\end{obs}
+
+\begin{defi}
+  Sea $w\in\widetilde{P}$. La \textit{profundidad de cuantificación} de $w$,
+  escrita $d(w)$, se define por
+  \begin{itemize}
+  \item[(i)] $d(F)=0$, $d(r(x_1,\dots,x_n))=0$ para todo generador libre de
+             $\widetilde{P}$.
+  \item[(ii)] $d(w_1\Rightarrow w_2)=\max(d(w_1),d(w_2))$.
+  \item[(iii)] $d((\forall x)w)=1+d(w)(x\in V)$.
+  \end{itemize}
+\end{defi}
+
+Ahora podemos definir en $\widetilde{P}$ la relación de congruencia que
+deseamos.
+
+\begin{defi}
+  Sean $w_1,w_2\in\widetilde{P}$. Definimos $w_1\approx w_2$ por
+  \begin{itemize}
+  \item[(a)] $d(w_1)=d(w_2)=0$ y $w_1=w_2$, ï¿½
+  \item[(b)] $d(w_1)=d(w_2)>0$, $w_1=a_1\Rightarrow b_1$, $w_2=a_2\Rightarrow
+             b_2$, $a_1\approx a_2$, y $b_1\approx b_2$, ï¿½
+  \item[(c)] $w_1=(\forall x)a$, $w_2=(\forall y)b$ y, o bien
+             \begin{itemize}
+             \item[(i)] $x=y$ y $a\approx b$, o bien
+             \item[(ii)] existe $c=c(x)$ tal que $c(x)\approx a$, $c(y)\approx
+                         b$ e $y\notin V(c)$.
+             \end{itemize}
+  \end{itemize}
+\end{defi}
+
+\begin{defi}
+  El \textit{álgebra de primer orden (reducida)} sobre
+  $\widetilde{P}(V,\mathcal{R})$, indicada por $P(V,\mathcal{R})$, es el
+  álgebra cociente de $\widetilde{P}(V,\mathcal{R})$ por la relación de
+  congruencia $\approx$.
+\end{defi}
+
+Los elementos de $P=P(V,\mathcal{R})$ son las clases de congruencia. Si
+$w\in\widetilde{P}$ y $[w]$ es la clase de congruencia de $w$, entonces
+\begin{align*}
+  (\forall x)[w]&=[(\forall x)w],\\
+\intertext{y}
+  [w_1]\Rightarrow[w_2]&=[w_1\Rightarrow w_2].
+\end{align*}
+
+\begin{defi}
+  Sea $w\in P$. Se define el conjunto $\var(w)$ de \textit{variables (libres)}
+  de $w$ poniendo $\var(w)=\var(\widetilde{w})$, donde $\widetilde{w}$ es un
+  representante de la clase de congruencia de $w$ y donde $\var(\widetilde{w})$
+  se define inductivamente por
+  \begin{itemize}
+  \item[(i)] $\var(F)=\vacio$,
+  \item[(ii)] $\var(r(x_1,\dots,x_n))=\{x_1,\dots,x_n\}$ si $r\in\mathcal{R}$ y
+              $x_1,\dots,x_n\in V$,
+  \item[(iii)] $\var(\widetilde{w}_1\Rightarrow\widetilde{w}_2)=
+               \var(\widetilde{w}_1)\cup\var(\widetilde{w}_2)$,
+  \item[(iv)] $\var((\forall x)\widetilde{w})=\var(\widetilde{w})\setminus
+              \{x\}$.
+  \end{itemize}
+\end{defi}
+
+\begin{defi}
+  Dado $A\subset P$, pondremos
+  \[ \var(A)=\bigcup_{p\in A}\var(p). \]
+\end{defi}
+
+\section*{Interpretaciones}
+
+\begin{defi}
+  Dado un conjunto $U\neq\vacio$ y las aplicaciones $\func{\varphi}{V}{U}$,
+  $\func{\psi}{\mathcal{R}_V}{\mathcal{R}_U}$, y $\func{v}{P}{\Z_2}$, donde
+  $\mathcal{R}_U$, $\mathcal{R}_V$, $P=P(V,\mathcal{R}_V)$, y si
+  $r\in\mathcal{R}_{V_n}$, entonces $\psi(r)\in\mathcal{R}_{U_n}$. La cuaterna
+  $(U,\varphi,\psi,v)$ es una \textit{interpretación} de $P$ en el dominio
+  $U$ si satisface:
+  \begin{itemize}
+  \item[(a)] Si $r\in\mathcal{R}_n$ y $x_1,\dots,x_n\in V$, entonces
+             $v(r(x_1,\dots,x_n))=1$ si $(\varphi x_1,\dots,\varphi x_n)\in
+             \psi r$, y $v(r(x_1,\dots,x_n))=0$ si $(\varphi x_1,\dots,\varphi
+             x_n)\notin\psi r$.
+  \item[(b)] $v$ es un $\{F,\Rightarrow\}$-homomorfismo.
+  \item[(c${}_k$)] Sea $P_k(V,\mathcal{R})=\{p\in P(V,\mathcal{R}):d(p)\leq
+                   k\}$. Supongamos que $p=(\forall x)q(x)$ tal que $d(p)=k$.
+                   Sea $V'=V\cup\{t\}$ con $t\notin V$. Si para toda
+                   $\func{\varphi'}{V'}{U}$ extensión de $\varphi$ y para toda
+                   $\func{v'_{k-1}}{P_{k-1}(V,\mathcal{R})}{\Z_2}$ tal que
+                   $(\varphi',\psi,v'_{k-1})$ satisfacen (a), (b), y (c${}_i$),
+                   para $i<k$ ocurre que $v'_{k-1}(q(t))=1$, entonces $v(p)=1$.
+                   Si $v'_{k-1}(q(t))=0$, entonces $v(p)=0$.
+  \end{itemize}
+\end{defi}
+
+\begin{obs}
+Sea $A\subset P$ y $p\in P$. Para toda $v$ interpretación de $P$ tal que
+$v(A)\subset\{1\}$, entonces $v(p)=1$ y $A\vDash p$. Tenemos que
+\[ \Con(A)=\{p\in P:A\vDash p\}. \]
+Si $\vacio\vDash p$, escribimos $\vDash p$ y decimos que $p$ es una
+\textit{proposición válida}.
+\end{obs}
+
+\section*{Demostraciones en $\Pred(V,\mathcal{R})$}
+\begin{defi}
+  El \textit{conjunto de axiomas} de $\Pred(V,\mathcal{R})$ es el conjunto
+  $\mathcal{A}=\mathcal{A}_1\cup\dots\cup\mathcal{A}_5$ donde
+  \begin{align*}
+    \mathcal{A}_1&=\{p\Rightarrow(q\Rightarrow p):p,q\in
+    P(V,\mathcal{R})\},\\
+    \mathcal{A}_2&=\{(p\Rightarrow(q\Rightarrow r))
+    \Rightarrow((p\Rightarrow q)\Rightarrow(p\Rightarrow r)):
+    p,q,r\in P(V,\mathcal{R})\},\\
+    \mathcal{A}_3&=\{\sim\sim p\Rightarrow p:p\in
+    P(V,\mathcal{R})\},\\
+    \mathcal{A}_4&=\{(\forall x)(p\Rightarrow q)
+    \Rightarrow(p\Rightarrow((\forall x)q)):p,q\in
+    P(V,\mathcal{R}),x\notin\var(p)\},\\
+    \mathcal{A}_5&=\{(\forall x)p(x)\Rightarrow p(y):p(x)\in P(V,\mathcal{R}),
+    y\in V\}.
+  \end{align*}
+\end{defi}
+
+\begin{defi}
+  Sea $A\subset P$, $p\in P$. Una \textit{demostración de longitud} $n$ de $p$
+  a partir de $A$ es una sucesión $p_1,\dots,p_n$ de $n$ elementos de $A$
+tales
+  que $p_n=p$, la sucesión $p_1,\dots,p_{n-1}$ es una demostración de
+longitud
+  $n-1$ de $p_{n-1}$ a partir de $A$ y
+  \begin{itemize}
+  \item[(a)] $p_n\in\mathcal{A}\cup A$,
+  \item[(b)] existen $i,j<n$ tales que $p_i=p_j\Rightarrow p_n$,
+  \item[(c)] existe una subsucesión $p_{k_1},\dots,p_{k_r}$ de
+             $p_1,\dots,p_{n-1}$ que es una demostración (de longitud $<n$) de
+             $w(x)$ a partir de un subconjunto $A_0\subset A$ con
+             $x\notin\var(A_0)$ tal que $p_n=(\forall x)w(x)$.
+  \end{itemize}
+\end{defi}
+
+\begin{obs}
+Si existe $\{p_i\}_{i=1,\dots,n}^A$ una deducción de $p$ escribiremos, como
+antes, $A\vdash p$. Tendremos el conjunto
+\[ \Ded(A)=\{p\in P:A\vdash p\}. \]
+De igual manera, $\vacio\vdash p$ se escribirá $\vdash p$, y en este caso $p$
+se llamará un teorema de $\Pred(V,\mathcal{R})$.
+\end{obs}
+
+\begin{ejem}
+Vamos a demostrar que $\{\sim(\exists x)(\sim p)\}\vdash(\forall x)p$,
+cualquiera que sea $p\in P$. (Recuérdese que $(\exists x)$ es $\sim(\forall
+x)\sim$.) Veamos
+\begin{alignat*}{2}
+  p_1&=\sim\sim(\forall x)(\sim\sim p)\Rightarrow
+  (\forall x)(\sim\sim p) \qquad &(\mathcal{A}_3)\\
+  p_2&=\sim\sim(\forall x)(\sim\sim p) \qquad &(\text{hipótesis})\\
+  p_3&=(\forall x)(\sim\sim p) \qquad &(p_1=p_2\Rightarrow p_3)\\
+  p_4&=(\forall x)(\sim\sim p(x))\Rightarrow\sim\sim p(y)
+  \qquad &(\mathcal{A}_5)\\
+  p_5&=\sim\sim p(y) \qquad
+  &(p_4=p_3\Rightarrow p_5, y\notin\var(\sim(\exists x)(\sim p(x))))\\
+  p_6&=\sim\sim p(y)\Rightarrow p(y) \qquad &(\mathcal{A}_3)\\
+  p_7&=p(y) \qquad &(p_6=p_5\Rightarrow p_7)\\
+  p_8&=(\forall y)p(y) \qquad
+  &(\text{generalización}, y\notin\var(\sim(\exists x)(\sim p(x)))
+\end{alignat*}
+\end{ejem}
+
+\section*{Propiedades de $\Pred(V,\mathcal{R})$}
+\begin{defi}
+  Sea $P_1=P(V_1,\mathcal{R}^{(1)})$ y $P_2=P(V_2,\mathcal{R}^{(2)})$.
+  Un \textit{semihomomorfismo} $\func{(\alpha,\beta)}{(P_1,V_1)}{(P_2,V_2)}$
+  es un par de aplicaciones $\func{\alpha}{P_1}{P_2}$ y
+  $\func{\beta}{V_1}{V_2}$ tales que
+  \begin{itemize}
+  \item[(a)] $\beta(V_1)$ no es finito,
+  \item[(b)] $\alpha$ es un $\{F,\Rightarrow\}$-homomorfismo, y
+  \item[(c)] $\alpha((\forall x)p)=(\forall x')\alpha(p)$, donde $x'=\beta(x)$.
+  \end{itemize}
+\end{defi}
+
+\begin{lema}
+  Sea $\func{(\alpha,\beta)}{(P_1,V_1)}{(P_2,V_2)}$ un semihomomorfismo. Sea
+  $p\in P_1$ y supongamos que $x\in V_1\setminus\var(p)$. Entonces
+  $\beta(x)\notin\var(\alpha(p))$.
+\end{lema}
+
+\begin{teo}[Teorema de Sustitución]
+  Sea $\func{(\alpha,\beta)}{(P_1,V_1)}{(P_2,V_2)}$ un semihomomorfismo.
+  Sea $A\subset P_1$, $p\in P_1$.
+  \begin{itemize}
+  \item[\textup{(a)}] Si $A\vdash p$ entonces $\alpha(A)\vdash\alpha(p)$.
+  \item[\textup{(b)}] Si $A\vDash p$ entonces $\alpha(A)\vDash\alpha(p)$.
+  \end{itemize}
+\end{teo}
+
+\begin{teo}[Teorema de Coherencia]
+  Sea $A\subset P(V,\mathcal{R})$ y $p\in P(V,\mathcal{R})$. Si $A\vdash p$,
+  entonces $A\vDash p$.
+\end{teo}
+
+\begin{coro}[Teorema de Consistencia]
+  $F$ no es un teorema de $\Pred(V,\mathcal{R})$.
+\end{coro}
+
+\begin{teo}[Teorema de Deducción]
+  Sea $A\subset P=P(V,\mathcal{R})$ y $p,q\in P$. Entonces $A\vdash
+  p\Rightarrow q$ si y sólo si $A\cup\{p\}\vdash q$.
+\end{teo}
+
+\begin{lema}\label{lema413}
+  Sea $A$ un subconjunto consistente de $P(V,\mathcal{R})$. Supongamos que
+  $(\exists x)p(x)\linebreak\in A$ y que $t\notin\var(A)$. Entonces
+  $F\notin\Ded(A\cup\{p(t)\})$.
+\end{lema}
+
+\begin{lema}
+  Sea $A$ un subconjunto consistente de $P(V,\mathcal{R})$. Entonces existen
+  $V^*\supset V$, y $A^*\supset A$, donde $A^*\subset P(V^*,\mathcal{R})$,
+  tales que
+  \begin{itemize}
+  \item[\textup{(i)}] $F\notin\Ded(A^*)$,
+  \item[\textup{(ii)}] para todo $p\in P(V^*,\mathcal{R})$, o bien $p\in A^*$ ó
+                       $\sim p\in A^*$,
+  \item[\textup{(iii)}] si $(\exists x)p(x)\in A^*$ entonces $p(t)\in A^*$ para
+                        algún $t\in V^*$.
+  \end{itemize}
+\end{lema}
+
+\begin{teo}[Teorema de Satisfacibilidad]
+  Sea $A$ un subconjunto consistente de $P(V,\mathcal{R})$. Entonces existe una
+  interpretación $(U,\varphi,\psi,v)$ de $P(V,\mathcal{R})$ tal que
+  $v(A)\subset\{1\}$.
+\end{teo}
+
+\begin{teo}[Teorema de Adecuación]
+  Sea $A \subset P(V,\mathcal{R})$ y $p \in P(V,\mathcal{R})$. Si $A \vDash p$ entonces $A \vdash p$.
+\end{teo}
+

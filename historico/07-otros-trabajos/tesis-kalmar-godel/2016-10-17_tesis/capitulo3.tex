@@ -1,0 +1,449 @@
+% Capitulo 3 ------------------------------------------------------------------
+
+\chapter{Cálculo de Proposiciones}
+
+\section{Álgebras de Proposiciones}
+\begin{defi}
+  Sea $T=\{F,\Rightarrow\}$ donde $\ari(F)=0$ y $\ari(\Rightarrow)=2$.
+  Llamaremos \textit{álgebra de proposiciones} a cualquier $T$-álgebra.
+\end{defi}
+
+\begin{defi}
+  Sea $X$ un conjunto y $P(X)$ la $T$-álgebra libre sobre $X$. $X$ es un
+  conjunto de \textit{variables proposicionales} y llamamos a $P(X)$ el
+  \textit{álgebra de proposiciones del cálculo de proposiciones}.
+\end{defi}
+
+\begin{ejem}
+El álgebra $\Z_2=\{0,1\}$ (enteros módulo 2), donde
+\[ \begin{tabular}{c|cc}
+     + & 0 & 1\\\hline 0 & 0 & 1\\ 1 & 1 & 0
+   \end{tabular}\qquad\qquad
+   \begin{tabular}{c|cc}
+     $\cdot$ & 0 & 1\\\hline 0 & 0 & 0\\ 1 & 0 & 1
+   \end{tabular} \]
+es un álgebra de proposiciones definiendo $F_{\Z_2}=0$ y $m\Rightarrow
+n=1+m(1+n)$.
+\end{ejem}
+
+En cualquier álgebra de proposiciones se introducen operaciones adicionales
+$\sim$, $\vee$, $\wedge$, $\Leftrightarrow$, poniendo
+\begin{align*}
+  \sim p&=p\Rightarrow F\\
+  p\vee q&=(\sim p)\Rightarrow q=(p\Rightarrow F)\Rightarrow q\\
+  p\wedge q&=\sim(\sim p\vee\sim q)=
+  [((p\Rightarrow F)\Rightarrow F)\Rightarrow(q\Rightarrow F)]\Rightarrow F\\
+  p\Leftrightarrow q&=(p\Rightarrow q)\wedge(q\Rightarrow p)=
+  [(((p\Rightarrow q)\Rightarrow F)\Rightarrow F)\Rightarrow
+  ((q\Rightarrow p)\Rightarrow F)]\Rightarrow F.
+\end{align*}
+
+\begin{ejem}
+Las definiciones de $\sim$, $\vee$, $\wedge$, $\Leftrightarrow$ dadas arriba
+están de acuerdo con su uso habitual. Veamos:
+\begin{gather*}
+  \begin{tabular}{c|c|c}
+    $p$ & $\sim p$ & $p\Rightarrow F$\\\hline V & F & F\\ F & V & V
+  \end{tabular}\\[15pt]
+  \begin{tabular}{c|c|c|c|c}
+    $p$ & $q$ & $\sim p$ & $p\vee q$ & $(\sim p)\Rightarrow q$\\\hline
+    V & V & F & V & V\\ V & F & F & V & V\\ F & V & V & V & V\\
+    F & F & V & F & F
+  \end{tabular}\qquad
+  \begin{tabular}{c|c|c|lccc}
+    $p$ & $q$ & $p\wedge q$ & $\sim$ & $(\sim p$ & $\vee$ & $\sim q)$\\\hline
+    V & V & V & V & F & F & F\\ V & F & F & F & F & V & V\\
+    F & V & F & F & V & V & F\\ F & F & F & F & V & V & V
+  \end{tabular}\\[15pt]
+  \begin{tabular}{c|c|c|ccc}
+    $p$ & $q$ & $p\Leftrightarrow q$ & $(p\Rightarrow q)$ & $\wedge$ &
+    $(q\Rightarrow p)$\\\hline
+    V & V & V & V & V & V\\ V & F & F & F & F & V\\
+    F & V & F & V & F & F\\ F & F & V & V & V & V
+  \end{tabular}
+\end{gather*}
+\end{ejem}
+
+\begin{ejem}
+Expresemos $\sim$, $\vee$, $\wedge$, y $\Leftrightarrow$ en $\Z_2$ en términos
+de suma y producto. Sean $m$ y $n$ en $\Z_2$, entonces
+\[ \sim m=\sim m\Rightarrow F=m\Rightarrow0=1+m(1+0)=1+m \]
+\begin{align*}
+  m\vee n&=(\sim m)\Rightarrow n=(1+m)\Rightarrow n=1+(1+m)(1+n)\\
+  &=1+1+m+n+mn=(m+n)+(mn)=m(1+n)+n\\&=n+m(1+n)
+\end{align*}
+\begin{align*}
+  m\wedge n&=\sim(\sim m\vee\sim n)=\sim((1+m)\vee(1+n))=
+  1+[(1+m)\vee(1+n)]\\&=1+[1+(1+(1+m))(1+(1+n))]=
+  1+1+(1+1+m)(1+1+n)\\&=0+(0+m)(0+n)\\&=m\cdot n
+\end{align*}
+\begin{align*}
+  m\Leftrightarrow n&=(m\Rightarrow n)\wedge(n\Rightarrow m)
+  =(m\Rightarrow n)(n\Rightarrow m)\\
+  &=(1+m(1+n))(1+n(1+m))\\
+  &=1+m(1+n)+n(1+m)+mn(1+n)(1+m)\\
+  &=1+m+nm+n+nm+mn(1+n+m+mn)\\
+  &=1+m+n+mn+mnn+mmn+mmnn\\
+  &=1+m+n+mn+mn+mn+mn\\&=1+m+n
+\end{align*}
+\end{ejem}
+
+\begin{ejem}
+Sea $X=\{0,1\}$ y $\func{\sigma}{x}{\Z_2}$ dada por $m\mapsto m$
+\[ \xymatrix{X\ar[rr]^\sigma\ar[rd]_\tau && \Z_2\ar[ld]^\varphi\\
+             & A} \]
+existe un único homomorfismo $\func{\varphi}{\Z_2}{A}$ dado por
+$m\mapsto\tau(m)$, entonces $\varphi\circ\sigma=\varphi=\tau$. Por lo tanto,
+$\Z_2$ es una $T$-álgebra libre sobre $X$.
+\end{ejem}
+
+\section{Verdad en el Cálculo de Proposiciones}
+\begin{defi}
+  Una \textit{valuación} de $P(X)$ es un homomorfismo de álgebras de
+  proposiciones $\func{v}{P(X)}{\Z_2}$. Diremos que $p\in P(X)$ es
+  \textit{verdadera respecto de $v$} si $v(p)=1$, y que $p$ es \textit{falsa
+  respecto de $v$} si $v(p)=0$.
+\end{defi}
+
+\begin{obs}
+Sea $X$ un conjunto y supongamos que $\func{\tau}{X}{\Z_2}$ está dada por
+$x\mapsto\tau(x)$. Si $\sigma\colon x\mapsto x$
+\[ \xymatrix{X\ar[rr]^\sigma\ar[rd]_\tau && P(X)\ar[ld]^v\\
+             & \Z_2} \]
+existe una única $\func{v}{P(X)}{\Z_2}$ determinada unívocamente tal que
+$v\circ\sigma=\tau$.
+\end{obs}
+
+\begin{defi}
+  Sea $A\subset P(X)$ y $q\in P(X)$. Diremos que $q$ es una
+  \textit{consecuencia} del conjunto $A$ de hipótesis, o que $A$
+  \textit{implica semánticamente} $q$, si $v(q)=1$ para toda valuación $v$ tal
+  que $v(p)=1$ para todo $p\in A$. Escribiremos $A\vDash q$, y el conjunto de
+  todas las consecuencias de $A$ lo denotaremos por
+  \[ \Con(A)=\{p\in P(X):A\vDash p\}. \]
+\end{defi}
+
+\begin{defi}
+  Sea $p\in P(X)$. Diremos que $p$ es \textit{válida}, o que es una
+  \textit{tautología}, si $v(p)=1$ para toda valuación $v$ de $P(X)$.
+\end{defi}
+
+\begin{obs}
+Entonces $p\in P(X)$ es una tautología si $\vacio\vDash p$. Escribiremos
+simplemente $\vDash p$.
+\end{obs}
+
+\begin{ejem}
+Tenemos que $\{q\}\vDash p\Rightarrow q$, pues si $v$ es una valuación tal que
+$v(q)=1$, entonces
+\[ v(p\Rightarrow q)=v(p)\Rightarrow v(q)=v(p)\Rightarrow1
+   =1+v(p)(1+1)=1. \]
+\end{ejem}
+
+\begin{ejem}
+Por otro lado, tenemos que $\vDash p\Rightarrow p$, pues si $v$ es una
+valuación, entonces
+\[ v(p\Rightarrow p)=v(p)\Rightarrow v(p)=1+v(p)(1+v(p))=1. \]
+\end{ejem}
+
+\begin{ejem}
+Ahora mostramos que $F\vDash p$ para todo $p\in P(X)$. Si $v$ es una valuación
+de $P(X)$, $v(F)=1$ contradice $v(p)=1$ para todo $p\in P(X)$.
+\end{ejem}
+
+\begin{ejem}
+Demostremos que $\{p,p\Rightarrow q\}\vDash q$ y que $\{p,\sim
+q\Rightarrow\sim p\}\vDash q$ para todo $p,q\in P(X)$. Si $v(p)=1$, entonces
+\[ 1=v(p\Rightarrow q)=v(p)\Rightarrow v(q)=1+v(p)(1+v(q))=1+(1+v(q))=v(q), \]
+por lo tanto $\{p,p\Rightarrow q\}\vDash q$. Por otro lado, si $v(p)=1$,
+entonces
+\begin{align*}
+  1&=v(\sim q\Rightarrow\sim p)=v(\sim q)\Rightarrow v(\sim p)=
+  v(q\Rightarrow F)\Rightarrow v(p\Rightarrow F)\\
+  &=(v(q)\Rightarrow v(F))\Rightarrow(v(p)\Rightarrow v(F))=
+  (v(q)\Rightarrow0)\Rightarrow(v(p)\Rightarrow0)\\
+  &=[1+v(q)(1+0)]\Rightarrow[1+v(p)(1+0)]=
+  [1+v(q)]\Rightarrow[1+v(p)]\\
+  &=1+(1+v(q))(1+1+v(p))=1+(1+v(q))v(p)=1+1+v(q)\\&=v(q),
+\end{align*}
+y por lo tanto $\{p,\sim q\Rightarrow\sim p\}\vDash q$.
+\end{ejem}
+
+\begin{ejem}
+Sea $\func{v}{P(X)}{\Z_2}$ una valuación, entonces
+\begin{align*}
+  v(p\Rightarrow(q\Rightarrow p))&=v(p)\Rightarrow(v(q)\Rightarrow v(p))
+  =v(p)\Rightarrow[1+v(q)(1+v(p))]\\
+  &=1+v(p)[1+1+(v(q)(1+v(p))]\\
+  &=1+v(p)v(q)(1+v(p))=1;
+\end{align*}
+por otro lado
+\[ \begin{split}
+     v(p\Rightarrow(q&\Rightarrow r)\Rightarrow[(p\Rightarrow q)\Rightarrow
+     (p\Rightarrow r)])=\\&=
+     [v(p)\Rightarrow(v(q)\Rightarrow v(r)]\Rightarrow
+     [[v(p)\Rightarrow v(q)]\Rightarrow[v(p)\Rightarrow v(r)]]\\&=
+     [v(p)\Rightarrow[1+v(q)(1+v(r))]]\Rightarrow
+     [[1+v(p)(1+v(q))]\Rightarrow\\
+     &\phantom{{=}[v(p)\Rightarrow}[1+v(p)(1+v(r))]]\\&=
+     [1+v(p)[v(q)(1+v(r))]]\Rightarrow[1+[1+v(p)(1+v(q))][v(p)(1+v(r))]]\\&=
+     [1+v(p)v(q)(1+v(r))]\Rightarrow[1+[1+v(p)+v(p)v(q)][v(p)(1+v(r))]]\\&=
+     [1+v(p)v(q)+v(p)v(q)v(r)]\Rightarrow[1+v(p)(1+v(r))\\
+     &\phantom{{=}[1+v(p)v(q)+}+v(p)v(p)(1+v(r))+v(p)v(p)v(q)(1+v(r))]\\&=
+     [1+v(p)v(q)+v(p)v(q)v(r)]\Rightarrow[1+v(p)v(q)(1+v(r))]\\&=
+     [1+v(p)v(q)+v(p)v(q)v(r)]\Rightarrow[1+v(p)v(q)+v(p)v(q)v(r)]=1
+   \end{split} \]
+finalmente
+\begin{align*}
+  v(\sim\sim p\Rightarrow p)&=v(\sim\sim p)\Rightarrow v(p)
+  =[1+v(\sim p)]\Rightarrow v(p)\\
+  &=[1+1+v(p)]\Rightarrow v(p)
+  =v(p)\Rightarrow v(p)=1.
+\end{align*}
+Así $p\Rightarrow(q\Rightarrow p)$, $(p\Rightarrow(q\Rightarrow r)
+)\Rightarrow((p\Rightarrow q)\Rightarrow(p\Rightarrow r))$ y $\sim\sim
+p\Rightarrow p$ son tautologías cualesquiera que sean $p,q,r\in P(X)$.
+\end{ejem}
+
+\begin{lema}
+  $\Con$ es una operación de clausura en $P(X)$, esto es, tiene las siguientes
+  propiedades:
+  \begin{itemize}
+  \item[\textup{(i)}] $A\subset\Con(A)$.
+  \item[\textup{(ii)}] Si $A_1\subset A_2$ entonces
+                       $\Con(A_1)\subset\Con(A_2)$.
+  \item[\textup{(iii)}] $\Con(\Con(A))=\Con(A)$.
+  \end{itemize}
+\end{lema}
+
+\begin{proof}
+(i) Para todo $a\in A$, $v(a)=1$ implica $v(a)=1$, luego $A\vDash a$.
+
+(ii) Supongamos que $q\in\Con(A)$ y sea $v$ una valuación tal que
+$v(A_2)\subset\{1\}$. Entonces $v(A_1)\subset\{1\}$ y por lo tanto $v(q)=1$
+pues $q\in\Con(A_1)$. Es decir, $q\in\Con(A_2)$.
+
+(iii) Supongamos que $q\in\Con(\Con(A))$ y sea $v$ una valuación tal que
+$v(A)\subset\{1\}$. Si $p\in\Con(A)$ entonces $v(p)=1$ por definición de
+$\Con(A)$. Así que $v(\Con(A))\subset\{1\}$ y, por tanto, $v(q)=1$. Es decir,
+$q\in\Con(A)$.
+\end{proof}
+
+\section{Demostraciones en el Cálculo de Proposiciones}
+Para el cálculo de proposiciones sobre un conjunto $X$ tomamos como axiomas
+los elementos del subconjunto
+$\mathcal{A}=\mathcal{A}_1\cup\mathcal{A}_2\cup\mathcal{A}_3$ de $P(X)$ donde
+\begin{align*}
+  \mathcal{A}_1&=\{p\Rightarrow(q\Rightarrow p):p,q\in P(X)\},\\
+  \mathcal{A}_2&=\{(p\Rightarrow(q\Rightarrow r))\Rightarrow((p\Rightarrow q)
+  \Rightarrow(p\Rightarrow r)):p,q,r\in P(X)\},\\
+  \mathcal{A}_3&=\{\sim\sim p\Rightarrow p:p\in P(X)\}.
+\end{align*}
+
+\begin{defi}
+  Sea $q\in P(X)$ y sea $A\subset P(X)$. En el cálculo de proposiciones sobre
+  el conjunto $X$, una \textit{demostración de $q$ a partir
+  de las hipótesis} $A$ es una sucesión finita $p_1,p_2,\dots,p_n$ de
+  elementos
+  de $P(X)$ tales que $p_n=q$ y, para todo $i$, o bien $p_i\in\mathcal{A}\cup
+  A$, o existen $j,k<i$ tales que $p_k=(p_j\Rightarrow p_i)$.
+\end{defi}
+
+\begin{defi}
+  Sea $q\in P(X)$ y $A\subset P(X)$. Se dice que $q$ es \textit{deducible} de
+  $A$, o que $q$ es \textit{demostrable} a partir de $A$, o que $A$
+  \textit{implica sintácticamente} $q$, si existe una demostración de $q$ a
+  partir de $A$. Escribiremos $A\vdash q$ y el conjunto de todas las
+  proposiciones deducibles a partir de $A$ será denotado por:
+  \[ \Ded(A)=\{q\in P(X):A\vdash q\}. \]
+\end{defi}
+
+\begin{defi}
+  Sea $p\in P(X)$. Diremos que $p$ es un \textit{teorema} del cálculo
+  proposicional sobre $X$ si existe una demostración de $p$ a partir de
+  $\vacio$.
+\end{defi}
+
+Así que $p$ es un teorema si $\vacio\vdash p$, lo que escribiremos
+abreviadamente $\vdash p$.
+
+\begin{lema}
+  \textup{(i)} Si $q\in\Ded(A)$, entonces existe $A'\subset A$ finito tal que
+  $q\in\Ded(A')$.
+
+  \textup{(ii)} $\Ded$ es una operación de clausura en $P(X)$.
+\end{lema}
+
+\begin{proof}
+(i) Supongamos que $q\in\Ded(A)$, entonces tenemos que $A\vdash a$, es decir,
+existe $\{p_1,\dots,p_n\}\subset P(X)$ una demostración de $q$ a partir de $A$.
+Pongamos $D_{q,n}=\{p_1,\dots,p_n\}$, con $\#D_{q,n}=n-1$. Sea $p_i\in
+D_{q,n}\setminus\{q\}$, entonces $p_i\in\mathcal{A}\cup A$ o existen $j,k<i$
+tales que $p_k=(p_j\Rightarrow p_i)$. Entonces existe
+$\{p_1,\dots,p_n\}\subset P(X)$ tal que $p_n=q$ donde
+$p_i\in\mathcal{A}\cup(A\cap D_{q,n})$ o existen $j,k<i$ tales que
+$p_k=(p_j\Rightarrow p_i)$, por lo tanto $q\in\Ded(A\cap D_{q,n})$ y $\#(A\cap
+D_{q,n})\leq\#D_{q,n}<\aleph_0$.
+
+(ii) (a) $A\subset\Ded(A)$, pues si $p\in A$, $\{p\}$ es demostración de $p$ a
+partir de $A$, entonces $p\in\Ded(A)$.
+
+(b) Si $A_1\subset A_2$ entonces $\Ded(A_1)\subset\Ded(A_2)$. En efecto, sea
+$q\in\Ded(A_1)$ de donde $A_1\vdash q$, entonces existe $D_{q,n}$ una
+demostración de $q$ a partir de $A$ tal que $q=p_n$ y $p_i\in\mathcal{A}\cup
+A_1$ o existen $j,k<i$ tales que $p_k=(p_j\Rightarrow p_i)$. Entonces existe
+$D_{q,n}$ tal que $q=p_n$ y $p_i\in\mathcal{A}\cup A_2$ o existen $j,k<i$
+tales que $p_k=(p_j\Rightarrow p_i)$ lo que implica $A_2\vdash q$, es decir,
+$q\in\Ded(A_2)$.
+
+(c) Veamos que $\Ded(\Ded(A))=\Ded(A)$. Sea $q\in\Ded(\Ded(A))$ entonces existe
+$\{p_1,\dots,p_n\}\subset P(X)$ una demostración de $q$ a partir de $\Ded(A)$.
+Supongamos que $\{p_{i_1},\dots,p_{i_r}\}=\{p_1\dots,p_n\}\cap\Ded(A)$. Luego
+para todo $j\in\{1,2,\dots,r\}$ existe
+$\{p_{i_j,1},p_{i_j,2},\dots,p_{i_j,r_j}\}$ demostración de $p_{i_j}$ a partir
+de $A$, es decir, $p_{i_j,r_j}=p_{i_j}$ y $p_{i_j,k}\in\mathcal{A}\cup A$ o
+existen $\ell,m<k$ tales que $p_{i_j,m}=(p_{i_j,\ell}\Rightarrow p_{i_j,k})$.
+Substituimos $p_{i_j}$ por $\{p_{i_j,1},p_{i_j,2},\dots,p_{i_j,r_j}\}$,
+entonces existe $\{p_1,\dots,p_n\}\subset P(X)$ una demostración de $q$ a
+partir de $A$.
+\end{proof}
+
+\begin{ejem}
+$\vdash p\Rightarrow p$. En efecto, para todo $p\in P(X)$
+\begin{alignat*}{2}
+  p_1&=p\Rightarrow((p\Rightarrow p)\Rightarrow p)
+  \qquad &(\mathcal{A}_1)\\
+  p_2&=(p\Rightarrow((p\Rightarrow p)\Rightarrow p))\Rightarrow
+  ((p\Rightarrow(p\Rightarrow p))\Rightarrow(p\Rightarrow p))
+  \qquad &(\mathcal{A}_2)\\
+  p_3&=(p\Rightarrow(p\Rightarrow p))\Rightarrow(p\Rightarrow p)
+  \qquad &(p_2=p_1\Rightarrow p_3)\\
+  p_4&=p\Rightarrow(p\Rightarrow p)\qquad &(\mathcal{A}_1)\\
+  p_5&=p\Rightarrow p\qquad &(p_3=p_4\Rightarrow p_5),
+\end{alignat*}
+entonces $\{p_1,p_2,p_3,p_4,p_5\}$ es una demostración de $p\Rightarrow p$.
+\end{ejem}
+
+\begin{ejem}
+$\{q\}\vdash p\Rightarrow q$. En efecto,
+\begin{alignat*}{2}
+  p_1&=q\Rightarrow(p\Rightarrow q) \qquad\qquad &(\mathcal{A}_1) \\
+  p_2&=q \qquad\qquad &(q\in\{q\})\\
+  p_3&=p\Rightarrow q \qquad\qquad &(p_1=p_2\Rightarrow p_3).
+\end{alignat*}
+\end{ejem}
+
+\begin{ejem}\label{ejem47}
+$\vdash F\Rightarrow q$. Para todo $q\in P(X)$, la siguiente sucesión es una
+demostración:
+\begin{alignat*}{2}
+  p_1&=(\sim\sim q\Rightarrow q)\Rightarrow(F\Rightarrow
+  (\sim\sim q\Rightarrow q)) \qquad &(\mathcal{A}_1)\\
+  p_2&=\sim\sim q\Rightarrow q \qquad &(\mathcal{A}_3)\\
+  p_3&=F\Rightarrow(\sim\sim q\Rightarrow q)
+  \qquad &(p_1=p_2\Rightarrow p_3)\\
+  p_4&=[F\Rightarrow(\sim\sim q\Rightarrow q)]\Rightarrow
+  [(F\Rightarrow\sim\sim q)\Rightarrow(F\Rightarrow q)]
+  \qquad &(\mathcal{A}_2)\\
+  p_5&=(F\Rightarrow\sim\sim q)\Rightarrow(F\Rightarrow q)
+  \qquad &(p_4=p_3\Rightarrow p_5)\\
+  p_6&=F\Rightarrow(\sim q\Rightarrow F)=F\Rightarrow\sim\sim q
+  \qquad &(\mathcal{A}_1, \text{definiciï¿½ de $\sim$})\\
+  p_7&=F\Rightarrow q\qquad &(p_5=p_6\Rightarrow p_7).
+\end{alignat*}
+\end{ejem}
+
+\begin{ejem}
+$\vdash\sim p\Rightarrow(p\Rightarrow q)$. Tomando la sucesión
+$p_1,\dots,p_7$ del Ejemplo~\ref{ejem47} seguida por
+\begin{alignat*}{2}
+  p_8&=(F\Rightarrow q)\Rightarrow(p\Rightarrow(F\Rightarrow q))
+  \qquad &(\mathcal{A}_1)\\
+  p_9&=p\Rightarrow(F\Rightarrow q)\qquad &(p_8=p_7\Rightarrow p_9)\\
+  p_{10}&=[p\Rightarrow(F\Rightarrow q)]\Rightarrow
+  [(p\Rightarrow F)\Rightarrow(p\Rightarrow q)]
+  \qquad &(\mathcal{A}_2)\\
+  p_{11}&=(p\Rightarrow F)\Rightarrow(p\Rightarrow q)=
+  \sim p\Rightarrow(p\Rightarrow q)
+  \qquad &(p_{10}=p_9\Rightarrow p_{11}, \text{definiciï¿½ de $\sim$})
+\end{alignat*}
+obtenemos una demostración de $\sim p\Rightarrow(p\Rightarrow q)$.
+\end{ejem}
+
+\begin{obs}
+Como $\vdash F\Rightarrow q$ entonces $\{F\Rightarrow q\}\vdash\sim
+p\Rightarrow(p\Rightarrow q)$. Luego $\sim p\Rightarrow(p\Rightarrow
+q)\in\Ded(\{F\Rightarrow q\})\subset\Ded(\Ded(\vacio))=\Ded(\vacio)$ de donde
+$\vdash\sim p\Rightarrow(p\Rightarrow q)$.
+
+Esta es una demostración de la existencia de una demostración en
+el cálculo proposicional, pero no es una demostración en el cálculo
+proposicional.
+\end{obs}
+
+\begin{ejem}
+Sea $D\subset P(X)$ tal que $A\cup\mathcal{A}\subset D$ y $p,p\Rightarrow q\in
+D$ implica que $q\in D$, entonces $\Ded(A)\subset D$. En efecto, supongamos
+que $(p_i)_{i=1}^n\in\Ded(A)$, entonces para todo $i=1,\dots,n$ $p_i\in
+A\cup\mathcal{A}$ o existen $j,k<i$ tales que $p_j=p_k\Rightarrow p_i$. Si
+$q\in A$ y $q'\in\mathcal{A}$, entonces $\{q\}\in\Ded(A)$ y
+$\{q'\}\subset\Ded(A)$, es decir, $A\vdash q$ y $A\vdash q'$, por lo tanto
+$A\cup\mathcal{A}\subset\Ded(A)$.
+
+Supongamos que $p,p\Rightarrow q\in\Ded(A)$. Si suponemos que $q\in
+A\cup\mathcal{A}$, entonces $q\in\Ded(A)$. Si $q\notin A\cup\mathcal{A}$,
+entonces existen $(p_i)_{i=1}^n$ una deducción de $p$ y $(q_i)_{i=1}^m$ una
+deducción de $p\Rightarrow q$, donde $p_n=p$ y $q_m=p\Rightarrow q$; por lo
+tanto
+\[ (p_1,p_2,\dots,p_n,q_1,q_2,\dots,q_m,q)\in\Ded(A) \]
+es una deducción de $q$ con $q_m=p_n\Rightarrow q$.
+\end{ejem}
+
+\begin{ejem}
+Sea $A=\{p\Rightarrow q,q\Rightarrow r\}$, la siguiente sucesión es una
+demostración de $p\Rightarrow r$:
+\begin{alignat*}{2}
+  p_1&=[p\Rightarrow(q\Rightarrow r)]\Rightarrow
+  [(p\Rightarrow q)\Rightarrow(p\Rightarrow r)] \qquad &(\mathcal{A}_2)\\
+  p_2&=(q\Rightarrow r)\Rightarrow[p\Rightarrow(q\Rightarrow r)]
+  \qquad &(\mathcal{A}_1)\\
+  p_3&=q\Rightarrow r \qquad &(A)\\
+  p_4&=p\Rightarrow(q\Rightarrow r)\qquad &(p_2=p_3\Rightarrow p_4)\\
+  p_5&=(p\Rightarrow q)\Rightarrow(p\Rightarrow r)
+  \qquad &(p_1=p_4\Rightarrow p_5)\\
+  p_6&=p\Rightarrow q \qquad &(A)\\
+  p_7&=p\Rightarrow r \qquad &(p_5=p_6\Rightarrow p_7).
+\end{alignat*}
+\end{ejem}
+
+\begin{teo}[Teorema de Sustitución]
+  Sean $X$, $Y$ conjuntos y $\func{\varphi}{P(X)}{P(Y)}$ un homomorfismo del
+  álgebra de proposiciones (libre) sobre $X$ en el álgebra de proposiciones
+  (libre) sobre $Y$. Sea $w=w(x_1,\dots,x_n)\in P(X)$ y $A\subset P(X)$.
+  Pongamos $a_i=\varphi(x_i)$.
+  \begin{itemize}
+  \item[\textup{(a)}] Si $A\vdash w$, entonces
+                      $\varphi(A)\vdash w(a_1,\dots,a_n)$.
+  \item[\textup{(b)}] Si $A\vDash w$, entonces
+                      $\varphi(A)\vDash w(a_1,\dots,a_n)$.
+  \end{itemize}
+\end{teo}
+
+\begin{proof}
+(a) Supongamos que $p_1,\dots,p_r$ es una demostración de $w$ en $P(X)$ a
+partir de $A$. Si $p_i\in A$ entonces $\varphi(p_i)\in\varphi(A)$. Luego, como
+$\varphi$ es un homomorfismo, si $p_i\in\mathcal{A}_X$, entonces
+$\varphi(p_i)\in\mathcal{A}_Y$. Por la misma razón, si $k,j<i$ tales que
+$p_k=(p_j\Rightarrow p_i)$, entonces
+$\varphi(p_k)=\varphi(p_j)\Rightarrow\varphi(p_i)$. Así
+$\varphi(p_1),\dots,\varphi(p_r)$ es una demostración de $\varphi(w)$ en
+$P(Y)$ a partir de $\varphi(A)$. Como $\varphi(w)=w(a_1,\dots,a_n)$, el
+resultado queda probado.
+
+(b) Supongamos que $A\vDash w$. Sea $\func{v}{P(Y)}{\Z_2}$ una valuación de
+$P(Y)$ tal que $v(\varphi(A))\subset\{1\}$. Entonces
+$\func{v\circ\varphi}{P(X)}{\Z_2}$ es una valuación de $P(X)$ tal que
+$(v\circ\varphi)(A)\subset\{1\}$. Como $A\vDash w$, tendremos que
+$v\circ\varphi(w)=1$, es decir, que $v(\varphi(w))=1$. O sea,
+$\varphi(A)\vDash\varphi(w)$.
+\end{proof}

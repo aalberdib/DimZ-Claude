@@ -1,0 +1,534 @@
+% Capítulo 6 ------------------------------------------------------------------
+
+\chapter{Teorías Matemáticas de Primer Orden y Modelos}
+
+\section{Cálculo de Predicados con Identidad}
+Sea $\mathcal{I}\in\mathcal{R}_2$, con $\ari(\mathcal{I})=2$. Como axiomas de
+identidad tomaremos el conjunto $I\subset P(V,\mathcal{R})$ consistente en
+\[ (\forall x)\mathcal{I}(x,x), \tag{$A_{\mathcal{I}_1}$} \]
+y para todo $n$, todo $j\leq n$, para todo $r\in\mathcal{R}_n$
+\[ \begin{split}
+     (\forall x_1)(\forall x_2)\dots(\forall x_n)(\forall y)
+     \bigl[\mathcal{I}(x_j,y)&\Rightarrow[r(x_1,\dots,x_n)\\&\Rightarrow
+     r(x_1,\dots,x_{j-1},y,x_{j+1},\dots,x_n)]\bigr].
+   \end{split}\tag{$A_{\mathcal{I}_2}$} \]
+
+\begin{ejem}
+Probaremos que $I\vdash\mathcal{I}(x,y)\Rightarrow\mathcal{I}(y,x)$. Sean
+$x,y\in V$, $x_1,x_2,x_3\in V$ y sea $I\cup\{\mathcal{I}(x,y)\}$, entonces
+\begin{alignat*}{2}
+  &(\forall x_1)(\forall x_2)(\forall x_2)[\mathcal{I}(x_1,x_2)\Rightarrow
+  [\mathcal{I}(x_1,x_3)\Rightarrow\mathcal{I}(x_2,x_3)]]
+  \qquad &(A_{\mathcal{I}_2})\\
+  &(\forall x_1)(\forall x_2)[\mathcal{I}(x_1,x_2)\Rightarrow
+  (\forall x_3)[\mathcal{I}(x_1,x_3)\Rightarrow\mathcal{I}(x_2,x_3)]]
+  \qquad &(\mathcal{A}_4,\ \text{MP})\\
+\intertext{además $x_3\notin\var(\mathcal{I}(x_1,x_2))$}
+  &(\forall x_3)[\mathcal{I}(x_1,x_3)\Rightarrow\mathcal{I}(x_2,x_3)]
+  \Rightarrow
+  [\mathcal{I}(x_1,x_1)\Rightarrow\mathcal{I}(x_2,x_1)].
+  \qquad &(x_1\in V)\\
+\intertext{Así}
+  &(\forall x_1)(\forall x_2)[\mathcal{I}(x_1,x_2)\Rightarrow
+  [\mathcal{I}(x_1,x_1)\Rightarrow\mathcal{I}(x_2,x_3)]] \qquad &(\text{MP})\\
+  &(\forall x_1)I(x,y)\Rightarrow[\mathcal{I}(x_1,x_1)\Rightarrow
+  \mathcal{I}(y,x_1)] \qquad &(\mathcal{A}_5)\\
+  &I(x,y)\Rightarrow[\mathcal{I}(x,x)\Rightarrow\mathcal{I}(y,x)]
+  \qquad &(\mathcal{A}_3)\\
+  &\mathcal{I}(x,x)\Rightarrow\mathcal{I}(y,x). \qquad &(\text{MP})\\
+\intertext{Luego}
+  &(\forall x_1)\mathcal{I}(x_1,x_1)\Rightarrow\mathcal{I}(x,x)
+  \qquad &(\mathcal{A}_5)\\
+  &(\forall x_1)I(x_1,x) \qquad &(A_{\mathcal{I}_1})\\
+  &\mathcal{I}(x,x) \qquad &(\text{MP})\\
+  &\mathcal{I}(y,x). \qquad &(\text{MP})
+\end{alignat*}
+Entonces $I\cup\{\mathcal{I}(x,y)\}\vdash\mathcal{I}(y,x)$, de donde se
+obtiene lo que queríamos probar.
+\end{ejem}
+
+\begin{ejem}
+Mostraremos ahora que $I\vdash\mathcal{I}(x,y)\Rightarrow(\mathcal{I}(y,z)
+\Rightarrow\mathcal{I}(x,z))$. Sea $I\cup\{\mathcal{I}(x,y),
+\mathcal{I}(y,z)\}$, entonces
+\begin{gather*}
+  (\forall x_1)(\forall x_2)(\forall x_3)[\mathcal{I}(x_2,x_1)
+  \Rightarrow[\mathcal{I}(x_2,x_3)\Rightarrow\mathcal{I}(x_1,x_3)]]\\
+  \mathcal{I}(y,x)\Rightarrow[\mathcal{I}(y,z)\Rightarrow
+  \mathcal{I}(x,z)]\\
+  \mathcal{I}(y,x),\qquad \mathcal{I}(y,z)\Rightarrow\mathcal{I}(x,z),
+  \qquad \mathcal{I}(x,z),
+\end{gather*}
+es decir, $I\cup\{\mathcal{I}(x,y)\}\vdash\mathcal{I}(y,z)\Rightarrow
+\mathcal{I}(x,z)$, de donde se obtiene lo que queríamos.
+\end{ejem}
+
+\begin{defi}
+  Supongamos que $\mathcal{I}\in\mathcal{R}_2$. Una \textit{interpretación
+  propia} de $P(V,\mathcal{R})$ es una interpretación $(U,\varphi,\psi,v)$
+  tal que $\psi\mathcal{I}$ es la relación de identidad en $U$.
+\end{defi}
+
+\begin{defi}
+  $\Pred_\mathcal{I}(V,\mathcal{R})$ es la \textit{lógica} cuya álgebra de
+  proposiciones es $P(V,\mathcal{R}\cup\{\mathcal{I}\})$, cuyas valuaciones
+  son las dadas por interpretaciones propias y en la que se define una
+  demostración de $p$ a partir de $A$ como una demostración en
+  $\Pred_\mathcal{I}(V,\mathcal{R}\cup\{\mathcal{I}\})$ de $p$ a partir de
+  $I\cup A$.
+\end{defi}
+
+Supondremos que $\mathcal{I}\in\mathcal{R}$, así
+$P(V,\mathcal{R}\cup\{\mathcal{I}\})=P(V,\mathcal{R})$. Escribiremos
+$A\vdash_\mathcal{I}p$ y $p\in\Ded_\mathcal{I}(A)$ para indicar que $p$ es
+demostrable a partir de $A$ en $\Pred_\mathcal{I}(A,\mathcal{R})$, es decir,
+que $A\cup I\vdash p$ o equivalentemente, que $p\Ded(A\cup I)$. Diremos que
+$p$ es una \textit{consecuencia propia} de $A$, y escribiremos
+$A\vDash_\mathcal{I}p$, o $p\in\Con_\mathcal{I}(A)$ si $v(p)=1$ para toda
+interpretación propia de $P(V,\mathcal{R})$ tal que $v(A)\subset\{1\}$.
+
+\begin{teo}[Teorema de Satisfacibilidad]
+  Supongamos que $F\notin\Ded_\mathcal{I}(A)$. Entonces existe una
+  interpretación propia de $P(V,\mathcal{R})$ tal que $v(A)\subset\{1\}$.
+\end{teo}
+
+\begin{proof}
+Como $F\notin\Ded(A\cup I)$, existe una interpretación $(U,\varphi,\psi,v)$ de
+$P(V,\mathcal{R})$ tal que $v(A\cup I)=\{1\}$. La relación $\psi\mathcal{I}$
+es
+una relación de equivalencia en $U$. Dado $u\in U$, su clase de equivalencia
+es
+$\overline{u}=\{u'\in U:(u,u')\in\psi\mathcal{I}\}$ y sea
+$\overline{U}=\{\overline{u}:u\in U\}$ el conjunto de estas clases de
+equivalencia. Definamos $\func{\overline{\varphi}}{V}{\overline{U}}$ dada por
+$x\mapsto\overline{\varphi(x)}$. Para cada $r\in\mathcal{R}_n$, si
+$(u_i,u_i')\in\psi\mathcal{I}$ para todo $i=1,\dots,$, entonces
+$(u_1,\dots,u_n)\in\psi r$ si y sólo si $(u_1',\dots,u_n')\in\psi r$. Por ello
+podemos definir una relación $\overline{\psi}r$ en $\overline{U}$ poniendo
+$(\overline{u}_1,\dots,\overline{u}_n)\in\overline{\psi}r$ si y sólo si
+$(u_1,\dots,u_n)\in\psi r$, entonces $\ari(\overline{\psi}r)=\ari(\psi
+r)=\ari(r)$. Luego $(\overline{U},\overline{\varphi},\overline{\psi},v)$ es una
+interpretación propia de $P(V,\mathcal{R})$. En efecto,
+
+\noindent(a) Sea $r\in\mathcal{R}_n$ y $x_1,\dots,x_n\in V$, entonces
+$(\varphi(x_1),\dots,\varphi(x_n))\in\psi r$ si y sólo si
+$v(r(x_1,\dots,x_n))=1$. Luego $(\varphi(x_1),\dots,\varphi(x_n))\in\psi r$ si
+y sólo si
+$(\overline{\varphi(x_1)},\dots,\overline{\varphi(x_n)})\in\overline{\psi}r$
+si y sólo si
+$(\overline{\varphi}(x_1),\dots,\overline{\varphi}(x_n))\in\overline{\psi}r$.
+
+\noindent(b) $v$ es un $\{F,\Rightarrow\}$-homomorfismo.
+
+\noindent(c${}_k$) Sea $p=(\forall x)q(x)$, $V'=V\cup\{t\}$ con $t\notin V$,
+para toda $\func{\varphi'}{V'}{U}$, $\varphi'|_V=\varphi$, para toda
+$\func{v_{k-1}'}{P_{k-1}(V',\mathcal{R})}{\Z_2}$. $(\varphi',\psi,v_{k-1}')$
+satisface (a), (b) y (c${}_i$) para $i<k$, entonces $v_{k-1}'(q(t))=1$ si y
+sólo si $v(p)=1$ ($v$ no se altera).
+
+\noindent(d) Si $\overline{u}\in\overline{U}$ y $(u,u)\in\psi\mathcal{I}$ y
+$(\overline{u},\overline{u})\in\overline{\psi}\mathcal{I}$, entonces
+$(\overline{u},\overline{v})\in\overline{\psi}\mathcal{I}$ si y sólo si
+$(u,v)\in\psi\mathcal{I}$ entonces $\overline{u}=\overline{v}$. Así $v$ no se
+altera y $v(A)\subset\{1\}$.
+\end{proof}
+
+\begin{coro}
+  \begin{itemize}
+  \item[\textup{(i)}] $\Con_\mathcal{I}(A)=\Con(A\cup I)$.
+  \item[\textup{(ii)}] Si $A\vDash_\mathcal{I}p$ entonces
+                       $A\vdash_\mathcal{I}p$.
+  \end{itemize}
+\end{coro}
+
+\begin{proof}
+Si $p\in\Con_\mathcal{I}(A)$, entonces existe una interpretación propia tal
+que $v(A)\subset\{1\}$, entonces $v(p)=1$ y $V(\mathcal{I})\subset\{1\}$.
+
+Si $p\in\Con(A\cup\mathcal{I})$, entonces $A\cup\mathcal{I}\vDash p$.
+\end{proof}
+
+\section{Teorías Matemáticas de Primer Orden}
+\begin{defi}
+  Una \textit{teoría matemática de primer orden} es una terna $\mathcal{T}=
+  (\mathcal{R},A,C)$ tal que $\mathcal{I}\in\mathcal{R}$, $A\subset
+  P(V,\mathcal{R})$ donde $C=\var(A)\subset V$ tal que $V\setminus C$ es
+  finito. El conjunto $A$ se llama conjunto de \textit{axiomas} de
+  $\mathcal{T}$ y a los elementos de $C$ se les llama \textit{constantes
+  individuales} de $\mathcal{T}$; el \textit{lenguaje} de $\mathcal{T}$ es el
+  subconjunto $\mathcal{L}(\mathcal{T})=\{p\in P(V,\mathcal{R}):
+  \var(p)\subset C\}$ de $P(V,\mathcal{R})$. Un \textit{teorema} de
+  $\mathcal{T}$ es un elemento $p\in\mathcal{L}(\mathcal{T})$ tal que
+  $A\vdash_\mathcal{I}p$.
+\end{defi}
+
+\begin{obs}
+$V$ es independiente de $\mathcal{T}$ y de $\mathcal{L}(\mathcal{T})$.
+\end{obs}
+
+\begin{defi}
+El conjunto $V_0=C\cup\{x_i:i\in\N\}$ con $x_i\notin C$ es el conjunto de
+\textit{variables estándar}.
+\end{defi}
+
+\begin{defi}
+  El \textit{álgebra} de $\mathcal{T}$ es el conjunto
+  $P(\mathcal{T})=P(V_0,\mathcal{R})$. Un elemento $p\in P(\mathcal{T})$ con
+  $\var(p)\subset\{x_1,\dots,x_n\}\cup C$ se llama una \textit{fórmula en
+  $n$-variables} de $\mathcal{T}$.
+\end{defi}
+
+\begin{obs}
+Sea $U\subset P(V,\mathcal{R})$ y $p\in P(V,\mathcal{R})$, entonces
+escribiremos $U\vdash_\mathcal{T}p$ para indicar que $A\cup
+U\vdash_\mathcal{I}p$; $\mathcal{T}\vdash p$ (o $\vdash_\mathcal{T}p$) en
+lugar de $A\vdash_\mathcal{I}p$; $U\vDash_\mathcal{T}p$ en lugar de $A\cup
+U\vdash_\mathcal{I}p$; y $\mathcal{T}\vDash p$ (o $\vDash_\mathcal{T}p$) en
+lugar de $A\vDash_\mathcal{I}p$.
+\end{obs}
+
+\begin{ejem}
+(Geometría proyectiva plana de primer orden.) Sean $p,\ell\in\mathcal{R}$,
+$\in\in\mathcal{R}_2$, donde interpretamos $p(x)$ como ``$x$ es un punto'',
+$\ell(x)$ como ``$x$ es una recta'' y $\in(x,y)$ como ``$x$ pertenece a $y$''
+($\ari(p)=\ari(\ell)=1$ y $\ari(\in)=2$). Ponemos
+$\mathcal{R}=\{p,\ell,\in,\mathcal{I}\}$, $A=\{a_1,\dots,a_6\}$ y $C=\vacio$.
+\end{ejem}
+
+\begin{obs}
+$(\exists!x)w(x)$ es $(\exists x)(w(x)\wedge(\forall y)(w(y)\Rightarrow
+\mathcal{I}(x,y)))$ con $w\in P(V,\mathcal{R})$.
+\end{obs}
+
+\begin{ejem}
+(Teoría de grupos elemental.) Ponemos $\mathcal{R}=\{\mathcal{I},m\}$, donde
+$\ari(m)=3$ y $m(x,y,z)$ es ``$xy=z$''; $A=\{a_1,\dots,a_4\}$ y $C=\{e\}$.
+\end{ejem}
+
+\begin{defi}
+  Un \textit{modelo} de una teoría de primer orden
+  $\mathcal{T}=(\mathcal{R},A,C)$ es un conjunto $M$ y dos aplicaciones
+  $\func{\nu}{C}{M}$ y $\func{\psi}{\mathcal{R}}{\rel(M)}$ tales que para
+  algún
+  conjunto $V$ de variables ($V\supset C$, $V\setminus C$ infinito) existe una
+  interpretación propia $(M,\varphi,\psi,v)$ de $P(V,\mathcal{R})$ tal que
+  $\varphi|_C=\nu$ y $v(A)\subset\{1\}$.
+\end{defi}
+
+\begin{obs}
+La restricción $v|_{\mathcal{L}(\mathcal{T})}$ está completamente determinada
+por $\nu$ y $\psi$ y es independiente de la elección de $V$ y de la
+valuación
+propia. Si elegimos $(M,\nu,\psi)$ de $\mathcal{T}$, existe en correspondencia
+una valuación propia $v$ de $\mathcal{L}(\mathcal{T})$; decimos que
+$p\in\mathcal{L}(\mathcal{T})$ es \textit{verdadera} respecto del modelo
+$(M,\nu,\psi)$ de $\mathcal{T}$ si $v(p)=1$.
+\end{obs}
+
+\begin{ejem}
+Sea $(G,\cdot)$ un grupo, 1 su neutro. Sea $\nu(e)=1$, $\psi m=\{(x,y,z)\in G^3
+:x\cdot y=z\}$, $\psi\mathcal{I}$ la relación de identidad. Entonces
+$(G,\nu,\psi)$ es un modelo de la teoría de grupos elemental.
+\end{ejem}
+
+\begin{obs}
+Dado un modelo $(M,\nu,\psi)$ de una teoría $\mathcal{T}$. Sea
+$p(x_1,\dots,x_n)$ una fórmula de $\mathcal{T}$ en $n$ variables. Dados
+elementos $m_1,\dots,m_n\in M$ cualesquiera, entonces existe $v$ valuación de
+$P(V_0,\mathcal{R})$ y $(M,\nu,\psi,v)$ una interpretación de
+$P(V_0,\mathcal{R})=P(\mathcal{T})$ tal que $\varphi|_C=\nu$ y
+$\varphi(x_i)=m_i$. Si $v(p)=1$, entonces diremos que $(m_1,\dots,m_n)$
+satisface $p(x_1,\dots,x_n)$ o que $p(m_1,\dots,m_n)$ es \textit{verdadera} en
+$M$. Definimos
+\[ \psi(p)=\{(m_1,\dots,m_n)\in M^n:p(m_1,\dots,m_n)\
+   \text{es verdadera en }M\}\subset\rel(M). \]
+\end{obs}
+
+\begin{defi}
+  Diremos que una relación $n$-aria $\rho$ en un modelo $M$ de $\mathcal{T}$
+  es \textit{definible} en $\mathcal{T}$ si existe $p$ fórmula en $n$
+  variables de $\mathcal{T}$ tal que $\rho=\psi(p)$. Una aplicación
+  $\func{f}{M^n}{M}$ se llama una \textit{aplicación definible} si existe $p$
+  fórmula de $\mathcal{T}$ en $n+1$ variables tal que:
+
+  (i) para todo $a_1,\dots,a_n,b\in M$, $f(a_1,\dots,a_n)=b$ si y sólo si
+  $p(a_1,\dots,a_n,b)$ es verdadera, y
+
+  (ii) $\mathcal{T}\vdash(\forall x_1)\dotsb(\forall x_n)(\exists!y)
+  p(x_1,\dots,x_n,y)$.
+\end{defi}
+
+\begin{ejem}
+La conjugación es una relación definible en la teoría de grupos elemental.
+Viene
+definida por la fórmula
+\[ p(x_1,x_2)=(\exists x_3)(\exists x_4)(\exists x_5)
+   [m(x_3,x_3,e)\wedge m(x_3,x_1,x_5)\wedge m(x_5,x_4,x_2)]. \]
+El paso al elemento inverso es una función definible, definida por la
+fórmula
+\[ q(x_1,x_2)m(x_2,x_1,e). \]
+\end{ejem}
+
+\section{Propiedades de las Teorías de Primer Orden}
+\begin{defi}
+  Una teoría $\mathcal{T}$ de primer orden se llama \textit{consistente} si
+  $\mathcal{T}\nvdash F$.
+\end{defi}
+
+\begin{teo}
+  La teoría $\mathcal{T}$ es consistente si y sólo si existe un modelo de
+  $\mathcal{T}$.
+\end{teo}
+
+\begin{proof}
+Supongamos que $\mathcal{T}$ es consistente, entonces
+$F\notin\Ded(\mathcal{T})$, entonces por el Teorema de Satisfacibilidad existe
+una interpretación propia $(M,\nu,\psi,v_M)$ de $P(V,\mathcal{R})$ tal que
+$v_M(A)\subset\{1\}$. Sean las aplicaciones $\func{\varphi}{V}{M}$ y
+$\func{\psi}{\mathcal{R}}{\rel(M)}$. Si $C\subset V$ tal que $V\setminus C$ es
+infinito y $\nu=\varphi|_C$, entonces $(M,\nu,\psi)$ es un modelo de
+$\mathcal{T}$.
+
+Recíprocamente, supongamos ahora que existe un modelo $(M,\nu,\psi)$ de
+$\mathcal{T}$ tal que $(M,\varphi,\psi,v)$ es una interpretación propia con
+$\varphi|_C=\nu$ y $v_M(A)\subset\{1\}$. Supongamos que $\vdash_\mathbf{T}F$,
+entonces por el Teorema de Coherencia $\vDash_\mathcal{T}F$, luego $A\vDash F$
+de donde $v_M(F)=1$, una contradicción; entonces $\mathcal{T}\nvdash F$.
+\end{proof}
+
+\begin{defi}
+  La teoría $\mathcal{T}$ se llama \textit{completa} si y sólo si para todo
+  $p\in\mathcal{L}(\mathcal{T})$, o $\mathcal{T}\vdash p$ o
+  $\mathcal{T}\vdash\sim p$.
+\end{defi}
+
+\begin{ejem}
+La teoría de grupos elemental no es completa. Sea $p=(\forall
+x)\mathcal{I}(x,e)\in\mathcal{L}(\mathcal{T})$. Supongamos que $\vdash p$
+entonces $\vDash p$ para todo modelo de $\mathcal{T}$ pero si $\ord(G)=1$
+entonces $\vDash p$; si $\ord(G)\neq1$ entonces $\nvDash p$. Supongamos que
+$\vdash\sim p$, entonces $\vDash\sim p$, pero si $\ord(G)=1$ entonces $\vdash
+p$. Así $\nvdash p$ y $\nvdash\sim p$ en la teoría de grupos elemental.
+\end{ejem}
+
+\begin{teo}\label{teo34}
+  Una teoría de primer orden $\mathcal{T}$ es completa si y sólo si todo
+  $p\in\mathcal{L}(\mathcal{T})$ que es verdadero en un modelo de $\mathcal{T}$
+  es verdadero en cualquier otro modelo de $\mathcal{T}$.
+\end{teo}
+
+\begin{proof}
+Si $\mathcal{T}\vdash F$, entonces no existe un modelo de $\mathcal{T}$ y el
+resultado es trivial inconsistente. Si $\mathcal{T}$ es consistente, entonces
+supongamos que $\mathcal{T}$ es completa, y sean $M_0$ un modelo de
+$\mathcal{T}$ y $p\in\mathcal{L}(\mathcal{T})$ tales que $v_{M_0}(p)=1$,
+entonces $v_{M_0}(\sim p)=0$ lo que implica $\nvDash\sim p$ y esto implica que
+$\nvdash p$ entonces $\vdash p$ ($\mathcal{T}$ es completa). Así $\vDash p$
+luego $v_M(p)=1$ donde $v_M$ es una valuación propia de un modelo $M$.
+
+Recíprocamente, supongamos para todo $p\in\mathcal{L}(\mathcal{T})$ y
+supongamos que $M_0$ es un modelo de $\mathcal{T}$ tal que si $v_{M_0}(p)=1$,
+entonces $v_M(p)=1$ donde $M$ es un modelo de $\mathcal{T}$, entonces
+$\mathcal{T}\vDash p$, lo que implica por el Teorema de Adecuación que
+$\mathcal{T}\vdash p$. Si $v_{M_0}(p)=0$ entonces $v_{M_0}(\sim p)=1$ de donde
+$\mathcal{T}\vdash\sim p$ lo que implica que $\mathcal{T}$ es completa.
+\end{proof}
+
+\begin{teo}
+  Sea $\mathcal{T}=(\mathcal{R},A,C)$ una teoría consistente. Entonces
+  existe $A'\subset\mathcal{L}(\mathcal{T})$ tal que $A\subset A'$ y tal que
+  $(\mathcal{R},A',C)$ es consistente y completa.
+\end{teo}
+
+\begin{proof}
+Si $\mathcal{T}$ es consistente entonces existe $M$ modelo de $\mathcal{T}$.
+Sea $A'=\{p\in\mathcal{L}(\mathcal{T}):v_M(p)=1\}$, entonces
+$\mathcal{T}'=(\mathcal{R},A',C)$ es consistente pues $F\notin A'$. Como
+$v_M(A)\subset\{1\}$ entonces $A\subset A'$ y
+$\mathcal{L}(\mathcal{T}')=\mathcal{L}(\mathcal{T})$, pues
+$p\in\mathcal{L}(\mathcal{T}')$ y $\var(p)\subset C$. Si $M'$ es un modelo de
+$\mathcal{T}'$, entonces $M'$ es un modelo de $\mathcal{T}$ pues
+$v_{M'}(A)\subset\{1\}$, y $M$ es un modelo de $\mathcal{T}'$ pues
+$v_M(A')\subset\{1\}$. Sea $p\in\mathcal{L}(\mathcal{T}')$ tal que $v_M(p)=1$
+entonces $p\in A'$ tal que si $M'$ es un modelo de $\mathcal{T}'$ entonces
+$v_{M'}(A')\subset\{1\}$ entonces $v_{M'}(p)=1$. Así $\mathcal{T}'$ es
+completa.
+\end{proof}
+
+\begin{defi}
+  Sean $(M_1,\nu_1,\psi_1)$ y $(M_2,\nu_2,\psi_2)$ modelos de la teoría
+  $\mathcal{T}$. Diremos que $M_1$ es \textit{isomorfo} a $M_2$ si existe una
+  aplicación biyectiva $\func{\alpha}{M_1}{M_2}$ tal que $\alpha\nu_1=\nu_2$ y
+  $(m_1,\dots,m_n)\in\psi_1r$ si y sólo si
+  $(\alpha(m_1),\dots,\alpha(m_n))\in\psi_2r$ para todo $r\in\mathcal{R}_n$ y
+  cualesquiera que sean $m_1,\dots,m_n\in M_1$, y $n\in\N$.
+\end{defi}
+
+\begin{defi}
+  Una teoría $\mathcal{T}$ se llama \textit{categórica} si todos los modelos
+  de $\mathcal{T}$ son isomorfos.
+\end{defi}
+
+\begin{ejem}
+Sea $\mathcal{G}$ la teoría de grupos elemental. Dos modelos $G_1$ y $G_2$ de
+$\mathcal{G}$ son isomorfos si y sólo si son isomorfos en el sentido de la
+teoría
+de grupos, entonces $\mathcal{G}$ no es categórica.
+\end{ejem}
+
+\begin{ejem}
+Pongamos el conjunto de axiomas de $\mathcal{G}'$ igual a los axiomas de
+$\mathcal{G}$ reunido con $\{(\forall x)\mathcal{I}(x,e)\}$. $\mathcal{G}'$ es
+la teoría de grupos trivial. Si $G$ es un modelo de $\mathcal{G}'$, entonces
+$\ord(G)=1$. Como todos los grupos de orden 1 son isomorfos, $\mathcal{G}'$ es
+categórica.
+\end{ejem}
+
+\begin{obs}
+Si dos modelos $M_1$ y $M_2$ son modelos isomorfos de una teoría $\mathcal{T}$
+y si $p\in\mathcal{L}(\mathcal{T})$ es tal que $v_{M_1}(p)=1$, entonces
+$v_{M_2}(p)=1$.
+\end{obs}
+
+\begin{teo}
+  Si la teoría $\mathcal{T}$ es categórica, entonces $\mathcal{T}$ es
+completa.
+\end{teo}
+
+\begin{proof}
+Sea $M_1$ un modelo de $\mathcal{T}$ y sea $p\in\mathcal{L}(\mathcal{T})$ tal
+que $v_{M_1}(p)=1$ entonces para todo modelo $M$ de $\mathcal{T}$, $M$ es
+isomorfo a $M_1$ entonces $v_M(p)=1$ luego, por el Teorema~\ref{teo34},
+$\mathcal{T}$ es completa.
+\end{proof}
+
+\begin{defi}
+  El \textit{cardinal} de un modelo $M=(M,\nu,\psi)$ es el cardinal $\abs{M}$
+  del conjunto $M$.
+\end{defi}
+
+\begin{defi}
+  Sea $\chi$ un número cardinal. Diremos que la teoría $\mathcal{T}$ es
+  $\chi$-\textit{categórica} o que es \textit{categórica en el cardinal}
+  $\chi$, si todos los modelos de $\mathcal{T}$ de cardinal $\chi$ son
+  isomorfos.
+\end{defi}
+
+\begin{ejem}
+$\mathcal{G}$ es categórica en el cardinal 1, pero no en el cardinal 4, pues
+existen dos clases de isometría de orden 4.
+\end{ejem}
+
+\begin{obs}
+Si $\chi$ es un cardinal finito, entonces en $\mathcal{L}(\mathcal{T})$ existe
+un elemento que se distingue si $\chi$ es el cardinal de un modelo de
+$\mathcal{T}$. Sea
+\[ \begin{split}
+     \al(n)=(\exists a_1)\dotsb(\exists a_n)
+     \bigl(\sim&\mathcal{I}(a_1,a_2)\wedge\sim\mathcal{I}(a_1,a_3)
+     \wedge\dots\wedge\sim\mathcal{I}(a_1,a_n)\\
+     &\wedge\sim\mathcal{I}(a_2,a_3)
+     \wedge\dots\wedge\sim\mathcal{I}(a_2,a_n)\wedge\dots\wedge
+     \sim\mathcal{I}(a_{n-1},a_n)\bigr).
+   \end{split} \]
+Si $M$ es un modelo de $\mathcal{T}$ y si $v_M(\al(n))=1$, entonces $M$ posee
+al menos $n$ elementos; si $v_M(\al(n)\wedge\sim\al(n+1))=1$, entonces $M$
+posee exactamente $n$ elementos.
+\end{obs}
+
+\begin{teo}
+  Supongamos que una teoría $\mathcal{T}$ posee modelos de cardinal finito
+  arbitrariamente grandes. Entonces $\mathcal{T}$ posee un modelo infinito.
+\end{teo}
+
+\begin{proof}
+Sea $\mathcal{T}=(\mathcal{R},A,C)$, y pongamos
+$\mathcal{T}'=(\mathcal{R},A',C)$ donde $A'=A\cup\{\al(n):n\in\N^+\}$. Si
+$A'\vdash_\mathcal{I}F$ entonces existe $N\subset\{\al(n):n\in\N\}$ con
+$\abs{N}$ finito tal que $A\cup N\vdash_\mathcal{I}F$. Pongamos
+$n_0=\max\{n:\al(n)\in N\}$, entonces por hipótesis existe $M$ modelo de
+$\mathcal{T}$ tal que $\abs{M}\geq n_0$. Entonces $M$ es modelo de
+$(\mathcal{R},A\cup N,C)$ de donde $(\mathcal{R},A\cup N,C)$ es consistente,
+una contradicción. Así que $\mathcal{T}'$ es consistente, luego existe un
+modelo $M'$ de $\mathcal{T}'$. Si $M_1$ es un modelo de $\mathcal{T}'$,
+entonces $\abs{M_1}\geq n$ para todo $n\in\N^+$, luego $\abs{M_1}$ es infinito.
+\end{proof}
+
+\begin{defi}
+  Llamaremos \textit{cardinal} de una teoría $\mathcal{T}=(\mathcal{R},A,C)$,
+  escrito $\abs{\mathcal{T}}$, a $\abs{\mathcal{R}\cup A}$. Diremos que
+  $\mathcal{T}$ es \textit{finita} si $\mathcal{R}\cup A$ es finito. Si $A$ es
+  finito diremos que $\mathcal{T}$ tiene \textit{axiomatización finita}.
+\end{defi}
+
+\begin{obs}
+Si $x\in C$, entonces existe $a\in A$ tal que $x\in\var(a)$ y $\abs{\var(a)}$
+es finito, entonces o bien $C$ y $A$ son ambos finitos o bien
+$\abs{C}\leq\abs{A}$. Si $\mathcal{R}\cup A$ es infinito, entonces
+$\abs{\mathcal{L}(\mathcal{T})}=\abs{\mathcal{R}\cup A}$; si $\mathcal{R}\cup
+A$ es finito, entonces $\abs{\mathcal{L}(\mathcal{T})}$ es numerable. Todo
+símbolo de relación debe aparecer en algún axioma, entonces o bien
+$\mathcal{R}$ y $A$ son finitos o bien
+$\abs{\mathcal{R}}\leq\abs{A}=\abs{\mathcal{R}\cup A}$. Si
+$A=\{a_1,\dots,a_n\}$ es finito, entonces puede sustituirse por
+$A'=\{a_1\wedge\dots\wedge a_n\}$.
+\end{obs}
+
+\begin{teo}[Teorema de Löwenheim-Skolem]
+  Sea $\mathcal{T}$ una teoría de primer orden de cardinal $\chi$, sea
+  $\aleph$ un cardinal infinito tal que $\aleph>\chi$. Supongamos que
+  $\mathcal{T}$ posee un modelo infinito, entonces $\mathcal{T}$
+  posee un modelo de cardinal $\aleph$.
+\end{teo}
+
+\begin{proof}
+Supongamos que $\mathcal{T}=(\mathcal{R},A,C)$. Sea $V_0\supset C$ tal que
+$\abs{V_0\setminus C}=\aleph$. Entonces $\abs{P(V_0,\mathcal{R})}=\aleph$.
+Pongamos
+\[ A_0'=I\cup A\cup\{\sim\mathcal{I}(x,y):x,y\in V_0\setminus C,\
+   x\neq y\}. \]
+
+Obtenemos una teoría $\mathcal{T}'=(\mathcal{R},A_0',V_0)$. Supongamos que
+$\mathcal{T}'$ es inconsistente, entonces existe
+$B\subset\{\sim\mathcal{I}(x,y):x,y\in V_0\setminus C,x\neq y\}$ con $\abs{N}$
+finito tal que $A\cup B\vdash_\mathcal{I}F$, así $\mathcal{T}$ no posee un
+modelo infinito, lo que contradice la hipótesis, entonces $\mathcal{T}'$ es
+consistente.
+
+Definimos inductivamente $V_n$, $A_n'$ y $A_n$:
+\begin{align*}
+  V_{n+1}&=V_n\cup\{t_q^{(n)}:q(x)\in P(V_n,\mathcal{R}),\
+  (\exists x)q(x)\in A_n\},\\
+  A_{n+1}'&=A_n\cup\{q(t_q^{(n)}):q(x)\in P(V_n,\mathcal{R}),\
+  (\exists x)q(x)\in A_n\},
+\end{align*}
+con $A_{n+1}\subset P(V_{n+1},\mathcal{R})$ subconjunto consistente maximal
+tal que $A_{n+1}\supset A'_{n+1}$. Pongamos
+\[ V^*=\bigcup_nV_n,\qquad
+   A^*=\bigcup_nA_n,\qquad
+   P^*=P(V^*,\mathcal{R})=\bigcup_nP(V_n,\mathcal{R}). \]
+
+Como $A_0\supset A'_0$ y $A_0$ es un subconjunto consistente maximal de
+$P(V_0,\mathcal{R})$ y $\abs{P(V_0,\mathcal{R})}=\aleph$, entonces
+$\abs{A_0}=\aleph$. Entonces, como
+$\abs{P(V_n,\mathcal{R})}=\abs{A_n}=\aleph$, resulta que
+$\abs{V_{n+1}}=\aleph$ y por tanto
+$\abs{P(V_{n+1},\mathcal{R})}=\abs{A_{n+1}}=\aleph$. Por inducción,
+$\abs{P(V_n,\mathcal{R})}=\aleph$ para todo $n$, entonces $\abs{V^*}=\aleph$ y
+$\abs{P^*}=\aleph$.
+
+Como $A^*=\bigcup_nA_n$ y $A_n$ es un subconjunto consistente maximal de
+$P(V_n,\mathcal{R})$, entonces $A^*$ es consistente (de lo contrario existiría
+$A_k$ inconsistente). Entonces $A^*$ es un subconjunto consistente de
+$P^*=P(V^*,\mathcal{R})$. Así por el Teorema de Satisfacibilidad, existe una
+interpretación propia $(M,\varphi,\psi,v)$ de $P(V^*,\mathcal{R})$ tal que
+$v(A^*)\subset\{1\}$.
+
+Entonces existe un modelo $M$ de $\mathcal{T}'=(\mathcal{R},A_0',C)$ con
+$M=V^*/\psi\mathcal{I}$ y $\varphi$ restringida a $\mathcal{L}(\mathcal{T})$.
+Como $\abs{V^*}=\aleph$, entonces
+$\abs{M}=\abs{V^*/\psi\mathcal{I}}\leq\aleph$. Hemos construido $A_0'$ tal que
+todo modelo de $\mathcal{T}'$ tiene cardinal $\geq\aleph$, entonces
+$\abs{M}=\aleph$. Por restricción a $\mathcal{L}(\mathcal{T})$ obtenemos un
+modelo $M$ de $\mathcal{T}$.
+\end{proof}

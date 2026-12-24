@@ -1,0 +1,189 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Conferencia *******************************************************************
+% XVI Congreso Boiviano de Matemática 2013*************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}[teo]{Proposición}
+\newtheorem{coro}[teo]{Corolario}
+\newtheorem{lema}[teo]{Lema}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}[teo]{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\begin{titlepage}
+  \setcounter{page}{1}
+  \begin{center}
+    \vspace*{10pt}
+    {\Large EL ÁLGEBRA COMO METALÓGICA\\[10pt]
+    Por\\[5pt]
+    Andrés Alberdi Baptista}
+    \vfill
+  \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Índice General}}}
+\renewcommand{\baselinestretch}{1.3}
+%\tableofcontents
+\renewcommand{\baselinestretch}{1.5}
+
+\section*{Abstract}
+La Lógica Matemática puede construirse formalmente a partir del álgebra, se incluyen los pasos básicos a seguir para esta construcción y se presentan resultados sobre Coherencia y Adecuación tanto de la lógica de proposiciones como de la lógica de predicados. 
+
+\section*{Introducción}
+
+Son muy bien conocidas las construcciones de las teorías matemáticas que se realizan partiendo de la Lógica Matemática. Originalmente Leibnitz postuló la necesidad de una construcción formal de la Matemática a partir de la Lógica y Ferge concretó uno de los trabajos más conocidos. El esfuerzo más importante en este sentido se debió a Russell y Whitehead con el monumental \textit{Principia Matematica} obra que dio pié a innumerables trabajos sobre las construcciones lógicas formales de la Matemática.
+
+Sin embargo, en la mente de todos los autores de estas obras subyace el conocimiento matemático, lo que obliga a que la estructuración intuitiva trascienda en todos los trabajos mencionados, en tal sentido la importancia de la buena estructuración de la lógica ha sido trabajo de otro conjunto innumerable de filósofos desde Aristóteles y Platón, pasando por Pascal, el mismo Leibnitz, Kant, Wigttenstein, etc. Quienes se basaron en el lenguaje, el razonamiento, la religión, el cerebro humano y otros aspectos de la realidad para sustentar la lógica, sobre todo la Lógica Matemática.
+
+Como un ejercicio práctico, en base sobre todo al libro: \textit{Una Introducción Algebraica a la Lógica Matemática} de los australianos Donald W. Barnes y John M. Mack, el presente artículo construye aspectos elementales de Lógica Matemática basados en estructuras algebraicas de manera algo más rigurosa de lo que usualmente se trata en aulas.
+
+La construcción del Álgebra mediante la Lógica es muy bien estudiada en las Universidades del mundo, sin embargo el estudio de la Lógica Matemática, colocando como sustrato el álgebra es un ejercicio que no es realizado en general, aunque tiene aspectos prácticos que pueden llevar a una mejor comprensión de los resultados de la Lógica Matemática sobre todo para personas con una formación suficiente en Álgebra.
+
+\section*{Aclaraciones}
+
+Hacer un desarrollo exhaustivo de este trabajo es tema de un libro entero y el objetivo de este artículo es solamente mostrar algunos aspectos relevantes de esta construcción algebraica de manera ilustrativa y descriptiva, más que detallada. En consecuencia, tanto los ejemplos como los teoremas no serán plenamente desglosados, ya que las demostraciones son bien conocidas.
+
+El presente trabajo está dirigido a Matemáticos de todo nivel, que tengan conocimiento básico de Álgebra y sobre todo que les interese la abstracción pura, podríamos decir haciendo una analogía, que estén interesados en ver cómo la mítica \textit{serpiente} gira mordiendo su propia cola.
+
+Se plantea al estimado lector una práctica poco usual, que puede brindarle herramientas de razonamiento abstracto, usando sus conocimientos matemáticos para que pueda aplicarlos en su propia manera de analizar tanto la lógica como otras ramas del conocimiento humano.
+
+%\pagestyle{fancy}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+%\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+%\fancyhead[RO]{\footnotesize{\thepage}}
+\pagenumbering{arabic}
+\include{parte1}
+\include{parte2}
+\include{parte3}
+\include{parte4}
+
+\section*{Conclusiones}
+
+Como se pudo observar, este artículo solamente brinda una introducción inicial a los aspectos más importantes de la construcción lógica a partir del álgebra y termina en el primer teorema de Gödel, con el cual obtuvo su doctorado en 1930, demostrando la completitud de la Lógica Matemática de Primer Orden, es decir que todos los teoremas son verdaderos y viceversa.
+
+La forma de demostración que usó Gödel no es la misma que se presenta en este artículo, más bien la prueba se basa en el teorema de Satisfacibilidad que fue descrito antes y es bastante más sencilla que en la prueba original, esta forma de demostración se basa en el trabajo de Henkin.
+
+Es importante señalar que en el presente artículo se presenta en un par de ocasiones el término \textit{decidibilidad} (cuando existe un procedimiento finito que determina si una proposición es válida o es un teorema) para la lógica de proposiciones, indicando que la misma es decidible tanto en validez como en deductibilidad, sin dar una definición clara de lo que es un \textit{procedimiento finito} o un \textit{algoritmo}. Se toca este tema como una motivación al amable lector y para señalar dos aspectos importantes que también pueden ser construidos a partir del Álgebra:
+
+\begin{itemize}
+
+\item [\textup{(1)}]
+Las Máquinas de Turing como construcciones formales de los \textit{algoritmos}  a partir de las cuales se pueden definir también las funciones recursivas.
+\item[\textup{(2)}] Las pruebas de indecidibilidad de Gödel, Church y Kalmar.
+\end{itemize}
+
+Finalmente señalaremos que el teorema de Kalmar estipula que la lógica de predicados de primer orden $Pred(V,\mathcal{R})$ no es decidible si $\mathcal{R}$ contiene al menos un símbolo de aridad mayor a 2, que es uno de los resultados más fuertes de indecidibilidad que se tiene actualmente. En otras palabras: si en la construcción básica de la lógica matemática de primer orden se toman en cuenta relaciones proposicionales que involucran más de una variable simultáneamente, sin más axiomas que los necesarios para su construcción, no existe un procedimiento finito o algoritmo para determinar si una proposición cualquiera es verdadera (válida) o demostrable (teorema).
+
+%\include{conclusiones}
+% Referencias -----------------------------------------------------------------
+\pagestyle{fancy}
+\bibliographystyle{plain}
+\end{document}

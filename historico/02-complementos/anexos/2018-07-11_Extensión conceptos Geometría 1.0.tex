@@ -1,0 +1,270 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Enteras Parte 2 ver 1.0 *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{ulem}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{lema}{Lema}
+\newtheorem{axiom}{Axioma}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\begin{titlepage}
+  \setcounter{page}{1}
+  \begin{center}
+    \vspace*{15pt}
+    {\Large{\huge \textbf{DIMENSIONES EN $\Z$}} \\[10pt]
+    PARTE 2: EXTENSIÓN DE LOS CONCEPTOS PRIMITIVOS DE LA GEOMETRÍA \\[30pt]
+    Por\\[10pt]
+    Andrés Alberdi Baptista}
+    \vfill
+  \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\Z$}}}
+\renewcommand{\baselinestretch}{1.3}
+
+\renewcommand{\baselinestretch}{1.5}
+\pagenumbering{arabic}
+
+\tableofcontents
+\newpage
+
+\addcontentsline{toc}{section}{Abstract}
+\section*{Abstract}
+Abstract
+\begin{flushright}
+	Ver 1.0\\
+\end{flushright}
+
+\newpage
+\addcontentsline{toc}{section}{Introducción}
+\section*{Introducción}
+
+Agradeciendo al gentil lector por su interés en el documento inicial de este trabajo \textbf{\textit{Parte 1: Generalización de los conceptos primitivos de la Geometría}}, que en el presente documento será referido solamente como \textquotedblleft La Primera Parte\textquotedblright, el presente documento desarrolla la segunda parte, con conceptos más avanzados, siguiendo el mismo objetivo que el documento inicial.\\
+
+En el presente documento de manera similar a la parte 1, se utilizarán como base los conceptos y notaciones tradicionales siguientes:
+\begin{itemize}
+	\item De Lógica Matemática de primer orden como: $\forall, \exists, \Rightarrow, \Leftrightarrow, \wedge, \vee$
+	\item De Teoría de Conjuntos como: $\bigcup, \times, \in, \notin, \subset, =$ \footnote{Dependiendo del contexto, \textquotedblleft$=$\textquotedblright podrá ser igualdad de conjuntos o igualdad de enteros.}, $-$ \footnote{Dependiendo del contexto, \textquotedblleft$-$\textquotedblright podrá ser diferencia de conjuntos o diferencia de enteros.}
+	\item Del grupo igualitario ordenado $(\Z,+)$, con $=, +, -, producto, <, >, \le, \nleq$, etc.
+\end{itemize}
+\bigskip
+
+Asimismo, es necesario conocer la terminología de la Primera Parte para poder seguir con el desarrollo a continuación.
+
+\newpage
+
+\addcontentsline{toc}{section}{1. Conceptos iniciales}
+\section*{1. Conceptos iniciales}
+
+En esta sección se plantearán los conceptos iniciales, que nos servirán para desarrollar todo el presente documento.\\
+
+Inicialmente tomamos un $x \in \Z$ y un elemento fijo de $[x]$, $C \in [x]$, este elemento es importante y se lo considerará inalterable por el resto del capítulo.\\
+
+
+\textbf{RECORDATORIO:\textit{}}\\
+En la primera parte, se definieron los siguientes conceptos para $x,y,z \in \Z$, $A \in [x]$, con $z \ge \{x,y\}$, $w \le \{x,y\}$, $B \in [y]$, con base en las relaciones $t$ y $u$\footnote{Se recomienda revisar las versiones 2.3 o superiores del documento de la Primera Parte.}:
+\begin{itemize}
+	\item $t^*(A)=\{R \in [x+1]: AtR\}$
+	\item $t_*(A)=\{P \in [x-1]: PtA\}$
+	\item $u^*(A)_z=\{R \in [z]: AuR\}$ con $z \ge x$
+	\item $u^*(A)_w=\{P \in [w]: PuA\}$ con $w \ge w$
+	\item $u^*(A,B)_z=\{R \in [z]: AuR \wedge BuR\}$ 
+	\item $u_*(A,B)_w=\{P \in [w]: PuA \wedge PuB\}$ 
+	\item $M(A,B) = min \{z \ge \{x,y\}: u^*(A,B)_z \ne \emptyset\}$
+	\item $m(A,B) = max \{w \le \{x,y\}: u_*(A,B)_w \ne \emptyset\}$
+	\item $A \uparrow B$ es el único elemento de $[M(A,B)]$ tal que\\
+	$D \in u^*(A,B)_z$ implica que $(A \uparrow B) u D$ 
+	\item Si $\exists m(A,B)$, $A \downarrow B$ es el único elemento de $[m(A,B)]$ tal que\\
+	$E \in u_*(A,B)_z$ implica que $Eu(A \downarrow B)$ 
+\end{itemize}
+
+\begin{description}
+	\item[Obs 1.1] Vemos que $\forall A \in [x]$, se cumple que
+	 $t^*(A) \subset [x+1]$ y que $t_*(A) \subset [x-1]$
+	\item[Obs 1.2] Se vio en la primera parte, que $\forall A \in [x]$, $t^*(A)$ y $t_*(A)$ son distintos de vacío por D1.
+	\item[Obs 1.3] Asimismo, se vio en la primera parte, que $\forall A \in [x]$, $t^*(A) \ne [x+1]$ y $t_*(A) \ne [x-1]$ por D2.
+	\item[Obs 1.4] En la primera parte, se vio que, tomando $A \in [x]$, $B \in [y]$ con $x \le y$:
+	\begin{itemize}
+		\item Si $\nexists m(A,B)$ entonces $M(A,B)=y+1$
+		\item Si $\exists m(A,B)$ entonces $M(A,B)=x+y-m(A,B)$
+	\end{itemize}
+	\item[Obs 1.5] Sea $A \in [x]$ (con $C$ fijo), entonces se cumple que:\\
+	 $(A \uparrow C) \in u^*(C)_{M(A,C)}$, puesto que $Cu(A \uparrow C)$.
+	\item[Obs 1.6] Sea $A \in [x]$ (con $C$ fijo), tal que $\exists m(A,C)$, entonces se cumple que\\
+	$(A \downarrow C) \in u_*(C)_{m(A,C)}$, puesto que $(A \downarrow C)uC$.
+\end{description}
+
+\begin{defi} \label{1.D.eC}
+	Motivados por la Obs 1.5, tomemos $x \in \Z$ y $A,B \in [x]$, definimos la relación:
+	$e_C=\{(A,B) \in [x] \times [x]: A \uparrow C \cong B \uparrow C\} $
+\end{defi}
+
+De la definición \ref{1.D.eC} se tiene que:
+$Ae_CB \Leftrightarrow (A \uparrow C \cong B \uparrow C)$ con $A,B \in [x]$
+
+\begin{prop} \label{1.P.eC de equivalencia}
+	La relación $e_C$ es de equivalencia en [x].
+\end{prop}
+
+\begin{proof} Manteniendo fijo $C \in [x]$, tomando $A, A', A'' \in [x]$ y considerando que $\cong$ es una relación de equivalencia, como se vio en la primera parte, tenemos:	
+	\begin{description}
+		\item[Reflexividad] Por reflexividad de $\cong$, $A \uparrow C \cong A \uparrow C$\\
+		así se tiene que $Ae_CA$, inmediatamente de la definición \ref{1.D.eC}. 
+		\item[Simetría] Sea $Ae_CA'$, entonces $A \uparrow C \cong A' \uparrow C$\\
+		luego, por simetría de $\cong$, se tiene que $A' \uparrow C \cong A \uparrow C$, así $A'e_CA$.
+		\item[Transitividad] Sean $Ae_CA'$ y $A'e_CA''$ , entonces $A \uparrow C \cong A' \uparrow C$ y $A' \uparrow C \cong A'' \uparrow C$\\
+		Por transitividad de $\cong$ se tiene que $A \uparrow C \cong A'' \uparrow C$, por tanto $Ae_CA''$ 
+	\end{description}
+\end{proof}
+
+\begin{defi} \label{1.D.Clases de eC}
+	Definimos los conjuntos $(A)_C = \{B \in [x]: Be_CA\}$, tomando en cuenta las clases de equivalencia de $e_C$, para todo $A \in [x]$.
+\end{defi}
+
+De la definición \ref{1.D.Clases de eC}, se observa que: $B \in (A)_C \Leftrightarrow Ae_CB \Leftrightarrow (A \uparrow C \cong B \uparrow C)$
+
+\begin{description}
+	\item[Obs 1.7] Observamos que, si $Ae_CB$ entonces $M(A,C) = M(B,C)$
+	\item[Obs 1.8] Observamos que, si $Ae_CB$ y $\exists m(A,C), \exists m(B,C)$ entonces \\$m(A,C) = m(B,C)$
+	\item[Obs 1.9] De la Definición \ref{1.D.Clases de eC} y la Proposición \ref{1.P.eC de equivalencia}, tenemos:
+	\begin{itemize}
+		\item $A \in (A)_C$, así $(A)_C \ne \emptyset$
+		\item $B \in (A)_C \Rightarrow \A \in (B)_C$
+		\item $A' \in (A)_C \wedge A'' \in (A')_C \Rightarrow A'' \in (A)_C$
+	\end{itemize}
+	\item[Obs 1.10] Observamos que $(C)_C = \{C\}$, debido a que $C \uparrow C \cong C$, como se vio en las observaciones de $\uparrow$ en la primera parte.
+	\item[Obs 1.11] 
+\end{description}
+
+\newpage
+
+
+
+\newpage
+
+\vspace*{100pt}
+\begin{center}
+	{\LARGE GRACIAS NUEVAMENTE.}
+\end{center}
+
+\vspace*{100pt}
+\begin{flushright}
+	A.A.B.\\
+	aalberdi@gmail.com
+\end{flushright}
+
+\bibliographystyle{plain}
+
+\end{document}

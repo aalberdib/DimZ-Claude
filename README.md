@@ -11,6 +11,7 @@ común. La definición oficial del paper no cambia mientras el autor no lo decid
 - **Consolidado vigente (145 páginas):** `hipotesis-op1/consolidado/latex/Dimensiones_Z_opcion1_consolidado.pdf`, con su `.tex` al lado.
 - **Lean que lo acompaña:** `hipotesis-op1/consolidado/lean_publico/`, descrito en su `LEEME.md`.
 - **Documento de trabajo «Hipótesis opción 1»:** `doc-claude/`, en PDF, Word y Markdown (14 pestañas unidas).
+- **Histórico del proyecto (documentos y blog de Andrés Alberdi):** `historico/`, con índice por fecha y versión en su `README.md`.
 
 ## Mapa de carpetas
 

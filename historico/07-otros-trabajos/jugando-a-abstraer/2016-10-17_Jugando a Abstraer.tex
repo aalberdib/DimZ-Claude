@@ -1,0 +1,224 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Conferencia *******************************************************************
+% XVIII Congreso Boiviano de Matemática 2015*************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}[teo]{Proposición}
+\newtheorem{coro}[teo]{Corolario}
+\newtheorem{lema}[teo]{Lema}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}[teo]{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\begin{titlepage}
+  \setcounter{page}{1}
+  \begin{center}
+    \vspace*{10pt}
+    {\Large JUGANDO A ABSTRAER\\[10pt]
+    Por\\[5pt]
+    Andrés Alberdi Baptista}
+    \vfill
+  \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Jugando a Abstraer}}}
+\renewcommand{\baselinestretch}{1.3}
+%\tableofcontents
+\renewcommand{\baselinestretch}{1.5}
+
+\section*{Abstract}
+
+La educación es una extensión natural del juego y la matemática es el mejor de los juegos, porque generaliza los aspectos fundamentales del razonamiento humano, dando el mejor lenguaje a las actividades humanas por su abstracción y objetividad.\\
+
+\section*{Aclaraciones}
+
+La lectura siguiente está orientada a matemáticos y personas interesadas en la Matemática; el lenguaje que se usa es coloquial para un matemático y es matemático en ciertas partes, sin embargo no se pretende un formalismo ni siquiera suficiente, su objetivo es plantear al amable lector un posible camino intelectual en las generalizaciones matemáticas y lógicas (como decíamos en nuestra niñez) ``Jugando a'' Abstraer.\\
+
+\pagenumbering{arabic}
+\section*{Motivación: ¿La Matemática se descubre o se inventa?}
+
+Preguntar si la Matemática se descubre o se inventa puede llevar desde una simple especulación en clases hasta un tratado epistemológico. La respuesta a esta pregunta milenaria puede llevarnos a analizar el motivo por el cual la Matemática es una Ciencia o inclusive preguntarnos sobre la definición misma de Ciencia.\\
+
+\textit{Invención} representa una creación puramente humana y por tanto dependiente de nuestra especie para su existencia, al no tratarse de un objeto que exista fuera del intelecto humano (aunque sus aplicaciones generen objetos materiales).\\
+
+\textit{Descubrimiento }representa una creación natural y por tanto la existencia fuera de la especie humana, independiente de la misma, sin embargo que se encuentra al alcance de nuestra mente.\\
+
+Casi todos los matemáticos responden que la Matemática se descubre, sin embargo muchos filósofos de la ciencia y científicos de otras ramas responden que se inventa. En este corto juego no trataremos de responder tan profundo tema, sino lo tomaremos como motivación para que el amable lector saque sus propias conclusiones.\\
+
+Una posible respuesta a esta pregunta es brindada por el astrofísico italiano Mario Livio en el programa World Science Festival en 2010, quien indica que los \textit{Conceptos} se inventan y las \textit{Relaciones} entre los conceptos se descubren. Esto nos lleva a pensar en el Ajedrez, donde las fichas y las reglas se inventaron pero las jugadas se han ido descubriendo en la historia, todos hemos aprendido Ajedrez pero no todos somos grandes maestros. También nos motiva a pensar en otros tantos juegos donde pasa lo mismo.\\
+
+Un problema básico del razonamiento anterior sería separar claramente lo que son \textit{conceptos} de lo que son \textit{relaciones}, en Matemática se manejan regularmente las \textit{Definiciones} y los \textit{Teoremas} que podrían ser equivalentes a lo planteado por el Dr. Livio. En este caso se \textit{jugarían} los teoremas con base en las definiciones.\\
+
+Sin embargo, determinar precisamente lo que \textit{es} una Definición y lo que \textit{es} un Teorema está fuera de la Matemática, se encuentra en un nivel de razonamiento diferente, a este nuevo nivel de razonamiento se denomina una \textit{Meta }Teoría respecto a la Matemática (que sería la Teoría).
+
+\section*{Meta teorías: Teoría de conjuntos y Lógica}
+
+Para seguir adelante, pensemos en una sencilla proposición:
+
+$x+y=y+x$\\
+
+Aquí tenemos una \textit{operación }+ y una \textit{relación} = sobre \textit{variables}. Deberíamos definir lo que significa cada uno de estos conceptos. Las definiciones de operación y relación se encuentran en la teoría de conjuntos básica como el amable lector recuerda de sus primeros cursos de Álgebra. Las variables son solamente representaciones de objetos que pertenecen a conjuntos.\\
+
+Recordando: una \textit{operación} es una función con dominio en los pares ordenados y una \textit{función }es una relación que cumple la unicidad de la imagen y la suficiencia del dominio. Una \textit{relación }es un subconjunto de un conjunto de pares ordenados y un \textit{par ordenado }es un conjunto de ciertos otros conjuntos particulares.\\
+
+Así, podríamos decir que la Teoría de Conjuntos es la \textit{Metateoría} del Álgebra.\\
+
+Ahora, en teoría de conjuntos abstracta, los términos \textit{clase}, \textit{conjunto }y \textit{relación diádica $\in$}, son nociones primitivas, los axiomas de la teoría de conjuntos son las reglas de asocian estas nociones primitivas a través de conectores lógicos, a su vez las reglas de los conectores lógicos están dados por la Lógica.\\
+
+Nuevamente, llegamos a fichas (nociones primitivas), reglas (axiomas) y jugadas (resultados que se obtienen de las combinaciones). Además podremos inidicar que la Lógica es la \textit{Metateoría} de la Teoría de Conjuntos.\\
+
+En este caso, se han incorporado nuevos actores que son los conectores lógicos, que a su vez tienen sus propias fichas, reglas y jugadas. En una teoría lógica sencilla, podemos usar las fichas \textit{proposiciones}, \textit{paréntesis}, no ($\sim$) y o ($\vee$), podemos usar la regla del Modus Ponens ($p, p\Rightarrow q, \therefore q $) y de esta forma obtenemos las jugadas de la Lógica proposicional.\\
+
+A la lógica proposicional se pueden incorporar las \textit{variables}, la nueva ficha $\forall$ y la regla de generalización ($p \Rightarrow \forall i[p] $), obteniendo las jugadas de la lógica (de predicados) de primer orden.\\
+
+\section*{Meta metateorías: Lenguaje, Álgebra y Categorías}
+
+En el acápite anterior se han señalado algunos conceptos como \textit{proposición} y \textit{variable} cuya definición misma está fuera del ámbito de la Lógica Proposicional, recayendo en otros ámbitos como el lenguaje y otros que veremos a continuación. \\
+
+Se observa en esta disgresión, que la Teoría del lenguaje llega a ser una Metateoría de la Lógica, por tanto una Meta metateoría de la Teoría de Conjuntos y una Meta meta metateoría del Álgebra.\\
+
+Sin embargo, el lenguaje no es la única posibilidad de fundamentar la Lógica. Paradójicamente, el Álgebra puede llegar a ser una Metateoría de la Lógica, tal como se describe en el libro ``Una Introducción Algebraica de la Lógica Matemática'' de D.W.Barnes y J.M.Mack.\\
+
+En los capítulos del mencionado libro, se describe una construcción formal de la Lógica Proposicional, la Lógica de Predicados de Primer Orden, además de las teorías igualitarias, las teorías matemáticas, los axiomas de Peano, la Teoría de Conjuntos de Zermelo Frankel, las máquinas de Turing e inclusive los modelos no estándar. Todo lo mencionado, tomando como base las álgebras libres y las variedades de álgebras.\\
+
+Si el amable lector sigue con nosotros, podrá darse cuenta que el Álgebra resulta ser su propia Meta meta metateoría, es como pensar en que el pensamiento se explica a sí mismo, al pensar en ello.\\
+
+Pero aquí solo comienza la historia, ya que en el libro ``Universal Álgebra'' de P.M.Cohn, se hace otra construcción formal de la Lógica de primer orden, pero ahora a partir de la Teoría de Categorías, que a su vez se sustenta en la Teoría Abstracta de Conjuntos.\\ 
+
+Se puede encontrar un detalle suficiente de esta teoría abstracta de conjuntos en las partes 1 y 2 de la conferencia ``La consistencia del Axioma de Elección y de la hipótesis generalizada del continuo con los axiomas de la teoría de conjuntos'' del genial K.Gödel (quien formaliza la teoría de conjuntos de Von Neumann-Bernays solo para mostrar esta consistencia). Como anécdota, también formaliza los numeros ordinales y cardinales en las partes 3 y 4.\\
+
+\section*{Paréntesis: Teorema sobre la Biyección natural entre modelos y teoremas}
+
+La potencia del formalismo categórico de la Lógica se puede ver en el teorema de la biyección natural entre modelos y teoremas, que se presenta al final del presente documento.\\
+
+Resulta paradójico y casi incoherente el título de la presente sección, ya que se trata de un \textit{Teorema} sobre teoremas, como la aspiradora que se aspira a sí misma (hasta desaparecer). La explicación es sencilla: se trata de un Teorema en la Metateoría que trata sobre teoremas, que son objetos en la Teoria.\\
+
+El Teorema objeto de la presente sección, se basa en la relación $\vdash$, en el caso $M \vdash P$ significa que $P$ se puede  deducir a partir del conjunto de proposiciones $M$ a partir de las reglas de inferencia lógicas y tomando en cuenta los Axiomas.\\
+
+De esta manera, vemos a $P$ como un \textit{teorema }del sistema $M$, pero al mismo tiempo vemos a $M$ como un \textit{modelo }de las proposiciones $P$. Delimitando precisamente las clases en las cuales se encuentran tanto $M$ como $P$, definiendo $\vdash$ y con las reglas de juego de la Teoría de Categorías, podemos encontrar una \textit{Conexión de Galois }entre las clases mencionadas, que da forma a la biyección natural buscada.\\
+
+Lo que establece este Teorema es que los teoremas y los modelos pueden ser vistos como dos caras de la misma moneda (una moneda muy abstracta por cierto), cuando se definen formalmente ambos conceptos. Aunque intuitivamente se puede llegar a la misma conclusión, el proceso de establecer esta correspondencia depende del formalismo que se use, que en el presente caso es la Teoría de Categorías.\\
+
+\section*{Conclusión: La Matemática ``es'' un juego}
+
+En caso que el amable lector haya seguido estas propuestas de guía, en búsqueda de la abstracción de teorías matemáticas fundamentales, podrá ver que, en todos los casos hemos tratado con fichas (objetos, conceptos, etc.), reglas (de deducción y otras) y resultados (conslusiones, teoremas, etc.), independientemente del grado de abstracción.\\
+
+En el entendido que el trabajo del matemático sea el permanente subir y bajar por las escaleras de las Metateorías, en todos los casos se tienen los mismos elementos del juego que hemos aprendido en nuestra niñez, el juego que nos permite entender de forma relajada la profundidad de los conceptos y que nos permite enseñar jugando.\\
+
+
+
+
+
+\include{parte1}
+
+% Referencias -----------------------------------------------------------------
+\pagestyle{fancy}
+\bibliographystyle{plain}
+\end{document}

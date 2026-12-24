@@ -1,0 +1,888 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Enteras parte 2 ver 2.0 *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{ulem}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+%\bibliography{bibfile}
+\bibliographystyle{alpha}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{lema}{Lema}
+\newtheorem{axiom}{Axioma}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{align}{\setcounter{equation}{0}}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\begin{titlepage}
+  \setcounter{page}{1}
+  \begin{center}
+    \vspace*{15pt}
+    {\Large{\huge \textbf{DIMENSIONES EN $\Z$}} \\[10pt]
+    PROPUESTA PARA GENERALIZAR LOS TÉRMINOS PRIMITIVOS DE LA GEOMETRÍA\\
+    PARTE 2: MORFISMOS\\[30pt]
+    Por\\[10pt]
+    Andrés Alberdi Baptista}
+    \vfill
+  \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\Z$}}}
+\renewcommand{\baselinestretch}{1.3}
+
+\renewcommand{\baselinestretch}{1.5}
+\pagenumbering{arabic}
+
+\tableofcontents
+\newpage
+
+\addcontentsline{toc}{section}{Abstract}
+\section*{Abstract}
+El objetivo del presente trabajo es extender las nuevas definiciones generalizadas junto con los nuevos axiomas y mostrar los morfismos que se presentan entre Conglomerados, junto con sus propiedades.\\
+
+Como es necesario conocer la primera parte del trabajo, titulada \textquotedblleft Propuesta Inicial para Generalizar los Términos Primitivos de la Geometría\textquotedblright \cite{Alberdi} para que se puedan seguir adecuadamente los conceptos que se emplean y los resultados que se usan, en la primera sección del presente documento se expondrán las definiciones y los resultados de la primera parte, sin embargo las demostraciones, observaciones y aclaraciones, así como los ejemplos se mantienen en el mencionado documento.\\
+
+\begin{flushright}
+	Ver 2.0\\
+\end{flushright}
+
+\newpage
+\addcontentsline{toc}{section}{Introducción}
+\section*{Introducción}
+
+Agradeciendo al gentil lector por su interés en el presente trabajo, pasamos al desarrollo\footnote{Agradezco a todos los participantes de los Talleres de Investigación los aportes que han realizado, para poder llegar a la presente versión del Documento}:
+
+\addcontentsline{toc}{subsection}{Axiomática}
+\subsection*{Axiomática:}
+
+A continuación un resumen de los Axiomas que se establecieron en el documento base \cite{Alberdi}:
+
+\begin{description} 
+	\item[Axioma de Coherencia o Ax1] \label{Ax1}
+	Sean $A,B \in [x]$ y $C \in [x+1]$, entonces\\
+	$(BtC \wedge A \prec B) \Rightarrow AtC$.
+	\item[Axioma de Incidencia o Ax2] \label{Ax2}
+	Sean $A, B \in \mathcal{C}$:
+	\begin{itemize} 
+		\item[a)] Si $\exists m(A,B)$ entonces existe $D \in [m(A,B)]$ tal que:\\
+		$(\forall z \le min\{\delta(A),\delta(B)\})(u_*(A,B)_z \subset u_*(D)_z)$
+		\item[b)] Existe $E \in [M(A,B)]$ tal que:\\
+		$(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z \subset u^*(E)_z)$ 
+	\end{itemize} 
+	\item [Axioma de Construción o Ax3] \label{Ax3}
+	Sean $x<y$, con $A \in [x]$ y $B \in [y]$ tales que $AuB$:
+	\begin{itemize}
+		\item[a)] $(\forall z < y)(\exists C \in [z])(B \cong (A \uparrow C))$
+		\item[b)] $(\forall w > x)(\exists D \in [w])(A \cong (B \downarrow D))$
+	\end{itemize}
+\end{description}
+
+A continuación la axiomática conjuntista equivalente a la anterior, que se presenta en el presente documento:
+
+\begin{description} 
+	\item[Axioma de Coherencia conjuntista o Ax1c] \label{Ax1c}
+	Sean $A,B \in \mathcal{C}$, entonces:\\
+	$t_*(A) \subset t_*(B) \Longrightarrow t^*(A) \subset t^*(B)$
+	\item[Axioma de Incidencia conjuntista o Ax2c] \label{Ax2c}
+	Sean $A, B \in \mathcal{C}$ entonces:
+	\begin{itemize}
+		\item[a)] Si $u_*(A,B) \ne \emptyset$ entonces $(\exists D \in [m(A,B)])(u_*(A,B) \subset u_*(D))$
+		\item[b)] $(\exists E \in [M(A,B)])(u^*(A,B) \subset u^*(E))$
+	\end{itemize}
+	\item [Axioma de Construción conjuntista o Ax3c] \label{Ax3c}
+	Sean $A,B \in \mathcal{C}$ tales que $AuB$ entonces:
+\begin{itemize}
+	\item[a)] $(\forall z < \delta(B))(w_*(B,A)_z \ne \emptyset)$
+	\item[b)] $(\forall w > \delta(A))(w^*(A,B)_w \ne \emptyset)$
+\end{itemize}
+\end{description}
+
+
+A continuación varias definiciones y resultados que se presentan en los capítulos correspondientes del trabajo inicial \cite{Alberdi}:
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 1 - Estructura de Conglomerado}
+\subsection*{Definiciones y resultados Capítulo 1 - Estructura de Conglomerado:}
+
+\begin{defi} \label{1.D.Conglomerado}
+	Supongamos un conjunto no vacío $\mathcal{C}$, junto con una función $\delta$ en los enteros. 
+	\begin{center}
+		$\func{\delta}{\mathcal{C}}{\Z}$
+	\end{center}
+	Llamamos a este par $(\mathcal{C},\delta)$ un \textit{Conglomerado}.
+\end{defi}
+
+\begin{prop} \label{1.P.Delta no vacia}
+	$\delta$ no es la función vacía.
+\end{prop}
+
+\begin{defi} \label{1.D.Relacion equiv}
+	Sea un Conglomerado $(\mathcal{C},\delta)$, definimos una relación $\equiv$ de $\mathcal{C} \times \mathcal{C}$  tal que $(\forall (A,B) \in \mathcal{C} \times \mathcal{C}),\quad A \equiv B \Leftrightarrow \delta(A)=\delta(B)$.
+\end{defi}
+
+\begin{prop} \label{1.P.Equiv es de equivalencia}
+	$\equiv$ es una relación de equivalencia
+\end{prop}
+
+\begin{defi} \label{1.D.Conglomerado barra}
+	Definimos $\bar{\mathcal{C}}$ como el cociente $\mathcal{C} \diagup \equiv$, y a la función $\func{p}{\mathcal{C}}{\bar{\mathcal{C}}}$ como la proyección de $\mathcal{C}$ en $\bar{\mathcal{C}}$. La clase de equivalencia de un objeto $A \in \mathcal{C}$ se denota por $\bar{A}$.
+\end{defi}
+
+\begin{defi} \label{1.D.Brackets}
+	Definimos al levantamiento de $\delta$ como la función denotada por $[\:]$ conforme el siguiente diagrama conmutativo, con $[\:]\circ \delta = p$:
+	\[ \xymatrix{
+		\mathcal{C} \ar[rr]^{\delta} \ar[rd]_{p} 
+		&& \delta(\mathcal{C}) \subset \Z \ar[ld]^{[\:]}\\
+		& \bar{\mathcal{C}}} \]
+\end{defi}
+
+\begin{prop} \label{1.P.Brackets independiente del rep de clase}
+	$\func{[\:]}{\delta(\mathcal{C})}{\bar{\mathcal{C}}}$ es independiente del representante de clase escogido para la imagen.
+\end{prop}
+
+
+\begin{defi}\label{1.D.Definicion t}
+	Supongamos un Conglomerado $(\mathcal{C},\delta)$ y  una relación $t \subset \mathcal{C}\times\mathcal{C}$ en la clase $\mathcal{C}$, que cumpla las siguientes condiciones:
+	\begin{itemize}
+		\item[D0)] Supongamos $A,B \in \mathcal{C}$ con $(A,B) \in t$, entonces\footnote{Se observa que es solamente una implicación, el recíproco no se cumple.} $\delta(B)=\delta(A)+1$  
+		\item[D1)] Si $(A,x) \in \delta$ \footnote{Esta suposición no es falsa por la Proposición \ref{1.P.Delta no vacia}} entonces existen $(B,x+1), (C,x-1) \in \delta$ tales que\\
+		$(A,B),(C,A) \in t$
+		\item[D2)] Si $(A,x) \in \delta$ entonces existen $(B',x+1), (C',x-1) \in \delta$ tales que\\
+		$(A,B'),(C',A) \notin t$
+	\end{itemize}
+	Una terna de la forma $(\mathcal{C},\delta,t)$ con las propiedades mencionadas en la presente definición y en la Definición \ref{1.D.Conglomerado} se denomina ``\textit{Estructura de Conglomerado}''.
+\end{defi}
+
+Cuando ocurra que $(A,B)\in t$ denotaremos $AtB$ y cuando ocurra que $(A,B)\notin t$ denotaremos $A\xout{t}B$.
+
+\begin{prop} \label{1.P.Delta sobreyectiva}
+	En una Estructura de Conglomerado, $\delta$ es una función sobreyectiva.
+\end{prop}
+
+\begin{prop} \label{1.P.Brackets es inyectiva}
+	$\func{[\:]}{\Z}{\bar{\mathcal{C}}}$ es biyectiva.
+\end{prop}
+
+Es decir, hemos definido la función biyectiva:
+\begin{align*}
+[\:]: \Z &\longrightarrow \bar{\mathcal{C}} \\
+x &\longmapsto [x]
+\end{align*}
+
+Además se tiene el siguiente diagrama conmutativo, con $[\:]\circ \delta = p$:
+\[ \xymatrix{
+	\mathcal{C} \ar[rr]^{\delta} \ar[rd]_{p} 
+	&& \Z \ar[ld]^{[\:]}\\
+	& \bar{\mathcal{C}}} \]
+
+\begin{defi} \label{1.D Z-espacio}
+	Llamamos $\Z$-\textit{Espacios} a los conjuntos no vacíos $[x] \in \bar{\mathcal{C}}$ (siendo no vacíos por la Definición \ref{1.D.Conglomerado}).
+\end{defi}
+
+\begin{prop} \label{1.P.Elementos diferentes}
+	Para todo $x \in\Z$, existen $A,B\in [x]$, que no son iguales $A \ne B$. \footnote{Se refiere a la igualdad como elementos de un conjunto.}
+\end{prop}
+
+\begin{prop} \label{1.P.Escala hacia arriba}
+	Para todos $x,y \in\Z$, tal que $x<y$, dado $A \in [x]$ tenemos que:\\
+	existe $B \in [y]$ y existe $I=\{x,x+1,\dots, y-1,y\}$ tal que $(\forall i \in I)( \exists D_i \in [i])$ donde $D_y=B$, $D_x=A$ y $i \ne y \Rightarrow (D_i t D_{i+1})$. 
+\end{prop}
+
+\begin{prop} \label{1.P.Escala hacia abajo}
+	Para todos $x,z \in\Z$, tal que $x>z$, dado $A \in [x]$ tenemos que:\\
+	existe $C \in [z]$ y existe $I=\{z,z+1,\dots, x-1,x\}$ tal que $(\forall i \in I)( \exists E_i \in [i])$ donde $E_z=C$, $E_x=A$ y $i \ne x \Rightarrow (E_i t E_{i+1})$.
+\end{prop}
+
+\begin{defi} \label{1.D.Operadores t*}
+	Sea $x\in\Z$ y $A \in [x]$, definimos los conjuntos:\\
+	$t^*(A) = \{B \in [x+1] : AtB\}$\\ 
+	$t_*(A) = \{C \in [x-1] : CtA\}$
+\end{defi}  
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 2 - Congruencia}
+\subsection*{Definiciones y resultados Capítulo 2 - Congruencia:}
+
+Sea $x\in\Z$:
+
+\begin{defi} \label{2.D.Semicongruencia}
+	Sean $A,A' \in [x]$ se denota $A\prec A'$ y se dice que $A$ \textit{es semicongruente a} $A'$ si $(\forall B \in [x-1]) (BtA \Rightarrow BtA')$
+\end{defi}
+
+\begin{defi} \label{2.D.Congruencia}
+	Sean $A, A' \in [x]$ se denota $A\cong A'$ y se dice que $A$ y $A'$ \textit{son congruentes} o \textit{coinciden} si $(\forall B \in [x-1]) (BtA \Leftrightarrow BtA')$
+\end{defi}
+
+\begin{axiom} [Axioma de coherencia o Ax1]
+	Sean $A,B \in [x]$ y $C \in [x+1]$ \footnote{Esto equivale a $\delta(A)=\delta(B)$ y $\delta(C)=\delta(A)+1$},
+	entonces $(BtC \wedge A \prec B) \Rightarrow AtC$.
+\end{axiom}
+
+\begin{prop} \label{2.P.Prop Ini Congruencia}
+	\item[a)] Sean $A,B \in [x]$ y $C \in [x+1]$, entonces: $(BtC \wedge A \cong B) \Rightarrow AtC$.
+	\item[b)] Para todo $x \in \Z$, existen $A,B \in [x]$ tales que $A \ncong B$.
+\end{prop}
+
+\begin{prop} \label{2.P.Cong de eq}
+	La relación $\cong$ es de equivalencia.
+\end{prop}
+
+\begin{prop} \label{2.P.Semicong de orden}
+	La relación $\prec$ es de orden respecto a $\cong$.
+\end{prop}
+
+\begin{prop} \label{2.P. Cong es compatible con t}
+	La relación $\cong$ es compatible con la relación $t$ por ambos lados.
+\end{prop}
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 3 - Relación $u$ y operadores $u^*, u_*$}
+\subsection*{Definiciones y resultados Capítulo 3 - Relación $u$ y operadores $u^*, u_*$:}
+
+Sean $x,y\in\Z$:
+
+\begin{defi} \label{3.D.Definicion u} \footnote{Esta definición extiende la Propiedad \ref{1.P.Escala hacia arriba}} 
+Definimos la relación binaria $u \subset \mathcal{C}\times\mathcal{C}$ en $\mathcal{C}$ a través de sus objetos. Si $A \in [x]$, $B \in [y]$, tenemos que $(A,B) \in u$ si y solo si se cumplen la siguientes condiciones:
+\begin{itemize}
+	\item[a)] $x \le y$.
+	\item[b)] $(\forall i \in \{x,\dots,y\})(\exists D_i \in [i])(D_x \cong A \wedge D_y \cong B \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1})))$
+\end{itemize}
+
+Denotamos $AuB$ en lugar de $(A,B) \in u$ y $A\xout{u}B$ en lugar de $(A,B) \notin u$. 
+\end{defi}
+
+Si $x,y,z \in \Z$, tales que $z \le x \le y$, se tienen las siguientes proposiciones:
+
+\begin{prop} \label{3.P Prop Basicas de u}
+Si $A \in [x]$ y $B \in [y]$ entonces:\\
+a) $AtB \Rightarrow AuB$ \footnote{Esto implica que $t \subset u$} \footnote{Si $y=x+1$ entonces $AtB \Leftrightarrow AuB$ ó $t=u$}\\
+b) $A \cong B \Rightarrow AuB$\\
+c) Si $( x=y \wedge AuB ) \Rightarrow A \cong B$\\
+d) Si $AuB$ y $BuA$ entonces $A \cong B$
+\end{prop}
+
+\begin{prop} \label{3.P Compatibilidad de u con cong}
+Sean $A,B \in [x]$ $C \in [z]$ y $D \in [y]$ con $z \le x \le y$, entonces: \\
+a) $(AuD \wedge A \cong B) \Rightarrow BuD$.\\
+b) $(CuA \wedge A \cong B) \Rightarrow CuB$.
+\end{prop}
+
+\begin{prop} \label{3.P Rel u de orden}
+La relación $u$ es de orden respecto de $\cong$.
+\end{prop}
+
+\begin{prop} \label{3.P Existencias para u}
+Si $A \in [x]$ entonces:\\
+a) $(\exists B \in [y])(AuB)$, donde $x \le y$.\\
+b) $(\exists C \in [z])(CuA)$, donde $z \le x$.
+\end{prop}
+
+\begin{defi} \label{3.D.Definicion u*}
+Sea $x,y,z\in\Z$, con $A \in [x]$, definimos los conjuntos:\\
+$u^*(A)_y = \{B \in [y] : AuB\}$\\ 
+$u_*(A)_z = \{C \in [z] : CuA\}$ \footnote{Se observa en la definición \ref{3.D.Definicion u*} que, si $x > y$ entonces $u^*(A)_y=\emptyset$, además que que si $z > x$ entonces $u_*(A)_z=\emptyset$}
+
+Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde\\
+$(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$\\
+tomamos $y,z \in \Z$ \\
+$u^*(A_i: 0 \le i \le n)_y=\bigcap_{i \in \{0,\dots,n\}} u^*(A_i)_y$\\
+$u_*(A_i: 0 \le i \le n)_z=\bigcap_{i \in \{0,\dots,n\}} u_*(A_i)_z$ \footnote{Se observa también en la definición \ref{3.D.Definicion u*} que, si $\exists i \in {0,1,\dots,n}$ tal que $x_i > y$ entonces\\ $u^*(A_i: 0 \le i \le n)_y=\emptyset$, además que, si $\exists i \in {0,1,\dots,n}$ tal que $x_i < z$ entonces\\ $u_*(A_i: 0 \le i \le n)_z=\emptyset$}
+\end{defi}
+
+\begin{defi} \label{3.D Orbitas}
+Se definen además:\\
+$u^*(A) = \bigcup_{z \in \Z} u^*(A)_z$ denominado \textit{Órbita superior de $A$}\\ 
+$u_*(A) = \bigcup_{z \in \Z} u_*(A)_z$ denominado \textit{Órbita inferior de $A$}\\
+
+Generalizados en:\\
+$u^*(A_i: 0 \le i \le n) = \bigcup_{z \in \Z} u^*(A_i: 0 \le i \le n)_z$\\
+$u_*(A_i: 0 \le i \le n) = \bigcup_{z \in \Z} u_*(A_i: 0 \le i \le n)_z$\\
+Los que se denominan respectivamente \textit{Órbita superior} y \textit{Órbita inferior} del conjunto $\{A_i: 0 \le i \le n\}$. 
+\end{defi} 
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 4 - Axiomas de Incidencia}
+\subsection*{Definiciones y resultados Capítulo 4 - Axiomas de Incidencia:}
+
+\begin{defi} \label{4.D Definicion de dim de un conjunto}
+Supongamos $X \subset \mathcal{C}$, definimos la imagen de $X$ por $\delta$ conforme la Definición \ref{1.D.Conglomerado}, como la imagen del conjunto bajo una función:\\
+$\delta(X)=\{w \in \Z : (\exists A \in X)(\delta(A)=w)\}$
+\end{defi}
+
+\begin{prop} \label{4.P Restricciones de delta de u}
+Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, entonces se cumple lo siguiente:
+\begin{itemize}
+	\item[a)] $\delta(u_*(A_i: 0 \le i \le n)) \subset \{w \in \Z : w \le min\{x_i: 0 \le i \le n\} \}$
+	\item[b)] $\delta(u^*(A_i: 0 \le i \le n)) \subset \{w \in \Z : w \ge max\{x_i: 0 \le i \le n\} \}$
+\end{itemize}
+\end{prop}
+
+\begin{prop} \label{4.P. Existencia de m}
+Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$ y $\delta(u_*(A_i: 0 \le i \le n)) \ne \emptyset$,\\
+entonces existe $m \in \Z$ tal que
+$m=max\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \}$
+\end{prop}
+
+\begin{defi} \label{4.D Definicion M y m}
+Sean $n \in \N$ y los objetos $A,B \in \mathcal{C}$, definimos los siguientes enteros: 
+\begin{itemize}
+	\item[a)] Si $\delta(u_*(A,B)) \ne \emptyset$, definimos:\\
+	$m(A,B) = max\{w \in \Z : w \in \delta(u_*(A,B)) \}$ y\\
+	$M(A,B) = \delta(A) + \delta(B)-m(A,B)$
+	\item[b)] Si $\delta(u_*(A,B)) = \emptyset$, definimos que:\\
+	$m(A,B)$ no existe y que \\
+	$M(A,B) = max\{\delta(A), \delta(B)\}+1$
+\end{itemize}
+\end{defi}
+
+\begin{prop} \label{4.P Ecuaciones fundamentales con M y m}
+Sean $A \in [x]$ y $B \in [y]$, tales que $y \ge x$:
+\begin{itemize} 
+	\item[a)] Si $\nexists m(A,B)$, entonces $M(A,B)=y+1$ \quad \footnote{Una igualdad similar a la presentada, aunque no generalizada se puede deducir fácilmente del teorema 1.3 en el libro \cite[Artin]{Artin}} 
+	\item[b)] Si $\exists m(A,B)$, entonces $M(A,B)=y+x-m(A,B)$ \quad \footnote{Una igualdad que tiene exactamente la misma connotación, aunque carece de generalidad, se encuentra en el teorema 1.4 del libro \cite[Artin]{Artin}.}\\
+\end{itemize}
+\end{prop}
+
+\begin{axiom} [Axioma de incidencia o Ax2] \footnote{Este axioma y la Proposición siguientes fueron ajustados gracias a los comentarios de Jimmy Santamaría y Marcos Canedo.} Sean $A, B \in \mathcal{C}$:
+	\begin{itemize} 
+		\item[a)] Si $\exists m(A,B)$ entonces existe $D \in [m(A,B)]$ tal que:\\
+		$(\forall z \le min\{\delta(A),\delta(B)\})(u_*(A,B)_z \subset u_*(D)_z)$
+		\item[b)] Existe $E \in [M(A,B)]$ tal que: $(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z \subset u^*(E)_z)$ 
+	\end{itemize}
+\end{axiom}
+
+\begin{prop} \label{4.P Prop fundamental de m y M (antes def)}
+Sean $A,B \in \mathcal{C}$, entonces:
+\begin{itemize} 
+	\item[a)] Si $\exists m(A,B)$ entonces $m(A,B) = max\{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \}$
+	\item[b)] $M(A,B) = min\{w \ge max\{\delta(A),\delta(B)\}: u^*(A,B)_w \ne \emptyset \}$  
+\end{itemize}
+\end{prop}
+
+Si $x,y\in\Z$, se tienen las siguientes proposiciones:
+
+\begin{prop} \label{4.P.Prop basicas de M y m}
+Si $A \in [x]$ y $B \in [y]$ tenemos que:\\
+a) Si $\exists m(A,B)$ entonces $(\exists D \in [m(A,B)])(DuA \wedge DuB)$\\
+b) $(\exists C \in [M(A,B)])(AuC \wedge BuC)$\\
+c) Si $(\exists z \in \Z)(\exists D \in [z])(DuA \wedge DuB)$, entonces $\exists m(A,B)$ 
+\end{prop}
+
+\begin{prop} \label{4.P.A y B en x implican congruentes}
+Si $A,B \in [x]$ y $\exists m(A,B)$ con $m(A,B) = x$ entonces $A \cong B$ \footnote{De donde $A \ncong B \Rightarrow m(A,B) < x$}.
+\end{prop}
+
+\begin{prop} \label{4.P.Desigualdades con m y M}
+Si $A \in [x]$, $B \in [y]$ con $AuB$ y además $z \in\Z$ tal que $C \in [z]$ con $z \ge \{x,y\}$ tenemos que:\\
+a)Si existe $m(A,C)$, entonces existen $m(B,C)$ y $m(A,C) \le m(B,C)$\\
+b)$M(A,C) \le M(B,C)$	
+\end{prop}
+
+\begin{prop} \label{4.P.Congruencia implica igualdad de m y M con un tercero}
+Si $A,B \in [x]$, con $A \cong B$ y sea cualquier $z \in \Z$ tal que $C \in [z]$ tenemos:\\
+a) $m(A,C) = m(B,C)$ si existen\\
+b) $M(A,C) = M(B,C)$	
+\end{prop}
+
+\begin{prop} \label{4.P Propiedad de m y M para unicidad}
+Sean $A \in [x]$, $B \in [y]$:
+\item [a)] Si $\exists m(A,B)$ entonces se cumple:\\
+$(\exists D \in [m(A,B)])(\forall C \in [z])(CuA \wedge CuB \Rightarrow CuD)$ donde $z \le m(A,B)$
+\item [b)] $(\exists E \in [M(A,B)])(\forall C \in [z])(AuC \wedge BuC \Rightarrow EuC)$ donde $M(A,B) \le z$
+\end{prop}
+
+\begin{prop} \label{4.P.Unicidades para flechas}
+Sean $A \in [x]$ y $B \in [y]$
+\item [a)] Si $\exists m(A,B)$, considerando la existencia de $D \in [m(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.a, si $(\exists D' \in [m(A,B)])(D'uA \wedge D'uB)$ entonces $D \cong D'$.
+\item [b)] Considerando la existencia de $E \in [M(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.b,\\ si $(\exists E' \in [M(A,B)])(AuE'\wedge BuE')$ entonces $E \cong E'$.
+\end{prop}
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 5 - Operadores $\uparrow$ y $\downarrow$}
+\subsection*{Definiciones y resultados Capítulo 5 - Operadores $\uparrow$ y $\downarrow$:}
+
+Sean $x,y,z \in \Z$:
+
+\begin{defi} \label{5.D.Definiciones de flechas}
+Sean $A \in [x]$, $B \in [y]$:
+\item [a)] Si $\exists m(A,B)$, por las Proposiciones \ref{4.P Propiedad de m y M para unicidad}.a y \ref{4.P.Unicidades para flechas}.a, existe un único $D \in [m(A,B)]$ tal que $DuA \wedge DuB$.  Denominamos $A \downarrow B$ a este único $D$ \footnote{Se aclara que es único considerando $\cong$-equivalencia}.
+\item [b)] Por las Proposiciones \ref{4.P Propiedad de m y M para unicidad}.b y \ref{4.P.Unicidades para flechas}.b, existe un único $E \in [M(A,B)]$ tal que $AuE \wedge BuE$. Denominamos $A \uparrow B$ a este único $E$ \footnote{Se aclara que también es único considerando $\cong$-equivalencia}.
+\end{defi}
+
+Si $A \in [x]$, $B \in [y]$, se tienen las siguientes proposiciones:
+
+\begin{prop} \label{5.P.Proposiciones basicas de flecha arriba}
+a) $(A \uparrow A) \cong A$\\
+b) $Au(A \uparrow B)$ y $Bu(A \uparrow B)$\\
+c) $AuB \Rightarrow (A\uparrow B) \cong B$\\
+d) $(A \uparrow B) \cong (B \uparrow A)$ \\
+e) $A \cong B \Rightarrow (A \uparrow B) \cong A$
+\end{prop}
+
+\begin{prop} \label{5.P.Propiedades basicas de flecha abajo}
+Si $\exists m(A,B)$, entonces se tiene lo siguiente:\\ 
+a) $(A \downarrow A) \cong A$\\
+b) $(A \downarrow B)uA$ y $(A \downarrow B)uB$\\
+c) $AuB \Rightarrow (A \downarrow B) \cong A$\\
+d) $A \downarrow B \cong B \downarrow A$ \\
+e) $A \cong B \Rightarrow (A \downarrow B) \cong B$
+\end{prop}
+
+\begin{prop} \label{5.P.Congruencia implica congruencia de flechas}
+Si $z \in \Z$ tal que, $A,B \in [x]$, $C \in [z]$ y $A \cong B$ entonces:
+\item [a)] Si $\exists m(A,C)$ y $\exists m(B,C)$ entonces $(A \downarrow C) \cong (B \downarrow C)$
+\item [b)] $(A \uparrow C) \cong (B \uparrow C)$.
+\end{prop}
+
+\begin{prop} \label{5.P Congruencia implica igualdad de M y m}
+Sean $x,y,z,w \in \Z$, $A \in [x]$, $B \in [y]$, $C \in [z]$, $D \in [w]$
+\begin{itemize}
+	\item[a)] Si $(A \uparrow B) \cong (C \uparrow D)$, entonces $M(A,B)=M(C,D)$.
+	\item[a)] Si además $\exists m(A,B)$ y $\exists m(C,D)$, se tiene que $(A \downarrow B) \cong (C \downarrow D)$, entonces $m(A,B)=m(C,D)$.
+\end{itemize}
+\end{prop}
+
+\begin{prop} \label{5.P. Operadores u* de flecha arriba y abajo}
+Sean $x,y \in \Z$, $A \in [x]$ y $B\in[y]$, entonces:
+\begin{itemize}
+	\item[a)] Si $z \ge \{x,y\}$, $u^*(A\uparrow B)_z= u^*(A)_z\cap u^*(B)_z$
+	\item[b)] Si $w \le \{x,y\}$ y $\exists m(A,B)$, $u_*(A\downarrow B)_z= u_*(A)_z \cap u_*(B)_z$
+\end{itemize}
+\end{prop}
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 6 - Axiomas de construcción}
+\subsection*{Definiciones y resultados Capítulo 6 - Axiomas de construcción:}
+
+\begin{axiom} [Axioma de Construcción o Ax3]
+	Sean $x<y$, con $A \in [x]$ y $B \in [y]$ tales que $AuB$:
+	\item[a)] $(\forall z < y)(\exists C \in [z])(B \cong (A \uparrow C))$
+	\item[b)] $(\forall w > x)(\exists D \in [w])(A \cong (B \downarrow D))$
+\end{axiom}
+
+\begin{prop} \label{6.P.Existencia no congruente}
+Sean $A \in [x]$ y $B \in [y]$ con $x<y$ y $AuB$, entonces 
+\item[a)] $(\exists C \in [x])(B \cong (A \uparrow C) \wedge A \ncong C )$  
+\item[b)] $(\exists D \in [y])(A \cong (B \downarrow D) \wedge B \ncong D)$
+\end{prop}
+
+\begin{prop} \label{6.P.Existe B en y tal que existe m}
+Para cualquiera $x,y \in \Z$, dado $A \in [x]$ existe $B \in [y]$ tal que $\exists m(A,B)$
+\end{prop}
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 8 - Relación $p$}
+\subsection*{Definiciones y resultados Capítulo 8 - Relación $p$}
+
+Sean $x,y\in\Z$:
+
+\begin{defi} \label{8.D. Definicion de relacion p}
+	Si $A \in [x]$ y $B \in [y]$, entonces\\ se denota $ApB$ siempre y cuando $A \cong B \vee \nexists m(A,B)$ \footnote{Se debe notar que este paralelismo es \textquotedblleft fuerte\textquotedblright debido a que no existen $\Z$-espacios comunes a los de referencia.}
+\end{defi}
+
+\textbf{Axioma de Paralelismo Euclidiano} [Ax4] \footnote{Se observa que este Axioma no es contemplado entre los tres Axiomas mencionados al principio del documento, debido a que restringe demasiado pronto el desarrollo de los resultados básicos, sin embargo brinda un buen contexto para justificar la necesidad de la Definición \ref{4.D Definicion M y m}.b.}
+	Sean $x,y\in\Z$, $A \in [x]$, $B \in [y]$, con $x<y$ y $A\xout{u}B$, entonces:\\
+	a) $(\exists C\in [y])(AuC \wedge CpB)$\\
+	b) Si $(\exists D\in [y])(AuD \wedge DpB)$ entonces $D \cong C$.	
+
+\begin{prop} \label{8.P.Congruencia compatible con p}
+	Sean $A,B,C \in [x]$, tales que $A \cong B$ y $ApC$ entonces $BpC$.
+\end{prop}
+
+\begin{prop} \label{8.P.Relacion p de eq}
+	La relación $p$ es de equivalencia en $[x]$.
+\end{prop}
+
+\begin{obs}
+	En este punto se debe observar que los resultados de los capítulos 7 y 8 del documento \cite{Alberdi} no se utilizarán en el presente trabajo.
+\end{obs}
+
+
+
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 9 - Sobre la Propiedad fundamental de $\cong$}
+\subsection*{Definiciones y resultados Capítulo 9 - Sobre la propiedad fundamental de $\cong$:}
+
+\begin{prop} \label{9.P.M es x si y solo si cong}
+Sean $A,B \in [x]$, entonces $M(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{prop} \label{9.P.m es x si y solo si cong}
+Sean $A,B \in [x]$, entonces si $\exists m(A,B)$ se cumple:\\
+$m(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{prop} \label{9.P.Flecha abajo es alguno ssi cong}
+Sean $A,B \in [x]$, entonces si $\exists m(A,B)$ se cumple:\\
+$(A \downarrow B) \cong A \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{prop} \label{9.P.Flecha arriba es alguno ssi cong}
+Sean $A,B \in [x]$, entonces se cumple:\\
+$(A \uparrow B) \cong A \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{prop} \label{9.P.Cong ssi t*arriba iguales}
+Sean $A,B \in [x]$, entonces $(A \cong B) \Leftrightarrow t^*(A) = t^*(B)$.
+\end{prop}
+
+\begin{prop} \label{9.P.Cong ssi para todo u*arriba iguales}
+Sean $A,B \in [x]$, entonces se cumple:\\
+$(\forall z > x) (u^*(A)_z = u^*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{prop} \label{9.P.Cong ssi para todo u*abajo iguales}
+Sean $A,B \in [x]$, entonces se cumple:\\
+$(\forall z < x) (u_*(A)_z = u_*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{prop} \label{9.P.Cong ssi existe u*abajo iguales}
+Sean $A,B \in [x]$, entonces se cumple:\\
+$A \cong B \Leftrightarrow (\exists w < x) (u_*(A)_w = u_*(B)_w)$ 
+\end{prop}
+
+\begin{prop} \label{9.P.Cong ssi existe u*arriba iguales}
+Sean $A,B \in [x]$, entonces se cumple:\\
+$A \cong B \Leftrightarrow (\exists z > x) (u^*(A)_z = u^*(B)_z)$.
+\end{prop}
+
+\begin{prop}[Propiedad fundamental de $\cong$] \label{9.P.Propiedad fundamental de Cong}
+Sean $A,B \in [x]$, tal que $(A \cong B)$, entonces se cumplen las siguientes equivalencias:
+\begin{description}
+	\item[a)] $(\exists z \in \Z) (u^*(A)_z = u^*(B)_z \vee u_*(A)_z = u_*(B)_z)$
+	\item[b)] $(\forall w > x) (u^*(A)_w = u^*(B)_w) \wedge (\forall w < x) (u_*(A)_w = u_*(B)_w)$
+	\item[c)] $t^*(A)=t^*(B)$
+	\item[d)] $t_*(A)=t_*(B)$
+\end{description}
+\end{prop}
+
+\addcontentsline{toc}{subsection}{Definiciones y resultados Cap 10 - Generalización de $M$, $m$, $\uparrow$ y $\downarrow$}
+\subsection*{Definiciones y resultados Capítulo 10 - Generalización de $M$, $m$, $\uparrow$ y $\downarrow$:}
+
+
+\begin{prop} \label{10.P Asociatividad de flecha arriba}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$:\\
+	$(A \uparrow B)\uparrow C \cong A \uparrow (B\uparrow C) $
+\end{prop}
+
+\begin{prop} \label{10.P Asociatividad general de flecha arriba}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	 $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$, entonces cualquier expresión que asocie con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n\})$, es congruente con:\\
+	$(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow A_n)$, sin cambiar el mismo orden $A_0,A_1,\dots,A_{n-1},A_n$.
+\end{prop}
+
+\begin{prop} \label{10.P Asociatividad de flecha abajo}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X \in \{A,B,A\downarrow B\}$ y $Y \in \{B,C, B \downarrow C\}$, entonces:\\
+	$(A \downarrow B)\downarrow C \cong A \downarrow (B\downarrow C) $
+\end{prop}
+
+\begin{prop} \label{10.P Condicion de flecha abajo}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X \in \{A,B,A\downarrow B\}$ y $Y \in \{B,C, B \downarrow C\}$, entonces:\\
+	$\exists m(X,Y)$, donde $X,Y \in \{A,B,C, A\downarrow B, A\downarrow C, B \downarrow C\}$
+\end{prop}
+
+\begin{defi} \label{10.D Condicion de asociatividad general}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,	con $A_i \in [x_i]$, tomemos los subconjuntos de $\mathcal{C}$ con definición inductiva  \footnote{Entendemos $:=$ como la expresión ``\textit{está definido como}''}:\\
+	$K= \{ A_i: 0 < i < n \} \cup \{B_0 := A_0 \} \cup \{ B_k := B_{k-1} \downarrow A_k: 1 \le k < n \wedge \exists m(B_{k-1}, A_k) \}$\\
+	$L= \{ A_i: 1 < i \le n \} \cup \{C_1 := A_1 \} \cup \{ C_k := A_{k-1} \downarrow A_k: 1 < k \le n \wedge \exists m(A_{k-1}, A_k) \}$
+	llamamos \textit{Condición de Asociatividad General} de $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$ a la siguiente expresión:
+	\begin{verse}
+		Sean $X \in K,Y \in L$ entonces $\exists m(X,Y)$
+	\end{verse} 
+\end{defi}
+
+\begin{prop} \label{10.P Asociatividad general de flecha abajo}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,	con $A_i \in [x_i]$, de manera que se cumple la Condición de Asociatividad General para $\{ A_i: 0 \le i \le n \}$, entonces, cualquier expresión que asocie con paréntesis los pares de objetos $A_i \in [x_i]$ $(\forall i \in \{0,1,\dots,n\})$, es congruente con:\\
+	$(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)$, sin cambiar el mismo orden, es decir:\\ $A_0,A_1,\dots,A_{n-1},A_n$.
+\end{prop}
+
+\begin{prop} \label{10.P Condicion General de flecha abajo}
+	Sean $n \in \N$, $n \ge 2$ y $\{ A_i: 0 \le i \le n\} \subset \mathcal{C}$ que cumple la Condición de Asociatividad General, entonces:\\
+	Tomemos los conjuntos $J \subset \N$ tales que:  $J \ne \emptyset$, $J = \{j_1,\dots,j_{|J|} \}$ \footnote{Donde $|J|$ representa la cantidad de elementos de $J$.} y \\
+	$J \subsetneqq \{ i \in \N: 0 \le i \le n \}$, además tomemos, con base en los conjuntos $J$, los siguientes subconjuntos de $\mathcal{C}$, definidos de manera inductiva:\\
+	$T_J = \{ B_{j_1}:=A_{j_1} \} \bigcup \{ B_{j_k}:=B_{j_{(k-1)}} \downarrow A_{j_k}: 1 < k \le |J| \wedge \exists m(B_{j_{(k-1)}},A_{j_k})  \}$\\
+	Luego definimos:
+	$T = \bigcup_{\emptyset \ne J \subsetneqq \{ i \in \N: 0 \le i \le n \} } T_J$\\
+	Se cumple que, para todo $X,Y \in T$, entonces $\exists m(X,Y)$.
+\end{prop}
+
+\begin{defi} \label{10.D M y m para n-objetos}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$:
+	\begin{itemize}
+		\item[a)] $M(A_0,A_1,\dots,A_{n-1},A_n) = M(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}), A_n)$ \footnote{Tomando en cuenta la Obs 4.6.}
+		\item[b)] Si además $\{ A_0,A_1,\dots, A_{n-1} \}$ cumple la Condición de Asociatividad General:\\
+		$m(A_0,A_1,\dots,A_{n-1},A_n) = m(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}), A_n)$ \footnote{También tomando en cuenta la Obs 4.6.}.
+	\end{itemize}
+\end{defi}
+
+\begin{defi} \label{10.D Flechas para n-objetos}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$:
+	\begin{align*}
+	\underline{\uparrow}_{\:i \in \{0,1,\dots,n\}} A_i &= (A_0 \uparrow A_1 \uparrow A_2 \dots \uparrow A_{n-1} \uparrow A_n)\\
+	& \cong (((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1})\uparrow A_n)
+	\end{align*}
+	Si además $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General:
+	\begin{align*}
+	\underline{\downarrow}_{\:i \in \{0,1,\dots,n\}} A_i &= (A_0 \downarrow A_1 \downarrow A_2 \dots \downarrow A_{n-1} \downarrow A_n)\\
+	& \cong (((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1})\downarrow A_n)
+	\end{align*}
+\end{defi}
+
+\begin{prop} \label{10.P u* para flechas generalizadas}
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$ se cumple:
+	\begin{itemize}
+		\item[a)] $u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z=\bigcap_{i \in I_n} u^*(A_i)_z$
+		\item[b)] 	Si además $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General\\
+		entonces: $u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_w=\bigcap_{i \in I_n} u_*(A_i)_w$
+	\end{itemize}
+\end{prop}
+
+\begin{defi} \label{10.D Orbitas generalizadas}
+	Naturalmente, de manera similar a la Definición \ref{3.D Orbitas}, tenemos las órbitas para las definiciones Generalizadas de flechas $\underline{\uparrow}$ y $\underline{\downarrow}$:\\
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$:
+	\begin{itemize}
+		\item[a)] Llamamos a $u^*(\underline{\uparrow}_{\:i \in I_n} A_i)=\bigcup_{z \in \Z} u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z $ la \textit{Órbita generalizada superior del conjunto }$\{A_i: i\in I_n\}$.
+		\item[b)] 	Si además $\{ A_0,A_1,\dots, A_n \}$ cumple la Condición de Asociatividad General:\\
+		Llamamos a $u_*(\underline{\downarrow}_{\:i \in I_n} A_i)=\bigcup_{z \in \Z} u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_z $ la \textit{Órbita generalizada inferior del conjunto }$\{A_i: i\in I_n\}$
+	\end{itemize}
+\end{defi}
+
+\begin{prop} \label{10.P.M de flecha arriba generalizada}
+	Con las condiciones indicadas previamente en esta sección, se cumple lo siguiente:
+	\[M(\underline{\uparrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{prop}
+
+\begin{prop} \label{10.P.m de flecha abajo generalizada}
+	Con las condiciones indicadas previamente en esta sección, se cumple lo siguiente:
+	\[m(\underline{\downarrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{prop}
+
+\begin{defi} \label{10.D.M y m de conjuntos finitos}
+	Conforme la Definición \ref{10.D M y m para n-objetos}, con $n \in \N$ y $n \ge 1$, denotamos:
+	\begin{itemize}
+		\item[a)] $M(A_i: i \in I_n) = M(A_0,A_1,\dots,A_{n-1},A_n)$
+		\item[b)] $m(A_i: i \in I_n) = m(A_0,A_1,\dots,A_{n-1},A_n)$
+	\end{itemize}
+\end{defi}
+
+\begin{prop} [Teorema de Incidencia]\label{10.T Teorema de Incidencia}
+	
+	Para cualquier $n \in  \N$ sea $I_n=\{0,1,2,3,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$. Si además tenemos que $\exists m(X,Y)$, para cualquier $X,Y$  que pueden ser o $A_i$ o $B_j\downarrow B_k$, para todo $i\in I_n$ con $B_i = A_i$ y $j,k\in \{0,1,\dots,i-1\}\}$. Entonces para todo $k \in \N$ con $k \ge 1$, se cumple que:
+	\[M(A_i: i \in I_k) - m(A_i: i \in I_k) = \sum_{i \in I_{k-1}}(M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}) - m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})) \]
+	
+\end{prop}
+
+\newpage
+
+
+
+
+\addcontentsline{toc}{section}{8. Morfismos}
+\section*{8. Morfismos:}
+
+\addcontentsline{toc}{subsection}{p-Morfismos}
+\subsection*{p-Morfismos}
+
+
+\begin{defi} \label{D8.D. p-Morfismo entre conglomerados}
+	Sean $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$ conglomerados:\footnote{Conforme la definición \ref{1.D.Conglomerado}}\\
+	Decimos que $\varphi$ es un \textquotedblleft \textit{p-Morfismo de Conglomerados}\textquotedblright cuando ocurre lo siguiente:
+	\begin{itemize}
+		\item[a)] $\varphi$ es una función: $\varphi:\mathcal{C} \longrightarrow \mathcal{A}$
+		\item[b)] Se cumple que $\gamma \circ \varphi = \delta$, es decir el siguiente diagrama conmuta:
+		\[ \xymatrix{
+			\mathcal{C} \ar[rr]^{\varphi} \ar[rd]_{\delta} 
+			&& \mathcal{A} \ar[ld]^{\gamma}\\
+			& \Z} \]
+	\end{itemize}
+\end{defi}
+
+\begin{defi} \label{D8.D Tipos de p-morfismos de conglomerado}
+	Sean $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$ conglomerados y sea $\varphi:\mathcal{C} \longrightarrow \mathcal{A}$ un p-Morfismo de Conglomerados:\\
+	De manera estándar, definimos lo siguiente;
+	\begin{itemize}
+		\item[a)] $\varphi$ es un \textit{p-Monomorfismo de Conglomerados} si $\varphi$ como función es inyectiva, es decir si $\forall (A,B) \in \mathcal{C} \times \mathcal{C}$ se tiene $\varphi(A)=\varphi(B) \Rightarrow A=B$\quad \footnote{Igualdad como objetos de un conjunto}.
+		\item[b)] $\varphi$ es un \textit{p-Epimorfismo de Conglomerados} si $\varphi$ como función es sobreyectiva, es decir si $\forall X \in \mathcal{A}$ se tiene que $\exists A \in \mathcal{C}$ tal que $\varphi(A)=X$\quad \footnote{Igualdad como objetos de un conjunto}.
+		\item[b)] $\varphi$ es un \textit{p-Isomorfismo de Conglomerados} si $\varphi$ como función es biyectiva, es decir, si $\varphi$ es inyectiva y sobreyectiva como función.
+	\end{itemize}
+\end{defi}
+
+Un p-Morfismo entre Conglomerados induce una estructura de conglomerado entre su dominio y su imagen, es decir tenemos la siguiente Proposición:
+
+\begin{prop} \label{D8.P Estructura de conglomerado heredada por p-morfismo}
+	Sean $(\mathcal{A},\gamma)$ un conglomerado, $(\mathcal{C},\delta,t)$ una Estructura de Conglomerado y $\varphi:\mathcal{C} \longrightarrow \mathcal{A}$ un p-Morfismo de conglomerados, entonces existe $t' \subset \varphi(\mathcal{C}) \times \varphi(\mathcal{C})$ tal que $(\varphi(\mathcal{C}),\gamma\mid_{\varphi(\mathcal{C})},t')$ es una Estructura de Conglomerado.
+\end{prop}
+
+\begin{proof}
+	Sean $(\mathcal{A},\gamma)$ un conglomerado, $(\mathcal{C},\delta,t)$ una Estructura de Conglomerado y $\varphi:\mathcal{C} \longrightarrow \mathcal{A}$ un p-Morfismo de conglomerados, entonces 
+	\begin{itemize}
+		\item[a)] Probemos que $(\varphi(\mathcal{C}),\gamma\mid_{\varphi(\mathcal{C})})$ es un Conglomerado:\\
+		La función $\gamma\mid_{\varphi(\mathcal{C})}:\varphi(\mathcal{C}) \longrightarrow \Z$ está bien definida, ya que $\varphi(\mathcal{C}) \subset \mathcal{A}$ y $\gamma:\mathcal{A} \longrightarrow \Z$ es una función.\\
+		De esta manera $(\varphi(\mathcal{C}),\gamma\mid_{\varphi(\mathcal{C})})$ es un Conglomerado, conforme la definición \ref{1.D.Conglomerado}.
+		\item[b):] Probemos que existe $t'$ tal que $(\varphi(\mathcal{C}),\gamma\mid_{\varphi(\mathcal{C})},t')$ es una Estructura de Conglomerado:\\
+		Definimos la siguiente relación en $\varphi(\mathcal{C}) \subset \mathcal{A}$:\\
+		Sea $(X,Y) \in \varphi(\mathcal{C}) \times \varphi(\mathcal{C})$ entonces $\exists (A,B) \in \mathcal{C} \times \mathcal{C}$ tal que $\varphi(A)=X$ y $\varphi(B)=Y$, definimos la relación $t' \subset \varphi(\mathcal{C}) \times \varphi(\mathcal{C})$ tal que\\
+		$(X,Y) \in t' \Leftrightarrow \exists(A,B)$ con $\varphi(A)=X$, $\varphi(B)=Y$\quad \footnote{Como elementos de $\mathcal{A}$} y $(A,B) \in t$
+		\item[c):] Probemos la Propiedad D0 \footnote{Conforme la Definición \ref{1.D.Definicion t}} para $t'$:\\
+		Si $(X,Y) \in t' \subset \varphi(\mathcal{C}) \times \varphi(\mathcal{C})$ entonces $\exists (A,B)$ tal que $(A,B) \in t$, luego $\delta(B)=\delta(A)+1$.\\
+		Entonces $\gamma(Y)=\gamma(\varphi(B))$ pues $\gamma$ es función\\
+		Luego $\gamma(\varphi(B))=\delta(B)$ pues $\varphi$ es p-Morfismo de Conglomerados.\\
+		Así $\gamma(Y)=\delta(A)+1$.\\
+		Por otro lado, de manera similar $\gamma(X)=\gamma(\varphi(A)) =\delta(A)$.\\
+		Luego $\gamma(Y)=\gamma(X)+1$.
+		Por tanto se cumple D0 para $t'$
+		\item[d):] Probemos la Propiedad D1 para $t'$:\\
+		Sea $X \in \varphi(\mathcal{C})$ entonces $\exists A \in \mathcal{C}$ tal que $X=\varphi(A)$.\\
+		Como $(\mathcal{C},\delta,t)$ es estructura de conglomerado, $t$ cumple D1, así:\\
+		$\exists B,C \in \mathcal{C}$ tales que $(C,A) \in t$ y $(A,B) \in t$.\\
+		Luego $\exists Y,Z \in \varphi(\mathcal{C})$ tal que $Y=\varphi(B)$ y $Z=\varphi(C)$\\
+		Entonces $\exists (C,A)$ con $Z=\varphi(C)$, $X=\varphi(A)$ y $(C,A) \in t$, así $(Z,X) \in t'$ por Definición de $t'$.\\
+		Luego $\exists Y,Z \in \varphi(\mathcal{C})$ tal que $Y=\varphi(B)$ y $Z=\varphi(C)$\\
+		Por otra parte $\exists (A,B)$ con $X=\varphi(A)$, $Y=\varphi(B)$ y $(A,B) \in t$, así $(X,Y) \in t'$ por Definición de $t'$.\\
+		Finalmente $\exists Y,Z \in \varphi(\mathcal{C})$ tales que $(Z,X) \in t'$ y $(X,Y) \in t'$\\ 
+		Por tanto se cumple D1 para $t'$
+		\item[e):] Probemos la Propiedad D2 para $t'$:\\
+		Sea $X \in \varphi(\mathcal{C})$ entonces $\exists A \in \mathcal{C}$ tal que $X=\varphi(A)$.\\
+		Como $(\mathcal{C},\delta,t)$ es estructura de conglomerado, $t$ cumple D2, así:\\
+		$\exists B',C' \in \mathcal{C}$ tales que $(C,A) \notin t$ y $(A,B) \notin t$.\\
+		Luego $\exists Y',Z' \in \varphi(\mathcal{C})$ tal que $Y'=\varphi(B')$ y $Z'=\varphi(C')$\\
+		Por tanto se cumple D2 para $t'$
+	\end{itemize}
+	Finalmente tenemos que $(\varphi(\mathcal{C}),\gamma\mid_{\varphi(\mathcal{C})},t')$ es una Estructura de Conglomerado.
+\end{proof}
+
+
+\newpage
+
+
+\vspace*{100pt}
+\begin{center}
+	{\LARGE GRACIAS NUEVAMENTE A TODOS.}
+\end{center}
+
+\vspace*{100pt}
+\begin{flushright}
+	A.A.B.\\
+	aalberdi@gmail.com
+\end{flushright}
+
+%\bibliography{BibDimensiones.bib}
+\bibliographystyle{alpha}
+
+\begin{thebibliography}{9}
+	
+	\bibitem{Artin}Emil Artin, Álgebra Geométrica, Princeton University, Editorial Limusa 1992, Versión autorizada en español de la obra publicada en inglés por Interscience Publishers, Inc. New York con el título, GEOMETRIC ALGEBRA @1957, ISBN 0-471-60839-4.
+	
+	\bibitem{Canedo19} Marcos Canedo, Un Modelo de Conglomerado en Racionales Positivos, 2019
+	
+	\bibitem{Alberdi} Andrés Alberdi, Propuesta Inicial para Generalizar los Términos Primitivos de la Geometría ver 4.0, 2019.
+	
+	\bibitem{Canedo20a} Marcos Canedo, Modelos de Conglomerado a partir del Cuerpo de Fracciones de un Dominio de Factorización Única, 2020
+	
+\end{thebibliography}
+
+\end{document}
+

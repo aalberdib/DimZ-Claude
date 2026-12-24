@@ -1,0 +1,2251 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Enteras ver 4.0 *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{ulem}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+%\bibliography{bibfile}
+\bibliographystyle{alpha}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{lema}{Lema}
+\newtheorem{axiom}{Axioma}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\begin{titlepage}
+  \setcounter{page}{1}
+  \begin{center}
+    \vspace*{15pt}
+    {\Large{\huge \textbf{DIMENSIONES EN $\Z$}} \\[10pt]
+    PROPUESTA INICIAL PARA GENERALIZAR LOS TÉRMINOS PRIMITIVOS DE LA GEOMETRÍA \\[30pt]
+    Por\\[10pt]
+    Andrés Alberdi Baptista}
+    \vfill
+  \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\Z$}}}
+\renewcommand{\baselinestretch}{1.3}
+
+\renewcommand{\baselinestretch}{1.5}
+\pagenumbering{arabic}
+
+\tableofcontents
+\newpage
+
+\addcontentsline{toc}{section}{Abstract}
+\section*{Abstract}
+El objetivo del presente trabajo es postular las nuevas definiciones generalizadas junto con los nuevos axiomas y mostrar las propiedades que permitan ampliar los conceptos básicos geométricos de recta, plano, espacio, etc. a dimensiones enteras, positivas y negativas, con base solamente en Teoría de Conjuntos.\\
+
+Históricamente la Geometría se ha basado en conceptos intuitivos basados en una axiomática formalizada desde Euclides hasta Hilbert. Además, el concepto de dimensión de un objeto geométrico ha sido concebido como el resultado de las construcciones axiomáticas o algebraicas de la geometría.\\
+
+En el presente trabajo, se presenta inicialmente la construcción de objetos que pertenecen a una estructura de \textquotedblleft Conglomerado\textquotedblright, que son generalizaciones de los objetos geométricos básicos (punto, recta, plano, etc.), que luego se relacionan de manera general con $t$, $\cong$ y $u$ que abstraen otras relaciones más conocidas (estar en, ser idénticamente similar a, etc.), brindando algunos resultados elementales, basados en un solo axioma.\\
+
+Posteriormente se establecen otros axiomas más específicos, sobre incidencia y construcción, que determinan los operadores $m$ y $M$, definiendo las funciones $\uparrow$ y $\downarrow$ entre los objetos previamente construidos, que a su vez permiten obtener nuevos objetos, con base en otros existentes, además de describir sus propiedades básicas.\\
+
+Luego se plantea el ejemplo fundamental de este trabajo, a modo de mostrar el valor de las construcciones anteriormente definidas y estructuradas, demostrando los ocho axiomas de incidencia de Hilbert, con base en todos los conceptos previamente mencionados.\\
+
+Finalmente, en esta versión, se presentan resultados como la Propiedad Fundamental de la Congruencia y el Teorema de Incidencia.
+
+\begin{flushright}
+	Ver 4.0\\
+\end{flushright}
+
+\newpage
+\addcontentsline{toc}{section}{Introducción}
+\section*{Introducción}
+
+Agradeciendo al gentil lector por su interés en el presente trabajo, pasamos al desarrollo\footnote{Agradezco a todos los participantes de los Talleres de Investigación los aportes que han realizado, para poder llegar a la presente versión del Documento}:\\
+
+La Geometría es una disciplina que se viene estudiando desde hacen más de cinco mil años, apareciendo originalmente en Babilonia e India, en esa época se comenzaban a abstraer algunas ideas básicas como triángulos, longitudes, áreas, círculos y otros para resolver problemas prácticos como medición de terrenos, construcción, astronomía para mejorar los cultivos, etc. El proceso de abstracción era el siguiente: se hacían mediciones concretas, se generalizaban estas mediciones, se construían propiedades en base a estas generalizaciones  y usaban las mismas propiedades en otras aplicaciones concretas.\\
+
+La cultura Griega hizo significativos avances en la Geometría, sobre todo con el monumental hito de \textit{Los Elementos de la Geometría} de \textit{Euclides} aproximadamente en el año 300 AC que se puede observar en \cite[Euclides]{Euclides}. En esta obra se define por primera vez en la historia los conceptos de \textit{punto}, \textit{recta} y \textit{plano}. Esto significó a su vez un importante avance en la abstracción a nivel de conceptos, ya que estos sirven para dar fundamento a las figuras y los cuerpos. Sin embargo algunos conceptos permanecían intuitivos como las congruencias, que un punto está entre otros dos puntos y otros.\\
+
+A finales del siglo XIX y principios del siglo XX, el genio de David Hilbert formalizó los conceptos que habían quedado pendientes desde la Grecia antigua, como se aprecia en \cite[Hilbert]{Hilbert}, e inició el tratamiento contemporáneo de la Geometría Euclidiana, abriendo diferentes ramas de la Geometría, muchas de las cuales se siguen desarrollando hasta nuestros días. Los conceptos primitivos de esta axiomática son: \textit{punto}, \textit{línea}, \textit{plano}, \textit{esta entre}, \textit{está contenido} y \textit{congruencia}, cuyas propiedades están determinadas en su obra.\\
+
+A mediados de los años 1960, Alfred Tarski postuló una importante axiomática de la Geometría que se observa en \cite[Tarski]{Tarski}, que generalizaba aun más los conceptos de Hilbert y la dotaba de propiedades deseables como ser una \textit{teoría de primer orden} (la axiomática de Hilbert es de segundo orden), ser \textit{decidible} y ser \textit{completa} (tomando en cuenta los teoremas de Gödel). Los conceptos primitivos en esta axiomática son: \textit{punto}, \textit{estar entre} y \textit{congruencia}, estas dos últimas relaciones se describen en su obra.\\
+
+El estudio de los fundamentos de la Geometría es vasto, ya que contiene elementos históricos, elementos lógicos, da pié a varias áreas de la Matemática e inclusive linda con la filosofía, un interesante estudio introductorio se puede ver en la Enciclopedia de Filosofía de Stanford en línea \cite[Stanford]{Stanford}.\\
+
+La motivación fundamental para esta propuesta se origina en una charla sostenida en el Café de la Universidad Mayor de San Andrés (UMSA) en 1990 con Efraín Cruz y Eduardo Palenque, donde se conversó sobre la posibilidad de la existencia de \textit{Dimensiones Negativas}. Luego se expuso el tema en el Primer Congreso Boliviano de Matemática en 1991 planteando conceptos intuitivos para construir esta idea y un Seminario Estudiantil sobre Dimensiones Negativas Intuitivas entre 1992-1993 para explorar aun más estos conceptos. Luego de muchas aproximaciones conceptuales, en Mayo de 2017 aparecieron los primeros bosquejos de generalización y formalización de estas ideas, que fueron consolidándose hasta Octubre de 2017, cuando se presentaron por primera vez en el XX Congreso Boliviano de Matemática en ocasión del quincuagésimo aniversario de la fundación de la Carrera de Matemática de la UMSA, así también se presentó la primera versión del presente documento.\\
+
+Asimismo se aclara que la bibliografía para el presente trabajo es reducida, porque básicamente todos los libros de Geometría tienen los conceptos básicos que se desean generalizar, por tanto se hacen referencias a libros clásicos como son \cite[Euclides]{Euclides} o \cite[Hilbert]{Hilbert}, o libros de texto universitarios como referencia \cite[Efimov]{Efimov}, asimismo, los conceptos que se plantean son originales y por tanto no existen referencias Bibliográficas.
+
+\addcontentsline{toc}{section}{Conceptos a Generalizar}
+\section*{Conceptos a Generalizar}
+
+Los objetos primitivos o nociones primitivas de la Geometría que se pretenden generalizar (entre otros) son los siguientes:
+
+\begin{itemize}
+	\item \textit{\underline{Punto}} - Este concepto primitivo es el más sencillo de entender pero el más difícil de generalizar, debido a que en cualquier estudio se debe partir de \textit{\textbf{algo}}, sobre todo en Matemática, donde se parte del natural 0, del conjunto vacío y otros.
+	\item \textit{\underline{Espacio}} - Este concepto sobreentendido es el marco en el cual se presentan las diferentes axiomáticas, es el campo de acción o universo en el cual se opera.
+	\item \textit{\underline{Está contenido}} - Si aceptamos que los puntos son objetos que tienen una relación de pertenencia en el Espacio, esa relación es de inclusión: \textit{un punto está contenido en un espacio}. 
+	\item \textit{\underline{Recta, Plano}} - En la axiomática de Hilbert se pueden observar estos conceptos primitivos, que sin embargo no son nociones primitivas en la axiomática de Tarski.
+\end{itemize}
+
+Desde un punto de vista clásico, la presente propuesta solamente trata sobre los axiomas de incidencia en la axiomática de Hilbert \footnote{Una versión simplificada se encuentra en: https://en.wikipedia.org/wiki/Hilbert's\_axioms, para más detalle se puede consultar \cite[Efimov]{Efimov}}, es decir, generalizar lo siguiente:
+
+\begin{itemize}
+	\item Las nociones primitivas: Punto, Recta y Plano
+	\item La relación primitiva \textit{\textquotedblleft yace en\textquotedblright}
+	\item Los 8 axiomas de \textit{Incidencia} de Hilbert
+\end{itemize}
+
+En términos de Geometría Vectorial (Geometría desde el punto de vista Vectorial) cuya descripción se puede ver en \cite[Efimov]{Efimov}:
+\begin{itemize}
+	\item El Punto tiene dimensión 0.
+	\item La Recta tiene dimensión 1.
+	\item El Plano tiene dimensión 2.
+	\item El Espacio (regular) tiene dimensión 3.
+	\item Se consideran espacios n-dimensionales con dimensiones mayores a 3, que están fuera del estudio de la geometría euclidiana.
+\end{itemize}
+
+De esta manera, se relacionan usualmente los números naturales $\N=\{0,1,\dots\}$ con las dimensiones de los conceptos geométricos, clasificándolos de cierta manera a partir de $\N$.\\
+
+Intuitivamente, los conceptos fundamentales del presente trabajo serán:
+\begin{enumerate}
+	\item \textbf{\textit{Conglomerado}}: Que es la colección (clase) de todos los objetos básicos que se estudian en Geometría desde el punto de vista axiomático/formal, sean estos rectas, puntos, planos, etc.
+	\item \textbf{\textit{$\Z$-Espacio}}: Conjuntos que generalizan las colecciones de puntos, rectas, planos, espacios, etc., aquí se llamará $\Z$-\textit{Espacio} a cualquiera de estos conjuntos, así como a los conjuntos de espacios n-dimensionales y de otros objetos abstractos a los que se les asigna dimensión negativa. Los objetos básicos previamente mencionados siempre son parte de algún $\Z$-Espacio.
+	\item \textbf{\textit{Función $[\:]$}}: Que sería como la función inversa de la \textquotedblleft Dimensión\textquotedblright. 
+	\item \textbf{\textit{Relación $t$}}:Generalizando la relación primitiva \textquotedblleft yace en\textquotedblright, a partir de una relación binaria entre objetos de $\Z$-Espacios.
+	\item \textbf{\textit{Relación $\cong$}}: Contextualiza y formaliza la igualdad de objetos en $\Z$-espacios.
+	\item \textbf{\textit{Relación $u$}}:Generaliza la relación intuitiva de pertenencia geométrica o que un objeto de un $\Z$-espacio \textquotedblleft esté en\textquotedblright otro objeto de un $\Z$-espacio.
+	\item \textbf{\textit{$m,M$}}: Permiten relacionar elementos de diferentes $\Z$-espacios a partir de sus \textquotedblleft Dimensiones\textquotedblright.
+	\item \textbf{\textit{Relaciones $\uparrow, \downarrow$}}: Generalizan el concepto de \textquotedblleft Incidencia\textquotedblright y \textquotedblleft Formación\textquotedblright.
+	\item \textbf{\textit{Relación $p$}}: Generaliza el concepto de \textquotedblleft Paralelismo\textquotedblright.
+\end{enumerate}
+
+En términos formales, conforme las definiciones y axiomas que se plantean en el presente trabajo, el principal óbice para hacer una analogía de la construcción que se propone con la geometría analítica clásica, sería la axiomática de la teoría de conjuntos tradicional, que impide las construcciones recurrentes de la forma $\forall i\in \N: A_{i+1} \in A_i$, debido al \textit{Axioma de regularidad} como se observa en \cite[Suppes]{Suppes}, que establece:
+
+\begin{center}
+	$A\ne \varnothing \rightarrow (\exists x) (x\in A \wedge (\forall y)(y \in x \rightarrow y \notin A))$ \footnote{Se observa que en el presente trabajo no se utiliza la relación $\in$ para relacionar dos elementos u objetos del Conglomerado.}\\
+\end{center}
+
+Sin embargo, \textit{\textquotedblleft es posible construir sistemas de teoría de conjuntos que contradigan este axioma\textquotedblright} \footnote{Extraído textualmente de \cite[Suppes]{Suppes}, pág 36}, como ejemplo se tiene el sistema de ontología de Lesniewski y el sistema de Quine. Por otro lado, al estructurar la demostración de la consistencia del Axioma de Elección y de la Hipótesis del Continuo con los Axiomas de la teoría de conjuntos, K.Gödel indica que \textit{\textquotedblleft el Axioma de Regularidad no es indispensable pero simplifica el trabajo\textquotedblright} \footnote{Extraído textualmente de \cite[Gödel]{Godel}, pág 237 y 238}.\\
+
+Estos conceptos requieren de teorías axiomáticas de conjuntos alternativas, como referencia el libro \cite[Aczel]{Aczel} y un artículo extenso con bastante bibliografía en \cite[Stanford]{Stanford}, la Enciclopedia de Filosofía de Stanford en línea  \footnote{https://plato.stanford.edu/entries/nonwellfounded-set-theory/}. En las referencias se puede encontrar el Axioma Anti-Fundacional (Anti-Foundation Axiom - AFA), una de cuyas equivalencias establece:
+\begin{center} Todo grafo tiene una única decoración.\footnote{Como se puede apreciar en el punto 2.3 de \cite[Stanford]{Stanford} https://plato.stanford.edu/entries/nonwellfounded-set-theory/} \\
+\end{center} 
+
+Se aclara que un \textquotedblleft Grafo\textquotedblright es un par $(G,f)$, donde $f$ es una relación en $G$. Una \textquotedblleft decoración\textquotedblright de un grafo es una función $d$ con dominio $G$ tal que $d(g)=\{d(h):(g,h) \in f\}$. Sin embargo, para comprender este axioma alternativo AFA se requiere desarrollar Teoría de Grafos, que no es tema del presente trabajo.\\
+
+Con el objetivo de evitar el óbice previamente mencionado sobre el Axioma Fundacional, en lugar de usar la relación de pertenencia regular $\in$ entre elementos de $\Z$-espacios, en este trabajo se usa una nueva \textbf{\textit{relación $t$}} con las propiedades descritas más adelante, evitando así el uso de sistemas axiomáticos alternativos como aquellos que incluyan AFA. \\
+
+Entre otros, se utilizarán los siguientes conceptos y notaciones tradicionales:
+\begin{itemize}
+	\item De Lógica Matemática de primer orden como: $\forall, \exists, \Rightarrow, \Leftrightarrow, \wedge, \vee$
+	\item De Teoría de Conjuntos como: $\bigcup, \times, \in, \notin, \subset, =$ \footnote{Dependiendo del contexto, \textquotedblleft$=$\textquotedblright podrá ser igualdad de conjuntos o igualdad de enteros.}, $-$ \footnote{Dependiendo del contexto, \textquotedblleft$-$\textquotedblright podrá ser diferencia de conjuntos o diferencia de enteros.}
+	\item Del grupo igualitario ordenado $(\Z,+)$, con $=, +, -, <, >, \le, \nleq$, etc.
+\end{itemize}
+
+\newpage
+
+\addcontentsline{toc}{section}{1. Estructura de Conglomerado}
+\section*{1. Estructura de Conglomerado}
+
+En esta sección se plantearán los conceptos básicos del documento que son: Conglomerado, la función de clasificación $\delta$ y la relación $t$ entre elementos del Conglomerado, con las propiedades básicas D0, D1 y D2, más los operadores $t^*$ y $t_*$, además del axioma de coherencia y algunos resultados iniciales que serán de utilidad para las siguientes secciones.\\
+
+\addcontentsline{toc}{subsection}{Conglomerado y su Estructura}
+\subsection*{Conglomerado y su Estructura:}
+
+\begin{defi} \label{1.D.Conglomerado}
+	Supongamos un conjunto no vacío, junto con una función $\delta$ en los enteros \footnote{Luego podremos entender esta función $\delta$ como la propiedad \textquotedblleft Dotar de dimensión a un objeto\textquotedblright}. 
+	\begin{center}
+		$\func{\delta}{\mathcal{C}}{\Z}$
+	\end{center}
+	Llamamos a este par $(\mathcal{C},\delta)$ un \textit{Conglomerado}\footnote{En el desarrollo del presente trabajo decantarán los objetos que se encuentran en el ``Conglomerado''}.
+\end{defi}
+
+\begin{prop} \label{1.P.Delta no vacia}
+	$\delta$ no es la función vacía.
+\end{prop}
+
+\begin{proof}
+	Por definición \ref{1.D.Conglomerado}, tenemos que $\mathcal{C} \ne \emptyset$, por tanto, existe $A \in \mathcal{C}$ y por definición de función existe $x \in \Z$, tal que $\delta(A)=x$. Por tanto existe $(A,x) \in \delta$, por tanto $\delta \ne \emptyset$
+\end{proof}
+
+\begin{defi} \label{1.D.Relacion equiv}
+	Sea un Conglomerado $(\mathcal{C},\delta)$, definimos una relación $\equiv$ de $\mathcal{C} \times \mathcal{C}$  tal que $(\forall (A,B) \in \mathcal{C} \times \mathcal{C}),\quad A \equiv B \Leftrightarrow \delta(A)=\delta(B)$.
+\end{defi}
+
+\begin{prop} \label{1.P.Equiv es de equivalencia}
+	$\equiv$ es una relación de equivalencia
+\end{prop}
+
+\begin{proof} Tomamos $A,B,C \in \mathcal{C}$, que pueden ser o no diferentes\footnote{Conforme la noción de \textquotedblleft igualdad de conjuntos\textquotedblright.}
+	\begin{itemize}
+		\item[a)] Reflexividad. Como $\delta$ es una función, entonces $\delta(A)=\delta(A)$,\\ por tanto $A \equiv A$. 
+		\item[b)] Simetría. Si $A \equiv B$ entonces $\delta(A)=\delta(B)$,\\ por igualdad en $\Z$, $\delta(B)=\delta(A)$, luego $A \equiv B$.
+		\item[c)] Transitividad. Si $A \equiv B$ y $B \equiv C$, entonces\\
+		$\delta(A)=\delta(B)$ y $\delta(B)=\delta(A)$ en $\Z$, por tanto $\delta(A)=\delta(C)$\\
+		Luego $A \equiv C$.
+	\end{itemize}
+\end{proof}
+
+Por la Proposición \ref{1.P.Equiv es de equivalencia}, $\equiv$ cocienta $\mathcal{C}$ en clases de equivalencia.
+
+\begin{defi} \label{1.D.Conglomerado barra} \footnote{Esta construcción se realizó gracias el importante aporte de Fernando Vera.}
+	Definimos $\bar{\mathcal{C}}$ como el cociente $\mathcal{C} \diagup \equiv$, y a la función $\func{p}{\mathcal{C}}{\bar{\mathcal{C}}}$ como la proyección de $\mathcal{C}$ en $\bar{\mathcal{C}}$. La clase de equivalencia de un objeto $A \in \mathcal{C}$ se denota por $\bar{A}$.
+\end{defi}
+
+\begin{defi} \label{1.D.Brackets}
+	Definimos al levantamiento de $\delta$ como la función denotada por $[\:]$ conforme el siguiente diagrama conmutativo, con $[\:]\circ \delta = p$:
+	\[ \xymatrix{
+		\mathcal{C} \ar[rr]^{\delta} \ar[rd]_{p} 
+		&& \delta(\mathcal{C}) \subset \Z \ar[ld]^{[\:]}\\
+		& \bar{\mathcal{C}}} \]
+\end{defi}
+
+Observamos lo siguiente:
+
+\begin{description}
+	\item[Obs 0.1:] $B \in \bar{A} \Leftrightarrow \delta(A)=\delta(B)$, por las definiciones \ref{1.D.Conglomerado} y \ref{1.D.Conglomerado barra}.
+	\item[Obs 0.2:] Si $A \in \mathcal{C}, \bar{A}=p(A)=[\delta(A)]$, por la definición \ref{1.D.Brackets}.
+	\item[Obs 0.3:] La función $[\:]$ está bien definida de $\delta(\mathcal{C}) \subset \Z$ en $\bar{\mathcal{C}}$, pues\\
+	 $(\forall x \in \delta(\mathcal{C})) (\exists A \in \mathcal{C})(\delta(A)=x)$.
+	\item[Obs 0.4] $\emptyset \notin \bar{\mathcal{C}}$, es decir, ningún elemento de $\bar{\mathcal{C}}$ es vacío, como se puede observar directamente de la Definición \ref{1.D.Conglomerado barra}.
+	\item[Obs 0.5] Como $\mathcal{C} \ne \emptyset$ por la Definición \ref{1.D.Conglomerado}, entonces $\bar{\mathcal{C}} \ne \emptyset$, por Definición \ref{1.D.Conglomerado barra}.
+\end{description}
+
+\begin{prop} \label{1.P.Brackets independiente del rep de clase}
+	$\func{[\:]}{\delta(\mathcal{C})}{\bar{\mathcal{C}}}$ es independiente del representante de clase escogido para la imagen.
+\end{prop}
+
+\begin{proof}
+	Si $B \in \bar{A}$, entonces $A,B \in \mathcal{C}$ con $\delta(A)=\delta(B)$\\
+	Así $[\delta(A)]=[\delta(B)]$ pues $[\:]$ es función, de donde tenemos que:\\
+	$p(A)=\bar{A}=[\delta(A)]=[\delta(B)]=\bar{B}=p(B)$.
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Relación $t$}
+\subsection*{Relación $t$:}
+
+\begin{defi}\label{1.D.Definicion t}\footnote{Esta definición fue ajustada gracias a los aportes de Marcos Canedo, Helder López y Jimmy Santamaría.}
+	Supongamos un Conglomerado $(\mathcal{C},\delta)$ y  una relación $t \subset \mathcal{C}\times\mathcal{C}$ en la clase $\mathcal{C}$, que cumpla las siguientes condiciones:
+	\begin{itemize}
+		\item[D0)] Supongamos $A,B \in \mathcal{C}$ con $(A,B) \in t$, entonces\footnote{Se observa que es solamente una implicación, el recíproco no se cumple.} $\delta(B)=\delta(A)+1$  
+		\item[D1)] Si $(A,x) \in \delta$ \footnote{Esta suposición no es falsa por la Proposición \ref{1.P.Delta no vacia}} entonces existen $(B,x+1), (C,x-1) \in \delta$ tales que\\
+		$(A,B),(C,A) \in t$
+		\item[D2)] Si $(A,x) \in \delta$ entonces existen $(B',x+1), (C',x-1) \in \delta$ tales que\\
+		$(A,B'),(C',A) \notin t$
+	\end{itemize}
+	Una terna de la forma $(\mathcal{C},\delta,t)$ con las propiedades mencionadas en la presente definición y en la Definición \ref{1.D.Conglomerado} se denomina ``\textit{Estructura de Conglomerado}''.
+\end{defi}
+
+Cuando ocurra que $(A,B)\in t$ denotaremos $AtB$ y cuando ocurra que $(A,B)\notin t$ denotaremos $A\xout{t}B$.
+
+\begin{ejem} \footnote{Este ejemplo es descrito con mayor detalle en el artículo de Marcos Canedo \textquotedblleft Un Modelo de Conglomerado en $\Q_+$\textquotedblright, \cite{Canedo}} 
+	Tomemos como un ejemplo de Estructura de Conglomerado a los números racionales positivos $\mathcal{C} = \Q_+$.
+	Si $A \in \Q_+$ entonces: $\exists p,q \in \Z$ tales que $A=\frac{p}{q}$, además por el Teorema Fundamental de la Aritmética $\exists n,m \in \N$ tales que
+	\begin{align*}
+		p=\prod^{n}_{i=1}{p_i} \qquad q=\prod^{m}_{i=1}{q_i}
+	\end{align*}
+	Con $p_i, q_i \in \p$, primos para todo $i \in \N$
+	Definimos la función: 
+	\begin{align*}
+		\delta:&\Q_+ \longrightarrow \Z\\
+		&A \longmapsto n-m		
+	\end{align*}
+	La relación $t$ se define conforme lo siguiente: Sean $\frac{a}{b}, \frac{c}{d} \in \Q_+$, entonces:
+	\begin{align*}
+		\frac{a}{b} t \frac{c}{d} \Longleftrightarrow \exists p \in \p: \frac{c}{d} = \frac{pa}{b}
+	\end{align*}
+\end{ejem}
+
+\begin{prop} \label{1.P.Delta sobreyectiva}
+	En una Estructura de Conglomerado, $\delta$ es una función sobreyectiva.
+\end{prop}
+
+\begin{proof}
+	Sea una Estructura de Conglomerado $(\mathcal{C},\delta,t)$, la función $\func{\delta}{\mathcal{C}}{\Z}$ y la relación $t$ cumplen las propiedades mencionadas en la sección anterior y la definición \ref{1.D.Definicion t}. Como $\delta \ne \emptyset$, existen $A \in \mathcal{C}, x \in \Z$ tales que $(A,x) \in \delta$, es decir $x=\delta(A)$, tomemos además un $y \in \Z$ cualquiera, vamos a probar por inducción para dos casos:
+	\begin{itemize}
+		\item[Si $y > x$] En este caso tenemos:
+		\begin{itemize}
+			\item[Para 1:]  Por D1 en la definición \ref{1.D.Definicion t}, vemos que: $\exists (B,x+1) \in \delta$, es decir que $\exists B \in \mathcal{C}$ tal que $\delta(B)=x+1$
+			\item[Hip.Ind:] Supongamos que $\exists B' \in \mathcal{C}$ tal que $\delta(B') = x+k$
+			\item[Para $k+1$:] Por la hipótesis de inducción y por D1 en la definición \ref{1.D.Definicion t}, vemos que: $\exists (B'',(x+k)+1) \in \delta$, es decir que $\exists B'' \in \mathcal{C}$ tal que $\delta(B'')=x+k+1$
+		\end{itemize} 
+		De aquí vemos que para cualquier $k > 0$, existe $B \in \mathcal{C}$ tal que $\delta(B)=x+k$.\\
+		Tomemos $y-x >0$ en el resultado anterior, entonces existe $B \in \mathcal{C}$ tal que $\delta(B)=x+(y-x)=y$.
+		\item[Si $y < x$] En este caso tenemos una situación muy similar a la anterior:
+		\begin{itemize}
+			\item[Para 1:]  Por D1 en la definición \ref{1.D.Definicion t}, vemos que: $\exists (C,x-1) \in \delta$, es decir que $\exists C \in \mathcal{C}$ tal que $\delta(C)=x-1$
+			\item[Hip.Ind:] Supongamos que $\exists C' \in \mathcal{C}$ tal que $\delta(C') = x-k$
+			\item[Para $k+1$:] Por la hipótesis de inducción y por D1 en la definición \ref{1.D.Definicion t}, vemos que: $\exists (C'',(x-k)-1) \in \delta$, es decir que $\exists C'' \in \mathcal{C}$ tal que $\delta(B'')=x-k-1=x-(k+1)$
+		\end{itemize} 
+		De aquí vemos que para cualquier $k > 0$, existe $C \in \mathcal{C}$ tal que $\delta(C)=x-k$.\\
+		Tomemos $x-y >0$ en el resultado anterior, entonces existe $C \in \mathcal{C}$ tal que $\delta(C)=x-(x-y)=y$.	
+		\item[Si $y = x$] El caso es trivial porque $\exists A \in \mathcal{C}$ tal que $\delta(A)=x=y$
+	\end{itemize}
+	Por consiguiente, para cualquier $y \in \Z$, existe $B \in \mathcal{C}$ tal que $\delta(B)=y$ y así $\delta$ es sobreyectiva en $\Z$.
+\end{proof}
+
+\begin{prop} \label{1.P.Brackets es inyectiva}
+	$\func{[\:]}{\Z}{\bar{\mathcal{C}}}$ es biyectiva.
+\end{prop}
+
+\begin{proof}
+	Sea la función 	$\func{[\:]}{\Z}{\bar{\mathcal{C}}}$:
+	\begin{itemize} 
+		\item[Inyect:] Sean $x,y \in \Z$ tales que $[x]=[y]$, entonces por la Proposición \ref{1.P.Delta sobreyectiva}\\
+		$(\exists A \in \mathcal{C})(\delta(A)=x)$ y $(\exists B \in \mathcal{C})(\delta(B)=y)$\\
+		Por tanto: $\bar{A}=p(A)=[\delta(A)]=[x]=[y]=[\delta(B)]=p(B)=\bar{B}$\\
+		Entonces $A \in \bar{A}=\bar{B}$, luego $A \equiv B$.
+		De donde $\delta(A)=\delta(B)$ y así $x=y$.
+		\item[Sobre:] Sea $\bar{A} \in \bar{\mathcal{C}}$, entonces existe $A \in \mathcal{C}$ tal que $p(A)=\bar{A}$.\\
+		Sea $\delta(A)=x \in \Z$, entonces $[x]=[\delta(A)]=p(A)=\bar{A}$, por Definición \ref{1.D.Brackets} y Proposición \ref{1.P.Brackets independiente del rep de clase}.
+	\end{itemize}
+\end{proof}
+
+La construcción realizada hasta ahora nos permite tomar, para cada $x\in \Z$ un conjunto no vacío, denotado $[x]$, tal que, para todos $x,y \in \Z$, tenemos que $x = y \Leftrightarrow [x] = [y]$ por Definición \ref{1.D.Brackets} y las Proposiciones \ref{1.P.Delta sobreyectiva} y \ref{1.P.Brackets es inyectiva}.\\
+
+Es decir, hemos definido la función biyectiva:
+\begin{align*}
+[\:]: \Z &\longrightarrow \bar{\mathcal{C}} \\
+x &\longmapsto [x]
+\end{align*}
+
+Además se tiene el siguiente diagrama conmutativo, con $[\:]\circ \delta = p$:
+\[ \xymatrix{
+	\mathcal{C} \ar[rr]^{\delta} \ar[rd]_{p} 
+	&& \Z \ar[ld]^{[\:]}\\
+	& \bar{\mathcal{C}}} \]
+
+\begin{defi} \label{1.D Z-espacio}
+	Llamamos $\Z$-\textit{Espacios} a los conjuntos no vacíos $[x] \in \bar{\mathcal{C}}$ (siendo no vacíos por la Definición \ref{1.D.Conglomerado}).
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Con las definiciones mencionadas, se puede observar lo siguiente, con $x,y\in\Z$, $A\in [x]$, $B \in [y]$:
+
+\begin{description}
+	\item[Obs 1.1] Vemos que $t \subset \bigcup_{x \in \Z}([x]\times [x+1])$, Directamente del inciso a) de la definición \ref{1.D.Definicion t} y de producto cartesiano $\times$.
+	\item[Obs 1.2] La función $\func{[\:]}{\Z}{\bar{\mathcal{C}}}$ es biyectiva por la Proposición \ref{1.P.Brackets es inyectiva} entonces podemos definir: $[\:]^{-1}:\bar{\mathcal{C}} \longmapsto \Z$.
+	\item[Obs 1.3] Es contradictorio que $AtB$ y $BtA$, simultáneamente, pues en ese caso tendríamos que $x=x+1$ en $\Z$.
+	\item[Obs 1.4] Si $A,B \in \mathcal{C}$, en caso que $\delta(B) \ne \delta(A)+1$, entonces $AtB$ no está definida.
+	\item[Obs 1.5] $A \in [\delta(A)]$ y $x = [[x]]^{-1}$
+	\item[Obs 1.6] Los puntos D1 y D2 de la definición \ref{1.D.Definicion t} describen a la relación $t$ respecto a los conjuntos $[x]$.
+	\item[Obs 1.7] Se puede entender a la imagen de un $\Z$-espacio en $\bar{\mathcal{C}}$ por la función $[\:]^{-1}$ como la \textit{\textquotedblleft Dimensión\textquotedblright} de este $\Z$-espacio. Así \textquotedblleft $x$ es la Dimensión de $[x]$ \textquotedblright.
+	\item[Obs 1.8] Se puede entender la relación $AtB$ como \textquotedblleft $A$ \textit{está totalmente en} $B$ \textquotedblright, como podremos observar en las propiedades más adelante.
+	\item[Obs 1.9] En caso que $x \ne y$, se tiene que $[x] \cap [y] = \emptyset$
+
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+A continuación algunos resultados, con base en las definiciones señaladas:
+
+\begin{prop} \label{1.P.Elementos diferentes}
+	Para todo $x \in\Z$, existen $A,B\in [x]$, que no son iguales $A \ne B$. \footnote{Se refiere a la igualdad como elementos de un conjunto.}
+\end{prop}
+
+\begin{proof}
+	Sea $x \in\Z$ entonces existe $A \in [x]$ ya que $[x] \ne \varnothing$.\\
+	Existen $C \in [x+1], AtC$ por D1 y $B \in [x], B\xout{t}C$ por D2 (ambos en la Definición \ref{1.D.Definicion t}.\\
+	Sin embargo, los elementos $A, B \in [x]$ no pueden ser iguales ya que $AtC$ y $B\xout{t}C$.\\
+	Por tanto existen al menos dos elementos que no son iguales en cada conjunto $[x]$, $A \ne B$.
+\end{proof}
+
+\begin{prop} \label{1.P.Escala hacia arriba}
+	Para todos $x,y \in\Z$, tal que $x<y$, dado $A \in [x]$ tenemos que:\\
+	existe $B \in [y]$ y existe $I=\{x,x+1,\dots, y-1,y\}$ tal que $(\forall i \in I)( \exists D_i \in [i])$ donde $D_y=B$, $D_x=A$ y $i \ne y \Rightarrow (D_i t D_{i+1})$. \footnote{Este tipo de  construcción será muy importante más adelante.}
+\end{prop}
+
+\begin{proof} 
+	Sean $x,y \in\Z$ tales que $x<y$ y sea $A \in [x]$, usaremos inducción para la prueba:\\	
+	Si $y=x+1$ aplicando D1\footnote{En la página \pageref{1.D.Definicion t}} a $A$ tenemos que: $(\exists D_{x+1} \in [x+1])(AtD_{x+1})$\\
+	entonces $I=\{x,x+1\}$ donde $B = D_{x+1}$ y $D_x = A$.\\
+		
+	En general, si existe $I=\{x,x+1,\dots,y-1\}$ tal que \\ 
+	$(\forall i \in I)( \exists D_i \in [i])$ donde $D_x=A$ y $(i \ne y-1) \Rightarrow (D_i t D_{i+1})$\\
+	Aplicamos D1 a $D_{y-1}$ obteniendo la existencia de $D_y \in [y]$ tal que $D_{y-1}tD_y$\\
+	Así obtenemos un conjunto $I=\{x,x+1,\dots,y-1,y\}$ donde $(\forall i \in I)(\exists D_i \in [i])$\\
+	que cumple $i \ne y \Rightarrow (D_{i} t D_{i+1})$.\\
+	Llamamos $B = D_y$ y sabemos que $A = D_x$.
+\end{proof}
+
+\begin{prop} \label{1.P.Escala hacia abajo}
+	Para todos $x,z \in\Z$, tal que $x>z$, dado $A \in [x]$ tenemos que:\\
+	existe $C \in [z]$ y existe $I=\{z,z+1,\dots, x-1,x\}$ tal que $(\forall i \in I)( \exists E_i \in [i])$ donde $E_z=C$, $E_x=A$ y $i \ne x \Rightarrow (E_i t E_{i+1})$.
+\end{prop}
+
+\begin{proof} 
+	Sean $x,z \in\Z$ tales que $x>z$ y sea $A \in [x]$, usaremos inducción.\\
+	
+	Si $z=x-1$ aplicando D1\footnote{En la página \pageref{1.D.Definicion t}} a $A$ tenemos que: $(\exists E_{x-1} \in [x-1])(E_{x-1}tA)$\\
+	entonces $I=\{x-1,x\}$ donde $C = D_{x-1}$ y $D_x = A$.\\
+	
+	En general, si existe $I=\{z-1,z-2,\dots,x-1,x\}$ tal que \\ 
+	$(\forall i \in I)( \exists E_i \in [i])$ donde $E_x=A$ y $(i \ne x) \Rightarrow (E_i t E_{i+1})$\\
+	Aplicamos D1 a $E_{z-1}$ obteniendo la existencia de $E_z \in [z]$ tal que $E_{z}tD_{z-1}$\\
+	Así obtenemos un conjunto $I=\{z,z-1,\dots,x-1,x\}$ donde $(\forall i \in I)(\exists E_i \in [i])$\\
+	que cumple $i \ne x \Rightarrow (E_{i} t E_{i+1})$.\\
+	Llamamos $C = E_z$ y sabemos que $A = E_x$.
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Operadores $t_*$ y $t^*$}
+\subsection*{Operadores $t_*$ y $t^*$:}
+
+\begin{defi} \label{1.D.Operadores t*}
+	Sea $x\in\Z$ y $A \in [x]$, definimos los conjuntos:\\
+	$t^*(A) = \{B \in [x+1] : AtB\}$\\ 
+	$t_*(A) = \{C \in [x-1] : CtA\}$
+\end{defi}  
+
+Si tomamos $x\in\Z$ y $A \in [x]$, se observa lo siguiente:
+
+\begin{description}
+	\item[Obs 1.11] $t^*(A) \ne \varnothing$ y $t_*(A) \ne \varnothing$ por D1 (página \pageref{1.D.Definicion t}).
+	\item[Obs 1.12] $t^*(A)\subset [x+1]$ y $t_*(A)\subset [x-1]$ por definición \ref{1.D.Operadores t*}.
+	\item[Obs 1.13] $[x+1]-t^*(A) \ne \varnothing$ y $[x-1]-t_*(A) \ne \varnothing$ por D2 (página \pageref{1.D.Definicion t}).
+	\item[Obs 1.14] $A \in t^*(B)$ solo tiene sentido si $\delta(A)=\delta(B)+1$.\footnote{Se han corregido varios de estos puntos, gracias a las observaciones de Marcos Canedo.}
+	\item[Obs 1.15] $A \in t_*(B)$ solo tiene sentido si $\delta(A)=\delta(B)-1$.
+	\item[Obs 1.16] $A \in t^*(B)$ si y solamente si $BtA$ si y solamente si $B \in t_*(A)$ por las Obs 1.4, 1.14 y 1.15. 
+\end{description}
+
+\newpage
+
+\addcontentsline{toc}{section}{2. Congruencia}
+\section*{2. Congruencia}
+
+En esta sección se describirá la relación de equivalencia $\cong$ y las relaciones $\prec$ y $\succ$, que permiten comparar dos elementos de un $\Z$-espacio, junto con algunas observaciones y propiedades importantes, además de plantear otro importante Axioma.\\
+
+Sea $x\in\Z$:
+
+\begin{defi} \label{2.D.Semicongruencia}
+	Sean $A,A' \in [x]$ se denota $A\prec A'$ y se dice que $A$ \textit{es semicongruente a} $A'$ si $(\forall B \in [x-1]) (BtA \Rightarrow BtA')$
+\end{defi}
+
+\begin{defi} \label{2.D.Congruencia}
+	Sean $A, A' \in [x]$ se denota $A\cong A'$ y se dice que $A$ y $A'$ \textit{son congruentes} o \textit{coinciden} si $(\forall B \in [x-1]) (BtA \Leftrightarrow BtA')$
+\end{defi}
+
+\begin{axiom} [Axioma de coherencia o Ax1]
+	Sean $A,B \in [x]$ y $C \in [x+1]$ \footnote{Esto equivale a $\delta(A)=\delta(B)$ y $\delta(C)=\delta(A)+1$},
+	 entonces $(BtC \wedge A \prec B) \Rightarrow AtC$.
+\end{axiom}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Si $x \in \Z$, tenemos:
+
+\begin{description}
+	\item [Obs 2.1] Si $A,B \in [x]$ entonces, usando las definiciones previas, se obtiene inmediatamente: $A\cong B \Leftrightarrow (A \prec B) \wedge (B \prec A)$ \footnote{Que puede ser usado de manera equivalente como definición de $\cong$.}
+	\item [Obs 2.2] Si $A,B \in [x]$, se denota también $B \succ A$ cuando $A \prec B$.
+	\item [Obs 2.3] En el resto del documento se usará sobre todo la relación $\cong$, no tanto las relaciones $\prec$ y $\succ$. 
+	\item [Obs 2.4] Las relaciones $A \cong B$, $A \succ B$ y $A \prec B$ solamente están definidas si existe $x \in \Z$ y $A,B \in [x]$, lo que equivale a $\delta(A)=\delta(B)$.
+	\item [Obs 2.5] De la definición \ref{2.D.Congruencia} se tiene inmediatamente que $A \cong B$ equivale a $B \cong A$. 
+	\item [Obs 2.6] Por Ax1, si $A,B \in [x]$ y $C \in [x+1]$ se tiene:\\
+	$t_*(A) \subset t_*(B)$ y $B \in t_*(C)$ implican $A \in t_*(C)$.
+	\item [Obs 2.7] Si $A,B \in [x]$, se tiene que  $A \cong B \Leftrightarrow t_*(A)=t_*(B)$, por la definición \ref{2.D.Congruencia}.
+	\item [Obs 2.8] Si $A,B \in [x]$, se tiene que  $A \prec B \Leftrightarrow t_*(A) \subset t_*(B)$, por la definición \ref{2.D.Semicongruencia}. 
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+Si $x \in \Z$, se tienen los siguientes resultados:
+
+\begin{prop} \label{2.P.Prop Ini Congruencia}
+	\item[a)] Sean $A,B \in [x]$ y $C \in [x+1]$, entonces: $(BtC \wedge A \cong B) \Rightarrow AtC$.
+	\item[b)] Para todo $x \in \Z$, existen $A,B \in [x]$ tales que $A \ncong B$.
+\end{prop}
+
+\begin{proof}
+	\item[a)]Sean $A,B \in [x]$ y $C \in [x+1]$\\
+	Si $BtC$ y $A \cong B$, entonces $A \prec B$ y $B \prec A$, como se indicó en Obs 2.1.\\
+	Así tenemos $BtC$ y $A \prec B$ por tanto, aplicando Ax1, tenemos que $AtC$.
+	\item[b)] Si $x \in \Z$, supongamos que $(\forall A,B \in [x])(A \cong B)$ \qquad \qquad \qquad \qquad \qquad (1)\\
+	Sea $C \in [x+1]$, entonces por D1 y D2 existen $A',B' \in [x]$ tales que $A'tC, B'\xout{t}C$\\
+	Así $B'\xout{t}C$ y como $A' \cong B$ por la hipótesis (1), entonces $B'tC$ por la Proposición \ref{2.P.Prop Ini Congruencia}.a., lo que es contradictorio.\\
+	Por tanto existen $A,B \in [x]$ tales que $A \ncong B$.	
+\end{proof}
+
+\begin{prop} \label{2.P.Cong de eq}
+	La relación $\cong$ es de equivalencia.
+\end{prop}
+
+\begin{proof}
+	Sean $A,B,C \in [x]$
+	\item [a)] $(\forall D \in [x-1])(DtA \Leftrightarrow DtA)$ por tanto, por la Definición \ref{2.D.Congruencia}, $A \cong A$.
+	\item [b)] Por la Obs 2.5
+	\item [c)] Sean $A \cong B$ y $B \cong C$, tomemos $D \in [x-1]$\\ 
+	entonces $(DtA \Leftrightarrow DtB) \wedge (DtB \Leftrightarrow DtC)$ por tanto $DtA \Leftrightarrow DtC$.\\
+	Así: $(\forall D \in [x-1])(DtA \Leftrightarrow DtC)$ de donde $A \cong C$.
+\end{proof}
+
+\begin{prop} \label{2.P.Semicong de orden}
+	La relación $\prec$ es de orden respecto a $\cong$.
+\end{prop}
+	
+\begin{proof}
+	Sean $A,B,C \in [x]$
+	\item [a)] $(\forall D \in [x-1])(DtA \Rightarrow DtA)$ por tanto $A \prec A$.
+	\item [b)] Sean $A \prec B$ y $B \prec A$, entonces $A \cong B$ como se indicó en Obs 2.1.
+	\item [c)] Sean $A \prec B$ y $B \prec C$, tomemos $D \in [x-1]$\\
+	entonces 	$(DtA \Rightarrow DtB) \wedge (DtB \Rightarrow DtC)$, por tanto $DtA \Rightarrow DtC$.\\
+	Así: $(\forall D \in [x-1])(DtA \Rightarrow DtC)$ de donde $A \prec C$.
+\end{proof}
+
+\begin{prop} \label{2.P. Cong es compatible con t}
+	La relación $\cong$ es compatible con la relación $t$ por ambos lados.
+\end{prop}
+
+\begin{proof}
+	Sean $A,B \in [x]$ y $C,D \in [x-1]$  tales que $A \cong B$ y $C \cong D$
+	\item [a)] Si suponemos que $CtA$ entonces $DtA$ por la Proposición \ref{2.P.Prop Ini Congruencia}.a.\\
+	Como $DtA$ entonces $DtB$ por la definición \ref{2.D.Congruencia} de $\cong$.
+	\item [b)] Si suponemos que $DtB$ entonces $CtA$ por simetría de $\cong$, usando el mismo procedimiento de la Proposición \ref{2.P. Cong es compatible con t}.a.
+\end{proof}
+
+\newpage
+
+\addcontentsline{toc}{section}{3. Relación $u$ y operadores $u^*, u_*$}
+\section*{3. Relación $u$ y operadores $u^*, u_*$}
+
+En esta sección se definirá la relación $u$, que permite vincular dos elementos de cualquier $\Z$-espacio, no necesariamente consecutivos, además definir los operadores $u^*$ y $u_*$, junto con algunas de las propiedades y observaciones importantes de $u$.\\ 
+
+Sean $x,y\in\Z$:
+
+\begin{defi} \label{3.D.Definicion u} \footnote{Esta definición extiende la Propiedad \ref{1.P.Escala hacia arriba} y fue ajustada gracias al aporte de Marcos Canedo.} 
+	Definimos la relación binaria $u \subset \mathcal{C}\times\mathcal{C}$ en la clase $\mathcal{C}$ a través de sus objetos. Si $A \in [x]$, $B \in [y]$, tenemos que $(A,B) \in u$ si y solo si se cumplen la siguientes condiciones:
+	\begin{itemize}
+		\item[a)] $x \le y$.
+		\item[b)] $(\forall i \in \{x,\dots,y\})(\exists D_i \in [i])(D_x \cong A \wedge D_y \cong B \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1})))$
+	\end{itemize}
+	
+	Denotamos $AuB$ en lugar de $(A,B) \in u$ y $A\xout{u}B$ en lugar de $(A,B) \notin u$. \footnote{De manera similar a $t$}
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Si $x \in \Z$, tenemos:
+
+\begin{description}
+	\item [Obs 3.1] La relación $AuB$ conforme la definición \ref{3.D.Definicion u} solamente tiene sentido si existen $x,y\in\Z$, $A \in [x]$, $B \in [y]$ tales que $x \le y$, lo que equivale a $\delta(A) \le \delta(B)$.
+	\item [Obs 3.2] La relación $u$ surge naturalmente de la necesidad de contar con una extensión de la relación $t$, conforme las Proposiciones \ref{1.P.Escala hacia arriba} y \ref{1.P.Escala hacia abajo}.
+	\item [Obs 3.3] En la definición \ref{3.D.Definicion u} de $u$, a diferencia de las proposiciones \ref{1.P.Escala hacia arriba} y \ref{1.P.Escala hacia abajo} que incluyen solamente la relación $t$, observamos que se ha incluido la relación $\cong$ por consistencia de notación, ya que $A \cong A$.
+	\item [Obs 3.4] Por otra parte, se ha incluido en esta relación $u$ la posibilidad de que $x=y$, que no podía existir en las proposiciones \ref{1.P.Escala hacia arriba} y \ref{1.P.Escala hacia abajo} y por la restricción indicada en Obs 1.3. 
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+Si $x,y,z \in \Z$, tales que $z \le x \le y$, se tienen las siguientes proposiciones:
+
+\begin{prop} \label{3.P Prop Basicas de u}
+	Si $A \in [x]$ y $B \in [y]$ entonces:\\
+	a) $AtB \Rightarrow AuB$ \footnote{Esto implica que $t \subset u$} \footnote{Si $y=x+1$ entonces $AtB \Leftrightarrow AuB$ ó $t=u$}\\
+	b) $A \cong B \Rightarrow AuB$\\
+	c) Si $( x=y \wedge AuB ) \Rightarrow A \cong B$\\
+	d) Si $AuB$ y $BuA$ entonces $A \cong B$
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$
+	\item [a)] Si $AtB$ entonces $y=x+1$ por Definición \ref{1.D.Definicion t}.a de $t$, así: \\
+	$(\forall i \in \{x,y\})(\exists D_i \in [i])(AtD_y)$, donde $D_x \cong A$ y $B \cong D_y$.  (debido a que $A\cong A$)\\
+	Por tanto $AuB$. 
+	\item [b)] Si $A \cong B$ entonces $x=y$ por la definición \ref{2.D.Congruencia} de $\cong$, por tanto $x\nless y$, además\\
+	$(\forall i \in \{x\})(\exists D_x \in [x]) (B \cong D_x \cong A)$, debido a que $A\cong A$\\
+	Por tanto $AuB$.
+	\item [c)] Si $AuB$ entonces\\
+	$(\forall i \in \{x,\dots,y\})(\exists D_i \in [i])(D_x \cong A \wedge D_y \cong B \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1})))$\\
+	Si consideramos $x=y$, entonces: $(\exists D_x \in [x])(D_x \cong A \wedge D_x \cong B$)\\
+	Por la Proposición \ref{2.P.Cong de eq}, tenemos que $A \cong B$
+	\item [d)] Si $AuB$ y $BuA$ entonces $x \le y$ y $y \le x$ por Obs 3.1, así $x=y$\\
+	Por tanto $A \cong B$, por la Proposición \ref{3.P Prop Basicas de u}.c.
+\end{proof}
+
+\begin{prop} \label{3.P Compatibilidad de u con cong}
+	Sean $A,B \in [x]$ $C \in [z]$ y $D \in [y]$ con $z \le x \le y$, entonces: \\
+	a) $(AuD \wedge A \cong B) \Rightarrow BuD$.\\
+	b) $(CuA \wedge A \cong B) \Rightarrow CuB$.
+\end{prop}
+
+\begin{proof}
+	Sean $A,B \in [x]$ $C \in [z]$ y $D \in [y]$ con $z \le x \le y$, tenemos:
+	\item [a)] Si $(AuD \wedge A \cong B)$ entonces:\\
+	$(\forall i \in \{x,\dots,y\})(\exists E_i \in [i])(E_x \cong A \wedge E_y \cong D \wedge ((x < y)\wedge(i \ne y) \Rightarrow (E_i t E_{i+1})))$\\
+	Como $A \cong B$ entonces $E_x \cong B$ y así $BuD$.
+	\item [b)] Si $(CuA \wedge A \cong B)$ entonces:\\
+	$(\forall i \in \{z,\dots,x\})(\exists D_i \in [i])(D_z \cong C \wedge D_x \cong A \wedge ((z < x)\wedge(i \ne x) \Rightarrow (D_i t D_{i+1})))$\\
+	Como $A \cong B$ entonces $D_x \cong B$ y así $CuB$.	
+\end{proof}
+
+
+\begin{prop} \label{3.P Rel u de orden}
+	La relación $u$ es de orden respecto de $\cong$.
+\end{prop}
+
+\begin{proof}
+	Si $A \in [x]$, $B \in [y]$ y $C \in [z]$, entonces:
+	\item [a)] $A \cong A$ por tanto $AuA$ por Proposición \ref{3.P Prop Basicas de u}.b.
+	\item [b)] Si $AuB \wedge BuA$ entonces $x \le y \wedge x \ge y$ por tanto $x=y$ por Obs 3.1\\
+	Como $AuB$, por tanto $A \cong B$, por la Proposición \ref{3.P Prop Basicas de u}.c.
+	\item [c)] Si $C \in [z], A \in [x], B \in [y]$ tales que $CuA \wedge AuB$ entonces:\\
+	 $(\forall i \in \{z,\dots,x\})(\exists D_i \in [i])(D_z \cong C \wedge D_x \cong A \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1})))$\\
+	 $(\forall j \in \{x,\dots,y\})(\exists E_j \in [j])(E_x \cong A \wedge E_y \cong B \wedge ((x < y)\wedge(j \ne y) \Rightarrow (E_j t E_{j+1})))$\\
+	 Sea $F_k$ tal que:\\
+	 $(\forall i \in \{z,\dots,x-1\})(k=i)$ y definimos $F_k$ como $D_i$\\
+	 $(\forall j \in \{x+1,\dots,y\})(k=j)$ y definimos $F_k$ como $E_j$\\
+	 Se puede ver que $D_x \cong A \cong E_x$ por la Proposición \ref{2.P.Cong de eq} de la página \pageref{3.P Rel u de orden}, así definimos $F_x$ como $A$, por tanto:\\
+	 $(\forall k \in \{z,\dots,y\})(\exists F_k \in [k])(F_z \cong C \wedge F_y \cong B \wedge ((z < y)\wedge(k \ne y) \Rightarrow (F_k t F_{k+1})))$\\
+	 En consecuencia $CuB$.
+\end{proof}
+
+\begin{prop} \label{3.P Existencias para u}
+	Si $A \in [x]$ entonces:\\
+	a) $(\exists B \in [y])(AuB)$, donde $x \le y$.\\
+	b) $(\exists C \in [z])(CuA)$, donde $z \le x$.
+\end{prop}
+
+\begin{proof}
+	Sea $A \in [x]$:
+	\item [a)] Supongamos $x=y$ entonces existe $A \in [y]$ tal que $AuA$.\\ 
+	Supongamos $x<y$, por Proposición \ref{1.P.Escala hacia arriba}, existe $B \in [y]$ tal que\\ $(\forall i \in \{x,\dots,y\})( \exists D_i \in [i])$
+	donde $D_y$ es $B$, $D_x$ es $A$ y $i \ne y \Rightarrow (D_i t D_{i+1})$\\
+	Como $D_y \cong B \wedge D_x \cong A$ y $(x<y \wedge i \ne y) \Rightarrow (D_i t D_{i+1})$, se tiene que $AuB$.
+	\item [b)] Supongamos $z=x$ entonces existe $A \in [z]$ tal que $AuA$.\\ 
+	Supongamos $z<x$, por Proposición \ref{1.P.Escala hacia abajo}, existe $C \in [z]$ tal que\\ $(\forall i \in \{z,\dots,x\})( \exists D_i \in [i])$
+	donde $D_x$ es $A$, $D_z$ es $C$ y $i \ne x \Rightarrow (D_i t D_{i+1})$\\
+	Como $D_x \cong A \wedge D_z \cong C$ y $(z<x \wedge i \ne x) \Rightarrow (D_i t D_{i+1})$, se tiene que $CuA$.
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Operadores $u^*$ y $u_*$}
+\subsection*{Operadores $u^*$ y $u_*$:}
+
+\begin{defi} \label{3.D.Definicion u*}
+	Sea $x,y,z\in\Z$, con $A \in [x]$, definimos los conjuntos:\\
+	$u^*(A)_y = \{B \in [y] : AuB\}$\\ 
+	$u_*(A)_z = \{C \in [z] : CuA\}$ \footnote{Se observa en la definición \ref{3.D.Definicion u*} que, si $x > y$ entonces $u^*(A)_y=\emptyset$, además que que si $z > x$ entonces $u_*(A)_z=\emptyset$}
+	
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde\\
+	 $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$\\
+	 tomamos $y,z \in \Z$ \\
+	$u^*(A_i: 0 \le i \le n)_y=\bigcap_{i \in \{0,\dots,n\}} u^*(A_i)_y$\\
+	$u_*(A_i: 0 \le i \le n)_z=\bigcap_{i \in \{0,\dots,n\}} u_*(A_i)_z$ \footnote{Se observa también en la definición \ref{3.D.Definicion u*} que, si $\exists i \in {0,1,\dots,n}$ tal que $x_i > y$ entonces\\ $u^*(A_i: 0 \le i \le n)_y=\emptyset$, además que, si $\exists i \in {0,1,\dots,n}$ tal que $x_i < z$ entonces\\ $u_*(A_i: 0 \le i \le n)_z=\emptyset$}
+\end{defi}
+
+\begin{defi} \label{3.D Orbitas}
+	Se definen además:\\
+	$u^*(A) = \bigcup_{z \in \Z} u^*(A)_z$ denominado \textit{Órbita superior de $A$}\\ 
+	$u_*(A) = \bigcup_{z \in \Z} u_*(A)_z$ denominado \textit{Órbita inferior de $A$}\\
+	
+	Generalizados en:\\
+	$u^*(A_i: 0 \le i \le n) = \bigcup_{z \in \Z} u^*(A_i: 0 \le i \le n)_z$\\
+	$u_*(A_i: 0 \le i \le n) = \bigcup_{z \in \Z} u_*(A_i: 0 \le i \le n)_z$\\
+	Los que se denominan respectivamente \textit{Órbita superior} y \textit{Órbita inferior} del conjunto $\{A_i: 0 \le i \le n\}$. 
+\end{defi} 
+
+Si tomamos $x,y,z\in\Z$, con $z \le x \le y$,con $A,A' \in [x], B,B' \in [y], C,C' \in [z]$, se observa lo siguiente:
+
+\begin{description}
+	\item[Obs 3.5] $u^*(A)_y \ne \varnothing$ por Proposición \ref{3.P Existencias para u}.a y por Definición \ref{3.D.Definicion u*}\\
+	$u_*(A)_z \ne \varnothing$ por Proposición \ref{3.P Existencias para u}.b. y por Definición \ref{3.D.Definicion u*}
+	\item[Obs 3.6] $u^*(A)_y\subset [y]$ y $u_*(A)_z\subset [z]$ por Definición \ref{3.D.Definicion u*}.
+	\item[Obs 3.7] Por Definición \ref{3.D.Definicion u*}, tenemos que\\
+		$u^*(A,A)_y = u^*(A)_y \cap u^*(A)_y = u^*(A)_y$ y\\
+		$u_*(A,A)_z = u_*(A)_z \cap u_*(A)_z = u_*(A)_z$
+	\item[Obs 3.8] Además, también por la definición \ref{3.D.Definicion u*}, las expresiones: $u^*(A,B)_z$, $u_*(A,C)_y$, $u_*(A)_y$, $u^*(A)_z$ tienen sentido solamente si $z=x=y$.
+	\item[Obs 3.9] Sea $w\in\Z$ tal que $z \le \{x,w\} \le y$  \footnote{Denotando así que $z$ es menor o igual que $x$ y que $w$, y que $y$ es mayor o igual que $x$ y que $w$} y $D \in [w]$. Las expresiones siguientes se derivan de la definición \ref{3.D.Definicion u*}:\\
+	$u^*(A,D)_y = u^*(A)_y \cap u^*(D)_y = \{B \in [y] : AuB \wedge CuB\}$\\
+	$u_*(A,D)_z = u_*(A)_z \cap u_*(D)_z = \{C \in [z] : CuA \wedge CuB\}$
+	\item[Obs 3.10] En términos generales,\\
+	 $u^*(X,Y)_k \ne \emptyset$ implica que $X \in [p]$ y $Y \in [q]$, con $max\{p,q\} \le k$ y\\$u_*(X,Y)_k \ne \emptyset$ implica que $X \in [p]$ y $Y \in [q]$, con $k \le min\{p,q\}$
+	\item [Obs 3.11] De la definición \ref{3.D.Definicion u*} tenemos que:\\	
+	$u^*(A_i: 0 \le i \le n)_y=\bigcap_{i \in \{0,\dots,n\}} u^*(A_i)_y \subset [y]$\\
+	$u_*(A_i: 0 \le i \le n)_z=\bigcap_{i \in \{0,\dots,n\}} u_*(A_i)_z \subset [z]$
+	\item[Obs 3.12] Si $A \cong A'$ entonces:\\
+	$(\forall k \in \Z)(u^*(A,A')_k = u^*(A)_k)$ y\\
+	$(\forall k \in \Z)(u_*(A,A')_k = u_*(A)_k)$.
+\end{description}
+
+\newpage
+
+\addcontentsline{toc}{section}{4. Axiomas de Incidencia}
+\section*{4. Axiomas de Incidencia}
+
+En esta sección se estudiarán primero la acción de $\delta$ sobre conjuntos finitos y su relación con $u^*$ y $u_*$, dando pie a los operadores $m$ y $M$, esto derivará en nuevos axiomas de incidencia minimizados a $u^*$ y $u_*$ como relaciones solamente binarias, que permitirán a su vez construcciones más avanzadas de objetos de Conglomerados, como se reflejan en las observaciones y propiedades de la presente sección y siguientes. Los Axiomas de Incidencia se nombran así porque permiten determinar las modalidades de incidencia de dos elementos de $\Z$-espacios cualquiera.
+
+\addcontentsline{toc}{subsection}{Definciones de m y M}
+\subsection*{Definiciones de m y M}
+
+\begin{defi} \label{4.D Definicion de dim de un conjunto}
+	Supongamos $X \subset \mathcal{C}$, definimos la imagen de $X$ por $\delta$ conforme la Definición \ref{1.D.Conglomerado}, como la imagen del conjunto bajo una función:\\
+	$\delta(X)=\{w \in \Z : (\exists A \in X)(\delta(A)=w)\}$
+\end{defi}
+
+Observamos lo siguiente, usando conocidos resultados en teoría de conjuntos:
+
+\begin{obs} $X = \emptyset \Leftrightarrow \delta(X) = \emptyset$, dado que la función $\delta \ne \emptyset$ por la Proposición \ref{1.P.Delta no vacia}.
+\end{obs}
+
+\begin{obs} Por la observación anterior, sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde	$(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, usando las Definiciones \ref{3.D Orbitas} tenemos que: \\
+	$\delta(u_*(A_i: 0 \le i \le n))=\delta(\bigcup_{z \in \Z} u_*(A_i: 0 \le i \le n)_z) \ne \emptyset$ si y solo si \\
+	$\bigcup_{z \in \Z} u_*(A_i: 0 \le i \le n)_z=u_*(A_i: 0 \le i \le n) \ne \emptyset$\\
+Además, con las mismas suposiciones y de manera similar, tenemos que:\\
+	$\delta(u^*(A_i: 0 \le i \le n))=\delta(\bigcup_{z \in \Z} u^*(A_i: 0 \le i \le n)_z) \ne \emptyset$ si y solo si\\
+ 	$\bigcup_{z \in \Z} u^*(A_i: 0 \le i \le n)_z=u^*(A_i: 0 \le i \le n) \ne \emptyset$
+\end{obs}
+
+\begin{prop} \label{4.P Restricciones de delta de u}
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, entonces se cumple lo siguiente:
+	\begin{itemize}
+		\item[a)] $\delta(u_*(A_i: 0 \le i \le n)) \subset \{w \in \Z : w \le min\{x_i: 0 \le i \le n\} \}$
+		\item[b)] $\delta(u^*(A_i: 0 \le i \le n)) \subset \{w \in \Z : w \ge max\{x_i: 0 \le i \le n\} \}$
+	\end{itemize}
+\end{prop}
+
+\begin{proof} 
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, entonces:
+	\begin{itemize}
+		\item[a)] Supongamos $z \in \delta(u_*(A_i: 0 \le i \le n))$, entonces, por definición \ref{4.D Definicion de dim de un conjunto}, tenemos que existe $C \in u_*(A_i: 0 \le i \le n)$ tal que $\delta(C)=z$, esto implica que $C \in [z]$ y que $C \in \bigcup_{w \in \Z} u_*(A_i: 0 \le i \le n)_w$ por Definiciones \ref{1.D.Brackets} y \ref{3.D Orbitas}.\\
+		De donde $C \in [z]$ y $\exists w \in \Z$ tal que $C \in u_*(A_i: 0 \le i \le n)_w$\\
+		Así $C \in [z]$ y $C \in [w]$ tal que $C \in \bigcap_{i \in \{0,\dots,n\}} u_*(A_i)_w$, por definición \ref{3.D.Definicion u*}\\
+		Por tanto $C \in [z]$, $z=w$ y $\forall i \in \{0,\dots,n\}$, $C \in u_*(A_i)_z$, por el recíproco de la Obs 1.9 y definición de $\bigcap$.\\
+		Aplicando $n$-veces la Obs 3.1, tenemos que $\forall i \in \{0,\dots,n\}$, $z \le x_i$ y tenemos que	$z \le min\{x_i: 0 \le i \le n\}$, así $z \in \{w \in \Z : w \le min\{x_i: 0 \le i \le n\} \}$
+		\item[b)] Supongamos $z \in \delta(u^*(A_i: 0 \le i \le n))$, entonces, por definición \ref{4.D Definicion de dim de un conjunto}, tenemos que existe $C \in u^*(A_i: 0 \le i \le n)$ tal que $\delta(C)=z$, esto implica que $C \in [z]$ y que $C \in \bigcup_{w \in \Z} u^*(A_i: 0 \le i \le n)_w$ por Definiciones \ref{1.D.Brackets} y \ref{3.D Orbitas}.\\
+		De donde $C \in [z]$ y $\exists w \in \Z$ tal que $C \in u^*(A_i: 0 \le i \le n)_w$\\
+		Así $C \in [z]$ y $C \in [w]$ tal que $C \in \bigcap_{i \in \{0,\dots,n\}} u^*(A_i)_w$, por definición \ref{3.D.Definicion u*}\\
+		Por tanto $C \in [z]$, $z=w$ y $\forall i \in \{0,\dots,n\}$, $C \in u^*(A_i)_z$, por el recíproco de la Obs 1.9 y definición de $\bigcap$.\\
+		Aplicando $n$-veces la Obs 3.1, tenemos que $\forall i \in \{0,\dots,n\}$, $z \ge x_i$ y tenemos que	$z \ge max\{x_i: 0 \le i \le n\}$, así $z \in \{w \in \Z : w \ge max\{x_i: 0 \le i \le n\} \}$
+	\end{itemize}
+\end{proof}
+
+\begin{prop} \label{4.P. Existencia de m}
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$ y $\delta(u_*(A_i: 0 \le i \le n)) \ne \emptyset$,\\
+	entonces existe $m \in \Z$ tal que
+	$m=max\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \}$
+\end{prop}
+
+\begin{proof}
+	Sean $n \in \N$ y $\{A_i: 0 \le i \le n\} \subset \mathcal{C}$ un subconjunto finito de $\mathcal{C}$, donde $(\forall i \in \{0,\dots,n\})(\exists x_i \in \Z)(A_i \in [x_i])$, además suponemos que \\ $\delta(u_*(A_i: 0 \le i \le n)) \ne \emptyset$, así tenemos
+	$\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \} \ne \emptyset$.\\
+	Por Proposición \ref{4.P Restricciones de delta de u} se tiene que:
+	\begin{align*}
+	z \in \delta(u_*(A_i: 0 \le i \le n)) &\Rightarrow z \in \{w \in \Z : w \le min\{x_i: 0 \le i \le n\} \}\\
+	&\Rightarrow z \le min\{x_i: 0 \le i \le n\} 
+	\end{align*}
+	Por tanto $min\{x_i: 0 \le i \le n\}$ es una cota superior de \\
+	$\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \}$, de donde existe $m \in \Z$ tal que\\
+	$m=max\{w \in \Z : w \in \delta(u_*(A_i: 0 \le i \le n)) \}$, por el principio del buen orden.
+\end{proof}
+
+\begin{ejem}
+	Tomando $n=2$ en la Proposición \ref{4.P. Existencia de m}, si $A, B \in \mathcal{C}$, con $\delta(u_*(A,B )) \ne \emptyset$ entonces existe $m=max\{w \in \Z : w \in \delta(u_*(A,B)) \}$
+\end{ejem}
+
+\begin{obs}
+	Notamos que el entero $m$ en ejemplo anterior depende solamente de los objetos $A,B \in \mathcal{C}$, así podemos tener la siguiente definición.
+\end{obs}
+
+
+\begin{defi} \label{4.D Definicion M y m}
+	Sean $n \in \N$ y los objetos $A,B \in \mathcal{C}$, definimos los siguientes enteros: 
+	\begin{itemize}
+		\item[a)] Si $\delta(u_*(A,B)) \ne \emptyset$, definimos:\\
+		$m(A,B) = max\{w \in \Z : w \in \delta(u_*(A,B)) \}$ y\\
+		$M(A,B) = \delta(A) + \delta(B)-m(A,B)$
+		\item[b)] Si $\delta(u_*(A,B)) = \emptyset$, definimos que:\\
+		$m(A,B)$ no existe y que \\
+		$M(A,B) = max\{\delta(A), \delta(B)\}+1$
+	\end{itemize}
+\end{defi}
+
+\begin{obs} 
+	\begin{description} Tenemos las siguientes observaciones sobre la Definición \ref{4.D Definicion M y m} 
+		\item[Obs 4.0.1] Con las suposiciones de la definición tenemos que:\\
+		$\delta(u_*(A,B)) \ne \emptyset \Leftrightarrow \exists m(A,B)$, que se puede probar inmediatamente.
+		\item[Obs 4.0.2] Observemos que los enteros en la definición son únicos, ya que tanto el máximo como la suma en $\Z$ son únicos.
+	\end{description}
+	
+\end{obs}
+
+\begin{prop} \label{4.P Ecuaciones fundamentales con M y m}
+	Sean $A \in [x]$ y $B \in [y]$, tales que $y \ge x$:
+	\begin{itemize} 
+		\item[a)] Si $\nexists m(A,B)$, entonces $M(A,B)=y+1$ \quad \footnote{Una igualdad similar a la presentada, aunque no generalizada se puede deducir fácilmente del teorema 1.3 en el libro \cite[Artin]{Artin}} 
+		\item[b)] Si $\exists m(A,B)$, entonces $M(A,B)=y+x-m(A,B)$ \quad \footnote{Una igualdad que tiene exactamente la misma connotación, aunque carece de generalidad, se encuentra en el teorema 1.4 del libro \cite[Artin]{Artin}.}\\
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	La prueba es inmediata de la Definición \ref{4.D Definicion M y m} y la Obs 4.0.1.
+\end{proof}
+
+\begin{axiom} [Axioma de incidencia o Ax2] \footnote{Este axioma y la Proposición siguientes fueron ajustados gracias a los comentarios de Jimmy Santamaría y Marcos Canedo.} Sean $A, B \in \mathcal{C}$:
+	\begin{itemize} 
+		\item[a)] Si $\exists m(A,B)$ entonces existe $D \in [m(A,B)]$ tal que:\\
+		 $(\forall z \le min\{\delta(A),\delta(B)\})(u_*(A,B)_z \subset u_*(D)_z)$
+		\item[b)] Existe $E \in [M(A,B)]$ tal que: $(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z \subset u^*(E)_z)$ 
+	\end{itemize}
+\end{axiom}
+
+\begin{prop} \label{4.P Prop fundamental de m y M (antes def)}
+	Sean $A,B \in \mathcal{C}$, entonces:
+	\begin{itemize} 
+		\item[a)] Si $\exists m(A,B)$ entonces $m(A,B) = max\{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \}$
+		\item[b)] $M(A,B) = min\{w \ge max\{\delta(A),\delta(B)\}: u^*(A,B)_w \ne \emptyset \}$  
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$:
+	\begin{itemize} 
+		\item[a)] Si $\exists m(A,B)$ entonces por la Obs 4.0.1 tenemos que $\delta(u_*(A,B)) \ne \emptyset$, así por la Definición \ref{4.D Definicion M y m} tenemos que:\\
+		$m(A,B)=max\{w \in \Z :w \in \delta(u_*(A,B)) \}$.\\
+		Para probar que $m(A,B) = max\{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \}$, deberíamos solamente verificar que\\
+		$\{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \}=\{w \in \Z :w \in \delta(u_*(A,B)) \}$\\
+		Veamos las siguientes equivalencias lógicas:\\
+		$z \in \{w \le min\{\delta(A),\delta(B)\}: u_*(A,B)_w \ne \emptyset \} \subset \Z$ si y solo si\\
+		$z \le min\{\delta(A),\delta(B)\}$ y $u_*(A,B)_z \ne \emptyset$ si y solo si\\
+		$z \le min\{\delta(A),\delta(B)\}$ y $\exists C \in u_*(A,B)_z$ si y solo si\\
+		$z \le min\{\delta(A),\delta(B)\}$ y $\exists C \in u_*(A,B)$ con $\delta(C)=z$ si y solo si\\
+		$z \in \Z$ con $z \in \delta(u_*(A,B))$ (por la Definición \ref{4.D Definicion de dim de un conjunto}), si y solo si\\
+		$z \in \{w \in \Z :w \in \delta(u_*(A,B)) \}$
+		\item[b)] Para este caso, considerando la Definición \ref{4.D Definicion M y m} tenemos dos posibilidades para $\delta(u_*(A,B))$, si es vacío o no, que es equivalente a analizar si existe o no $m(A,B)$ por la Obs 4.0.1:
+		\begin{itemize}
+			\item[$\nexists m(A,B)$] En este caso tenemos que\\
+			 $M(A,B)=max\{\delta(A),\delta(B) \}+1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}
+			\item[$\exists m(A,B)$] En este caso tenemos que\\
+			 $M(A,B)=\delta(A)+\delta(B)-m(A,B)$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}
+		\end{itemize}
+		En ambos casos se tiene que $M(A,B) \ge max\{\delta(A),\delta(B) \}$, además por el Ax2.b, existe $E \in [M(A,B)]$, así $u^*(A,B)_{M(A,B)} \ne \emptyset$\\
+		Por tanto $M(A,B) \in \{w \ge max\{\delta(A),\delta(B)\}: u^*(A,B)_w \ne \emptyset \}$\\
+		Si tomamos cualquier $z \in \{w \ge max\{\delta(A),\delta(B)\}: u^*(A,B)_w \ne \emptyset \}$, se tiene que $z \ge max\{\delta(A),\delta(B)\}$ y que $u^*(A,B)_z \ne \emptyset$, además $u^*(A,B)_z \subset u^*(E)_z$, por el mismo Ax2.b.\\
+		De aquí concluimos que $u^*(E)_z \ne \emptyset$, por tanto $\exists C \in [z]$ tal que $EuC$, con $M(A,B)=\delta(E) \le \delta(C)=z$, por las Obs 3.1, 3.5 y la Definición \ref{3.D.Definicion u*}.\\
+		Por tanto $M(A,B) = min\{w \ge max\{\delta(A),\delta(B)\}: u^*(A,B)_w \ne \emptyset \}$
+	\end{itemize}
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Si $x,y,z,w\in\Z$ tales que $z \le \{x,y\} \le w$ \footnote{Se denota así cuando $z$ es menor o igual a $x$ y a $y$, además que $w$ es mayor o igual a $x$ y a $y$} con $A \in [x]$ y $B \in [y]$, tenemos:
+
+\begin{description}
+	\item [Obs 4.1] Conforme la Obs 3.10, la definición \ref{4.D Definicion M y m} y la Proposición \ref{4.P Prop fundamental de m y M (antes def)}, se tiene que:\\
+	$M(A,B)=min\{k \in\Z : u^*(A,B)_k \ne \emptyset\}$\\
+	$m(A,B)=max\{k \in\Z : u_*(A,B)_k \ne \emptyset\}$ 
+	\item[Obs 4.2] Por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}, suponiendo que $x \le y$ se tiene que:\\
+	a) Si $\exists m(A,B)$ entonces $M(A,B)=x+y-m(a,b)$\\
+	b) Si $\nexists m(A,B)$ entonces $M(A,B)=y+1$.
+	\item [Obs 4.3] $m(A,B) \in \Z$ en caso que exista. $M(A,B) \in \Z$ siempre existe por Ax2.
+	\item [Obs 4.4] Si existe $m(A,B)$, entonces $m(A,B) \le \{x,y\} \le M(A,B)$ pues $m(A,B)$ se elige entre los $z \in \Z$ tal que $z \le \{x,y\}$ y $M(A,B)$ se elige entre los $w \in \Z$ tal que $\{x,y\} \le w$.
+	\item [Obs 4.5] Si $x=y$ entonces $m(A,B) \le x \le M(A,B)$ por la Obs 4.4. 
+	\item [Obs 4.6] Si $A \cong B$ entonces $m(A,B) = x = M(A,B)$ por la Proposición \ref{3.P Compatibilidad de u con cong} y la Definición \ref{4.D Definicion M y m}. 
+	\item [Obs 4.7]  Si $AtB$ entonces $y=x+1$, $m(A,B) = x < y = M(A,B)$ por la Obs 4.4.
+	\item [Obs 4.8] Si $AuB$ entonces $m(A,B) = x \le y = M(A,B)$ por la Obs 4.4 y la Obs 3.1.
+	\item [Obs 4.9] Si $A,B \in [x]$ y $A \ncong B$ entonces $M(A,B) > x$ por Ax2 y Obs 4.1. \\
+	Si $\exists m(A,B)$ tal que $A \ncong B$ entonces $m(A,B) < x$ (Pues $M=2x-m>x \Rightarrow x-m>0$).
+	\item [Obs 4.10] Se observa que  $m(A,B)=m(B,A)$ y que $M(A,B)=M(B,A)$ directamente de la definición \ref{4.D Definicion M y m}.
+	\item [Obs 4.11] Si $\exists m(A,B)$ tal que $A \ncong B$ entonces $m(A,B) < x$\\
+	(Pues $M=2x-m>x \Rightarrow x-m>0$).
+	\item [Obs 4.12] Se observa que  $m(A,B)=m(B,A)$ y que\\ $M(A,B)=M(B,A)$ directamente de la definición \ref{4.D Definicion M y m} y la Proposición \ref{4.P Prop fundamental de m y M (antes def)}.
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+Si $x,y\in\Z$, se tienen las siguientes proposiciones:
+
+\begin{prop} \label{4.P.Prop basicas de M y m}
+	Si $A \in [x]$ y $B \in [y]$ tenemos que:\\
+	a) Si $\exists m(A,B)$ entonces $(\exists D \in [m(A,B)])(DuA \wedge DuB)$\\
+	b) $(\exists C \in [M(A,B)])(AuC \wedge BuC)$\\
+	c) Si $(\exists z \in \Z)(\exists D \in [z])(DuA \wedge DuB)$, entonces $\exists m(A,B)$ 
+\end{prop}
+
+\begin{proof}
+	Si $A \in [x]$ y $B \in [y]$ tenemos:
+	\item [a)] Si $\exists m(A,B)$ entonces existe $max\{z \in\Z : u_*(A,B)_z \ne \emptyset\}$ por Obs 4.1.\\
+	Por tanto $u_*(A,B)_{m(A,B)} \ne \emptyset$, con $u_*(A,B)_{m(A,B)} \subset [m(A,B)]$ por Obs 3.11\\
+	Así $(\exists D \in [m(A,B)])(D \in u_*(A,B)_{m(A,B)})$\\
+	Por tanto $(\exists D \in [m(A,B)])(DuA \wedge DuB)$ por Obs 3.9.
+	\item [b)] Por Ax2, $\exists M(A,B)$ \\
+	entonces existe $min\{w \in\Z : u^*(A,B)_w \ne \emptyset\}$ por Obs 4.1\\
+	Por tanto $u^*(A,B)_{M(A,B)} \ne \emptyset$, con $u^*(A,B)_{M(A,B)} \subset [M(A,B)]$ por Obs 3.11\\
+	Así $(\exists C \in [M(A,B)])(C \in u^*(A,B)_{M(A,B)})$\\
+	Por tanto $(\exists C \in [M(A,B)])(AuC \wedge BuC)$ por Obs 3.9.
+	\item [c)] Si $(\exists z \in \Z)(\exists D \in [z])(DuA \wedge DuB)$, entonces
+	$(\exists D \in [z])(D \in u_*(A,B)_z)$ por Obs 3.9, así $u^*(A,B)_z \ne \emptyset$.\\
+	Luego $\{w \in\Z : u_*(A,B)_w \ne \emptyset\} \ne \emptyset$\\
+	Además todos los $w \in \Z$ tales que $u_*(A,B)_w$ esté bien definido, conforme la Definición \ref{3.D.Definicion u*}, deben cumplir $w \le \{x,y\}$, por la Obs 3.10.\\
+	Así, por el Principio de la Buena Ordenación, siempre se puede tomar el máximo de un subconjunto no vacío de $\Z$ acotado superiormente, por consiguiente existe $max\{w \in\Z : u_*(A,B)_w \ne \emptyset\}$\\
+	Por tanto $\exists m(A,B)$ por la Obs 4.1.\\	
+\end{proof}
+
+\begin{prop} \label{4.P.A y B en x implican congruentes}
+	Si $A,B \in [x]$ y $\exists m(A,B)$ con $m(A,B) = x$ entonces $A \cong B$ \footnote{De donde $A \ncong B \Rightarrow m(A,B) < x$}.
+\end{prop}
+
+\begin{proof}
+	Si $A,B \in [x]$ y $\exists m(A,B)$, con $m(A,B) = x$\\
+	Por tanto $(\exists D \in [x])(DuA \wedge DuB)$ por la Proposición \ref{4.P.Prop basicas de M y m}.a.\\
+	Luego, por la Proposición \ref{3.P Prop Basicas de u}.c, tenemos que $D\cong A$ y $D \cong B$, por tanto $A \cong B$, usando la Proposición \ref{2.P.Cong de eq}.
+\end{proof}
+
+\begin{prop} \label{4.P.Desigualdades con m y M}
+	Si $A \in [x]$, $B \in [y]$ con $AuB$ y además $z \in\Z$ tal que $C \in [z]$ con $z \ge \{x,y\}$ tenemos que:\\
+	a)Si existe $m(A,C)$, entonces existen $m(B,C)$ y $m(A,C) \le m(B,C)$\\
+	b)$M(A,C) \le M(B,C)$	
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$, $B \in [y]$ y $AuB$, además sea $z \in\Z$ tal que $C \in [z]$ con $z \ge \{x,y\}$
+	\item [a)] Si existe $m(A,C)$ entonces $(\exists D \in [m(A,C)])(DuA \wedge DuC)$ y como $AuB$, se sigue que $DuB$ por Proposición \ref{3.P Rel u de orden}.c\\
+	Así: $(\exists D \in [m(A,C)])(DuB \wedge DuC)$, luego $D \in u_*(B,C)_{m(A,C)}$\\
+	Por definición de $m(B,C)$ y Obs 4.1, como $u_*(B,C)_{m(A,C)} \ne \emptyset$,\\
+	se sigue que $m(A,C) \le m(B,C)$, por la Obs 3.10.
+	\item [b)] $(\exists E \in [M(B,C)])(BuE \wedge CuE)$ por la Proposición \ref{4.P.Prop basicas de M y m}.b, \\
+	como $AuB$ por hipótesis, se sigue que $AuE$ por Proposición \ref{3.P Rel u de orden}.c\\
+	Así: $(\exists E \in [M(B,C)])(AuE \wedge CuE)$, luego $E \in u^*(A,C)_{M(B,C)}$\\
+	Por definición de $M(A,C)$ y Obs 4.1, como $u^*(A,C)_{M(B,C)} \ne \emptyset$,\\
+	se sigue que $M(A,C) \le M(B,C)$, por la Obs 3.10.
+\end{proof}
+
+\begin{prop} \label{4.P.Congruencia implica igualdad de m y M con un tercero}
+	Si $A,B \in [x]$, con $A \cong B$ y sea cualquier $z \in \Z$ tal que $C \in [z]$ tenemos:\\
+	a) $m(A,C) = m(B,C)$ si existen\\
+	b) $M(A,C) = M(B,C)$	
+\end{prop}
+
+\begin{proof}
+	Sean $A,B \in [x]$, con $A \cong B$, además sea $z \in\Z$ tal que $C \in [z]$
+	\item [a)] Sea un entero $y \le min\{x,z\}$, tenemos:\\
+	$(\forall D \in [y])(DuA \Leftrightarrow DuB)$, aplicando dos veces la Proposición \ref{3.P Compatibilidad de u con cong}.b, ya que $A \cong B$ por hipótesis.\\
+	Luego $u_*(A)_y=u_*(B)_y$ entonces $u_*(A)_y \cap u_*(C)_y = u_*(B)_y \cap u_*(C)_y$\\
+	Así, $(\forall y \le min\{x,z\})(u_*(A,C)_y=u_*(B,C)_y)$ por Obs 3.9.\\
+	Por tanto, tenemos que $u_*(A,C)_y, u_*(B,C)_y$ son ambos vacíos o ninguno es vacío para todo $y \le min\{x,z\}$, de donde, por la Obs 4.1 se cumple solo una de las siguientes afirmaciones:\\
+	 i) $(\exists m(A,C))\wedge (\exists m(B,C))$\\
+	 ii) $(\nexists m(A,C)) \wedge (\nexists m(B,C))$\\
+	En el caso i), se cumple que $m(A,C)=m(B,C)$, pues los conjuntos\\ $\{k \in \Z:u_*(A,C)_k\}$ y $\{k \in \Z:u_*(B,C)_k\}$ coinciden y usamos la Obs 4.1.
+	\item [b)]  Sea un entero $y \ge max\{x,z\}$, tenemos:\\
+	$(\forall E \in [y])(AuE \Leftrightarrow BuE)$, aplicando dos veces la Proposición \ref{3.P Compatibilidad de u con cong}.a ya que $A \cong B$ por hipótesis.\\
+	Luego $u^*(A)_y=u^*(B)_y$ entonces $u^*(A)_y \cap u^*(C)_y = u^*(B)_y \cap u^*(C)_y$\\
+	Así, $(\forall y \ge max\{x,z\})(u^*(A,C)_y=u^*(B,C)_y)$ por Obs 3.9.\\
+	Como los conjuntos $\{k \in \Z:u^*(A,C)_k\}$ y $\{k \in \Z:u^*(B,C)_k\}$ coinciden, usando la Obs 4.1. tenemos $M(A,C)=M(B,C)$.
+\end{proof}
+
+\begin{prop} \label{4.P Propiedad de m y M para unicidad}
+	Sean $A \in [x]$, $B \in [y]$:
+	\item [a)] Si $\exists m(A,B)$ entonces se cumple:\\
+	$(\exists D \in [m(A,B)])(\forall C \in [z])(CuA \wedge CuB \Rightarrow CuD)$ donde $z \le m(A,B)$
+	\item [b)] $(\exists E \in [M(A,B)])(\forall C \in [z])(AuC \wedge BuC \Rightarrow EuC)$ donde $M(A,B) \le z$
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$, $B \in [y]$:
+	\item [a)] Si $\exists m(A,B)$, por Propiedad \ref{4.P Prop fundamental de m y M (antes def)}.a y Definición \ref{4.D Definicion M y m}, tenemos que\\
+	$\exists max\{w \le min\{x,y\}:u_*(A,B)_w \ne \emptyset \} \in \Z$, lo que significa que el conjunto\\
+	$\{w \le min\{x,y\}:u_*(A,B)_w \ne \emptyset \}$ no es vacío por definición de $max$.\\
+	Así $\exists w \le min\{x,y\}$ tal que $u_*(A,B)_w \ne \emptyset$ y por Definición \ref{4.D Definicion M y m} y Ax2:\\
+	$(\exists m(A,B) \le min\{x,y\})(\exists D \in [m(A,B)])(\forall z \le min\{x,y\})(u_*(A,B)_z \subset u_*(D)_z)$\\
+	Luego: $\exists D \in [m(A,B)]$ tal que	$(\forall z \le min\{x,y\})(u_*(A)_z \cap u_*(B)_z \subset u_*(D)_z)$ (*)\\
+	Por otra parte, sea $z \in \Z$ tal que $z \le m(A,B)$ entonces $z \le \{x,y\}$ por definición de $max$, y sea $C \in [z]$ (siempre existe un tal $C$, pues $[z] \ne \emptyset$)\\
+	Si suponemos que $(CuA \wedge CuB)$, entonces $C \in u_*(A)_z \wedge C \in u_*(B)_z$\\
+	Así $C \in u_*(A)_z \cap u_*(B)_z$, por (*) tenemos que $C \in u_*(D)_z$, de donde $CuD$\\
+	Resumiendo todo lo mencionado, se cumple que:\\
+	$(\exists D \in [m(A,B)])(\forall C \in [z])(CuA \wedge CuB \Rightarrow CuD)$ donde $z \le m(A,B)$.
+	\item [b)] Por Definición \ref{4.D Definicion M y m} y Ax2, $(\exists M(A,B) \ge max\{x,y\})(\exists E \in [M])(\forall z \ge max\{x,y\})(u^*(A,B)_z \subset u^*(E)_z)$\\
+	Además por Definición \ref{4.D Definicion M y m} $M=M(A,B) \ge max\{x,y\}$\\
+	Luego $\exists E \in [M(A,B)]$ tal que $(\forall z \ge max\{x,y\})(u^*(A)_z \cap u^*(B)_z \subset u^*(E)_z)$ (*)\\
+	Sea $z \ge M(A,B) \ge max\{x,y\}$ y sea $C \in [z]$ (siempre existe un tal $C$, pues $[z] \ne \emptyset$)\\
+	Si suponemos que $(AuC \wedge BuC)$, entonces $C \in u^*(A)_z \wedge C \in u^*(B)_z$\\
+	Así $C \in u^*(A)_z \cap u^*(B)_z$, por (*) tenemos que $C \in u^*(E)_z$, de donde $EuC$\\
+	Resumiendo todo lo mencionado, se cumple que:\\
+	$(\exists E \in [M(A,B)])(\forall C \in [z])(AuC \wedge BuC \Rightarrow EuC)$ donde $M(A,B) \le z$.
+\end{proof}
+
+\begin{prop} \label{4.P.Unicidades para flechas}
+	Sean $A \in [x]$ y $B \in [y]$
+	\item [a)] Si $\exists m(A,B)$, considerando la existencia de $D \in [m(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.a, si $(\exists D' \in [m(A,B)])(D'uA \wedge D'uB)$ entonces $D \cong D'$.
+	\item [b)] Considerando la existencia de $E \in [M(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.b,\\ si $(\exists E' \in [M(A,B)])(AuE'\wedge BuE')$ entonces $E \cong E'$.
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$:
+	\item [a)] Supongamos $\exists m(A,B)$ y  $D \in [m(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.a\\
+	si $(\exists D' \in [m(A,B)])(D'uA \wedge D'uB)$\\
+	Aplicando la Proposición \ref{4.P Propiedad de m y M para unicidad}.a y como $m(A,B) \le m(A,B)$, entonces tenemos  $D'uD$\\
+	Por tanto $D \cong D'$ por la Proposición \ref{3.P Prop Basicas de u}.c ya que $\delta(D')=\delta(D)$.
+	\item [b)] Supongamos $E \in [M(A,B)]$ en la Proposición \ref{4.P Propiedad de m y M para unicidad}.b \\
+	y supongamos $(\exists E' \in [M(A,B)])(AuE' \wedge BuE')$\\
+	Aplicando la Proposición \ref{4.P Propiedad de m y M para unicidad}.b  y como $M(A,B) \le M(A,B)$, entonces tenemos $EuE'$\\
+	Por tanto $E \cong E'$ por la Proposición \ref{3.P Prop Basicas de u}.c ya que $\delta(E')=\delta(E)$
+\end{proof}
+
+
+\newpage
+
+\addcontentsline{toc}{section}{5. Operadores $\uparrow$ y $\downarrow$}
+\section*{5. Operadores $\uparrow$ y $\downarrow$}
+
+En la presente sección se postulan los dos operadores $\uparrow$ y $\downarrow$, junto con varias propiedades y observaciones, que permiten construir nuevos objetos a partir de elementos definidos en las Estructuras de Conglomerado.\\
+
+Sean $x,y,z \in \Z$:
+
+\begin{defi} \label{5.D.Definiciones de flechas}
+	Sean $A \in [x]$, $B \in [y]$:
+	\item [a)] Si $\exists m(A,B)$, por las Proposiciones \ref{4.P Propiedad de m y M para unicidad}.a y \ref{4.P.Unicidades para flechas}.a, existe un único $D \in [m(A,B)]$ tal que $DuA \wedge DuB$.  Denominamos $A \downarrow B$ a este único $D$ \footnote{Se aclara que es único considerando $\cong$-equivalencia}.
+	\item [b)] Por las Proposiciones \ref{4.P Propiedad de m y M para unicidad}.b y \ref{4.P.Unicidades para flechas}.b, existe un único $E \in [M(A,B)]$ tal que $AuE \wedge BuE$. Denominamos $A \uparrow B$ a este único $E$ \footnote{Se aclara que también es único considerando $\cong$-equivalencia}.
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Si $A \in [x]$, $B \in [y]$, tenemos:
+
+\begin{description}
+	\item [Obs 5.1] Los conjuntos cociente $(u_*(A,B)_{m(A,B)})/\cong$ y $(u^*(A,B)_{M(A,B)})/\cong$ tienen cardinalidad 1 por las Proposiciones \ref{4.P Propiedad de m y M para unicidad} y \ref{4.P.Unicidades para flechas} \footnote{La Obs 5.1 es equivalente a la Proposición \ref{4.P.Unicidades para flechas}}
+	\item [Obs 5.2] Por Obs 4.3 siempre existe $M(A,B)$, por tanto $A \uparrow B$ está bien definida.
+	\item [Obs 5.3] $A \uparrow B$ tiene sentido solamente si $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$.
+	\item [Obs 5.4] $A \downarrow B$ tiene sentido solamente si $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$ y $\exists m(A,B)$
+	\item [Obs 5.5] Por la Proposición \ref{4.P.Prop basicas de M y m}.c y la Obs 5.4, se tiene que $A \downarrow B$ tiene sentido si existen $z \in \Z$ y $D \in [z]$ tales que $DuA \wedge DuB$. \footnote{Obviamente considerando que $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$ con $z \le \{x,y\}$.}
+	\item [Obs 5.6] $(A \uparrow B) \in [M(A,B)]$, $(A \downarrow B) \in [m(A,B)]$ por Definición \ref{4.D Definicion M y m} de $\uparrow$ y $\downarrow$
+	\item [Obs 5.7] Si $\exists m(A,B)$ y $\exists D \in [m(A,B)]$ tales que $DuA, DuB$, \\
+	entonces $D \cong (A \downarrow B)$ por definición \ref{5.D.Definiciones de flechas}.a de $\downarrow$.
+	\item [Obs 5.8] Si $\exists E \in [M(A,B)]$ tales que $AuE, BuE$, \\
+	entonces $E \cong (A \uparrow B)$ por definición \ref{5.D.Definiciones de flechas}.b de $\uparrow$.
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+Si $A \in [x]$, $B \in [y]$, se tienen las siguientes proposiciones:
+
+\begin{prop} \label{5.P.Proposiciones basicas de flecha arriba}
+	a) $(A \uparrow A) \cong A$\\
+	b) $Au(A \uparrow B)$ y $Bu(A \uparrow B)$\\
+	c) $AuB \Rightarrow (A\uparrow B) \cong B$\\
+	d) $(A \uparrow B) \cong (B \uparrow A)$ \\
+	e) $A \cong B \Rightarrow (A \uparrow B) \cong A$
+\end{prop}
+
+\begin{proof}
+	Si $A \in [x]$, $B \in [y]$:
+	\item [a)] Por definición de $\uparrow$, $(A\uparrow A) \in [x]$ tal que $Au(A \uparrow A)$\\
+	De donde, por Proposición \ref{3.P Prop Basicas de u}.c se tiene $(A \uparrow A) \cong A$
+	\item [b)] Por definición \ref{5.D.Definiciones de flechas} de $\uparrow$, $(A \uparrow B) \in [M(A,B)]$, tal que $Au(A \uparrow B)$ y $Bu(A \uparrow B)$
+	\item [c)] Si $AuB$ entonces $M(A,B)=y$ por Obs 4.8, así existen $(A \uparrow B), B \in [M(A,B)]$ tales que $Bu(A \uparrow B)$ y $BuB$, por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.b, $(A \uparrow B) \cong B$
+	\item [d)] Por definición \ref{5.D.Definiciones de flechas} de $B \uparrow A$, es el único $E$ respecto a $\cong$ tal que $E \in [M(A,B)]$ con $AuE$ y $BuE$, como $M(A,B)=M(B,A)$ por la Obs 4.12 y por la unicidad se tiene: $(A \uparrow B) \cong (B \uparrow A)$ 
+	\item [e)] Si $A \cong B$ entonces $AuB$ por la Proposición \ref{3.P Prop Basicas de u}.b\\
+	Así, $(A \uparrow B) \cong B$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.c. y $A \cong B$, entonces $(A \uparrow B) \cong A$. 
+\end{proof}
+
+\begin{prop} \label{5.P.Propiedades basicas de flecha abajo}
+	Si $\exists m(A,B)$, entonces se tiene lo siguiente:\\ 
+	a) $(A \downarrow A) \cong A$\\
+	b) $(A \downarrow B)uA$ y $(A \downarrow B)uB$\\
+	c) $AuB \Rightarrow (A \downarrow B) \cong A$\\
+	d) $A \downarrow B \cong B \downarrow A$ \\
+	e) $A \cong B \Rightarrow (A \downarrow B) \cong B$
+\end{prop}
+
+\begin{proof}
+	Si $A \in [x]$, $B \in [y]$, tales que $\exists m(A,B)$, tenemos:
+	\item [a)] Por definición \ref{5.D.Definiciones de flechas} de $\downarrow$, $(A \downarrow A) \in [x]$ tal que $(A \downarrow A)uA$\\
+	De donde, por Proposición \ref{3.P Prop Basicas de u}.c se tiene $A \downarrow A \cong A$
+	\item [b)] Por definición \ref{5.D.Definiciones de flechas} de $\downarrow$, $(A \downarrow B) \in [m(A,B)]$, tal que $(A \downarrow B)uA$ y $(A \downarrow B)uB$
+	\item [c)] Si $AuB$ entonces $m(A,B)=x$ por Obs 4.8, así existen $(A \downarrow B),A \in [m(A,B)]$ tales que $(A \downarrow B)uA$, $(A \downarrow B)uB$ y $AuA$ por la Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.a, $(A \downarrow B) \cong A$
+	\item [d)] Por definición \ref{5.D.Definiciones de flechas} de $B \downarrow A$ es el único $D$ respecto a $\cong$ tal que $D \in [m(B,A)]$ con $DuA$ y $DuB$, como $m(A,B)=m(B,A)$ por la Obs 4.12 y por la unicidad se tiene: $(A \downarrow B) \cong (B \downarrow A)$
+	\item [e)] Si $A \cong B$ entonces $AuB$ por la Proposición \ref{3.P Prop Basicas de u}.b\\
+	Así, $(A \downarrow B) \cong A$ por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.c y $A \cong B$ entonces $(A \downarrow B) \cong B$.
+\end{proof}
+
+\begin{prop} \label{5.P.Congruencia implica congruencia de flechas}
+	Si $z \in \Z$ tal que, $A,B \in [x]$, $C \in [z]$ y $A \cong B$ entonces:
+	\item [a)] Si $\exists m(A,C)$ y $\exists m(B,C)$ entonces $(A \downarrow C) \cong (B \downarrow C)$
+	\item [b)] $(A \uparrow C) \cong (B \uparrow C)$.
+\end{prop}
+
+\begin{proof}
+	Si $z \in \Z$ tal que $A,B \in [x]$, $C \in [z]$ y $A \cong B$:
+	\item [a)] Si $\exists m(A,C)$ y $\exists m(B,C)$ entonces se cumple que $m(A,C) = m(B,C)$ por Proposición \ref{4.P.Congruencia implica igualdad de m y M con un tercero}.a.\\
+	Por definición \ref{5.D.Definiciones de flechas} $A \downarrow C$ es el único $D$ respecto a $\cong$, tal que\\
+	$D \in [m(A,C)]$ con $DuA$ y $DuC$\\
+	Como $A \cong B$, entonces se cumple que $D \in [m(B,C)]$ tal que $DuB$ y $DuC$ por Proposición \ref{3.P Compatibilidad de u con cong}.b.\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.a, tenemos $D \cong (B \downarrow C)$\\
+	Por tanto $(A \downarrow C) \cong (B \downarrow C)$
+	\item [b)] Se cumple que $M(A,C) = M(B,C)$ por Proposición \ref{4.P.Congruencia implica igualdad de m y M con un tercero}.b.\\
+	Por definición \ref{5.D.Definiciones de flechas} $A \uparrow C$ es el único $E$ respecto a $\cong$, tal que\\
+	$E \in [M(A,C)]$ con $AuE$ y $CuE$, \\
+	Como $A \cong B$, entonces se cumple que $E \in [M(B,C)]$ tal que $BuE$ y $CuE$ por Proposición \ref{3.P Compatibilidad de u con cong}.a.\\
+	Por la unicidad en la Proposición \ref{4.P.Unicidades para flechas}.b, tenemos $E \cong (B \uparrow C)$\\
+	Por tanto $(A \uparrow C) \cong (B \uparrow C)$
+\end{proof}
+
+\begin{prop} \label{5.P Congruencia implica igualdad de M y m}
+	Sean $x,y,z,w \in \Z$, $A \in [x]$, $B \in [y]$, $C \in [z]$, $D \in [w]$
+	\begin{itemize}
+		\item[a)] Si $(A \uparrow B) \cong (C \uparrow D)$, entonces $M(A,B)=M(C,D)$.
+		\item[a)] Si además $\exists m(A,B)$ y $\exists m(C,D)$, se tiene que $(A \downarrow B) \cong (C \downarrow D)$, entonces $m(A,B)=m(C,D)$.
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z,w \in \Z$, $A \in [x]$, $B \in [y]$, $C \in [z]$, $D \in [w]$
+	\begin{itemize}
+		\item[a)] Si $(A \uparrow B) \cong (C \uparrow D)$, entonces\\
+		$A u (A \uparrow B) \cong (C \uparrow D)$, luego $Au(C \uparrow D)$, por Proposición \ref{3.P Compatibilidad de u con cong}.b, de la misma manera tenemos que $Bu(C \uparrow D)$. Además se tiene que $(C \uparrow D) \in [M(C,D)]$ por la Obs 5.6. \\
+		Así, se cumple:	$Au(C \uparrow D) \in [M(C,D)]$ y $Bu(C \uparrow D) \in [M(C,D)]$\\
+		Por definición \ref{3.D.Definicion u*}.b de $u^*$: $(C \uparrow D) \in u^*(A,B)_{M(C,D)}$.\\
+		Por tanto $M(A,B) \le M(C,D)$, por Proposición \ref{4.P Prop fundamental de m y M (antes def)}.b, ya que $M(A,B)$ es mín.\\
+		De manera similar, usando $Cu(A \uparrow B)$ y $Du(A \uparrow B)$ en el razonamiento anterior, se obtiene que $M(C,D) \le M(A,B)$.\\
+		Finalmente $M(A,B) = M(C,D)$ en $\Z$. 
+		\item[b)] Si además $\exists m(A,B)$ y $\exists m(C,D)$, se tiene que $(A \downarrow B) \cong (C \downarrow D)$, entonces\\
+		$A u (A \downarrow B) \cong (C \downarrow D)$, luego $(C \downarrow D)uA$, por Proposición \ref{3.P Compatibilidad de u con cong}.a, de la misma manera tenemos que $(C \downarrow D)uB$. Además se tiene que $(C \uparrow D) \in [m(C,D)]$ por la Obs 5.6. \\
+		Así, se cumple:	$(C \downarrow D)uA$, $(C \downarrow D)uB$ y $(C \downarrow D) \in [m(C,D)]$\\
+		Por definición \ref{3.D.Definicion u*}.a de $u_*$: $(C \downarrow D) \in u_*(A,B)_{m(C,D)}$.\\
+		Por tanto $m(A,B) \ge m(C,D)$, por Proposición \ref{4.P Prop fundamental de m y M (antes def)}.a, ya que $m(A,B)$ es max.\\
+		De manera similar, usando $(A \downarrow B)uC$ y $(A \downarrow B)uD$ en el razonamiento anterior, se obtiene que $m(C,D) \ge m(A,B)$.\\
+		Finalmente $m(A,B) = m(C,D)$ en $\Z$. 
+	\end{itemize}
+\end{proof}
+
+\begin{prop} \label{5.P. Operadores u* de flecha arriba y abajo}
+	Sean $x,y \in \Z$, $A \in [x]$ y $B\in[y]$, entonces:
+	\begin{itemize}
+		\item[a)] Si $z \ge \{x,y\}$, $u^*(A\uparrow B)_z= u^*(A)_z\cap u^*(B)_z$
+		\item[b)] Si $w \le \{x,y\}$ y $\exists m(A,B)$, $u_*(A\downarrow B)_z= u_*(A)_z \cap u_*(B)_z$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+		Sean $x,y \in \Z$, $A \in [x]$ y $B\in[y]$, entonces:
+	\begin{itemize}
+		\item[a)] Si $z \ge \{x,y\}$, tenemos las siguientes equivalencias:
+		\begin{align*}
+		D \in u^*(A\uparrow B)_z&\Leftrightarrow D \in [z] \wedge (A \uparrow B)uD \text{ por Definición \ref{3.D.Definicion u*}}\\
+		 &\Leftrightarrow D \in [z] \wedge AuD \wedge BuD \text{ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b y Definición \ref{5.D.Definiciones de flechas}.b}\\
+		  &\Leftrightarrow D \in \{C \in [z]: AuC, BuC\}\\
+		  &\Leftrightarrow D \in u^*(A,B)_z= u^*(A)_z\cap u^*(B)_z \text{ por Obs 3.9}
+		\end{align*}
+		\item[b)] Si $w \le \{x,y\}$, tenemos las siguientes equivalencias:
+		\begin{align*}
+		D \in u_*(A\downarrow B)_w &\Leftrightarrow D \in [w] \wedge Du(A \downarrow B) \text{ por Definición \ref{3.D.Definicion u*}}\\
+		&\Leftrightarrow D \in [w] \wedge DuA \wedge DuB \text{ por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b y Definición \ref{5.D.Definiciones de flechas}a}\\
+		&\Leftrightarrow D \in \{C \in [w]: CuA, CuB\}\\
+		&\Leftrightarrow D \in u_*(A,B)_w= u_*(A)_w\cap u_*(B)_w \text{ por Obs 3.9}
+		\end{align*}
+	\end{itemize}
+	
+\end{proof}
+
+\newpage
+
+\addcontentsline{toc}{section}{6. Axiomas de construcción}
+\section*{6. Axiomas de construcción}
+
+En la presente sección, se plantearán dos axiomas, para el uso adecuado de los operadores $\uparrow$ y $\downarrow$, permitiendo la identificación de los nuevos $\Z$-espacios construidos, en el marco de un comportamiento adecuado del conglomerado.\\
+
+Sean $x,y,z,w \in \Z$: 
+
+\begin{axiom} [Axioma de Construcción o Ax3]
+	Sean $x<y$, con $A \in [x]$ y $B \in [y]$ tales que $AuB$:
+	\item[a)] $(\forall z < y)(\exists C \in [z])(B \cong (A \uparrow C))$
+	\item[b)] $(\forall w > x)(\exists D \in [w])(A \cong (B \downarrow D))$
+\end{axiom}
+
+\addcontentsline{toc}{subsection}{Observaciones}
+\subsection*{Observaciones}
+
+\begin{description}
+	\item[Obs 6.1] Conforme la terminología de Ax3.a tenemos que $CuB$, por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b
+	\item[Obs 6.2] Conforme la terminología de Ax3.b tenemos que $AuD$, por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b
+	\item[Obs 6.3] Conforme la terminología de Ax3, no se puede dar que cada uno de los siguientes tres conjuntos $\{A,B\}$, $\{C,B\}$ o $\{D,A\}$ sean subconjuntos de un solo $\Z$-espacio.
+	\item[Obs 6.4] Ax3 está bien establecido, debido a que los $\Z$-espacios no son vacíos y a que cada uno de estos tiene al menos dos elementos no congruentes por Proposición \ref{2.P.Prop Ini Congruencia}.b.
+	\item[Obs 6.5] Ax3 \textit{no implica} que dados cualquiera $x,y \in \Z$, $A \in [x]$ y $B \in [y]$ exista $m(A,B)$
+	\item[Obs 6.6] El Ax3.b, implica que $\exists m(B,D)$, conforme la terminología de ese Axioma.
+\end{description}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+\begin{prop} \label{6.P.Existencia no congruente}
+	Sean $A \in [x]$ y $B \in [y]$ con $x<y$ y $AuB$, entonces 
+	\item[a)] $(\exists C \in [x])(B \cong (A \uparrow C) \wedge A \ncong C )$  
+	\item[b)] $(\exists D \in [y])(A \cong (B \downarrow D) \wedge B \ncong D)$
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$ con $x<y$ y $AuB$, entonces 
+	\item[a)] Por Ax3.a $(\exists C \in [x])(B \cong (A \uparrow C))$\\
+	Si suponemos $A \cong C$, entonces, por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.e $(A \uparrow C) \cong A$, de donde $A \cong B$ por Proposición \ref{2.P.Cong de eq}.
+	Esto implica que $x=y$, que es contradictorio.\\
+	Por tanto $A \ncong C$
+	\item[b)] Por Ax3.b $(\exists D \in [y])(A \cong (B \downarrow D))$\\
+	Si suponemos $B \cong D$, entonces, por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.e $(B \downarrow D) \cong B$, de donde $B \cong A$ por Proposición \ref{2.P.Cong de eq}.
+	Esto implica que $x=y$, que es contradictorio.\\
+	Por tanto $B \ncong D$
+\end{proof}
+
+\begin{prop} \label{6.P.Existe B en y tal que existe m}
+	Para cualquiera $x,y \in \Z$, dado $A \in [x]$ existe $B \in [y]$ tal que $\exists m(A,B)$
+\end{prop}
+
+\begin{proof}
+	Sean $x,y \in \Z$ y $A \in [x]$, además, sea $z \in \Z$ tal que $z<\{x,y\}$.\\
+	Por Proposición \ref{3.P Existencias para u}.b, existe $C \in [z]$ tal que $CuA$\\
+	Luego, por Ax3.b, como $y>z$ existe $B \in [y]$ tal que $C \cong (A \downarrow B)$\\
+	Por tanto $\exists m(A,B)$ por Obs 5.4. \footnote{Se observa que Obs. 6.5 y Proposición \ref{6.P.Existe B en y tal que existe m} no se contradicen.} 
+\end{proof}
+
+\newpage
+
+\addcontentsline{toc}{section}{7. Ejemplo de aplicación}
+\section*{7. Ejemplo de aplicación}
+
+Como un ejemplo concreto de la axiomática indicada, obtendremos los términos primitivos y los axiomas de Incidencia del sistema de Hilbert:\\
+
+\begin{itemize}
+	\item Se define la noción primitiva de \textit{Punto} como un elemento de $[0]$.
+	\item Se define la noción primitiva de \textit{Recta} como un elemento de $[1]$.
+	\item Se define la noción primitiva de \textit{Plano} como un elemento de $[2]$ 
+	\item Se define la relación primitiva \textquotedblleft\textit{yace en}\textquotedblright como la relación $t\in ([0] \times [1]) \cup ([1] \times [2])$, conforme lo señalado previamente. 
+\end{itemize}
+
+\addcontentsline{toc}{subsection}{Axiomas de Hilbert}
+\subsection*{Axiomas de Hilbert:}
+
+Tomando en cuenta que se trata de un espacio tridimensional, es decir que no se consideran objetos en $[4]$, los axiomas de Incidencia de Hilbert se pueden expresar de la siguiente manera:
+
+\begin{enumerate}
+	\item Dos puntos distintos $A$ y $B$ determinan una única recta $R$.
+	\item Dos puntos cualquiera de una recta la determinan por completo, es decir si $A$ y $B$ determinan $R$, además $A$ y $C$ también determinan $R$ con $B$ distinto de $C$ entonces $B$ y $C$ determinan $R$.
+	\item Tres puntos $A$, $B$, $C$ no situados en la misma recta, determinan un plano $\alpha$. 
+	\item Tres puntos $A$, $B$, $C$ no situados en la misma recta, determinan un plano $K$ por completo, es decir, si $A$, $B$, $D$ también determinan $K$ tales que $A$, $B$, $D$ no están en la misma recta y $C$ es distinto de $D$, entonces $A$, $C$, $D$ determinan $K$.
+	\item Si dos puntos $A$ y $B$ de la recta $R$ yacen en el plano $K$ entonces toda la recta $R$ yace en el plano $K$
+	\item Si dos planos $K$ y $L$ tienen un punto $A$ en común, entonces tienen al menos otro punto $B$ en común.
+	\item En cada recta $R$ hay al menos dos puntos $A$ y $B$, en cada plano $K$ hay al menos tres puntos $A$, $B$, $C$ que no están en la misma recta
+	\item Existen al menos cuatro puntos $A$, $B$, $C$, $D$ no situados en un mismo plano.
+\end{enumerate}
+
+\addcontentsline{toc}{subsection}{Nociones previas}
+\subsection*{Nociones previas:}
+
+Si tomamos los \textquotedblleft puntos\textquotedblright: $A,B,C,D \in [0]$, las \textquotedblleft rectas\textquotedblright: $R, S \in [1]$ y los \textquotedblleft planos\textquotedblright: $K,L \in [2]$, debemos reformular lo establecido por los axiomas con la terminología del presente documento.\\
+
+Lo primero que se debe notar es que no existen las nociones de $\Z$-espacios diferentes de $[0]$, $[1]$, $[2]$ y $[3]$ en los axiomas de Hilbert, por tanto especificaremos primero las siguientes nociones:
+
+\begin{itemize}
+	\item [a.] \textit{Puntos Distintos}, esta noción podría significar solamente que $A \ncong B$, sin embargo en el contexto debemos interpretar adicionalmente si existe o no $m(A,B)$, ya que todos los $\Z$-espacios pueden tener o no tener $\Z$-espacios contenidos comunes \footnote{Entendemos \textquotedblleft $\Z$-espacios contenidos\textquotedblright como $\Z$-espacios que están en relación $t$ o $u$ con otro, por la izquierda \footnote{\textquotedblleft$A$ está en relación $u$ por la izquierda con $R$\textquotedblright si $AuR$}}.\\
+	Además se aclara que cuando $\exists m(A,B)$, se interpreta que $m(A,B)=-1$, con base en la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.a.
+	\item [b.] \textit{Única Recta}, interpretamos la unicidad de cualquier $\Z$-espacio definida por la equivalencia $\cong$.
+	\item [c.] \textit{Puntos Determinan una Recta}, esta noción se interpreta como $(A \uparrow B) \in [1]$, lo que implica que $A$ y $B$ son puntos distintos (conforme lo mencionado en el punto a inmediatamente arriba). 
+	\item [d.] \textit{Punto en una Recta}, las nociones de \textquotedblleft estar en\textquotedblright, \textquotedblleft yacer en\textquotedblright, \textquotedblleft pertenecer a\textquotedblright, o similares se interpretan como $t$ en $AtR$ cuando se trata de $\Z$-espacios adyacentes ($[x]$ es \textit{adyacente} a $[y]$ si $|x-y|=1$ ) o también se interpretan como $u$ en $AuK$ cuando se trata de $\Z$-espacios no adyacentes.
+	\item [d.] \textit{Determinan un plano}, esta noción se interpreta para Puntos cuando $AuK, BuK, CuK$ son distintos, con $(A \uparrow B) \ncong (A \uparrow C)$, tal que $K \cong [(A \uparrow B) \uparrow (A \uparrow C)]$. Se observa que dos rectas $R$ y $S$ determinan un plano cuando son diferentes. \footnote{$R$ y $S$ son diferentes si $R \ncong S$ considerando si existe o no existe $m(R,S)$ y la restricción a los $\Z$-espacios $[0],[1],[2],[3]$}
+	\item [e.] \textit{No en la misma recta:} Tres puntos $A$, $B$, $C$ no situados en la misma recta, se entiende como $\exists m((A \uparrow B),(A \uparrow C))$
+	\item [f.] \textit{Dos planos tienen un punto en común:} Dos planos $K$, $L$ tienen un punto en común, se interpreta bajo la limitación de que el máximo $z \in \Z$ que podemos tomar es 3.
+\end{itemize}
+
+\addcontentsline{toc}{subsection}{Demostración de los Axiomas de Hilbert}
+\subsection*{Demostración de los Axiomas de Hilbert:}
+
+Ahora contamos con las herramientas para ejemplificar los conceptos de $\Z$-espacios en la axiomática de Hilbert, pasemos a demostrar cada axioma:
+
+\begin{ejem}[Axioma 1 de Hilbert]
+	Si $A,B \in [0]$ tales que $A$ y $B$ son distintos, entonces $(\exists! R \in [1])(AtR \wedge BtR)$, donde $R$ es $(A \uparrow B)$, los puntos $A$ y $B$ determinan la única recta $R$.
+\end{ejem}
+
+\begin{proof}
+	Si $A,B \in [0]$ tal que $A \ncong B$ tenemos las siguientes posibilidades conforme la noción de \textquotedblleft Puntos Distintos \textquotedblright:
+	\item[1ª] Si $\nexists m(A,B)$, así $M(A,B) = 0+1 =1$ conforme la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b.
+	\item[2ª] Si $\exists m(A,B)$, $m(A,B)=-1$, entonces $M(A,B) = 0+0-(-1) = 1$, conforme la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.a.\\
+	En ambos casos $\exists ! (A \uparrow B)$ tal que $(A \uparrow B) \in [1]$\\
+	Si llamamos $R$ a $A \uparrow B$, tenemos $AuR$ y $BuR$ (específicamente $AtR$ y $BtR$).
+\end{proof}
+
+\begin{ejem}[Axioma 2 de Hilbert]
+	Si $A,B,C \in [0]$ distintos entre sí tales que $AtR, BtR, CtR$, con $R \cong (A \uparrow B)$ y $R \cong (A \uparrow C)$ entonces $(B \uparrow C) \cong R$.
+\end{ejem}
+
+\begin{proof}
+	Si $A,B,C \in [0]$ distintos entre sí tales que $AtR, BtR, CtR$ y $R \in [1]$\\ 
+	con $R \cong (A \uparrow B)$ y $R \cong (A \uparrow C)$, como $B$ y $C$ son distintos, $B \ncong C$ y:
+	\item[a)] Si $\nexists m(B,C)$, así $M(B,C) = 0+1 =1$ conforme la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b.
+	\item[b)] Si $m(B,C)=-1$, entonces $M(B,C) = 0+0-(-1) = 1$, conforme la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.a.\\
+	En ambos casos $\exists ! (B \uparrow C)$ tal que $(B \uparrow C) \in [1]$\\
+	Como $(B \uparrow C)$ es único en $[1]$, tal que $Bu(B \uparrow C)$ y $Cu(B \uparrow C)$, además $R \in [1]$ tal que $BuR$ y $CuR$ (por Proposición \ref{3.P Compatibilidad de u con cong}.b).\\
+	Tenemos que $R \cong (B \uparrow C)$ por la Proposición \ref{4.P.Unicidades para flechas}.b.
+\end{proof}
+
+\begin{ejem}[Axioma 3 de Hilbert]
+	Sean $A,B,C \in [0]$ distintos entre sí tales que $AuK, BuK, CuK$ y $(A \uparrow B) \ncong (A \uparrow C)$ entonces $K \cong ((A \uparrow B) \uparrow(A \uparrow C))$
+\end{ejem}
+
+\begin{proof}
+	Sean $A,B,C \in [0]$ distintos entre sí	tales que $AuK, BuK, CuK$\\
+	y $(A \uparrow B) \ncong (A \uparrow C)$,\\ 
+	sabemos que $(A \uparrow B),(A \uparrow C) \in [1]$, pues $A,B,C \in [0]$ son distintos entre sí.\\
+	Como $Au(A \uparrow B)$ y $Au(A \uparrow C)$, entonces $\exists m((A \uparrow B),(A \uparrow C))$ por Proposición \ref{4.P.Prop basicas de M y m}.c\\
+	y $m((A \uparrow B), (A \uparrow C))=0$ por Obs 4.6 y Proposición \ref{4.P.A y B en x implican congruentes}.
+	Así $M((A \uparrow B),(A \uparrow C)) = 1+1-0 = 2$ por Ax 2.a\\
+	En Ax 3.b, complementado con la Proposición \ref{4.P.Unicidades para flechas}.b y la Definición \ref{5.D.Definiciones de flechas}.b habíamos caracterizado $(A \uparrow B)$, de la siguiente manera, tomando en cuenta que $M[A,B] = 1$ y que $K \in [2]$:\\
+	$(\exists (A \uparrow B) \in [1])(\forall C \in [z])(Au(A \uparrow B) \wedge Bu(A \uparrow B) \Rightarrow (A \uparrow B)uC)$, donde $M(A,B) \le z$\\
+	Tomando $K \in [2]$ como uno de los $C$, y sabiendo que $Au(A \uparrow B)$ y $Bu(A \uparrow B)$, por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b\\
+	concluimos que $(A \uparrow B)uK$ por Ax 3.b.\\
+	Seguimos el mismo razonamiento para concluir que $(A \uparrow C)uK$.\\
+	Así tenemos que $K,((A \uparrow B)\uparrow(A \uparrow C)) \in [2]$ tales que $(A \uparrow B)$ y $(A \uparrow C)$ están en relación $u$ por la izquierda con $K$ y con $((A \uparrow B)\uparrow(A \uparrow C))$\\
+	Por la proposición \ref{4.P.Unicidades para flechas}.b tenemos que $K \cong ((A \uparrow B)\uparrow(A \uparrow C))$
+\end{proof}
+
+\begin{ejem}[Axioma 4 de Hilbert]
+	Tres puntos $A,B,C$ no situados en la misma recta, determinan un plano $K$ por completo, es decir, si $A,B,D$ también determinan $K$ tales que $A,B,D$ no están en la misma recta y $C$ es distinto de $D$, entonces $A,C,D$ determinan $K$.
+\end{ejem}
+
+\begin{proof}
+	Los tres puntos $A,B,C$ diferentes, no situados en la misma recta, determinan el plano $((A \uparrow B)\uparrow(A \uparrow C))$, conforme se vio en la prueba del Axioma 3 de Hilbert. Llamemos $K$ a $((A \uparrow B)\uparrow(A \uparrow C))$ \\
+	Si $D \in [0]$ diferente de $A,B,C$, con $DuK$ y tal que $A,B,D$ no están en la misma recta.\\
+	Suponemos que $K \cong ((A \uparrow B)\uparrow(A \uparrow D))$\\
+	Como $AuK, CuK$, además $(A \uparrow C) \in [1]$\\ 
+	Tenemos que $(A \uparrow C)uK$ por la Proposición \ref{4.P Propiedad de m y M para unicidad}.b\\
+	Además como $CuK, DuK$, $(C \uparrow D) \in [1]$, por el Axioma 1 de Hilbert, ya que son diferentes.\\
+	Tenemos que $(C \uparrow D)uK$ por la Proposición \ref{4.P Propiedad de m y M para unicidad}.b\\
+	Por otra parte, $\exists m((A \uparrow C),(C \uparrow D))$ con $m((A \uparrow C),(C \uparrow D))=0$, pues $Cu(A \uparrow C)$ y $Cu(C \uparrow D)$, por Obs 4.6 y Proposición \ref{4.P.A y B en x implican congruentes}.\\
+	Por tanto $M((A \uparrow C),(C \uparrow D))=1+1-0=2$ y $(A \uparrow C)\uparrow(C \uparrow D) \in [2]$ por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.a y Definición \ref{5.D.Definiciones de flechas} de $\uparrow$.\\
+	Hemos visto que $(A \uparrow C)uK$ y que $(C \uparrow C)uK$ por definición de $K$ y de $\uparrow$.\\
+	Además, como $K, ((A \uparrow C)\uparrow(C \uparrow D)) \in [2]$\\	
+	tenemos que $K \cong ((A \uparrow C)\uparrow(C \uparrow D))$ por Proposición \ref{4.P.Unicidades para flechas}.b.
+\end{proof}
+
+\begin{ejem}[Axioma 5 de Hilbert]
+	Si dos puntos $A$ y $B$ de la recta $R$ yacen en el plano $K$ entonces toda la recta $R$ yace en el plano $K$.	
+\end{ejem}
+
+\begin{proof}
+	Sean $A,B \in [0]$, tales que $AtR, BtR$, con $RtK$, $R \in [1]$ y $K \in [2]$\footnote{Se hicieron correcciones en este punto gracias a Amanda Iglesias.}\\
+	Por otra parte estamos suponiendo que $AuK, BuK$.\\
+	Por definición de $\uparrow$, aplicando Ax2.b con $(A \uparrow B)$ como $E$ y $K$ como $C$, resulta:\\
+	$(A \uparrow B)uK$, ya que $M[A,B]=1$.\\
+	Finalmente $(A \uparrow B)tK$ pues $K \in [2]$ por definición \ref{3.D.Definicion u} de $u$.
+\end{proof}
+
+\begin{ejem}[Axioma 6 de Hilbert]
+	Si dos planos $K$ y $L$ tienen un punto $A$ en común, entonces tienen al menos otro punto $B$ en común.
+\end{ejem}
+
+\begin{proof}
+	Conforme la interpretación de \textquotedblleft dos planos tienen un punto en común\textquotedblright (el mayor $z \in \Z$ es 3 para un $\Z$-espacio), tomemos los planos $K,L \in [2]$, tales que $A \in [0]$ es tal que $AuK, AuL$.
+	De estas suposiciones, tenemos que $\exists m(K,L), m(K,L) \ge 0$ por Obs 4.5.\\
+	Con base en la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.a, tenemos $M(K,L) =2+2-m(K,L)$, por tanto $m(K,L) >0$, caso contrario $M(K,L) =4$, que contradice la interpretación mencionada. Solo queda que $m(K,L)=2$ o que $m(K,L)=1$
+	\item[Caso 1] Si suponemos $m(K,L)=2$,\\ 
+	entonces por la Proposición \ref{4.P.A y B en x implican congruentes}, $K \cong L$\\
+	Por definición \ref{3.D.Definicion u} de $u$, como $AuK$, tenemos que $\exists R \in [1]$ tal que $AtR$ y $RtK$\\
+	Como $AtR$ con $\delta(A)=\delta(R)$, por Proposición \ref{6.P.Existencia no congruente}.a, tenemos que existe $B \in [0]$ tal que $R \cong (A \uparrow B)$ y $A \ncong B$.\\
+	De aquí tenemos que $BtR$ por Obs 6.1 y así $BuK$ y $BuL$ por definición \ref{3.D.Definicion u} de $u$, tal que $A \ncong B$. 
+	\item[Caso 2] Si suponemos $m(K,L)=1$,\\
+	entonces por la proposición \ref{4.P.Prop basicas de M y m}.a, $(\exists R \in [1])(RuK \wedge RuL)$, por tanto $RtK, RtL$, por definición \ref{3.D.Definicion u} de $u$.\\
+	Por D1, tenemos que $\exists C \in [0]$ tal que $CtR$ y por tanto $CuK$ y $CuL$ por definición \ref{3.D.Definicion u} de $u$. 
+	\item[Caso 2.1] Si $A \ncong C$\\
+	entonces se cumple el requerimiento tomando $B=C$.
+	\item[Caso 2.2] Si $A \cong C$, \\
+	entonces $AtR$ por Proposición \ref{2.P.Prop Ini Congruencia}.a,	además como $\delta(A)<\delta(R)$, por Proposición \ref{6.P.Existencia no congruente}.a, tenemos que existe $B \in [0]$ tal que $R \cong (A \uparrow B)$ y $A \ncong B$.\\
+	De aquí tenemos que $BtR$ por Obs 6.1 y así $BuK$ y $BuL$ por definición de $u$, tal que $A \ncong B$. 
+\end{proof}
+
+\begin{ejem}[Axioma 7 de Hilbert]
+	\item En cada recta $R$ hay al menos dos puntos diferentes $A$ y $B$, en cada plano $K$ hay a menos tres puntos diferentes $A, B, C$ que no están en la misma recta.
+\end{ejem}
+
+\begin{proof}
+	\item [En la recta:] Por D1 de la definición \ref{1.D.Definicion t}, existe $A \in [0]$ tal que $AtR$\\
+	por Proposición \ref{6.P.Existencia no congruente}.a, tenemos que existe $B \in [0]$ tal que $A \ncong B$, con $R \cong (A \uparrow B)$.\\
+	De aquí $AtR$ y $BtR$.
+	\item [En el plano:] Por D1 de la definición \ref{1.D.Definicion t}, tenemos que existe $R \in [1]$ tal que $RtK$\\
+	por Proposición \ref{6.P.Existencia no congruente}.a, tenemos que existe $S \in [1]$ tal que $S \ncong R$, con $K \cong (R \uparrow S)$.\\
+	Como $R \ncong S$, existe $A \in [0]$ tal que $AtR \wedge A\xout{t}S$, por definición de $\ncong$\\
+	Asimismo, existe $B \in [0]$ tal que $BtS \wedge B\xout{t}R$, por definición de $\ncong$
+	De donde $AuK$, $BuK$ y $A \ncong B$
+	\item[Caso 1] Si $\nexists m(R,S)$\\
+	Por Propiedad \ref{6.P.Existencia no congruente}.a existe $C \in [0]$ tal que $R \cong (A \uparrow C)$, con $C \ncong A$\\
+	De aquí $CtR$ y $CtK$ y $C \ncong B$ (pues $B\xout{t}R$).
+	\item[Caso 2] Si $\exists m(R,S)$\\
+	En este caso $m(R,S)=0$ por la restricción mencionada de los $\Z$-espacios\\
+	Por tanto $\exists C \in [0]$ tal que $CtR, CtS$ por la Proposición \ref{4.P.Prop basicas de M y m}.a, luego $CuK$\\
+	Tenemos que $C \ncong A$ puesto que $A\xout{t}S$ y $C \ncong B$ puesto que $B\xout{t}R$
+	Finalmente $\exists A,B,C \in [0]$, diferentes entre sí, tales que $AuK, BuK, CuK$
+\end{proof}
+
+\begin{ejem}[Axioma 8 de Hilbert]
+	Existen al menos cuatro puntos $A,B,C,D \in [0]$ no situados en un mismo plano.
+\end{ejem}
+
+\begin{proof}
+	Supongamos $A,B,C \in [0]$ tales que $K=((A\uparrow B)\uparrow(A\uparrow C)) \in [2]$, y $AuK, BuK, CuK$.\\
+	Por D2 de la definición \ref{1.D.Definicion t}, existe $R \in [1]$ tal que $R \xout{t}K$ \qquad \qquad \qquad \qquad \qquad \qquad (*) \\
+	Por D1 de la definición \ref{1.D.Definicion t}, existe $E \in [0]$ tal que $EtR$, tenemos los siguientes casos:
+	\item[Caso 1] Si $E\xout{u}K$\\
+	entonces existe $D=E \in [0]$ con $D\xout{u}K$.
+	\item[Caso 2] Si $EuK$, entonces:\\
+	Por Proposición \ref{6.P.Existencia no congruente}.a, existe $D \in [0]$ tal que $D \ncong E$ y $R \cong (E \uparrow D)$\\
+	Si suponemos $DuK$ entonces $(E \uparrow D)uK$ por definición \ref{5.D.Definiciones de flechas} de $\uparrow$, de donde $RuK$.\\
+	Luego $RtK$ lo que contradice a (*).\\
+	Por tanto existe $D \in [0]$ tal que $D \xout{u} K$.
+\end{proof}
+
+\newpage
+
+\addcontentsline{toc}{section}{8. Relación $p$}
+\section*{8. Relación $p$}
+
+En la presente sección, complementamos lo señalado hasta ahora con otra noción fundamental para la Geometría Euclidiana, el \textquotedblleft \textit{Paralelismo Fuerte}\textquotedblright, expresado por la relación $p$, con sus propiedades correspondientes.\\
+
+Sean $x,y\in\Z$:
+
+\begin{defi} \label{8.D. Definicion de relacion p}
+	Si $A \in [x]$ y $B \in [y]$, entonces\\ se denota $ApB$ siempre y cuando $A \cong B \vee \nexists m(A,B)$ \footnote{Se incluye la congruencia en la definición de $p$, para que se puedan hacer particiones de elementos en un $\Z$-espacio, siguiendo el libro \cite[Artin]{Artin}.}\footnote{Se debe notar que este paralelismo es \textquotedblleft fuerte\textquotedblright debido a que no existen $\Z$-espacios comunes a los de referencia.}
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Observaciones y Comentarios}
+\subsection*{Observaciones y Comentarios}
+
+Si $A \in [x]$, $B \in [y]$, tenemos:
+
+\begin{description}
+	\item [Obs 8.1] La relación $ApB$ solamente tiene sentido si\\
+	existen $x,y \in \Z$ tales que $A \in [x]$, $B \in [y]$.
+	\item [Obs 8.2] Si tenemos que $ApB$ y $x \ne y$, entonces $A \ncong B$, por tanto $\nexists m(A,B)$.
+	\item [Obs 8.3] Si $ApB$ decimos que $A$ \textit{\textquotedblleft es fuertemente paralela a\textquotedblright} $B$
+	\item [Obs 8.4] Si $ApB$ y $A \ncong B$ entonces no tiene sentido $A \downarrow B$.
+	\item [Obs 8.5] La definición \ref{8.D. Definicion de relacion p} de $ApB$ es equivalente a $\exists m(A,B) \Rightarrow A \cong B$.
+\end{description}
+
+\begin{axiom} [Ax4] \footnote{El presente axioma determina la geometría del conglomerado como Euclidiana y el punto b es equivalente al quinto postulado de \cite[Euclides]{Euclides}, además se observa que en el resto del presente trabajo no se utilizará este Axioma, solo se lo indica para futuras referencias en próximos trabajos.}
+	Sean $x,y\in\Z$, $A \in [x]$, $B \in [y]$, con $x<y$ y $A\xout{u}B$, entonces:\\
+	a) $(\exists C\in [y])(AuC \wedge CpB)$\\
+	b) Si $(\exists D\in [y])(AuD \wedge DpB)$ entonces $D \cong C$.	
+\end{axiom}
+
+\addcontentsline{toc}{subsection}{Propiedades}
+\subsection*{Propiedades}
+
+Si $x \in \Z$, se tienen las siguientes proposiciones:
+
+\begin{prop} \label{8.P.Congruencia compatible con p}
+	Sean $A,B,C \in [x]$, tales que $A \cong B$ y $ApC$ entonces $BpC$.
+\end{prop}
+
+\begin{proof}
+	Sean $x \in \Z$ y $A,B,C \in [x]$, tales que $A \cong B$ y $ApC$, tenemos dos casos:
+	\item[a)] Si $A \cong C$ \\
+	entonces $B \cong C$ por transitividad de $\cong$, así $BpC$
+	\item[b)] Si $\nexists m(A,C)$ (ya que $ApC$)  \qquad \qquad \qquad \qquad \qquad \qquad \qquad (*)\\
+	Supongamos que $\exists m(B,C)$ entonces $\exists m(A,C)$ y $m(A,C)=m(B,C)$ por Proposición \ref{4.P.Congruencia implica igualdad de m y M con un tercero}.a, esto contradice (*).\\
+	De donde $\nexists m(B,C)$, por tanto $BpC$. 
+\end{proof}
+
+
+\begin{prop} \label{8.P.Relacion p de eq}
+	La relación $p$ es de equivalencia en $[x]$.
+\end{prop}
+
+\begin{proof}
+	Sean $x \in \Z$ y $A,B,C \in [x]$:
+	\item [a)] $A \cong A$, entonces $A \cong A \vee \nexists m(A,A)$, de donde por definición $ApA$.
+	\item [b)] Si $ApB$, entonces $A \cong B \vee \nexists m(A,B)$, entonces $B \cong A \vee \nexists m(B,A)$\\
+	Por tanto $BpA$			
+	\item [c)] Si $ApB$ y $BpC$, veamos la relación entre $A$ y $C$:\\
+	Si $\nexists m(A,C)$ entonces por definición se cumple $ApC$.\\
+	Por otra parte si suponemos que $\exists m(A,C)$,\\
+	entonces $(\exists! D \in [m(A,C)])(DuA \wedge DuC)$ \footnote{La notación $\exists!$ significa existe un único respecto de $\cong$.} por Proposición \ref{4.P.Unicidades para flechas}.a.\\
+	Así, como $m(A,B)=m(B,C)=m(A,C)$ en caso que existan, se dan los casos:
+	\subitem i) Si $A \cong B$ entonces $(\exists D \in [m(A,C)])(DuB \wedge DuC)$ así $\exists m(B,C)$\\
+	Luego $B \cong C$ porque $BpC$, por tanto $ApC$
+	\subitem ii) Si $B \cong C$ entonces $(\exists D \in [m(B,C)])(DuA \wedge DuB)$ así $\exists m(A,B)$\\
+	Luego $A \cong B$ porque $ApB$, por tanto $ApC$
+	\subitem iii) Si $\nexists m(A,B) \wedge \nexists m(B,C)$ entonces $D\xout{u}B$ (Si $DuB$ contradiría las suposiciones de no existencia, ya que $DuA$ y $DuC$).\\
+	Por otra parte, si $A \cong C$ entonces $ApC$, así (por la nota en la Proposición \ref{4.P.A y B en x implican congruentes}) tenemos $m(A,C) < x$\\
+	Aplicando Ax4.a para $D \in [m(A,C)]$ y $B \in [x]$, tenemos:\\
+	$(\exists! E \in [x])(DuE \wedge EpB)$, luego por Ax4.b $A \cong E \cong C$, de donde $ApC$.
+\end{proof}
+
+
+\newpage
+
+\addcontentsline{toc}{section}{9. Propiedad fundamental de $\cong$ en $\Z$-espacios}
+\section*{9. Propiedad fundamental de $\cong$ en $\Z$-espacios}
+
+\addcontentsline{toc}{subsection}{Propiedades de $M$ y $m$ relacionadas con $\cong$}
+\subsection*{Propiedades de $M$ y $m$ relacionados con $\cong$}
+
+\begin{prop} \label{9.P.M es x si y solo si cong}
+	Sean $A,B \in [x]$, entonces $M(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $M(A,B)=x$, entonces\\
+		$min\{w \in \Z: u^*(A,B)_w \ne \emptyset\} = x$ por definición \ref{4.D Definicion M y m} de $M(A,B)$.\\
+		Así $u^*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u^*(A,B)_x)$\\
+		por tanto $C \in [x], AuC, BuC$, implican que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Leftarrow$)] Coincide con la Obs 4.6.
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.m es x si y solo si cong}
+	Sean $A,B \in [x]$, entonces si $\exists m(A,B)$ se cumple:\\
+	$m(A,B)=x \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$ tal que $\exists m(A,B)$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $m(A,B)=x$, entonces\\
+		$max\{z \in \Z: u_*(A,B)_z \ne \emptyset\} = x$ por definición \ref{4.D Definicion M y m} de $m(A,B)$.\\
+		Así $u_*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u_*(A,B)_x)$\\
+		por tanto $C \in [x], CuA, CuB$, implican que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Leftarrow$)] Coincide con la Obs 4.6.
+	\end{description} 
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Propiedades de $\uparrow$ y $\downarrow$ relacionadas con $\cong$}
+\subsection*{Propiedades de $\uparrow$ y $\downarrow$ relacionadas con $\cong$}
+
+\begin{prop} \label{9.P.Flecha abajo es alguno ssi cong}
+	Sean $A,B \in [x]$, entonces si $\exists m(A,B)$ se cumple:\\
+	$(A \downarrow B) \cong A \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$ tal que $\exists m(A,B)$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(A \downarrow B) \cong A$, entonces\\
+		como $(A \downarrow B) \in [m(A,B)$] por Obs 5.6\\
+		$max\{z \in \Z: u_*(A,B)_z \ne \emptyset\} = x$ por la Proposición \ref{4.P Prop fundamental de m y M (antes def)}.a de $m(A,B)$.\\
+		Así $u_*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u_*(A,B)_x)$\\
+		por tanto $C \in [x], CuA, CuB$, por definición \ref{3.D.Definicion u*} de $ u_*(A,B)_x$ \\
+		esto implica que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Leftarrow$)] Coincide con la Proposición \ref{5.P.Propiedades basicas de flecha abajo}.e.
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Flecha arriba es alguno ssi cong}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(A \uparrow B) \cong A \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(A \uparrow B) \cong A$, entonces\\
+		como $(A \uparrow B) \in [M(A,B)]$ por Obs 5.6\\
+		$min\{w \in \Z: u^*(A,B)_w \ne \emptyset\} = x$ por definición \ref{4.D Definicion M y m} de $M(A,B)$.\\
+		Así $u^*(A,B)_x \ne \emptyset$, luego $(\exists C \in [x])(C \in u^*(A,B)_x)$\\
+		por tanto $C \in [x], AuC, BuC$, por definición \ref{3.D.Definicion u*} de $ u^*(A,B)_x$ \\
+		esto implica que $A \cong C, B \cong C$, por Proposición \ref{3.P Prop Basicas de u}.c.\\
+		Finalmente $A \cong B$, por Proposición \ref{2.P.Cong de eq}.
+		\item[($\Leftarrow$)] Coincide con la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.e.
+	\end{description}
+\end{proof}
+
+
+\begin{prop} \label{9.P.Cong ssi t*arriba iguales}
+	Sean $A,B \in [x]$, entonces $(A \cong B) \Leftrightarrow t^*(A) = t^*(B)$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$:
+	\begin{description}
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces:\\
+		$C \in t^*(A)$ si y solo si $C \in [x+1]$ y $AtC$, por definición \ref{1.D.Operadores t*} de $t^*(A)$\\
+		si y solo si $C \in [x+1]$ y $BtC$, por hipótesis y por Proposición \ref{2.P. Cong es compatible con t}.\\
+		si y solo si $C \in t^*(B)$ por definición \ref{1.D.Operadores t*} de $t^*(B)$\\
+		Así: $t^*(A) = t^*(B)$.
+		\item[($\Leftarrow$)] Si $t^*(A) = t^*(B)$, entonces:\\
+		Sabemos que $(A \uparrow B) \in [M(A,B)]$ por la Obs 5.6.\\
+		Por otra parte, $(\exists C \in [x+1]): AtC$, por D1 en la definición \ref{1.D.Definicion t}, luego $C \in t^*(A)$\\
+		entonces $C \in t^*(B)$, de donde $BtC$ por hipótesis.\\
+		Como $AtC \wedge BtC$ entonces  $(A \uparrow B)uC$, por Proposición \ref{3.P Prop Basicas de u}.a, Proposición \ref{4.P Propiedad de m y M para unicidad}.b y Definición \ref{5.D.Definiciones de flechas}.b.\\
+		de donde $M(A,B) \le x+1$ por la Obs 3.1 y tenemos dos posibilidades: \\
+		$M(A,B)=x$ ó $M(A,B)=x+1$, en el primer caso se cumple que $A \cong B$, consideremos el segundo caso donde $A \uparrow B \in [x+1]$.\\
+		En este caso, $(\exists D \in [x+1]) (A \uparrow B) \downarrow D \cong A$, por Ax3.b.\\
+		Luego $AtD$ con $D \in [x+1]$, por Proposición \ref{5.P.Propiedades basicas de flecha abajo}.b y Proposición \ref{3.P Prop Basicas de u}.a (nota al pie).\\
+		De aquí, $D \in t^*(A)$, por definición \ref{1.D.Operadores t*} de $t^*(A)$ y $D \in t^*(B)$ por hipótesis.\\
+		Luego $BtD$, por definición \ref{1.D.Operadores t*} de $t^*(B)$ y considerando $Bt(A \uparrow B)$, tenemos que $Bu((\A \uparrow B) \downarrow D)$, por la definición \ref{5.D.Definiciones de flechas} de $\downarrow$ y la Proposición \ref{4.P Propiedad de m y M para unicidad}.a., además $\exists m((\A \uparrow B), D)$.\\
+		Considerando que $m((A \uparrow B),D) \ge x$, por definición \ref{4.D Definicion M y m} de $m((A \uparrow B),D)$,\\
+		tenemos dos casos: que $m((A \uparrow B),D) = x+1$ ó que $m((A \uparrow B),D)= x$.\\
+		En el primer caso, $(A \uparrow B) \cong D$ por Proposición \ref{9.P.Flecha arriba es alguno ssi cong},\\
+		de donde $(A \uparrow B) \downarrow D \cong (A \uparrow B)$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.a.\\
+		De esta manera $ A \cong ((A \uparrow B) \downarrow D) \cong (A \uparrow B)$ 
+		por tanto $A \cong B$ por Proposición \ref{9.P.Flecha abajo es alguno ssi cong}.\\
+		En el segundo caso, $(A \uparrow B) \downarrow D \cong B$,\\
+		pues $Bu((A \uparrow B) \downarrow D)$ y aplicando la Proposición \ref{9.P.m es x si y solo si cong}.\\
+		Así: $A \cong ((A \uparrow B) \downarrow D) \cong B$.\\
+		En todos los casos tratados: $A \cong B$
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi para todo u*arriba iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(\forall z > x) (u^*(A)_z = u^*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(\forall z > x) (u^*(A)_z = u^*(B)_z)$, entonces\\
+		como $x+1 > x$, $u^*(A)_{x+1} = u^*(B)_{x+1}$\\
+		entonces $t^*(A)=t^*(B)$ por definición \ref{1.D.Operadores t*} de $t^*$.\\
+		Así $A \cong B$ por Proposición \ref{9.P.Cong ssi t*arriba iguales}.
+		\item[($\Leftarrow$)] Si $A \cong B$\\
+		Sea $z > x$ y sea $C \in u^*(A)_z$, entonces:\\
+		$C \in [z] \wedge AuC$ por definición \ref{3.D.Definicion u*} de $u^*$\\
+		de aquí, $BuC$, pues $A \cong B$ y Proposición \ref{3.P Compatibilidad de u con cong}.a.\\
+		entonces $C \in u^*(B)_z$, por tanto $u^*(A)_z \subset u^*(B)_z$.\\
+		De manera similar vemos que $u^*(B)_z \subset u^*(A)_z$.\\
+		Por tanto: $(\forall z > x) u^*(A)_z = u^*(B)_z$.
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi para todo u*abajo iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$(\forall z > x) (u_*(A)_z = u_*(B)_z) \Leftrightarrow A \cong B$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $(\forall z > x) (u_*(A)_z = u_*(B)_z)$, entonces\\
+		como $x-1 < x$, $u_*(A)_{x-1} = u_*(B)_{x-1}$\\
+		entonces $t_*(A)=t_*(B)$ por definición \ref{3.D.Definicion u*} de $u_*$.\\
+		Así $A \cong B$ por Obs 2.7.
+		\item[($\Leftarrow$)] Si $A \cong B$\\
+		Sea $z < x$ y sea $C \in u_*(A)_z$, entonces:\\
+		$C \in [z] \wedge CuA$ por definición \ref{3.D.Definicion u*} de $u_*$\\
+		de aquí, $CuB$, pues $A \cong B$ y Proposición \ref{3.P Compatibilidad de u con cong}.b.\\
+		entonces $C \in u_*(B)_z$, por tanto $u_*(A)_z \subset u_*(B)_z$.\\
+		De manera similar vemos que $u_*(B)_z \subset u_*(A)_z$.\\
+		Por tanto: $(\forall z < x) u_*(A)_z = u_*(B)_z$.
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi existe u*abajo iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$A \cong B \Leftrightarrow (\exists w < x) (u_*(A)_w = u_*(B)_w)$ \footnote{Esta proposición fue realizada en el Taller de Investigación I/2018, también a sugerencia de Marcos Canedo.}.
+\end{prop}
+
+\begin{proof} 
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces\\
+		como existe $x-1 < x$, por las definiciones \ref{1.D.Operadores t*}, \ref{3.D.Definicion u*} de $t_*$ y $u_*$, tenemos:\\
+		$u_*(A)_{x-1} = t_*(A) = t_*(B) = u_*(B)_{x-1}$\\
+		entonces $u_*(A)_{x-1} = u_*(B)_{x-1}$ \\
+		Así $(\exists w < x) (u_*(A)_w = u_*(B)_w)$.
+		\item[($\Leftarrow$)] Si $(\exists w < x) (u_*(A)_w = u_*(B)_w)$\\
+		Existe $D \in [w]$ tal que $DuA$ por Proposición \ref{3.P Existencias para u}.b.\\
+		Así $DuB$ por hipótesis. Así, $\exists m(A,B)$\\
+		Por tanto $Du(A \downarrow B)$ por  la Proposición \ref{4.P Propiedad de m y M para unicidad}.a.\\
+		de aquí vemos que $m(A,B) \ge w$ por Propiedad \ref{4.P Prop fundamental de m y M (antes def)} de $m$.\\
+		Existe $C \in [w]$ tal que $(C \uparrow D) \cong A$, por Ax3.a.\\
+		Como $Cu(C \uparrow D)$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b, entonces:\\
+		$CuA$ por Proposición \ref{3.P Compatibilidad de u con cong}.b. Además como $C \in [w]$, por hipótesis $CuB$.\\
+		Como $CuB$ y $DuB$, entonces $(C \uparrow D)uB$ por definición \ref{5.D.Definiciones de flechas} de $\uparrow$.\\
+		Así $AuB$ ya que $(C \uparrow D) \cong A$ y por Proposición \ref{3.P Compatibilidad de u con cong}.a.\\
+		Como $AuB$ y $A,B \in [x]$, entonces $A \cong B$ por Proposición \ref{3.P Prop Basicas de u}.c.		
+	\end{description}
+\end{proof}
+
+\begin{prop} \label{9.P.Cong ssi existe u*arriba iguales}
+	Sean $A,B \in [x]$, entonces se cumple:\\
+	$A \cong B \Leftrightarrow (\exists z > x) (u^*(A)_z = u^*(B)_z)$.
+\end{prop}
+
+\begin{proof}
+	Supongamos que $A,B \in [x]$: 
+	\begin{description} 
+		\item[($\Rightarrow$)] Si $A \cong B$, entonces\\
+		$t^*(A) = t^*(B)$ por Proposición \ref{9.P.Cong ssi t*arriba iguales}.\\
+		por tanto existe $x+1 > x$ y por las definiciones \ref{1.D.Operadores t*}, \ref{3.D.Definicion u*} de $t^*$ y $u^*$, tenemos:\\
+		$u^*(A)_{x+1} = t^*(A) = t^*(B) = u^*(B)_{x+1}$\\
+		entonces $u^*(A)_{x+1} = u^*(B)_{x+1}$ \\
+		Así $(\exists z > x) (u^*(A)_z = u^*(B)_z)$.
+		\item[($\Leftarrow$)] Si $(\exists z > x) (u^*(A)_z = u^*(B)_z)$\\
+		Existe $C \in [z]$ tal que $AuC$ por Proposición \ref{3.P Existencias para u}.a.\\
+		Así $BuC$ por hipótesis.\\
+		Por tanto $(A \uparrow B)uC$ por la Proposición \ref{4.P Propiedad de m y M para unicidad}.b.\\
+		de aquí vemos que $z \ge M(A,B)$ por definición \ref{4.P Prop fundamental de m y M (antes def)} de $M$.\\
+		Existe $D \in [z]$ tal que $(C \downarrow D) \cong A$, por Ax3.b.\\
+		Como $(C \downarrow D)uD$ por Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b, entonces:\\
+		$AuD$ por Proposición \ref{3.P Compatibilidad de u con cong}.a. Además, como $D \in [z]$, por hipótesis $BuD$.\\
+		Como $BuD$ y $BuC$, entonces $Bu(C \downarrow D)$ por definición \ref{5.D.Definiciones de flechas}  de $\downarrow$.\\
+		Así $BuA$ ya que $(C \downarrow D) \cong A$ y por Proposición \ref{3.P Compatibilidad de u con cong}.b.\\
+		Como $BuA$ y $A,B \in [x]$, entonces $A \cong B$ por Proposición \ref{3.P Prop Basicas de u}.c.		
+	\end{description}
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Propiedad fundamental de $\cong$}
+\begin{prop}[Propiedad fundamental de $\cong$] \label{9.P.Propiedad fundamental de Cong}
+	Sean $A,B \in [x]$, tal que $(A \cong B)$, entonces se cumplen las siguientes equivalencias:
+	\begin{description}
+		\item[a)] $(\exists z \in \Z) (u^*(A)_z = u^*(B)_z \vee u_*(A)_z = u_*(B)_z)$
+		\item[b)] $(\forall w > x) (u^*(A)_w = u^*(B)_w) \wedge (\forall w < x) (u_*(A)_w = u_*(B)_w)$
+		\item[c)] $t^*(A)=t^*(B)$
+		\item[d)] $t_*(A)=t_*(B)$
+	\end{description}
+\end{prop}
+
+\begin{proof}
+	Tomando en cuenta la definición de $\cong$, la Observación 2.7, las Proposiciones \ref{9.P.Cong ssi t*arriba iguales}, \ref{9.P.Cong ssi para todo u*arriba iguales}, \ref{9.P.Cong ssi para todo u*abajo iguales}, \ref{9.P.Cong ssi existe u*abajo iguales} y \ref{9.P.Cong ssi existe u*arriba iguales} se demuestra de manera trivial, considerando las propiedades lógicas:
+	\begin{description}
+		\item[a)] $p \Rightarrow (p \vee q)$
+		\item[b)] $(p \vee F) \Rightarrow p$
+	\end{description}
+\end{proof}
+
+\newpage
+
+\addcontentsline{toc}{section}{10. Generalización de $M$, $m$,$\uparrow$ y $\downarrow$}
+\section*{10. Generalización de $M$, $m$, $\uparrow$ y $\downarrow$}
+
+\begin{prop} \label{10.P Asociatividad de flecha arriba}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$ \footnote{Toda esta sección fue inspirada en los resultados de asociatividad obtenidos por Marcos Canedo en los talleres del I/2018}:\\
+	$(A \uparrow B)\uparrow C \cong A \uparrow (B\uparrow C) $
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$\\
+	Por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba} incisos b y d, tenemos lo siguiente: \\
+	$Au(A\uparrow B)$, $Bu(A\uparrow B)$, $Bu(B\uparrow C)$, $Cu(B\uparrow C)$,\\
+	$Cu((A\uparrow B)\uparrow C)$, $(A \uparrow B) u((A\uparrow B)\uparrow C)$,\\
+	$Au(A\uparrow (B\uparrow C))$, $(B \uparrow C) u(A\uparrow (B\uparrow C))$\\
+	Aplicando varias veces la Proposición \ref{3.P Rel u de orden}.c, tenemos que:\\
+	$A,B,C u ((A \uparrow B)\uparrow C)$ y $A,B,C u (A \uparrow (B\uparrow C))$\\
+	Por Definición \ref{5.D.Definiciones de flechas}.b, como $A,B u (A \uparrow (B\uparrow C))$, entonces $(A\uparrow B) u (A \uparrow (B\uparrow C))$\\
+	Además tenemos $C u (A \uparrow (B\uparrow C))$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.b, tenemos:	$ ((A \uparrow B)\uparrow C) u (A \uparrow (B\uparrow C))$ (*)\\
+	Por otra parte, por Definición \ref{5.D.Definiciones de flechas}.b, como $B,C u ((A \uparrow B)\uparrow C)$,\\
+	entonces $(B\uparrow C) u ((A \uparrow B)\uparrow C)$\\
+	Además tenemos $A u ((A \uparrow B)\uparrow C)$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.b, tenemos:	$ (A \uparrow (B\uparrow C)) u ((A \uparrow B)\uparrow C)$ (**)\\
+	Aplicando la Proposición \ref{3.P Prop Basicas de u}.d a (*) y (**), tenemos el resultado buscado:\\
+	$(A \uparrow B)\uparrow C \cong A \uparrow (B\uparrow C) $
+\end{proof}
+
+\begin{prop} \label{10.P Asociatividad general de flecha arriba}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	 $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$, entonces cualquier expresión que asocie con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n\})$, es congruente con:\\
+	$(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow A_n)$, sin cambiar el mismo orden $A_0,A_1,\dots,A_{n-1},A_n$.
+\end{prop}
+
+\begin{proof}
+	$\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	 $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$, utilizaremos inducción sobre $n \in \N$, $n \ge 2$:
+	\begin{itemize}
+		\item[a)] Sea n=2, entonces, por Proposición \ref{10.P Asociatividad de flecha arriba}, se tiene que:\\
+		$A_0 \uparrow (A_1 \uparrow A_2) \cong (A_0 \uparrow A_1) \uparrow A_2$, que es el resultado buscado, pues no existen otras maneras de asociar con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,2\})$, sin cambiar el orden $A_0,A_1,A_2$.
+		\item[b)] La hipótesis de Inducción que tomamos es que toda $\mathcal{A}$ que sea una\\
+		expresión que asocie con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n\})$, sin cambiar el orden $A_0,A_1,\dots,A_{n-1},A_n$, es tal que:\\
+		$\mathcal{A} \cong (((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow A_n)$
+		\item[c)] Lo que debemos probar es que $\mathcal{A} \uparrow A_{n+1}$, con $x_{n+1} \in \Z$ y $A_{n+1} \in [x_{n+1}]$ cumple la proposición, tomando en cuenta la hipótesis de inducción.\\
+		Se observa que las dos únicas expresiones que asocien con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n,n+1\})$, sin cambiar el orden $A_0,A_1,\dots,A_{n-1},A_n,A_{n+1}$, fuera de los considerados en $\mathcal{A}$ conforme la Hipótesis de Inducción son:\\
+		$(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow A_n)\uparrow A_{n+1}$ (*) y:\\
+		$(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}) \uparrow (A_n \uparrow A_{n+1})$ (**)\\
+		Sin embargo, por la Proposición \ref{10.P Asociatividad de flecha arriba}, tenemos que ambas expresiones (*) y (**), son congruentes por la relación $\cong$.
+	\end{itemize}
+\end{proof}
+
+\begin{prop} \label{10.P Asociatividad de flecha abajo}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X,Y \in \{A,B,C,A\downarrow B, A\downarrow C,B \downarrow C\}$, entonces:\\
+	$(A \downarrow B)\downarrow C \cong A \downarrow (B\downarrow C) $
+\end{prop}
+
+\begin{proof}
+	Sean $x,y,z \in \Z$, $A \in [x]$, $B \in [y]$ y $C \in [z]$, tales que se cumple $\exists m(X,Y)$, donde $X,Y \in \{A,B,C,A\downarrow B, A\downarrow C,B \downarrow C\}$, entonces:\\
+	Por la Proposición \ref{5.P.Propiedades basicas de flecha abajo} incisos b y d, tenemos lo siguiente: \\
+	$(A\downarrow B)uA$, $(A\downarrow B)uB$, $(B\downarrow C)uB$, $(B\downarrow C)uC$,\\
+	$((A\downarrow B)\downarrow C)uC$, $((A\downarrow B)\downarrow C)u(A \downarrow B)$,\\
+	$(A\downarrow (B\downarrow C))uA$, $(A\downarrow (B\downarrow C))u(B \downarrow C)$\\
+	Aplicando varias veces la Proposición \ref{3.P Rel u de orden}.c, tenemos que:\\
+	$((A \downarrow B)\downarrow C)u\{A,B,C\}$ y $(A \downarrow (B\downarrow C))u\{A,B,C\}$ \footnote{Esto significa que las expresiones de ternas con $\downarrow$ están $u$-relacionadas por izquierda con los objetos $A$, $B$ y $C$}\\
+	Por Definición \ref{5.D.Definiciones de flechas}.a, como $(A \downarrow (B\downarrow C))u\{A,B\}$, entonces $(A \downarrow (B\downarrow C))u(A\downarrow B)$\\
+	Además tenemos $(A \downarrow (B\downarrow C))uC$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.a, tenemos:	$ (A \downarrow (B\downarrow C))u((A \downarrow B)\downarrow C)$ (*)\\
+	Por otra parte, por Definición \ref{5.D.Definiciones de flechas}.a, como $((A \downarrow B)\downarrow C)u\{B,C\}$,\\
+	entonces $((A \downarrow B)\downarrow C)u(B\downarrow C)$\\
+	Además tenemos $((A \downarrow B)\downarrow C)uA$, nuevamente aplicando la Definición \ref{5.D.Definiciones de flechas}.a, tenemos:	$ ((A \downarrow B)\downarrow C)u(A \downarrow (B\downarrow C))$ (**)\\
+	Aplicando la Proposición \ref{3.P Prop Basicas de u}.d a (*) y (**), tenemos el resultado buscado:\\
+	$(A \downarrow B)\downarrow C \cong A \downarrow (B\downarrow C) $
+\end{proof}
+
+\begin{prop} \label{10.P Asociatividad general de flecha abajo}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	 $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$, de manera que se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in \{0,1,\dots,n\}, B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$ \footnote{Esta expresión significa que existe $m$ para todas las combinaciones posibles de los objetos $A_0,A_1,\dots,A_{n-1},A_n$ y de nuevos objetos generados por $\downarrow$ a partir de otros previamente considerados.},\\
+	entonces cualquier expresión que asocie con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n\})$, es congruente con:\\
+	$(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)$, sin cambiar el mismo orden $A_0,A_1,\dots,A_{n-1},A_n$.
+\end{prop}
+
+\begin{proof}
+	$\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$,	$A_i \in \mathcal{C}$, con $A_i \in [x_i]$,\\ de manera que se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in \{0,1,\dots,n\}, B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$,\\ utilizaremos inducción sobre $n \in \N$, $n \ge 2$:
+	\begin{itemize}
+		\item[a)] Sea n=2, entonces, por Proposición \ref{10.P Asociatividad de flecha abajo}, se tiene que:\\
+		$A_0 \downarrow (A_1 \downarrow A_2) \cong (A_0 \downarrow A_1) \downarrow A_2$, que es el resultado buscado, pues no existen otras maneras de asociar con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,2\})$, sin cambiar el orden $A_0,A_1,A_2$.
+		\item[b)] La hipótesis de Inducción que tomamos es que toda $\mathcal{A}$ que sea una\\
+		expresión que asocie con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n\})$, sin cambiar el orden $A_0,A_1,\dots,A_{n-1},A_n$, es tal que:\\
+		$\mathcal{A} \cong (((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)$
+		\item[c)] Lo que debemos probar es que $\mathcal{A} \downarrow A_{n+1}$, con $x_{n+1} \in \Z$ y $A_{n+1} \in [x_{n+1}]$ cumple la proposición, tomando en cuenta la hipótesis de inducción \footnote{Extendiendo la existencia de $m$ a los objetos $\mathcal{A}$ y $A_{n+1}$}.\\
+		Se observa que las dos únicas expresiones que asocien con paréntesis los pares de objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in \{0,1,\dots,n,n+1\})$, sin cambiar el orden $A_0,A_1,\dots,A_{n-1},A_n,A_{n+1}$, fuera de los considerados en $\mathcal{A}$ conforme la Hipótesis de Inducción son:\\
+		$(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow A_n)\downarrow A_{n+1}$ (*) y:\\
+		$(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}) \downarrow (A_n \downarrow A_{n+1})$ (**)\\
+		Sin embargo, por la Proposición \ref{10.P Asociatividad de flecha abajo}, tenemos que ambas expresiones (*) y (**), son congruentes por la relación $\cong$.
+	\end{itemize}
+\end{proof}
+
+\addcontentsline{toc}{subsection}{Observaciones y comentarios}
+\subsection*{Observaciones y comentarios:}
+
+\begin{description}
+	\item[Obs 10.1] De acuerdo a la Proposición \ref{10.P Asociatividad de flecha arriba} y por la Proposición \ref{5.P.Congruencia implica congruencia de flechas}.a,se puede observar que $M((A\uparrow B),C) = M(A,(B \uparrow C))$
+	\item[Obs 10.2] En la Proposición \ref{10.P Asociatividad general de flecha arriba} se tomaron en cuenta expresiones que no cambien el mismo orden de $A_0,A_1,\dots,A_{n-1},A_n$, sin embargo, por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.d, vemos que el orden también podría cambiar, sin que se altere el resultado de la Proposición \ref{10.P Asociatividad general de flecha arriba}.
+	\item[Obs 10.3] De acuerdo a la Proposición \ref{10.P Asociatividad de flecha abajo} y la Proposición \ref{5.P.Congruencia implica congruencia de flechas}.b, se puede observar que $m((A\downarrow B),C) = m(A,(B \downarrow C))$
+	\item[Obs 10.4] En la Proposición \ref{10.P Asociatividad general de flecha abajo} se tomaron en cuenta expresiones que no cambien el mismo orden de $A_0,A_1,\dots,A_{n-1},A_n$, sin embargo, por la Proposición \ref{5.P.Propiedades basicas de flecha abajo}.d, vemos que el orden también podría cambiar, sin que se altere el resultado de la Proposición \ref{10.P Asociatividad general de flecha abajo}.
+	\end{description}
+
+\addcontentsline{toc}{subsection}{Definiciones generalizadas}
+\subsection*{Definiciones generalizadas:}
+
+Las observaciones anteriores, llevan naturalmente a las siguientes definiciones:
+
+\begin{defi} \label{10.D M y m para n-objetos}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$:
+	\begin{itemize}
+		\item[a)] $M(A_0,A_1,\dots,A_{n-1},A_n) = M(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}), A_n)$ \footnote{Tomando en cuenta la Obs 4.6.}
+		\item[b)] Si además se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in \{0,1,\dots,n\}, B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$\\
+		$m(A_0,A_1,\dots,A_{n-1},A_n) = m(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}), A_n)$ \footnote{También tomando en cuenta la Obs 4.6.}.
+	\end{itemize}
+\end{defi}
+
+\begin{defi} \label{10.D Flechas para n-objetos}
+	Sea $n \in \N$, con $n \ge 2$ y $\forall i \in \{0,1,\dots,n\}$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$,\\ con $A_i \in [x_i]$:
+		\begin{align*}
+			\underline{\uparrow}_{\:i \in \{0,1,\dots,n\}} A_i &= (A_0 \uparrow A_1 \uparrow A_2 \dots \uparrow A_{n-1} \uparrow A_n)\\
+			& \cong (((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1})\uparrow A_n)
+		\end{align*}
+		Si además se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in \{0,1,\dots,n\}, B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$:
+		\begin{align*}
+		\underline{\downarrow}_{\:i \in \{0,1,\dots,n\}} A_i &= (A_0 \downarrow A_1 \downarrow A_2 \dots \downarrow A_{n-1} \downarrow A_n)\\
+		& \cong (((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1})\downarrow A_n)
+		\end{align*}
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Observaciones adicionales}
+\subsection*{Observaciones Adicionales:}
+
+Si $I_n = \{0,1,\dots,n\}$, tal que $n \ge 1$\footnote{El caso $n=1$ se cumple trivialmente por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b.} observamos adicionalmente que:
+
+\begin{description}
+	\item[Obs 10.5] 
+	\begin{align*}
+		M(A_0,A_1,\dots,A_{n-1},A_n) &= M(((\dots((A_0 \uparrow A_1) \uparrow A_2) \dots )\uparrow A_{n-1}), A_n)\\
+		&= M(A_0 \uparrow A_1 \uparrow A_2 \dots \uparrow A_{n-1}, A_n)\\
+		&= M(\underline{\uparrow}_{\:i \in I_{n-1}} A_i,A_n)
+	\end{align*}
+	Por la definición \ref{10.D M y m para n-objetos}\ref{10.D Flechas para n-objetos}.a y la Definición \ref{10.D Flechas para n-objetos}.a. Además que se cumple para cualquier expresión que asocie con paréntesis los pares que resultan como combinación por $\uparrow$ de los objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in I_n)$ por la Proposición \ref{10.P Asociatividad general de flecha arriba}.
+	\item[Obs 10.6] Si además se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in I_n, B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$
+	\begin{align*}
+		m(A_0,A_1,\dots,A_{n-1},A_n) &= m(((\dots((A_0 \downarrow A_1) \downarrow A_2) \dots )\downarrow A_{n-1}), A_n)\\
+		&= m(A_0 \downarrow A_1 \downarrow A_2 \dots \downarrow A_{n-1}, A_n)\\
+		&= m(\underline{\downarrow}_{\:i \in I_{n-1}} A_i,A_n)
+	\end{align*}
+	Por la definición \ref{10.D M y m para n-objetos}\ref{10.D Flechas para n-objetos}.b y la Definición \ref{10.D Flechas para n-objetos}.b. Además que se cumple para cualquier expresión que asocie con paréntesis los pares que resultan como combinación por $\uparrow$ de los objetos $A_i$ de los $\Z$-espacios $[x_i]$ $(\forall i \in I_n)$ por la Proposición \ref{10.P Asociatividad general de flecha abajo}.
+	\item[Obs 10.7] Por la Obs 10.5, tenemos que\\
+	$\underline{\uparrow}_{\:i \in I_n} A_i \cong \underline{\uparrow}_{\:i \in I_{n-1}} A_i \uparrow A_n \in [M(A_0,A_1,\dots,A_{n-1},A_n)]$
+	\item[Obs 10.8] Si además se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in I_n, B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$, por la Obs 10.6, tenemos que:\\
+	$\underline{\downarrow}_{\:i \in I_n} A_i \cong \underline{\downarrow}_{\:i \in I_{n-1}} A_i \downarrow A_n \in [m(A_0,A_1,\dots,A_{n-1},A_n)]$
+\end{description}
+
+\addcontentsline{toc}{subsection}{Órbitas generalizadas}
+\subsection*{Órbitas Generalizadas:}
+
+\begin{prop} \label{10.P u* para flechas generalizadas}
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$ se cumple:
+	\begin{itemize}
+		\item[a)] $u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z=\bigcap_{i \in I_n} u^*(A_i)_z$
+		\item[b)] 	Si además se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in I_n, B_i = A_i, j,k\in I_{i-1} \}$:\\
+		$u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_w=\bigcap_{i \in I_n} u_*(A_i)_w$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$\\
+	Procederemos por inducción sobre n:
+	\begin{itemize}
+		\item[a)] El caso $n=1$ se ha contemplado ya en la Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.a\\
+		Supongamos $u^*(\underline{\uparrow}_{\:i \in I_{n-1}} A_i)_z=\bigcap_{i \in I_{n-1}} u^*(A_i)_z$ como hipótesis de inducción\\
+		Llamemos $\mathcal{A}=\underline{\uparrow}_{\:i \in I_{n-1}} A_i$, entonces $\mathcal{A} \uparrow A_n \cong \underline{\uparrow}_{\:i \in I_n} A_i$, por Definición \ref{10.D Flechas para n-objetos}\\
+		Así tenemos:
+		\begin{align*}
+		u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z&= u^*(\underline{\uparrow}_{\:i \in I_{n-1}} A_i \uparrow A_n)_z &\text{por Proposición \ref{9.P.Cong ssi existe u*arriba iguales}}\\
+		&=u^*(\mathcal{A} \uparrow A_n)_z &\text{por definición de }\mathcal{A}\\
+		&=u^*(\mathcal{A})_z \cap u^*(A_n)_z &\text{por Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.b}\\
+		&=u^*(\underline{\uparrow}_{\:i \in I_{n-1}} A_i)_z \cap u^*(A_n)_z &\text{por Definición de }\mathcal{A}\\
+		&=\bigcap_{i \in I_{n-1}} u^*(A_i)_z \cap u^*(A_n)_z &\text{por Hipótesis de Inducción}\\
+		&=\bigcap_{i \in I_n} u^*(A_i)_z
+		\end{align*} 
+		\item[b)] Si además se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in I_n, B_i = A_i, j,k\in I_{i-1} \}$:\\
+		El caso $n=1$ se ha contemplado ya en la Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.b\\
+		Supongamos $u_*(\underline{\downarrow}_{\:i \in I_{n-1}} A_i)_z=\bigcap_{i \in I_{n-1}} u_*(A_i)_z$ como hipótesis de inducción\\
+		Llamemos $\mathcal{A}=\underline{\downarrow}_{\:i \in I_{n-1}} A_i$, entonces $\mathcal{A} \downarrow A_n \cong \underline{\downarrow}_{\:i \in I_n} A_i$, por Definición \ref{10.D Flechas para n-objetos}\\
+		Así tenemos:
+		\begin{align*}
+		u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_z&= u_*(\underline{\downarrow}_{\:i \in I_{n-1}} A_i \downarrow A_n)_z &\text{por Proposición \ref{9.P.Cong ssi existe u*abajo iguales}}\\
+		&=u_*(\mathcal{A} \downarrow A_n)_z &\text{por definición de }\mathcal{A}\\
+		&=u_*(\mathcal{A})_z \cap u_*(A_n)_z &\text{por Proposición \ref{5.P. Operadores u* de flecha arriba y abajo}.a}\\
+		&=u_*(\underline{\downarrow}_{\:i \in I_{n-1}} A_i)_z \cap u_*(A_n)_z &\text{por Definición de }\mathcal{A}\\
+		&=\bigcap_{i \in I_{n-1}} u_*(A_i)_z \cap u_*(A_n)_z &\text{por Hipótesis de Inducción}\\
+		&=\bigcap_{i \in I_n} u_*(A_i)_z
+		\end{align*} 
+	\end{itemize}
+\end{proof}
+
+\begin{defi} \label{10.D Orbitas generalizadas}
+	Naturalmente, de manera similar a la Definición \ref{3.D Orbitas}, tenemos las órbitas para las definiciones Generalizadas de flechas $\underline{\uparrow}$ y $\underline{\downarrow}$:\\
+	Sea $n \in \N$, denotamos $I_n=\{0,1,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$, tomando $z \in \Z$, $z \ge \{x_i:i \in I_n\}$ y $w \in \Z$, $w \le \{x_i:i \in I_n\}$:
+	\begin{itemize}
+		\item[a)] Llamamos a $u^*(\underline{\uparrow}_{\:i \in I_n} A_i)=\bigcup_{z \in \Z} u^*(\underline{\uparrow}_{\:i \in I_n} A_i)_z $ la \textit{Órbita generalizada superior del conjunto }$\{A_i: i\in I_n\}$.
+		\item[b)] 	Si además se cumple que $\exists m(X,Y)$, para cualquier\\ $X,Y \in \{A_i,B_j\downarrow B_k: i\in I_n, B_i = A_i, j,k\in I_{i-1} \}$:\\
+		Llamamos a $u_*(\underline{\downarrow}_{\:i \in I_n} A_i)=\bigcup_{z \in \Z} u_*(\underline{\downarrow}_{\:i \in I_n} A_i)_z $ la \textit{Órbita generalizada inferior del conjunto }$\{A_i: i\in I_n\}$
+	\end{itemize}
+\end{defi}
+
+\addcontentsline{toc}{subsection}{Teorema de Incidencia}
+\subsection*{Teorema de Incidencia:}
+
+Sea, en general para cualquier $n \in  \N$, $I_n=\{0,1,2,3,\dots,n-1,n\} \subset \N$ y además $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$. \\
+
+En toda esta sección consideraremos las mismas condiciones de existencia que la Definición \ref{10.D M y m para n-objetos}.b, es decir:
+\begin{quote}
+	Se cumple que $\exists m(X,Y)$, para cualquier 
+\end{quote}
+$X,Y \in \{A_i,B_j\downarrow B_k: i\in \{0,1,\dots,n\}, \text{ con }B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$\\
+
+Además debemos considerar que:
+\begin{quote}
+	Se cumple que $\exists m(X,Y)$, para cualquier 
+\end{quote}
+$X,Y \in \{A_i,B_j\uparrow B_k: i\in \{0,1,\dots,n\}, \text{ con }B_i = A_i, j,k\in \{0,1,\dots,i-1\}\}$\\
+
+\begin{obs}
+	En particular, conforme lo indicado antes, vemos que para cualquier $n \in \N$, con $n \ge 1$:
+	\begin{align*}
+		\exists m(\underline{\downarrow}_{\:i \in I_{n-1}} A_i,A_n)\\
+		\exists m(\underline{\uparrow}_{\:i \in I_{n-1}} A_i,A_n)
+	\end{align*}
+\end{obs}
+
+\begin{obs}
+	Por convención de índices y la Definición \ref{10.D Flechas para n-objetos} tenemos lo siguiente:
+	\begin{align*}
+		\underline{\uparrow}_{\:i \in I_0}A_i &\cong A_0\\
+		\underline{\uparrow}_{\:i \in I_1}A_i &\cong A_0 \uparrow A_1\\
+		\underline{\downarrow}_{\:i \in I_0}A_i &\cong A_0\\
+		\underline{\downarrow}_{\:i \in I_1}A_i &\cong A_0 \downarrow A_1
+	\end{align*}
+\end{obs}
+
+\begin{prop} \label{10.P.M de flecha arriba generalizada}
+	Con las condiciones indicadas previamente en esta sección, se cumple lo siguiente:
+	\[M(\underline{\uparrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{prop}
+
+\begin{proof}
+	Por las definiciones \ref{4.D Definicion M y m} y \ref{10.D Flechas para n-objetos}.a, además de la proposición \ref{4.P Ecuaciones fundamentales con M y m}.b \footnote{Además considerando la observación de $\exists m(X,Y)$ al inicio de esta sección.}, procedamos por inducción, conforme lo siguiente:
+	\begin{itemize}
+		\item[a)] Caso $n=1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, tenemos que:
+		\begin{align*}
+			M(A_0,A_1) & = x_0 + x_1 - m(A_0,A_1)\\
+			&= x_1 + \sum_{i \in I_0}(x_i-m(A_i,A_{i+1}))\\
+			&= x_1 + \sum_{i \in I_0}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+			M(\underline{\uparrow}_{\:j \in I_0}A_j,A_1) & = x_1 + \sum_{i \in I_0}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		 
+		\item[b)] Caso $n=2$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b, la Obs 5.6 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además del caso $n=1$ tenemos que:
+		\begin{align*}
+		M(A_0 \uparrow A_1, A_2) & = \delta(A_0 \uparrow A_1) + x_2 - m(A_0 \uparrow A_1, A_2)\\
+		&= x_2 + M(A_0,A_1) - m(A_0 \uparrow A_1, A_2)\\
+		&= x_2 + x_0 + - m(A_0,A_1) + x_1 - m(A_0 \uparrow A_1, A_2)\\
+		&= x_2 + \sum_{i \in I_1}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		M(\underline{\uparrow}_{\:i \in I_1}A_i,A_2) & = x_2 + \sum_{i \in I_1}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		
+		\item[c)] Caso $n=k$ (Hipótesis de inducción), para la demostración por inducción, tomamos lo siguiente como la hipótesis:
+		\[ M(\underline{\uparrow}_{\:i \in I_{k-1}}A_i,A_k)  = x_k + \sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1})) \] 
+		
+		\item[d)] Caso $n=k+1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b, la Obs 10.7 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además de la hipótesis de inducción tenemos que:
+		\begin{align*}
+		M(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1}) & = \delta(\underline{\uparrow}_{\:i \in I_k}A_i) + x_{k+1} - m(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + M(\underline{\uparrow}_{\:i \in I_{k-1}}A_i,A_k) - m(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + x_k - m(\underline{\uparrow}_{\:i \in I_k}A_i, A_{k+1}) + \sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		&= x_{k+1} + \sum_{i \in I_k}(x_i-m(\underline{\uparrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+	\end{itemize}
+	En consecuencia, por inducción, tenemos que $\forall n \in \N$:  
+	\[M(\underline{\uparrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{proof}
+
+\begin{prop} \label{10.P.m de flecha abajo generalizada}
+	Con las condiciones indicadas previamente en esta sección, se cumple lo siguiente:
+	\[m(\underline{\downarrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{prop}
+
+\begin{proof}
+	Por las definiciones \ref{4.D Definicion M y m} y \ref{10.D Flechas para n-objetos}.b, además de la proposición \ref{4.P Ecuaciones fundamentales con M y m}.a \footnote{Además considerando la observación de $\exists m(X,Y)$ al inicio de esta sección y despejando $m$ en la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.a.}, procedamos por inducción, conforme lo siguiente:
+	\begin{itemize}
+		\item[a)] Caso $n=1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b (despejando $m$) y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, tenemos que:
+		\begin{align*}
+		m(A_0,A_1) & = x_0 + x_1 - M(A_0,A_1)\\
+		&= x_1 + \sum_{i \in I_0}(x_i-M(A_i,A_{i+1}))\\
+		&= x_1 + \sum_{i \in I_0}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		m(\underline{\downarrow}_{\:j \in I_0}A_j,A_1) & = x_1 + \sum_{i \in I_0}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		
+		\item[b)] Caso $n=2$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b (despejando $m$), la Obs 5.7 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además del caso $n=1$ tenemos que:
+		\begin{align*}
+		m(A_0 \downarrow A_1, A_2) & = \delta(A_0 \downarrow A_1) + x_2 - m(A_0 \downarrow A_1, A_2)\\
+		&= x_2 + m(A_0,A_1) - M(A_0 \downarrow A_1, A_2)\\
+		&= x_2 + x_0 + - M(A_0,A_1) + x_1 - M(A_0 \downarrow A_1, A_2)\\
+		&= x_2 + \sum_{i \in I_1}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		m(\underline{\downarrow}_{\:i \in I_1}A_i,A_2) & = x_2 + \sum_{i \in I_1}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+		
+		\item[c)] Caso $n=k$ (Hipótesis de inducción), para la demostración por inducción, tomamos lo siguiente como la hipótesis:
+		\[ m(\underline{\downarrow}_{\:i \in I_{k-1}}A_i,A_k)  = x_k + \sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1})) \] 
+		
+		\item[d)] Caso $n=k+1$, por la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b (despejando $m$), la Obs 10.8 y nuevamente considerando las condiciones de existencia indicadas al principio de la sección, además de la hipótesis de inducción tenemos que:
+		\begin{align*}
+		m(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1}) & = \delta(\underline{\downarrow}_{\:i \in I_k}A_i) + x_{k+1} - M(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + m(\underline{\downarrow}_{\:i \in I_{k-1}}A_i,A_k) - M(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1})\\
+		&= x_{k+1} + x_k - M(\underline{\downarrow}_{\:i \in I_k}A_i, A_{k+1}) + \sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))\\
+		&= x_{k+1} + \sum_{i \in I_k}(x_i-M(\underline{\downarrow}_{\:j \in I_i}A_j,A_{i+1}))
+		\end{align*}
+	\end{itemize}
+	En consecuencia, por inducción, tenemos que $\forall n \in \N$:  
+	\[m(\underline{\downarrow}_{\:i \in I_{n-1}}A_i,A_n)=x_n+\sum_{i \in I_{n-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))\]
+\end{proof}
+
+\begin{defi} \label{10.D.M y m de conjuntos finitos}
+	Conforme la Definición \ref{10.D M y m para n-objetos}, con $n \in \N$ y $n \ge 1$, denotamos:
+	\begin{itemize}
+		\item[a)] $M(A_i: i \in I_n) = M(A_0,A_1,\dots,A_{n-1},A_n)$
+		\item[b)] $m(A_i: i \in I_n) = m(A_0,A_1,\dots,A_{n-1},A_n)$
+	\end{itemize}
+\end{defi}
+
+Generalizando la Proposición \ref{4.P Ecuaciones fundamentales con M y m}.b, con las definiciones \ref{10.D M y m para n-objetos} y \ref{10.D Flechas para n-objetos}, tenemos lo siguiente:
+
+\begin{prop} [Teorema de Incidencia]\label{10.T Teorema de Incidencia}
+
+	Para cualquier $n \in  \N$ sea $I_n=\{0,1,2,3,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$. Si además tenemos que $\exists m(X,Y)$, para cualquier $X,Y$  que pueden ser o $A_i$ o $B_j\downarrow B_k$, para todo $i\in I_n$ con $B_i = A_i$ y $j,k\in \{0,1,\dots,i-1\}\}$. Entonces para todo $k \in \N$ con $k \ge 1$, se cumple que:
+	\[M(A_i: i \in I_k) - m(A_i: i \in I_k) = \sum_{i \in I_{k-1}}(M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}) - m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})) \]
+
+\end{prop}
+
+\begin{proof}
+	Sean $n \in  \N$ con $I_n=\{0,1,2,3,\dots,n\} \subset \N$ y $\forall i \in  I_n$ sean $x_i \in \Z$, $A_i \in \mathcal{C}$, con $A_i \in [x_i]$. Si además tenemos que $\exists m(X,Y)$, para cualquier $X,Y$  que pueden ser o $A_i$ o $B_j\downarrow B_k$, para todo $i\in I_n$ con $B_i = A_i$ y $j,k\in \{0,1,\dots,i-1\}\}$.\\
+	Entonces para todo $k \in \N$ con $k \ge 1$, por las Proposiciones \ref{10.P.M de flecha arriba generalizada} y \ref{10.P.m de flecha abajo generalizada}, tenemos que:
+	\begin{align}
+		M(\underline{\uparrow}_{\:i \in I_{k-1}}A_i,A_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\\
+		m(\underline{\downarrow}_{\:i \in I_{k-1}}A_i,A_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))
+	\end{align}
+	Además, por las Definiciones \ref{10.D M y m para n-objetos} y \ref{10.D.M y m de conjuntos finitos}, tenemos que:
+	\begin{align}
+		M(A_i: i \in I_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1}))\\
+		m(A_i: i \in I_k)=& x_k+\sum_{i \in I_{k-1}}(x_i-M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}))
+	\end{align}
+	De las ecuaciones (3) y (4), se obtiene despejando:
+	\begin{align}
+	x_k+\sum_{i \in I_{k-1}}x_i =& M(A_i: i \in I_k) + \sum_{i \in I_{k-1}}m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})\\
+	x_k+\sum_{i \in I_{k-1}}x_i =& m(A_i: i \in I_k) + \sum_{i \in I_{k-1}}M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1})
+	\end{align}
+	Así, obtenemos de las ecuaciones (5) y (6):
+	\[ M(A_i: i \in I_k) + \sum_{i \in I_{k-1}}m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})
+	= m(A_i: i \in I_k) + \sum_{i \in I_{k-1}}M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}) \]
+	Finalmente obtenemos:
+	\[M(A_i: i \in I_k) - m(A_i: i \in I_k) = \sum_{i \in I_{k-1}}(M(\underline{\downarrow}_{\:j \in I_i} A_j,A_{i+1}) - m(\underline{\uparrow}_{\:j \in I_i} A_j,A_{i+1})) \]
+\end{proof}
+
+
+\newpage
+\addcontentsline{toc}{section}{Resumen de la Axiomática planteada}
+\section*{Resumen de la Axiomática planteada}
+
+\begin{description} 
+	\item[Axioma de Coherencia o Ax1] Sean $A,B \in [x]$ y $C \in [x+1]$, entonces\\
+	 $(BtC \wedge A \prec B) \Rightarrow AtC$.
+	\item[Axioma de Incidencia o Ax2] Sean $A, B \in \mathcal{C}$:
+	\begin{itemize} 
+		\item[a)] Si $\exists m(A,B)$ entonces existe $D \in [m(A,B)]$ tal que:\\
+		$(\forall z \le min\{\delta(A),\delta(B)\})(u_*(A,B)_z \subset u_*(D)_z)$
+		\item[b)] Existe $E \in [M(A,B)]$ tal que:\\
+		$(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z \subset u^*(E)_z)$ 
+	\end{itemize} 
+	\item [Axioma de Construción o Ax3]
+	Sean $x<y$, con $A \in [x]$ y $B \in [y]$ tales que $AuB$:
+	\begin{itemize}
+		\item[a)] $(\forall z < y)(\exists C \in [z])(B \cong (A \uparrow C))$
+		\item[b)] $(\forall w > x)(\exists D \in [w])(A \cong (B \downarrow D))$
+	\end{itemize}
+\end{description}
+
+
+\newpage
+
+
+\vspace*{100pt}
+\begin{center}
+	{\LARGE GRACIAS NUEVAMENTE A TODOS.}
+\end{center}
+
+\vspace*{100pt}
+\begin{flushright}
+	A.A.B.\\
+	aalberdi@gmail.com
+\end{flushright}
+
+%\bibliography{BibDimensiones.bib}
+\bibliographystyle{alpha}
+
+\begin{thebibliography}{9}
+	
+	\bibitem{Artin}Emil Artin, Álgebra Geométrica, Princeton University, Editorial Limusa 1992, Versión autorizada en español de la obra publicada en inglés por Interscience Publishers, Inc. New York con el título, GEOMETRIC ALGEBRA @1957, ISBN 0-471-60839-4.
+	
+	\bibitem{Euclides} Euclides, Los Elementos de la Geometría, 300 AC, como referencia: http://www.claymath.org/euclids-elements \footnote[0]{Se aclara que todas las referencias a enlaces de páginas Web se datan al mes de Mayo de 2017} 
+	
+	\bibitem{Hilbert} David Hilbert, Grundlagen der Geometrie, 1900, como referencia http://www.gutenberg.org/files/17384/17384-pdf.pdf.
+	
+	\bibitem{Tarski} Alfred Tarski, artículo The Bulletin of Symbolic Logic Volume 5, Number 2, June 1999, como referencia: http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.27.9012
+	
+	\bibitem{Stanford} V.A., Enciclopedia de Filosofía de Stanford en línea https://plato.stanford.edu/entries/epistemology-geometry/
+	https://plato.stanford.edu/entries/nonwellfounded-set-theory/
+	
+	\bibitem{Efimov} N.V.Efímov, Geometría Superior Ed. Mir
+	
+	\bibitem{Suppes} Patrick Suppes, Teoría Axiomática de Conjuntos, Ed Norma
+	
+	\bibitem{Godel} Kurt Gödel, Obras Completas, Ed. Alianza Universidad
+	
+	\bibitem{Aczel} Peter Aczel, Non-Well-Founded Sets, Center for the Study of Language and Information, 1988, CSLI lecture notes No.14), ISBN: 0-937073-21-0
+	
+	\bibitem{Canedo} Marcos Canedo, Un Modelo de Conglomerado en Racionales Positivos, 2019
+	
+\end{thebibliography}
+
+\end{document}
+

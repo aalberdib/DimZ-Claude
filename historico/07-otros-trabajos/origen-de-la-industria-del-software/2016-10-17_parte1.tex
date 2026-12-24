@@ -1,0 +1,343 @@
+% Parte 1 ------------------------------------------------------------------
+
+\chapter*{Extractos de ``El Teorema de Incompletitud de Gödel''}
+
+\section*{Definiciones}
+\begin{defi}
+  Una \textit{función numérica} $\varPhi$ es una función cuyo dominio es la clase de los números enteros no negativos (o una n-upla de los mismos) y su rango son números enteros no negativos. 
+\end{defi}
+
+\begin{defi}
+  Una función numérica $\varPhi(x_1,x_2,\dots,x_n)$ está \textit{recursivamente definida} por las funciones numéricas $\varPsi(x_1,x_2,\dots,x_{n-1})$ y $\mu(x_1,x_2,\dots,x_{n+1})$ si para todos $x_2,\dots,x_n,k$ se cumple lo siguiente: 
+  
+  \[ \varPhi(0,x_2,\dots,x_n)=\varPsi(x_2,\dots,x_n)
+  \]
+  \[ \varPhi(k+1,x_2,\dots,x_n)=\mu(k,\varPhi(k,x_2,\dots,x_n),x_2,\dots,x_n)
+  \]
+  
+\end{defi}
+  
+\begin{defi}
+  Una función numérica $\varPhi$ \textit{se deriva por sustitución} de otras funciones numéricas $\varPhi_1,\dots,\varPhi_n$, si resulta de la sustitución de algunas de las variables de una de las funciones $\varPhi_i$ con $i \leq n$ por los resultados de otras funciones.
+ \end{defi}
+
+\begin{ejem}
+ Por ejemplo: Si
+ $\varPhi(x_1,x_2)=\varPhi_1(\varPhi_2(x_1,x_2),\varPhi_3(x_2),x_1)$,\\ $\varPhi$
+  se deriva por sustitución de las funciones $\varPhi_1$, $\varPhi_2$ y $\varPhi_3$
+\end{ejem}
+ 
+\begin{defi}
+  Una función numérica $\varPhi$ se llama \textit{recursiva}, si existe una sucesión finita de funciones numéricas $\varPhi_1,\dots,\varPhi_n$, que termina en $\varPhi$ (es decir que $\varPhi=\varPhi_n$) y tiene la propiedad de que cada función $\varPhi_k$ de la sucesión es:
+  \begin{itemize}
+      \item O recursivamente definida por dos de las anteriores.
+    \item O se deriva por sustitución de algunas de las anteriores.
+    \item O es una constante
+    \item O es la función sucesor $x+1$
+    \end{itemize}
+    En este caso, se dice que las funciones $\varPhi_i$ \textit{pertenecen} a la función  $\varPhi$
+\end{defi}
+
+\begin{defi}
+  A la longitud de la sucesión más corta de funciones $\varPhi_i$, que pertenecen a la función recursiva $\varPhi$, se denomina su \textit{grado}
+\end{defi}
+
+\begin{defi}
+  Una relación $R(x_1,\dots,x_n)$ entre números naturales se llama \textit{recursiva}, si existe una función recursiva $\varPhi$ la que para todo $x_1,x_2,\dots,x_n$, se verifica que
+  \[ 
+  R(x_1,\dots,x_n) \Leftrightarrow [\varPhi(x_1,\dots,x_n)=0] 
+  \]
+\end{defi}
+
+\section*{Axiomas}
+
+Tomemos en cuenta lo siguiente:\\
+
+Se usan las abreviaciones y definiciones conforme Principia Mathematica: notación de tipo ($x_1, x_2$, etc.), $0, \vee,\equiv, \sim, \Pi, E
+, \cdot, \supset,  =$, fórmula, variable, signo,  $f$ denotando al  ``sucesor'', junto con paréntesis (y sus convencionales omisiones).\\
+
+Si $a$ es una fórmula, $v$ una variable y $b$ es un signo del mismo tipo de $v$, entendemos Subst $a(_b^v)$ por la fórmula derivada de $a$, reemplazando $b$ en lugar de $v$, donde esta última se encuentre libre.\\
+
+Sean $a$ y $b$ fórmulas, decimos que $a$ es una ``elevación de tipo'' de $b$ si a se obtiene de $b$, cuando incrementamos por el mismo factor el tipo de todas las variables que aparezcan en $b$.\\
+
+Las siguientes fórmulas se llaman ``Axiomas'':
+
+\begin{itemize}
+\item[I.]Axiomas de Peano:
+
+  $ \begin{aligned}[t]
+  \quad & 1.\quad \sim(fx_1=0)\\
+  \quad & 2. \quad fx_1=fy_1\supset x_1=y_1 \\
+  \quad & 3. \quad x_2(0) \cdot x_1\Pi(x_2(x_1)\supset x_2(fx_1))\supset x_1 \Pi (x_2(x_1))\\
+  \end{aligned}$
+
+\item[II.]Axiomas de Lógica Proposicional\\ Todas las fórmulas derivadas de los siguientes esquemas sustituyendo cualquier fórmula en lugar de $p, q, r$:
+
+  $ \begin{aligned}[t]
+   \quad & 1.\quad p\vee p \supset p \quad \quad \quad 3.\quad p \vee q \supset q \vee p \\
+  \quad & 2. \quad p \supset p \vee q \quad\quad\quad 4. \quad (p\supset q)\supset(r \vee p \supset r \vee q)\\
+  \end{aligned}$
+
+\item[III.]Axiomas de Generalización\\ Todas las fórmulas derivadas de los siguientes esquemas, sustituyendo: cualquier fórmula por $a$, cualquier variable por $v$, cualquier fórmula donde $v$ no aparezca libre por $b$, cualquier variable o $0$ o signo de la forma $f\dots fu$ idonde $u$ es $0$ o una variable de tipo 1, por $c$.
+
+  $ \begin{aligned}[t]
+  \quad & 1.\quad v\Pi(a)\supset Subst \: a(_c^v)\\
+  \quad & 2. \quad v\Pi(b\vee a)\supset b\vee v\Pi (a)\\
+  \end{aligned}$
+
+\item[IV.]Axioma de Reducibilidad\\ Toda fórmula derivada del siguiente esquema, sustituyendo por $v$ o $u$ cualquier variable de tipos n o n+1 repectivamente y por $a$ una fórmula que no contenga libre a $u$:
+
+$\quad \quad (Eu)(v\Pi (u(v) \equiv a))$
+
+\item[V.]Axioma de Igualdad\\ Toda fórmula derivada de la siguiente por elevación de tipo y la fórmula misma:
+
+$\quad \quad x_1\Pi(x_2(x_1)\equiv y_2(x_1))\supset x_2=y_2$
+
+\end{itemize}
+
+\section*{Propiedades}
+
+\begin{itemize}
+\item[I.]:
+Toda función (o relación) derivada de una función (o relación) recursiva por sustitución de funciones recursivas en logar de algunas de sus variables es recursiva; asimismo es recursiva toda función derivada de funciones recursivas cumpliendo las condiciones de la definición de "función recursiva" 
+
+
+\item[II.]
+Si $R$ y $S$ son relaciones recursivas, también lo son $\overline{R}$ y $R \vee S$ (y de esa manera también $R \wedge S$)
+
+
+\item[III.]
+Si las funciones $\varPhi(x_1,\dots,x_n)$ y $\varPsi(y_1,\dots,y_m)$ son recursivas, también lo es la relación
+\[  \varPhi(x_1,\dots,x_n)=\varPsi(y_1,\dots,y_m)
+\]
+
+
+\begin{defi}
+Si $F(x)$ es una relación, la secuencia de símbolos $\varepsilon \: x \: F(X)$ tiene el siguiente significado: el menor número $x$ para el cual se cumpla $F(x)$ y $0$ en caso que no exista tal número $x$.
+\end{defi}
+
+\item[IV.]
+Si la función $\varPhi(x_1,\dots,x_n)$ y la relación $R(x,y_1,\dots,y_m)$ son recursivas, también lo son las relaciones $S$ y $T$ siguientes:
+\[
+S(x_1,\dots,x_n,y_1,\dots,y_m) \Leftrightarrow \exists x [x \le \varPhi(x_1,\dots,x_n) \wedge R(x,y_1,\dots,y_m)]
+\]
+\[
+T(x_1,\dots,x_n,y_1,\dots,y_m) \Leftrightarrow \forall x [x \le \varPhi(x_1,\dots,x_n) \Rightarrow R(x,y_1,\dots,y_m)]
+\]
+Asimismo la función $\varPsi$ siguiente:
+\[
+\varPsi(x_1,\dots,x_n,y_1,\dots,y_m) = \varepsilon \: x \: [x \le \varPhi(x_1,\dots,x_n) \wedge R(x,y_1,\dots,y_m)]
+\]
+
+\end{itemize}
+
+\section*{Construcción del sistema formal P}
+
+Observando que las funciones de suma, producto, potenciación y las relaciones de igualdad y desigualdad son recursivas, iniciando en estos conceptos, cada una de las funciones o relaciones definidas en los puntos 1 a 45 es recursiva, donde ``$\equiv$'' es la equivalencia por definición:
+
+\begin{itemize}
+  \item[\textup{(1)}] 
+  $x/y \equiv (\exists z)[z\le x \wedge x=y \cdot z]$ 
+  \\ x es \textit{divisible} por y
+  \item[\textup{(2)}] 
+  $Prim(x) \equiv \overline{(\exists z)}[z \le x \wedge z \ne 1 \wedge z \ne x \wedge x/z] $ 
+  \\ x es un número \textit{primo}
+  \item[\textup{(3)}]
+  $ 0 Pr \: x\equiv 0$ \\
+  $ (n+1) Pr \: x\equiv \varepsilon \: y \: [y \le x \wedge Prim(y) \wedge x/y \wedge y > nPr \: x]$    
+  \\ $nPr \: x$ es el $n$-ésimo número primo contenido en $x$ (en orden de magnitud)
+  \item[\textup{(4)}]
+    $ 0! \equiv 1$\\
+    $ (n+1)! \equiv (n+1) \cdot n!$
+  \item[\textup{(5)}]
+    $ Pr(0)\equiv 0$\\
+    $Pr(n+1) \equiv \varepsilon \: y \: [y \le {Pr(n)}!+1 \wedge Prim(y) \wedge y > Pr(n)]$
+    \\ $Pr(n)$ es el $n$-ésimo número primo (en orden de magnitud)
+  \item[\textup{(6)}]
+    $ nGl \: x\equiv \varepsilon \: y \: [y \le x \wedge x/(nPr \: x)^y \wedge \overline{x/(nPr \: x)^{y+1}}] $
+    \\ $nGl \: x$ es el $n$-ésimo término de la sucesión de números ``asignados'' al número $x$ (para $n > 0$ y $n$ no mayor a la longitud de la sucesión).
+  \item[\textup{(7)}]  
+    $ l(x) \equiv \varepsilon \: y \: [y \le x \wedge yPr \: x >0 \wedge (y+1) Pr \: x =0]$
+    \\ $l(x)$ es la longitud de la sucesión de números asignados a x.
+  \item[\textup{(8)}] 
+    $ \begin{aligned}[t]
+      x*y \equiv \varepsilon \: z \: [ & z \le [Pr(l(x)+l(y))]^{x+y} 
+        \\ &\wedge \forall(n)[n \le l(x) \Rightarrow nGl \: z = nGl \: x] 
+        \\ &\wedge \forall(n)[0< n \le l(y) \Rightarrow (n+l(x))Gl \: z = nGl \: y] ] 
+    \end{aligned}$
+    \\ $x*y$ corresponde a la operación de ``juntar'' dos sucesiones finitas de números.
+  \item[\textup{(9)}]
+    $ R(x)\equiv 2^x $
+    \\ $R(x)$ corresponde a la sucesión numérica que consiste solo del número $x$ (para $x>0$).
+  \item[\textup{(10)}]
+    $ E(x)\equiv R(11)*x*R(13) $
+    \\ $E(x)$ corresponde a la operación de ``parentización'' [11 y 13 se asignan a los signos básicos ``)'' y ``)''].
+  \item[\textup{(11)}]
+    $ nVar \: x \equiv \exists z \: [13 < z \le x \wedge Prim(z) \wedge x=z^n] $
+    \\ $x$ es una ``variable'' de tipo $n$-ésimo.
+  \item[\textup{(12)}]
+    $ Var(x)\equiv \exists n \: [n \le x \wedge nVar \: x]$
+    \\ $x$ es una variable.
+  \item[\textup{(13)}]
+    $ Neg(x) \equiv R(5)*E(x)$
+    \\ $Neg(x)$ es la ``negación'' de $x$.
+  \item[\textup{(14)}]
+    $ xDis \: y\equiv E(x)*R(7)*E(y) $
+    \\ $xDis \: y$ es la ``disyunción'' de $x$ e $y$.
+  \item[\textup{(15)}]
+    $ xGen \: y\equiv Var(x) \wedge R(x)*R(9)*E(y)$
+    \\ $ xGen \: y$ es la ``Generalización'' de $y$ a partir de la variable $x$ (asumiendo que $x$ es una variable).
+  \item[\textup{(16)}]
+    $ 0N \: x\equiv x $\\
+    $(n+1)N \: x \equiv R(3)*nN \: x$
+    \\ $nN \: x$ corresponde a la operación ``colocar $n$ veces el prefijo $f$ antes de $x$''.
+  \item[\textup{(17)}]
+    $ Z(n)\equiv nN \: [R(1)] $
+    \\ $Z(n)$ es el ``signo numeral'' para el número $n$.
+  \item[\textup{(18)}]
+    $ Typ_1'(x)\equiv (\exists m,n) \{m,n \le x \wedge [m=1 \vee 1Var \: m] \wedge x=nN \: [R(m)] \} $
+    \\ $x$ es un ``signo de primer tipo''.
+  \item[\textup{(19)}]
+    $ Typ_n(x) \equiv [n=1 \wedge Typ_1'(x)] \vee [n > 1 \wedge \exists v \: \{v \le x \wedge nVar \: v \wedge x=R(v)\}] $
+    \\ $x$ es un ``signo de $n$-ésimo tipo''
+  \item[\textup{(20)}]
+    $ Elf(x) \equiv (\exists y,z,n) [y,z,n \le x \wedge Typ_n(y) \wedge Typ_{n+1}(z) \wedge x=z*E(y)] $
+    \\ $x$ es una ``fórmula elemental''.
+  \item[\textup{(21)}]
+    $ Op(x,y,z) \equiv x=Neg(y) \vee x=yDis \: z \vee \exists v \: [v \le x \wedge Var(v) \wedge x=vGen \: y]$
+    \\ $x$ resulta de una ``operación'' de negación, disyunción o generalización de $y$ y $z$.
+  \item[\textup{(22)}]
+    $ \begin{aligned}[t]
+          FR(x)\equiv & \forall n \: \{ 0 < n \le l(x) \Rightarrow Elf(nGl \: x) \vee \\ & (\exists p,q)[0<p,q<n \wedge Op(nGl \: x,pGl \: x, qGl \: x)] \} \\ & \wedge l(x) >0
+        \end{aligned}$
+    \\ $x$ es una ``sucesión de fórmulas'' de las cuales cada una es o una fórmula elemental o se obtiene de precedentes por las operaciones de negación, disjunción o generlización.
+  \item[\textup{(23)}]
+    $ Form(x) \equiv \exists n \: \{ n \le (Pr[l(x)^2])^{x \cdot [l(x)]^2} \wedge FR(n) \wedge x=[l(n)]Gl \: n \}$
+    \\ $x$ es una ``fórmula'' (es decir el último término de una sucesión de fórmulas $n$).
+  \item[\textup{(24)}]
+    $ \begin{aligned}[t]
+    vGeb \: n,x\equiv Var(v) \wedge Form(x) \wedge  (\exists a,b,c) \: &[a,b,c \le x \wedge Form(b)
+    \\ &\wedge x=a*(vGen \: b)*c
+    \\ &\wedge l(a)+1 \le n \le l(a)+l(vGen \: b)]
+    \end{aligned}$
+    \\ La variable $v$ es ``ligada'' en el $n$-ésimo lugar en x.
+  \item[\textup{(25)}]
+    $ vFr \: n,x \equiv Var(v) \wedge Form(x) \wedge v=nGl \: x \wedge n \le l(x) \wedge \overline{vGeb \: n,x} $
+    \\ La variable $v$ es ``libre''  en el $n$-ésimo lugar en x.
+  \item[\textup{(26)}]
+    $ vFr \: x\equiv \exists n \:  [n \le l(x) \wedge vFr \: n,x] $
+    \\ $v$ ``ocurre como variable libre'' en $x$ .
+  \item[\textup{(27)}]
+    $ \begin{aligned}[t]
+    Su \: x (_y^n) \equiv \varepsilon z \: &\{ z \le [Pr(l(x) +l(y)]^{x+y} \wedge \\&
+     (\exists u,v) \: [u,v \le x \wedge x=u*R(nGl \: x)*v \wedge z=u*y*v \\&\wedge n=l(u)+1)]\}
+    \end{aligned}$
+    \\ $Su \: x (_y^n)$ se obtiene de $x$ ``sustituyendo'' $y$ en lugar del $n$-ésimo término de $x$ (asumiendo que $0<n \le l(x)$).
+  \item[\textup{(28)}]
+    $ 0St \: v,x \equiv \varepsilon n \: \{ n \le l(x) \wedge vFr \: n,x \wedge \overline{\exists p \: [n<p \le l(x) \wedge vFr \: p,x]}\} \\
+    (k+1)St \: v,x \equiv \varepsilon n \: \{ n < kSt \: v,x \wedge vFr \: n,x \wedge \overline{\exists p \: [n<p \le kSt \: v,x \wedge vFr \: p,x]}\}$
+    \\ $kSt \: v,x$ es (numerando desde el final de la fórmula $x$) el ``$(k+1)$-ésimo lugar'' en $x$ en el cual $v$ es libre en $x$ (y es 0 si no existe tal lugar).
+  \item[\textup{(29)}]
+    $ A(v,x) \equiv \varepsilon n \: [n \le l(x) \wedge nSt \: v,x=0]$
+    \\ $A(v,x)$ es el ``número de lugares'' en los cuales $v$ es libre en $x$.
+  \item[\textup{(30)}]
+    $ Sb_0(x_y^v) \equiv x$ \\
+    $Sb_{k+1}( x_y^v )\equiv Su \: [Sb_k(x_y^v)]\left( \begin{array}{c}
+        kSt \: v,x \\
+        y \end{array} \right)$
+  \item[\textup{(31)}]
+    $ Sb \:(x_y^v)\equiv Sb_{A(v,x)}(x_y^v)$
+    \\ Donde $ Sb \:(x_y^v)$ es la fórmula ``derivada'' de x, donde reemplazamos las ocurrencias de $v$, cuando está libre, por $y$.
+  \item[\textup{(32)}]
+    $ xImp \: y \equiv Neg[(x)]Dis \:y$ \\
+    $ xCon \: y \equiv Neg\{[Neg(x)]Dis \: [Neg(y)]\}$\\
+    $ xAeq \: y \equiv (xImp \: y) Con \: (yImp \: x)$\\
+    $vEx \: y \equiv Neg \{ vGen \: [Neg(y)]\}$
+  \item[\textup{(33)}]
+    $ \begin{aligned}[t]
+        nTh \: x \equiv \varepsilon y \: \{ y \le x^{(x^n)} & \wedge 
+         (\forall k) \: [k \le l(x)    \Rightarrow \\
+         &(kGl \: x \le 13 \wedge kGl \: y = kGl \: x) \\
+         &\vee (kGl \: x > 13 \wedge kGl \: y=kGl \: x \cdot [1Pr \: (kGl \: x)]^n)]\}
+        \end{aligned}$
+    \\ $n Th \: x$ es la $n$-ésima ``elevación de tipo'' de $x$ (en caso que $x$ y $n Th \: x$ sean fórmulas).
+  \item[\textup{(34)}]
+    $Z-Axi(x) \equiv (x=z_1 \vee x=z_2 \vee x=z_3)$
+    \\ donde los números determinados $z_1,z_2,z_3$ corresponden a cada uno de los tres los Axiomas de Peano respectivamente.
+  \item[\textup{(35)}]
+  $ 
+   A_1-Axi(x)\equiv (\exists y) \: [y \le x \wedge Form(y) \wedge x=(yDis \: y)Imp \: y]\\
+   A_2-Axi(x)\equiv (\exists y,z) \: [y,z \le x \wedge Form(y)\wedge Form(z) \wedge x=(yImp \: (yDis \:z)]\\
+   \begin{aligned}[t]
+   A_3-Axi(x)\equiv (\exists y,z) \: & [y,z \le x \wedge Form(y)\wedge Form(z) \\
+   &\wedge x=((yDis \:z)Imp \: (zDis \:y)]
+   \end{aligned}\\
+   \begin{aligned}[t]
+   A_4-Axi(x)\equiv (\exists y,z,w) \: & \{y,z,w \le x \wedge Form(y)\wedge Form(z)\wedge Form(w)\\
+   & \wedge x=(yImp \: z)Imp \: [(wDis \:y)Imp \: (wDis \:z)] \}   
+   \end{aligned}$
+   \\ En cada uno de los casos, $x$ es una fórmula ``derivada por sustitución'' en los esquemas axiomáticos de la lógica proposicional.
+  \item[\textup{(36)}]
+    $ A-Axi(x)\equiv A_1-Axi(x)\vee A_2-Axi(x)\vee A_3-Axi(x)\vee A_4-Axi(x)$
+    \\ $x$ es una fórmula derivada por sustitución en algún axioma de la lógica proposicional.
+  \item[\textup{(37)}]
+    $ \begin{aligned}[t]
+       Q(z,y,u)\equiv (\exists n,m,w) \: &[n \le l(y) \wedge m \le l(z) \wedge w \le z \\ &\wedge w=mGl \: x \wedge wGeb \: n,y \wedge vFr \: n,y]
+       \end{aligned}$
+    \\ $z$ no contiene ninguna ``variable ligada en $y$ en una posición'' donde $v$ se encuentra libre.
+  \item[\textup{(38)}]
+    $ \begin{aligned}[t]
+    L_1-Axi(x)\equiv (\exists v,y,z,n) \: &\{ v,y,z,n \le x \wedge nVar \: v \wedge Typ_n(z) \wedge Form(y)\\& \wedge Q(z,y,v) \wedge x=(vGen \: y)Imp \: [Sb(_z^v)] \}
+       \end{aligned}$
+    \\ $x$ es una fórmula derivada del primer esquema de axiomas de Generalización, por sustitución.
+  \item[\textup{(39)}]
+     $ \begin{aligned}[t]
+        L_2-Axi(x)\equiv (\exists v,q,p) \: &\{ v,q,p \le x \wedge Var(v) \wedge Form(p)\wedge vFr \: p\wedge Form(q)\\& \wedge x=[vGen \: (pDis \: q)]Imp \: [pDis \: (vGen \: q)] \}
+           \end{aligned}$
+    \\$x$ es una fórmula derivada del segundo esquema de axiomas de Generalización por sustitución.
+  \item[\textup{(40)}]
+         $ \begin{aligned}[t]
+            R-Axi(x)\equiv (\exists u,v,y,n) \: &[ x,v,y,n \le x \wedge nVar \: v \wedge (n+1)Var \: u \wedge uFr \: y\\& \wedge Form(y) \wedge x=uEx \: \{vGen \: [[R(u)*\exists(R(v))]\: Aeq \: y]\}]
+            \end{aligned}$
+    \\ $x$ es una fórmula derivada del esquema de axioma de Reducibilidad por sustitución.
+  \item[\textup{(41)}]
+    $ M-Axi(x)\equiv \exists n \: [n \le x \wedge x=nTh \: z_4]$
+    \\ donde el número determinado $z_4$ corresponde a al Axioma de Igualdad.
+  \item[\textup{(42)}]
+    $ Axi(x) \equiv Z-Axi(x) \vee A-Axi(x) \vee L_1Axi(x) \vee L_2-Axi(x) \vee R-Axi(x) \vee M-Axi(x)$
+    \\ $x$ es un ``axioma''.
+  \item[\textup{(43)}]
+    $ Fl(x,y,z) \equiv y=zImp \: x \vee \exists v \: [v \le x \wedge Var(v) \wedge x=vGen \: y]$
+    \\ $x$ es una ``consecuencia inmediata'' de $y$ y $z$.
+  \item[\textup{(44)}]
+    $ \begin{aligned}[t]
+    Bw(x)\equiv (\forall n) \: &\{ 0< n \le l(x) \Rightarrow Axi(nGl \: x) \vee (\exists p,q) \: [0 < p,q < n \\ & \wedge Fl(nGl\: x,pGl \: x, qGl \: x)]\} \wedge l(x) > 0
+    \end{aligned}$
+    \\ $x$ es un ``esquema de demostración'' (una sucesión finita de fórmulas, donde cada una de ellas es o un axioma o una consecuencia inmediata de dos anteriores).
+  \item[\textup{(45)}]
+    $ xB \:y \equiv Bw(x) \wedge [l(x)]Gl \: x =y$
+    \\ $x$ es una ``prueba'' de la fórmula $y$.
+  \item[\textup{(46)}]
+    $ Bew(x) \equiv (\exists y)\: yB \: x$
+    \\ $x$ es una ``fórmula demostrable''. Este es el único de los conceptos 1-46 que no se puede decir que es recursivo.
+  \end{itemize}
+
+
+
+\begin{itemize}
+\item[V.]
+A cada relación recursiva $R(x_1,\dots,x_n)$ le corresponde un signo relacional $r$ de n-lugares (con variables libres $u_1,u_2,\dots,u_n$) tales que para cada n-upla de números $(x_1,\dots,x_n)$ se cumple lo siguiente:
+\[
+R(x_1,\dots,x_n)\Rightarrow Bew\left[Sb\left(r \begin{array}{ccc}
+u_1 & \dots & u_n \\
+Z(x_1) & \dots & Z(x_n) \end{array} \right)\right]
+\]
+\[
+\overline{R}(x_1,\dots,x_n)\Rightarrow Bew\left[Neg \: Sb\left(r \begin{array}{ccc}
+u_1 & \dots & u_n \\
+Z(x_1) & \dots & Z(x_n) \end{array} \right)\right]
+\]
+\end{itemize}
+
+Esto puede ser vagamente formulado, indicando que: cada relación recursiva primitiva es definible en el sistema P (interpretado de manera usual), independientemente de la interpretación que se le de a las fórmulas de P.
+

@@ -1,0 +1,588 @@
+% Capítulo 2 ------------------------------------------------------------------
+
+\chapter{Preliminares Algebraicos}
+
+\section{Álgebras}
+\begin{defi}
+  Un \textit{tipo} $\tipo{T}$ es un conjunto $T$ provisto de una aplicación
+  $\func{\ari}{T}{\N}$ de $T$ en el conjunto de los números enteros no
+  negativos. Escribiremos $\tipo{T}=(T,\ari)$, o simplemente $T$, abusando de
+  la notación. Es también conveniente escribir $T_n=\{t\in T:\ari(t)=n\}$, para
+  $n\in\N$.
+\end{defi}
+
+\begin{defi}
+  Un \textit{álgebra} $A$ \textit{de tipo} $T$, o una $T$-\textit{álgebra}, es
+  un conjunto $A$ provisto de una aplicación $\func{t_A}{A^{\ari(t)}}{A}$ para
+  cada $t\in T$. Los elementos $t\in T_n$ se llaman operaciones $n$-arias de
+  $T$-álgebra.
+\end{defi}
+
+\begin{defi}
+  Dos $T$-álgebras $A$ y $B$ se llaman \textit{iguales} si y sólo si $A=B$ y
+  $t_A=t_B$ para todo $t\in T$.
+\end{defi}
+
+\begin{ejem}
+Sean $A=B=\{0,1\}$ dos conjuntos y sea $A^0=B^0=\{\vacio\}$. Consideremos las
+operaciones
+\begin{alignat*}{3}
+  +\colon A^2&\To A &\qquad 0_A\colon A^0&\To A &\qquad 0_B\colon B^0&\To B\\
+  (a,b)&\longmapsto a+b &\qquad \vacio&\longmapsto0 &\qquad
+  \vacio&\longmapsto1.
+\end{alignat*}
+Si ponemos $\tipo{T}_1=(\{0_A,+\},\ari)$ y $\tipo{T}_2=(\{0_B,+\},\ari)$, donde
+$\ari(0_A)=\ari(0_B)=0$ y $\ari(+)=2$. Entonces $A$ es una $T_1$-álgebra y una
+$T_2$-álgebra, siendo ambas $T$-álgebras distintas.
+\end{ejem}
+
+\begin{ejem}
+Los anillos pueden ser considerados como álgebras de tipo
+$\tipo{T}=(\{0,-,+,\cdot\},\ari)$, donde $\ari(0)=0$, $\ari(-)=1$, y
+$\ari(+)=\ari(\cdot)=2$. Las operaciones están dadas por
+\begin{alignat*}{4}
+  0\colon\{\vacio\}&\To A &\qquad -\colon A&\To A &\qquad +\colon A^2&\To A
+  &\qquad \cdot\colon A^2&\To A\\
+  \vacio&\longmapsto0 &\qquad a&\longmapsto-a &\qquad (a,b)&\longmapsto a+b
+  &\qquad (a,b)&\longmapsto a\cdot b.
+\end{alignat*}
+\end{ejem}
+
+\begin{ejem}
+Si $A$ es un anillo, entonces todo $A$-módulo $M$ puede ser considerado como
+un ejemplo de $T$-álgebra de tipo $\tipo{T}=(\{0,-,+\}\cup A,\ari)$, donde
+$\ari(0)=0$, $\ari(-)=1$, $\ari(+)=2$, y $\ari(a)=1$ para todo $a\in A$. Las
+operaciones están dadas por
+\begin{alignat*}{4}
+  0\colon\{\vacio\}&\To M &\qquad -\colon M&\To M &\qquad
+  +\colon M^2&\To M &\qquad a\colon M&\To M\\
+  \vacio&\longmapsto0 &\qquad m&\longmapsto-m &\qquad
+  (m,n)&\longmapsto m+n &\qquad m&\longmapsto am.
+\end{alignat*}
+\end{ejem}
+
+\begin{ejem}
+Sea $A$ un anillo dado. Si $B$ es anillo que contiene a $A$ como un subanillo,
+$B$ puede verse como una $T$-álgebra de tipo $\tipo{T}=(\{0,-,+,\cdot\}\cup A
+,\ari)$, donde $\ari(0)=0$, $\ari(-)=1$, $\ari(+)=\ari(\cdot)=2$, y $\ari(a)=0$
+para todo $a\in A$. Las operaciones están dadas por
+\begin{gather*}
+  0\colon\vacio\longmapsto0\in A,\qquad -\colon b\longmapsto-b, \qquad
+  +\colon(b,c)\longmapsto b+c,\\
+  \cdot\colon(b,c)\longmapsto b\cdot c,\qquad a\colon\vacio\longmapsto a.
+\end{gather*}
+\end{ejem}
+
+\begin{defi}
+  Sea $A$ una $T$-álgebra. Un subconjunto $B$ de $A$ se llama una
+  $T$-\textit{subálgebra} de $A$, si forma una $T$-álgebra dotándola de las
+  operaciones que son restricción de las operaciones de $A$ a $B$. Esto es, si
+  para cada $t\in T$ y $n=\ari(t)$ se verifica que
+  \[ \Func{t}{A^{\ari(t)}}{A}\quad\text{implica}\quad
+     \Func{t|_{B^{\ari(t)}}}{B^{\ari(t)}}{B}. \]
+\end{defi}
+
+Sea $\{B_i:i\in I\}$ una familia arbitraria de subálgebras de $A$, entonces su
+intersección $\bigcap_{i\in I}B_i$ es una subálgebra de $A$. En efecto, sea
+$i\in I$ y
+\[ \Func{t|_{B_i^{\ari(t)}}}{B_i^{\ari(t)}}{B_i}, \]
+luego si $(b_{i_1},b_{i_2},\dots,b_{i_{\ari(t)}})\in B_i^{\ari(t)}$, entonces
+$t(b_{i_1},b_{i_2},\dots,b_{i_{\ari(t)}})\in B_i$. Sea
+\[ (b_1,b_2,\dots,b_{\ari(t)})\in\Bigl(\bigcap_{i\in I}B_i\Bigr)^{\ari(t)}, \]
+entonces para cada $j\in\{1,\dots,\ari(t)\}$ se tiene que $b_j\in\bigcap_{i\in
+I}B_i$, de donde, para cada $i\in I$ tenemos que $b_j\in B_i$, luego para cada
+$i\in I$ tenemos $(b_1,b_2,\dots,b_{\ari(t)})\in B_i^{\ari(t)}$; así para cada
+$i\in I$ tenemos $t(b_1,b_2,\dots,b_{\ari(t)})\in B_i$, de donde
+$t(b_1,b_2,\dots,b_{\ari(t)})\in\bigcap_{i\in I}B_i$, lo que prueba lo que
+queríamos.
+
+Dado un subconjunto cualquiera $X$ de una $T$-álgebra $A$, la menor
+subálgebra de $A$ que contiene a $X$ es
+\[ \bigcap\{U:\text{$U$ subálgebra de $A$}, U\supseteq X\}. \]
+A esta subálgebra se la llama \textit{subálgebra generada por} $X$ y la
+denotamos por $\gen{X}_T$, o por $\gen{X}$ si no hay riesgo de confusión.
+
+\begin{ejem}
+Veremos que $\vacio$ es una subálgebra de $A$ si y sólo si $T_0=\vacio$. Por
+definición, $T_0=\{t\in T:\ari(t)=0\}$, luego $\vacio$ es una subálgebra de $A$
+si y sólo si $\func{t|_\vacio}{\vacio^{\ari(t)}}{\vacio}$, para todo $t\in T$.
+Luego $\vacio^{\ari(t)}=\vacio$ si y sólo si $\ari(t)>0$; si $\ari(t)=0$
+entonces $\vacio^{\ari(t)}=\{\vacio\}$. Sea $T=T_0\cup T_0^*$, donde
+$T_0^*=\{t\in T:\ari(t)>0\}$, entonces $T_0\cap T_0^*=\vacio$. Si $t\in T_0$,
+entonces $\func{t|_\vacio}{\{\vacio\}}{\vacio}$, una contradicción; luego
+$T_0=\vacio$. Si $T_0=\vacio$, entonces $t\in T_0^*$ de donde
+$\func{t|_\vacio}{\vacio}{\vacio}$ lo que implica que $\vacio$ es una
+subálgebra de $A$.
+\end{ejem}
+
+Si $A$ es una $T$-álgebra y $B$ es una subálgebra de $A$ y $\vacio\subset B$,
+entonces $\gen{\vacio}$ es una subálgebra de $B$.
+
+\begin{ejem}
+Los grupos se pueden considerar como casos especiales de $T$-álgebras con
+$\tipo{T}=(\{*\},\ari)$ donde $\ari(*)=2$ y $\func{*}{G\times G}{G}$, y también
+de $T'$-álgebras con $\tipo{T}'=(\{e,i,*\},\ari)$ donde $\ari(e)=0$,
+$\ari(i)=1$, $\ari(*)=2$, y $\func{e}{\{\vacio\}}{G}$, $\func{i}{G}{G}$, y
+$\func{*}{G\times G}{G}$. Probaremos primero que toda $T'$-subálgebra de un
+grupo es un subgrupo, pero no toda $T$-subálgebra no vacía es necesariamente
+un subgrupo. Veamos, sean $G$ un grupo y una $T'$-álgebra y sea $H$ una
+$T'$-subálgebra de $G$, entonces $\func{e|_H}{\{\vacio\}}{H}$,
+$\func{i|_H}{H}{H}$, $\func{*|_H}{H\times H}{H}$, luego $H$ es un grupo. Por
+otro lado, sea $a\in G$ con $a\neq e$, entonces $\gen{a}_T$ es una
+$T$-subálgebra de $G$, donde
+\[ \gen{a}_T=\{a^n:n>0\},\qquad a^1=a,\quad a^p=a^{p-1}*a. \]
+Si existe $n>0$ tal que $a^n=e$, entonces $\gen{a}_T$ es un grupo. Si para
+todo $n>0$ se tiene que $a^n\neq e$, entonces $\gen{a}_T$ no es un grupo.
+
+Ahora probaremos que si $G$ es un grupo finito entonces toda $T$-subálgebra no
+vacía de $G$ es ella misma un grupo. Entonces, sea $H$ una $T$-subálgebra no
+vacía de $G$. $\bigcap_{a\in H}\gen{a}_T$ es una $T$-subálgebra de $G$. Para
+cada $a\in H$, como $\gen{a}_T$ es una $T$-subálgebra de $H$, entonces
+$\bigcap_{a\in H}\gen{a}_T$ es una $T$-subálgebra de $H$. Como para todo $a\in
+H$ se tiene que $a\in\gen{a}_T$, entonces $H$ es una $T$-subálgebra de
+$\bigcap_{a\in H}\gen{a}_T$. Por lo tanto, $\bigcap_{a\in H}\gen{a}_T=H$.
+\end{ejem}
+
+\begin{defi}
+  Sean $A$ y $B$ $T$-álgebras. Un \textit{homomorfismo} de $A$ en $B$ es una
+  aplicación $\func{\varphi}{A}{B}$ tal que para todo $t\in T$ y
+  $a_1,\dots,a_n\in A$ ($n=\ari(t)$), se tiene que
+  \[ \varphi(t_A(a_1,\dots,a_n))=t_B(\varphi(a_1),\dots,\varphi(a_n)). \]
+  Equivalentemente, el diagrama
+  \[ \xymatrix{A^n\ar[r]^{t_A}\ar[d]_{\varphi^n} & A\ar[d]^\varphi\\
+               B^n\ar[r]_{t_B} & B} \]
+  debe conmutar, i.e., $\varphi\circ t_A=t_B\circ\varphi^n$.
+\end{defi}
+
+Sean $\func{\varphi}{A}{B}$ y $\func{\psi}{B}{C}$ dos homomorfismos, veamos
+que la composición $\func{\psi\circ\varphi}{A}{C}$ es un homomorfismo. Si
+$n=\ari(t)$, entonces tenemos
+\begin{alignat*}{2}
+  \varphi^n\colon A^n&\To B^n &\qquad \psi^n\colon B^n&\To C^n\\
+  (a_i)_{i=1}^n&\longmapsto(\varphi(a_i))_{i=1}^n &\qquad
+  (b_i)_{i=1}^n&\longmapsto(\psi(b_i))_{i=1}^n
+\end{alignat*}
+de donde
+\[ (\psi^n\circ\varphi^n)(a_i)_{i=1}^n=\psi^n(\varphi(a_i))_{i=1}^n=
+   ((\psi\circ\varphi)(a_i))_{i=1}^n=(\psi\circ\varphi)^n(a_i)_{i=1}^n. \]
+Luego tenemos el diagrama con cuadrados conmutativos
+\[ \xymatrix{A^n\ar[r]^{t_A}\ar[d]_{\varphi^n} & A\ar[d]^\varphi\\
+             B^n\ar[r]^{t_B}\ar[d]_{\psi^n} & B\ar[d]^\psi\\
+             C^n\ar[r]^{t_C} & C} \]
+entonces
+\[ \psi\circ\varphi\circ t_A=\psi\circ(t_B\circ\varphi^n)=
+   (\psi\circ t_B)\circ\varphi^n=t_C\circ\psi^n\circ\varphi^n=
+   t_C\circ(\psi\circ\varphi)^n. \]
+Por tanto, $\psi\circ\varphi$ es un homomorfismo.
+
+Además, si $\func{\varphi}{A}{B}$ es inversible, entonces la aplicación
+$\func{\varphi^{-1}}{B}{A}$ es un homomorfismo. En efecto, si existe
+$\varphi^{-1}$ entonces
+\[ \xymatrix{B\ar[r]^{\varphi^{-1}} & A\\
+             B^n\ar[r]_{\varphi^{-n}}\ar[u]^{t_B} & A^n\ar[u]_{t_A}} \]
+donde $\varphi^{-n}=(\varphi^{-1})^n$, de donde $a=\varphi^{-1}\circ
+t_B(b_i)_{i=1}^n$ implica que
+\[ \varphi(a)=\varphi\circ\varphi^{-1}\circ t_B(b_i)_{i=1}^n=
+   t_B(b_i)_{i=1}^n, \]
+y $a'=t_A\circ\varphi^{-n}(b_i)_{i=1}^n=t_A(\varphi^{-1}(b_i))_{i=1}^n$
+implica que
+\[ \varphi(a')=\varphi\circ t_A(\varphi^{-1}(b_i))_{i=1}^n=
+   t_B\circ\varphi^n(\varphi^{-1}(b_i))_{i=1}^n=
+   t_B(\varphi\circ\varphi^{-1}(b_i))_{i=1}^n=t_B(b_i)_{i=1}^n. \]
+
+\section{Álgebras Libres}
+\begin{defi}
+  Sea $X$ un conjunto, $F$ una $T$-álgebra y $\func{\sigma}{X}{F}$ una
+  aplicación. Diremos que $F$ es una $T$-\textit{álgebra libre} (estrictamente
+  hablando sería preciso decir $(F,\sigma)$) con conjunto de
+  \textit{generadores libres} $X$ si para toda $T$-álgebra $A$ y toda
+  aplicación $\func{\tau}{X}{A}$, existe un único homomorfismo
+  $\func{\varphi}{F}{A}$ tal que $\varphi\circ\sigma=\tau$.
+  \[ \xymatrix{X\ar[rr]^\sigma\ar[rd]_\tau && F\ar@{--}[ld]^\varphi\\
+               & A} \]
+\end{defi}
+
+La aplicación $\sigma$ es inyectiva. En efecto, sean $x_1,x_2\in X$ distintos,
+entonces existen $A=\gen{\{x_1,x_2\}}_T$ y $\func{\tau}{X}{A}$ dada por
+$x\mapsto x$ tales que $\tau(x_1)\neq\tau(x_2)$. Por definición, existe un
+único homomorfismo $\func{\varphi}{F}{A}$ tal que $\varphi\circ\sigma=\tau$,
+por lo que $\varphi\circ\sigma(x_1)\neq\varphi\sigma(x_2)$. Si fuera
+$\sigma(x_1)=\sigma(x_2)$, entonces sería
+$\varphi(\sigma(x_1))=\varphi(\sigma(x_2))$ lo que es una contradicción. Por
+tanto, $\sigma$ es inyectiva.
+
+\begin{teo}
+  Dado un conjunto $X$ y un tipo $\tipo{T}$, existe una $T$-álgebra libre sobre
+  $X$. Dicha $T$-álgebra libre sobre $X$ es única salvo isomorfismos.
+\end{teo}
+
+\begin{proof}
+(a) \texttt{Unicidad}. Primero mostramos que si $(F,\sigma)$ es libre sobre
+$X$ y $\func{\varphi}{F}{F}$ es un homomorfismo tal que
+$\varphi\circ\sigma=\sigma$, entonces $\varphi=1_F$. En efecto, tomemos $A=F$
+y $\tau=\sigma$ en la condición que define $F$.
+\[ \xymatrix{X\ar[rr]^\sigma\ar[rd]_{\tau=\sigma} && F\ar[ld]^{1_F}\\
+             & A=F} \]
+Como $\func{1_F}{F}{F}$ también resuelve el problema, de la unicidad requerida
+en la definición de $F$, se tiene que $\varphi=1_F$.
+
+Sean ahora $(F,\sigma)$ y $(F',\sigma')$ libres sobre $X$. Entonces existen
+homomorfismos $\func{\varphi}{F}{F'}$ y $\func{\varphi'}{F'}{F}$ tales que
+$\varphi\circ\sigma=\sigma'$ y $\varphi'\circ\sigma'=\sigma$, es decir, el
+diagrama
+\[ \xymatrix{X\ar[rr]^\sigma\ar[rd]_{\sigma'} && F\ar[ld]_\varphi\\
+             & F'\ar[ur]_{\varphi'}} \]
+es conmutativo. De aquí se tiene que
+\[ \begin{matrix}
+     \sigma'=\varphi\circ\sigma=\varphi\circ\varphi'\circ\sigma'\\
+     \sigma=\varphi'\circ\sigma'=\varphi'\circ\varphi\circ\sigma
+   \end{matrix}\quad\text{lo que implica que}\quad
+   \begin{matrix}
+     \varphi\circ\varphi'=1_{F'}\\ \varphi'\circ\varphi=1_F.
+   \end{matrix} \]
+Así que $\varphi$ y $\varphi'$ son isomorfismos inversos y con ello la
+unicidad queda demostrada.
+
+(b) \texttt{Existencia}. Construimos un álgebra $F$ como la reunión de
+ciertos
+conjuntos $F_n$ ($n\in\N$), definidos inductivamente como
+sigue:\footnote{Recuérdese que $T_n=\{t\in T:\ari(t)=n\}$.}
+\begin{itemize}
+\item[(i)] $F_0=X\cup T_0$.
+\item[(ii)] Supuesto definido $F_r$ para $0<r<n$, definimos
+            \[ F_n=\Bigl\{(t,a_1,\dots,a_k):t\in T,\ \ari(t)=k,\ a_i\in F_{r_i},\
+               \sum_{i=1}^kr_i=n-1\Bigr\}. \]
+\item[(iii)] Pongamos
+             \[ F=\bigcup_{n\in\N}F_n. \]
+\end{itemize}
+Para definir en el conjunto $F$ una estructura de $T$-álgebra tenemos que
+especificar la acción de las operaciones $t\in T$.
+\begin{itemize}
+\item[(iv)] Si $t\in T_k$ y $a_1,\dots,a_k\in F$, pongamos
+            $t(a_1,\dots,a_k)=(t,a_1,\dots,a_k)\in F$. En particular, si $t\in
+            T_0$, entonces $\func{t}{\{\vacio\}}{F_0\subset F}$ está dada por
+            $\vacio\mapsto t_F$.
+\end{itemize}
+Esto convierte a $F$ en una $T$-álgebra. Para completar la construcción, se
+tiene que definir una aplicación $\func{\sigma}{X}{F}$.
+\begin{itemize}
+\item[(v)] Para cada $x\in X$, pondremos $\sigma(x)=x\in F_0$.
+\end{itemize}
+Para terminar tenemos que demostrar que $F$ es libre sobre $X$, esto es, se
+tiene que ver que si $A$ es una $T$-álgebra y $\func{\tau}{X}{A}$ una
+aplicación de $X$ en $A$, entonces existe un único homomorfismo
+$\func{\varphi}{F}{A}$ tal que el diagrama
+\[ \xymatrix{X\ar[rr]^\sigma\ar[rd]_\tau && F\ar[ld]^\varphi\\
+             & A} \]
+conmuta. Hacemos esto construyendo inductivamente la restricción $\varphi_n$
+de $\varphi$ a $F_n$ y viendo que $\varphi_n$ está determinada completamente
+por $\tau$ y $\varphi_k$ con $k<n$.
+
+Tenemos que $F_0=T_0\cup X$. Por la condición de homomorfismo tendremos
+$\func{\varphi_0(t_F)=t_A}{\{\vacio\}}{A}$ para $t\in T_0$, mientras que
+$\varphi_0(x)=\tau(x)$ para todo $x\in X$. Así pues,
+$\func{\varphi_0}{F_0}{A}$ está definida unívocamente por las condiciones que
+ha de satisfacer $\varphi$.
+
+Supongamos ahora que $\varphi_k$ está unívocamente determinada para $k<n$. Un
+elemento de $F_n$ ($n>0$) es de la forma $(t,a_1,\dots,a_n)$, donde $t\in
+T_k$, $a_i\in F_{r_i}$ y $\sum_{i=1}^kr_i=n-1$. Como además
+$(t,a_1,\dots,a_k)=t(a_1,\dots,a_k)$ y $\varphi$ ha de ser un homomorfismo,
+debe ser
+\[ \varphi(t,a_1,\dots,a_k)=t(\varphi(a_1),\dots,\varphi(a_k)), \]
+luego existe un único homomorfismo $\func{\varphi_n}{F_n}{A}$ definido por
+\[ \varphi_n(t,a_1,\dots,a_k)=t(\varphi_{r_1}(a_1),\dots,
+   \varphi_{r_k}(a_k)), \]
+lo cual determina unívocamente $\varphi_n$, pues $\varphi_{r_i}(a_i)$ están
+unívocamente definidos para $i=1,\dots,k$. Como todo elemento de $F$ pertenece
+a un único $F_n$, poniendo $\varphi(\alpha)=\varphi_n(\alpha)$ si $\alpha\in
+F_n$ ($n\geq0$), se ve que $\varphi$ es un homomorfismo de $F$ en $A$ que
+satisface la condición
+\[ \varphi(\sigma(x))=\varphi_0(x)=\tau(x) \]
+para todo $x\in X$ y $\varphi$ es único con estas condiciones.
+\end{proof}
+
+\begin{obs}
+Sea $A$ una $T$-álgebra y sea $F$ la $T$-álgebra libre sobre el conjunto
+$X_n=\{x_1,\dots,x_n\}$. Para toda sucesión de elementos (no necesariamente
+distintos) $a_1,\dots,a_n\in A$, existe un único homomorfismo
+$\func{\varphi}{F}{A}$ tal que $\varphi(x_i)=a_i$ ($i=1,\dots,n$). Si $w\in
+F$, entonces $\varphi(w)\in A$ está unívocamente determinado por
+$a_1,\dots,a_n$. Luego podemos definir una aplicación $\func{w_A}{A^n}{A}$
+dada por $(a_1,\dots,a_n)\mapsto\varphi(w)$. Si en particular tomamos $A=F$ y
+$a_i=x_i$ ($i=1,\dots,n$), entonces $\varphi=1_F$ y $w(x_1,\dots,x_n)=w$.
+\end{obs}
+
+\begin{defi}
+  Una $T$-\textit{palabra} en las \textit{variables} $x_1,\dots,x_n$ es un
+  elemento de la $T$-álgebra libre sobre el conjunto $X_n=\{x_1,\dots,x_n\}$,
+  de generadores libres.
+\end{defi}
+
+\begin{defi}
+  Una \textit{palabra} en los elementos $a_1,\dots,a_n$ de la $T$-álgebra $A$
+  es un elemento $w(a_1,\dots,a_n)\in A$, donde $w$ es una $T$-palabra en las
+  variables $x_1,\dots,x_n$.
+\end{defi}
+
+\begin{defi}
+  Una \textit{variable de $T$-álgebra} es un elemento del conjunto de
+  generadores libres de una $T$-álgebra libre.
+\end{defi}
+
+Entre las palabras en las variables $x_1,\dots,x_n$ figuran las palabras $x_i$
+($i=1,\dots,n$), que tienen la propiedad de que
+\[ x_i(a_1,\dots,a_n)=a_i. \]
+
+\begin{ejem}
+Sea $F$ la $T$-álgebra libre sobre $X=\{x\}$ donde $T=\{t\}$ y $\ari(t)=1$.
+Entonces tenemos primero que
+\[ F_0=T_0\cup X=X=\{x\}, \]
+luego, tenemos que
+\[ F_n=\Bigl\{(t,a_1,\dots,a_k):t\in T_k,\ a_i\in F_{r_i},\
+       \sum_{i=1}^kr_i=n-1\Bigr\}, \]
+de donde, en particular
+\begin{align*}
+  F_1&=\{(t,a_1):t\in T,\ a_1\in F_0\}=\{(t,x)\}\\
+  F_2&=\{(t,a_1):t\in T,\ a_1\in F_1\}=\{(t,a_1)\},
+\end{align*}
+por lo que $\# F_n=1$ y $\# F=\#\N$.
+\end{ejem}
+
+\begin{ejem}
+Sea $T=\vacio$ y $X$ un conjunto cualquiera. Entonces, $F_0=X$ y
+\[ F_1=\Bigl\{(t,a_1,\dots,a_k):t\in T_k,\ a_i\in F_{r_i},\
+               \sum_{i=1}^kr_i=n-1\Bigr\}=\vacio, \]
+de donde, $F_n=\vacio$ para $n>0$. Por lo tanto, $F=F_0=X$, es decir, la
+$T$-álgebra libre sobre $X$ coincide con $X$.
+\end{ejem}
+
+\begin{ejem}
+Sea ahora $T=\{t\}$ con $\ari(t)=2$ y sea $X=\{x\}$, entonces
+\begin{align*}
+  F_0&=T_0\cup X=\{x\}\\
+  F_1&=\{(t,a_1,a_2):a_1\in F_0,\ a_2\in F_0,\ t\in T_2\}=
+  \{(t,x,x)\}\\
+  F_2&=\{(t,a_1,a_2):a_1\in F_1,\ a_2\in F_0,\ a_1\in F_0,\ a_2
+  \in F_1\}=\{(t,a_1,x),(t,x,a_2)\},
+\end{align*}
+de donde $\#F=\#\N$.
+\end{ejem}
+
+\begin{ejem}
+Sea $T=\{t,u\}$ con $\ari(t)=0$ y $\ari(u)=2$ y sea $X=\vacio$, entonces
+\begin{align*}
+  F_0&=T_0\cup X=\{t\}\cup\vacio=\{t\}\quad\text{implica}\quad \#F_0=1\\
+  F_1&=\{(t,a_1,a_2):a_1, a_2\in F_0\}\quad\text{implica}\quad \#F_1=1\\
+  F_2&=\{(t,a_1,a_2):a_1\in F_0,\ a_2\in F_1,\ a_1\in F_1,\ a_2\in F_0\}
+  \quad\text{implica}\quad\#F_2=2\cdot1\\
+  F_3&=\{(t,a_1,a_2):a_1\in F_{r_1},\ a_2\in F_{r_2},\ r_1+r_2=2\}
+  \quad\text{implica}\quad\#F_3=3\cdot2,
+\end{align*}
+de donde se tiene que
+\[ \#F_n=n\cdot\#F_{n-1}, \]
+lo que implica
+\[ \#\bigcup_{n\in\N}F_n=\sum_{n\in\N}\#F_n=\sum_{n\in\N}n\cdot\#F_{n-1}
+   =\#\N. \]
+\end{ejem}
+
+\begin{ejem}
+Supongamos que $T$ es contable (finito o numerable) y que existen $t\in T_0$ y
+$t'\in T_k$ para algún $k>0$. Si $\#X=\#\N$, mostraremos que $\#F=\#\N$.
+Veamos, por definición
+\begin{align*}
+  F_0&=T_0\cup X,\\
+\intertext{lo que implica $\#F_0=\#\N+1=\#\N$, luego}
+  F_1&=\bigcup_{\ell=1}^k\Bigl\{(t,a_1,\dots,a_\ell):\ari(t)=\ell,\ a_i\in
+  F_0,\ \sum_{i=1}^\ell0=0\Bigr\},\\
+\intertext{lo que implica $\#F_1=\#\N$, luego}
+  F_2&=\bigcup_{\ell=1}^k\Bigl\{((t,a_1,\dots,a_\ell):\ari(t)=\ell,\ a_i\in
+  F_{r_i},\ \sum_{i=1}^\ell r_i=1\Bigr\},\\
+\intertext{lo que implica $\#F_2=\#\N$, luego}
+  F_n&=\bigcup_{\ell=1}^k\Bigl\{((t,a_1,\dots,a_\ell):\ari(t)=\ell,\ a_i\in
+  F_{r_i},\ \sum_{i=1}^\ell r_i=n-1\Bigr\},\\
+\intertext{lo que implica $\#F_n=\#\N$, y finalmente}
+  F&=\bigcup_{n\in\N}F_n
+\end{align*}
+y esto último implica $\#F=\#\N$.
+\end{ejem}
+
+\section{Variedades de Álgebras}
+Sea $F$ la $T$-álgebra libre sobre un conjunto numerable
+$X=\{x_1,x_2,\dotsc\}$ de variables. Si $w$ es un elemento de $F$, $w$ es una
+palabra sobre algún conjunto finito $X_n=\{x_1,\dots,x_n\}\subset X$.
+
+\begin{defi}
+  Una \textit{relación de identidad} para $T$-álgebras es un par $(u,v)\in
+  F\times F$. Si existe un $n$ tal que $u$, $v$ pertenecen al álgebra libre
+  sobre $X_n$, en este caso decimos que $(u,v)$ es una \textit{relación de
+  identidad en $n$ variables}.
+\end{defi}
+
+\begin{defi}
+  Decimos que una $T$-álgebra $A$ \textit{satisface} la relación de identidad
+  $(u,v)$, o que $(u,v)$ es una \textit{ley} de $A$ si $u(a_1,\dots,a_n)=
+  v(a_1,\dots,a_n)$ cualesquiera que sean $a_1,\dots,a_n\in A$.
+  Equivalentemente, $(u,v)$ es una ley de $A$ si $\varphi(u)=\varphi(v)$ para
+  todo homomorfismo $\func{\varphi}{F}{A}$.
+\end{defi}
+
+\begin{defi}
+  Sea $L$ un conjunto de relaciones de identidad para $T$-álgebras. La clase
+  \[ V=\{A\ \text{$T$-álgebra}:A\ \text{satisface}\ (u,v)\quad
+     \forall(u,v)\in L\} \]
+  se llama una \textit{variedad de $T$-álgebras definida por} $L$. A las
+  relaciones de identidad satisfechas por todas las álgebras de $V$ se las
+  llama \textit{leyes de la variedad}. Obsérvese que
+  \[ \{(u,v):(u,v)\ \text{es ley de la variedad}\ V\}\supset L, \]
+  pero puede ser distinto de $L$.
+\end{defi}
+
+\begin{ejem}
+Supongamos que $T=\{*\}$ con $\ari(*)=2$ y que
+\[ L=\{(u,v)\}=\{(x_1*(x_2*x_3),(x_1*x_2)*x_3)\}. \]
+Si $A$ satisface $(u,v)$, entonces para todo $a,b,c\in A$ se tiene que
+$a*(b*c)=(a*b)*c$. Por lo tanto, la variedad $V$ definida por $L$ es la clase
+de todos los semigrupos.
+\end{ejem}
+
+\begin{ejem}
+Supongamos que $T=\{e,i,*\}$ con $\ari(e)=0$, $\ari(i)=1$, y $\ari(*)=2$, y que
+\[ L=\{(x_1*(x_2*x_3),(x_1*x_2)*x_3),(e*x_1,x_1),(i(x_1)*x_1,e)\}, \]
+entonces las álgebras de la variedad $V$ definida por $L$ son grupos.
+\end{ejem}
+
+\begin{ejem}
+Sea $T=\{*,i,e\}$ con $\ari(*)=2$, $\ari(i)=1$, y $\ari(e)=0$, además sea
+\[ L=\{(x_1*(x_2*x_3),(x_1*x_2)*x_3),(x_1*x_2,x_2*x_1),(e*x_1,x_1),
+   (i(x_1)*x_1,e)\}, \]
+entonces la variedad $V$ definida por $L$ es la clase de todos los grupos
+abelianos.
+\end{ejem}
+
+\begin{ejem}
+Sea $A$ un anillo con unidad y $M$ un $A$-módulo unitario izquierdo.
+Supongamos que $T=\{*,i,e\}\cup A$, donde $\ari(*)=2$, $\ari(i)=1$,
+$\ari(e)=0$, y para cada $a\in A$ se tiene $\func{a}{M}{M}$ dada por $m\mapsto
+a\cdot m$ ($\ari(a)=1$). Entonces $M$ es una $T$-álgebra. $M$ es un grupo
+abeliano, entonces
+\begin{alignat*}{3}
+  a(m*n)&=am*an &\qquad (a+b)m&=am*an &\qquad (ab)m&=a(bm)\\
+  1m&=m &\qquad 0m&=0 &\qquad (-a)m&=i(am)y
+\end{alignat*}
+y tenemos el diagrama conmutativo
+\[ \xymatrix{M\ar[r]^a & M\\
+             M^2\ar[r]_{(a,a)}\ar[u]^{*} & M^2\ar[u]_{*}} \]
+Si ponemos
+\[ \begin{split}
+     L'=\{(a(m*n),&a(m)*a(n)),((a+b)(m),a(m)*b(m)),((ab)(m),a(b(m))),\\&
+     (1(m),m),(0(m),e),((-a)(m),i(a(m)))\},
+   \end{split} \]
+entonces la variedad $V$ definida por $L\cup L'$ es la clase de todos los
+$A$-módulos unitarios izquierdos.
+\end{ejem}
+
+\begin{ejem}
+Sea $A$ un anillo conmutativo con unidad, y sea $B$ un anillo conmutativo con
+unidad, $A$ subanillo de $B$ y $1_A=1_B$. Supongamos que
+$T=\{0,i,+,\cdot,1\}\cup A$ donde $\ari(0)=\ari(1)=0$, $\ari(i)=1$,
+$\ari(+)=\ari(\cdot)=2$, y para todo $a\in A$ ($\ari(a)=0$)
+$\func{a}{\{\vacio\}}{B}$ está dada por $\vacio\mapsto a$. Entonces $B$ es una
+$T$-álgebra. $B$ es un grupo abeliano con $a(bc)=(ab)c$, $a(b+c)=ab+ac$,
+$ab=ba$, $1a=a$, $0a=0$, y $i(a)b=i(ab)$.
+\end{ejem}
+
+\begin{ejem}
+?`Es la clase de los grupos finitos una variedad? Sea $T=\{*,i,e\}$, y pongamos
+\[ L=\{(x_1*(x_2*x_3),(x_1*x_2)*x_3),(e*x_1,x_1),(i(x_1)*x_1,e),
+   (x_1*e,x_1),(x_1*i(x_1),e)\}, \]
+entonces la clase de los grupos finitos es una variedad, definida por $L$.
+\end{ejem}
+
+\section{Álgebras Relativamente Libres}
+Sea $V$ la variedad de $T$-álgebras definida por el conjunto de leyes $L$.
+
+\begin{defi}
+  Una $T$-álgebra $A$ de la variedad $V$, es un \textit{álgebra
+  (relativamente)
+  libre} en $V$ sobre un conjunto $X$ de \textit{generadores (relativamente)
+  libres} (donde se supone dada una aplicación $\func{\sigma}{X}{A}$,
+  usualmente inyectiva) si para toda aplicación $\func{\tau}{X}{B}$ de $X$ en
+  una $T$-álgebra $B$ de $V$ existe un único homomorfismo
+  $\func{\varphi}{A}{B}$ tal que $\varphi\circ\sigma=\tau$.
+\end{defi}
+
+\begin{defi}
+  Una $T$-álgebra $A$ se llama \textit{relativamente libre} si existe una
+  variedad $V$ con $A\in V$ tal que $A$ es relativamente libre en $V$.
+\end{defi}
+
+\begin{teo}
+  Sea $T$ un tipo arbitrario, $L$ cualquier conjunto de leyes y $V$ la variedad
+  de $T$-álgebras definido por $L$. Para todo conjunto $X$ existe una
+  $T$-álgebra de $V$ libre en $V$ sobre $X$.
+\end{teo}
+
+\begin{proof}
+Sea $(F,\rho)$ la $T$-álgebra libre sobre $X$. Definamos una relación de
+congruencia en $F$ poniendo $u\sim v$ (donde $u,v\in F$) si y sólo si
+$\varphi(u)=\varphi(v)$ para todo homomorfismo $\func{\varphi}{F}{A}$ donde
+$A\in V$. Esta relación es de equivalencia. Sea ahora $t\in T_k$ y $u_i\sim
+v_i$ ($i=1,\dots,k$), entonces para todo homomorfismo $\func{\varphi}{F}{A}$
+con $A\in V$ tendremos $\varphi(u_i)=\varphi(v_i)$, y, por tanto
+\[ \varphi(t(u_1,\dots,u_k))=t(\varphi(u_1),\dots,\varphi(u_k))
+   =t(\varphi(v_1),\dots,\varphi(v_k))=\varphi(t(v_1,\dots,v_k)) \]
+lo que implica que $t(u_1,\dots,u_n)\sim t(v_1,\dots,v_m)$, es decir, $\sim$
+es una relación de congruencia.
+
+Sea
+\[ R=\{\overline{u}:u\in F\}\quad\text{donde}\quad
+   \overline{u}=\{v\in F:u\sim v\}, \]
+podemos definir $\func{t}{R^k}{R}$ ($t\in T_k$) poniendo
+\[ t(\overline{u}_1,\dots,\overline{u}_k)=\overline{t(u_1,\dots,u_k)}. \]
+Como lo anterior está bien definido, $R$ es una $T$-álgebra. La aplicación
+$u\mapsto\overline{u}$ es un homomorfismo $\func{\eta}{F}{R}$. En efecto, si
+$t\in T_k$, entonces
+\begin{align*}
+  \eta(t(u_1,\dots,u_k))&=\overline{t(u_1,\dots,u_k)}=
+  t(\overline{u}_1,\dots,\overline{u}_k)\\
+  &=t(\eta(u_1),\dots,\eta(u_k)).
+\end{align*}
+Definamos finalmente $\func{\sigma}{X}{R}$ por
+$\sigma(x)=\overline{\rho(x)}=\eta(\rho(x))$.
+
+Vamos a demostrar que $(R,\sigma)$ es relativamente libre sobre $X$. Sea una
+$T$-álgebra $A\in V$ y $\func{\tau}{X}{A}$. Como $(F,\rho)$ es libre sobre $X$,
+entonces existe un único $\func{\psi}{F}{A}$ homomorfismo tal que
+$\varphi\circ\rho=\tau$.
+\[ \xymatrix{X\ar[rrrr]^\rho\ar[rrdd]^\sigma\ar[rrdddd]_\tau &&&&
+             F\ar[lldd]_\eta\ar[lldddd]^\psi\\ \\
+             && R\ar[dd]^\varphi\\ \\
+             && A} \]
+Sea $\func{\varphi}{R}{A}$ dada por $\overline{u}\mapsto\psi(u)$. Esta
+aplicación está bien definida porque si $\overline{u}=\overline{v}$, entonces
+$\eta(u)=\eta(v)$ lo que implica $u\sim v$ y esto implica que
+$\psi(u)=\psi(v)$. Por otro lado, la aplicación $\varphi$ es un homomorfismo,
+pues si $t\in T_k$, entonces
+\begin{align*}
+  \varphi(t(\overline{u}_1,\dots,\overline{u}_n))
+  &=\varphi(\overline{t(u_1,\dots,u_n)})
+  =\psi(t(u_1,\dots,u_n))
+  =t(\psi(u_1),\dots,\psi(u_n))\\
+  &=t(\varphi(\overline{u}_1),\dots,\varphi(\overline{u}_n)),
+\end{align*}
+además
+\[ \varphi\circ\sigma=\varphi\circ\eta\circ\rho=\psi\circ\rho=\tau. \]
+Si $\func{\varphi'}{R}{A}$ es otro homomorfismo tal que $\varphi'\sigma=\tau$,
+entonces $\varphi'\eta\rho=\tau=\psi\rho$ y como $\rho$ es inyectiva se tiene
+que $\varphi'\eta=\psi$. De lo cual resulta que, para todo $\overline{u}\in R$
+\[ \varphi'(\overline{u})=\varphi'\eta(u)=\psi(u)=\varphi(\overline{u}) \]
+y por consiguiente $\varphi'=\varphi$.
+\end{proof}
+
+\begin{obs}
+$x$ es una $V$-\textit{variable} si $x\in X$ y existe $F$ $T$-álgebra libre
+sobre $X$ con $F\in V$. $w$ es una $V$-\textit{palabra} en las $V$-variables
+$x_1,\dots,x_n$ si $w\in F$ y $F\in V$ es una $T$-álgebra libre sobre
+$\{x_1,\dots,x_n\}$.
+\end{obs}

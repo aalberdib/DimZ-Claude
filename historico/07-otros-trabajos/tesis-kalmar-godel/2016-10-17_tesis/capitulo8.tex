@@ -1,0 +1,79 @@
+% Capítulo 8 ------------------------------------------------------------------
+
+\chapter{Números de Gödel y Axiomas de Peano}
+
+\section{Números de Gödel}
+Sea $\mathfrak{G}^*=\{s_i:i\in\N\}$ el alfabeto universal donde
+$s_0=$``vacío'', y $\mathfrak{D}^*=\{q_i:i\in\N\}$ la lista universal de
+estados internos donde $q_0=$``estado interno inicial''.
+
+Una máquina de Turing $M$ emplea un subconjunto finito de $\mathfrak{D}^*$ que
+contiene a $q_0$ y emplea un subconjunto finito de $\mathfrak{G}^*$ que
+contiene a $s_0$, es un subconjunto finito de
+$\mathfrak{D}^*\times\mathfrak{G}^*\times
+(\mathfrak{G}^*\cup\{L,R\})\times\mathfrak{D}^*$.
+
+\begin{obs}
+Una máquina para cuando escruta un símbolo que no pertenece a su alfabeto.
+\end{obs}
+
+\begin{defi}
+  Denotemos $(a,b,c,d)\in M$ mediante la fila $abcd$. Estas filas de $M$ se
+  pueden ordenar lexicográficamente. Definamos la aplicación
+  $\func{G}{\{L,R\}\cup\mathfrak{G}^*\cup\mathfrak{D}^*}{\N}$ dada por
+  \[ G(L)=1,\quad G(R)=3,\quad G(s_i)=4i+5,\quad
+     G(q_j)=4j+7,\qquad i,j\in\N. \]
+\end{defi}
+
+Supongamos para todo $i=1,\dots,r$ $G(a_i)=m_i$ $a_i$ símbolos, supongamos la
+fila $a_1\dotsb a_r$
+\[ G(a_1,\dots,a_r)p_1^{n_1}\dotsb p_r^{n_r} \]
+$p_k=$ $k$-ésimo número primo (de modo que $p_1=2$, $p_2=3$,\ldots).
+
+Si $\sigma_1,\dots,\sigma_s$ son filas de símbolos, entonces definimos
+\[ G(\sigma_1,\dots,\sigma_s)=
+   p_1^{G(\sigma_1)}p_2^{G(\sigma_2)}\dotsb p_s^{G(\sigma_s)}. \]
+Finalmente, $G(M)$ es el número de Gödel de la única sucesión finita de
+filas
+asociadas a $M$.
+
+Si se distingue cada símbolo $a_i$ como el único elemento $a_i$ y cada fila
+$\sigma$ con el único término $\sigma$. $G$ es inyectiva, por el Teorema
+Fundamental de la Aritmética (descomposición única de un natural en
+primos).
+
+Supongamos que $\mathcal{T}=(R,A,C)$ una teoría numerable, entonces
+$\abs{\mathcal{T}}=\abs{R\cup A}$ es numerable, entonces $\abs{R}$ es a lo
+sumo numerable y $\abs{C}\leq\abs{\mathcal{T}}$, entonces para todo $i\in\N$,
+$R_i=\{r_i\in R:\ari(r)=i\}$ es a lo sumo numerable. Sea
+$R^*=\{r_{ij}:i,j\in\N\}$ tal que para todo $j\in\N$ $r_{ij}\in R_i^*$ es un
+conjunto universal de símbolos de relación.
+
+Tenemos que $C^*=\{c_j:j\in\N\}$ es un conjunto universal de constantes,
+$X^*=\{x_j:j\in\N\}$ es un conjunto universal de variables, y $V^*=C^*\cup
+X^*$. Los símbolos de operación: $F,\Rightarrow.\{(\forall x_j):j\in\N\}$
+(se
+obvia paréntesis). Es un alfabeto universal donde se puede escribir cualquier
+teoría numerable $\widetilde{P}(V^*,\mathcal{R}^*)$ álgebra de esta teoría
+numerable (sea usa variables estándar $C\cup\{x_i:i\in\N\}$).
+$w\in\widetilde{P}(V^*,\mathcal{R}^*)$, se puede escribir como una fila finita
+de símbolos del alfabeto universal donde escribiremos $\Rightarrow ab$ en
+lugar de $a\Rightarrow b$ y $r_{ij}x_1x_2$ en lugar de $r_{ij}(x_1,x_2)$.
+
+Así cada fila de símbolos tiene a lo sumo un sentido como elemento de
+$\widetilde{P}(V^*,\mathcal{R}^*)$. Asignamos números de Gödel al alfabeto
+universal de elementos de $\widetilde{P}(V^*,\mathcal{R}^*)$
+\begin{alignat*}{3}
+  G(F)&=2 &\qquad G(\Rightarrow)&=3 &\qquad G(r_{ij})&=5^{i+1}7^{j+1}\\
+  G(c_j)&=11^{j+1} &\qquad G(x_j)&=13^{j+1} &\qquad G((\forall x_j))&=17^{j+1}.
+\end{alignat*}
+Para la fila de símbolos $a_1a_2\dotsc a_n$
+\[ G(a_1\dotsc a_n)=p_1^{G(a_1)}\dotsc p_n^{G(a_n)}, \]
+donde $p_i$ es el $i$-ésimo número primo. Para $p\in P(V^*,\mathcal{R}^*)=
+\widetilde{P}(V^*,\mathcal{R}^*)$, ponemos
+\[ G(p)=\min\{G(w):w\in P\}. \]
+
+\begin{obs}
+Se puede modificar $G$ de manera que tenga definición nica para máquina de
+Turing y álgebras de proposiciones.
+\end{obs}

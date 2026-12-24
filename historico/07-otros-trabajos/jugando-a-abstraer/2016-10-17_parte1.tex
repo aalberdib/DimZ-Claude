@@ -1,0 +1,158 @@
+% Parte 1 ------------------------------------------------------------------
+
+\chapter*{``Teorema: Biyección natural entre Teoremas y Modelos''}
+
+La demostración del teorema requiere un formalismo descrito en los capítulos 1 al 4 del libro ``Universal Algebra'' de P.M.Cohn, aquí solamente brindaremos algunas herramientas para su comprensión:
+
+\section*{Definiciones y Propiedades}
+\begin{defi}
+  Sea $\Omega$ un conjunto de símbolos tal que todo $w \in \Omega$ tiene asociado un entero no negativo $b=b(w)$. Los elementos $w$ se llaman \textit{Predicados} y a $\Omega$ se denomina \textit{Dominio de Predicados}. Si $b(w)=n-1$ se dice que $w$ tiene \textit{aridad } $n$ y que $w$ es un predicado $n-ario$. Se denota $\Omega(n)=\{w \in \Omega | b(w)=n\}$.\\ 
+\end{defi}
+
+\begin{defi}
+  Sea $\Omega$ un dominio de predicados, se denomina \textit{$\Omega$-estructura} a un conjunto $M$ donde se ha definido una correspodencia que asigna a cada predicado $n$-ario $w \in \Omega$ una relación $n$-aria en $M$. Usaremos la misma notación para el conjunto subyacente y la $\Omega$-estructura $M$.\\
+\end{defi}
+  
+\begin{defi}
+  Sea $w \in \Omega(m-1)$ con $w_M$ su correspondiente relación en $M$ y sea $a \in M^m$, cuando $a \in w_M$ decimos que \textit{$w(a)$ se presenta en $M$} y escribimos $M \vDash w(a)$.\\
+\end{defi}
+
+\begin{defi}
+  Si para todo $a \in M^m$, $w(a)$ se presenta en $M$, decimos que \textit{$w$ es válida en $M$} y escribimos $M \vdash w$.\\
+\end{defi}
+
+La notación ``$\vDash$'' se usa regulamente para indicar cuando una proposición es verdadera en cierto contexto y la notación ``$\vdash$'' se usa para indicar que una proposición es demostrabe en cierto contexto. Lo señalado no es una coincidencia como veremos a continuación.\\
+
+ \begin{defi}
+Sean $A$ y $B$ conjuntos, $\Phi : A \rightarrow B$ una correspondencia. Si $X \subset A$ y $Y \subset B$, definimos $X^*=\{ y \in B | (x,y) \in \Phi, \forall x \in X \} $ y $Y^*=\{ x \in A | (x,y) \in \Phi, \forall y \in Y \}$, de esta manera tenemos las correspondencias:
+  
+ $\begin{aligned}[t]
+     \quad &\mathcal{P}(A) \rightarrow \mathcal{P}(B)  \quad & & \mathcal{P}(B) \rightarrow \mathcal{P}(A)\\
+    \quad & \quad X \mapsto X^* \quad & & \quad Y \mapsto Y^*\\
+ \end{aligned}$\\
+ 
+
+   Si estas correspondencias cumplen:\\
+ $\begin{aligned}[t]
+    & (1) \quad & X_1 \subseteq X_2 \quad & \Rightarrow & X_1^* \supseteq X_2^*\\
+    & \quad & Y_1 \subseteq Y_2 \quad & \Rightarrow & Y_1^* \supseteq Y_2^*\\
+    & (2) \quad & X \subseteq X^{**}  \quad &y & Y \subseteq Y^{**}\\
+ \end{aligned}$\\ 
+ 
+   se denominan \textit{Conexión de Galois}.\\
+ \end{defi}
+
+
+\begin{defi}
+ Un \textit{retículo }es un conjunto ordenado donde para cada par de elementos $a$ y $b$ existen un supremo (la menor cota superior) denotado $a \vee b$ y un ínfimo (la mayor cota inferior) denotado $a \wedge b$.
+ 
+ Un reticulo $L$ se llama \textit{complementado} si tiene un menor elemento $0$ y para todo $x \in L$  existe un operador unitario $x \rightarrow x'$ (denominado \textit{complemento o negación}) tal que:\\
+  $\begin{aligned}[t]
+    \quad \quad & (1) \quad  x'' =  x\\
+     & (2) \quad  (x \vee y)' =  x' \wedge y'\\
+     & (3) \quad  x \wedge x' =  0\\ 
+    \end{aligned}$\\
+    
+  Un retículo $L$ se llama \textit{distributivo }si los complementos relativos son únicos, es decir que el operador unitario señalado es inyectivo (se aclara que las propiedades regulares de distributvidad son equivalentes a esta propiedad).
+        
+ Un \textit{álgebra de Boole }es un retículo complementado distributivo. Esta es la construcción formal categórica del Cálculo de Proposiciones.\\
+ \end{defi}
+
+\begin{defi}
+Supongamos que el funtor universal $U$ de la categoría de Conjuntos en la categoría de $\Omega$-estructuas existe y es inyectivo. Si $X$ es un conjunto podemos identificarlo con su imagen $U(X)$, esta imagen como $\Omega$-estructura se denomina \textit{libre en $X$} y $X$ se denomina el \textit{generador} de $U(X)$.
+
+Se aclara que la propiedad de ``funtor universal'' es una generalización de la propiedad usual de estructuras libres, como se ve a continuiación donde A es una $\Omega$-estructura y existe un único $\xi$ tal que $\alpha = \xi U$:
+
+\[ \xymatrix{X\ar[rr]^U\ar[rd]_\alpha && U(X)\ar[ld]^\xi\\
+               & A} \]\\
+\end{defi}
+
+\begin{defi}
+Sea $\Omega$ un dominio de predicados y $X$ un conjunto, definimos una \textit{$\Omega$-fila en $X$} como una $n$-tupla de elementos de la unión disjunta $\Omega \sqcup X$ (con $n \ge 1$), el conjunto de $\Omega$-filas se denota por $W(\Omega:X)$.
+
+En $W(\Omega:X)$ definimos la $\Omega$-estructura por yuxtaposición de elementos, es decir si $w \in \Omega(n-1)$ y $a_i \in W(\Omega:X)$ para $i = 1, 2, \dots, n$, con $a_i=(a_{i1}, a_{i2}, \dots, a_{ik_i})$ donde $a_{ij} \in \Omega \sqcup X$, entonces:
+
+$\begin{aligned}[t]
+    \qquad \qquad w(a_{1}, a_{2}, \dots, a_{n})=(a_{11}, a_{12}, \dots, a_{1k_1}, a_{21}, \dots, a_{nk_n},w)
+    \end{aligned}$
+
+Sin pérdida de generalidad podemos asumir que $X \cap \Omega = \emptyset$.
+
+Esta $\Omega$-estructura se denota por $W_\Omega(X)$ y la llamamos \textit{estructura de $\Omega$-palabras en $X$}, a sus elementos los \textit{llamamos las $\Omega$-palabras en $X$} y $X$ se denomina \textit{alfabeto}.
+
+Se observa que $W_\Omega(X)$ es libre en $X$. Así, sea $A$ una $\Omega$-estructura entonces existe un único $\xi'$ tal que $\alpha = \xi' \xi$:
+
+\[ \xymatrix{X\ar[rr]^\xi\ar[rd]_\alpha && W_\Omega(X)\ar[ld]^{\xi'}\\
+               & A} \]
+               
+Se observa que la construcción de $\Omega$-estructuras libres generadas por X es equivalente a la construcción de estructuras de $\Omega$-palabras en X.\\
+\end{defi}
+
+\begin{defi}
+Sea $\Omega$ un dominio de predicados, sea $I$ un conjunto infinito de símbolos, que llamaremos \textit{variables} y consdieremos $X$ el conjunto formado por las expresiones:
+
+ $\begin{aligned}[t]
+    \quad \quad & (1) \quad \varepsilon(i,j) & \quad  (&i,j \in I)\\
+     & (2) \quad  w(i_1,\dots,i_m) & \quad  (&i_k \in I, w \in \Omega(m-1))
+    \end{aligned}$
+    
+El álgebra Booleana libre generada por X es denotada $\overline{\Omega_I}$ y es el conjunto de \textit{predicados derivados}. Denotamos $f$ en lugar de $0$ y $t$ en lugar de $0'$
+
+Se puede notar que a cada predicado derivado $P$ se asocia un conjunto finito $I_P \subset I$ de variables, denominadas \textit{variables libres en $P$}.
+
+Para cada $i \in I$ definimos el operador $\underset{i}{\bigwedge}$ denominado \textit{cuantificador universal respecto a i}, tal que se cumple lo siguiente para cualquiera $P,Q \in \overline{\Omega_I}$ y $i,j \in I$:
+
+$\begin{aligned}[t]
+    \quad \quad & (i) \qquad \underset{i}{\bigwedge} \underset{i}{\bigwedge} P = \underset{i}{\bigwedge} P\\
+     & (ii) \qquad \underset{i}{\bigwedge} \underset{j}{\bigwedge} P = \underset{j}{\bigwedge} \underset{i}{\bigwedge} P\\
+     & (iii) \qquad \left(\underset{i}{\bigwedge} P \right) \wedge \left(\underset{i}{\bigwedge} Q \right) = \underset{i}{\bigwedge} (P \wedge Q)\\
+      & (iv) \qquad \underset{i}{\bigwedge} P(i) = \underset{j}{\bigwedge} P(j), \left(i \notin I_{P(j)}, j \notin I_{P(i)}\right)\\
+\end{aligned}$\\
+
+Si $I_P$ es el conjunto de variables libres de $P$, el conjunto de variables libres de $\underset{i}{\bigwedge} P$ es $I_P \backslash \{i\}$.
+
+Además se define el \textit{cuantificador existencial} por:\\
+$\begin{aligned}[t]
+    \qquad \qquad \underset{i}{\bigvee} P = \left(\underset{i}{\bigwedge} P' \right)'
+\end{aligned}$
+
+Considerando los cuantificadores definidos en $\overline{\Omega_I}$, denominamos \textit{fórmulas} a los derivados predicados. Una \textit{sentencia }$S$ es una fórmula sin variables libres (es decir $I_S = \emptyset$)
+
+\end{defi}
+
+\section*{TEOREMA}
+
+ Sea $\Omega$ un dominio de predicados, supongamos que todas las $\Omega$-estructuras están definidas en un universo prefijado $U$. Supongamos que $M$ es una $\Omega$-estructura y $P$ una fórmula en el alfabeto estándar $I$ sobre $\Omega$, entonces la relación $M\vdash P$ ($P$ es válido en $M$) determina una Conexión de Galois entre la clase $[\Omega]$ de todas las $\Omega$-estructuras y el conjunto $\overline{\Omega_I}$ de todas las fórmulas (en $I$).\\
+ 
+ Así tenemos que:
+ 
+  $\begin{aligned}[t]
+      \quad \quad \quad \quad & [\Omega] \quad \overset{\vdash}{\longrightarrow} \quad \overline{\Omega_I}\\
+      & M \quad \longmapsto \quad P\\
+   \end{aligned}$\\ 
+ 
+Por otra parte, por la conexión de Galois:
+ 
+  \begin{itemize}
+        \item[(i)] a cualquier subclase $\mathcal{C}$ de $\Omega$-estructuras, le corresponde el conjunto $\mathcal{C}^*$ de todas las fórmulas que son válidas en cada $M \in \mathcal{C}$, y
+        \item[(ii)] a cualquier conjunto $\Sigma$ de fórmulas le corresponde la clase $\Sigma^*$ de todas las $\Omega$-estructuras en las cuales todas las fórmulas de $\Sigma$ son válidas.
+     \end{itemize}
+
+Se denominan \textit{modelos} para $\Sigma$ o \textit{$\Sigma$-modelos} a las $\Omega$-estructuras que se encuentran en $\Sigma^*$.\\
+
+Se denominan \textit{teoremas} en $\mathcal{C}$ o \textit{$\mathcal{C}$-teoremas} a las fórmulas sin variables libres en $\mathcal{C}^*$.\\
+
+Si existe un conjunto $\Sigma$ de fórmulas sin variables libres, cualquier $\Omega$-estructura de la forma $\Sigma^* $ se denomina \textit{clase axiomática} y los elementos de $\Sigma$ se llaman \textit{axiomas}.\\
+
+Si existe una clase $\mathcal{C}$ de $\Omega$-estructuras, cualquier conjunto de fórmulas de la forma $\mathcal{C}^*$ se dice que es \textit{cerrado por modelo}. Si además $\mathcal{C} \neq \emptyset$, el conjunto $\mathcal{C}^*$ se llama una \textit{teoría}.\\
+
+Así, la conexión de Galois mencionada se puede expresar como una biyección natural:
+
+ $\begin{aligned}[t]
+      \quad \quad \quad \quad & \Sigma \quad \longrightarrow \quad \Sigma^*\\
+      & \mathcal{C} \quad \longrightarrow \quad \mathcal{C}^*\\
+   \end{aligned}$\\ 
+
+entre conjuntos de fórmulas sobre $\Omega$ cerrados por modelos y clases axiomáticas de $\Omega$-estructuras. En particular, entre teoremas y modelos, o entre axiomas y teorías. 
+
+

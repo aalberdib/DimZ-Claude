@@ -1,0 +1,182 @@
+% Capítulo 7 ------------------------------------------------------------------
+
+\chapter{Máquinas de Turing y Funciones Recursivas}
+
+\section{Procesos de Decisión}
+Imaginamos una máquina de Turing como formada por dos partes: un conjunto
+finito $\mathfrak{D}=\{q_0,q_1,\dots,q_m\}$ de (posibles) estados internos, un
+conjunto finito $\mathfrak{G}=\{s_0,s_1,\dots,s_k\}$ que se llama el alfabeto
+de la máquina, donde $s_0=$``vacío''.
+
+Tenemos los tipos de acciones:
+\begin{itemize}
+\item $(q_i,s_j,s_\ell,q_r)$: Estado interno inicial $q_i$, estado interno
+      final $q_r$. Casilla escrutada con símbolo $s_j$, se sustituye $s_j$ por
+      $s_\ell$.
+\item $(q_i,s_j,R,q_r)$: Estado interno inicial $q_i$, estado interno final
+      $q_r$. Casilla escrutada con símbolo $s_j$, la máquina desplaza la cinta
+      para escrutar la casilla inmediata a la DERECHA de la que está siendo
+      escrutada.
+\item $(q_i,s_j,L,q_r)$: Estado interno inicial $q_i$, estado interno final
+      $q_r$. Casilla escrutada con símbolo $s_j$, la máquina desplaza la cinta
+      para escrutar la casilla inmediata a la IZQUIERDA de la que está siendo
+      escrutada.
+\end{itemize}
+Si ninguna cuaterna empieza por $q_i$, $s_j$, la máquina para.
+
+Requerimiento determinista: la lista de respuestas de la máquina contiene a lo
+sumo una cuaterna que empiece con $q_i$, $s_j$.
+
+\begin{defi}
+  Una \textit{máquina de Turing} con alfabeto (finito) $\mathfrak{G}$ y
+  conjunto finito de estados internos $\mathfrak{D}$ es un subconjunto $M$ de
+  $\mathfrak{D}\times\mathfrak{G}\times(\mathfrak{G}\cup\{L,R\})
+  \times\mathfrak{D}$ con $L,R\notin G$ tal que si $(a,b,c,d)$ y
+  $(a,b,c',d')\in M$ entonces $c=c'$ y $d=d'$.
+\end{defi}
+
+\begin{obs}
+Denotemos por $s_{j_n}$ el símbolo impreso en la casilla con número $n$. En
+todo instante, solamente hay un número finito de casillas no vacías,
+entonces
+existen $a, b$ enteros tales que para todo $n<a$ o $n>b$, $j_n=0$. Entonces el
+contenido de la cinta queda completamente explicitado por $s_{j_a}\
+s_{j_{a+1}}\dotsb s_{j_n}\ \dots,s_{j_b}$. Indicaremos que la máquina está en
+el estado interno $q_i$, escrutando la casilla $n$, se indica por la sucesión
+$s_{j_a}\ s_{j_{a+1}}\dotsb s_{j_{n-1}}\ q_i\ s_{j_n}\dotsb s_{j_b}$.
+\end{obs}
+
+\begin{defi}
+  Una \textit{descripción instantánea} de una máquina de Turing $M$, con
+  alfabeto $\mathfrak{G}$ y conjunto de estados internos $\mathfrak{D}$, es una
+  sucesión finita
+  \[ d=s_{\alpha_1}s_{\alpha_2}\dotsb s_{\alpha_r}q
+     s_{\beta_1}s_{\beta_2}\dotsb s_{\beta_t}, \]
+  donde $s_{\alpha_i},s_{\beta_j}\in\mathfrak{G}$ y $q\in\mathfrak{D}$.
+\end{defi}
+
+\begin{obs}
+Supongamos que $s_{\alpha_1}\dotsb s_{\alpha_r}=\sigma$ y que
+$s_{\beta_1}\dotsb s_{\beta_t}=\tau$, entonces $d=\sigma q\tau$. Tanto
+$\sigma$ como $\tau$ pueden ser la sucesión vacía.
+\end{obs}
+
+\begin{obs}
+Dos descripciones $d=\sigma q\tau$ y $d'=\sigma'q'\tau'$ denotan el mismo
+estado si y sólo si $q=q'$, $\sigma'$ se obtiene de $\sigma$ añadiendo o
+eliminando $s_0$ a su izquierda, $\tau'$ se obtiene de $\tau$ añadiendo o
+eliminando $s_0$ a su derecha. Dos descripciones que están relacionadas de
+esta manera se llaman equivalentes; la clase de equivalencia que contiene la
+descripción $d$ sería denotada por $[d]$ y le llamaremos el \textit{estado}
+descrito por $d$. Para todo estado $[d]$ existe una única descripción
+$d=\sigma q\tau$ tal que si $\sigma\neq\vacio$ y $\tau\neq\vacio$, el primer
+símbolo de $\sigma$ es distinto de $s_0$ y el último símbolo de $\tau$ es
+distinto de $s_0$. Esta descripción se llama \textit{descripción óptima}
+de
+$[d]$.
+\end{obs}
+
+\begin{defi}
+  La máquina de Turing \textit{pasa} del estado $[d]$ al estado $[d']$, y
+  escribiremos $[d]\overset{M}{\to}[d']$ si existen representantes
+  $d=\sigma q\tau$ y $d'=\sigma'q'\tau'$ donde $\tau=s_\alpha\tau_1$,
+  tales que
+  \begin{itemize}
+  \item[(i)] $(q,s_\alpha,s_{\alpha'},q')\in M$, $\sigma'=\sigma$,
+             $\tau'=s_{\alpha'}\tau_1$,
+  \item[(ii)] $(q,s_\alpha,R,q')\in M$, $\sigma'=\sigma s_\alpha$,
+              $\tau'=\tau_1$,
+  \item[(iii)] $(q,s_\alpha,L,q')\in M$, $\sigma=\sigma'$,
+               $\tau'=s_\beta\tau$ para algn $s_\beta\in\mathfrak{G}$.
+  \end{itemize}
+\end{defi}
+
+\begin{ejem}
+Existe a lo sumo un estado $[d']$ tal que $[d]\overset{M}{\to}[d']$, pues si
+$d\in[d]$ le corresponde un $d'\in[d']$ tal que (i), (ii) o (iii).
+\end{ejem}
+
+\begin{defi}
+  Un estado $[\sigma q\tau]$ se llama \textit{inicial} si $q=q_0$. Un estado
+  $[\sigma qs_\alpha\tau_1]$ se llama \textit{terminal} si no existe ninguna
+  cuaterna de la forma $(q,s_\alpha,c,d)\in M$.
+\end{defi}
+
+\begin{ejem}
+$[d]$ es terminal si y sólo si no existe un estado $[d']$ tal que
+$[d]\overset{M}{\to}[d']$.
+\end{ejem}
+
+\begin{defi}
+  Una \textit{computación} por una máquina $M$ es una sucesión finita
+  $[d_0],[d_1],\dots,[d_p]$ de estados tales que $[d_0]$ es inicial, $[d_p]$
+  es terminal y $[d_i]\overset{M}{\to}[d_{i+1}]$ para $i=0,1,\dots,p-1$.
+\end{defi}
+
+\begin{defi}
+  Diremos que $M$ (una máquina de Turing) \textit{falla} con la entrada $[d_0]$
+  si no existe ninguna computación de $M$ que empiece con el estado $[d_0]$.
+\end{defi}
+
+\begin{obs}
+Para todo estado $[d_i]$ existe un único estado $[d_{i+1}]$ tal que
+$[d_i]\overset{M}{\to}[d_{i+1}]$. Es por eso que el fallo de $M$ con la
+entrada $[d_0]$ significa que la sucesión de estados tomados por $M$ iniciada
+en $[d_0]$ es infinita.
+\end{obs}
+
+\section{Funciones Recursivas}
+Sea $M$ una máquina de Turing con alfabeto $\mathfrak{G}$. Sea
+$(n_1,n_2,\dots,n_k)\in\N^k$, pongamos
+\[ \cod(n_1,n_2,\dots,n_k)=s_1^{n_1}s_0s_1^{n_2}s_0\dotsb
+   s_1^{n_{k-1}}s_0s_1^{n_k}, \]
+donde $s^n=ss\dots s$ ($n$ veces).
+
+Supongamos que existe una computación de $M$ con estado inicial
+$d_0=q_0\cod(n_1,\linebreak\dots,n_k)$ y supongamos que $d_t=\sigma q\tau$ es
+su estado terminal (unívocamente determinado). Podemos tomar una descripción
+``$d_t$'' del estado terminal $d_t$ que tenga al menos $\ell$ ocurrencias de
+$s_0$ en $\tau$. Sea $(a_1,\dots,a_\ell)\in\N^\ell$ definiendo $a_1$ como el
+número de veces que aparece $s_1$ en $\tau$ antes de la primera ocurrencia de
+$s_0$, y $a_i$ (para $2\leq i\leq\ell$) como el número de veces que aparece
+$s_1$ en $\tau$ entre la ocurrencia $(i-1)$-ésima y la ocurrencia $i$-ésima
+de
+$s_0$.
+
+Sea $U_M^{(k,\ell)}\subset\N^k$ tal que $(n_1,\dots,n_k)\in U_M^{(k,\ell)}$ si
+y sólo si existe una computación $C$ de $M$ tal que $q_0\cod(n_1,\dots,n_k)$
+es estado inicial de $C$. Si $(n_1,\dots,n_k)\in U_M^{(k,\ell)}$, está definido
+$(a_1,\dots,a_\ell)\in\N^\ell$.
+
+\begin{defi}
+  La aplicación
+  \begin{align*}
+    \Psi_M^{(k,\ell)}\colon U_M^{(k,\ell)}&\To\N^\ell\\
+    (n_1,\dots,n_k)&\longmapsto(a_1,\dots,a_\ell)
+  \end{align*}
+  se llama \textit{función recursiva parcial}. Si $U_M^{(k,\ell)}=\N^k$
+  entonces la aplicación $\Psi_M^{(k,\ell)}$ se llama \textit{función
+  recursiva total}.
+\end{defi}
+
+\begin{defi}
+  Un subconjunto $U\subset\N$ se llama \textit{recursivamente numerable} si
+  $U=\vacio$ o $U=f(\N)$ donde $f$ es una función recursiva
+$\func{f}{\N}{\N}$.
+\end{defi}
+
+\begin{obs}
+Un conjunto $U$ es recursivamente numerable si y sólo si es el dominio de una
+función recursiva parcial.
+\end{obs}
+
+\begin{defi}
+  Un subconjunto $U\subset\N$ se llama \textit{recursivo} si su función
+  característica $\func{\chi}{U}{\N}$, dada por $u\mapsto1$ si $u\in U$ y
+  $v\mapsto0$ si $v\notin U$, es recursiva.
+\end{defi}
+
+\begin{obs}
+Un conjunto $U$ es recursivo si y sólo si $U$ y $\N\setminus U$ son
+recursivamente numerables.
+\end{obs}

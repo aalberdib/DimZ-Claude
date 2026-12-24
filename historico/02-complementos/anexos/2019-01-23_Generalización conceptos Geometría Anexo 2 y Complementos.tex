@@ -1,0 +1,568 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Enteras Varios Resultados 2018 *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{ulem}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{lema}{Lema}
+\newtheorem{axiom}{Axioma}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\Z$}}}
+\renewcommand{\baselinestretch}{1.3}
+
+\renewcommand{\baselinestretch}{1.5}
+\pagenumbering{arabic}
+
+
+\part*{ANEXO 2\\ Resultados Taller semestre II/2018}
+
+\section*{Propiedades adicionales conforme taller II/2018}
+
+Sean $x,y,z \in \Z$
+\begin{lema}\label{Lema A no u R}
+	Sean $x < y$ y $R \in [y]$, entonces existe $A \in [x]$ tal que $A \xout{u} R$.\footnote{Este lema fue demostrado por Marcos Canedo.}
+\end{lema}
+
+\begin{proof}
+	Sean $y<z$ y $K \in [z]$ tales que $RuK$.\\
+	Por el Axioma de Construcción, $\exists A \in [x]: A \uparrow R \cong K$\\
+	Supongamos que $AuR$, entonces $A \uparrow R \cong R$ por tanto $y=z$ que es una contradicción.\\
+	En consecuencia $A \xout{u} R$.
+\end{proof}
+
+\begin{defi}\label{Definicion gamma y epsilon}
+	Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, definimos:
+	\begin{itemize}
+		\item[a)] $\gamma (A;R)=\{ B\in [x]: B \uparrow A \in [y], \exists m(B \uparrow A,R), B \cong (B \uparrow A)\downarrow R \}$
+		\item[b)] $\varepsilon (A;R)=\{ T\in [y]: \exists m(T,R), T \downarrow R \in [x], T \cong (T \downarrow R) \uparrow A \}$
+	\end{itemize}
+\end{defi}
+
+\begin{lema}\label{Lema propiedades gamma}
+	Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, con $B \in \gamma(A;R)$, entonces tenemos que:
+	\begin{itemize}
+		\item[a)] $M(A,B)=y$
+		\item[b)] $m(B \uparrow A, R) = x$
+		\item[c)] $M(B \uparrow A, R) = 2y-x$
+		\item[d)] $m(A,B)= 2x-y$
+	\end{itemize}
+\end{lema}
+
+\begin{proof} Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, con $B \in \gamma(A;R)$,\\
+	entonces:
+	$B\in [x], B \uparrow A \in [y], \exists m(B \uparrow A,R), B \cong (B \uparrow A)\downarrow R$
+	\begin{itemize}
+		\item[a)] Como $B \uparrow A \in [y]$, entonces $M(A,B)=y$.
+		\item[b)] Como $\exists m(B \uparrow A,R), B \cong (B \uparrow A)\downarrow R$ y $B \in [x]$, entonces $m(B \uparrow A, R) = x$.
+		\item[c)] Por la ecuación que relaciona $M$ con $m$ y propiedades de $\uparrow$:
+		\begin{align*}
+			M(B \uparrow A, R) &= M(B,A) + y - m(B \uparrow A,R)\\
+			&= y + y - x\\
+			&= 2y-x
+		\end{align*}
+		\item[d)] Por la ecuación que relaciona $M$ con $m$ y propiedades de $M$ y $m$:
+		\begin{align*}
+			M(B,A) &= x + x - m(B,A) \text{, entonces}\\
+			m(B,A) &= x + x - M(B,A)\\
+			&= 2x-y
+		\end{align*}
+	\end{itemize}
+\end{proof}
+
+\begin{lema}\label{Lema propiedades epsilon}
+	Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, con $T \in \varepsilon(A;R)$, entonces tenemos que:
+	\begin{itemize}
+		\item[a)] $m(T,R)=x$
+		\item[b)] $M(T \downarrow R, A) = y$
+		\item[c)] $m(T \downarrow R, A) = 2x-y$
+		\item[d)] $M(T,R)= 2y-x$
+	\end{itemize}
+\end{lema}
+
+\begin{proof} Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, con $T \in \varepsilon(A;R)$,\\
+	entonces:
+	$T\in [y], \exists m(T,R), T \downarrow R \in [x], T \cong (T \downarrow R) \uparrow A$
+	\begin{itemize}
+		\item[a)] Como $\exists m(T,R), T \downarrow R \in [x]$, entonces $m(T,R)=x$.
+		\item[b)] Como $T \cong (T \downarrow R) \uparrow A$ y $T\in [y]$, entonces $M(T \downarrow R, A) = y$.
+		\item[c)] Por la ecuación que relaciona $M$ con $m$ y propiedades de $\downarrow$:
+		\begin{align*}
+		M(T \downarrow R, A) &= m(T,R) + x - m(T \downarrow R, A) \text{, entonces:}\\
+		m(T \downarrow R, A) &= x + x - M(T \downarrow R, A)\\
+		&= x + x - y\\
+		&= 2x-y
+		\end{align*}
+		\item[d)] Por la ecuación que relaciona $M$ con $m$:
+		\begin{align*}
+		M(T,R) &= y + y - m(T,R)\\
+        &= y+y-x\\
+		&= 2x-y
+		\end{align*}
+	\end{itemize}
+\end{proof}
+
+\begin{lema}\label{Lema gamma y epsilon con u asterisco} 	
+	Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, entonces:
+	\begin{itemize}
+		\item[a)] $\gamma(A;R) \subset u_*(R)_x$
+		\item[b)] $\varepsilon(A;R) \subset u^*(A)_y$
+	\end{itemize}
+\end{lema}
+
+\begin{proof}
+	Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, entonces:
+	\begin{itemize}
+		\item[a)] Si $B \in \gamma(A;R)$ entonces se cumple que:\\
+		$B\in [x], B \uparrow A \in [y], \exists m(B \uparrow A,R), B \cong (B \uparrow A)\downarrow R$\\
+		Así, como $((B \uparrow A) \downarrow R) u R$, entonces $BuR$\\
+		Por definición $u_*(R)_x=\{C \in [x]: CuR \}$\\
+		Por tanto, como $B \in [x]$, $B \in u_*(R)_x$
+		\item[b)] Si $T \in \varepsilon(A;R)$ entonces se cumple que:\\
+		$T\in [y], \exists m(T,R), T \downarrow R \in [x], T \cong (T \downarrow R) \uparrow A$\\
+		Así, como $Au((T \downarrow R) \uparrow A)$, entonces $AuT$\\
+		Por definición $u^*(A)_y=\{S \in [y]: AuS \}$\\
+		Por tanto, como $T \in [y]$, $T in u^*(A)_y$.
+	\end{itemize}
+\end{proof}
+
+\begin{defi}\label{Definicion phi y psi}
+	Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, entonces definamos:
+	\begin{itemize}
+		\item[a)] La función $\func{\varphi}{\gamma(A;R)}{\varepsilon(A;R)}$, dada por $\varphi(B)=B \uparrow A$.
+		\item[a)] La función $\func{\psi}{\varepsilon(A;R)}{\gamma(A;R)}$, dada por $\psi(T)=T \downarrow R$.
+	\end{itemize}
+\end{defi}
+
+
+\begin{lema} \label{Lema phi y psi funcion}
+	Las funciones $\varphi$ y  $\psi$ definidas en la Definición \ref{Definicion phi y psi}, están bien definidas.
+\end{lema}
+
+\begin{proof}
+	Sean $x<y, A \in [x], R \in [y]$ tales que $A \xout{u} R$, entonces:
+	\begin{itemize}
+		\item[a)] Sea $\func{\varphi}{\gamma(A;R)}{\varepsilon(A;R)}$, dada por $\varphi(B)=B \uparrow A$.\\
+		Si $B \in \gamma(A;R)$, entonces $B\in [x], B \uparrow A \in [y], \exists m(B \uparrow A,R), B \cong (B \uparrow A)\downarrow R$\\
+		Además por propiedades de $\uparrow$ se cumple:
+		\begin{align*}
+			B &\cong (B \uparrow A)\downarrow R\\
+			(B \uparrow A)& \cong ((B\uparrow A) \downarrow R) \uparrow A
+		\end{align*}
+		Por otra parte, se cumple que $B \uparrow A \in [y]$\\
+		Por el Lema \ref{Lema gamma y epsilon con u asterisco}, $BuR$, además $Bu(B \uparrow A)$, así $\exists m(B \uparrow A, R)$.\\
+		Como $B \cong (B \uparrow A)\downarrow R$, entonces $(B \uparrow A)\downarrow R \in [x]$ \\
+		En consecuencia $B \uparrow A$ cumple las condiciones para pertenecer a $\varepsilon(A;R)$. Así la función $\varphi$ está bien definida.
+		\item[b)] Sea $\func{\psi}{\varepsilon(A;R)}{\gamma(A;R)}$, dada por $\psi(T)=T \downarrow R$.\\
+		Si $T \in \varepsilon(A;R)$, entonces $T\in [y], \exists m(T,R), T \downarrow R \in [x], T \cong (T \downarrow R)\uparrow A$\\
+		Además por propiedades de $\downarrow$ se cumple:
+		\begin{align*}
+		T &\cong (T \downarrow R) \uparrow A\\
+		(T \downarrow R)& \cong ((T \downarrow R) \uparrow A) \downarrow R
+		\end{align*}
+		Por otra parte, se cumple que $T \downarrow R \in [x]$\\
+		Como $\exists m(T,R)$, $\exists m((T \downarrow R) \uparrow A, R)$, pues $T \cong (T \downarrow R)\uparrow A$\\
+		Por el mismo motivo $(T \downarrow R)\uparrow A \in [y]$ \\
+		En consecuencia $T \downarrow R$ cumple las condiciones para pertenecer a $\gamma(A;R)$. Así la función $\psi$ está bien definida.
+	\end{itemize}
+\end{proof}
+
+\begin{lema}
+	Las imágenes de las funciones $\psi \circ \varphi$ y $\varphi \circ \psi$ en la definición \ref{Definicion phi y psi}, son congruentes $\cong$ con la identidad en $\gamma (A;R)$ y $\varepsilon(A;R)$ respectivamente.
+\end{lema}
+
+\begin{proof} Sean $\varphi$ y $\psi$ funciones definidas conforme la Definición \ref{Definicion phi y psi} y de acuerdo al lema \ref{Lema phi y psi funcion}:
+	\begin{itemize} 
+		\item[a)]
+		Sea $B \in \gamma(A;R)$, entonces se cumple lo siguiente:
+		\begin{align*}
+			\varphi(B) &= B \uparrow A \text{, por definición de }\varphi\\
+			\psi \circ \varphi(B)) &= \psi(\varphi(B))\\
+			&= \psi(B \uparrow A)\\
+			&= (B \uparrow A) \downarrow R \text{, por definición de } \psi\\
+			&\cong B \text{, pues } B \in \gamma(A;R)
+		\end{align*}
+		Así se puede concluir que $\psi \circ \varphi(B)) \cong B$ para todo $B \in \gamma(A;R)$
+		\item[b)]
+		Sea $T \in \varepsilon(A;R)$, entonces se cumple lo siguiente:
+		\begin{align*}
+		\psi(T) &= T \downarrow R \text{, por definición de }\psi\\
+		\varphi \circ \psi(T)) &= \varphi(\psi(T))\\
+		&= \varphi(T \downarrow R)\\
+		&= (T \downarrow R) \uparrow A \text{, por definición de } \varphi\\
+		&\cong T \text{, pues } T \in \varepsilon(A;R)
+		\end{align*}
+		Así se puede concluir que $\varphi \circ \psi(T)) \cong T$ para todo $T \in \varepsilon(A;R)$ 
+	\end{itemize}
+\end{proof}
+
+\begin{lema} \label{Lema existen gamma y epsilon}
+	Sean $x,y \in \Z$ tales que $x<y$
+	\begin{itemize}
+		\item[a)] Sea $B \in [x]$, entonces $\exists A \in [x], \exists R \in [y]$ con $A \xout{u} R$, tales que $B \in \gamma(A;R)$		\item[b)] Sea $T \in [y]$, entonces $\exists A \in [x], \exists R \in [y]$ con $A \xout{u} R$, tales que $T \in \varepsilon(A;R)$
+	\end{itemize}
+\end{lema}
+
+\begin{proof}
+	Sean $x,y \in \Z$ tales que $x<y$
+	\begin{itemize}
+		\item[a)] Sea $B \in [x]$, por propiedades de $u$, $\exists R \in [y]$ con $BuR$.\\
+		Por Axioma de Construcción, $\exists T \in [y]$ tal que $B \cong T \downarrow R$.\\
+		Se observa que $T \ncong R$, caso contrario, $B \cong T$ y $x=y$\\
+		Como $B \cong (T \downarrow R)$, se tiene que $BuT$\\
+		Nuevamente por axioma de construcción, se tiene que $\exists A \in [x]: A \uparrow B \cong T$\\
+		Si suponemos que $AuR$, entonces:\\
+		Como $BuR$, se tiene que $(A \uparrow B) u R$, luego $TuR$,\\
+		Así, por propiedades de $u$, se tendría que $T \cong R$, que es una contradicción.\\
+		Por tanto se tiene que $A \xout{u} R$.
+		Por otra parte, se tiene que:
+		\begin{align*}
+			T &\cong A \uparrow B\\
+			T \downarrow R &\cong (A \uparrow B) \downarrow R \\
+			\text{Por tanto } B &\cong T \downarrow R\\
+			&\cong (A \uparrow B) \downarrow R 
+		\end{align*}
+		Finalmente, $\exists A \in [x], R \in [y]$ con $A \xout{u} R$, tales que $B \uparrow A \in [y]$ $\exists m(A \uparrow B, R)$\\
+		Y se cumple $B\cong (A \uparrow B) \downarrow R$.\\
+		Por tanto: $B \in \gamma(A;R)$
+		\item[b)] Sea $T \in [y]$, por propiedades de $u$, $\exists A \in [x]$ con $AuT$.\\
+		Por Axioma de Construcción, $\exists B \in [x]$ tal que $T \cong A \uparrow B$.\\
+		Se observa que $A \ncong B$, caso contrario, $A \cong T$ y $x=y$\\
+		Como $T \cong (B \uparrow A)$, se tiene que $BuT$\\
+		Nuevamente por axioma de construcción, se tiene que $\exists R \in [y]: T \downarrow R \cong B$\\
+		Si suponemos que $AuR$, entonces:\\
+		Como $AuT$, se tiene que $A u (T \downarrow R)$, luego $AuB$,\\
+		Así, por propiedades de $u$, se tendría que $A \cong B$, que es una contradicción.\\
+		Por tanto se tiene que $A \xout{u} R$.
+		Por otra parte, se tiene que:
+		\begin{align*}
+		B &\cong T \downarrow R\\
+		B \uparrow A &\cong (T \downarrow R) \uparrow A\\
+		\text{Por tanto } T &\cong B \uparrow A\\
+		&\cong (T \downarrow R) \uparrow A 
+		\end{align*}
+		Finalmente, $\exists A \in [x], R \in [y]$ con $A \xout{u} R$, tales que $\exists m(T, R)$, $T \downarrow R \in [x]$\\
+		Y se cumple $T \cong (T \downarrow R) \uparrow A $.\\
+		Por tanto: $T \in \varepsilon(A;R)$
+	\end{itemize}
+\end{proof}
+
+\begin{teo}
+	Existe una función biyectiva de $[x]$ en $[y]$, para cualquiera $x, y \in \Z$, tales que $x<y$.
+\end{teo}
+
+\begin{proof} \footnote{Se observa que se deben formalizar las definiciones de función, inyectividad, sobreyectividad y biyectividad, con base en la relación $\cong$. Otra posibilidad es que se tome directamente el Conglomerado cocientado por esta relación. En el siguiente taller se harán las consideraciones correspondientes. }
+	A demostrar conforme los lemas anteriores, usando $\gamma$ y $\varepsilon$.
+\end{proof}
+\newpage
+
+\section*{Definiciones actualizadas}
+
+\begin{defi}
+	Tomemos una clase $\mathcal{C}$ denominada \textit{Conglomerado}, compuesta por objetos abstractos que irán decantando en el desarrollo del documento. Asimismo, tomamos una función sobreyectiva \textit{dim} del conglomerado en los enteros. $\func{dim}{\mathcal{C}}{\Z}$
+\end{defi}
+
+\begin{defi}
+	Definimos una relación $\equiv \subset \mathcal{C} \times \mathcal{C}$  tal que\\ $(\forall (A,B) \in \mathcal{C} \times \mathcal{C}), A \equiv B \Leftrightarrow dim(A)=dim(B)$.
+\end{defi}
+
+Claramente $\equiv$ es una relación de equivalencia, que cocienta $\mathcal{C}$ en clases de equivalencia.
+
+\begin{defi}
+	Definimos $\bar{\mathcal{C}}$ como el cociente $\mathcal{C}/\ \equiv$ y a la función $\func{p}{\mathcal{C}}{\bar{\mathcal{C}}}$ como la proyección de $\mathcal{C}$ en su cociente por $\equiv$. La clase de equivalencia de un objeto $A \in \mathcal{C}$ se denota por $\bar{A}$.	
+\end{defi}
+
+\begin{defi}
+	De esta manera podemos definir al levantamiento de \textit{dim} como la función denotada por $[\:]$ conforme el siguiente diagrama conmutativo, con $[\:]\circ dim = p$:
+	\[ \xymatrix{
+		\mathcal{C} \ar[rr]^{dim} \ar[rd]_{p} 
+		&& \Z \ar[ld]^{[\:]}\\
+		& \bar{\mathcal{C}}} \]
+\end{defi}
+
+\begin{itemize}
+	\item[Obs 1:] $B \in \bar{A} \Leftrightarrow dim(A)=dim(B)$.
+	\item[Obs 2:] Si $A \in \mathcal{C}, \bar{A}=p(A)=[dim(A)]$.
+	\item[Obs 3:] Como \textit{dim} es sobreyectiva, la función $[\:]$ está bien definida de $\Z$ en $\mathcal{C}$.
+\end{itemize}
+
+\begin{prop}
+	$[\:]$ es independiente del representante de clase.
+\end{prop}
+
+\begin{proof}
+	Si $B \in \bar{A}$, entonces $B \in \mathcal{C}$ con $dim(A)=dim(B)$\\
+	Así $[dim(A)]=[dim(B)]$, de donde tenemos que:\\
+	$p(A)=\bar{A}=[dim(A)]=[dim(B)]=\bar{B}=p(B)$.
+\end{proof}
+
+
+\begin{axiom}
+	Existen la clase $\mathcal{C}$ y la función \textit{dim} sobreyectiva.
+\end{axiom}
+
+\begin{prop}
+	$\emptyset \notin \mathcal{C}$
+\end{prop}
+
+\begin{proof}
+	Si $A \in \bar{\mathcal{C}}$, por definición $(\exists B \in \mathcal{C})( A=\bar{B})$\\
+	Por tanto: $(\exists B \in \mathcal{C})(B \in \bar{B})$, pues $dim(B)=dim(B)$, luego $B \equiv B$\\
+	Así, $(\forall A \in \bar{\mathcal{C}})(\exists B \in \mathcal{C})(B \in A)$\\
+	Por tanto: $(\forall A \in \bar{\mathcal{C}})(A \ne \emptyset)$
+\end{proof}
+
+\begin{prop}
+	$[\:]$ es inyectiva.
+\end{prop}
+
+\begin{proof}
+	Sean $x,y \in \Z$ tales que $[x]=[y]$, entonces\\
+	$(\exists A \in \mathcal{C})(dim(A)=x)$ y $(\exists B \in \mathcal{C})(dim(B)=y)$\\
+	Por tanto: $\bar{A}=p(A)=[dim(A)]=[x]=[y]=[dim(B)]=p(B)=\bar{B}$\\
+	Entonces $A \in \bar{A}=\bar{(B)}$, luego $A \equiv B$.
+	De donde $dim(A)=dim(B)$ y así $x=y$.	
+\end{proof}
+
+\newpage
+
+\section*{Axiomas generalizados}
+
+\begin{axiom} [Axioma Mym o AxMym]
+	Sean $A \in [x]$ y $B \in [y]$, tales que $y \ge x$:
+	\begin{itemize} 
+		\item[a)] Si $(\forall w < x)(u_*(A,B)_w=\emptyset)$, entonces
+		$u^*(A,B)_{y+1} \ne \emptyset$
+		\item[b)] Si $(\exists w < x)(u_*(A,B)_w \ne \emptyset)$, entonces se cumple que:\\
+		$u^*(A,B)_{y+x-w} \ne \emptyset$ y además\\
+		$(\forall z)(y<z<y+x-w)(u_*(A,B)_z=\emptyset)$
+	\end{itemize}
+\end{axiom}
+
+\begin{axiom} [Axioma U o AxU]
+	Sean $A \in [x]$ y $B \in [y]$
+	\begin{itemize} 
+		\item[a)] Si $(\exists w \le min\{x,y\})(u_*(A,B)_w \ne \emptyset)$, entonces\\
+		$(\exists m \le min\{x,y\})(\exists D \in [m])(\forall z \le min\{x,y\})(u_*(A,B)_z \subset u_*(D)_z)$
+		\item[b)] $(\exists M \ge max\{x,y\})(\exists E \in [M])(\forall z \ge max\{x,y\})(u^*(A,B)_z \subset u^*(E)_z)$ 
+	\end{itemize}
+\end{axiom}
+
+\begin{prop}
+	Sean $A \in [x]$ y $B \in [y]$, entonces:
+	\begin{itemize} 
+		\item[a)] $m \in \Z$ definido en el Axioma U inciso a), cumple que\\
+		$m = max\{w \le min\{x,y\}: u_*(A,B)_w \ne \emptyset \}$
+		\item[b)] $M \in \Z$ definido en el Axioma U inciso b), cumple que\\
+		$M = min\{z \ge max\{x,y\}: u^*(A,B)_z \ne \emptyset \}$  
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$:
+	\begin{itemize} 
+		\item[a)] Con $m \in \Z$ definido en el Axioma U inciso a), demostraremos que:\\
+		$m = max\{w \le min\{x,y\}: u_*(A,B)_w \ne \emptyset \}$\\
+		Supongamos que $(\exists w \le \{x,y\})(u_*(A,B)_w \ne \emptyset)$\\
+		Definimos: $K(A,B)=\{w \le \{x,y\}:u_*(A,B)_w \ne \emptyset \}$, por hipótesis tenemos que $K(A,B) \ne \emptyset$, además
+		$(\forall k \in K(A,B))(k \le \{x,y\})$, de donde se tiene que:\\
+		$(\exists \: max K(A,B) \in \Z)(max K(A,B) \in K(A,B))$, por el Principio de Buena Ordenación en $(\Z,\le)$.
+		\begin{itemize}
+			\item[$\le$)] Por hipótesis, como $u_*(A,B)_w \ne \emptyset$, se tiene que\\
+			$(\exists C \in [w])(CuA \wedge CuB)$, por el AxU\\
+			$(\exists m \le min\{x,y\})(\exists D \in [m])(\forall z \le min\{x,y\})(u_*(A,B)_z \subset u_*(D)_z)$\\
+			Así $C \in u_*(D)_w$ y $CuD$, por tanto: $D \in u_*(A,B)_m$\\
+			Luego: $u_*(A,B)_m \ne \emptyset$, luego $m \in K(A,B)$ y $m \le maxK(A,B)$ (*).
+			\item[$\ge$)] Como $maxK(A,B) \in K(A,B)$, se tiene que $u_*(A,B)_{maxK(A,B)} \ne \emptyset$\\
+			nuevamente empleando AxU: $u_*(A,B)_{maxK(A,B)} \subset u_*(D)_{maxK(A,B)}$, con $D \in [m]$.\\
+			Si $E \in u_*(A,B)_{maxK(A,B)}$, entonces $E \in [maxK(A,B)]$ y $EuD$,\\
+			usando una propiedad de $u$, resulta $maxK(A,B) \le m$ (**).
+		\end{itemize}
+		Finalmente por (*) y (**) tenemos que: $m=maxK(A,B)$
+		\item[b)] Con $M \in \Z$ definido en el Axioma U inciso b), demostraremos que:\\
+		$M = min\{z \ge max\{x,y\}: u^*(A,B)_z \ne \emptyset \}$\\
+		Definimos: $L(A,B)=\{z \ge \{x,y\}:u^*(A,B)_z \ne \emptyset \}$, por AxMym tenemos que:\\
+		$(\exists z \ge \{x,y\})(u^*(A,B) \ne \emptyset)$, entonces $L(A,B) \ne \emptyset$\\
+		Como $(\forall l \in L(A,B))(l \ge \{x,y\})$, $(\exists min \: L(A,B) \in \Z)(min L(A,B) \in L(A,B)$, por el Principio de Buena Ordenación en $(\Z;\ge)$.\\
+		Además. $z \in L(A,B)$, entonces $z \ge\{x,y\}$ y $u^*(A,B)_z \ne \emptyset$
+		\begin{itemize}
+			\item[$\ge$)] Como $u^*(A,B)_z \ne \emptyset$, $(\exists C \in [z])(AuC \wedge BuC)$\\
+			Por AxU, $(\exists M \ge \{x,y\})(\exists E \in [M])(u^*(A,B)_z \subset u^*(E)_z)$, así $EuC$\\
+			Además, $u^*(E)_z \ne \emptyset$ implica que $M \in L(A,B)$\\
+			Por tanto: $M \ge min \: L(A,B)$ (*).
+			\item[$\le$)] Como $min \: L(A,B) \ in L(A,B)$, entonces $min \: L(A,B) \ge \{x,y\}$\\
+			Así $u^*(A,B)_{min L(A,B)} \ne \emptyset$.\\
+			Por AxU, se tiene que: $u^*(A,B)_{min L(A,B)} \subset u^*(E)_{min L(A,B)}$\\
+			Si $D \in u^*(A,B)_{min L(A,B)}$, entonces $D \in [min \: L(A,B)]$ y $EuD$, con $E \in [M]$\\
+			De allí, $M \le min \: L(A,B)$ (**) 
+		\end{itemize}
+		Por (*) y (**), se tiene que $M = min \: L(A,B)$.
+	\end{itemize}
+\end{proof}
+
+\begin{defi}
+	Sean $A \in [x]$ y $B \in [y]$, tales que $y \ge x$, definimos:
+	\begin{itemize}
+		\item[a)] $m \in \Z$ definido en el Axioma U inciso a) se denota también $m(A,B)$, ya que solamente depende de la elección de $A,B$.
+		\item[b)] $M \in \Z$ definido en el Axioma U inciso b) se denota también $M(A,B)$, ya que solamente depende de la elección de $A,B$.
+	\end{itemize}
+\end{defi}
+
+\begin{prop}
+	Sean $A \in [x]$ y $B \in [y]$, tales que $y \ge x$:
+	\begin{itemize} 
+		\item[a)] Si $(\nexists m(A,B))$, entonces $M(A,B)=y+1$
+		\item[b)] Si $(\exists m(A,B))$, entonces $M(A,B)=y+x-m(A,B)$
+	\end{itemize}
+\end{prop}
+
+\begin{proof}
+	Sean $A \in [x]$ y $B \in [y]$, tales que $y \ge x$:
+	\begin{itemize} 
+		\item[a)] Supongamos que $(\nexists m(A,B))$, entonces, \\
+		no existe $min\{w \le x: u_*(A,B)_w \ne \emptyset\}$, por tanto\\
+		usando el contrarecíproco del Principio de Buen Orden: $(\forall w \le x)(u_*(A,B) = \emptyset)$\\
+		Entonces, por el AxMym, $u^*(A,B)_{y+1} \ne \emptyset$, así:\\
+		$y+1 \in \{z \ge y: u^*(A,B)_z \ne \emptyset \}$.\\
+		Supongamos que $AuB$, entonces $A \in u^*(A,B)_x$, así $(\exists x \le x)(u^*(A,B) \ne \emptyset)$\\
+		Eso es contradictorio, por reducción al absurdo, tenemos que $A \xout{u}B$\\
+		Además, $y \notin \{z \ge y: u^*(A,B)_z \ne \emptyset \}$.\\
+		De todo lo señalado, la única opción posible en $\Z$ es que $M(A,B) = y+1$.
+		\item[b)] Supongamos que $(\exists m(A,B))$, tomemos los dos casos posibles:
+		\begin{itemize}
+			\item[Caso 1:] Supongamos que $AuB$, entonces:\\
+			$A \in u_*(A,B)_x$ y $B \in u^*(A,B)_y$, asi, $m(A,B)=x$ y $M(A,B)=y$\\
+			Entonces: $M(A,B)=y+x-m(A,B)$
+			\item[Caso 2:] Supongamos que $A\xout{u}B$, entonces:\\
+			Por hipótesis $\exists m(A,B)$, por tanto, existe $max\{w \le x: u_*(A,B)_w \ne \emptyset\}$, por la Proposición anterior\\
+			Observamos que:\\
+			$max\{w \le x: u_*(A,B)_w \ne \emptyset\} = \{x\} \cup max\{w < x: u_*(A,B)_w \ne \emptyset\}$\\
+			El caso $max\{w \le x: u_*(A,B)_w \ne \emptyset\} = x$ es equivalente al Caso 1, previamente considerado, por tanto tomaremos solamente el caso donde $max\{w \le x: u_*(A,B)_w \ne \emptyset\} = max\{w < x: u_*(A,B)_w \ne \emptyset\}$\\
+			Así, asumimos que existe $max\{w < x: u_*(A,B)_w \ne \emptyset\}$\\
+			Luego $m(A,B) < x$ y $u_*(A,B)_{m(A,B)} \ne \emptyset$\\
+			Por AxMym se tiene que $u^*(A,B)_{y+x-m(A,B)} \ne \emptyset$ y además que\\
+			$(\forall z \in \Z)(y < z < y+x-m(A,B) \wedge u^*(A,B)_z = \emptyset)$\\
+			Como $m(A,B) < x$, entonces $y < y+x-m(A,B)$\\
+			Además $u^*(A,B)_{y+x-m(A,B)} \ne \emptyset$, implica que $M(A,B) \le y+x-m(A,B)$, pues $M(A,B)$ es mínimo por definición.\\
+			Si suponemos que $M(A,B) < y+x-m(A,B)$, entonces $u^*(A,B)_{M(A,B)} = \emptyset$, por el AxMym.\\
+			Esto contradice la definición de $M(A,B)$.\\
+			Por reducción al absurdo, se tiene que $M(A,B) = y+x-m(A,B)$
+		\end{itemize}
+		
+	\end{itemize}
+\end{proof}
+
+
+\end{document}

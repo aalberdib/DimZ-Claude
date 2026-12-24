@@ -1,0 +1,679 @@
+% Capítulo 9 ------------------------------------------------------------------
+
+\chapter{Problemas Insolubles e Indecidibilidad en el Cálculo de Predicados}
+
+\section{Problemas Insolubles en Matemáticas}
+Dada $\mathcal{T}$ una teoría matemática de primer orden, ?`podemos determinar
+si $p\in\mathcal{L}(\mathcal{T})$ es o no un teorema? Supongamos que
+$p\in\mathcal{L}(\mathcal{T})$ y supongamos que $p$ es un teorema de
+$\mathcal{T}$, entonces existe demostración de $p$ en $\mathcal{T}$, es decir,
+existe un conjunto finito de símbolos del alfabeto universal y podemos
+comprobar si se trata de un axioma o se obtiene de pasos anteriores (M.P. o
+Generalización), por M.P. es mecánico, mientras que por Generalización
+necesitamos identificar los axiomas matemáticos de $\mathcal{T}$.
+
+\begin{defi}
+  Sea $\mathcal{T}$ una teoría numerable expresada en el alfabeto universal.
+  Diremos que $\mathcal{T}$ está \textit{efectivamente axiomatizada} si la
+  función característica del conjunto de los números de Gödel de los
+axiomas
+  matemáticos de $\mathcal{T}$ es recursiva.
+\end{defi}
+
+\begin{obs}
+Si $\mathcal{T}$ está efectivamente axiomatizada, entonces existe una máquina
+de Turing tal que dado $q\in P(V^*,\mathcal{R}^*)$, $G(q)$ nos dice si $q$ es
+un axioma o no de $\mathcal{T}$.
+\end{obs}
+
+\begin{obs}
+Supongamos que $\mathcal{T}=(R,A,C)$ es una teoría efectivamente axiomatizada,
+entonces existe una máquina de Turing tal que dados los números de Gödel de
+$p\in\mathcal{L}(\mathcal{T})$ y $p_1,\dots,p_n$ es una sucesión de elementos
+de $P(V^*,\mathcal{R}^*)$, si $p_1,p_2\dots,p_n$ es o no una demostración de
+$p$ en $\mathcal{T}$. Existe una máquina de Turing que computa, dado $G(p)$
+con $\mathcal{T}\vdash p$, el menor número entre los números de Gödel de
+las
+demostraciones de $p$.
+\end{obs}
+
+\begin{obs}
+Si $p$ no es teorema de $\mathcal{T}$, entonces
+$\mathcal{T}'=(\mathcal{R},A\cup\{\sim p\},C)$ es consistente, entonces posee
+un modelo. Luego si $\mathcal{T}'$ posee un modelo, entonces $p$ no es teorema
+de $\mathcal{T}$.
+\end{obs}
+
+\begin{obs}
+En $\mathcal{T}$, una teoría efectivamente axiomatizada, el problema de
+decidir si $p$ es o no un teorema es soluble pues: Si $p$ es un teorema, se
+busca una demostración de $p$; si $p$ no es un teorema, se busca un modelo de
+$\mathcal{T}'$.
+\end{obs}
+
+\begin{defi}
+  La familia $\{p_n:n\in\N\}$ se llama \textit{recursivamente numerable} si
+  $\{G(p_n):n\in\N\}$ es un subconjunto recursivamente numerable de $\N$, y se
+  llama \textit{recursivo} si $\{G(p_n):n\in\N\}$ es un subconjunto recursivo
+  de $\N$. Si $G(p_n)$ es una función recursiva de $n$, diremos que la familia
+  está \textit{recursivamente enumerada}.
+\end{defi}
+
+\begin{obs}
+Para determinar si $p_n$ es o no un teorema de $\mathcal{T}$, se puede
+encontrar $\func{f}{\N}{\{0,1\}}$, dada por $n\mapsto f(p_n)$, que sea
+recursiva (i.e., calculable por algún procedimiento mecánico), tal que
+$f(p_n)=1$ si y sólo si $p_n$ es un teorema, es decir, que la familia
+$\{p_n\}$ está recursivamente enumerada.
+\end{obs}
+
+\begin{defi}
+  Sea $\mathcal{F}=\{p_n:n\in\N\}$ una familia recursivamente enumerada de
+  proposiciones de una teoría $\mathcal{T}$. Diremos que el problema de
+  decisión para $\mathcal{F}$ es \textit{recursivamente soluble} si la
+función
+  característica de $\{n\in\N:\mathcal{T}\vdash p_n\}$ es recursiva.
+\end{defi}
+
+\begin{obs}
+Si $\mathcal{L}(\mathcal{T})$ tiene un problema de decisión recursivamente
+soluble, entonces $\mathcal{T}$ es \textit{decidible}. Si $\mathcal{T}$ es una
+teoría numerable (en el alfabeto universal), entonces la asignación de la
+función $\func{G}{\mathcal{L}(\mathcal{T})}{\N}$ ordena
+$\mathcal{L}(\mathcal{T})$ proporcionando una enumeración recursiva de
+$\mathcal{L}(\mathcal{T})$.
+\end{obs}
+
+\begin{obs}
+Si $\mathcal{T}$ está efectivamente axiomatizada y es completa, entonces
+$\mathcal{T}$ es decidible, pues existe una máquina de Turing tal que si
+$p\in\mathcal{L}(\mathcal{T})$, dado $G(p)$, resuelve la cuestión de si $p$ es
+o no un teorema.
+\end{obs}
+
+\begin{ejem}
+Sea $M_n$ la $n$-ésima máquina de Turing. Determinar para todos los enteros
+$n$, $r$ si existe o no una computación de $M_n$ que empiece con el estado
+$q_0\cod(r)$, i.e., determinar si una máquina de Turing $M_n$ (cualquiera)
+llegará parar después de introducir un entero $r$. Este problema es
+recursivamente insoluble. Supongamos que $f_n=\Psi_{M_n}^{(1,1)}$, el problema
+es determinar los pares $(n,r)$ para los que $f_n(r)$ existe. Supongamos que
+$\func{f}{\N}{\N}$ dada por
+\[ f(n)=\begin{cases}
+          1 & \text{si $f_n(n)$ existe} \\
+          0 & \text{en otro caso}
+        \end{cases} \]
+es recursiva, entonces $\func{g}{\N}{\N}$ dada por
+\[ g(n)=\begin{cases}
+          f_n(n)+1 & \text{si $f_n(n)$ existe} \\
+          0 & \text{en otro caso}
+        \end{cases} \]
+es también recursiva pues $f_n(n)$ puede ser computado si existe. Además
+$\{f_n:n\in\N\}$ contiene a todas las funciones recursivas $\N\to\N$, entonces
+existe $m$ tal que $g=f_m$, luego
+\[ f_m(m)=g(m)=f_m(m)+1, \]
+entonces $f$ no es recursiva, por ello, no existe una máquina de Turing que
+determine para todo $n$ si $f_n(n)$ existe o no. Como $h(n)=f_n(n)$ es
+recursiva parcial, existe $M$ máquina de Turing que la computa, entonces el
+problema de parada de $M$ es recursivamente insoluble.
+\end{ejem}
+
+\begin{obs}
+Existen conjuntos recursivamente numerables que no son recursivos
+\[ A=\{n:f_n(n)\ \text{existe}\}=h(U_{M_n}^{(1,1)}) \]
+y $h$ es recursiva parcial. Además, si $\chi$ es la función característica
+de
+$A$, si ponemos $f=\chi$ no es recursiva, luego $A$ es recursivamente
+numerable, pero $A$ no es recursivo.
+\end{obs}
+
+\section{Problemas Insolubles en Aritmética}
+Definimos los axiomas de Peano en una teoría de primer orden $\mathcal{P}$.
+Sean $\theta\in\mathcal{R}_1$ donde $\theta(x)$ es ``$x=0$'',
+$s\in\mathcal{R}_2$ donde $s(x,y)$ es ``$x$ es el siguiente de $y$'',
+$a,m\in\mathcal{R}_3$ donde $a(x,y,z)$ es ``$x+y=z$'' y $m(x,y,z)$ es ``$x\cdot
+y=z$''.
+
+1) Los axiomas de Peano son:
+\begin{align*}
+  p_1&:(\exists!x)\theta(x),\\
+  p_2&:(\forall x)(\exists!x)s(y,x),\\
+  p_3&:(\forall x)(\forall y)(\forall z)
+  [(s(z,x)\wedge s(z,y))\Rightarrow x=y],\\
+  p_4&:(\forall x)(\forall y)(s(x,y)\Rightarrow\sim\theta(x)),\\
+  \begin{split}
+  p_5&:\text{para todo }\pi(x)\in P(V,\mathcal{R})\text{ tal que }
+  y,z\notin\var(\pi(x))\\
+  &\qquad(\exists x)(\theta(x)\wedge\pi(x))\wedge
+  (\forall y)(\forall z)(\pi(z)\wedge s(y,z)\Rightarrow\pi(y))
+  \Rightarrow(\forall y)\pi(y).
+  \end{split}
+\end{align*}
+
+\begin{obs}
+$\mathcal{P}$ es una teoría numerable que admite a $\N$ como modelo.
+\end{obs}
+
+2) Los axiomas de adición son:
+\begin{align*}
+  \add_1&:(\forall x)(\forall y)(\exists!z)a(x,y,z),\\
+  \add_2&:(\forall x)(\forall y)(\theta(y)\Rightarrow a(x,y,x)),\\
+  \add_3&:(\forall x)(\forall y)(\forall z)(\forall t)(\forall u)
+  [s(z,y)\wedge a(x,z,t)\wedge a(x,y,u)\Rightarrow s(t,u)].
+\end{align*}
+
+3) Los axioma de multiplicación son:
+\begin{align*}
+  \mult_1&:(\forall x)(\forall y)(\exists!z)m(x,y,z),\\
+  \mult_2&:(\forall x)(\forall y)(\theta(y)\Rightarrow m(x,y,y)),\\
+  \mult_3&:(\forall x)(\forall y)(\forall z)(\forall t)(\forall u)
+  [s(z,y)\wedge m(x,z,t)\wedge m(x,y,u)\Rightarrow a(u,x,t)].
+\end{align*}
+
+4) Los axiomas de identificación son:
+\[ e_n=(\exists x_0)(\exists x_1)\dotsb(\exists x_{n-1})
+   [\theta(x_0)\wedge s(x_1,x_0)\wedge\dots\wedge
+   s(x_{n-1},x_{n-2})\wedge s(n,x_{n-1})]. \]
+
+\begin{defi}
+La teoría $\mathcal{N}$ tal que $\mathcal{R}(\mathcal{N})=\{=,\theta,s,a,m\}$,
+$C(\mathcal{N})=\N$ y
+$A(\mathcal{N})=\{p_1,\dots,p_5,\add_1,\dots,\add_3,\mult_1,\dots,
+\mult_3,e_n,n\in\N\}$ se llama \textit{aritmética recursiva}.
+\end{defi}
+
+\begin{obs}
+Sea $\mathcal{N}_0$ tal que $A(\mathcal{N}_0)=A(\mathcal{N})\setminus\{p_5\}$.
+$\mathcal{N}$, $\mathcal{N}_0$ son teorías efectivamente axiomatizadas, pues
+la función característica del conjunto de los números de Gödel de $A$ es
+recursiva.
+\end{obs}
+
+\begin{defi}
+  Sean $\mathcal{T}=(\mathcal{R},A,C)$ y $\mathcal{T}'=(\mathcal{R}',A',C')$
+  teorías de primer orden. Diremos que $\mathcal{T}'$ \textit{extiende a}
+  $\mathcal{T}$, y escribiremos $\mathcal{T}'\supseteq\mathcal{T}$ si
+  $\mathcal{R}'\supseteq\mathcal{R}$, $A'\supseteq A$ y $C'\supseteq C$.
+\end{defi}
+
+\begin{defi}
+  Sea $\mathcal{T}'\supseteq\mathcal{T}$ y $M=(M,\nu,\psi)$ un modelo de
+  $\mathcal{T}$. Diremos que $M$ \textit{extiende a un modelo de}
+  $\mathcal{T}'$ si existen aplicaciones $\func{\nu'}{C'}{M}$ y
+  $\func{\psi'}{\mathcal{R}'}{\rel(M)}$ que extienden a $\nu$ y $\psi$
+  respectivamente, tales que $(M,\nu',\psi')$ es un modelo de $\mathcal{T}'$.
+\end{defi}
+
+\begin{defi}
+  Supongamos que $\mathcal{T}=(\mathcal{R},A,C)\supseteq\mathcal{N}_0$ y que
+  admite a $\N$ como modelo. Sea $\func{f}{U}{\N}$ una función definida en
+  algún subconjunto $U$ de $\N$. Diremos que $f$ es \textit{fuertemente
+  definible} en $\mathcal{T}$ si existe $p(x,y)\in P(V,\mathcal{R})$ tal que,
+  para todo $m,n\in\N$, $\mathcal{T}\vdash p(m,n)$ si y sólo si $m\in U$ y
+  $f(m)=n$.
+\end{defi}
+
+Extendemos esta definición a funciones de varias variables. Sea
+$\func{f}{U}{\N^\ell}$ donde $U\subset\N^k$. Diremos que $f$ es
+\textit{fuertemente definible} si existe $p(x_1,\dots,x_{k+\ell})\in
+P(V,\mathcal{R})$ tal que, para todo $(m_1,\dots,m_k)\in\N^k$ y
+$(n_1,\dots,n_\ell)\in\N^\ell$,
+\[ \mathcal{T}\vdash p(m_1,m_2,\dots,m_k,n_1,n_2,\dots,n_\ell) \]
+si y sólo si $(m_1,\dots,m_k)\in U$ y $f(m_1,\dots,m_k)=(n_1,\dots,n_\ell)$.
+
+\begin{obs}
+El resultado buscado es: ``Si $\mathcal{T}\supseteq\mathcal{N}_0$ y admite a
+$\N$ como modelo, entonces toda función recursiva parcial es fuertemente
+definible en $\mathcal{T}$''.
+\end{obs}
+
+\begin{defi}
+  Supongamos que $M$ es una máquina de Turing tal que
+  $[d]=[s_{\beta_t}\dotsc s_{\beta_1}q_is_{\alpha_1}\dotsc s_{\alpha_k}]$ es
+  un estado de $M$. La \textit{función de estado} correspondiente a $[d]$ es
+  $\func{f}{\N}{\N}$ dada por
+  \begin{alignat*}{2}
+    f(0)&=G(q_i),\\
+    f(2i+1)&=G(s_{\alpha_{i+1}}), &\qquad &0\leq i\leq k-1,\\
+    f(2i+1)&=G(s_0), &\qquad &i\geq k,\\
+    f(2i+2)&=G(s_{\beta_{i+1}}), &\qquad &0\leq i\leq\ell-1,\\
+    f(2i+2)&=G(s_0), &\qquad &i\geq\ell.
+  \end{alignat*}
+\end{defi}
+
+\begin{obs}
+Las funciones de estado son siempre fuertemente definibles ya que siempre
+toman el valor $G(s_0)$ salvo en un conjunto finito.
+\end{obs}
+
+\begin{obs}
+Supongamos que $M$ es una máquina de Turing y sea $f$ una función de estado
+inicial, a partir de $f$ se puede construir la descripción de $f_1$ función
+de
+estado que resulta después de un paso de la computación. Así se puede
+exhibir
+una descripción de la función de estado $f_n$ resultante de $n$ pasos de la
+computación, la complejidad de la descripción crece con $n$.
+\end{obs}
+
+\begin{lema}[Lema del número secuencial]
+  Existe una función fuertemente definible $\func{\seq}{\N^+\times\N}{\N}$ tal
+  que para todo $n$ y $a_0,a_1,\dots,a_n\in\N$, existe un $b\in\N^+$ con la
+  propiedad de que
+  \[ \seq(b,r)=a_r,\qquad\text{con}\quad r=0,1,\dots,n. \]
+\end{lema}
+
+\begin{proof}
+Sea $T(n)$ el $n$-ésimo número triangular
+\[ T(n)=1+2+\dots+n=\frac{1}{2}n(n+1). \]
+Para todo $z>0$, existe un único $n$ tal que
+\[ T(n)<z\leq T(n+1)=T(n)+n+1. \]
+Así que $z$ se puede expresar de manera única como $z=T(n)+y$ con $0<y\leq
+n+1$. Sea $x=x+2-y$, entonces $x=L(z)$, $y=R(z)$ están bien definidas. Sea
+$P(x,y)=T(x+y-2)-y$, $P$, $L$, $R$ son funciones fuertemente definibles ya que
+$z=P(x,y)$ es
+\[ (x>0)\wedge(y>0)\wedge(2z=(x+y-2)(x+y-1)+2y), \]
+$x=L(z)$ es
+\[ (x>0)\wedge(z>0)\wedge(\exists y)[(y>0)\wedge(2z=(x+y-2)(x+y-1)+2y)], \]
+e $y=R(z)$ es
+\[ (y>0)\wedge(z>0)\wedge(\exists x)[(x>0)\wedge(2z=(x+y-2)(x+y-1)+2y)]. \]
+La función $\seq(b,r)$ se define por
+\[ L(b)=[1+(r+1)R(b)]t+\seq(b,r),\qquad \text{con}\quad t\in\N; \]
+la relación $z=\seq(x,y)$ es
+\[ (x>0)\wedge[z<1+(y+1)R(x)]\wedge(\exists t)[L(x)=t(1+(y+1)R(x))+z]. \]
+
+Finalmente, sea $a_1,\dots,a_n\in\N$. Sea $c\in\N$ tal que $c>a_r$ para todo
+$0\leq r\leq n$ y $k\mid c$ para todo $k=1,2,\dots,n$. Sea $m_r=1+(r+1)c$ con
+$0\leq r\leq n$. Supongamos que $0\leq r<s\leq n$, entonces $m_r=1+(r+1)c$ y
+$m_s=1+(s+1)c$. Supongamos que $d\mid m_r$ y $d\mid m_s$, entonces
+$d\mid(s+1)m_r-(r+1)m_s$ y
+\[ (s+1)m_r-(r+1)m_s=(s+1)-(r+1)+(s+1)(r+1)c-(r+1)(s+1)c=s-r, \]
+entonces $d\mid s-r$ y como $1\leq s-r\leq n$ entonces $s-r\mid c$. Luego
+$d\mid c$ y $d\mid(1+(r+1)c)$ entonces $d\mid1$ de donde $d=1$, así para todo
+$0\leq r,s\leq n$, $(m_r,m_s)=1$.
+
+Por tanto, el sistema de congruencias
+\[ x\equiv a_r\bmod m_r \qquad (r=0,\dots,n) \]
+tiene solución por el Teorema chino del residuo. Sea $e$ una solución
+positiva
+del sistema y pongamos $b=P(e,c)$. Entonces $e=L(b)$, $c=R(b)$ y
+\[ L(b)\equiv a_r\bmod(1+(r+1)R(b)), \qquad (r=0,\dots,n) \]
+y $a_r<c<1+(r+1)R(b)$, lo cual muestra que $a_r=\seq(b,r)$ con $r=0,\dots,n$.
+\end{proof}
+
+\begin{obs}
+Sea $M$ una máquina de Turing y sea $(q_\alpha,s_\beta,a,b)\in M$, definimos
+$M_{\alpha\beta}(x,y,z)\in P(V,\mathcal{R})$ de tal modo que: existe $\gamma$
+tal que $b=q_\gamma$, existe $\beta'$ tal que $a=s_{\beta'}$, o bien $a=L$ ó
+$a=R$. Pongamos
+\[ \begin{split}
+   M_{\alpha\beta}(x,y,z)=[\seq(x,0)=G(q_\alpha)]&\wedge[\seq(x,1)=G(s_\beta)]
+   \wedge[y=0\Rightarrow z=G(q_\gamma)]\\&\wedge k(x,y,z)
+   \end{split} \]
+donde
+\begin{align*}
+  K(x,y,z)&=[y=1\Rightarrow z=G(s_{\beta'})]\wedge
+  [y>0\Rightarrow z=\seq(x,y)],\\
+\intertext{si $a=s_{\beta'}$}
+  K(x,y,z)&=[((\exists k)(y=2k+1))\Rightarrow z=\seq(x,y+z)]
+  \wedge[y=z\Rightarrow z=\seq(x,1)]\\
+  &\qquad\wedge[((\exists k)(y=2k+4))\Rightarrow z=\seq(x,y-2)],\\
+\intertext{si $a=R$}
+  K(x,y,z)&=[y=1\Rightarrow z=\seq(x,2)]\wedge
+  [((\exists k)(y=2k+3))\Rightarrow z=\seq(x,y-2)]\\&\qquad\wedge
+  [((\exists k)(y=2k+2))\Rightarrow z=\seq(x,y+2)],
+\end{align*}
+si $a=L$.
+
+Sea
+\[ M(x,y,z)=\bigvee_{\alpha,\beta}M_{\alpha,\beta}(x,y,z) \]
+disyunción sobre el número finito de pares $(\alpha,\beta)$ tal que
+$(q_\alpha,s_\beta,a,b)\in M$; si no existe alguna cuaterna, entonces
+$M(x,y,z)=F$.
+\end{obs}
+
+Supongamos que $f$ y $g$ son funciones de estado tales que
+$[f]\overset{M}{\to}[g]$. Dado $r\in\N$, sea $u\in\N$ tal que $\seq(u,i)=f(i)$
+para $i=0,1,\dots,r+2$. Si $k\in\N$, entonces $k=g(r)$ si y sólo si
+$\mathcal{T}\vdash M(u,r,k)$.
+
+\begin{lema}
+  Sea $f$ una función de estado inicial (i.e., $f(0)=G(q_0)$) y sea $g(n,r)$
+el
+  valor en $r$ de la función de estado después de $n$ pasos en la
+computación
+  de $M$ iniciando en $[f]$. Entonces $g$ es fuertemente definible en
+  $\mathcal{T}$.
+\end{lema}
+
+\begin{proof}
+Sea
+\[ \begin{split}
+   \varphi(x,y,z)=(\exists u)&[(\forall v)(v\leq y+2x\Rightarrow
+   \seq(\seq(u,0),v)=f(v))\\&\quad\wedge
+   (\seq(\seq(u,x),y)=z)\wedge
+   (\forall w)(\forall t)(((1\leq w\leq x)\\&\quad\wedge
+   (t\leq y+2(x-w)))\Rightarrow
+   M(\seq(u,w-1),t,\seq(\seq(u,w),t)))],
+   \end{split} \]
+entonces $g(u,r)=k$ si y sólo si $\mathcal{T}\vdash\varphi(u,r,k)$.
+\end{proof}
+
+\begin{obs}
+Sea $f$ una función de estado inicial. Se puede expresar en términos de dos
+enteros, pues siempre podemos hallar $u,v\in\N$ tales que
+\[ f(x)=\begin{cases}
+          \seq(u,x)&\text{si $x\leq v$},\\
+          G(s_0)&\text{si $x<v$}.
+        \end{cases} \]
+También se pueden sustituir $u$ y $v$ por un solo entero
+\[ w=P(u,v)\qquad\text{cuando}\quad u=L(w),\quad v=R(w) \]
+Substituyendo $f$ por $u$ y $v$ en $\varphi$, existe $\psi(u,v;x,y,z)$ que
+describe el comportamiento de $M$ para cualquier entrada.
+\end{obs}
+
+\begin{obs}
+Sea $M$ una máquina de Turing puesta a operar en el estado dado por $(u,v)$,
+para en el estado de la función con valor $z$ en $y$ es
+\[ (\exists x)[\psi(u,v;x,y,z)\wedge(\forall x')(x'>x\Rightarrow(\forall
+   t)(\sim\psi(u,v;x',y,t)))]. \]
+\end{obs}
+
+\begin{teo}\label{teo69}
+  Sea $\mathcal{T}\supseteq\mathcal{N}_0$ una teoría que admite a $\N$ como
+  modelo. Entonces toda función recursiva parcial es fuertemente definible
+  en $\mathcal{T}$.
+\end{teo}
+
+\begin{proof}
+Adaptamos la función de estado a $\Psi_M^{(k,\ell)}$ y luego aplicamos los
+resultados anteriores.
+\end{proof}
+
+\begin{obs}
+Si $\rho$ es una relación en $\N$ tal que $\chi_\rho$ es recursiva, entonces
+es fuertemente definible en cualquier teoría
+$\mathcal{T}\supseteq\mathcal{N}_0$ que admite a $\N$ como modelo
+(Teorema~\ref{teo69}). Entonces sea $\comp(x_1,x_2,x_3)$ tal que ``la máquina
+de Turing con número de Gödel $x_1$ aplicada al número $x_2$ computa
+$x_3$''.
+Por el ejemplo dado para mostrar la insolubilidad del problema de parada,
+tenemos que
+\[ \{(\exists x)\comp(n,n,x):n\in\N\} \]
+tiene un problema de decisión insoluble.
+\end{obs}
+
+\begin{teo}
+  Sea $\mathcal{T}\supseteq\mathcal{N}_0$ una teoría que admite a $\N$ como
+  modelo. Entonces $\mathcal{T}$ es indecidible. En particular $\mathcal{N}$
+  es indecidible.
+\end{teo}
+
+\begin{proof}
+Si $\mathcal{T}$ tuviera un proceso de decisión, entonces la familia
+$\{(\exists x)\comp(n,n,x):n\in\N\}$ tendrá un proceso de decisión.
+\end{proof}
+
+\begin{teo}
+  Sea $\mathcal{T}\supseteq\mathcal{N}_0$ una teoría efectivamente
+axiomatizada
+  que admite a $\N$ como modelo. Entonces $\mathcal{T}$ es incompleta.
+\end{teo}
+
+\begin{proof}
+Si $T$ es efectivamente axiomatizada y es completa, entonces $\mathcal{T}$ es
+decidible. Como $\mathcal{T}\supseteq\mathcal{N}_0$ y admite a $\N$ como
+modelo, entonces $\mathcal{T}$ es indecidible luego $\mathcal{T}$ es
+incompleta.
+
+Sean $\mathcal{T}=(\mathcal{R},A,C)$, $P=P(V,\mathcal{R})$, $\func{G}{P}{\N}$
+la función de Gödel y $\func{F}{G(P)}{P}$ con $F=G^{-1}$ ($G$ inyectiva).
+Definimos $\dem_\mathcal{T}(x_1,x_2)$ como la relación ``$x_2$ es el número
+de
+Gödel de una demostración en $\mathcal{T}$ de $F(x_1)$'', la cual es
+recursiva
+pues las demostraciones en $\mathcal{T}$ se pueden comprobar con una máquina
+de Turing.
+
+Sea
+\[ \teor_\mathcal{T}(x_1)=(\exists x_2)\dem_\mathcal{T}(x_1,x_2) \]
+definido como ``$x_1$ es el número de Gödel de un teorema de
+$\mathcal{T}$''.
+Sea $w\in P$ y escribimos $w(x_0)$ si depende de $x_0$. Si $n\in\N$, entonces
+$n\in C$ luego $w(n)\in P$. Sea $\sub(n,w)=w(n)$ función de $w$ y de $n$. La
+función $\varphi(m,n)=G(\sub(m,F(n)))$ para $m\in\N$, $n\in G(P)$ es una
+función recursiva parcial, luego existe $p(x_1,x_2,x_3)\in P$ tal que
+$\varphi(x_1,x_2)=x_3$.
+
+Ahora pondremos
+\[ \pi(x_1,x_2)=(\exists x_3)(p(x_1,x_2,x_3)\wedge\teor_\mathcal{T}(x_3)). \]
+Escogemos $w$ tal que $\var(w)\subseteq\{x_0\}\cup C$, entonces
+$w(m)\in\mathcal{L}(\mathcal{T})$ para todo $m\in\N$. Sea $n=G(w)$, entonces
+$\pi(m,n)$ es verdadera en $\N$ si y sólo si existe $a\in\N$ tal que
+$\varphi(m,n)=a$ y $a$ es el número de Gödel de un teorema de $\mathcal{T}$.
+Como $\varphi(m,n)=G(w(m))$, entonces $a$ es el número de Gödel de $w(m)$ y
+de
+un teorema. Por tanto, $\pi(m,n)$ es verdadero en $\N$ si y sólo si
+$\mathcal{T}\vdash w(m)$. Escogemos ahora $w(x_0)=\sim\pi(x_0,x_0)$ con
+$n=G(\sim\pi(x_0,x_0))$ y $q=w(n)$, entonces $\pi(n,n)$ es verdadero en $\N$ si
+y sólo si $\mathcal{T}\vdash q$. Pero $q=\sim\pi(n,n)$, luego
+$\mathcal{T}\vdash q$ si y sólo si $q$ es falso en $\N$. Como $\N$ es modelo
+de
+$\mathcal{T}$, $\mathcal{T}\vdash q$ implica que $q$ verdadera en $\N$. Luego,
+$q$ no puede ser teorema un $\mathcal{T}$ así que $q$ es verdadero en $\N$,
+entonces $\sim q$ no puede ser teorema de $\mathcal{T}$. Así que
+$q=\sim\pi(n,n)$ muestra la incompletitud de $\mathcal{T}$.
+\end{proof}
+
+\begin{obs}
+Supongamos que $\mathcal{T}'\supseteq\mathcal{T}$ tal que $A'=A\cup\{q\}$,
+entonces substituimos $\teor_\mathcal{T}(x_3)$ por $\teor_{\mathcal{T}'}(x_3)$
+en la construcción anterior y tenemos el mismo resultado con un nuevo elemento
+$q'$. ``Ninguna axiomatización efectiva de $\N$ puede dar lugar a una teoría
+completa.''
+\end{obs}
+
+\section{Indecidibilidad del Cálculo de Predicados}
+\begin{lema}
+  Sean $\mathcal{T}$, $\mathcal{T}'$ teorías y
+  $\func{\varphi}{\mathcal{L}(\mathcal{T})}{\mathcal{L}(\mathcal{T}')}$ una
+  función recursiva tal que para todo $p\in\mathcal{L}(\mathcal{T})$, se tenga
+  que $\mathcal{T}\vdash p$ si y sólo si $\mathcal{T}'\vdash\varphi(p)$.
+  Supongamos que $\mathcal{T}'$ es decidible. Entonces $\mathcal{T}$ es
+  decidible.
+\end{lema}
+
+\begin{proof}
+Para mostrar que $\mathcal{T}\vdash p$ es suficiente hallar $\varphi(p)$ y un
+proceso de decisión para $\mathcal{T}'$.
+\end{proof}
+
+\begin{lema}
+  Sea $\mathcal{N}_1$ la teoría formada a partir de la teoría
+$\mathcal{N}_0$
+  omitiendo las constantes y los axiomas $e_n$ de identificación de
+constantes.
+  Entonces $\mathcal{N}_1$ es indecidible.
+\end{lema}
+
+\begin{proof}
+Sea $n\in\N$ y definamos
+\[ e_n(x)=(\exists x_0)(\exists x_1)\dotsb(\exists x_{n-1})
+   (\theta(x_0)\wedge s(x_0,x_1)\wedge\dots\wedge s(x,x_{n-1}). \]
+Si $p\in\mathcal{L}(\mathcal{N}_0)$ entonces $\var(p)\subseteq\N$. Luego
+podemos hallar un elemento $p(x_1,\dots,x_r)\in P(V\setminus\N,\mathcal{R})$
+tal que existen $x_1,\dots,x_r\in\N$ tal que $p=p(n_1,\dots,n_r)$. Definamos
+$\func{\varphi}{\mathcal{L}(\mathcal{N}_0)}{\mathcal{L}(\mathcal{N}_1)}$ por
+\[ p\longmapsto(\forall x_1)\dotsb(\forall x_r)
+   (e_{n_1}(x_1)\wedge\dots\wedge e_{n_r}(x_r)\Rightarrow
+   p(x_1,\dots,x_r)). \]
+Supongamos que $\mathcal{N}_1\vdash\varphi(p)$, como
+$\mathcal{N}_0\supseteq\mathcal{N}_1$, entonces
+$\mathcal{N}_0\vdash\varphi(p)$. Como $e_{n_i}(n_i)$ es un axioma de
+$\mathcal{N}_0$ para todo $i$, entonces $\mathcal{N}_0\vdash
+p(n_1,\dots,n_r)$, i.e., $\mathcal{N}_0\vdash p$.
+
+Supongamos que $\mathcal{N}_0\vdash p$, como para todo $n\in\N$
+$\mathcal{N}_1\vdash(\exists!x)e_n(x)$, entonces para todo $n\in\N$. Sea $M$
+un modelo de $\mathcal{N}_1$, entonces existe un único $m_n\in M$ tal que
+$M\vDash e(m_n)$; la aplicación $n\mapsto m_n$ hace que $M$ sea un modelo de
+$\mathcal{N}_0$ donde $p(m_1,\dots,m_r)$ es verdadero en $M$. Así $\varphi(p)$
+es verdadero en todo modelo de $\mathcal{N}_1$, entonces
+$\mathcal{N}_1\vdash\varphi(p)$.
+\end{proof}
+
+\begin{lema}
+  Sea $V=\{x_0,x_1,\dotsc\}$ y $\mathcal{R}=\{\rho\}$, donde $\rho$ es un
+  símbolo de relación cuaternaria. Entonces $\Pred(V,\mathcal{R})$ es
+  indecidible.
+\end{lema}
+
+\begin{proof}
+Consideremos primero una relación de identidad y axiomas en
+$\Pred(V,\mathcal{R})$. La teoría $\mathcal{N}_1$ sólo contiene un número
+finito de símbolos de relación, entonces el conjunto de los axiomas de
+sustitución de elementos es finito
+\[ (\forall x_1)\dotsb(\forall x_n)
+   [\mathcal{I}(x_j,y)\Rightarrow(r(x_1,\dots,x_n)\Rightarrow
+   r(x_1,\dots,x_{j-1},y,x_j,\dots,x_n))]. \]
+Entonces $\mathcal{N}_1$ tiene un número finito de axiomas de identidad, sea
+$\alpha$ la conjunción de estos axiomas.
+
+Intuitivamente consideramos $\rho(x,y,z,t)$ como ``$xy+z=t$''
+($\ari(\rho)=4$). Definamos un homomorfismo (de álgebras)
+$\func{f}{P(V,\mathcal{R})^{(1)}}{P(V,\mathcal{R})}$ donde
+$\mathcal{R}^{(1)}=\{=,\theta,s,a,m\}$ tal que
+\begin{align*}
+  f(\theta(x))&=p(x,x,x,x),\\
+  f(x=y)&=(\forall z)(\forall t)(\rho(z,z,z,z)\Rightarrow\rho(z,t,x,y)),\\
+  f(s(x,y))&=(\forall z)(\forall t)
+  [(\rho(z,z,z,z)\wedge(\forall n)\rho(t,u,z,u))\Rightarrow
+  \rho(t,y,t,x)],\\
+  f(a(x,y,z))&=(\forall t)
+  [(\forall u)(\forall v)(\rho(u,u,u,u)\Rightarrow\rho(t,v,u,v))\Rightarrow
+  \rho(t,x,y,z)],\\
+  f(m(x,y,z))&=(\forall t)(\rho(t,t,t,t)\Rightarrow\rho(x,y,t,z)),
+\end{align*}
+para todo $x,y,z\in V$. Definamos
+$\func{g}{P(V,\mathcal{R}^{(1)})}{P(V,\mathcal{R})}$ dada por
+$g(p)=f(a)\Rightarrow f(p)$.
+
+Supongamos que $\mathcal{N}_1\vdash p$. Aplicamos $f$ a cada elemento de la
+demostración de $p$ en $\mathcal{N}_1$ a partir de $\alpha$, entonces tenemos
+una demostración de $f(p)$ a partir de $f(\alpha)$, luego
+$f(\alpha)\Rightarrow f(p)$ es un teorema. Recíprocamente, supongamos que
+$f(a)\Rightarrow f(p)$ es un teorema. Si $M$ es un modelo de $\mathcal{N}_1$,
+entonces la interpretación $\rho(x,y,z,t)$ como ``$xy+z=t$'' proporciona una
+interpretación de $P(V,\mathcal{R})$ donde $f(\alpha)$ es verdadero. Luego
+$f(p)$ es verdadero pues $f(a)\Rightarrow f(p)$ es un teorema, luego $p$ es
+verdadero en $M$ por la interpretación de $\rho$ por lo que
+$\mathcal{N}_1\vdash p$. Así $g$ hace que $\Pred(V,\mathcal{R})$ sea
+indecidible.
+\end{proof}
+
+\begin{coro}[Teorema de Church]
+  Sea $\mathcal{R}^*=\{r_{ij}:i,j\in\N\}$ con $r_{ij}$ un símbolo de
+relación
+  $i$-aria, el alfabeto universal para las relaciones. Entonces
+  $\Pred(V,\mathcal{R}^*)$ es indecidible.
+\end{coro}
+
+\begin{proof}
+La inclusión $P(V,\mathcal{R})\to P(V,\mathcal{R}^*)$ hace que
+$\Pred(V,\mathcal{R}^*)$ sea indecidible.
+\end{proof}
+
+\begin{lema}
+  Sea $\rho$ una relación cuaternaria en el conjunto no vacío $S$. Pongamos
+  $S'=\{K\}\cup S^2\cup S^4$. Dado $x\in S$, definamos $\Delta(x)=(x,x)\in S'$.
+  Sea $r$ la relación binaria de $S'$ consistente en aquellos pares $(a,b)$
+  para los cuales es válida el menos una de las siguientes proposiciones:
+  \begin{itemize}
+  \item[\textup{(a)}] $a=(x,y)$, $b=(z,t)$, donde $x,y,z,t\in S$ y $x=y=z$ ï¿½
+                      $y=z=t$,
+  \item[\textup{(b)}] $a=(x,y)$, $b=(x,y,z,t)$ donde $x,y,z,t\in S$,
+  \item[\textup{(c)}] $a=(x,y,z,t)$, $b=(z,t)$ donde $x,y,z,t\in S$,
+  \item[\textup{(d)}] $a=K$, $b=(x,y,z,t)$ donde $(x,y,z,t)\in\rho$.
+  \end{itemize}
+  Entonces los elementos de $\Delta(S)$, y de $\rho$, se pueden caracterizar en
+  términos de $r$.
+\end{lema}
+
+\begin{proof}
+Si $a\in S'$, entonces $a\in\Delta(S)$ si y sólo si $(a,a)\in r$.
+
+\texttt{Afirmación}: $(x,y,z,t)\in S^4$ con $X=\Delta(x)$, $Y=\Delta(y)$,
+$Z=\Delta(z)$, y $T=\Delta(t)$; $(x,y,z,t)\in\rho$ si y sólo si existen
+$A,B,C,D\in S^1$ tales que $(X,A)$, $(D,Y)$, $(Z,B)$, $(B,T)$, $(A,C)$,
+$(C,B)$, $(D,C)\in r$, pero $(E,D)\notin r$ para todo $E$.
+
+Observamos que para todo $E$ $(E,D)\notin r$ entonces $D=K$. Entonces
+$(D,C)\in r$ si y sólo si $C\in\rho$; si $(C,B)\in r$ entonces $B$ es el par
+final de $C$, si $(A,C)\in r$ entonces $A=K$ ó $A$ es el par final de $C$.
+Como $(X,A)\in r$ entonces $A\neq K$, luego $A$ es el par inicial de $C$.
+Luego $C=(x,y,z,t)\in\rho$.
+\end{proof}
+
+\begin{teo}[Teorema de Kalmar]
+  Sea $r$ un símbolo de predicado binario. Entonces $\Pred(V,\{r\})$ es
+  indecidible.
+\end{teo}
+
+\begin{obs}
+Si existe $r\in\mathcal{R}$ tal que $\ari(r)=2$, entonces
+$\Pred(V,\mathcal{R})$ es indecidible.
+\end{obs}
+
+\begin{proof}
+Sea
+\[ \begin{split}
+   R(x,y,z,t)=(\exists a)(\exists b)(\exists c)(\exists d)
+   [r(x,a)&\wedge r(a,y)\wedge r(z,b)\wedge r(b,t)\\&\wedge r(a,c)\wedge r(c,b)
+   \wedge r(d,c)\wedge(\forall c)\sim r(c,d)].
+   \end{split} \]
+Sea $p\in P(V,\{\rho\})$ donde $\ari(\rho)=4$. Si $\var(p)\neq\vacio$,
+$\pi_p=\bigwedge\{r(x,x):x\in\var(p)\}$. Si $\var(p)=\vacio$, $\pi_p$ no está
+definido. Definimos inductivamente $k(p)$
+\begin{align*}
+  k(F)&=F,\\
+  k(\rho(x,y,z,t))&=R(x,y,z,t)\qquad\text{para todo }x,y,z,t\in V,\\
+  k(q_1\Rightarrow q_2)&=k(q_1)\Rightarrow k(q_2),\\
+  k((\forall x)q)&=(\forall x)(r(x,x)\Rightarrow k(q)).
+\end{align*}
+Ahora definimos $\func{f}{P(V,\{\rho\})}{P(V,\{r\})}$ por
+\[ f(p)=\begin{cases}
+          \pi_p\Rightarrow k(p)& \text{si $\var(p)\neq\vacio$}, \\
+          k(p)& \text{si $\var(p)=\vacio$}.
+        \end{cases} \]
+Supongamos que $f(p)$ es un teorema.
+
+\begin{obs}
+La verdad o falsedad de $p$ respecto de una interpretación depende sólo de
+la
+elección del conjunto $S$ y de la relación $\rho$ de $S$.
+\end{obs}
+
+Construyamos $S'$ y la relación $r$ de $S'$ como en el Lema. Sólo
+consideramos
+los elementos de $\Delta(S)$ por la definición de $f$. Luego $p$ es verdadero
+en $S$ si y sólo si $f(p)$ es verdadero en $S'$. Como $f(p)$ es un teorema en
+$P(V,\{r\})$, entonces $p$ es verdadero en cualquier interpretación por lo que
+$p$ es un teorema.
+
+Recíprocamente, supongamos que $p$ es un teorema, y sea
+$\{p_i\}_{i=1,\dots,n}$ una demostración de $p$. (Inducción sobre $n$.)
+Supongamos que $f(p_1),\dots,f(p_{n-1})$ son teoremas. Sea $p$ un axioma,
+entonces $f(p)$ es un teorema. Si $p$ resulta de $p_i$, $p_j$ por MP, entonces
+$f(p)$ es deducible de $f(p_i)$ y $f(p_j)$ (Teorema de la Deducción).
+Supongamos que $p=(\forall x)q$ se haya obtenido por Generalización. Entonces
+$p_{n-1}=q$ y $f(q)=\pi_q\Rightarrow k(q)$ es un teorema (si $\var(q)=\vacio$,
+$f(p)$ es un teorema), $\pi_q=\pi_p$ ó $\pi_q=\pi_p\wedge r(x,x)$ entonces
+$\pi_p\Rightarrow(r(x,x)\Rightarrow k(q))$ es un teorema, luego por
+Generalización $(\forall x)(\pi_p\Rightarrow(r(x,x)\Rightarrow k(q)))$, como
+$x\notin\var(p)$ entonces $\pi_p\Rightarrow(\forall x)(r(x,x)\Rightarrow
+k(q))$ es un teorema, entonces $f(p)$ es teorema.
+\end{proof}
+
+\begin{obs}
+Si $R$ sólo contiene relaciones monarias, $\Pred(V,\mathcal{R})$ es decidible.
+\end{obs}

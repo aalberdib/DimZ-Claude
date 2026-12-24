@@ -1,0 +1,489 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{graphics}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage[all]{xy}
+\usepackage{amsthm}
+
+%Bibstyle
+%\usepackage[backend=biber,style=numeric, citestyle=authoryear]{biblatex}
+%\addbibresource{references.bib} 
+
+\bibpunct{(}{)}{,}{n}{}{,}
+
+%\swapnumbers
+\theoremstyle{plain}
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{defi}{Definición}
+\newtheorem{ejem}{Ejemplo}
+\newtheorem{axiom}{Axioma}
+
+\def\qed{\vbox{\hrule
+ \hbox{\vrule\hbox to 5pt{\vbox to 8pt{\vfil}\hfil}\vrule}\hrule}}
+\def\proof{\par\medbreak\noindent{\bf Proof.}\enspace}
+\def\endproof{\unskip \nobreak \hskip0pt plus 1fill \qquad \qed \par}
+
+\usepackage{tikz}
+\usepackage{tkz-graph}
+
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+\renewcommand{\refname}{Referencias}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\journal{Revista Boliviana de Matemática}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Proyecto Dimensiones Enteras: \\ Dimensiones en $\Z$ - Una introducción conceptual}
+
+\author[]{Andrés Alberdi\corref{cor1}}
+
+\address{Carrera de Matemática, Facultad de Ciencias Puras. Universidad Mayor de San Andrés. \\ Av. Villazón N° 1995, Plaza del Bicentenario - Zona Central. La Paz, Bolivia.}
+\ead{aalberdi@gmail.com}
+\cortext[cor1]{Autor}
+
+
+\begin{abstract}
+
+Dimensiones Negativas Geométricas: replantear de manera formal y constructiva la concepción más arraigada en la Geometría (que es considerada imposible al menos como concepto base) la atomicidad del punto; este es el objetivo del presente artículo, que está orientado a personas que tengan suficiente interés y criterio, describiendo las ideas clave y el enfoque, como un esfuerzo universal. Al amable lector más interesado, se le irá dejando pistas a modo de las célebres migajas de pan, para que pueda profundizar los formalismos y el arduo detalle matemático que complementa este artículo. 
+La principal hipótesis del trabajo presente es: a partir de bases matemáticas arraigadas y muy elementales como la Teoría de Conjuntos estándar, podemos formalizar los conceptos generalizados de "punto", "recta", "plano" y objetos abstractos establecidos a partir de los Axiomas de Incidencia de la Geometría de Hilbert, definiendo otros objetos formales mucho más genéricos, de manera consistente y constructiva, preservando los resultados ulteriores y la construcción geométrica.
+
+\textit{Geometric Negative Dimensions: to rethink formally and constructively the most deeply rooted conception in Geometry (considered impossible at least as a basic concept): the atomicity of the point; this is the goal of this article, which is aimed at people who have sufficient interest and criteria, to describe the key ideas and the approach, as a universal effort. To the most interested friendly reader, clues will be left in the form of the famous breadcrumbs, so that he can deepen the formalisms and the arduous mathematical detail that complements this article. 
+The main hypothesis of the present work is: from deep-rooted and very elementary mathematical bases such as the standard Set Theory, we can formalize the generalized concepts of "point", "line", "plane" and abstract objects established from the Axioms of Incidence of Hilbert's Geometry, defining other much more generic formal objects, in a consistent and constructive way, preserving the subsequent results and the geometric construction.}
+
+\end{abstract}
+
+\begin{keyword}
+Fundamentos de la Geometría, Teoría de la Dimensión, Geometría Axiomática, Teoría de la Incidencia. 
+\MSC 51-02, 51A05, 51P05.
+\end{keyword}
+
+\newpage
+
+\end{frontmatter}
+
+\section{Introducción al Proyecto de Investigación}
+
+El presente artículo es parte del Proyecto de Investigación "Dimensiones en Enteros", teniendo como objetivo brindar una primera aproximación puramente conceptual a lectores matemáticos y no matemáticos al proyecto, sus conceptos básicos, algo del desarrollo y la teoría propuesta. Describimos el proyecto a continuación,:
+
+\subsection{Objetivo del Proyecto de Investigación}
+
+El principal objetivo de este proyecto es brindar un marco conceptual matemático formal que permita la existencia de dimensiones enteras: positivas y negativas.
+
+Como parte de este objetivo, se pretende progresivamente construir una teoría axiomática generalizada consistente de la Geometría de Hilbert. Se ha escogido este punto de partida por su naturalidad, generalidad y sencillez, sin que haya necesidad de que el amable lector tenga conocimientos avanzados de Geometría, sin embargo sí se deberán requerir conceptos sólidos de Teoría de Conjuntos.
+
+Naturalmente, en esta construcción formal se tendrán varios resultados y nuevos conceptos, que deberán ser contrastados con los resultados actuales, llegando así a una generalización mayor o, a una mejor reformulación. En este camino también se plantearán nuevas herramientas matemáticas en la figura de teoremas, que permitan a su vez tener nuevos resultados o resultados más generales de la geometría actual o de nuevos modelos que se encuentren.
+
+La construcción y búsqueda de modelos de este nuevo marco conceptual es un punto clave, no solamente por la consistencia de la teoría planteada, sino por la aplicabilidad que brinden los nuevos resultados a otras ramas de la matemática, desarrollando así técnicas nuevas y herramientas más poderosas para el crecimiento global.
+
+\subsection{Resumen del Proyecto de Investigación}
+
+En primera instancia se pretende generalizar los conceptos básicos de la Geometría permitiendo la existencia de dimensiones positivas y negativas, a través de una teoría axiomática base que contenga a la Geometría de Hilbert, avanzando secuencialmente por los grupos de Axiomas. Esta teoría contará a su vez con teoremas y resultados que permitan el desarrollo posterior.
+
+En paralelo se pretende contar con modelos de esta teoría axiomática, de manera progresiva, que muestren su consistencia, que permitan encontrar resultados análogos en otras ramas matemáticas, aplicar los resultados encontrados en la teoría y que estos a su vez permitan inducir nuevos teoremas en la teoría.
+
+También se pretende la investigación paralela de otras teorías axiomáticas de la Geometría como las de Tarski, de Birkhoff y de Artin, de manera que se puedan llegar a las deseadas dimensiones enteras a partir de la generalización de estas otras Geometrías.
+
+Asimismo, se pretende llegar a la mayor cantidad de audiencia en ambientes matemáticos y no matemáticos, difundiendo estas ideas para contar con la retroalimentación necesaria en las comunidades científicas, de manera que estas nuevas construcciones y resultados puedan validarse, y en caso que fuera así, pueda usarse en las diferentes disciplinas.
+
+\section{Antecedentes Históricos}
+
+\subsection{Breve historia de la Geometría - Euclides}
+
+El punto de origen de la Geometría Formal se remonta al gran Euclides, quien hace 2.500 años estableció la monumental obra "Elementos" \cite{Euclides}, quien formaliza los conceptos geométricos creando la verdadera Matemática, no la de números como se piensa generalmente, sino la de conceptos y demostraciones. Por ese motivo, su obra solo puede compararse históricamente con la Biblia con todo su impacto en la humanidad, no podríamos estar leyendo este artículo si no fuera por Euclides. Entrado el siglo XIX se comenzó a plantear alternativas efectivas a la Geometría Euclidiana, llegando al mayor avance en el conocimiento comprobado de la realidad a nivel humano: la Geometría subyacente a la Relatividad General, que se basa en cuatro dimensiones y con curvatura local, estudiada por la Geometría Diferencial no-euclidiana iniciada por Lobachevsky, Bolyai y Riemann, concretada por Minkowski, Hilbert y Einstein.  Si bien la Geometría ha tenido gigantescos avances desde los Elementos, en mi humilde opinión ha sido sobre sobre todo en el siglo XX con Groethendieck a través de la Geometría y la Topología Algebraicas (pudiendo generalizar bastante el concepto de "punto"), subyace ese criterio de atomicidad adimensional, demasiado arraigado en la psique para que las alternativas afloren en los desarrollos matemáticos actuales. Es necesario aclarar que la construcción propuesta en este trabajo no se basa en la axiomática o los resultados de Groethendieck más bien los complementa.
+
+\subsection{Fundamentos - Hilbert}
+
+El reto de construir conceptos que tengan aceptación general, no es solamente trabajo de la imaginación o de la creatividad como un paso más, deben sustentarse en resultados previos y deben ser consistentes. La consistencia de una teoría propuesta se logra formalmente a partir de la exposición de modelos matemáticos de esa teoría, ya que esta exposición vincula fuertemente la consistencia de las teorías matemáticas ya usadas con la teoría a ser analizada, impidiendo su trivialización (donde cualquier proposición es un resultado válido). En ese sentido, la Geometría fue objeto de múltiples teorías axiomáticas, que son teorías matemáticas basadas en proposiciones básicas universalmente aceptadas o axiomas, resaltando claramente la Axiomatización de Hilbert, como también la planteada por Tarski, Artin y varias otras. Por la complejidad del reto, se han considerado en el presente proyecto los Axiomas de Incidencia de la Geometría de Hilbert, que son base para toda la Geometría y construcciones posteriores.
+
+Como nota adicional debo mencionar que la lógica que se emplea en las demostraciones es la lógica clásica, es decir la lógica de primer y segundo órdenes, que sustenta la teoría de conjuntos de Zermelo-Frankel, sin hacer referencia a otros tipos de lógica no estándar (polivalente, modal, difusa o paraconsistente). Asimismo, para el amable lector no matemático hago énfasis en que esta construcción es puramente conjuntista y matemática, es decir que no intenta dar argumentos epistemológicos y mucho menos ontológicos al conocimiento universal, tampoco encarar una filosofía alternativa o brindar un elemento de duda frente a los fundamentos matemáticos, metamatemáticos o lógicos en general; más por el contrario, es un aporte a la manera de fundamentar y concebir la geometría básica elemental, abriendo las puertas a una forma nueva de percibir nuestros familiares objetos geométricos abstractos, que están muy arraigados en nuestra cultura universal matemática y por ende nuestro conocimiento geométrico, conocimiento que abstrae la realidad y permite generalizaciones con innumerables aplicaciones. Tampoco este trabajo es un ejercicio psicológico o sociológico sobre las personas o grupos sociales (matemáticos o no) que forman a su vez culturas arraigadas, solamente pretende darles mayores elementos de análisis y herramientas para elevar el conocimiento un peldaño más.
+
+\subsection{Formalismo - Cantor, Ferge, Russel, Hilbert-Zermelo}
+
+Una de las claves fundamentales en esta y cualquier otra construcción matemática es el formalismo, que se podría definir como la rigurosidad lógica de todos los conceptos, enunciados, resultados y procedimientos empleados, con base en fundamentos establecidos previamente con el mismo rigor o en proposiciones básicas universalmente aceptadas. Como fue indicado previamente, la rigurosidad matemática no será un requisito para la presente lectura, pudiendo encontrarse el formalismo necesario en el documento base del proyecto, puesto que se requiere un conjunto de símbolos, metodologías usuales, métodos de deducción u otros que están fuera de la presentación en este artículo.
+
+La búsqueda del formalismo en la matemática como tal fue iniciada en nuestra época por Leibnitz como el gran pensador multifacético, vinculando la lógica como la disciplina clave, la posta fue tomada a fines del siglo XIX por Cantor (junto con Dedekind), quien encontró múltiples resultados matemáticos y en particular los teoremas sobre el infinito, que derivaron en la necesidad de plantear una base sólida, cuyo fundamento clave fueron los conjuntos, de manera complementaria a Frege. A inicios del s. XX apareció en escena la figura gigante de Russell quien construyó en sus primeros días la monumental obra "Principia Mathematica", junto con Whitehead completando lógicamente el trabajo anterior y creando el logicismo, además evitando cierta categoría de paradojas que él mismo había encontrado. Es así que este fundamento lógico permitió que el trabajo fundamental y fundacional de Cantor en teoría de conjuntos (llamado "el paraíso de Cantor" por Hilbert) se mantuviera, primero con Frankel, alumno del mismo Hilbert y establecido rigurosamente por Zermelo y Skolem, formándose la teoría de conjuntos ZFC en la cual se basa prácticamente toda la matemática actual y que a su vez es base para el proyecto descrito en este artículo. Solo aclarar que ZFC es un acrónimo de Zemelo-Frankel-Choice, elegido así por el útil y controvertido Axioma de Elección (Axiom of Choice - AC) del que se puede probar s independencia del resto de Axiomas (Gödel 1938, Cohen 1963), prueba que nos permite elegir un camino con este axioma y otro sin él (no elegirlo impediría varios importantes resultados matemáticos así como dar pié a algunas paradojas).
+
+\subsection{Alternativas ZFC - Von Neumann, Gödel, AFA}
+
+La teoría de conjuntos ZFC que es un estándar actual entre la comunidad matemática, tiene sin embargo variantes y alternativas. La más importante en nuestro caso es la posibilidad de tomar o no a AC como un Axioma, con las consecuencias que puede tener en varios teoremas de topología y análisis, existiendo también muchas variantes que se han postulado a este Axioma en una plétora de teorías alternativas, así como restricciones. Volviendo a las bases, la formulación de ZFC también tuvo alternativas para resolver la paradoja de Russell, en particular la teoría de conjuntos iniciada por Bernays y formalizada por Von Neumann en su tesis doctoral, que fue luego usada por Gödel para demostrar la consistencia de la Hipótesis del Continuo de Cantor (que propone la no existencia de infinitos entre el numerable y el continuo) junto con el Axioma de Elección.
+
+En el contexto del presente trabajo, en relación a ZFC, una de las importantes restricciones para la construcción de un formalismo de las construcciones ilimitadamente embebidas hacia adentro (como podrían suponerse las dimensiones negativas) es el Axioma Fundacional impidiendo que la "pertenencia conjuntista" tenga ese comportamiento. En el contexto del proyecto, esto obligó al uso de una nueva relación (la relación t) y una nueva identidad (la congruencia), de manera que no se vulnere este Axioma. Cabe aclarar de manera complementaria, que existen alternativas al Axioma Fundamental o AFA (Alternative Foundational Axioms) que a su vez derivan en Teorías de conjuntos alternativas, que pudieron ser usadas en este trabajo y no se hizo para tener una construcción estándar de las propuestas alternativas que se plantean.
+
+\section{Conceptos Preliminares}
+
+\subsection{Modelo "escalera"}
+
+Usualmente en cualquier teoría matemática se tomará un punto de partida junto con un lenguaje o simbolismo, las relaciones usuales que se emplearán (entre las cuales se define una relación de identidad) y unos axiomas básicos, generalmente se emplea la lógica de primer o segundo órdenes, siendo muy poco usual el empleo de lógicas alternativas como lógica intuicionista, multivaluada, borrosa o modal. Los conceptos en sí mismos no dependen de la teoría, son cualquier objeto que pueda expresarse en el simbolismo, cumpla las relaciones y los axiomas desde los cuales se parte, esta manera clásica de hacer matemática es la misma que se emplea en este trabajo y evita las circularidades lógicas como por ejemplo la definición algebraica de los conectivos y conceptos lógicos. Un ejemplo de esta teoría matemática es la Axiomatización de la Geometría de Hilbert previamente mencionada y que sigue siendo estudiada como una base de las construcciones matemáticas.
+
+En todo caso, el amable lector podrá observar que esta Axiomatización de Hilbert (así como muchas otras axiomatizaciones de la Geometría debidas a Tarski, Artin, Birkhoff, etc.), en términos de las dimensiones de los objetos, es similar a una escalera que se apoya fuertemente en el concepto clave de "punto" como un objeto no definido, que es atómico y que sigue la percepción física de "posición absoluta", en el espacio-tiempo, calando en nuestra psique la idea de "lo infinitesimalmente pequeño". En ese sentido, se parece a una escalera de mano apoyada en el piso, siendo el piso el "punto" y cada escalón una dimensión, hasta cualquier escalón superior. En esta analogía el presente trabajo intenta extender la "escalera" también hasta cualquier "escalón" inferior.
+
+\subsection{Puntos, rectas, planos}
+
+Todas las percepciones que tenemos de los conceptos de punto, recta o plano (y "dimensiones" superiores) son puras abstracciones de la realidad, que sin embargo resultan muy útiles para actividades y oficios prácticos desde hace más de 3.000 años, comenzando en la agricultura, hasta llegar a las pirámides de Giza. Varias construcciones físicas y matemáticas devienen de estos simples conceptos, como el área, la velocidad, la posición, el átomo, la continuidad, las direcciones, los grados de libertad, los fractales, la hipótesis del continuo, la fuerza y muchísimas más. Por su parte, la Geometría Analítica nos ha abierto la mente a dimensiones superiores sin límite, derivando en el espacio-tiempo, la investigación operativa, la inteligencia artificial o cualquier disciplina multi-dimensional. Si bien nuestra percepción abstracta de las dimensiones positivas es una extensión de pasar de plano de dos dimensiones a espacio de tres (como se puede ver en la obra Flatland), la direccionalidad o libertad del movimiento son manifestaciones físicas de nuestra limitada percepción. Las limitaciones señaladas son bastante obvias cuando se intenta hacer análisis de formas en espacios de seis dimensiones o la paradójica construcción rellenando un cubo de 9 dimensiones con 512 esferas también de 9 dimensiones, que dejan un espacio al medio tan grande que puede albergar a una esfera de menor tamaño que sale del propio cubo. En ese sentido, es aún más contraintuitiva la percepción de dimensiones negativas, pues serían como grados de libertad dentro de un punto infinitesimal, por lo que se requiere un grado mayor de abstracción llegando a ser indispensable seguir solamente el formalismo.
+
+\subsection{Imaginación - dimensiones por debajo}
+
+En nuestro abstracto camino de ir "hacia abajo" en la escalera mencionada, no hay que olvidar que se deben contemplar todos los resultados actuales y toda la construcción "hacia arriba". Con esta analogía cuadra muy bien la teoría axiomática pues si los axiomas clásicos resultan ser teoremas o conclusiones de la nueva teoría, y la misma resulta ser consistente, entonces toda la construcción actual se mantiene. La imaginación es de suma importancia en esta tarea, haciendo que todas las ideas nuevas florezcan, considerando las limitaciones de la teoría actual, que debe ser preservada y más aún generalizada, siguiendo los estrictos procesos de la lógica y el razonamiento matemático. 
+
+Este esfuerzo de "dimensiones hacia abajo" no es considerado de manera general en la gran cantidad de trabajos que se han consultado. Siempre se hace referencia a un par de dimensiones negativas, -1, -2 o se presentan casos muy específicos, rebuscados e inclusive trabajos artísticos, sin el rigor necesario. En este sentido, el presente proyecto es original pues presenta un formalismo extensible y riguroso de objetos geométricos básicos, con estructuras bien definidas, con un tratamiento axiomático clásico, con base en teoría de conjuntos ZFC y usando la lógica clásica.
+
+\section{Historia del Proyecto}
+
+\subsection{Breve historia de dimensiones negativas - (El problema)}
+
+En 1991, en el café de la UMSA tuvimos una charla amena, como era de costumbre, con Eduardo Palenque y Efraín Cruz, actualmente ambos PhD en Física y Matemática. En esa reunión especulamos sobre lo que significaría "dimensión negativa", ese fue el detonante para una larga búsqueda por parte mía, comenzando con plantear alternativas y posibilidades, inicialmente desde un punto de vista intuitivo. Esa época tuve la oportunidad de exponer estos conceptos preliminares en varios seminarios estudiantiles e inclusive en el Primer Congreso Boliviano de Matemática en 1992, sobre todo planteando el reto a la comunidad matemática para explorar este concepto tan contraintuitivo y elusivo, casi lindando en la ciencia-ficción y tan difícil de imaginar. Se exploraron las posibles repercusiones y las restricciones existentes, además de las varias definiciones de "Dimensión" existentes, intentando concebir claramente el concepto,  más que definirlo formalmente.
+
+Mi exploración fue cortada esporádicamente por mi dedicación al trabajo en el área de sistemas de información, sin embargo nunca cesó, buscando siempre la precisión de "dimensión negativa" y más aún con las nuevas herramientas, gracias al Internet, que surgieron en las décadas subsiguientes. Así, al retomar nuevamente contacto con la comunidad matemática en el año 2015, volví a plantear esta discusión, sin embargo, desde el punto de vista de la construcción formal de una teoría axiomática la cual, en lugar de basarse en los conceptos básicos de la geometría clásica, los generalice y permita la definición formal de "dimensión negativa", descartando una aproximación puramente intuitiva y tomando como base la teoría de conjuntos, además de generalizar la aproximación formal más conocida de la Geometría Clásica: los Axiomas de Hilbert.
+
+Si bien existen muchísimas teorías matemáticas que abordan el concepto de Dimensión, muchas de ellas equivalentes entre sí,  la decisión de tomar la Geometría de Hilbert se basó en la simplicidad de los conceptos y su eventual generalización, además que su tratamiento es más sencillo, sobre todo para un público no especializado, permitiendo que las nuevas ideas se puedan desarrollar sin un bagaje de requerimientos previos que podrían ser hasta perjudiciales en una exploración tan arriesgada y sin precedentes conocidos.
+
+\subsection{¿Cómo fundamentar? - sistema axiomático (El método)}
+
+Se ha indicado ya que el método a utilizar es el construir una Teoría Axiomática. Este método es el que actualmente se utiliza en todas las ramas matemáticas, fundamentando así la ciencia y la tecnología actuales. El método no es nuevo, desde 350 A.C. se sabe que el gigante Euclides lo utilizó en su obra Elementos de la Geometría, que siguió vigente más de 2000 años y que fue reemplazado en el ambiente matemático por David Hilbert a finales del siglo XIX, quien formalizó los conceptos básicos permitiendo evitar las inconsistencias, además de colocar un sustento firme armando los Fundamentos de la Matemática como la conocemos hasta nuestros días.
+
+El método consiste en acordar un lenguaje básico de inicio como símbolos abstractos con esquemas de concatenación bien definidos y finitos, que debe considerar los objetos de la lógica matemática, es decir contemplar relaciones entre objetos, junto con propiedades fundamentales de los mismos, expresados como combinación de los símbolos, además de una manera de llegar a nuevos objetos, partiendo de los existentes, supuestos o construidos previamente. En estas relaciones se deben considerar identidades, es decir formas de identificar de manera no ambigua un objeto con otro. Por otra parte, debemos incluir un conjunto de valores que se asignan a cada objeto, la manera en que se vinculan con las relaciones, cómo se heredan esos valores en las construcciones señaladas y considerar que las propiedades fundamentales deben ser consistentes con los valores, en general se toman los valores como Verdadero y Falso solamente, pero puede ser diferente. Finalmente se deben considerar un conjunto de objetos de esta construcción, llamados Axiomas que son el punto de partida, debiendo los mismos ser compatibles y coherentes con los métodos de construcción, con el sistema de valores y con los resultados lógicos previos, debiendo permitir construcciones posteriores, además de tener consistencia interna y preferentemente ser no trivial.
+
+La construcción descrita es un bosquejo simple, resumido y sesgado de lo que es una Teoría Axiomática desde el punto de vista puramente Matemático. El mejor ejemplo de una Teoría Axiomática Matemática es la Teoría de Conjuntos de Zermelo - Frankel, que fue construida con base en los fundamentos descritos sobre todo por Cantor, Frege, Russell y sobre todo Hilbert, el que será nuestro punto de partida. Debo aclarar que la Geometría desarrollada por Hilbert solamente se basa en la Lógica Matemática, sin embargo es en sí misma una Teoría Axiomática.
+
+\subsection{Punto de partida - desplazamiento (El origen)}
+
+Como se explicó brevemente, toda Teoría Axiomática requiere de un punto de partida, algo muy bien establecido que sirva como base conceptual. En Teorías Matemáticas esto es imprescindible, ya que la falta de un buen punto de partida previamente estructurado y estudiado en profundidad permite que existan aspectos ambiguos e imprecisos, que no deben existir en la Matemática. Es así que la exploración debe establecerse con la base firme de la Teoría de Conjuntos Clásica de ZFC, que está muy bien establecida y presupone toda la Teoría Lógica subyacente, que también será usada en el trabajo, como parte de las suposiciones.
+
+Sin embargo, también debe existir aspectos específicos a ser tomados en cuenta como suposiciones conceptuales que luego se deban formalizar además de los objetivos del trabajo. El primer objetivo es extender los Axiomas de Incidencia de Hilbert que fueron ya descritos. El segundo objetivo es compatibilizar estas extensiones con los conceptos intuitivos de dimensión negativa. La más importante restricción de los conceptos clásicos geométricos es que presuponen que el punto no tiene partes y por tanto se debe evitar ese concepto, permitiendo que todo el resto de las propiedades de los objetos geométricos se mantengan.
+
+\section{Dimensiones en $\Z$ - Conceptos Básicos}
+
+\subsection{Punto de partida}
+
+Como fue descrito en el punto anterior, lo esencial será establecer cuáles objetos geométricos son los que se quieren estudiar en el trabajo, los objetos más elementales son los que tienen un tratamiento más abstracto, que se generalizan en Matemática como espacios vectoriales (conjuntos con una operación interna y una externa sobre un campo, que satisfacen propiedades de linealidad), sin que podamos definirlos como tales, ya que carecemos de operaciones. Como ejemplos de los objetos a ser estudiados de inicio son los puntos, las rectas (infinitamente extendidas), los planos (también infinitamente extendidos), los espacios de cualquier dimensión entera positiva (espacios de dimensiones clásicas 3, 4, 5, etc). En general estos espacios se representan con sistemas de coordenadas cartesianas, donde se parte de un punto como origen, por donde pasa una recta y luego por el mismo punto pasan rectas, que no pueden ser construidas con base en rectas previamente consideradas. Como se puede ver este sistema requiere de varios conceptos previos, como punto, recta, construcción de rectas, etc.
+
+En nuestro caso, se supondrá algo bastante más sencillo, solamente un conjunto no vacío de todos los objetos que serán estudiados y una función que asigne a cada objeto un número entero, es decir cualquier número natural como 0, 1, 2, etc y su negativo, es decir su inverso aditivo (el número tal que sumado con el primero da cero), este par de conjunto y función se denominará Conglomerado. El amable lector habrá notado que no hemos definido previamente nuestro conjunto, eso es porque los mismos axiomas, las condiciones de cumplimiento de las definiciones subsiguientes y los correspondientes teoremas que se obtengan a partir de ellos delimitarán lo que entendemos por "objeto geométrico". En todo caso, cualquier objeto que cumpla todas las condiciones que establezcamos será un objeto del Conglomerado. Entretanto cualquier conjunto no vacío desde el cual podamos establecer una función hacia los enteros (... -2, -1, 0, 1, 2, 3, …) será la base de nuestro estudio. Además debemos recordar que una función es un conjunto de pares ordenados tal que un mismo primer objeto no debe tener dos segundos objetos relacionados y todo objeto del conjunto de partida debe tener un segundo objeto relacionado.
+
+Con la base explicada, tenemos ahora un clasificación de los objetos del Conglomerado (reitero - estos objetos serán cualquiera que cumpla las condiciones), ya que cada objeto podrá tener asociado un solo número entero. Sin embargo cada número entero podrá tener asociados varios objetos del Conglomerado. La clasificación mencionada permite agrupar los objetos en clases únicas, es decir que cada objeto solo puede estar en una clase, a esto se llama "partición" del conglomerado. Usando nuestra analogía de la Escalera, vemos que cada clase de objetos del conglomerado sería un peldaño de la infinita escalera.
+
+\subsection{Armazón formal - Estructura de escalera}
+
+El siguiente paso natural, conforme lo mencionado previamente, es vincular los peldaños de esa Escalera descrita, cada escalón sólo se vincula con dos escalones uno arriba y otro abajo, es exactamente lo que pasa con los puntos, rectas, planos y otros objetos geométricos, salvo el primer peldaño, que se comunica por abajo solo con un punto de apoyo de la escalera, que es actualmente en geometría el indivisible punto. Sin embargo, en Conglomerados, nuestra escalera infinita hacia arriba también podría ser infinita hacia abajo, solamente deberíamos construir estos vínculos entre objetos uno arriba y uno abajo. Esto se hace formalmente mediante "relaciones" que son conjuntos de pares ordenados, en el caso de los conglomerados, tomamos un objeto que pertenece a una clase que tiene un número entero relacionado, digamos sea x, y lo relacionamos con otro de una clase inmediatamente "superior" es decir una clase cuyo número entero sea uno más que la clase origen, en el ejemplo sería x+1. 
+
+Esta relación entre objetos de conglomerado debe tener dos propiedades: la primera es que cada objeto (con el entero x asignado) necesariamente está relacionado con un objeto de una clase inmediatamente superior (x+1 en el ejemplo) y que un objeto de una clase inferior (x-1 en el ejemplo) está relacionado necesariamente a este objeto que tomamos previamente. La segunda es que dado un objeto del conglomerado (con un entero x asignado), existe un objeto en la clase inmediatamente superior (x+1) que no está relacionado con este objeto y existe un objeto en la clase inmediatamente inferior que no está relacionado con el objeto inicialmente tomado.
+
+Se toma esta relación porque es la más sencilla de establecer y la más natural en términos de su expresión en la geometría clásica, donde tendríamos por analogía la relación "estar en". Por ejemplo, toda recta (a las cuales estaría asignado el entero 1) está en un plano (los que asignamos el entero 2) y contiene al menos un punto (con la asignación de entero 0). Para toda recta (entero 1) existe un punto (entero 0) que no está en la recta y existe un plano (entero 2) donde no está la recta.
+
+La construcción descrita a través de la relación con las dos propiedades en el conglomerado, se llama "estructura de conglomerado", describiendo realmente una terna ordenada, es decir un conjunto no vacío, una función en los enteros y una relación cumpliendo dos condiciones. Estos tres componentes describen la infinita escalera hacia arriba y abajo, estableciendo la base de estudio del presente trabajo.
+
+\subsection{Extensión de la idea- Horizontal}
+
+Aclarando un poco la analogía de la escalera, no se tiene solamente un peldaño simple, un soporte particular o un travesaño simple, en todos los casos, las clases en las cuales hemos dividido el conglomerado usando la función y los pares ordenados en la función son muchos, un escalón (clase) por cada número entero (una cantidad numerable de clases conforme se denomina en matemática) y para cada objeto de la clase, varios otros objetos de otras clases que son determinados por la relación.
+
+Así se pueden probar varios resultados, por ejemplo que existen N pasos de aplicación de la relación entre N clases consecutivas, que existe una función unívoca y exhaustiva entre las clases y los números enteros, etc. Estos resultados se obtienen como teoremas, es decir conclusiones lógicas que derivan en un número finito de pasos desde los axiomas (por ahora solo lógicos o de teoría de conjuntos) o los resultados obtenidos previamente, usando también las definiciones previas. Cabe resaltar que la lógica usada es de primer orden clásica, la misma que se usa en la matemática estándar (con su lenguaje, axiomas, reglas de deducción, valores de verdad, relaciones y teoremas consecuentes); primer orden se refiere a que los cuantificadores lógicos sólo pueden aplicarse a objetos y no a sus relaciones. También vale la pena señalar que estamos usando enteros, es decir que otra de nuestras bases es la aritmética de Peano, laque formalmente puede ser expresada en lógica de primer orden, esta es también una práctica usual en matemática (la aritmética de Peano requiere una teoría matemática con identidad, construye los números naturales a partir del cero y de una función sucesión, más las operaciones de adición y producto con cinco axiomas), además de seguir la construcción regular de los enteros, extendiendo los naturales con sus inversos aditivos.
+
+Posteriormente veremos que cada peldaño de la escalera es bastante grande y no es trivial, justamente por las dos suposiciones de nuestra relación binaria entre clases  consecutivas, que llamaremos simplemente t, de esta manera si A y B son objetos de clases consecutivas el hecho que A esté relacionado por t con B, se escribe $AtB$. Esta relación t es muy importante, pues evita que se utilice la relación clásica de pertenencia entre las clases, ya que una construcción no limitada de pertenencias embebidas decreciente (escalones indefinidos hacia abajo) no es permitida por el Axioma Fundacional de ZFC, sin embargo la relación t no tiene esa limitación.
+
+\subsection{Congruencias, relaciones}
+
+Surge inmediatamente la pregunta si la relación t así definida es trivial, que se responde rápidamente de forma negativa por la segunda propiedad. Además surge la construcción siguiente: dado un objeto de una clase, agrupamos todos los objetos de una clase inmediatamente inferior que están relacionados por t con el objeto tomado inicialmente, luego tomamos exactamente la misma construcción para un segundo objeto que se encuentre en la misma clase que el primero, si las agrupaciones coinciden, ¿deberían ser los dos objetos iguales?. Esta es una de las preguntas esenciales del trabajo, pues define la relación de congruencia entre dos objetos. Tomando la esperada relación de congruencia entre dos objetos de la misma clase como la igualdad de las agrupaciones de todos los objetos de una clase inmediatamente inferior, podemos probar que esta relación cumple con las propiedades de reflexividad (relacionado consigo mismo), simetría (si se relacionan en un sentido también en el otro) y transitividad (la relación se puede encadenar), es decir que la relación de congruencia es una relación de equivalencia, esto permite identificar dos objetos de una misma clase de manera lógica y no ambigua. La relación de congruencia es esencial pues también permite extender nuestras ideas subyacentes de los objetos geométricos, por ejemplo si todos los puntos de una recta coinciden, también deberán coincidir las mismas rectas. 
+
+Encadenando secuencialmente por la relación t a varios objetos en clases consecutivas, armamos otra relación que llamaremos u, además definimos u, de manera que un objeto pueda estar relacionado consigo mismo por u. Con estas características, la relación u es una relación de orden respecto a la congruencia previamente descrita, es decir que cada objeto está u-relacionado consigo mismo, si un objeto está u-relacionado con otro y viceversa, entonces los objetos son congruentes (no iguales) y finalmente si un objeto está u-relacionado con otro y este segundo objeto está u-relacionado con un tercero, entonces el primer objeto y el tercer objeto están u-relacionados. En nuestra analogía de la escalera, subir un peldaño sería equivalente a t y subir muchos peldaños a la vez (o no subir) sería equivalente a u, se observa que no hay la analogía de "bajar" por la escalera.
+
+Las relaciones descritas determinan conjuntos de objetos que cumplen que estén relacionados con un otro objeto previamente dado, en la misma o en diferente clase. Además de cumplirse una cantidad importante de propiedades como la compatibilidad de la congruencia con u, formas de determinar dónde se encuentra un objeto, varias uniones e intersecciones de los conjuntos determinados por t y por u y un largo etcétera. Por ejemplo la relación t vincula puntos con rectas directamente, sin embargo la relación u vincula puntos con planos o puntos con espacios. 
+
+\section{Dimensiones en $\Z$ - Desarrollo}
+
+\subsection{Axioma de coherencia y operadores }
+
+Uno de los puntos importantes que se vio en la descripción anterior fue la necesidad de que la congruencia sea una relación de equivalencia (reflexiva, simétrica y transitiva), esto solamente se puede dar si tenemos la propiedad de compatibilidad de t con la congruencia, esto quiere decir que si dos objetos son congruentes y un tercer objeto está t-relacionado con alguno de ellos, debe estar también t-relacionado con el otro objeto. Esta característica no se puede conseguir con las definiciones y propiedades previas, por ese motivo, la compatibilidad de la relación t con la relación de congruencia es el primer axioma que se tiene en el documento base.
+
+Esta elección del axioma, si bien no es arbitraria, como fue explicado, puede derivar en otros sistemas axiomáticos, como pasa con cualquier axioma que se plantee. Esto significa que, por ejemplo, no se cumpliera la compatibilidad mencionada, se tendría un sistema axiomático muy diferente, donde no se cumpliría que la congruencia entre objetos antes definida sea una relación de equivalencia (es decir no sería la "igualdad" básica de este sistema axiomático). 
+
+Con la construcción hasta aquí descrita, se están mapeando básicamente los objetos en los números enteros, además como fue mencionado, los objetos también se asocian en conjuntos determinados por las relaciones t y u. Si tomamos dos objetos diferentes y tomamos todos los objetos que están u-relacionados por ambos, digamos "hacia abajo", es decir que sus clases corresponden a enteros menores que los enteros de las clases de los objetos supuestos inicialmente, entonces estos enteros menores están acotados superiormente por los enteros tomados originalmente, es decir que podemos tomar el máximo de estos enteros menores. Este resultado es muy conocido en matemática, en particular en los números enteros y se trata de la propiedad del "buen orden". Este número entero máximo de los enteros más pequeños es dependiente solamente de los dos objetos tomados inicialmente, por tanto existe un operador que llamaremos m, tal que aplicado a dos objetos nos presenta el número entero máximo entre todos los enteros correspondientes a los objetos u-relacionados hacia abajo a los dos objetos iniciales. También se puede generalizar este concepto a N objetos.
+
+De manera similar, podemos hacer una construcción "hacia arriba" es decir de todos los objetos que están u-relacionados con dos previamente supuestos, con clases que correspondan a números enteros mayores a los enteros de las clases de los dos objetos dados. En este contexto, por la misma propiedad del buen orden en los números enteros existe un entero mínimo, inferior a todos los enteros mayores previamente descritos. De esta manera tenemos otro operador que llamaremos M y que asigna un único entero mínimo a los dos objetos iniciales, de manera que es el menor entre los enteros mayores a los correspondientes a las clases de los enteros inicialmente tomados. También se puede generalizar este concepto a N objetos.
+
+Como otra definición importante del trabajo tenemos la colección de todos los objetos u-relacionados a un objeto dado inicialmente o a una colección de objetos dados. Llamamos "órbita superior" de un objeto dado a todos los objetos del conglomerado u-relacionados superiormente (de dimensiones mayores) con el objeto, de manera similar o dual definimos la "órbita inferior". Llamamos solamente "órbita" a la agrupación de la órbita superior y la órbita inferior. Previamente vimos que un objeto puede estar u-relacionado con más de un objeto, por tanto una colección finita de objetos puede estar u-relacionada con un conjunto de objetos, de manera que cada objeto del conjunto esté relacionado con cada objeto de la colección finita. De esta manera generalizamos la noción de órbita para una colección finita de objetos del conglomerado. 
+
+Se debe señalar que en la construcción anterior, así como muchas otras en el desarrollo del documento, se utiliza la "dualidad" matemática, que formalmente se basa en la teoría de categorías, donde se "dan la vuelta" las ideas o conceptos. Formalmente se trata de tomar elementos de una clase de partida que se encuentran relacionados con los elementos de otra clase de llegada y dar la vuelta el sentido de la relación, donde los elementos de la clase de llegada son los que se usan para originar la relación dual y los elementos de la clase de partida son los que se usan para finalizar la relación dual.
+
+\subsection{Ecuación fundamental }
+
+Las construcciones del punto anterior definen enteros determinados por los operadores m y M, los que tienen una especial interpretación en geometría, son las dimensiones de los espacios mínimos y máximos construídos a partir de dos puntos, rectas o planos, indistintamente. La determinación de estos enteros es sencilla a partir de dos enteros dados por las "dimensiones" de los dos objetos dados, es decir por los enteros que corresponden a las clases de estos objetos. En este punto, lo más importante a observar es que a partir de una propiedad de los números enteros se ha podido determinar una construcción en los objetos del Conglomerado que resulta ser también una propiedad geométrica importante sobre la relación que tienen estos objetos, el espacio mínimo y el espacio máximo que están relacionados a los objetos iniciales. Aclarando que los "espacios" son las clases de objetos del Conglomerado.
+
+Es así que, haciendo la analogía correspondiente con los espacios vectoriales de dimensión positiva (que también explican la geometría clásica) y con los axiomas clásicos de la Geometría, tenemos que las dimensiones de estos espacios deberían cumplir una relación básica que se expresa en la ecuación siguiente (que es descrita en palabras): la suma de las dimensiones de los espacios máximo y mínimo es igual a la suma de las dimensiones de los dos espacios iniciales. Esta sencilla ecuación denominada la Ecuación Fundamental resulta en una completa y nueva interpretación de lo que significa la "incidencia" de objetos geométricos. Entendiéndose por incidencia a los resultados que surgen cuando dos o más objetos geométricos son agrupados. 
+
+Formalmente, se deben determinar varias propiedades y resultados antes de poder llegar a la Ecuación Fundamental. Efectivamente debemos definir precisamente los operadores m y M, analizar su comportamiento respecto a los conjuntos sobre los que actúan, sobre todo si están o no vacíos. Luego de estas precisiones, la Ecuación Fundamental se obtiene directamente como un resultado de las definiciones de los operadores m y M en las diferentes condiciones analizadas respecto a los objetos inicialmente tomados.
+
+\subsection{Axioma de incidencia}
+
+El segundo axioma del trabajo presente surge de la necesidad de contar con la existencia de objetos para que la incidencia sea adecuada con las interpretaciones geométricas clásicas, no resulta suficiente tener los espacios máximo y mínimo, deberían existir  objetos en estos espacios que permitan precisar el efecto de la incidencia de dos objetos. Es así que se postula el axioma siguiente:
+
+Dados dos objetos del Conglomerado, existe un objeto que se encuentra en el espacio máximo, de manera que su órbita superior contiene a la órbita superior común de los dos objetos (tomados como una colección finita), además, cuando se cumpla la condición de no vacuidad de la órbita común inferior de los dos objetos, existe un objeto en el espacio máximo, tal que su órbita inferior contiene a la órbita inferior común de los dos objetos.
+
+Este segundo axioma se llama "de incidencia", porque permite establecer la existencia de objetos en el conglomerado, específicamente en los espacios máximo y mínimo, que resultan ser los objetos donde inciden los objetos previamente tomados. Se toma el término "incidencia" como la generalización de las ideas siguientes: "ser parte de un objeto que los engloba u objeto contenedor" y "tener un objeto en común y objeto contenido". Se aclara que ambas ideas son esencialmente duales, debido al tránsito mental del verbo "contener" del contenido al contenedor y viceversa, como fue indicado, este tipo de dualidades son cruciales en la Teoría de Categorías y también en el presente trabajo. 
+
+Es elemental la analogía geométrica de este axioma, permite por ejemplo la existencia de un punto donde dos rectas se cruzan, la existencia de un plano a partir de dos rectas que se cruzan, etc. Sin embargo, generaliza los conceptos de incidencia de manera significativa, brindando un soporte conceptual coherente para cualquier interpretación geométrica general, permitiendo el subir y bajar por la infinita escalera antes descrita.
+
+\subsection{Explicación del axioma - operadores flecha}
+
+El axioma de incidencia junto con las definiciones anteriores deriva en una importante cantidad de teoremas, sobre todo técnicos que establecen precisamente el formalismo necesario y dan pié a nuevos conceptos. Además se debe aclarar que este axioma no menciona la unicidad de los objetos que son establecidos, sin embargo usando resultados previos, se establece como teorema que los objetos en el espacio máximo y en el espacio mínimo son únicos, dados dos objetos tomados inicialmente en el conglomerado, la unicidad es una propiedad deseable en cualquier teoría matemática, que permite la construcción de funciones u operadores. 
+
+De esta manera, se construyen los "operadores flecha", que formalmente son funciones, dados dos objetos diferentes en el conglomerado. El primer operador flecha arriba asigna un único objeto en el espacio máximo a dos objetos del conglomerado. Este objeto resultante de la aplicación del operador "flecha arriba" siempre va a existir en virtud del axioma de incidencia y como vimos antes, es único. En cambio, dados dos objetos del conglomerado, como vimos en la segunda parte del axioma de incidencia, primero se debe verificar la no vacuidad de la órbita inferior común de ambos objetos (la intersección de las órbitas inferiores), para establecer la existencia de un objeto resultante de la aplicación del operador flecha abajo a ambos objetos previamente supuestos.
+
+En este punto cabe señalar porqué se han tomado de manera diferente estas condiciones en el axioma de incidencia para los objetos resultantes de flecha arriba y flecha abajo. Efectivamente se podría suponer las mismas condiciones para ambas partes del axioma, sin embargo esto resultaría en la existencia obligatoria de un objeto común a los dos objetos tomados inicialmente, que nos impediría la existencia del concepto de "paralelismo", que en nuestro contexto debería ser "paralelismo fuerte", ya que todos los conceptos clásicos de paralelismo se basan en la imposibilidad de tener objetos de dimensiones inferiores a cero y la idea subyacente en la segunda parte del axioma es permitir la existencia de dos objetos que efectivamente no tengan ningún objeto común en ninguna dimensión inferior. Por ejemplo, dos rectas paralelas para formar un plano tendrían que cortarse en un punto o ser fuertemente paralelas, ya que dos rectas alabeadas, que forman el espacio, tendrían un objeto común de dimensión -1. Esta afirmación final, que es sorprendente para quien no haya seguido de cerca este trabajo, es una interpretación completamente natural de las definiciones y sobre todo de la ecuación fundamental.
+
+\subsection{Ecuación fundamental con operadores flecha}
+
+Conforme lo descrito hasta este momento, vemos que la ecuación fundamental tiene la siguiente interpretación usando los operadores flecha y la definición de dimensión: "Dados dos objetos del conglomerado tales que exista el operador m de ambos: la suma de las dimensiones de dos objetos es igual a la suma de la dimensión del operador flecha arriba de ambos más la dimensión del operador flecha abajo de los mismos".
+
+Esto se debe a que la dimensión de un objeto es el único número entero asociado a la clase de un objeto, y aplicar un operador flecha a dos objetos resulta en un único nuevo objeto del conglomerado. La condición de existencia del número entero m como operador de estos objetos, está asociado a la existencia del operador flecha abajo y que la ecuación sea consistente.
+
+En otro caso, la ecuación fundamental es: "En caso que el operador m aplicado a ambos objetos no exista, la dimensión del operador flecha arriba de ambos objetos es igual a la mayor de las dimensiones de estos objetos más uno". Este caso se aplica cuando dos objetos son fuertemente paralelos. Se debe observar que el contrarecíproco de este último caso es importante: "Si la dimensión del operador flecha arriba de dos objetos no es igual al mayor de las dimensiones de ellos más uno, entonces existe el operador m de estos objetos". Es decir existe el operador flecha abajo de estos, por tanto no son fuertemente paralelos.
+
+Por otra parte, la característica descrita es la que describe plenamente porqué se ha colocado la palabra "fuerte" para el paralelismo, pues se debe cumplir una condición muy particular en dimensiones consecutivas para que se dé el palalelismo fuerte. En los otros casos (es decir cuando exista el operador m de los objetos) en cualquier dimensión inferior a las dimensiones de los objetos, se tiene la existencia del operador flecha abajo de estos objetos. Se debe recalcar que el operador flecha arriba de dos objetos siempre existe, así como el operador M.
+
+En este sentido, este trabajo brinda muchos resultados cuando se aplica a dimensiones particulares, por ejemplo los siguientes:
+\begin{itemize}
+    \item Dos puntos son fuertemente paralelos si no tienen objetos comunes en dimensiones inferiores a 0.
+    \item Dos puntos forman una recta solamente cuando tengan un objeto de dimensión -1 en común o sean fuertemente paralelos.
+    \item Dos rectas forman un espacio si tienen un objeto de dimensión -1 en común (son simplemente alabeadas).
+    \item Dos rectas forman un plano si tienen un punto en común o son fuertemente paralelas.
+    \item Dos puntos forman un plano único si tienen un objeto de dimensión -2 en común.
+    \item Dos rectas forman un espacio de dimensión 4 si son doblemente alabeadas (tienen un objeto de dimensión -2 en común)
+    \item Una recta y un punto forman un plano si tienen un objeto común de dimensión -1 o son fuertemente paralelos.
+    \item Dos puntos forman un espacio unívocamente si tienen un objeto de dimensión - 3 en común
+    \item Dos planos forman un espacio de 4 dimensiones si tienen un punto (y solo uno) en común.
+    \item Si dos planos forman un espacio, entonces los mismos tienen una recta en común o son fuertemente paralelos.
+    \item Un plano y una recta forman un espacio si tienen un punto en común (y solo uno) o si son fuertemente paralelos.
+    \item Un plano y una recta forman un espacio de 4 dimensiones si tienen un objeto de dimensión -1 en común.
+    \item Dos planos solamente pueden ser alabeados en 5 dimensiones, es decir dos planos que tengan un objeto de dimensión -1 en común formarán un espacio de 5 dimensiones.
+\end{itemize}
+
+En todos los ejemplos mencionados previamente, con las construcciones respectivas usando las ecuaciones fundamentales, las definiciones que fueron establecidas de "dimensión", "paralelismo fuerte", etc., se suponen las siguientes definiciones
+"forman" significa "el operador flecha arriba aplicado a ambos objetos es"
+"en común" significa "el operador flecha abajo aplicado a ambos objetos es".
+
+En capítulos posteriores y bastante más avanzados del trabajo se dan las definiciones adecuadas de operadores flecha arriba y flecha abajo generalizados no solamente a dos objetos, sino a un conjunto finito de objetos, además de generalizarse la condición de existencia de m, para construir la ecuación fundamental generalizada, que resulta ser muy similar a los teoremas de cardinalidad de uniones finitas de conjuntos y es equivalente a su vez a la distributividad finita de los operadores flecha arriba y abajo, uno respecto del otro.
+
+\subsection{Axioma de construcción }
+
+El siguiente axioma llamado "de construcción" , que realmente son dos axiomas duales umo del otro, que se ha considerado en el presente trabajo, es importante porque determina la existencia de varios objetos del conglomerado en relación a dos objetos dados, así se establece lo siguiente: Dados dos objetos del conglomerado, tal que el segundo está u-relacionado con el primero (de manera que el primer objeto tiene una dimensión mayor o igual que la dimensión del segundo), se tiene que:
+Para cualquier entero menor a la dimensión del primer objeto, existe un tercer objeto de esa dimensión tal que el primer objeto es congruente con la aplicación del operador flecha arriba al segundo y tercer objetos.
+Para cualquier entero mayor a la dimensión del segundo objeto, existe un tercer objeto de esta dimensión tal que el segundo objeto es congruente con la aplicación del operador flecha abajo al primero y tercer objetos. 
+
+Para precisar lo establecido en los puntos anteriores, entendemos "objeto de una dimensión dada" como "objeto del conglomerado que pertenece a la clase tal que la dimensión de esta clase es la dimensión dada". Recordemos que la congruencia de dos objetos es la relación de equivalencia cuando todos los objetos de una dimensión menor están t-relacionados con ambos objetos. Asimismo, la aplicación de un operador flecha a dos objetos resulta en un nuevo objeto del conglomerado.
+
+Este axioma es también bastante intuitivo cuando se refiere a la geometría clásica en dimensiones entre 0 y 3, es así que se tendrían los siguientes ejemplos de aplicación:
+\begin{itemize}
+    \item Dado un punto y una recta a la que pertenece, existe un segundo punto tal que la recta se forma a partir de ambos puntos.
+    \item Dado un plano y una recta que le pertenece, existe otra recta que junto con la primera forman el plano. También existe un punto (que no está en la recta) tal que el punto y la recta forman el plano.
+    \item Dado un plano y un punto que le pertenece, existe una recta (que no contiene al punto) tal que el punto y la recta forman el plano. 
+    \item Sea una recta en el espacio, existe otra recta (alabeada a la primera) tal que forman el espacio.
+    \item Sea un punto en una recta, existe otra recta tal que ambas rectas tienen exactamente el punto en común.
+    \item Sea una recta en un plano, existe otro plano tal que ambos planos tienen exactamente la recta en común. 
+    \item Sean dos planos que tienen una recta en común, entonces existe un único espacio que los contiene.
+    \item Sea un plano y una recta, estas contienen exactamente un punto en común, si y solamente si existe un espacio único que los contiene. 
+\end{itemize}
+
+También se tienen resultados menos intuitivos que se obtienen a partir de estos axiomas de construcción cuando se refieren a dimensiones en enteros negativos y dimensiones superiores a 4:
+\begin{itemize}
+    \item Sea un punto en una recta, existe un objeto de dimensión -1 tal que este objeto y el punto forman la recta.
+    \item Dados dos planos, estos formarán un espacio de 4 dimensiones, solo si se cortan en un punto único.
+    \item Sabemos que dos rectas son alabeadas si forman un espacio unívocamente, lo que en este trabajo significa que tienen un objeto común de dimensión -1, de esta manera también dos rectas pueden ser doblemente alabeadas si tienen un objeto de dimensión -2 en común, y formarán un espacio de 4 dimensiones.
+    \item Asimismo, dos planos pueden ser alabeados, lo que significa que tienen un objeto de dimensión -1 en común, formando un único espacio de 5 dimensiones.
+    \item Si dos espacios de tres dimensiones forman un único espacio de 5 dimensiones, entonces deben tener exactamente una recta en común.
+\end{itemize}
+
+En todos los ejemplos anteriores, hemos supuesto que “punto” es un objeto de 0 dimensiones, una recta es un objeto de 1 dimensión, un plano es un objeto de 2 dimensiones y un espacio tiene 3 dimensiones, salvo que se indique lo contrario. Además se supone que “tener x dimensiones” o “tener dimensión x” significa precisamente “pertenecer a la clase del conglomerado tal que el entero que le corresponde es x”. Se ha aclarado previamente qué es lo que significa “formar” y “tener”, que tiene una directa vinculación con las relaciones t y u, descritas previamente. Finalmente “único” significa que cualquier otro objeto que satisfaga la misma condición debe ser congruente al objeto de referencia.
+
+\subsection{Algunos resultados interesantes}
+
+En matemática resultan interesantes las propiedades que dotan de cierta estructura algebraica a los conjuntos, sobre todo cuando existen operaciones entre los objetos que son parte del estudio. Esto significa que pueden existir propiedades que surgen naturalmente de las definiciones tomadas y de los axiomas, que finalmente generarán más propiedades y resultados que puedan ser aplicables en otras áreas de la matemática y de otras ramas científicas. Aunque se debe considerar que estos potenciales resultados pueden tardar siglos en plasmarse o aplicarse, como es el caso ya nombrado de la geometría no euclidiana que se aplica en los GPS que definen nuestra posición en los equipos celulares (sin la cual no existiría un grado de precisión suficiente).
+
+En este sentido algunos resultados importantes a mencionar, siempre tomando en cuenta las condiciones correspondientes de existencia del operador m cuando se encuentre el operador flecha abajo:
+\begin{itemize}
+    \item La asociatividad y conmutatividad de los operadores flecha
+    \item La compatibilidad de operadores flecha respecto de la congruencia y respecto de los operadores u y t, cuando corresponda.
+    \item La compatibilidad de la congruencia, los operadores u y t respecto de los operadores flecha, cuando corresponda.
+    \item La absorción de operadores flecha respecto de las relaciones de congruencia, u y t, cuando estas correspondan.
+    \item La generalización de los conceptos de órbitas que se asocian a N objetos, tanto superiores como inferiores.
+    \item Definición de la “dimensión” de un conjunto y de una órbita, como la imagen de la función dimensión que determina el Conglomerado.
+    \item Relacionar la existencia de m con la dimensión de una órbita.
+    \item La compatibilidad de los operadores flecha respecto a las órbitas superior e inferior, cuando corresponda.
+    \item La generalización de los operadores m y M a N objetos.
+    \item Dependiente del punto anterior, la generalización de los operadores flecha a N objetos. Sobre este punto y el anterior, debo señalar que estas generalizaciones son muy complicadas en la geometría actual, derivando inclusive en una rama entera que se llama "teoría de la incidencia".
+    \item Propiedad fundamental de los operadores flecha de dos objetos, que los caracteriza en el contexto de los Conglomerados, cuando corresponda su aplicación.
+    \item Existencia de objetos fuera de las órbitas de un objeto dado.
+    \item Existencia de objetos que se relacionan con un objeto dado a partir del operador m, además de objetos que descomponen el objeto por el operador flecha abajo.
+    \item Definición de imágenes genéricas por la relación t.
+    \item Especificación de propiedades que relacionan las órbitas y las imágenes genéricas de la relación t que permiten justificar la importancia de la congruencia como la relación de equivalencia fundamental en los Conglomerados. Dando lugar al teorema de Congruencia. 
+    \item La existencia de un conjunto numerable de objetos en cada clase generada por cada número entero.
+    \item Definiciones de cardinalidad y funciones, con base en el concepto de congruencia, propios de la teoría de Conglomerados.
+    \item Teorema fundamental de la Incidencia, que incluye un algoritmo para encontrar la dimensión del objeto formado por N objetos dados con base en el espacio común entre los mismos N objetos y viceversa. 
+\end{itemize}
+
+Debo aclarar que las propiedades que se encuentran brevemente descritas arriba tienen la correspondiente demostración formal en el trabajo principal, sin embargo no se encuentran en el mismo orden que fueron descritos aquí. Además, las descripciones señaladas previamente de los resultados requieren a su vez de una explicación más detallada, pues cada término utilizado es a su vez fundamentado y definido por otros términos y por conceptos utilizados regularmente en matemática, para lo cual debo hacer referencia nuevamente a la teoría de conjuntos ZFC, además de sus resultados, consecuencias y definiciones. Por estos motivos, las demostraciones no podrán ser descritas en el presente trabajo, pido la comprensión del amable lector para que se refiera a los documentos previamente mencionados, ya que (parafraseando a Fermat), este espacio es muy chico para todas las demostraciones.
+
+Como un punto aparte, se debe considerar dos conceptos que fueron brevemente descritos antes: paralelismo fuerte y no existencia del operador m de dos objetos del conglomerado, que son interdependientes y a su vez deberían ser objeto de un estudio específico, puesto que se podría definir algún tipo de “paralelismo débil”, que pueda determinar las existencias del operador m a partir de cierto escalón de nuestra escalera, que usamos como analogía. Eventualmente estos conceptos podrían generalizar hacia dimensiones negativas las geometrías no-euclidianas, que el amable lector recordará de las primeras secciones de este trabajo, que sin embargo no fueron desarrolladas hasta la fecha. 
+
+\section{Dimensiones en $\Z$ - Geometría de Hilbert}
+
+\subsection{Axiomática de Conglomerados}
+
+Resumamos hasta aquí lo avanzado, se ha tomado en cuenta un conjunto de partida donde se ha definido una función hacia los números enteros, a este par (conjunto, función) lo llamamos Conglomerado y a la función llamamos "dimensión". Luego, si asumimos una relación t, con las propiedades que fueron descritas antes (llamadas D0, D1 y D2 conforme el documento) en un Conglomerado, llamamos Estructura de Conglomerado a la terna (conjunto, función, relación t). Finalmente, en una Estructura de Conglomerado suponemos los 3 axiomas mencionados antes (axioma de coherencia, axioma de incidencia y axioma de construcción), llamamos a esta estructura de conglomerado que cumple los tres axiomas un Conglomerado de Incidencia.
+
+En matemática existe la tendencia a abstraer los objetos, tomando solamente los conjuntos de los que hacen parte, pasando las propiedades o axiomas de una terminología de objetos a una terminología de conjuntos. Esta abstracción permite entender el contexto y permite ulteriores construcciones. Con este punto en mente, en el trabajo también se han abstraído los axiomas, requiriendo solamente que se haga unas definiciones de conjuntos que no fueron explicados antes pero que serán importantes en el resto del trabajo, con base en un par de objetos de dimensiones diferentes. El trabajo incluye un acápite denominado Versión Conjuntista de la Axiomática donde se realiza el ejercicio de abstracción y el amable lector podrá entender mejor o inclusive hacer otras construcciones con base en esta axiomática conjuntista la que se prueba que es equivalente a la axiomática inicialmente planteada.
+
+\subsection{Axiomas de Hilbert - Incidencia}
+
+Como fue explicado previamente, la Geometría Clásica que fue tomada como base para el trabajo que es descrito en el presente documento, es la Geometría de Hilbert a partir de sus Axiomas, detallados en el fundamental libro Grundlagen der Geometrie, de 1899, concluyendo un siglo de oro y dando pié al siglo más revolucionario en la historia de la matemática.
+
+Los Axiomas de Hilbert se dividen en cinco grupos:
+\begin{description}
+    \item Grupo I contiene ocho axiomas de incidencia
+    \item Grupo II contiene cuatro axiomas de orden
+    \item Grupo III contiene cinco axiomas de congruencia
+    \item Grupo IV contiene dos axiomas de continuidad
+    \item Grupo V contiene un axioma de paralelismo
+\end{description}
+
+El trabajo desarrollado en el proyecto, solamente hace referencia a la fecha a los axiomas del Grupo 1, por este motivo también se incluye en muchas partes la idea de “incidencia”, como uno de los temas fundamentales a comprender y extender. Se debe aclarar que el término "grupo" en este contexto no es la definición algebraica solamente es un sinónimo de "agrupación".
+
+Básicamente los ocho axiomas indican lo siguiente:
+\begin{itemize}
+    \item Cualesquiera que sean dos puntos diferentes existe una recta que pasa por ambos.
+    \item Cualesquiera que sean los puntos diferentes, existe a lo sumo una recta que pasa por cada ambos
+    \item En cada recta hay al menos dos puntos. Existen al menos tres puntos que no pertenecen a la misma recta.
+    \item Cualesquiera que sean tres puntos que no pertenecen a la misma recta, existe un plano que contiene a los tres puntos. En cada recta hay al menos un punto.
+    \item Sean tres puntos que no pertenecen a una misma recta, existe a lo sumo un plano que contiene a los tres puntos
+    \item Si dos puntos diferentes de una recta, pertenecen a un plano, cada punto de la recta pertenece al plano.
+    \item Si dos planos tienen un punto en común, tienen al menos otro punto en común.
+    \item Existen al menos cuatro puntos  que no pertenecen a un mismo plano.
+\end{itemize}
+
+Podemos observar que estos ocho axiomas que forman el grupo de axiomas de incidencia de la Geometría clásica de Hilbert son realmente muy básicos y obvios en el contexto de nuestra intuición geométrica, sin embargo son muy poderosos, pues con base en ellos se construye la Geometría clásica, siento los bloques fundamentales de la construcción geométrica básica que conocemos y que posteriormente se toma como base conceptual para prácticamente toda la Geometría y buena parte del Análisis, inclusive algo de Topología.
+
+Estos axiomas en su conjunto (no solamente el grupo de incidencia) son prácticamente el mejor esfuerzo de formalización de la Geometría de Euclides que fue descrita previamente y que estuvo plenamente vigente por más de 2.000 años. Este fue un inmenso esfuerzo de los matemáticos del siglo XIX y catapultó a Hilbert al cénit de la disciplina, permitiendo sentar bases de formalización durante todo el siglo XX, el más fructífero en resultados matemáticos.
+
+Un aspecto relevante a notar en estos axiomas de incidencia es la bien conocida inespecificidad de las definiciones de punto, recta, plano, dejando los axiomas como las definiciones implícitas de estos conceptos, en otras palabras, cualquier objeto que cumpla los axiomas tiene las características deseadas, por ejemplo bolas en lugar de puntos, tubos en lugar de rectas y estructuras sólidas en lugar de planos, o tomar solamente los 4 puntos de un tetraedro, sus aristas como rectas y sus lados como planos.
+
+Lo mencionado previamente permite entender mejor lo que realmente significa una construcción axiomática, que también fue considerada así en el trabajo que fue desarrollado, siendo los axiomas los que dan precisamente las condiciones de las definiciones y estas a su vez pueden ser satisfechas por cualquier objeto, no necesariamente los objetos intuitivos de rectas, puntos y planos que tenemos en nuestra mentalidad intuitiva.
+
+Sobre el desarrollo previo, debo indicar que los ocho axiomas de incidencia resultan de los axiomas planteados en el trabajo base, como ejemplos específicos con condiciones determinadas. En particular el axioma de incidencia 7 se cumple exclusivamente para dimensión 3, esto se puede probar con un contraejemplo en dimensión 4, que sirve también en dimensiones superiores: tomamos la construcción básica cartesiana de 4 dimensiones con los cuatro ejes x, y, z, w, que esencialmente son rectas que se cortan en el punto de origen, las 4 rectas son perpendiculares entre sí, es decir que forman entre dos cualquiera de ellas ángulos rectos (esto es difícil de concebir intuitivamente). Entonces los planos formados por x,y, y por z,w se cortarán solamente en el punto de orígen. Esto significa que en 4 dimensiones, si dos planos tienen un punto en común, no necesariamente tendrán otro punto en común, contradiciendo el axioma 7.
+
+Otras condiciones que deben cumplirse fueron las que durante este documento se han ido describiendo como lo que sería un punto con cero dimensiones, la definición de "estar en" o "pertenecer" como la relación u, la definición de "forman" o "pasan por", como la aplicación de los operadores flecha y otros detalles más que son explicados en el trabajo principal.
+
+\subsection{Tomando el grupo de axiomas de incidencia como caso particular}
+
+Como fue señalado, el grupo de axiomas de incidencia de Hilbert son un caso particular de la axiomática de Conglomerados, son un ejemplo de aplicación específica, a excepción del axioma 7 para el cual hay que restringir el campo de acción posible de la teoría de Conglomerados evitando usar más de 3 dimensiones. Un ejercicio interesante es imaginar solamente una dimensión menos del punto, es decir objetos de dimensión -1, estos objetos resultan ser las partes buscadas del punto que se comentó al inicio del presente artículo. 
+
+Tomamos de esta manera el siguiente ejemplo de teoría de conglomerados, usando como base los 8 axiomas  de incidencia de Hilbert, para describir los objetos de -1 dimensiones (llamados aquí -1 objetos):
+\begin{itemize}
+    \item Cualesquiera que sean dos -1 objetos existe un punto que contiene a ambos.
+    \item Cualesquiera que sean dos -1 objetos diferentes, existe a lo sumo un punto que pasa por cada uno de los dos -1 objetos.
+    \item En cada punto hay al menos dos -1 objetos. Existen al menos tres -1 objetos que no pertenecen al mismo punto
+    \item Cualesquiera que sean tres -1 objetos que no pertenecen al mismo punto, existe una recta que pasa por cada uno de los tres -1 objetos. En cada punto hay al menos un -1 objeto.
+    \item Sean tres -1 objetos que no pertenecen a un mismo punto, existe a lo sumo una recta que pasa por los tres -1 objetos.
+    \item Si dos -1 objetos diferentes de un punto, pertenecen a una recta, cada -1 objeto del punto pertenece a la recta.
+    \item Si dos rectas tienen un -1 objeto en común, tienen al menos otro -1 objeto en común (es una condición restrictiva a dimensión 2, por la cual se evita que existan puntos alabeados).
+    \item Existen al menos cuatro -1 objetos que no pertenecen a una misma recta.
+\end{itemize}
+
+De esta manera podemos describir algunos resultados que deben cumplir los -1 objetos, los puntos y las rectas, con la única condición de restricción que fue mencionada en el punto 7. Como podrá observar el lector, el sistema axiomático de Conglomerados es una generalización natural de la Geometría Clásica, que también se denomina Geometría Axiomática, permitiendo que los objetos de cualquier dimensión tengan comportamientos similares entre ellos, inducidos por la Geometría de Hilbert, con un grado mayor de abstracción.
+
+\subsection{Consistencia de un sistema axiomático}
+
+Hasta aquí hemos comentado sobre los sistemas axiomáticos o teorías axiomáticas, estableciendo los fundamentos de las mismas, usando como un ejemplo la teoría axiomática de Conglomerados que fue descrita en el presente documento y formalizada en el trabajo base muchas veces mencionado. Sin embargo, estas teorías axiomáticas tienen a su vez propiedades importantes que se deben estudiar y se deben cumplir para que tengan una riqueza suficiente, sobre todo cumplir que sean consistentes.
+
+La consistencia es una propiedad mínima deseable de cualquier idea, construcción o teoría, más aún de las teorías axiomáticas, esta propiedad consiste en evitar que en la teoría se pueda deducir simultáneamente un teorema y su negación. Esto significa, dentro de la lógica binaria clásica y si la teoría es coherente (es decir que todo lo demostrable en la teoría es verdadero), que una proposición y también su negación son verdaderas. Por tanto, usando sencillamente el hecho de que una proposición cualquiera puede deducirse de una falsedad, puesto que una proposición de la forma "falso implica X" es verdadera para cualquier X, podemos concluir que, en una teoría no consistente cualquier proposición es verdadera. Si además la teoría es adecuada (es decir que cualquier proposición verdadera es demostrable), tenemos que cualquier proposición es demostrable. Esto hace que la teoría tenga muy poca riqueza pues es trivial, ya que cualquier proposición es verdadera o demostrable, por tanto no hay resultados significativos que puedan obtenerse.
+
+La forma más usual en la que se demuestra que una teoría matemática es consistente es mediante la obtención de un modelo, esto es, una imagen de la teoría a partir del mapeo de cada uno de sus objetos básicos y sus axiomas a una teoría que es consistente o al menos que se conoce muy bien y se usa regularmente en un estándar, como las ramas de la Topología, del Álgebra o del Análisis. En nuestro contexto resultaría tentador usar la misma Geometría Axiomática o Clásica para mapear nuestros objetos de la Teoría de Conglomerados, ya que los axiomas son naturalmente válidos en esta Geometría, además, gracias a Tarski sabemos que la Geometría Clásica es consistente (al menos la versión de la Axiomática planteada por Tarski, que puede ser mapeada en las Geometrías de Hilbert y otras).
+
+El amable lector entenderá que todas las versiones de la Geometría Clásica tratan sobre dimensiones positivas solamente, por tanto el mapeo que podríamos hacer tendría que aplicar algunos objetos de dimensión negativa de la teoría de Conglomerados en objetos de dimensión positiva de la Geometría Clásica, rompiendo así las importantes relaciones t y u, más aún la ecuación fundamental. Por este motivo, se deben encontrar otros Modelos donde se pueda mapear la teoría de Conglomerados. Se ha considerado tratar la teoría de retículos o teoría del orden, la construcción infinito dimensional de relaciones, la teoría de números y la teoría de anillos. A la fecha se ha tenido éxito en los dos últimos, gracias a los trabajos de Marcos Canedo, brillante estudiante de la Carrera de Matemática de la UMSA y Licenciado en Matemática por excelencia académica.
+
+\subsection{Modelos de la axiomática}
+
+Gentilmente debo prevenir al lector no matemático que en este acápite dejaré de explicar los conceptos matemáticos involucrados pues requieren de un conocimiento más detallado de Álgebra y Teoría de Números, caso contrario este (ya no tan breve) texto se extendería demasiado.
+
+Marcos, en el transcurso de un par de años desde que comenzamos a conversar y dibujar libremente sobre teoría de Conglomerados (también llamada Dimensiones en Z, pues Z representa el conjunto de los números enteros positivos y negativos y es hacia donde se desea extender el concepto de dimensión), ha construido inicialmente un primer modelo de Dimensiones en Z en los números racionales positivos, a través de dos conceptos clave: el teorema fundamental de la aritmética y la divisibilidad en enteros, creando una extensión de estos conceptos hacia los números racionales positivos. Esta extensión permite construir un retículo que a su vez cumple con las definiciones de Conglomerado de Incidencia, es decir que es una Estructura de Conglomerado que cumple con los tres axiomas deseados. Esta construcción fue formalizada en el documento "Dimensiones en Z - Un modelo de Conglomerado en Q+", donde describe con todo detalle la construcción propuesta, que es el primer modelo efectivamente construido de la Teoría de Conglomerados.
+
+Los principales logros de este modelo son:
+\begin{itemize}
+    \item Probar que la Teoría de Conglomerados es consistente a partir del mapeo inducido de las proposiciones del documento. 
+    \item Extender el concepto de máximo común divisor a números racionales
+    \item Extender asimismo el concepto de mínimo común múltiplo a racionales
+    \item Establecer que en Q+ se tiene una manera en la que se cumplan los Axiomas de Incidencia de Hilbert generalizados.
+    \item Permitir que se extiendan otros conceptos relacionados de teoría de números enteros a racionales.
+    \item Permitir que en los racionales se cumplan los otros resultados de la Teoría de Conglomerados.
+\end{itemize}
+
+Por otra parte, Marcos también ha planteado un segundo documento donde extiende la misma idea aún más con base en el primer documento de Q+. Este segundo documento se llama "Modelo de Conglomerado a partir del Cuerpo de Fracciones de un Dominio de Factorización Única", título que describe perfectamente el contenido. Inicia describiendo brevemente los Conglomerados de Incidencia, luego establece las definiciones preliminares sobre los Dominios de Factorización Única, que son parte de la Teoría de Anillos, que a su vez es parte del Álgebra Abstracta. Posteriormente el documento define una relación de equivalencia con ciertas propiedades, la definición del cuerpo de fracciones deseado que tiene un comportamiento similar a Q+, aunque mucho más general, además de las funciones y relaciones que hacen que este cuerpo de fracciones sea un Conglomerado de Incidencia. El documento muestra con todo detalle este último punto usando definiciones generalizadas de máximo común divisor y mínimo común múltiplo en este cuerpo.
+
+Los resultados más importantes de este trabajo elaborado por Marcos se encuentran en la última parte, donde muestra ejemplos de Dominios de Factorización Única donde se pueden aplicar estos resultados, permitiendo la expansión de conceptos y los teoremas de Conglomerados, estos son:
+\begin{itemize}
+    \item Obtener el mismo resultado del primer Modelo, aplicando los resultados a los enteros como un dominio de factorización única, generalizando la noción de divisibilidad de enteros a racionales.
+    \item Generalizando aún más esta idea, extendió los conceptos previos a enteros Gaussianos Z[i] y su campo de fracciones.
+    \item Extensión de resultados de teoría de conglomerados a la estructura de polinomios R[x] con R un dominio de factorización única con infinitos irreducibles o un campo.
+    \item Siguiendo este camino, no solamente se aplica a polinomios con una variable x, sino a polinomios con un número finito de variables.
+\end{itemize}
+
+Estos resultados señalados permiten visualizar un amplio campo de estudio dentro de la matemática pura, ya que estarían dotando naturalmente de una Geometría de Incidencia a las estructuras señaladas, que son básicas en el Álgebra Abstracta. Quedaría pendiente hacer los ejercicios de aplicación de los resultados subsiguientes descritos en el documento base a las estructuras señaladas y eventualmente conseguir resultados que podrían ser interesantes. 
+
+Sin embargo, estos modelos no serían los únicos, se está trabajando en poder generar trabajos similares a la teoría de Conglomerados en conjuntos parcialmente ordenados, semiretículos, e inclusive en las mismas funciones entre Conglomerados, además de aplicar la misma técnica de extensión de las dimensiones a números enteros, que vimos en este trabajo, a otras áreas del conocimiento matemático o lógico, como la cardinalidad, los ordinales, la relación de pertenencia misma sin vulnerar el axioma fundacional o inclusive en el orden de las lógicas.
+
+\section{Dimensiones en $\Z$ - ¿Qué viene después?}
+
+El amable lector ha tenido hasta ahora solamente una visión parcial del documento base, prácticamente algo más de una tercera parte de los resultados encontrados a la fecha, sin embargo apelo a su comprensión por no poder seguir adelante con este artículo por su extensión. Es así que ahora menciono algunos resultados que podrían ser investigados de manera particular y que están desarrollados con detalle en el mencionado documento.
+
+Se ha visto que pueden existir varias posibilidades de definición de la función dimensión, así como de t en relación a diferentes conjuntos de base, asimismo, poder definir relaciones entre conglomerados así estructurados. Luego se vio la posibilidad de tener subestructuras de Conglomerado. Estas consideraciones dieron pié a poder precisar las definiciones de funciones entre Conglomerados y los correspondientes morfismos que preservan la "prelación" de t, usando la congruencia como base del estudio. Una de las funciones más deseables fue la transformación básica de Artin en su libro Álgebra Geométrica entre conjuntos de ciertos objetos de una dimensión con conjuntos de ciertos otros objetos de una dimensión siguiente, por ejemplo una biyección entre rectas que pasan por un punto y los puntos que pertenecen a otra recta. Esto derivó en definiciones de pares pivotales que determinan esos ciertos objetos, además de sus generalizaciones, con las funciones de Conglomerado entre los conjuntos determinados por estos pares pivotales. 
+
+Se ha probado que cada una de las clases de equivalencia denominadas Z-espacios es separable en conjuntos disjuntos, y si generalizamos también vemos que todo el conglomerado es separable, caracterizando los objetos del conglomerado de manera algo más específica. Esta separabilidad discrimina objetos paralelos de no paralelos.
+
+Se ha realizado un estudio del significado de cardinalidad en el contexto de la relación de equivalencia base, que es la congruencia en teoría de Conglomerados, con las definiciones y resultados convenientes, por ejemplo conseguir el Teorema de Cantor-Bernstein en este contexto. El resultado más importante en el acápite mencionado es que cada Z-espacio y cada preimágen de un objeto por t es al menos numerable.
+
+El siguiente tema a estudiar debe ser el grupo de los axiomas de Orden de la Geometría de Hilbert, esto significa postular definiciones generales y los resultados preliminares que deberían tener, antes de pretender postular un Axioma. En ese sentido, a la fecha el documento  base finaliza con el estudio de "conjuntos linealizables" que generalizan de manera formal los preconceptos de orden de los puntos en una recta, con base en las Cortaduras de Dedekind, llegando a las relaciones de orden y tricotomía deseadas en este tipo de conjuntos. Esto permitirá definir rápidamente un Axioma de Linealización ya planteado preliminarmente, que generalice a su vez los Axiomas de Orden de Hilbert, que se encuentra en proceso de prueba. Lamentablemente este Axioma se encuentra expresado en lógica de segundo orden.
+
+Existen algunos resultados que fueron bosquejados en documentos borrador, que son prometedores, como la prueba de que los Conglomerados de Incidencia forman una Categoría, resultados sobre morfismos de Conglomerados de incidencia, algunas desigualdades interesantes que mapearían por morfismos subconjuntos de enteros, definiciones generales de operadores flecha, k-pivotes, generalización del concepto de "base", etc.
+
+Realmente agradezco al paciente y amable lector haber llegado hasta estas últimas líneas y lo aliento a poder investigar más en Teoría de Conglomerados de Incidencia y Dimensiones en $\Z$, que es una nueva teoría axiomática y eventualmente podría dar frutos dentro y fuera de la reina de las ciencias, la Matemática.
+
+\bigskip
+
+\textbf{Reconocimientos}.
+
+El autor desea agradecer a c.PhD Marcos Canedo por su participación permanente en el Proyecto de Investigación "Dimensiones en $\Z$", a Lic. Carla Maldonado por sus aportes en  divulgación, a los valiosos participantes del Taller "Dimensiones en $\Z$" entre los años 2018 y 2019, a la Carrera de Matemática de la UMSA por su permanente apoyo en la divulgación del proyecto, en particular al Dr. Fernando Vera, Dr. Jimmy Santamaría y Dr. Efrain Cruz.
+
+\newpage
+\tableofcontents
+\newpage
+
+\begin{thebibliography}{99}
+
+\bibitem[1]{Euclides} J Casey. The First Six Books Of The Elements Of Euclid. Dublin- Hodges Figgis $\&$ Co. Grafton-St. London- Longmans Green $\&$ Co, 1885
+
+\bibitem[2]{Hilbert} D Hilbert. The Foundations of Geometry, Authorized Translation By EJ Townsend University Of Illinois Reprint Edition. The Open Court Publishing Company La Salle Illinois, 1950
+
+\bibitem[3]{PG6.1} A Alberdi. Propuesta Inicial Para Generalizar Los Términos Primitivos De La Geometría versión 6.1, disponible en el sitio https://dimensionesenz.blogspot.com/2021/07/documento-base-version-61.html, 2021
+
+\end{thebibliography}
+\end{document}
+

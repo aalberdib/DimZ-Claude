@@ -1,0 +1,1171 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Enteras ver 1.4 English *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{ulem}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras and pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{coro}{Corollary}
+\newtheorem{lema}{Lemma}
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definition}
+\newtheorem{ejem}{Example}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observation}
+\newtheorem*{obss}{Observations}
+\newtheorem*{nota}{Note}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\begin{titlepage}
+  \setcounter{page}{1}
+  \begin{center}
+    \vspace*{15pt}
+    {\Large{\huge DIMENSIONS IN $\Z$} \\[10pt]
+    PART 1: PROPOSAL FOR A GENERALIZATION OF THE PRIMITIVE TERMS OF GEOMETRY \\[20pt]
+    By\\[10pt]
+    Andrés Alberdi Baptista}
+    \vfill
+  \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\Z$}}}
+\renewcommand{\baselinestretch}{1.3}
+%\tableofcontents
+\renewcommand{\baselinestretch}{1.5}
+
+\section*{Abstract}
+Historically, geometry has been based on point, line, plane and other intuitive concepts based on an axiomatic formalized from Euclid to Hilbert and Tarski. On the other hand, the concept of dimension of a geometric object has been the result of the axiomatic or algebraic constructions of geometry. \\
+
+In the present work, the \textquotedblleft $\Z$-spaces \textquotedblright are initially constructed, which are abstractions and generalizations of the basic geometric objects, based on relations $t$, $\cong$ and $u$, providing the most basic results of these and incorporating a first axiom. \\
+
+Subsequently, $m$ and $M$ are defined, which determine relations between dimensions of the $\Z$-spaces and establish then the most important axioms: incidence, uniqueness and construction, building on them the functions $\uparrow$ and $\downarrow$, which allow to build new elements of $\Z$-spaces, based on existing ones, in addition to their basic properties.\\
+
+Then an example is made to show the previously defined and structured elements, constructing the 8 Hilbert incidence axioms, based on the $\Z$-spaces, the relations $t, \ cong, u$ and the operators $\uparrow, \downarrow, m $ and $ M $. Achieving the central objective of this work. \\
+
+Finally in this Part 1, the definitions and axioms of Parallelism are constructed, which generate a Euclidean geometry. \\
+
+Part 2 of this paper intends to construct the geometric fields $K$ following exactly the steps on Chapter 2 of the book Geometric Algebra by Emil Artin, where one of the basic concepts is \textit{Parallelism}.\\ 
+
+\pagenumbering{arabic}
+
+\newpage
+
+\section*{Introduction}
+
+Thanking the gentle reader for his interest in the present work, we move on to the development: \\
+
+Geometry is a discipline that has been studied for more than five thousand years, appearing originally in Babylon and India, at that time they began to abstract some basic ideas such as triangles, lengths, areas, circles and others to solve practical problems such as measurement of land, construction, astronomy to improve crops, etc. The process of abstraction was the following: concrete measurements were made, these measurements were generalized, properties were constructed based on these generalizations and they used the same properties in other concrete applications.\\
+
+The Greek culture made significant advances in Geometry \footnote[0] {All references to links to Web pages are dated to May 2017}, especially with the monumental milestone of \textit {Elements of Geometry} by \textit {Euclid} approximately in the year 300 BC \footnote {http://www.claymath.org/euclids-elements}. In this work the concepts of \textit {point}, \textit {line} and \textit {plane} are defined for the first time in history. This in turn meant an important advance in the abstraction at the level of concepts, since these serve to give foundation to figures and bodies. However some concepts remained intuitive: congruences, that one point is between two other points and others.\\
+
+In the late nineteenth and early twentieth century, the genius of David Hilbert formalized the concepts that had remained pending from ancient Greece, in his book \textit {Grundlagen der Geometrie} \footnote{http://www.gutenberg.org /files/17384/17384-pdf.pdf}, which started the contemporary treatment of Euclidean Geometry and opened different branches of Geometry, many of which are still being developed to this day. The primitive concepts of this axiomatic are: \textit{point}, \textit{line}, \textit{plane}, \textit{is between}, \textit{is contained in} and \textit{congruence}, whose properties are determined in his work.\\
+
+
+In the mid-1960s, Alfred Tarski postulated an important axiomatic of Geometry \footnote{http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.27.9012} \footnote{The Bulletin of Symbolic Logic Volume 5, Number 2, June 1999}, which further generalized Hilbert's concepts and endowed it with desirable properties such as \textit{first order theory} (Hilbert's axiomatic is second order), being \textit{decidable} and be \textit{complete} (taking into account Gödel's theorems). The primitive concepts in this axiomatic are: \textit {point}, \textit {is between} and \textit {congruent}, these last two relations are described in his work. \\
+
+The study of the foundations of Geometry is vast, since it contains historical elements, logical elements, gives foot to several areas of Mathematics and even borders on philosophy, an interesting introductory study can be seen in the Stanford Philosophy Encyclopedia line \footnote{https://plato.stanford.edu/entries/epistemology-geometry/}. \\
+
+The fundamental motivation for this proposal originates in a talk at the cafe of the Universidad Mayor de San Andrés in 1990 with Efraín Cruz and Eduardo Palenque, where we discussed the possibility of the there existsce of \textit{Negative Dimensions}. Then there was an exhibition at the First Bolivian Congress of Mathematics in 1991, proposing this idea and a Student Seminar on Intuitive Negative Dimensions between 1992-1993 to further explore these concepts.
+
+\section*{Concepts to be Generalized}
+
+The primitive objects or primitive notions of Geometry that are intended to generalize (among others) are the following:
+
+\begin{itemize}
+	\item Point - This primitive concept is the simplest to understand but the most difficult to generalize, because in any study you should start from \textit{\textbf{something}}, especially in Mathematics, where we start from the natural 0, the empty set and others.
+	\item Space - This well understood concept is the framework in which the different axioms are presented, it is the field of action or universe in which it operates.
+	\item Is contained - If we accept that the points are objects that have a relation of belonging in the space, that relation is of containment: \textit{a point is contained in a space}.
+	\item Line, Plane - In Hilbert's axiomatic these primitive concepts can be observed, which, however, are not primitive notions in Tarski's axiomatic.
+\end{itemize}
+
+From a classical point of view, the present proposal only deals with the axioms of incidence in the axiomatic of Hilbert \footnote{A simplified version can be found at: https://en.wikipedia.org/wiki/Hilbert's\_axioms}, generalizing the following:
+
+\begin{itemize}
+	\item The primitive notions: Point, Line and Plane
+	\item The primitive relation \textit{\textquotedblleft lies in \textquotedblright}
+	\item The 8 axioms of \textit{Incidence}
+\end{itemize}
+
+The rest of the Hilbert Axioms (Sections II, III, IV and V) can be extended considering the axioms presented in this document. \\
+
+In terms of Vector Geometry (Geometry from the Vectorial point of view) \footnote{N.V.Efímov, Geometría Superior Ed. Mir, Chapter VII Sec 1}, usually the following results are considered:
+\begin{itemize}
+	\item The Point has zero dimensions.
+	\item The Line has one dimension.
+	\item The Plane has two dimensions.
+	\item The (usual) Space has three dimensions.
+	\item N-dimensional spaces, with dimensions greater than 3 are considered, which are outside the study of Euclidean geometry.
+\end{itemize}
+
+In this way, the natural numbers $\N = \{0,1, \dots \} $ are usually related to the dimensions of the geometric concepts, classifying them in a certain way, starting from $\N $. \\
+	
+Intuitively, the fundamental concepts of this document will be:
+\begin{enumerate}
+	\item \textbf{\textit{$\Z$-Space}}: Generalizing the traditional concepts of points, lines, planes, spaces, etc., here $\Z$-\textit{Space} will be called to any of these sets, as well as n-dimensional spaces and other abstract objects that would have a negative dimension.
+	\item \textbf{\textit{Function $[\:]$}}: That would be the inverse function of the \textquotedblleft Dimension \textquotedblright.
+	\item \textbf{\textit{Relation $t$}}: Generalizing the primitive relation \textquotedblleft lies in \textquotedblright, is a binary relation between elements of $\Z$-\textit{Spaces}.
+	\item \textbf{\textit{Relationship $\cong$}}: Contextualizes the equality of elements of $\Z$-spaces.
+	\item \textbf{\textit{Relation $u$}}: Generalizes the relation $t$.
+	\item \textbf{\textit {$ m, M $}}: Relates elements of different $\Z$-spaces.
+	\item \textbf{\textit{Relationships $\uparrow, \downarrow $}}: Generalize the concept of \textquotedblleft Incidence \textquotedblright.
+	\item \textbf{\textit{Relation $p$}}: Generalizes the concept of \textquotedblleft Parallelism \textquotedblright.
+\end{enumerate}
+	
+In formal terms, according to the definitions and axioms that are proposed, the main obstacle to map the construction in the present work in classical analytical geometry would be the axiomatic of classical set theory, which prevents the infinite constructions of the form $\forall i \in \N: A_{i + 1} \in A_i $, due to \textit{Axiom of regularity} \footnote{P.Suppes, Axiomatic Set Theory, Van Nostrand Inc., pp. 53-56}, which states:
+
+\begin{center}
+	$A\ne \varnothing \rightarrow (\exists x) (x\in A \wedge (\forall y)(y \in x \rightarrow and \notin A))$ \footnote{However, it is observed that in the present work the relation $\in$ is not used to relate two elements of the $\Z$-spaces.}\\
+\end{center}
+
+However, \textit{\textquotedblleft it is possible to build systems of set theory that contradict this axiom \textquotedblright} \footnote{Excerpted verbatim from P.Suppes, Axiomatic Set Theory, Van Nostrand Inc., page 55}, as an example we have the Lesniewski system of ontology (1955) and the system of Quine (1940). \\
+
+On the other hand, by structuring the demonstration of the consistency of the Axiom of Choice and the Continuum Hypothesis with the Axioms of set theory, K. Gödel indicates that \textit{\textquotedblleft the Axiom of Regularity is not indispensable, but it simplifies considerably the later work \textquotedblright} \footnote {Excerpted verbatim from K.Gödel, Collected Works Vol II, Oxford University Press, pp. 38}. \\
+
+Reinforcing these concepts, on the subject of alternative axiomatic theories of sets, there is an extensive article, with many references and bibliography in the Stanford Encyclopedia of Philosophy online \footnote{https://plato.stanford.edu/entries/nonwellfounded- set-theory /}. There we can find the Anti-Foundational Axiom (Anti-Foundation Axiom - AFA), one of whose equivalencies states:
+
+\begin{center} 
+	Every graph has a unique decoration. \footnote {As can be seen in point 2.3 of citation 12} \footnote {A \textquotedblleft Graph \textquotedblright is a pair $(G,f)$, where $f$ is a relation in $G$. A \textquotedblleft decoration \textquotedblright of a graph is a function $d$ with domain $G$ such that $ d(g) = \{d(h):(g,h) \in f \}$.}
+\end{center}
+
+To understand this alternative axiom it is necessary to develop graph theory, which is not necessary for the present document. \\
+	
+In the present work, instead of the regular membership $\in$ between elements of $\Z$-spaces, the definition of \textbf{\textit{relation $t$}} with particular properties is used, to avoid the use of alternative axiomatic systems such as AFA.
+
+In this document the following traditional notations will be used:
+\begin{itemize}
+	\item First Order Mathematical Logic such as: $ \forall, \exists, \Rightarrow, \Leftrightarrow, \wedge, \vee $
+	\item Set Theory like: $\bigcup, \times, \in, \notin, \subset, = $ \footnote {Depending on the context, \textquotedblleft $=$ \textquotedblright can be equality of sets or equality of integers.}, $-$ \footnote {Depending on the context, \textquotedblleft $ - $ \textquotedblright may be set difference or integer difference.}
+	\item From the ordered equal group $(\Z, +)$, with $ =, +, -, product, <,>, \le, \nleq $, etc.
+\end{itemize}
+
+\newpage
+
+\section*{1. $\Z$-Spaces}
+
+In this section will be presented the basic concepts of the document that are the $\Z$-spaces and the relation $t$ between elements of $\Z$-separate spaces, with their properties D1 and D2, plus the operators $t^*$ and $t_*$, some observations and initial results that will be useful for the following sections. \\
+
+Let $(\Z,+)$ be the group of integers with the usual addition:\\
+
+For all $x\in \Z$ we take a non-empty set, denoted $[x]$, such that: \\
+For all $x,y \in \Z$ \footnote{It is denoted like this when $x \in \Z$ and $y \in \Z$}, we have $x = and \Leftrightarrow [x] = [y]$\\
+
+That is, we take an injective function:
+\begin{align*}
+[\:]: \Z &\longrightarrow \overline{Conj} - \{\varnothing\} \\
+x &\longmapsto [x]
+\end{align*}
+
+We call $\Z$-\textit{Spaces} to the non-empty sets $[x]$\\
+
+\begin{defi}
+	For all $x\in \Z$ we take subsets in $[x]\times[x+1]$ and form the binary relations $t_x \subset [x]\times[x+1]$, denoting instead of $(B,A)\in t_x$ just $Bt_xA$, with $B \in [x]$ and $A \in [x+1]$.
+\end{defi}
+
+
+\begin{defi}
+	Let $t\subset \bigcup_{x \in \Z}t_x = \bigcup_{x \in \Z}([x]\times[x+1])$ be a binary relation such that the following conditions are met \footnote{When $(B,A)\in t$ we denote $BtA$\\When $(B,A)\notin t$ we denote $B\xout{t}A$.}:
+	
+	\begin{description}
+		\item[D1] $(\forall x\in \Z)( \forall B \in [x])( \exists A \in [x+1])( \exists C \in [x-1])( CtB \wedge BtA )$
+		\item[D2] $(\forall x\in \Z)( \forall B \in [x])( \exists A' \in [x+1])( \exists C' \in [x-1])( C'\xout{t}B \wedge B\xout{t}A' )$ 
+	\end{description}
+\end{defi}
+
+\subsection*{Observations and Comments}
+
+With the mentioned definitions, the following can be observed, with $x,y\in\Z$, $A\in [x]$, $B \in [y]$:
+
+\begin{description}
+	\item[Obs 1.1] The set $t_x=[x]\times[x+1] = \{(X,Y): X \in [x] \wedge Y \in [x+1]\}$ is well defined and is not empty because none of the sets $[x]$ is empty.
+	\item[Obs 1.2] If $A,B \in Im([\:])$, $AtB$ it is only defined if $[B]^{-1}=[A]^{-1}+1$. \footnote{Observing that the function $[\:]$ is injective.}
+	\item[Obs 1.3] We will call $\bigcup_{x \in \Z}[x]$ \textit{\textquotedblleft The Conglomerate\textquotedblright}.
+	\item[Obs 1.4] The function $[\:]: \Z \longrightarrow Im([\:])$ is bijective\\ so we can define $[\:]^{-1}(A) = [A]^{-1} = x$.
+	\item[Obs 1.5] $A \in [[A]^{-1}]$ and $x = [[x]]^{-1}$
+	\item[Obs 1.6] It is important to note that points D1 and D2 describe how sets are chosen, not just how the relationship $t$ is defined.
+	\item[Obs 1.7] We can undertand the function $[\:]^{-1}$ as the \textit{\textquotedblleft Dimension\textquotedblright} of the $\Z$-space $[x]$.
+	\item[Obs 1.8] We can understand the relationship $AtB$ as \textquotedblleft $A$ \textit{is totally contained in} $B$ \textquotedblright.
+	\item[Obs 1.9] Both assertions simultaneously $AtB$ and $BtA$, are contradictory, \\
+	because we will have $x=x+1$ in $\Z$.
+\end{description}
+
+\subsection*{Properties}
+
+Here are some results based on the definitions indicated:
+
+\begin{prop}
+	For all $x \in\Z$, there exists $A,B\in [x]$, that are not equal $A \ne B$. \footnote{It refers to equality as elements of a set.}
+\end{prop}
+
+\begin{proof}
+	Let $x \in\Z$ then exists $A \in [x]$ because $[x] \ne \varnothing$.\\
+	By D1 there exists $C \in [x+1], AtC$ and also exists $B \in [x], B\xout{t}C$ because of D2\\
+	The elements $A, B \in [x]$ however, they can not be the same since $AtC, B\xout{t}C$.\\
+	Therefore there are at least two elements that are not equal in each set $[x]$, $A \ne B$.
+\end{proof}
+
+\begin{prop}
+	For all $x,y \in\Z$, with $x<y$, let $A \in [x]$ we have:\\
+	there exists $B \in [y]$ and there exists $I=\{x,x+1,\dots, y-1,y\}$ with $(\forall i \in I)( \exists D_i \in [i])$ where $D_y=B$, $D_x=A$ and $i \ne and \Rightarrow (D_i t D_{i+1})$. \footnote{This type of construction will be important later.}
+\end{prop}
+
+\begin{proof}
+	Let $x,y \in\Z$ with $x<y$ and let $A \in [x]$.\\
+	If $y=x+1$ applying D1 to $A$ we have: $(\exists D_{x+1} \in [x+1])(AtD_{x+1})$\\
+	then $I=\{x,y\}$ where $B = D_{x+1}$ and $D_x = A$.\\
+	If $y=x+2$, we apply again D1 to $D_{x+1}$ obtaining $I=\{x,x+1,y\}$ where $y=x+2$ and	$(\exists D_{x+1} \in [x+1])(\exists D_{x+2} \in [x+2]) (D_{x+1} t D_{x+2})$, where $D_{x+2} = B$ and $D_x = A$. \\
+	We continue like this with any integer $y$, with $y>x$, observing that $y=x+(y-x)$:\\
+	If exists $I=\{x,x+1,\dots,y-1\}$ with $(\forall i \in I)( \exists D_i \in [i])$ where $D_x=A$ y\\
+	$i \ne y-1 \Rightarrow (D_i t D_{i+1})$\\
+	We apply D1 to $D_{y-1}$ obtainig $D_y$ and $I=\{x,x+1,\dots,y\}$\\
+	where $(\forall i \in I)(\exists D_i \in [i])$, if $i \ne and \Rightarrow (D_{i} t D_{i+1})$ and we name $B = D_{x+(y-x)} = D_y$
+\end{proof}
+
+\begin{prop}
+	For all $x,z \in\Z$, with $x>z$, given $A \in [x]$ we have that:\\
+	exists $C \in [z]$ and exists $I=\{z,z+1,\dots, x-1,x\}$ such that $(\forall i \in I)( \exists E_i \in [i])$ where $E_z=C$, $E_x=A$ and $i \ne x \Rightarrow (E_i t E_{i+1})$.
+\end{prop}
+
+\begin{proof}
+	Let $x,z \in\Z$ with $z<x$ and let $A \in [x]$.\\
+	If $z=x-1$ applying D1 to $A$ we have: $(\exists E_{x-1} \in [x-1])(E_{x-1}tA)$\\
+	then $I=\{z,x\}$ where $C = E_{x-1}$ and $E_x = A$.\\
+	If $z=x-2$, we apply again D1 to $E_{x-1}$ obtaining $I=\{z,x-1,x\}$ where $z=x-2$ y	$(\exists E_{x-1} \in [x-1])(\exists E_{x-2} \in [x-2]) (E_{x-2} t E_{x-1})$, where $E_x = A$ and we call $C = E_{x-2}$. \\
+	We continue like this until any integer $z$, with $z<x$, noting that $z=x-(x-z)$:\\
+	If there exists $I=\{z+1,\dots,x\}$ such that $(\forall i \in I)( \exists E_i \in [i])$ where $E_x=A$ y\\
+	$i \ne x \Rightarrow (E_i t E_{i+1})$\\
+	Applying D1 to $E_{z+1}$ we obtain $E_z$ and $I=\{z,z+1,\dots,x\}$\\
+	where $(\forall i \in I)(\exists E_i \in [i])$, if $i \ne x \Rightarrow (E_{i} t E_{i+1})$ and we name $C = E_{x-(x-z)} = E_z$
+\end{proof}
+
+\subsection*{Operators $t_*$ and $t^*$:}
+
+\begin{defi}
+	Let $x\in\Z$ and $A \in [x]$, we define the sets:\\
+	$t^*(A) = \{B \in [x+1] : AtB\}$\\ 
+	$t_*(A) = \{C \in [x-1] : CtA\}$
+\end{defi}  
+
+If we take $x\in\Z$ and $A \in [x]$, we observe the following:
+
+\begin{description}
+	\item[Obs 1.10] $t^*(A) \ne \varnothing$ and $t_*(A) \ne \varnothing$ because of D1.
+	\item[Obs 1.11] $t^*(A)\subset [x+1]$ and $t_*(A)\subset [x-1]$ by definition 3.
+	\item[Obs 1.12] $[x+1]-t^*(A) \ne \varnothing$ and $[x-1]-t_*(A) \ne \varnothing$ because of D2.
+	\item[Obs 1.13] $A \in t^*(B)$ only make sense if  $[A]^{-1}=[B]^{-1}-1$.
+	\item[Obs 1.14] $A \in t_*(B)$ only make sense if  $[A]^{-1}=[B]^{-1}+1$.
+	\item[Obs 1.15] $A \in t^*(B)$ if and only if $BtA$ if and only if $B \in t_*(A)$ because of Obs 1.2, 1.13 and 1.14. 
+\end{description}
+
+\newpage
+
+\section*{2. Congruence}
+
+In this section we will provide the equivalence relation $\cong$ and the relations $\prec$ and $\succ$, which allow us to compare two elements of a $\Z$-space, along with some observations and important properties, in addition to pose the first Axiom.\\
+
+Let $x\in\Z$:
+
+\begin{defi} 
+	Let $A,A' \in [x]$ it is denoted $A\prec A'$ and it is said that $A$ \textit{is semi-congruent to} $A'$ if $(\forall B \in [x-1]) (BtA \Rightarrow BtA')$
+\end{defi}
+
+\begin{defi} 
+	Let $A, A' \in [x]$ it is denoted $A\cong A'$ and it is said that $A$ and $A'$ \textit{are congruent} or \textit{coincide} if $(\forall B \in [x-1]) (BtA \Leftrightarrow BtA')$
+\end{defi}
+
+\begin{axiom} [Ax1]
+	Let $A,B \in [x]$ and $C \in [x+1]$ \footnote{This is equivalent to $[A]^{-1}=[B]^{-1}$ and $[C]^{-1}=[A]^{-1}+1$},
+	 then $(BtC \wedge A \prec B) \Rightarrow AtC$.
+\end{axiom}
+
+\subsection*{Observations and comments}
+
+If $x \in \Z$, we have:
+
+\begin{description}
+	\item [Obs 2.1] If $A,B \in [x]$ then, using previous definitions, we can get immediately: $A\cong B \Leftrightarrow (A \prec B) \wedge (B \prec A)$ \footnote{That can be used equivalently as a definition of $\cong$.}
+	\item [Obs 2.2] If $A,B \in [x]$, it is denoted also $B \succ A$ when $A \prec B$.
+	\item [Obs 2.3] In the rest of the document, the relation $\cong$ will be used preferably, not so much the relations $\prec$ and $\succ$. 
+	\item [Obs 2.4] The relations $A \cong B$, $A \succ B$ and $A \prec B$ are only defined if there is $x \in \Z$ and $A,B \in [x]$, equivalent to $[A]^{-1}=[B]^{-1}$.
+	\item [Obs 2.5] From the definition of $\cong$ we have immediately that $A \cong B$ is equivalent to $B \cong A$. 
+	\item [Obs 2.6] By Ax1, if $A,B \in [x]$ and $C \in [x+1]$ we have:\\
+	$t_*(A) \subset t_*(B)$ and $B \in t^*(C)$ implies $A \in t^*(C)$.
+	\item [Obs 2.7] If $A,B \in [x]$, we have that $A \cong B \Leftrightarrow t_*(A)=t_*(B)$.
+	\item [Obs 2.8] If $A,B \in [x]$, we have that  $A \prec B \Leftrightarrow t_*(A) \subset t_*(B)$. 
+\end{description}
+
+\subsection*{Properties}
+
+If $x \in \Z$, the following results are obtained:
+
+\begin{prop} 
+	\item[a)] Let $A,B \in [x]$ and $C \in [x+1]$, then: $(BtC \wedge A \cong B) \Rightarrow AtC$.
+	\item[b)] For all $x \in \Z$, there exists $A,B \in [x]$ such that $A \ncong B$.
+\end{prop}
+
+\begin{proof}
+	\item[a)]Let $A,B \in [x]$ and $C \in [x+1]$\\
+	If $BtC$ and $A \cong B$, then $A \prec B$ and $B \prec A$, as indicated in Obs 2.1.\\
+	Thus we have $BtC$ and $A \prec B$ therefore, applying Ax1, we have $AtC$.
+	\item[b)] If $x \in \Z$, let's suppose $(\forall A,B \in [x])(A \cong B)$ \qquad \qquad \qquad \qquad \qquad (1)\\
+	Let $C \in [x+1]$, then por D1 and D2 there exists $A',B' \in [x]$ such that $A'tC, B'\xout{t}C$\\
+	Thus $B'\xout{t}C$ and como $A' \cong B$ by hypothesis (1), then $B'tC$ by Proposition 4.a, that is a contradiction.\\
+	Then there exists $A,B \in [x]$ such that $A \ncong B$.	
+\end{proof}
+
+\begin{prop}
+	$\cong$ is a relation of equivalence.
+\end{prop}
+
+\begin{proof}
+	Let $A,B,C \in [x]$
+	\item [a)] $(\forall D \in [x-1])(DtA \Leftrightarrow DtA)$ therefore, by Definition 5, $A \cong A$.
+	\item [b)] Immediate from Obs 2.5
+	\item [c)] Let $A \cong B$ and $B \cong C$, we take $D \in [x-1]$\\ 
+	then $(DtA \Leftrightarrow DtB) \wedge (DtB \Leftrightarrow DtC)$ therefore $DtA \Leftrightarrow DtC$.\\
+	Thus: $(\forall D \in [x-1])(DtA \Leftrightarrow DtC)$ then $A \cong C$.
+\end{proof}
+
+\begin{prop}
+	$\prec$ is a relation of order with respect to $\cong$.
+\end{prop}
+	
+\begin{proof}
+	Let $A,B,C \in [x]$
+	\item [a)] $(\forall D \in [x-1])(DtA \Rightarrow DtA)$ therefore $A \prec A$.
+	\item [b)] Let $A \prec B$ and $B \prec A$, then $A \cong B$ as indicated in Obs 2.1.
+	\item [c)] Let $A \prec B$ and $B \prec C$, we take $D \in [x-1]$\\
+	then 	$(DtA \Rightarrow DtB) \wedge (DtB \Rightarrow DtC)$, therefore $DtA \Rightarrow DtC$.\\
+	Thus: $(\forall D \in [x-1])(DtA \Rightarrow DtC)$ then $A \prec C$.
+\end{proof}
+
+\begin{prop}
+	$\cong$ is congruent\footnote{We refer to Algebraic congruent relationship} with $t$ on both sides.
+\end{prop}
+
+\begin{proof}
+	Let $A,B \in [x]$ and $C,D \in [x-1]$  such that $A \cong B$ and $C \cong D$
+	\item [a)] If we supose that $CtA$ then $DtA$ by Proposition 4.a.\\
+	As $DtA$ then $DtB$ by definition of $\cong$.
+	\item [b)] If we suppose that $DtB$ then $CtA$ by symmetry of $\cong$, using the same procedure as the Proposition 7.a.
+\end{proof}
+
+\newpage
+
+\section*{3. Relation $u$}
+
+In this section we will define the relation $u$, which allows us to link two elements of any $\Z$-space, also define the unary operators $u^*$ and $u_*$, along with some of the properties and important observations.\\
+
+Let $x,y\in\Z$:
+
+\begin{defi} 
+	If $A \in [x]$, $B \in [y]$ such that $x \le y$ we define the binary relation $AuB$ if and only if:\\
+	 $(\forall i \in \{x,\dots,y\})(\exists D_i \in [i])(D_x \cong A \wedge D_y \cong B \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1})))$
+\end{defi}
+
+\subsection*{Observations and comments}
+
+If $x \in \Z$, we have:
+
+\begin{description}
+	\item [Obs 3.1] The relation $AuB$ only makes sense if there exists $x,y\in\Z$, $A \in [x]$, $B \in [y]$ such that $x \le y$, it is equivalent to $[A]^{-1} \le [B]^{-1}$
+	\item [Obs 3.2] The relation $u$ arises naturally from the need to have an extension of the relation $t$, according to the Propositions 2 and 3.
+	\item [Obs 3.3] In the definition of $u$, unlike Propositions 2 and 3 that include only the relation $t$, we observe that the relation $\cong$ has been included for notation consistency, since $A \cong A$.
+	\item [Obs 3.4] On the other hand, we have included in this relation $u$ the possibility that $x=y$, which could not exist in Propositions 2 and 3 because of the restriction indicated in Obs 1.2. 
+\end{description}
+
+
+\subsection*{Properties}
+
+If $x,y,z \in \Z$, such that $z \le x \le y$ we have the following propositions:
+
+\begin{prop} 
+	If $A \in [x]$ and $B \in [y]$ then:\\
+	a) $AtB \Rightarrow AuB$ \footnote{This implies $t \subset u$} \footnote{If $y=x+1$ then $AtB \Leftrightarrow AuB$ or $t=u$}\\
+	b) $A \cong B \Rightarrow AuB$\\
+	c) If $( x=y \wedge AuB ) \Rightarrow A \cong B$\\
+	d) If $AuB$ and $BuA$ then $A \cong B$
+\end{prop}
+
+\begin{proof}
+	Let $A \in [x]$ and $B \in [y]$
+	\item [a)] If $AtB$ then $y=x+1$ by Obs 1.2, thus: \\
+	$(\forall i \in \{x,y\})(\exists D_i \in [i])(AtD_y)$, where $D_x \cong A$ and $B \cong D_y$.  (because $A\cong A$)\\
+	Therefore $AuB$. 
+	\item [b)] If $A \cong B$ then $x=y$ by Obs 2.4, therefore $x\nless y$ and:\\
+	$(\forall i \in \{x\})(\exists D_x \in [x]) (B \cong D_x \cong A)$, because $A\cong A$\\
+	Therefore $AuB$.
+	\item [c)] If $AuB$ then\\
+	$(\forall i \in \{x,\dots,y\})(\exists D_i \in [i])(D_x \cong A \wedge D_y \cong B \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1})))$\\
+	If we consider $x=y$, then: $(\exists D_x \in [x])(D_x \cong A \wedge D_x \cong B$)\\
+	By Proposition 5, we have that $A \cong B$
+	\item [d)] If $AuB$ and $BuA$ then $x \le y$ and $y \le x$ by Obs 3.1, thus $x=y$\\
+	Therefore $A \cong B$, by Proposition 8.c.
+\end{proof}
+
+\begin{prop} 
+	Let $A,B \in [x]$ $C \in [z]$ and $D \in [y]$ with $z \le x \le y$, then: \\
+	a) $(AuD \wedge A \cong B) \Rightarrow BuD$.\\
+	b) $(CuA \wedge A \cong B) \Rightarrow CuB$.
+\end{prop}
+
+\begin{proof}
+	Let $A,B \in [x]$ $C \in [z]$ and $D \in [y]$ with $z \le x \le y$, we have:
+	\item [a)] If $(AuD \wedge A \cong B)$ then:\\
+	$(\forall i \in \{x,\dots,y\})(\exists E_i \in [i])(E_x \cong A \wedge E_y \cong D \wedge ((x < y)\wedge(i \ne y) \Rightarrow (E_i t E_{i+1})))$\\
+	As $A \cong B$ then $E_x \cong B$ and thus $BuD$.
+	\item [b)] If $(CuA \wedge A \cong B)$ then:\\
+	$(\forall i \in \{z,\dots,x\})(\exists D_i \in [i])(D_z \cong C \wedge D_x \cong A \wedge ((z < x)\wedge(i \ne x) \Rightarrow (D_i t D_{i+1})))$\\
+	Como $A \cong B$ then $D_x \cong B$ and thus $CuB$.	
+\end{proof}
+
+
+\begin{prop} 
+	$u$ is a relation of order with respect to $\cong$.
+\end{prop}
+
+\begin{proof}
+	If $A \in [x]$, $B \in [y]$ and $C \in [z]$, then:
+	\item [a)] $A \cong A$ therefore $AuA$ by Proposition 8 b.
+	\item [b)] If $AuB \wedge BuA$ then $x \le and \wedge x \ge y$ therefore $x=y$ by Obs 3.1\\
+	As $AuB$, therefore $A \cong B$, by Proposition 8.c.
+	\item [c)] If $C \in [z], A \in [x], B \in [y]$ such that $CuA \wedge AuB$ then:\\
+	 $(\forall i \in \{z,\dots,x\})(\exists D_i \in [i])(D_z \cong C \wedge D_x \cong A \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1})))$\\
+	 $(\forall j \in \{x,\dots,y\})(\exists E_j \in [j])(E_x \cong A \wedge E_y \cong B \wedge ((x < y)\wedge(j \ne y) \Rightarrow (E_j t E_{j+1})))$\\
+	 Let $F_k$ such that:\\
+	 $(\forall i \in \{z,\dots,x-1\})(k=i)$ and we define $F_k$ as $D_i$\\
+	 $(\forall j \in \{x+1,\dots,y\})(k=j)$ and we define $F_k$ as $E_j$\\
+	 We can observe that $D_x \cong A \cong E_x$ by Proposition 5, thus we define $F_x$ as $A$\\
+	 Therefore:\\
+	 $(\forall k \in \{z,\dots,y\})(\exists F_k \in [k])(F_z \cong C \wedge F_y \cong B \wedge ((z < y)\wedge(k \ne y) \Rightarrow (F_k t F_{k+1})))$\\
+	 Accordingly $CuB$.
+\end{proof}
+
+\begin{prop} 
+	If $A \in [x]$ then:\\
+	a) $(\exists B \in [y])(AuB)$, where $x \le y$.\\
+	b) $(\exists C \in [z])(CuA)$, where $z \le x$.
+\end{prop}
+
+\begin{proof}
+	Let $A \in [x]$ then:
+	\item [a)] We suppose that $x=y$ then exists$A \in [y]$ such that $AuA$.\\ 
+	We suppose that $x<y$, by Proposition 2, there exists $B \in [y]$ such that\\ $(\forall i \in \{x,\dots,y\})( \exists D_i \in [i])$
+	where $D_y$ is $B$, $D_x$ is $A$ and $i \ne y \Rightarrow (D_i t D_{i+1})$\\
+	As $D_y \cong B \wedge D_x \cong A$ and $(x<y \wedge i \ne y) \Rightarrow (D_i t D_{i+1})$, we have that $AuB$.
+	\item [b)] Let's suppose that $z=x$ then exists $A \in [z]$ such that $AuA$.\\ 
+	Let's suppose that $z<x$, by Proposition 3, exists $C \in [z]$ such that\\ $(\forall i \in \{z,\dots,x\})( \exists D_i \in [i])$
+	where $D_x$ is $A$, $D_z$ is $C$ and $i \ne x \Rightarrow (D_i t D_{i+1})$\\
+	As $D_x \cong A \wedge D_z \cong C$ and $(z<x \wedge i \ne x) \Rightarrow (D_i t D_{i+1})$, we have that $CuA$.
+\end{proof}
+
+\begin{prop}
+	$\cong$ is a congruent relation\footnote{We refer to Algebraic congruent relationship} with $u$ on both sides.
+\end{prop}
+
+\begin{proof}
+	Let $A,B \in [x]$ and $C,D \in [x-1]$  such that $A \cong B$ and $C \cong D$\\
+	If we suppose that $CuA$ then $DuA$ by Proposition 9 a., because $C \cong D$\\
+	If $DuA$ then $DuB$ by Proposition 9 b., because $A \cong B$\\
+	Therefore $DuB$.
+\end{proof}
+
+\subsection*{Operators $u^*$ and $u_*$:}
+
+\begin{defi}
+	Let $x,y,z\in\Z$, with $z \le x \le y$ and $A \in [x]$, we define the sets:\\
+	$u^*(A)_y = \{B \in [y] : AuB\}$\\ 
+	$u_*(A)_z = \{C \in [z] : CuA\}$\\
+\end{defi}  
+
+If we take $x,y,z\in\Z$, with $z \le x \le y$ and $A \in [x]$, we can observe:
+
+\begin{description}
+	\item[Obs 3.5] $u^*(A)_y \ne \varnothing$ by Proposition 11.a and\\
+	$u_*(A)_z \ne \varnothing$ by Proposition 11.b.
+	\item[Obs 3.6] $u^*(A)_y\subset [y]$ and $u_*(A)_z\subset [z]$ by Definition 7.
+\end{description}
+
+\newpage
+
+\section*{4. Axioms of incidence}
+
+In this section we will extend the definition of the binary operators $u^*$ and $u_*$, in addition to the operators $m$ and $M$, which will allow more advanced constructions of elements of $\Z$-spaces, reflected in the various observations and properties. Likewise, the two Axioms of Incidence are proposed, named because they allow to determine the modalities of incidence of any two elements of $\Z$-spaces.\\
+
+Let $x,y,z,w\in\Z$ such that $z \le \{x,y\} \le w$ \footnote[18]{Denoting $z$ is less than or equal to $x$ and $y$, and that $w$ es greater than or equal to $x$ and $y$}:
+
+\begin{defi} 
+	Let $A \in [x]$ and $B \in [y]$, we define the following sets \footnote[19]{It is clarified that, the generalization of the present definition to the case of greater than 2 $\Z$-spaces, presents more complex problems, which are dealt with in the \textquotedblleft Incidence Geometry \textquotedblright, as reference https://en.wikipedia.org/wiki/Incidence\_geometry}:\\
+	$u^*(A,B)_w = \{C \in [w] : AuC \wedge BuC\}$\\
+	$u_*(A,B)_z = \{D \in [z] : DuA \wedge DuB\}$.
+\end{defi}
+
+\begin{defi} 
+	Let $A \in [x]$ and $B \in [y]$, we define the following integers:\\
+	$M(A,B)=min\{w \in\Z : u^*(A,B)_w \ne \emptyset\}$\\
+	$m(A,B)=max\{z \in\Z : u_*(A,B)_z \ne \emptyset\}$ .
+\end{defi}
+
+\begin{axiom} [Ax2] If $A \in [x]$ and $B \in [y]$, with $x \le y$ then:\\
+	a)\footnote[20]{Exactly this equality is found as a result (not generalized) in the book Geometric Algebra, E.Artin theorem 1.4.} If $\exists m(A,B)$ then $M(A,B)=x+y-m(a,b)$\\
+	b)\footnote[21]{This equality can easily be deduced from Theorem 1.3 of the book Geometric Algebra, E.Artin.} If $\nexists m(A,B)$ then $M(A,B)=y+1$.
+\end{axiom}
+
+\subsection*{Observations and comments}
+
+If $x,y,z,w\in\Z$ such that $z \le \{x,y\} \le w$ with $A \in [x]$ and $B \in [y]$, we have:
+
+\begin{description}
+	\item [Obs 4.1] The set $u^*(A,B)_w$ only makes sense if it holds that $A \in [x]$ and $B \in [y]$, with $\{x,y\} \le w$
+	\item [Obs 4.2] The set $u_*(A,B)_z$ only makes sense if it holds that $A \in [x]$ and $B \in [y]$, with $z \le \{x,y\}$
+	\item [Obs 4.3] $u^*(A,B)_w \subset [w]$ and $u_*(A,B)_z \subset [z]$
+	\item [Obs 4.4] $M(A,B), m(A,B) \in \Z$ in case they exists.\\ $M(A,B)$ always exists Ax2.a and Ax2.b.
+	\item [Obs 4.5] If exists $m(A,B)$, then $m(A,B) \le \{x,y\} \le M(A,B)$ because $m(A,B)$ is chosen among the $z \in \Z$ such that $z \le \{x,y\}$ and $M(A,B)$ is chosen among the $w \in \Z$ such that $\{x,y\} \le w$.
+	\item [Obs 4.6] If $x=y$ then $m(A,B) \le x \le M(A,B)$ by Obs 4.5. 
+	\item [Obs 4.7] If $A \cong B$ then $m(A,B) = x = M(A,B)$ by Proposition 9 and Definition 9. 
+	\item [Obs 4.8] If $A \cong B$ then $x=y$\\
+	$(\forall w \ge x)(u^*(A,B)_w = u^*(A)_w)$ y\\
+	$(\forall z \le x)(u_*(A,B)_z = u_*(A)_z)$.
+	\item [Obs 4.9] If $AtB$ then $y=x+1$, $m(A,B) = x < and = M(A,B)$ by Obs 4.5.
+	\item [Obs 4.10] If $AuB$ then $m(A,B) = x \le and = M(A,B)$ by Obs 4.5 and Obs 3.1.
+	\item [Obs 4.11] If $A,B \in [x]$ and $A \ncong B$ then $M(A,B) > x$ by Ax2. \\
+	If $\exists m(A,B)$ such that $A \ncong B$ then $m(A,B) < x$ (Because $M=2x-m>x \Rightarrow x-m>0$).
+	\item [Obs 4.12] If $A \in [x]$ and $B \in [y]$, we have that\\ $m(A,B)=m(B,A)$ and $M(A,B)=M(B,A)$ directly from the definition.
+\end{description}
+
+\subsection*{Properties}
+
+If $x,y\in\Z$, we have the following propositions:
+
+\begin{prop} 
+	If $A \in [x]$ and $B \in [y]$ we have that:\\
+	a) If $\exists m(A,B)$ then $(\exists D \in [m(A,B)])(DuA \wedge DuB)$\\
+	b) $(\exists C \in [M(A,B)])(AuC \wedge BuC)$\\
+	c) If $(\exists z \in \Z)(\exists D \in [z])(DuA \wedge DuB)$, then $\exists m(A,B)$ 
+\end{prop}
+
+\begin{proof}
+	If $A \in [x]$ and $B \in [y]$ we have:
+	\item [a)] If $\exists m(A,B)$ then exists $max\{z \in\Z : u_*(A,B)_z \ne \emptyset\}$ by Definition 9.\\
+	Therefore $u_*(A,B)_{m(A,B)} \ne \emptyset$, with $u_*(A,B)_{m(A,B)} \subset [m(A,B)]$ by Obs 4.3\\
+	Thus $(\exists D \in [m(A,B)])(D \in u_*(A,B)_{m(A,B)})$\\
+	Therefore $(\exists D \in [m(A,B)])(DuA \wedge DuB)$ by Definition 8.
+	\item [b)] By Ax2 $\exists M(A,B)$ \\
+	then exists $min\{w \in\Z : u^*(A,B)_w \ne \emptyset\}$ by Definition 9\\
+	Therefore $u^*(A,B)_{M(A,B)} \ne \emptyset$, with $u^*(A,B)_{M(A,B)} \subset [M(A,B)]$ by Obs 4.3\\
+	Thus $(\exists C \in [M(A,B)])(C \in u^*(A,B)_{M(A,B)})$\\
+	Therefore $(\exists C \in [M(A,B)])(AuC \wedge BuC)$ by Definition 8.
+	\item [c)] If $(\exists z \in \Z)(\exists D \in [z])(DuA \wedge DuB)$, then\\
+	$(\exists D \in [z])(D \in u_*(A,B)_z)$, thus $u^*(A,B)_z \ne \emptyset$ by Definition 8.\\
+	Then $\{w \in\Z : u_*(A,B)_w \ne \emptyset\} \ne \emptyset$, donde $(\forall w \in\Z)(w \le \{x,y\})$ by Obs 4.2\\
+	We can always take the maximum of a non-empty upper bounded subset of $\Z$, therefore there exists $max\{w \in\Z : u_*(A,B)_w \ne \emptyset\}$\\
+	Therefore $\exists m(A,B)$ by Definition 9.	
+\end{proof}
+
+\begin{prop}
+	If $A,B \in [x]$ and $\exists m(A,B)$ with $m(A,B) = x$ then $A \cong B$ \footnote[22]{Therefore $A \ncong B \Rightarrow m(A,B) < x$}.
+\end{prop}
+
+\begin{proof}
+	If $A,B \in [x]$ and $\exists m(A,B)$, with $m(A,B) = x$\\
+	Therefore $(\exists D \in [x])(DuA \wedge DuB)$, but by Proposition 8.c, we have that $D\cong A$ and $D \cong B$, therefore $A \cong B$.
+\end{proof}
+
+\begin{prop} 
+	If $A \in [x]$, $B \in [y]$ with $AuB$ and also $z \in\Z$ such that $C \in [z]$ with $z \ge \{x,y\}$ we have that:\\
+	a)If exists $m(A,C)$, then exists $m(B,C)$ and $m(A,C) \le m(B,C)$\\
+	b)$M(A,C) \le M(B,C)$	
+\end{prop}
+
+\begin{proof}
+	Let $A \in [x]$, $B \in [y]$ and $AuB$, also $z \in\Z$ such that $C \in [z]$ with $z \ge \{x,y\}$
+	\item [a)] If exists $m(A,C)$ then $(\exists D \in [m(A,C)])(DuA \wedge DuC)$ and from $AuB$ follows that $DuB$ by Proposition 10.c\\
+	Thus: $(\exists D \in [m(A,C)])(DuB \wedge DuC)$, then $D \in u_*(B,C)_{m(A,C)}$\\
+	By the definition of $m(B,C)$ and because of $u_*(B,C)_{m(A,C)} \ne \emptyset$,\\
+	it follows that $m(A,C) \le m(B,C)$.
+	\item [b)] $(\exists E \in [M(B,C)])(BuE \wedge CuE)$ by Obs 4.4 \\
+	because of $AuB$, it follows that $AuE$ by Proposition 10.c\\
+	Thus: $(\exists E \in [M(B,C)])(AuE \wedge CuE)$, then $E \in u^*(A,C)_{M(B,C)}$\\
+	By the definition of $M(A,C)$ and because of $u^*(A,C)_{M(B,C)} \ne \emptyset$,\\
+	it follows that $M(A,C) \le M(B,C)$.
+\end{proof}
+
+\begin{prop} 
+	If $A,B \in [x]$, with $A \cong B$ and let there be any $z \in \Z$ such as $C \in [z]$ we have:\\
+	a) $m(A,C) = m(B,C)$ if they exists\\
+	b) $M(A,C) = M(B,C)$	
+\end{prop}
+
+\begin{proof}
+	Let $A,B \in [x]$, with $A \cong B$, also let $z \in\Z$ such as $C \in [z]$
+	\item [a)] Let $w=min\{x,z\}$ then\\
+	$(\forall y \in \Z, y \le w)(\forall D \in [y])(DuA \Leftrightarrow DuB)$, applying twice Proposition 9.b.\\
+	Then $(\forall y \in \Z, y \le w)(u_*(A,C)_y=u_*(B,C)_y)$ by Definition 8.\\
+	So, we have that $u_*(A,C)_y, u_*(B,C)_y$ they are both empty or none is empty, where only one of the following statements is true:\\
+	i) $(\exists m(A,C))(\exists m(B,C))(m(A,C)=m(B,C))$\\
+	ii) $(\nexists m(A,C)) \wedge (\nexists m(B,C))$\\
+	By Definition 9.
+	\item [b)] Let be $w=max\{x,z\}$ then\\
+	$(\forall y \in \Z, y \ge w)(\forall E \in [y])(AuE \Leftrightarrow BuE)$, applying twice Proposition 9.a.\\
+	Then $(\forall y \in \Z, y \ge w)(u^*(A,C)_y=u^*(B,C)_y)$ by Definition 8.\\
+	By Definition 9 we have $M(A,C)=M(B,C)$.
+\end{proof}
+
+\newpage
+
+\section*{5. Uniqueness Axioms:}
+
+In this section we postulate the three axioms of uniqueness that allow a regular and expected behavior in the conglomerate of the $\Z$-spaces, limiting incidences to defined elements of $\Z$-spaces and allowing the definition of the operators $\uparrow$ and $\downarrow$, together with several properties and observations.\\
+
+Let $x,y,z \in \Z$:
+
+\begin{axiom} [Ax3]
+	Let $x\in\Z$, with $A,B,C \in [x]$\\
+	If $\exists m(A,B)$ and $\exists m(A,C)$ then $m(A,B) = m(A,C)$
+\end{axiom}
+
+\begin{axiom} [Ax4]
+	Let $A \in [x]$, $B \in [y]$:
+	\item [a)] If $\exists m(A,B)$ then it follows:\\
+	$(\exists D \in [m(A,B)])(\forall C \in [z])(CuA \wedge CuB \Rightarrow CuD)$ where $z \le m(A,B)$
+	\item [b)] $(\exists E \in [M(A,B)])(\forall C \in [z])(AuC \wedge BuC \Rightarrow EuC)$ where $M(A,B) \le z$
+\end{axiom}
+
+\begin{prop}
+	Let $A \in [x]$, $B \in [y]$ and considering the terminology of Ax4:
+	\item [a)] If $\exists m(A,B)$, if we have $(\exists D' \in [m(A,B)])(D'uA \wedge D'uB)$ then $D \cong D'$
+	\item [b)] If $(\exists E' \in [M(A,B)])(AuE'\wedge BuE')$ then $E \cong E'$
+\end{prop}
+
+\begin{proof}
+	Let $A \in [x]$, $B \in [y]$ and considering the terminology of Ax4:
+	\item [a)] Let's suppose $\exists m(A,B)$, if $(\exists D' \in [m(A,B)])(D'uA \wedge D'uB)$\\
+	Applying Ax4.a and knowing that $m(A,B) \le m(A,B)$, then we have $D'uD$\\
+	Therefore $D \cong D'$ by Proposition 8.c because $[D']^{-1}=[D]^{-1}$
+	\item [b)] Let's suppose $(\exists E' \in [M(A,B)])(AuE' \wedge BuE')$\\
+	Applying Ax4.b and knowing that $M(A,B) \le M(A,B)$, then we have $EuE'$\\
+	Therefore $E \cong E'$ by Proposition 8.c because $[E']^{-1}=[E]^{-1}$
+\end{proof}
+
+\begin{defi}
+	Let $A \in [x]$, $B \in [y]$:
+	\item [a)] If $\exists m(A,B)$, by Ax 4.a exists a $D \in [m(A,B)]$ such that $DuA \wedge DuB$.\\ We call $A \downarrow B$ to this unique $D$ \footnote{It is clarified that it is unique except by $\cong$-equivalence as seen in the Proposition 17.a}.
+	\item [b)] By Ax 4.b exists a $E \in [M(A,B)]$ such that $AuE \wedge BuE$\\ We call $A \uparrow B$ to this unique $E$ \footnote{It is clarified that it is unique except by $\cong$-equivalence as seen in the Proposition 17.b}.
+\end{defi}
+
+\subsection*{Observations and comments}
+
+If $A \in [x]$, $B \in [y]$, we have:
+
+\begin{description}
+	\item [Obs 5.1] Se quotient sets $(u_*(A,B)_{m(A,B)})/\cong$ and $(u^*(A,B)_{M(A,B)})/\cong$ both have cardinality 1 by Propositions 17.a. and 17.b. \footnote{Obs 5.1 is equivalent to Ax4}
+	\item [Obs 5.2] By Obs 4.4 there always exists $M(A,B)$, therefore Ax.4.b and $A \uparrow B$ are well defined.
+	\item [Obs 5.3] $A \uparrow B$ have meaning only if $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$.
+	\item [Obs 5.4] $A \downarrow B$ have meaning only if $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$ and $\exists m(A,B)$
+	\item [Obs 5.5] By Proposition 13.c and Obs 5.4, we have that $A \downarrow B$ have meaning only if there exists $z \in \Z$ and $D \in [z]$ such that $DuA \wedge DuB$. \footnote{Considering that $(\exists x,y \in \Z)(A \in [x] \wedge B \in [y])$ with $z \le \{x,y\}$.}
+	\item [Obs 5.6] $(A \uparrow B) \in [M(A,B)]$, $(A \downarrow B) \in [m(A,B)]$ by definition of $\uparrow$ and $\downarrow$
+	\item [Obs 5.7] If $\exists m(A,B)$ and $\exists D \in [m(A,B)]$ such that $DuA, DuB$, \\
+	then $D \cong (A \downarrow B)$ by definition of $\downarrow$.
+	\item [Obs 5.8] If $\exists E \in [M(A,B)]$ such that $AuE, BuE$, \\
+	then $E \cong (A \uparrow B)$ by definition of $\uparrow$.
+\end{description}
+
+\subsection*{Properties}
+
+If $A \in [x]$, $B \in [y]$, we have the following properties:
+
+\begin{prop} 
+	a) $A \uparrow A \cong A$\\
+	b) $Au(A \uparrow B)$ and $Bu(A \uparrow B)$\\
+	c) $AuB \Rightarrow (A\uparrow B) \cong B$\\
+	d) $(A \uparrow B) \cong (B \uparrow A)$ \\
+	e) $A \cong B \Rightarrow (A \uparrow B) \cong A$
+\end{prop}
+
+\begin{proof}
+	If $A \in [x]$, $B \in [y]$:
+	\item [a)] By definition of $\uparrow$, $(A\uparrow A) \in [x]$ such that $Au(A \uparrow A)$\\
+	Then, by Proposition 8.c we have $(A \uparrow A) \cong A$
+	\item [b)] By definition of $\uparrow$, $(A \uparrow B) \in [M(A,B)]$, such that $Au(A \uparrow B)$ and $Bu(A \uparrow B)$
+	\item [c)] If $AuB$ then $M(A,B)=y$ by Obs 4.10, thus there exists $(A \uparrow B), B \in [M(A,B)]$ such that $Au(A \uparrow B)$, $Bu(A \uparrow B)$ and $BuB$ by Proposition 18.b\\
+	By uniqueness in Proposition 17.b, $(A \uparrow B) \cong B$
+	\item [d)] By definition of $B \uparrow A$, is the only $E$ with respect to $\cong$ such that $E \in [M(A,B)]$ with $AuE$ and $BuE$, by $M(A,B)=M(B,A)$ with Obs 4.12 and by uniqueness we have: $(A \uparrow B) \cong B \uparrow A$ 
+	\item [e)] If $A \cong B$ then $AuB$ by Proposition 8.b\\
+	Thus, $(A \uparrow B) \cong B$ by Proposition 18.c. and $A \cong B$, then $(A \uparrow B) \cong B$\\  
+\end{proof}
+
+\begin{prop} If $\exists m(A,B)$, then we have the following:\\ 
+	a) $A \downarrow A \cong A$\\
+	b) $(A \downarrow B)uA$ and $(A \downarrow B)uB$\\
+	c) $AuB \Rightarrow (A \downarrow B) \cong A$\\
+	d) $A \downarrow B \cong B \downarrow A$ \\
+	e) $A \cong B \Rightarrow (A \downarrow B) \cong B$
+\end{prop}
+
+\begin{proof}
+	If $A \in [x]$, $B \in [y]$, such that $\exists m(A,B)$, we have:
+	\item [a)] By definition of $\downarrow$, $(A \downarrow A) \in [x]$ such that $(A \downarrow A)uA$\\
+	Then, by Proposition 8.c we have $A \downarrow A \cong A$
+	\item [b)] By definition of $\downarrow$, $(A \downarrow B) \in [m(A,B)]$, such that $(A \downarrow B)uA$ and $(A \downarrow B)uB$
+	\item [c)] If $AuB$ then $m(A,B)=x$ by Obs 4.10, thus there exists $(A \downarrow B),A \in [m(A,B)]$ such that $(A \downarrow B)uA$, $(A \downarrow B)uB$ and $AuA$ by Proposition 19.b\\
+	By uniqueness in Proposition 17.a, $(A \downarrow B) \cong A$
+	\item [d)] By definition of $B \downarrow A$ is the only $D$ with respect to $\cong$ such that	$D \in [m(B,A)]$ with $DuA$ and $DuB$, by $m(A,B)=m(B,A)$ with Obs 4.12 and by uniqueness we have: $(A \downarrow B) \cong (B \downarrow A)$
+	\item [e)] If $A \cong B$ then $AuB$ by Proposition 8.b\\
+	Thus, $(A \downarrow B) \cong A$ by Proposition 19.c and $A \cong B$ then $(A \downarrow B) \cong B$.
+\end{proof}
+
+\begin{prop} 
+	If $z \in \Z$ such that, $A,B \in [x]$, $C \in [z]$ and $A \cong B$ then:
+	\item [a)] If $\exists m(A,C)$ and $\exists m(B,C)$ then $(A \downarrow C) \cong (B \downarrow C)$
+	\item [b)] $(A \uparrow C) \cong (B \uparrow C)$.
+\end{prop}
+
+\begin{proof}
+	If $z \in \Z$ such that $A,B \in [x]$, $C \in [z]$ and $A \cong B$:
+	\item [a)] If $\exists m(A,C)$ and $\exists m(B,C)$ then $m(A,C) = m(B,C)$ by Ax.3\\
+	By definition $A \downarrow C$ is the only $D$ with respect to $\cong$, such that \\ $D \in [m(A,C)]$ with $DuA$ and $DuC$,\\
+	Because of $A \cong B$, then it follows that $D \in [m(B,C)]$ such that $DuB$ and $DuC$ by Proposition 9.b.\\
+	By uniqueness in Proposition 17.a, we have that $D \cong (B \downarrow C)$.\\
+	Therefore $(A \downarrow C) \cong (B \downarrow C)$
+	\item [b)] It is true that $M(A,C) = M(B,C)$ by Proposition 16.b.\\
+	By definition $A \uparrow C$ is the only $E$ with respect to $\cong$, such that\\
+	$E \in [M(A,C)]$ with $AuE$ and $CuE$, \\
+	Because of $A \cong B$, then it follows that $E \in [M(B,C)]$ such that $BuE$ and $CuE$ by Proposition 9.a.\\
+	By uniqueness in Proposition 17.b, we have that $E \cong (B \uparrow C)$\\
+	Therefore $(A \uparrow C) \cong (B \uparrow C)$
+\end{proof}
+
+\newpage
+
+\section*{6. Axiomas de construcción}
+
+En la presente sección, se plantearán dos axiomas, para el uso adecuado de los operadores $\uparrow$ and $\downarrow$, permitiendo la construcción de nuevos elementos de $\Z$-espacios, en el marco de un comportamiento adecuado del conglomerado.\\
+
+Let $x,y,z,w \in \Z$: 
+
+\begin{axiom} [Ax5]
+	Let $x<y$, with $A \in [x]$ and $B \in [y]$ such that $AuB$:
+	\item[a)] $(\forall z < y)(\exists C \in [z])(B \cong (A \uparrow C))$
+	\item[b)] $(\forall w > x)(\exists D \in [w])(A \cong (B \downarrow D))$
+\end{axiom}
+
+\subsection*{Observaciones}
+
+\begin{description}
+	\item[Obs 6.1] Conforme la terminología de Ax5.a tenemos que $CuB$, por Proposition 18.b
+	\item[Obs 6.2] Conforme la terminología de Ax5.b tenemos que $AuD$, por Proposition 19.b
+	\item[Obs 6.3] Conforme la terminología de Ax5, no se puede dar que cada uno de los siguientes tres conjuntos $\{A,B\}$, $\{C,B\}$ o $\{D,A\}$ sean subconjuntos de un solo $\Z$-espacio.
+	\item[Obs 6.4] Ax5 está bien establecido, debido a que los $\Z$-espacios no son vacíos and a que cada uno de estos tiene al menos dos elementos no congruentes por Proposition 4.b.
+	\item[Obs 6.5] Ax5 \textit{no implica} que dados cualquiera $x,y \in \Z$, $A \in [x]$ and $B \in [y]$ exista $m(A,B)$
+	\item[Obs 6.6] Conforme la terminología de Ax5.b, implica que $\exists m(B,D)$
+\end{description}
+
+\subsection*{Properties}
+
+\begin{prop}
+	Let $A \in [x]$ and $B \in [y]$ with $x<y$ and $AuB$, then 
+	\item[a)] $(\exists C \in [x])(B \cong (A \uparrow C) \wedge A \ncong C )$  
+	\item[b)] $(\exists D \in [x])(A \cong (B \downarrow D) \wedge B \ncong D)$
+\end{prop}
+
+\begin{proof}
+	Let $A \in [x]$ and $B \in [y]$ with $x<y$ and $AuB$, then 
+	\item[a)] Por Ax5.a $(\exists C \in [x])(B \cong (A \uparrow C))$\\
+	If suponemos $A \cong C$, then, por Proposition 18.e $(A \uparrow C) \cong A$, de donde $A \cong B$ por Proposition 5.
+	Esto implica que $x=y$, que es contradictorio.\\
+	Therefore $A \ncong C$
+	\item[b)] Por Ax5.a $(\exists D \in [x])(A \cong (B \downarrow D))$\\
+	If suponemos $B \cong D$, then, por Proposition 19.e $(B \downarrow D) \cong B$, de donde $B \cong A$ por Proposition 5.
+	Esto implica que $x=y$, que es contradictorio.\\
+	Therefore $B \ncong D$
+\end{proof}
+
+\begin{prop}
+	Para cualquiera $x,y \in \Z$, dado $A \in [x]$ existe $B \in [y]$ such that $\exists m(A,B)$
+\end{prop}
+
+\begin{proof}
+	Let $x,y \in \Z$ and $A \in [x]$, además, sea $z \in \Z$ such that $z<\{x,y\}$.\\
+	Por Proposition 11.b, existe $C \in [z]$ such that $CuA$\\
+	Luego, por Ax5.b, como $y>z$ existe $B \in [y]$ such that $C \cong (A \downarrow B)$\\
+	Therefore $\exists m(A,B)$ por Obs 5.4. \footnote{Se observa que Obs 6.5 and Proposition 22 no se contradicen.} 
+\end{proof}
+
+\newpage
+
+\section*{7. Ejemplo de aplicación}
+
+Como un ejemplo concreto de la axiomática indicada, obtendremos los términos primitivos and los axiomas de Incidencia del sistema de Hilbert:\\
+
+\begin{itemize}
+	\item Se define la noción primitiva de \textit{Punto} como un elemento de $[0]$.
+	\item Se define la noción primitiva de \textit{Recta} como un elemento de $[1]$.
+	\item Se define la noción primitiva de \textit{Plano} como un elemento de $[2]$ 
+	\item Se define la relation primitiva \textquotedblleft\textit{yace en}\textquotedblright como la relation $t\in ([0] \times [1]) \cup ([1] \times [2])$, conforme lo señalado previamente. 
+\end{itemize}
+
+\subsection*{Axiomas de Hilbert:}
+
+Tomando en cuenta que se trata de un espacio tridimensional, es decir que no se consideran objetos en $[4]$, los axiomas de Incidencia de Hilbert se pueden expresar de la siguiente manera:
+
+\begin{enumerate}
+	\item Dos puntos distintos $A$ and $B$ determinan una única recta $R$.
+	\item Dos puntos cualquiera de una recta la determinan por completo, es decir if $A$ and $B$ determinan $R$, además $A$ and $C$ también determinan $R$ with $B$ distinto de $C$ then $B$ and $C$ determinan $R$.
+	\item Tres puntos $A$, $B$, $C$ no situados en la misma recta, determinan un plano $\alpha$. 
+	\item Tres puntos $A$, $B$, $C$ no situados en la misma recta, determinan un plano $K$ por completo, es decir, if $A$, $B$, $D$ también determinan $K$ such that $A$, $B$, $D$ no están en la misma recta and $C$ es distinto de $D$, then $A$, $C$, $D$ determinan $K$.
+	\item If dos puntos $A$ and $B$ de la recta $R$ yacen en el plano $K$ then toda la recta $R$ yace en el plano $K$
+	\item If dos planos $K$ and $L$ tienen un punto $A$ en común, then tienen al menos otro punto $B$ en común.
+	\item En cada recta $R$ hay al menos dos puntos $A$ and $B$, en cada plano $K$ hay al menos tres puntos $A$, $B$, $C$ que no están en la misma recta
+	\item Existen al menos cuatro puntos $A$, $B$, $C$, $D$ no situados en un mismo plano.
+\end{enumerate}
+
+\subsection*{Nociones previas:}
+
+If tomamos los \textquotedblleft puntos\textquotedblright: $A,B,C,D \in [0]$, las \textquotedblleft rectas\textquotedblright: $R, S \in [1]$ and los \textquotedblleft planos\textquotedblright: $K,L \in [2]$, debemos reformular lo establecido por los axiomas with la terminología del presente documento.\\
+
+Lo primero que se debe notar es que no there exists las nociones de $\Z$-espacios diferentes de $[0]$, $[1]$, $[2]$ and $[3]$ en los axiomas de Hilbert, therefore especificaremos primero las siguientes nociones que se indican en los axiomas de Hilbert:
+
+\begin{itemize}
+	\item [a.] \textit{Puntos Distintos}, esta noción podría significar solamente que $A \ncong B$, sin embargo en el contexto debemos interpretar adicionalmente if existe o no $m(A,B)$, ya que todos los $\Z$-espacios pueden tener o no tener $\Z$-espacios contenidos comunes (Entendemos \textquotedblleft $\Z$-espacios contenidos\textquotedblright como $\Z$-espacios que están en relation $t$ o $u$ with otro, por la izquierda \footnote{\textquotedblleft$A$ está en relation $u$ por la izquierda with $R$\textquotedblright if $AuR$}).\\
+	Además se aclara que cuando $\exists m(A,B)$, se interpreta que $m(A,B)=-1$, with base en el Ax 2.a.
+	\item [b.] \textit{Única Recta}, interpretamos la unicidad de cualquier $\Z$-espacio definida por la equivalencia $\cong$.
+	\item [c.] \textit{Puntos Determinan una Recta}, esta noción se interpreta como $(A \uparrow B) \in [1]$, lo que implica que $A$ and $B$ son puntos distintos (conforme lo mencionado en el punto a). 
+	\item [d.] \textit{Punto en una Recta}, las nociones de \textquotedblleft estar en\textquotedblright, \textquotedblleft yacer en\textquotedblright, \textquotedblleft pertenecer a\textquotedblright, o similares se interpretan como $t$ en $AtR$ cuando se trata de $\Z$-espacios adyacentes ($[x]$ es \textit{adyacente} a $[y]$ if $|x-y|=1$ ) o también se interpretan como $u$ en $AuK$ cuando se trata de $\Z$-espacios no adyacentes.
+	\item [d.] \textit{Determinan un plano}, esta noción se interpreta para Puntos cuando $AuK, BuK, CuK$ son distintos, with $(A \uparrow B) \ncong (A \uparrow C)$, such that $K \cong [(A \uparrow B) \uparrow (A \uparrow C)]$. Se observa que dos rectas $R$ and $S$ determinan un plano cuando son diferentes. \footnote{$R$ and $S$ son diferentes if $R \ncong S$ considerando if existe o no existe $m(R,S)$ and la restricción a los $\Z$-espacios $[0],[1],[2],[3]$}
+	\item [e.] \textit{No en la misma recta:} Tres puntos $A$, $B$, $C$ no situados en la misma recta, se entiende como $\exists m((A \uparrow B),(A \uparrow C))$
+	\item [f.] \textit{Dos planos tienen un punto en común:} Dos planos $K$, $L$ tienen un punto en común, se interpreta bajo la limitación de que el máximo $z \in \Z$ que podemos tomar es 3.
+\end{itemize}
+
+\subsection*{Demostración de los Axiomas de Hilbert:}
+
+Ahora contamos with las herramientas para ejemplificar los conceptos de $\Z$-espacios en la axiomática de Hilbert, pasemos a demostrar cada axioma:
+
+\begin{ejem}[Axioma 1 de Hilbert]
+	If $A,B \in [0]$ such that $A$ and $B$ son distintos, then $(\exists! R \in [1])(AtR \wedge BtR)$, donde $R$ es $(A \uparrow B)$, los puntos $A$ and $B$ determinan la única recta $R$.
+\end{ejem}
+
+\begin{proof}
+	If $A,B \in [0]$ such that $A \ncong B$ tenemos las siguientes posibilidades conforme la noción de \textquotedblleft Puntos Distintos \textquotedblright:
+	\item[1ª] If $\nexists m(A,B)$, thus $M(A,B) = 0+1 =1$ conforme Ax 2.b.
+	\item[2ª] If $\exists m(A,B)$, $m(A,B)=-1$, then $M(A,B) = 0+0-(-1) = 1$, conforme Ax 2.a.\\
+	En ambos casos $\exists ! (A \uparrow B)$ such that $(A \uparrow B) \in [1]$\\
+	If llamamos $R$ a $A \uparrow B$, tenemos $AuR$ and $BuR$ (específicamente $AtR$ and $BtR$).
+\end{proof}
+
+\begin{ejem}[Axioma 2 de Hilbert]
+	If $A,B,C \in [0]$ distintos entre sí such that $AtR, BtR, CtR$, with $R \cong (A \uparrow B)$ and $R \cong (A \uparrow C)$ then $(B \uparrow C) \cong R$.
+\end{ejem}
+
+\begin{proof}
+	If $A,B,C \in [0]$ distintos entre sí such that $AtR, BtR, CtR$ and $R \in [1]$\\ 
+	con $R \cong (A \uparrow B)$ and $R \cong (A \uparrow C)$, como $B$ and $C$ son distintos, $B \ncong C$ y:
+	\item[a)] If $\nexists m(B,C)$, thus $M(B,C) = 0+1 =1$ conforme Ax 2.b.
+	\item[b)] If $m(B,C)=-1$, then $M(B,C) = 0+0-(-1) = 1$, conforme Ax 2.a.\\
+	En ambos casos $\exists ! (B \uparrow C)$ such that $(B \uparrow C) \in [1]$\\
+	Como $(B \uparrow C)$ es único en $[1]$, such that $Bu(B \uparrow C)$ and $Cu(B \uparrow C)$, además $R \in [1]$ such that $BuR$ and $CuR$ (por Proposition 9.b).\\
+	Tenemos que $R \cong (B \uparrow C)$ por la Proposition 17.b.
+\end{proof}
+
+\begin{ejem}[Axioma 3 de Hilbert]
+	Let $A,B,C \in [0]$ distintos entre sí such that $AuK, BuK, CuK$ and $(A \uparrow B) \ncong (A \uparrow C)$ then $K \cong ((A \uparrow B) \uparrow(A \uparrow C))$
+\end{ejem}
+
+\begin{proof}
+	Let $A,B,C \in [0]$ distintos entre sí	such that $AuK, BuK, CuK$\\
+	y $(A \uparrow B) \ncong (A \uparrow C)$,\\ 
+	sabemos que $(A \uparrow B),(A \uparrow C) \in [1]$, pues $A,B,C \in [0]$ son distintos entre sí.\\
+	Como $Au(A \uparrow B)$ and $Au(A \uparrow C)$, then $\exists m((A \uparrow B),(A \uparrow C))$ por Proposition 13.c\\
+	y $m((A \uparrow B), (A \uparrow C))=0$ por Obs 4.6 and Proposition 14.
+	Thus $M((A \uparrow B),(A \uparrow C)) = 1+1-0 = 2$ por Ax 2.a\\
+	En Ax 4.b, complementado with la Proposition 17.b and la Definition 10.b habíamos caracterizado $(A \uparrow B)$, de la siguiente manera, tomando en cuenta que $M[A,B] = 1$ and que $K \in [2]$:\\
+	$(\exists (A \uparrow B) \in [1])(\forall C \in [z])(Au(A \uparrow B) \wedge Bu(A \uparrow B) \Rightarrow (A \uparrow B)uC)$, donde $M(A,B) \le z$\\
+	Tomando $K \in [2]$ como uno de los $C$, and sabiendo que $Au(A \uparrow B)$ and $Bu(A \uparrow B)$, por Proposition 18.b\\
+	concluimos que $(A \uparrow B)uK$ por Ax 4.b.\\
+	Seguimos el mismo razonamiento para concluir que $(A \uparrow C)uK$.\\
+	Thus tenemos que $K,((A \uparrow B)\uparrow(A \uparrow C)) \in [2]$ such that $(A \uparrow B)$ and $(A \uparrow C)$ están en relation $u$ por la izquierda with $K$ and with $((A \uparrow B)\uparrow(A \uparrow C))$ \footnote {Ver nota 30.}\\
+	Por la proposición 17.b tenemos que $K \cong ((A \uparrow B)\uparrow(A \uparrow C))$
+\end{proof}
+
+\begin{ejem}[Axioma 4 de Hilbert]
+	Tres puntos $A,B,C$ no situados en la misma recta, determinan un plano $K$ por completo, es decir, if $A,B,D$ también determinan $K$ such that $A,B,D$ no están en la misma recta and $C$ es distinto de $D$, then $A,C,D$ determinan $K$.
+\end{ejem}
+
+\begin{proof}
+	Los tres puntos $A,B,C$ diferentes, no situados en la misma recta, determinan el plano $((A \uparrow B)\uparrow(A \uparrow C))$, conforme se vio en la prueba del Axioma 3 de Hilbert. Llamemos $K$ a $((A \uparrow B)\uparrow(A \uparrow C))$ \\
+	If $D \in [0]$ diferente de $A,B,C$, with $DuK$ and such that $A,B,D$ no están en la misma recta.\\
+	Como$AuK, DuK$, además que $(A \uparrow D) \in [1]$, with $M(A,D) \le [2]$\\ 
+	Tenemos que $(A \uparrow D)uK$ por Ax4.b\\
+	Por otra parte, como $A,B,D$ no están en la misma recta $\exists m((A \uparrow B),(A \uparrow D))$ with $m((A \uparrow B),(A \uparrow D))=0$, pues $Au(A \uparrow B)$, $Au(A \uparrow D)$ and por Obs 4.6 and Propiedad 14.\\
+	Therefore $M((A \uparrow B),(A \uparrow D))=1+1-0=2$ and $(A \uparrow B)\uparrow(A \uparrow D) \in [2]$ por Ax2.a and Definition de $\uparrow$.\\
+	Hemos visto que $(A \uparrow D)uK$ and sabemos que $(A \uparrow B)uK$ por definición de $K$ and de $\uparrow$.\\
+	Además, como $K, ((A \uparrow B)\uparrow(A \uparrow D)) \in [2]$\\	
+	Therefore $K \cong ((A \uparrow B)\uparrow(A \uparrow D))$ por Proposition 17.b.
+\end{proof}
+
+\begin{ejem}[Axioma 5 de Hilbert]
+	If dos puntos $A$ and $B$ de la recta $R$ yacen en el plano $K$ then toda la recta $R$ yace en el plano $K$.	
+\end{ejem}
+
+\begin{proof}
+	Let $A,B \in [0]$, such that $AtR, BtR$, with $RtK$, $R \in [1]$ and $K \in [2]$\\
+	Por otra parte estamos suponiendo que $AuK, BuK$.\\
+	Por definición de $\uparrow$, aplicando Ax4.b with $(A \uparrow B)$ como $E$ and $K$ como $C$, resulta:\\
+	$(A \uparrow B)uK$, ya que $M[A,B]=1$.\\
+	Finalmente $(A \uparrow B)tK$ pues $K \in [2]$ por definición de $u$.
+\end{proof}
+
+\begin{ejem}[Axioma 6 de Hilbert]
+	If dos planos $K$ and $L$ tienen un punto $A$ en común, then tienen al menos otro punto $B$ en común.
+\end{ejem}
+
+\begin{proof}
+	Conforme la interpretación de \textquotedblleft dos planos tienen un punto en común\textquotedblright (el mayor $z \in \Z$ es 3 para un $\Z$-espacio), tomemos los planos $K,L \in [2]$, such that $A \in [0]$ es such that $AuK, AuL$.
+	De estas suposiciones, tenemos que $\exists m(K,L), m(K,L) \ge 0$ por Obs 4.5.\\
+	Con base en el Ax.2.a, tenemos $M(K,L) =2+2-m(K,L)$, therefore $m(K,L) >0$, caso contrario $M(K,L) =4$, que contradice la interpretación mencionada. Solo queda que $m(K,L)=2$ o que $m(K,L)=1$
+	\item[Caso 1] If suponemos $m(K,L)=2$,\\ 
+	then por la Proposition 14, $K \cong L$\\
+	Por definición de $u$, como $AuK$, tenemos que $\exists R \in [1]$ such that $AtR$ and $RtK$\\
+	Como $AtR$ with $[A]^{-1}<[R]^{-1}$, por Proposition 21.a, tenemos que existe $B \in [0]$ such that $R \cong (A \uparrow B)$ and $A \ncong B$.\\
+	De aquí tenemos que $BtR$ por Obs 6.1 and thus $BuK$ and $BuL$ por definición de $u$, such that $A \ncong B$. 
+	\item[Caso 2] If suponemos $m(K,L)=1$,\\
+	then por la proposición 13.a, $(\exists R \in [1])(RuK \wedge RuL)$, therefore $RtK, RtL$, por definición de $u$.\\
+	Por D1, tenemos que $\exists C \in [0]$ such that $CtR$ and therefore $CuK$ and $CuL$ por definición de $u$. 
+	\item[Caso 2.1] If $A \ncong C$\\
+	then se cumple el requerimiento tomando $B=C$.
+	\item[Caso 2.2] If $A \cong C$, \\
+	then $AtR$ por Proposition 4.a,	además como $[A]^{-1}<[R]^{-1}$, por Proposition 21.a, tenemos que existe $B \in [0]$ such that $R \cong (A \uparrow B)$ and $A \ncong B$.\\
+	De aquí tenemos que $BtR$ por Obs 6.1 and thus $BuK$ and $BuL$ por definición de $u$, such that $A \ncong B$. 
+\end{proof}
+
+\begin{ejem}[Axioma 7 de Hilbert]
+	\item En cada recta $R$ hay al menos dos puntos diferentes $A$ and $B$, en cada plano $K$ hay a menos tres puntos diferentes $A, B, C$ que no están en la misma recta.
+\end{ejem}
+
+\begin{proof}
+	\item [En la recta:] Por D1, existe $A \in [0]$ such that $AtR$\\
+	por Proposition 21.a, tenemos que existe $B \in [0]$ such that $A \ncong B$, with $R \cong (A \uparrow B)$.\\
+	De aquí $AtR$ and $BtR$.
+	\item [En el plano:] Por D1, tenemos que existe $R \in [1]$ such that $RtK$\\
+	por Proposition 21.a, tenemos que existe $S \in [1]$ such that $S \ncong R$, with $K \cong (R \uparrow S)$.\\
+	Como $R \ncong S$, existe $A \in [0]$ such that $AtR \wedge A\xout{t}S$, por definición de $\ncong$\\
+	Asimismo, existe $B \in [0]$ such that $BtS \wedge B\xout{t}R$, por definición de $\ncong$
+	De donde $AuK$, $BuK$ and $A \ncong B$\\
+	\item[Caso 1] If $\nexists m(R,S)$\\
+	Por Propiedad 21.a existe $C \in [0]$ such that $R \cong (A \uparrow C)$, with $C \ncong A$\\
+	De aquí $CtR$ and $CtK$ and $C \ncong B$ (pues $B\xout{t}R$).
+	\item[Caso 2] If $\exists m(R,S)$\\
+	En este caso $m(R,S)=0$ por la restricción mencionada de los $\Z$-espacios\\
+	Therefore $\exists C \in [0]$ such that $CtR, CtS$ por la Proposition 13.a, luego $CuK$\\
+	Tenemos que $C \ncong A$ puesto que $A\xout{t}S$ and $C \ncong B$ puesto que $B\xout{t}R$
+	Finalmente $\exists A,B,C \in [0]$, diferentes entre sí, such that $AuK, BuK, CuK$
+\end{proof}
+
+\begin{ejem}[Axioma 8 de Hilbert]
+	Existen al menos cuatro puntos $A,B,C,D \in [0]$ no situados en un mismo plano.
+\end{ejem}
+
+\begin{proof}
+	Supongamos $A,B,C \in [0]$ such that $K=((A\uparrow B)\uparrow(A\uparrow C)) \in [2]$, and $AuK, BuK, CuK$.\\
+	Por D2, existe $R \in [1]$ such that $R \xout{t}K$ \qquad \qquad \qquad \qquad \qquad \qquad (*) \\
+	Por D1 existe $E \in [0]$ such that $EtR$, tenemos los siguientes casos:
+	\item[Caso 1] If $E\xout{u}K$\\
+	then existe $D=E \in [0]$ with $D\xout{u}K$.
+	\item[Caso 2] If $EuK$, then:\\
+	Por Proposition 21.a, existe $D \in [0]$ such that $D \ncong E$ and $R \cong (E \uparrow D)$\\
+	If suponemos $DuK$ then $(E \uparrow D)uK$ por definición de $\uparrow$, de donde $RuK$ por Proposition 12.\\
+	Luego $RtK$ lo que contradice a (*).\\
+	Therefore existe $D \in [0]$ such that $D \xout{u} K$.
+\end{proof}
+
+\newpage
+
+\section*{8. Relation $p$:}
+
+En la presente sección, finalizando este primer documento, complementamos lo señalado hasta ahora with otra noción fundamental para la Geometría Euclidiana, el \textquotedblleft \textit{Paralelismo}\textquotedblright, expresado por la relation $p$, with sus propiedades correspondientes.\\
+
+Let $x,y\in\Z$:
+
+\begin{defi} 
+	If $A \in [x]$ and $B \in [y]$, then\\ se denota $ApB$ siempre and cuando $A \cong B \vee \nexists m(A,B)$ \footnote{Se incluye la congruencia en la definición de $p$, para que se puedan hacer particiones de elementos en un $\Z$-espacio, siguiendo el libro Álgebra Geométrica de Artin.}
+\end{defi}
+
+\subsection*{Observations and comments}
+
+If $A \in [x]$, $B \in [y]$, tenemos:
+
+\begin{description}
+	\item [Obs 8.1] La relation $ApB$ solamente tiene sentido si\\
+	there exists $x,y \in \Z$ such that $A \in [x]$, $B \in [y]$.
+	\item [Obs 8.2] If tenemos que $ApB$ and $x \ne y$, then $A \ncong B$, therefore $\nexists m(A,B)$.
+	\item [Obs 8.3] If $ApB$ decimos que $A$ \textit{\textquotedblleft es paralela a\textquotedblright} $B$
+	\item [Obs 8.4] If $ApB$ and $A \ncong B$ then no tiene sentido $A \downarrow B$.
+\end{description}
+
+\begin{axiom} [Ax6] \footnote{El presente axioma determina la geometría del conglomerado como Euclidiana and el punto b es equivalente al quinto postulado de los \textit{Elementos de Euclides}.}
+	Let $x,y\in\Z$, $A \in [x]$, $B \in [y]$, with $x<y$ and $A\xout{u}B$, then:\\
+	a) $(\exists C\in [y])(AuC \wedge CpB)$\\
+	b) If $(\exists D\in [y])(AuD \wedge DpB)$ then $D \cong C$.	
+\end{axiom}
+
+\subsection*{Properties}
+
+If $x \in \Z$, se tienen las siguientes proposiciones:
+
+\begin{prop}
+	Let $A,B,C \in [x]$, such that $A \cong B$ and $ApC$ then $BpC$.
+\end{prop}
+
+\begin{proof}
+	Let $x \in \Z$ and $A,B,C \in [x]$, such that $A \cong B$ and $ApC$, tenemos dos casos:
+	\item[a)] If $A \cong C$ \\
+	then $B \cong C$ por transitividad de $\cong$, thus $BpC$
+	\item[b)] If $\nexists m(A,C)$ (ya que $ApC$)  \qquad \qquad \qquad \qquad \qquad \qquad \qquad (*)\\
+	Supongamos que $\exists m(B,C)$ then $\exists m(A,C)$ and $m(A,C)=m(B,C)$ por Proposition 16.a, esto contradice (*).\\
+	De donde $\nexists m(B,C)$, therefore $BpC$. 
+\end{proof}
+
+
+\begin{prop} 
+	La relation $p$ es de equivalencia en $[x]$.
+\end{prop}
+
+\begin{proof}
+	Let $x \in \Z$ and $A,B,C \in [x]$:
+	\item [a)] $A \cong A$, then $A \cong A \vee \nexists m(A,A)$, then $ApA$.
+	\item [b)] If $ApB$, then $A \cong B \vee \nexists m(A,B)$, then $B \cong A \vee \nexists m(B,A)$\\
+	Therefore $BpA$			
+	\item [c)] If $ApB$ and $BpC$, veamos la relation entre $A$ and $C$:\\
+	If $\nexists m(A,C)$ then por definición se cumple $ApC$.\\
+	Por otra parte if suponemos que $\exists m(A,C)$,\\
+	then $(\exists! D \in [m(A,C)])(DuA \wedge DuC)$ \footnote{La notación $\exists!$ significa existe un único respecto de $\cong$.} por Proposition 17.a.\\
+	Thus, como $m(A,B)=m(B,C)=m(A,C)$ en caso que existan, se dan los casos:
+	\subitem i) If $A \cong B$ then $(\exists D \in [m(A,C)])(DuB \wedge DuC)$ thus $\exists m(B,C)$\\
+	Luego $B \cong C$ porque $BpC$, therefore $ApC$
+	\subitem ii) If $B \cong C$ then $(\exists D \in [m(B,C)])(DuA \wedge DuB)$ thus $\exists m(A,B)$\\
+	Luego $A \cong B$ porque $ApB$, therefore $ApC$
+	\subitem iii) If $\nexists m(A,B) \wedge \nexists m(B,C)$ then $D\xout{u}B$ (If $DuB$ contradiría las suposiciones de no there existscia, ya que $DuA$ and $DuC$).\\
+	Por otra parte, if $A \cong C$ then $ApC$, thus (por la nota en la Proposition 14) tenemos $m(A,C) < x$\\
+	Aplicando Ax 6.a para $D \in [m(A,C)]$ and $B \in [x]$, tenemos:\\
+	$(\exists! E \in [x])(DuE \wedge EpB)$, luego por Ax6.b $A \cong E \cong C$, de donde $ApC$.
+\end{proof}
+
+\newpage
+
+\vspace*{200pt}
+
+\begin{center}
+	{\LARGE GRACIAS NUEVAMENTE}
+\end{center}
+
+\vspace*{100pt}
+\begin{flushright}
+	A.A.B.\\
+	aalberdi@gmail.com
+\end{flushright}
+
+% Referencias -----------------------------------------------------------------
+\pagestyle{fancy}
+\bibliographystyle{plain}
+\end{document}

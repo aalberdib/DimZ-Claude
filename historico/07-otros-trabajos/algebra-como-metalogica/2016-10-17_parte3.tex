@@ -1,0 +1,194 @@
+% Parte 3 ------------------------------------------------------------------
+
+\chapter*{Lógicas y sus Propiedades}
+
+\section*{Introducción}
+\begin{defi}
+  Una \textit{lógica} $\mathcal{L}$ es un sistema
+  $\mathcal{L}=(P,\mathcal{V},\mathcal{D})$ que consiste en un conjunto $P$
+  (de proposiciones), un conjunto
+  \[ \mathcal{V}=\{\func{v}{P}{W}:v\ \text{es una valuación}\} \]
+  ($W$ conjunto de valores), y para cada $A\subset P$, un conjunto
+  \[ \mathcal{D}=\{\{p_1,\dots,p_n\}_A\subset P:n\in\N\}, \]
+  donde $\{p_1,\dots,p_n\}_A$ es una deducción de $p_n\in P$ a partir de
+  $A\subset P$.
+\end{defi}
+
+\begin{ejem}
+La lógica del cálculo proposicional sobre un conjunto $X$, que de ahora en
+adelante denotaremos por $\Prop(X)$, es el sistema
+$\Prop(X)=(P(X),\mathcal{V},\mathcal{D})$, donde
+\begin{align*}
+  \mathcal{V}&=\{\func{v}{P(X)}{\Z_2}:v\ \text{valuación}\}\\
+\intertext{y}
+  \mathcal{D}&=\{\{p_1,\dots,p_n\}_A\subset P(X):n\in\N, A\subset P\}
+\end{align*}
+conjunto de deducciones en $P(X)$ a partir de $A$.
+\end{ejem}
+
+\begin{defi}
+  Una lógica $\mathcal{L}$ se llama \textit{coherente} si $A\vdash p$ implica
+  que $A\vDash p$, para todo $A\subset P$ y $p\in P$.
+\end{defi}
+
+\begin{defi}
+  Una lógica $\mathcal{L}$ se llama \textit{consistente} si $A\nvdash F$, para
+  todo $A\subset P$.
+\end{defi}
+
+\begin{defi}
+  Una lógica $\mathcal{L}$ se llama \textit{adecuada} si $A\vDash p$ implica
+  que $A\vdash p$, para todo $A\subset P$ y $p\in P$.
+\end{defi}
+
+\begin{obs}
+Si $A=\vacio$ y $\mathcal{L}$ es una lógica coherente, $p$ teorema implica $p$
+válido. Y si $\mathcal{L}$ es adecuada, $p$ válido implica $p$ teorema.
+\end{obs}
+
+\section*{Coherencia y Adecuación de $\Prop(X)$}
+\begin{teo}[Teorem de Coherencia]
+  Sea $A\subset P(X)$ y $p\in P(X)$. Si $A\vdash p$ entonces $A\vDash p$.
+\end{teo}
+
+\begin{coro}[Teorema de Consistencia]
+  $\nvdash F$ en $\Prop(X)$.
+\end{coro}
+
+\begin{teo}[Teorema de Deducción]
+  Sea $A\subset P(X)$ y $p,q\in P(X)$. Entonces $A\vdash p\Rightarrow
+  q$ si y sólo si $A\cup\{p\}\vdash q$.
+\end{teo}
+
+\begin{ejem}
+Tenemos que $\vdash p\Rightarrow\sim\sim p$ pues $\{p,\sim p\}\vdash F$ y
+aplicando dos veces el Teorema de Deducción, obtenemos lo propuesto.
+\end{ejem}
+
+\begin{defi}
+  Sea $A\subset P(X)$. Diremos que $A$ es \textit{consistente} si
+  $F\notin\Ded(A)$. Diremos que $A$ es \textit{consistente maximal} si $A$ es
+  consistente y todo subconjunto $T\subset P(X)$ que contiene propiamente a
+  $A$, $A\varsubsetneq T$, es inconsistente.
+\end{defi}
+
+\begin{lema}
+  Un subconjunto $A\subset P(X)$ es consistente maximal si y sólo si:
+  \begin{itemize}
+  \item[\textup{(i)}] $F\notin A$.
+  \item[\textup{(ii)}] $A=\Ded(A)$.
+  \item[\textup{(iii)}] Para todo $p\in P(X)$, $p\in A$ ï¿½$\sim p\in A$.
+  \end{itemize}
+\end{lema}
+
+\begin{lema}
+  Sea $A\subset P(X)$ un subconjunto consistente. Entonces existe un
+  subconjunto consistente maximal $M$ tal que $A\subset M$.
+\end{lema}
+
+\begin{teo}[Teorema de Satisfacibilidad]
+  Sea $A\subset P(X)$ un subconjunto consistente. Existe una valuación
+  $\func{v}{P(X)}{\Z_2}$ tal que $v(A)\subset\{1\}$.
+\end{teo}
+
+\begin{teo}[Teorema de Adecuación]
+  Sea $A\subset P(X)$ y $p\in P(X)$. Si $A\vDash p$ en $\Prop(X)$,
+  entonces $A\vdash p$ en $\Prop(X)$.
+\end{teo}
+
+\section*{Álgebras de Lindenbaum}
+\begin{obs}
+Supongamos que $v$ es una valuación de $P(X)$ y $r_v\subset P(X)^2$. Si
+definimos $pr_vq$ si y sólo si $v(p)=v(q)$, $r_v$ es una relación de
+equivalencia. Si $pr_vp_1$ y $qr_vq_1$, entonces $v(p)=v(p_1)$ y
+$v(q)=v(q_1)$, esto implica que $v(p)\Rightarrow v(q)=v(p_1)\Rightarrow
+v(q_1)$ lo que implica $v(p\Rightarrow q)=v(p_1\Rightarrow q_1)$, de donde
+$(p\Rightarrow q)r_v(p_1\Rightarrow q_1)$ y $r_v$ es una relación de
+congruencia para toda $v$.
+
+Si $\mathcal{V}=\{\func{v}{P(X)}{\Z_2}:v\ \text{valuación}\}$ y ponemos
+\[ r=\bigcap_{v\in\mathcal{V}}r_v, \]
+$r$ es una relación de congruencia en $P(X)$ que llamaremos
+\textit{equivalencia semántica} y la denotaremos por $\equivsem$. Como
+$p\equivsem q$ si y sólo si $v(p)=v(q)$ para toda $v\in\mathcal{V}$, entonces
+$p\equivsem q$ si y sólo si $\{p\}\vDash q$ y $\{q\}\vDash p$.
+\end{obs}
+
+\begin{defi}
+  El conjunto de clases de $P(X)$ respecto de la relación $\equivsem$,
+  $L(X)=P(X)/\equivsem$, es la $\{F,\Rightarrow\}$-álgebra llamada
+  \textit{álgebra de Lindenbaum} sobre $X$.
+\end{defi}
+
+\begin{obs}
+Sea $X_n=\{x_1,\dots,x_n\}$. Si $w=w(x_1,\dots,x_n)$ es una palabra en
+$P(X_n)$, entonces $\overline{w}=\overline{w}(x_1,\dots,x_n)=\{p\in
+P(X_n):p\equivsem w\}$.
+\end{obs}
+
+\begin{obs}
+Sea $\overline{w}(x_1,\dots,x_n)\in L(X_n)$, escojamos un representante
+$w\in\overline{w}$. Si $(z_1,\dots,z_n)\in\Z_2^n$ existe una única valuación
+$\func{v}{P(X_n)}{\Z_2}$ tal que $v(x_i)=z_i$, $i=1,\dots,n$, pues
+\[ \xymatrix{X_n\ar[rr]^\sigma\ar[rd]_{v=\tau} && P(X_n)\ar[ld]^v\\
+             & \Z_2} \]
+Definamos $\overline{w}(z_1,\dots,z_n)=v(w(x_1,\dots,z_n))$, que es
+independiente de la elección del representante $w$ de $\overline{w}$. En
+efecto, si $w_1\in\overline{w}$, entonces $w_1\equivsem w$ lo que implica que
+$v(w)=v(w_1)$ para toda valuación $v$, y esto implica que
+$\overline{w}_1=\overline{w}$.
+
+Podemos entonces definir
+\begin{align*}
+  \overline{w}\colon\Z_2^n&\To\Z_2\\
+  (z_1,\dots,z_n)&\longmapsto v(w(x_1,\dots,x_n)).
+\end{align*}
+Lo anterior está bien definido pues: Supongamos que
+$\overline{w}(z_1,\dots,z_n)=\overline{w}_1(z_1,\dots,z_n)$ para todo
+$(z_1,\dots,z_n)\in\Z_2^n$, entonces
+\begin{alignat*}{3}
+  \overline{w}(z_1,\dots,z_n)&=v(w) \qquad&\text{con} \qquad v(x_i)&=z_i\\
+  \overline{w}_1(z_1,\dots,z_n)&=v(w) \qquad&\text{con} \qquad
+  v(x_i)&=z_i
+\end{alignat*}
+($i=1,\dots,n$), luego $v(w)=v(w_1)$ para toda $v\in\mathcal{V}$, esto implica
+que $w\equivsem w_1$ de donde $\overline{w}=\overline{w}_1$. Así
+\[ L(X_n)\subset\{\func{f}{\Z_2^n}{\Z_2}:f\ \text{función}\}. \]
+\end{obs}
+
+\begin{defi}
+  Una función $\func{f}{\Z_2^n}{\Z_2}$ se llama una \textit{función de
+verdad}.
+\end{defi}
+
+\begin{teo}
+  $L(X_n)$ es el conjunto de las funciones de verdad $\func{f}{\Z_2^n}{\Z_2}$.
+\end{teo}
+
+\begin{lema}\label{lema34}
+  Sea $w=w(x_1,\dots,x_n)\in P(X)$. Entonces $\vDash w$ si y sólo si su
+función
+  de verdad asociada $\func{\overline{w}}{\Z_2^n}{\Z_2}$ es la constante $1$.
+\end{lema}
+
+\begin{teo}
+  $\Prop(X)$ es decidible en validez.
+\end{teo}
+
+\begin{proof}
+Vamos a dar un algoritmo para decidir si $w\in P(X)$ es válida. El elemento
+$w$ es una palabra $w(x_1,\dots,x_n)$ es un conjunto finito $x_1,\dots,x_n$ de
+variables. Sea $\overline{w}=w(u_1,\dots,u_n)$ la función de verdad asociada a
+$w$. Para cada $(a_1,\dots,a_n)\in\Z_2^n$ se puede calcular
+$\overline{w}(a_1,\dots,a_n)$. Por el Lema~\ref{lema34}, si para todo
+$(a_1,\dots,a_n)\in\Z_2^n$ se tiene que $\overline{w}(a_1,\dots,a_n)=1$,
+entonces $\vDash w$.
+\end{proof}
+
+\begin{coro}
+  $\Prop(X)$ es decidible en deductibilidad.
+\end{coro}
+
+\begin{proof}
+Sea $p\in P(X)$. $\vdash p$ si y sólo si $\vDash p$.
+\end{proof}

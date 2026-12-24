@@ -1,0 +1,545 @@
+% Capítulo 5 ------------------------------------------------------------------
+
+\chapter{Cálculo de Predicados y Propiedades}
+
+\section{Álgebras de Predicados}
+\begin{obs}
+Las álgebras de proposiciones se construyen sobre conjuntos subyacentes de
+variables proposicionales. Aquí empezaremos con un conjunto infinito $V$ a
+cuyos elementos llamaremos variables individuales y un conjunto $\mathcal{R}$
+(cuyos elementos serán llamados símbolos de relación o de predicado)
+provisto
+de una aplicación $\func{\ari}{\mathcal{R}}{\N}$.
+\end{obs}
+
+Sea $\widetilde{P}(V,\mathcal{R})$ el álgebra libre, sobre el conjunto
+$X=\{(r,x_1,\dots,x_n):r\in\mathcal{R},\ x_i\in V,\ n=\ari(r)\}$ de
+generadores libres, de tipo $\mathcal{T}=\{F,\Rightarrow,(\forall x)|x\in
+V\}$, donde $\ari(F)=0$, $\ari(\Rightarrow)=2$, y para todo $x\in V$
+$\ari(\forall x)=1$. Diremos que $\widetilde{P}=\widetilde{P}(V,\mathcal{R})$
+es el \textit{álgebra total de primer orden} sobre $(V,\mathcal{R})$.
+Utilizaremos la notación $r(x_1,\dots,x_n)=(r,x_1,\dots,x_n)\in X$ y pondremos
+$\mathcal{R}_n=\{r\in\mathcal{R}:\ari(r)=n\}$.
+
+\begin{obs}
+Si $w\in\widetilde{P}$, $w$ es una palabra en los generadores libres de
+$\widetilde{P}$, cada uno de los cuales es de la forma $r(x_1,\dots,x_n)$. Si
+$x_1,\dots,x_m$ son las distintas variables individuales que intervienen en
+$w$, podemos pensar que $w=w(x_1,\dots,x_m)$ es una función de estas
+variables.
+\end{obs}
+
+\begin{obs}
+Se considera que las dos expresiones
+\[ (\forall x_1)w(x_1,\dots,x_m)\qquad\text{y}\qquad
+   (\forall y)w(y,x_2,\dots,x_m) \]
+son iguales si $y\notin\{x_2,\dots,x_m\}$.
+\end{obs}
+
+\begin{defi}
+  Sea $w\in\widetilde{P}$. Se llama conjunto de \textit{variables que ocurren}
+  en $w$, escrito $V(w)$, a
+  \[ V(w)=\bigcap\{U:U\subset V,\ w\in\widetilde{P}(U,\mathcal{R})\}. \]
+\end{defi}
+
+\begin{ejem}
+(i) $V(F)=\vacio$. Pues $F\in\widetilde{P}(\vacio,\mathcal{R})$,
+$\widetilde{P}(\vacio,\mathcal{R})$ es $\{F,\Rightarrow\}$-álgebra y
+$\func{F}{\{\vacio\}}{\widetilde{P}(\vacio,\mathcal{R})}$ está dada por
+$\vacio\mapsto F$, entonces $\vacio\in\{U:U\subset V,
+w\in\widetilde{P}(U,\mathcal{R})\}$ lo que implica $\bigcap\{U:U\subset V,
+w\in\widetilde{P}(U,\mathcal{R})\}=\vacio$.
+
+(ii) Si $r\in\mathcal{R}$, $\ari(r)=n$, $x_1,\dots,x_n\in V$ entonces
+$V(r(x_1,\dots,x_n))=\{x_1,\dots,x_n\}$. En efecto, para todo $i=1,\dots,n$ se
+tiene que $x_i\in\widetilde{P}(U,\mathcal{R})$ para todo $U\subset V$, luego
+$\{x_1,\dots,x_n\}\subset V(r(x_1,\dots,x_n))$. Recíprocamente, si $x\in
+V(r(x_1,\dots,x_n))$, entonces para todo $U\subset V$ se tiene que
+$r(x_1,\dots,x_n)\in\widetilde{P}(U,\mathcal{R})$ y $x\in U$; como
+$r(x_1,\dots,x_n)\in\widetilde{P}(\{x_1,\dots,x_n\},\mathcal{R})$, entonces
+$x\in\{x_1,\dots,x_n\}$.
+
+(iii) Si $w_1,w_2\in\widetilde{P}$, entonces $V(w_1\Rightarrow w_2)=V(w_1)\cup
+V(w_2)$. Veamos:\\
+(a) Supongamos que $w_1,w_2\in\widetilde{P}$. Supongamos que
+$x\in V(w_1\Rightarrow w_2)$ entonces para todo $U\subset V$ tenemos que
+$w_1\Rightarrow w_2\in\widetilde{P}(U,\mathcal{R})$ con $x\in U$. Supongamos
+que existen $U_1,U_2\subset V$ tales que
+$w_1\in\widetilde{P}(U_1,\mathcal{R})$ con $x\notin U_1$ y,
+$w_2\in\widetilde{P}(U,\mathcal{R})$ con $x\notin U_2$. Entonces existe
+$U_1\cup U_2\subset V$ tal que $w_1,w_2\in\widetilde{P}(U_1\cup
+U_2,\mathcal{R})$ con $x\notin U_1\cup U_2$; luego, existe $U_1\cup U_2\subset
+V$ tal que $w_1\Rightarrow w_2\in\widetilde{P}(U_1\cup U_2,\mathcal{R})$ lo que
+implica $x\in U_1\cup U_2$, una contradicción. Por tanto, para todo
+$U_1,U_2\subset V$ se tiene que $w_1\in\widetilde{P}(U_1,\mathcal{R})$ con
+$x\in U_1$ y, $w_2\in\widetilde{P}(U_2,\mathcal{R})$ con $x\in U_2$, así $x\in
+V(w_1)\cup V(w_2)$.
+
+\noindent(b) Supongamos que $x\in V(w_1)\cup V(w_2)$ entonces para todo
+$U_1\subset V$ se tiene que $w_1\in\widetilde{P}(U_1,\mathcal{R})$ con $x\in
+U_1$, o para todo $U_2\subset V$ se tiene que
+$w_2\in\widetilde{P}(U_2,\mathcal{R})$ con $x\in U_2$. Supongamos que existe
+$U\subset V$ tal que $w_1\Rightarrow w_2\in\widetilde{P}(U,\mathcal{R})$. Si
+ponemos $w=w_1\Rightarrow w_2$, entonces $w=w(x_1,\dots,x_n)$ con
+$\{x_i\}_{i=1}^n\subset U$. Si $w_1=w_1(y_1,\dots,y_k)$ y
+$\{y_i\}_{i=1}^k\subset\{x_i\}_{i=1}^n\subset U$, entonces
+$\{y_i\}_{i=1}^k\subset V$ tal que
+$w_1\in\widetilde{P}(\{y_i\}_{i=1}^k,\mathcal{R})$, o, si
+$w_2=w_2(z_1,\dots,z_\ell)$ y $\{z_i\}_{i=1}^\ell\subset\{x_i\}_{i=1}^n\subset
+U$, entonces $\{z_i\}_{i=1}^\ell\subset V$ tal que
+$w_2\in\widetilde{P}(\{z_i\}_{i=1}^\ell,\mathcal{R})$. Entonces
+$x\in\{y_i\}_{i=1}^k$ o $x\in\{z_i\}_{i=1}^\ell$, de donde
+$x\in\{x_i\}_{i=1}^n$ o $x\in\{x_i\}_{i=1}^n$, entonces $x\in U$ y esto
+implica que $x\in V(w_1\Rightarrow w_2)$.
+
+(iv) Si $x\in V$ y $w\in\widetilde{P}$, entonces $V((\forall x)w)=\{x\}\cup
+V(w)$. Veamos:\\
+(a) Sean $x\in V$ y $w\in\widetilde{P}$. Supongamos que $y\in V((\forall x)w)$,
+entonces para todo $U\subset V$ se tiene que $(\forall
+x)w\in\widetilde{P}(U,\mathcal{R})$ con $y\in U$. Supongamos que $x\neq y$ y
+que $y\notin V(w)$, entonces existe $U_1\subset V$ tal que
+$w\in\widetilde{P}(U_1,\mathcal{R})$ con $y\notin U_1$. Entonces existe
+$U_1\cup\{x\}\subset V$ tal que $(\forall
+x)w\in\widetilde{P}(U_1\cup\{x\},\mathcal{R})$ con $y\notin U_1\cup\{x\}$, y
+esto implica que existe $U_1\cup\{x\}\subset V$ tal que $(\forall
+x)w\in\widetilde{P}(U_1\cup\{x\},\mathcal{R})$ con $y\in U_1\cup\{x\}$, una
+contradicción. Por tanto, $y=x$ o $y\in V(w)$, de donde $y\in\{x\}\cup V(w)$.
+
+\noindent(b) Supongamos que $y\in\{x\}\cup V(w)$, entonces $y=x$ o para todo
+$U\subset V$ se tiene que $w\in\widetilde{P}(U,\mathcal{R})$ con $y\in U$.
+Supongamos que existe $U\subset V$ tal que $(\forall
+x)w\in\widetilde{P}(U,\mathcal{R})$. Si ponemos $w_1=(\forall x)w$, entonces
+$w_1=w_1(x_1,\dots,x_n)$ y $\{x_i\}_{i=1}^n\subset U$. Luego $y=x$ o
+$w=w(y_1,\dots,y_k)$ con $\{y_i\}_{i=1}^k\subset\{x_i\}_{i=1}^n\subset U$ lo
+que implica $\{y_i\}_{i=1}^k\subset V$ tal que
+$w\in\widetilde{P}(\{y_i\}_{i=1}^k,\mathcal{R})$. Entonces $y=x$ o
+$y\in\{y_i\}_{i=1}^k$. Si $(\forall x)w\in\widetilde{P}(U,\mathcal{R})$,
+entonces $x\in U$ y $\{y_i\}_{i=1}^k\subset U$, entonces $y\in U$, de donde
+$y\in V((\forall x)w)$.
+\end{ejem}
+
+\begin{obs}
+En el ejercicio anterior, (i), (ii), (iii), y (iv), se pueden tomar como
+definición de $V(w)$.
+\end{obs}
+
+\begin{defi}
+  Sea $w\in\widetilde{P}$. La \textit{profundidad de cuantificación} de $w$,
+  escrita $d(w)$, se define por
+  \begin{itemize}
+  \item[(i)] $d(F)=0$, $d(r(x_1,\dots,x_n))=0$ para todo generador libre de
+             $\widetilde{P}$.
+  \item[(ii)] $d(w_1\Rightarrow w_2)=\max(d(w_1),d(w_2))$.
+  \item[(iii)] $d((\forall x)w)=1+d(w)(x\in V)$.
+  \end{itemize}
+\end{defi}
+
+Ahora podemos definir en $\widetilde{P}$ la relación de congruencia que
+deseamos.
+
+\begin{defi}
+  Sean $w_1,w_2\in\widetilde{P}$. Definimos $w_1\approx w_2$ por
+  \begin{itemize}
+  \item[(a)] $d(w_1)=d(w_2)=0$ y $w_1=w_2$, ï¿½
+  \item[(b)] $d(w_1)=d(w_2)>0$, $w_1=a_1\Rightarrow b_1$, $w_2=a_2\Rightarrow
+             b_2$, $a_1\approx a_2$, y $b_1\approx b_2$, ï¿½
+  \item[(c)] $w_1=(\forall x)a$, $w_2=(\forall y)b$ y, o bien
+             \begin{itemize}
+             \item[(i)] $x=y$ y $a\approx b$, o bien
+             \item[(ii)] existe $c=c(x)$ tal que $c(x)\approx a$, $c(y)\approx
+                         b$ e $y\notin V(c)$.
+             \end{itemize}
+  \end{itemize}
+\end{defi}
+
+Hagamos la observación que la notación $c=c(x)$ en la parte (c)(ii) indica
+el
+modo como el elemento en cuestión depende de la variable $x$, pero no la
+posible dependencia de otras variables. La utilizamos para poder representar
+la sustitución de toda ocurrencia de $x$ por $y$. En consecuencia, no tenemos
+la necesidad de imponer la condición $x\notin V(c(y))$. La notación no
+implica
+que $V(c(x))$ sea igual a $\{x\}$ y por ello tenemos que imponer la condición
+$y\notin V(c(x))$. Vemos así que la condición (c)(ii) es simétrica.
+
+La relación $\approx$ es una relación de congruencia en
+$\widetilde{P}(V,\mathcal{R})$, puesto que es una relación de equivalencia que
+es claramente compatible con las operaciones del álgebra.
+
+\begin{defi}
+  El \textit{álgebra de primer orden (reducida)} sobre
+  $\widetilde{P}(V,\mathcal{R})$, indicada por $P(V,\mathcal{R})$, es el
+  álgebra cociente de $\widetilde{P}(V,\mathcal{R})$ por la relación de
+  congruencia $\approx$.
+\end{defi}
+
+Los elementos de $P=P(V,\mathcal{R})$ son las clases de congruencia. Si
+$w\in\widetilde{P}$ y $[w]$ es la clase de congruencia de $w$, entonces
+\begin{align*}
+  (\forall x)[w]&=[(\forall x)w],\\
+\intertext{y}
+  [w_1]\Rightarrow[w_2]&=[w_1\Rightarrow w_2].
+\end{align*}
+
+\begin{defi}
+  Sea $w\in P$. Se define el conjunto $\var(w)$ de \textit{variables (libres)}
+  de $w$ poniendo $\var(w)=\var(\widetilde{w})$, donde $\widetilde{w}$ es un
+  representante de la clase de congruencia de $w$ y donde $\var(\widetilde{w})$
+  se define inductivamente por
+  \begin{itemize}
+  \item[(i)] $\var(F)=\vacio$,
+  \item[(ii)] $\var(r(x_1,\dots,x_n))=\{x_1,\dots,x_n\}$ si $r\in\mathcal{R}$ y
+              $x_1,\dots,x_n\in V$,
+  \item[(iii)] $\var(\widetilde{w}_1\Rightarrow\widetilde{w}_2)=
+               \var(\widetilde{w}_1)\cup\var(\widetilde{w}_2)$,
+  \item[(iv)] $\var((\forall x)\widetilde{w})=\var(\widetilde{w})\setminus
+              \{x\}$.
+  \end{itemize}
+\end{defi}
+
+\begin{defi}
+  Dado $A\subset P$, pondremos
+  \[ \var(A)=\bigcup_{p\in A}\var(p). \]
+\end{defi}
+
+\section{Interpretaciones}
+\begin{ejem}
+Dados $U$, $\varphi$, $\psi$, demostrar que existe una única aplicación
+$\func{v}{P}{\Z_2}$ que satisface (a), (b) y (c${}_i$) para todo $i$.
+\end{ejem}
+
+\begin{defi}
+  Dado un conjunto $U\neq\vacio$ y las aplicaciones $\func{\varphi}{V}{U}$,
+  $\func{\psi}{\mathcal{R}_V}{\mathcal{R}_U}$, y $\func{v}{P}{\Z_2}$, donde
+  $\mathcal{R}_U$, $\mathcal{R}_V$, $P=P(V,\mathcal{R}_V)$, y si
+  $r\in\mathcal{R}_{V_n}$, entonces $\psi(r)\in\mathcal{R}_{U_n}$. La cuaterna
+  $(U,\varphi,\psi,v)$ es una \textit{interpretación} de $P$ en el dominio
+  $U$ si satisface:
+  \begin{itemize}
+  \item[(a)] Si $r\in\mathcal{R}_n$ y $x_1,\dots,x_n\in V$, entonces
+             $v(r(x_1,\dots,x_n))=1$ si $(\varphi x_1,\dots,\varphi x_n)\in
+             \psi r$, y $v(r(x_1,\dots,x_n))=0$ si $(\varphi x_1,\dots,\varphi
+             x_n)\notin\psi r$.
+  \item[(b)] $v$ es un $\{F,\Rightarrow\}$-homomorfismo.
+  \item[(c${}_k$)] Sea $P_k(V,\mathcal{R})=\{p\in P(V,\mathcal{R}):d(p)\leq
+                   k\}$. Supongamos que $p=(\forall x)q(x)$ tal que $d(p)=k$.
+                   Sea $V'=V\cup\{t\}$ con $t\notin V$. Si para toda
+                   $\func{\varphi'}{V'}{U}$ extensión de $\varphi$ y para toda
+                   $\func{v'_{k-1}}{P_{k-1}(V,\mathcal{R})}{\Z_2}$ tal que
+                   $(\varphi',\psi,v'_{k-1})$ satisfacen (a), (b), y (c${}_i$),
+                   para $i<k$ ocurre que $v'_{k-1}(q(t))=1$, entonces $v(p)=1$.
+                   Si $v'_{k-1}(q(t))=0$, entonces $v(p)=0$.
+  \end{itemize}
+\end{defi}
+
+\begin{obs}
+Sea $A\subset P$ y $p\in P$. Para toda $v$ interpretación de $P$ tal que
+$v(A)\subset\{1\}$, entonces $v(p)=1$ y $A\vDash p$. Tenemos que
+\[ \Con(A)=\{p\in P:A\vDash p\}. \]
+Si $\vacio\vDash p$, escribimos $\vDash p$ y decimos que $p$ es una
+\textit{proposición válida}.
+\end{obs}
+
+\section{Demostraciones en $\Pred(V,\mathcal{R})$}
+\begin{defi}
+  El \textit{conjunto de axiomas} de $\Pred(V,\mathcal{R})$ es el conjunto
+  $\mathcal{A}=\mathcal{A}_1\cup\dots\cup\mathcal{A}_5$ donde
+  \begin{align*}
+    \mathcal{A}_1&=\{p\Rightarrow(q\Rightarrow p):p,q\in
+    P(V,\mathcal{R})\},\\
+    \mathcal{A}_2&=\{(p\Rightarrow(q\Rightarrow r))
+    \Rightarrow((p\Rightarrow q)\Rightarrow(p\Rightarrow r)):
+    p,q,r\in P(V,\mathcal{R})\},\\
+    \mathcal{A}_3&=\{\sim\sim p\Rightarrow p:p\in
+    P(V,\mathcal{R})\},\\
+    \mathcal{A}_4&=\{(\forall x)(p\Rightarrow q)
+    \Rightarrow(p\Rightarrow((\forall x)q)):p,q\in
+    P(V,\mathcal{R}),x\notin\var(p)\},\\
+    \mathcal{A}_5&=\{(\forall x)p(x)\Rightarrow p(y):p(x)\in P(V,\mathcal{R}),
+    y\in V\}.
+  \end{align*}
+\end{defi}
+
+\begin{defi}
+  Sea $A\subset P$, $p\in P$. Una \textit{demostración de longitud} $n$ de $p$
+  a partir de $A$ es una sucesión $p_1,\dots,p_n$ de $n$ elementos de $A$
+tales
+  que $p_n=p$, la sucesión $p_1,\dots,p_{n-1}$ es una demostración de
+longitud
+  $n-1$ de $p_{n-1}$ a partir de $A$ y
+  \begin{itemize}
+  \item[(a)] $p_n\in\mathcal{A}\cup A$,
+  \item[(b)] existen $i,j<n$ tales que $p_i=p_j\Rightarrow p_n$,
+  \item[(c)] existe una subsucesión $p_{k_1},\dots,p_{k_r}$ de
+             $p_1,\dots,p_{n-1}$ que es una demostración (de longitud $<n$) de
+             $w(x)$ a partir de un subconjunto $A_0\subset A$ con
+             $x\notin\var(A_0)$ tal que $p_n=(\forall x)w(x)$.
+  \end{itemize}
+\end{defi}
+
+\begin{obs}
+Si existe $\{p_i\}_{i=1,\dots,n}^A$ una deducción de $p$ escribiremos, como
+antes, $A\vdash p$. Tendremos el conjunto
+\[ \Ded(A)=\{p\in P:A\vdash p\}. \]
+De igual manera, $\vacio\vdash p$ se escribirá $\vdash p$, y en este caso $p$
+se llamará un teorema de $\Pred(V,\mathcal{R})$.
+\end{obs}
+
+\begin{ejem}
+Vamos a demostrar que $\{\sim(\exists x)(\sim p)\}\vdash(\forall x)p$,
+cualquiera que sea $p\in P$. (Recuérdese que $(\exists x)$ es $\sim(\forall
+x)\sim$.) Veamos
+\begin{alignat*}{2}
+  p_1&=\sim\sim(\forall x)(\sim\sim p)\Rightarrow
+  (\forall x)(\sim\sim p) \qquad &(\mathcal{A}_3)\\
+  p_2&=\sim\sim(\forall x)(\sim\sim p) \qquad &(\text{hipótesis})\\
+  p_3&=(\forall x)(\sim\sim p) \qquad &(p_1=p_2\Rightarrow p_3)\\
+  p_4&=(\forall x)(\sim\sim p(x))\Rightarrow\sim\sim p(y)
+  \qquad &(\mathcal{A}_5)\\
+  p_5&=\sim\sim p(y) \qquad
+  &(p_4=p_3\Rightarrow p_5, y\notin\var(\sim(\exists x)(\sim p(x))))\\
+  p_6&=\sim\sim p(y)\Rightarrow p(y) \qquad &(\mathcal{A}_3)\\
+  p_7&=p(y) \qquad &(p_6=p_5\Rightarrow p_7)\\
+  p_8&=(\forall y)p(y) \qquad
+  &(\text{generalización}, y\notin\var(\sim(\exists x)(\sim p(x)))
+\end{alignat*}
+\end{ejem}
+
+\section{Propiedades de $\Pred(V,\mathcal{R})$}
+\begin{defi}
+  Sea $P_1=P(V_1,\mathcal{R}^{(1)})$ y $P_2=P(V_2,\mathcal{R}^{(2)})$.
+  Un \textit{semihomomorfismo} $\func{(\alpha,\beta)}{(P_1,V_1)}{(P_2,V_2)}$
+  es un par de aplicaciones $\func{\alpha}{P_1}{P_2}$ y
+  $\func{\beta}{V_1}{V_2}$ tales que
+  \begin{itemize}
+  \item[(a)] $\#(\beta(V_1))\geq\aleph_0$,
+  \item[(b)] $\alpha$ es un $\{F,\Rightarrow\}$-homomorfismo, y
+  \item[(c)] $\alpha((\forall x)p)=(\forall x')\alpha(p)$, donde $x'=\beta(x)$.
+  \end{itemize}
+\end{defi}
+
+\begin{lema}
+  Sea $\func{(\alpha,\beta)}{(P_1,V_1)}{(P_2,V_2)}$ un semihomomorfismo. Sea
+  $p\in P_1$ y supongamos que $x\in V_1\setminus\var(p)$. Entonces
+  $\beta(x)\notin\var(\alpha(p))$.
+\end{lema}
+
+\begin{proof}
+Primero, si $x\neq y$, entonces $(\forall x)p=(\forall y)p$ si y sólo si
+$x,y\notin\var(p)$.
+
+Como $\#\beta(V_1)\geq\aleph_0$, existe $y'\in\beta(V_1)$ tal que
+$y'\neq\beta(x)$ e $y'\notin\beta(\var(p))$. Seleccionando $y\in V_1$ tal que
+$\beta(y)=y'$, resulta que $(\forall x)p=(\forall y)p$. Si $x'=\beta(x)$,
+entonces tenemos que
+\[ (\forall x')\alpha(p)=\alpha((\forall x)p)=\alpha((\forall y)p)=
+   (\forall y')\alpha(p), \]
+y por tanto, $x'\notin\var(\alpha(p))$.
+\end{proof}
+
+\begin{teo}[Teorema de Sustitución]
+  Sea $\func{(\alpha,\beta)}{(P_1,V_1)}{(P_2,V_2)}$ un semihomomorfismo.
+  Sea $A\subset P_1$, $p\in P_1$.
+  \begin{itemize}
+  \item[\textup{(a)}] Si $A\vdash p$ entonces $\alpha(A)\vdash\alpha(p)$.
+  \item[\textup{(b)}] Si $A\vDash p$ entonces $\alpha(A)\vDash\alpha(p)$.
+  \end{itemize}
+\end{teo}
+
+\begin{proof}
+(a) Sea $\{p_i\}_{i=1,\dots,n}^A$ una demostración de $p$. Vamos a proceder
+por inducción sobre $n$ para demostrar que
+$\{\alpha(p_i)\}_{i=1,\dots,n}^{\alpha(A)}$ es una deducción de $\alpha(p)$.
+
+Si $a=((\forall x)(p\Rightarrow q))\Rightarrow(p\Rightarrow(\forall x)q)$ es
+un axioma del tipo $\mathcal{A}_4$ con $x\notin\var(p)$ entonces
+$\beta(x)\notin\var(\alpha(p))$, entonces $\alpha(p)$ es un axioma de tipo
+$\mathcal{A}_4$, así por $\mathcal{A}_1$, $\mathcal{A}_2$, $\mathcal{A}_3$ y,
+$\mathcal{A}_5$ si $p\in\mathcal{A}^{(1)}\cup A$ entonces
+$\alpha(p)\in\mathcal{A}^{(2)}\cup\alpha(A)$ con $\mathcal{A}^{(i)}$ axioma en
+$\Pred(V_i,\mathcal{R}^{(i)})$. Es decir, el resultado es válido para $n=1$.
+
+Para $n>1$ podemos suponer, por inducción, que
+$\{\alpha(p_i)\}_{i=1,\dots,n-1}^{\alpha(A)}$ es una deducción de
+$\alpha(p_n)$. Si $p_i=p_j\Rightarrow p_n$ para algún $i,j<n$, entonces
+$\alpha(p_i)=\alpha(p_j)\Rightarrow\alpha(p_n)$. Si $p_n=(\forall x)q$ donde
+$\{q_j\}_{i=1,\dots,k}^{A_0}\subset\{p_i\}_{i=1,\dots,n}^A$ donde $A_0\subset
+A$, $q_k=q$ y $x\notin\var(A_0)$, entonces
+$\{\alpha(q_i)\}_{i=1,\dots,k}^{\alpha(A_0)}$ es una deducción de $\alpha(q)$.
+Si $w\in A_0$, $x\notin\var(w)$ y, $x'=\beta(x)\notin\var(\alpha(w))$, así que
+$x'\notin\var(\alpha(A_0))$ y $\{\alpha(p_1),\dots,\alpha(p_{n-1}),(\forall
+x')\alpha(q)\}$ es una deducción de $(\forall x')\alpha(q)$ a partir de
+$\alpha(A)$ tal que $(\forall x')\alpha(q)=\alpha((\forall x)q)=\alpha(p)$.
+\end{proof}
+
+\begin{teo}[Teorema de Coherencia]
+  Sea $A\subset P(V,\mathcal{R})$ y $p\in P(V,\mathcal{R})$. Si $A\vdash p$,
+  entonces $A\vDash p$.
+\end{teo}
+
+\begin{proof}
+Sea $\{p_i\}_{i=1,\dots,n}^A$ una deducción de $p$. Sea $(U,\varphi,\psi,v)$
+una interpretación de $P(V,\mathcal{R})$ tal que $v(A)\subset\{1\}$. Queremos
+demostrar que $v(p)=1$, para lo cual procederemos por inducción sobre $n$. Si
+$n=1$, $p\in\mathcal{A}\cup A$ y entonces $v(p)=1$. Supongamos que el
+resultado es cierto para deducciones de longitud menor que $n>1$. Si
+$p_i=p_j\Rightarrow p_n$ para algún $i,j<n$, entonces $v(p_i)=v(p_j)=1$ y de
+ello se sigue que $v(p)=1$.
+
+Supongamos ahora que $p_n=(\forall x)q(x)$ y que
+$\{q_i(x)\}_{i=1,\dots,k}^{A_0}$ es una deducción de $q(x)$ con $A_0\subset A$
+tal que $x\notin\var(A_0)$. En la definición de interpretación tenemos que
+utilizar la condición (c${}_r$). Supongamos que $d(p)=r$ y $V'=V\cup\{t\}$ con
+$t\notin V$ y consideremos extensiones $\func{\varphi'}{V'}{U}$ de $\varphi$ y
+aplicaciones $\func{v_{r-1}'}{P_{r-1}(V',\mathcal{R})}{\Z_2}$ como las dadas
+en la condición (c${}_r$). Tenemos que demostrar que en todos los casos
+$v_{r-1}'(q_k(t))=1$. Existe una extensión
+$\func{v'}{P(V',\mathcal{R})}{\Z_2}$ (valuación) con $(U,\varphi',\psi,v')$
+una interpretación de $P(V',\mathcal{R})$. Por el Teorema de Sustitución,
+$\{q_i(t)\}_{i=1,\dots,k}^{A_0}$ es una deducción de $q(t)$ y entonces
+$v(q(t))=1$ (por hipótesis de inducción), luego $v((\forall x)q(x))=1$.
+\end{proof}
+
+\begin{coro}[Teorema de Consistencia]
+  $F$ no es un teorema de $\Pred(V,\mathcal{R})$.
+\end{coro}
+
+\begin{proof}
+Sea $U$ un conjunto no vacío, $\func{\varphi}{V}{U}$ una aplicación,
+$r\in\mathcal{R}_n$ tal que $\psi(r)$ en $U$ con $\ari(\psi(r))=n$. Entonces
+existe $\func{v}{P(V,\mathcal{R})}{\Z_2}$ tal que $(U,\varphi,\psi,v)$ es una
+interpretación, entonces $v(F)=0$ de donde $\nvDash F$ lo que implica que
+$\nvdash F$.
+\end{proof}
+
+\begin{teo}[Teorema de Deducción]
+  Sea $A\subset P=P(V,\mathcal{R})$ y $p,q\in P$. Entonces $A\vdash
+  p\Rightarrow q$ si y sólo si $A\cup\{p\}\vdash q$.
+\end{teo}
+
+\begin{proof}
+(a) Si $A\vdash p\Rightarrow q$, entonces $\{p\Rightarrow q,p,q\}$ es una
+deducción de $q$ a partir de $A\cup\{p\}$, entonces $A\cup\{p\}\vdash q$.
+
+(b) Supongamos que $A\cup\{p\}\vdash q$, entonces
+$\{q_i\}_{i=1,\dots,n}^{A\cup\{p\}}$ de $q=q_n$. Por inducción sobre $n$.
+
+Si $n=1$, $q\in A\cup\mathcal{A}$, entonces $\{q,q\Rightarrow(p\Rightarrow
+q),p\Rightarrow q\}$ es una deducción de $p\Rightarrow q$ a partir de $A$; si
+$q=p$ entonces $\vdash p\Rightarrow p$ entonces $A\vdash p\Rightarrow q$.
+
+Sea $n>1$ y $A\vdash p\Rightarrow q_i$ con $i=1,\dots,n-1$, supongamos que
+$q\notin\mathcal{A}\cup A\cup\{p\}$ entonces existen $i,j<n$ tales que
+$q_i=q_j\Rightarrow q$, así $A\vdash p\Rightarrow q_j$ y $A\vdash
+p\Rightarrow(q_j\Rightarrow q)$. Existe $\{p_i\}_{i=1,\dots,k+1}^A$ tal que
+\begin{alignat*}{2}
+  p_k&=p\Rightarrow q_j\\
+  p_{k+1}&=p\Rightarrow(q_j\Rightarrow q)\\
+  p_{k+2}&=[p\Rightarrow(q_j\Rightarrow q)]\Rightarrow
+  [(p\Rightarrow q_j)\Rightarrow(p\Rightarrow q)] \qquad\qquad
+  &(\mathcal{A}_2)\\
+  p_{k+3}&=(p\Rightarrow q_j)\Rightarrow(p\Rightarrow q) \qquad\qquad
+  &(\text{MP})\\
+  p_{k+4}&=p\Rightarrow q \qquad\qquad &(\text{MP})
+\end{alignat*}
+entonces $\{p_i\}_{i=1,\dots,k+4}^A$ es una deducción de $p\Rightarrow q$
+entonces $A\vdash p\Rightarrow q$.
+
+Ahora vemos (c${}_r$). Supongamos que $q=(\forall x)r(x)$, $A_0\vdash r(x)$,
+$A_0\subset A\cup\{p\}$ y, $x\notin\var(A_0)$. (i) Si $p\notin A_0$ entonces
+$A_0\subset A$ y existe $\{p_i\}_{i=1,\dots,k}^{A_0}$ una deducción de $q$ a
+partir de $A_0$, entonces $\{p_1,\dots,p_k,p_k\Rightarrow(p\Rightarrow
+p_k),p\Rightarrow p_k\}$ es una deducción de $p\Rightarrow q$ a partir de $A$.
+(ii) Si $p\in A_0$ existe $\{p_i\}_{i=1,\dots,k}^{A_0}$ una deducción de
+$r(x)$ a partir de $A_0$. Sea $k<n$ entonces por la hipótesis de inducción
+$A_1\vdash p\Rightarrow r(x)$ con $A_1=A_0\setminus\{p\}$ entonces (?)
+$(\forall x)(p\Rightarrow r(x))$ con $p\in A_0$, $x\notin\var(A_0)$ implica
+$x\notin\var(p)$, entonces $(\forall x)(p\Rightarrow
+r(x))\Rightarrow(p\Rightarrow(\forall x)r(x))$ es un axioma de tipo
+$\mathcal{A}_4$ luego $p\Rightarrow(\forall x)r(x)$ por MP.
+\end{proof}
+
+\begin{lema}\label{lema413}
+  Sea $A$ un subconjunto consistente de $P(V,\mathcal{R})$. Supongamos que
+  $(\exists x)p(x)\linebreak\in A$ y que $t\notin\var(A)$. Entonces
+  $F\notin\Ded(A\cup\{p(t)\})$.
+\end{lema}
+
+\begin{proof}
+Supongamos que $F\in\Ded(A\cup\{p(t)\})$. Entonces $\sim p(t)\in\Ded(A)$, por
+el Teorema de Deducción. Como $t\notin\var(A)$ entonces $(\forall x)\sim
+p(x)\in\Ded(A)$ y $(\exists x)p(x)=\sim(\forall x)\sim p(x)\in A$ entonces
+$F\in\Ded(A)$, una contradicción.
+\end{proof}
+
+\begin{lema}\label{lema414}
+  Sea $A$ un subconjunto consistente de $P(V,\mathcal{R})$. Entonces existen
+  $V^*\supset V$, y $A^*\supset A$, donde $A^*\subset P(V^*,\mathcal{R})$,
+  tales que
+  \begin{itemize}
+  \item[\textup{(i)}] $F\notin\Ded(A^*)$,
+  \item[\textup{(ii)}] para todo $p\in P(V^*,\mathcal{R})$, o bien $p\in A^*$
+ï¿½
+                       $\sim p\in A^*$,
+  \item[\textup{(iii)}] si $(\exists x)p(x)\in A^*$ entonces $p(t)\in A^*$ para
+                        algún $t\in V^*$.
+  \end{itemize}
+\end{lema}
+
+\begin{proof}
+Pongamos $V_0=V$, $A_0=A$, y $P_0=P(V,\mathcal{R})$. Construiremos
+inductivamente $V_i$, $P_i=P(V_i,\mathcal{R})$, $A_i'$ y $A_i$, $i>0$. Sea
+$t_p^{(i)}\in\var(A_i)$ y pongamos
+\begin{align*}
+  V_{i+1}&=V_i\cup\{t_p^{(i)}:p\in A_i,\ p=(\exists x) q(x)\
+  \text{para algún}\ q(x)\},\\
+  A_{i+1}'&=A_i\cup\{q(t_p^{(i)}):p\in A,\ p=(\exists x)q(x),\
+  q(x)\in P_i\}.
+\end{align*}
+
+Supongamos que $F\notin\Ded(A_i)$. Si $F\in\Ded(A_{i+1}')$, entonces existe
+$r$ tal que $F\in\Ded(A_i\cup\{q_1(t^{(i)}_{p_1}),\dots,q_r(t^{(i)}_{p_r})\})$,
+lo que contradice el Lema~\ref{lema413}. Entonces $F\notin\Ded(A'_{i+1})$ y
+esto implica que existe $A_{i+1}\supset A_{i+1}'$ tal que
+$F\notin\Ded(A_{i+1})$, por el lema sobre conjuntos consistentes maximales.
+Así para todo $p\in P$, $p\in A_{i+1}$ ó $\sim p\in A_{i+1}$.
+
+Si $i>0$ escogemos un $A_{i+1}$ con esas características y ponemos
+\[ V^*=\bigcup_i V_i,\qquad A^*=\bigcup_i A_i. \]
+Si $(\exists x)p(x)\in A^*$, entonces existe $i$ tal que $(\exists x)p(x)\in
+A_i\supset A_i'\supset A_{i+1}\supset\dots\supset A_0$.
+\end{proof}
+
+\begin{teo}[Teorema de Satisfacibilidad]
+  Sea $A$ un subconjunto consistente de $P(V,\mathcal{R})$. Entonces existe una
+  interpretación $(U,\varphi,\psi,v)$ de $P(V,\mathcal{R})$ tal que
+  $v(A)\subset\{1\}$.
+\end{teo}
+
+\begin{proof}
+Si $V^*\supset V$ y $P(V^*,\mathcal{R})\supset A^*\supset A$, entonces si $v$
+es una interpretación de $P(V^*,\mathcal{R})$ con $v(A^*)\subset\{1\}$,
+restringiendo $v$ a $P(V,\mathcal{R})$ obtenemos una interpretación tal que
+$v(A)\subset\{1\}$. No perdemos generalidad si suponemos que $A$, $V$
+satisfacen (i), (ii) y, (iii) del Lema~\ref{lema414}. Supongamos que $U=V$ y
+que $\func{\varphi}{V}{U}$ es la aplicación identidad. Sea $r\in\mathcal{R}_U$,
+entonces
+\[ \psi r=\{(x_1,\dots,x_n)\in V^n:r(x_1,\dots,x_n)\in A\}. \]
+Si $p\in P(V,\mathcal{R})$, pongamos $v(p)=1$ si $p\in A$ y $v(p)=0$ si
+$p\notin A$. Sea $\func{v}{P}{\Z_2}$, entonces:
+
+\noindent(a) Si $r\in\mathcal{R}_U$ y $(x_1,\dots,x_n)\in V^n$, entonces
+$\varphi x_i=x_i$; si $(x_1,\dots,x_n)\in\psi r$, entonces $r(x_1,\dots,x_n)\in
+A$, de donde $v(r(x_1,\dots,x_n))=1$ y ?.
+
+\noindent(b) Si $F\notin A$, entonces $v(F)=0$. Si $p,q\in A$, entonces
+\[ v(p\Rightarrow q)=v(p)\Rightarrow v(q)=1+v(p)(1+v(q)). \]
+
+\noindent(c${}_{k+1}$) Supongamos que $p=(\forall x)q(x)$, $d(p)=k+1$ y,
+$V'=V\cup\{t\}$ con $t\notin V$. Si $p\in A$, $\varphi'=\varphi$ es una
+extensión a $V'$; la aplicación $\func{v_r'}{P_k(V',\mathcal{R})}{\Z_2}$ con
+$y=\varphi'(t)$ satisface (c$_i$) para $i\leq k$ (hipótesis de inducción).
+Entonces para todo $w(x)\in P_k$, $v'(w(t))=v(w(y))$.
+
+?
+\end{proof}

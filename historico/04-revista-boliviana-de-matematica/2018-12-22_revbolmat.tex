@@ -1,0 +1,459 @@
+% Template for IIMAT CRC journal article
+% version 1.1 dated 16 March 2010
+
+% This file (c) 2018 IIMAT.  Modifications may be freely made,
+% provided the edited file is saved under a different name
+
+% Changes since version 1.0
+% - iimatarticle class option changed from 1p to 3p (to better reflect CRC layout)
+
+%-----------------------------------------------------------------------------------
+
+%% This template uses the elsarticle.cls document class and the extension package ecrc.sty
+%% For full documentation on usage of elsarticle.cls, consult the documentation "elsdoc.pdf"
+%% Further resources available at http://www.elsevier.com/latex
+
+%-----------------------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% Important note on usage                  %%
+%% -----------------------                  %%
+%% This file must be compiled with PDFLaTeX %%
+%% Using standard LaTeX will not work!      %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The '3p' and 'times' class options of elsarticle are used for Elsevier CRC
+\documentclass[5p,times]{iimatarticle}
+
+%% The `iimat' package must be called to make the CRC functionality available
+% % NO declare \usepackage[spanish]{babel}, eso lo hace dentro de iimat.sty
+% % Cuando cambie de idioma, antes elimine el archivo AUX correspondiente.
+% %\usepackage[revisorlineno,spanish]{iimat} %version revisor con package lineno. Por defecto sin lineno. Para el caso de lineno, descomentar \linenumbers que está despues de \end{frontmatter}
+% %No olvide limpiar el archivo AUX
+
+\usepackage[spanish]{iimat} %version en español.
+%\usepackage[english]{iimat} %version en ingles
+% %Nota. Comentar/Descomentar apropiadamente la parte de las declaraciones de Teoremas.
+
+%% The ecrc package defines commands needed for running heads and logos.
+%% For running heads, you can set the journal name, the volume, the starting page and the authors
+
+%% set the volume if you know. Otherwise `00'
+\volume{04}
+
+%% set the starting page if not 1
+\firstpage{1}
+
+%% Give the name of the journal
+\journalname{Revista Boliviana de Matem\'atica -- UMSA}
+
+%% Give the author list to appear in the running head
+%% Example \runauth{C.V. Radhakrishnan et al.}
+\runauth{C.V. Radhakrishnan et al.}
+
+%% The choice of journal logo is determined by the \jid and \jnltitlelogo commands.
+%% A user-supplied logo with the name <\jid>logo.pdf will be inserted if present.
+%% e.g. if \jid{yspmi} the system will look for a file yspmilogo.pdf
+%% Otherwise the content of \jnltitlelogo will be set between horizontal lines as a default logo
+
+%% Give the abbreviation of the Journal.
+\jid{cmat}
+
+%% Give a short journal name for the dummy logo (if needed)
+\jnltitlelogo{\large Instituto de Investigaci\'on Matem\'atica}
+
+%% IIMAT CRC generally uses a numbered reference style
+%% For this, the conventions of elsarticle-template-num.tex should be followed (included below)
+%% If using BibTeX, use the style file elsarticle-num.bst
+
+%% End of ecrc-specific commands
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% if you use PostScript figures in your article
+%% use the graphics package for simple commands
+%% \usepackage{graphics}
+%% or use the graphicx package for more complicated commands
+\usepackage{graphicx}
+%% or use the epsfig package if you prefer to use the old commands
+\usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsthm package provides extended theorem environments
+ \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers after \end{frontmatter}.
+%\usepackage[displaymath,mathlines]{lineno}
+
+%% %Resuelve el conflicto con AMSMATH
+%\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+%  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+%  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+%  \renewenvironment{#1}%
+%     {\linenomath\csname old#1\endcsname}%
+%     {\csname oldend#1\endcsname\endlinenomath}}% 
+%\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+%  \patchAmsMathEnvironmentForLineno{#1}%
+%  \patchAmsMathEnvironmentForLineno{#1*}}%
+%\AtBeginDocument{%
+%\patchBothAmsMathEnvironmentsForLineno{equation}%
+%\patchBothAmsMathEnvironmentsForLineno{align}%
+%\patchBothAmsMathEnvironmentsForLineno{flalign}%
+%\patchBothAmsMathEnvironmentsForLineno{alignat}%
+%\patchBothAmsMathEnvironmentsForLineno{gather}%
+%\patchBothAmsMathEnvironmentsForLineno{multline}%
+%}
+%% % %you want to add environment BLAH, you can add
+%% % %\patchAmsMathEnvironmentForLineno{BLAH}
+
+%% natbib.sty is loaded by default. However, natbib options can be
+%% provided with \biboptions{...} command. Following options are
+%% valid:
+
+%%   round  -  round parentheses are used (default)
+%%   square -  square brackets are used   [option]
+%%   curly  -  curly braces are used      {option}
+%%   angle  -  angle brackets are used    <option>
+%%   semicolon  -  multiple citations separated by semi-colon
+%%   colon  - same as semicolon, an earlier confusion
+%%   comma  -  separated by comma
+%%   numbers-  selects numerical citations
+%%   super  -  numerical citations as superscripts
+%%   sort   -  sorts multiple citations according to order in ref. list
+%%   sort&compress   -  like sort, but also compresses numerical citations
+%%   compress - compresses without sorting
+%%
+%% \biboptions{comma,round}
+
+% \biboptions{}
+
+% if you have landscape tables
+\usepackage[figuresright]{rotating}
+
+% put your own definitions here:
+%   \newcommand{\cZ}{\cal{Z}}
+%   \newtheorem{def}{Definition}[section]
+%   Versión en ESPAÑOL (comentar para version en ingles)
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}{Lema}[section]
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{proposicion}{Proposici\'on}[section]
+\newtheorem{propiedad}{Propiedad}[section]
+\newtheorem{axioma}{Axioma}[section]
+
+\theoremstyle{definition}
+\newtheorem{definicion}{Definici\'on}[section]
+\newtheorem{pregunta}{Pregunta}[section]
+\newtheorem{problema}{Problema}[section]
+\newtheorem{algoritmo}{Algoritmo}[section]
+\newtheorem{ejemplo}{Ejemplo}[section]
+\newtheorem{conjetura}{Conjetura}[section]
+
+\theoremstyle{remark}
+\newtheorem{obs}{Observaci\'on}[section]
+\newtheorem{nota}{Nota}[section]
+\newtheorem{caso}{Caso}[section]
+
+\newproof{prueba}{Prueba}
+% %puede seguir utilizando \begin{proof}\end{proof}
+
+% %Para versión en INGLES (comentar para version en español)
+%\newtheorem{teorema}{Theorem}[section]
+%\newtheorem{lema}{Lemma}[section]
+%\newtheorem{corolario}[teorema]{Corollary}
+%\newtheorem{proposicion}{Proposition}[section]
+%\newtheorem{propiedad}{Property}[section]
+%\newtheorem{axioma}{Axiom}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{definicion}{Definition}[section]
+%\newtheorem{pregunta}{Question}[section]
+%\newtheorem{problema}{Problem}[section]
+%\newtheorem{algoritmo}{Algorithm}[section]
+%\newtheorem{ejemplo}{Example}[section]
+%\newtheorem{conjetura}{Conjeture}[section]
+%
+%\theoremstyle{remark}
+%\newtheorem{obs}{Remark}[section]
+%\newtheorem{nota}{Note}[section]
+%\newtheorem{caso}{Case}[section]
+%
+%\newproof{prueba}{Proof}
+% %puede seguir utilizando \begin{proof}\end{proof}
+
+% add words to TeX's hyphenation exception list
+%\hyphenation{author another created financial paper re-commend-ed Post-Script}
+
+% declarations for front matter
+\usepackage{amsmath}
+%\usepackage[nodots,nocompress]{numcompress}
+
+\usepackage[utf8]{inputenc}
+\usepackage[pdftex,colorlinks=true,citecolor=blue,linkcolor=blue,final]{hyperref}
+
+%para TikZpictures
+\usepackage{pgfplots} 
+\pgfplotsset{compat=newest}
+\usepgfplotslibrary{patchplots} %solo para patch spline
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for the associated footnote;
+%% use the fnref command within \author or \address for footnotes;
+%% use the fntext command for the associated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for the associated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%%
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \address{Address\fnref{label3}}
+%% \fntext[label3]{}
+
+\dochead{}
+%% Use \dochead if there is an article header, e.g. \dochead{Short communication}
+
+\title{Dimensiones en Z\tnoteref{t1}} 
+\tnotetext[t1]{Propuesta de Generalización de los Axiomas de Incidencia de Hilbert.} 
+%\tnotetext[t2]{The second title footnote which is a longer longer than the first one and with an intention to fill in up more than one line while formatting.}
+
+\author[rvt]{Andrés Alberdi\corref{cor1}}
+    \ead{aalberdi@gmail.com}
+    
+\cortext[cor1]{\Letter\ aalberdi@gmail.com} 
+\address[rvt]{UMSA, Carrera de Matemática, La Paz, Bolivia.} 
+
+%\title{El T\'itulo del Art\'iculo}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{<author name>}
+%% \address[label1]{<address>}
+%% \address[label2]{<address>}
+%\author{Autor 1}
+
+%\address{correo@serv.com}
+
+\begin{abstract}
+
+Se proponen un conjunto de Axiomas, que generalizan los Axiomas de Incidencia de Hilbert a objetos en Dimensiones positivas y negativas, a partir de Teoría de Conjuntos.  
+
+Históricamente la Geometría se ha basado en el punto, recta, plano y otros conceptos intuitivos basados en una axiomática formalizada desde Euclides hasta Hilbert y Tarski. Por otra parte, el concepto de dimensión de un objeto geométrico ha sido el resultado de las construcciones axiomáticas o algebraicas de la geometría.\\
+
+En el presente trabajo, inicialmente se construyen los \textquotedblleft$\Z$-espacios\textquotedblright, que son abstracciones y generalizaciones de los objetos geométricos básicos, con base en relaciones $t$, $\cong$ y $u$, brindando los resultados más básicos de estas e incorporando un primer axioma.\\
+
+Posteriormente se definen $m$ y $M$ que determinan relaciones entre dimensiones de los $\Z$-espacios y se establecen los axiomas más importantes, tanto de incidencia como de unicidad, construyendo sobre ellos las funciones $\uparrow$ y $\downarrow$, que permiten construir nuevos elementos de $\Z$-espacios, con base en otros existentes, además de sus propiedades básicas.\\
+
+Luego se realiza un ejemplo a modo de mostrar las construcciones anteriormente definidas y estructuradas, construyendo los 8 axiomas de incidencia de Hilbert, con base en los $\Z$-espacios, las relaciones $t, \cong, u$ y los operadores $\uparrow, \downarrow, m$ y $M$. Logrando el objetivo central del presente trabajo.\\
+
+Finalmente en esta Parte 1, se construyen las definiciones y axiomas de Paralelismo Fuerte, que generan una geometría euclidiana y se incluyen propiedades adicionales que fueron desarrolladas en el Taller de Investigación.
+
+\end{abstract}
+
+\begin{keyword}
+ keywords here, in the form: keyword \sep keyword
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+\end{frontmatter}
+
+% % % % % % % % % % OJO % % % % % % % % % % % % % %
+% % SE sugiere colocar en cualquier parte de la SEGUNDA PAGINA. De este modo, aparecerá el encabezado desde la Segunda Página. Sino, simplemente no habrá número de página en la primera página. Pero los editores del IIMAT lo arreglarán.
+\pagestyle{headings}
+% % % % % % % % % % % % % % % % % % % % % % % % % % %
+
+%%
+%% Start line numbering here if you want
+%%
+
+%\linenumbers %solo para revisores
+
+%% main text
+\section{Introducción}
+\label{sec1}
+Ver \cite{annis-etal} Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección Texto de sección 
+
+\begin{teorema}[Pitágoras]
+Sea $a$, $b$ y $c$ numeros entero, entoces se tiene la siguiente identidad oitagórica \[a^2+b^2=c^2\]
+Luego vale
+\end{teorema}
+\begin{proof}
+Es evidente
+\end{proof}
+\begin{lema}[Pitágoras]
+Sea $a$, $b$ y $c$ numeros entero, entoces se tiene la siguiente identidad pitagórica \[a^2+b^2=c^2\]
+Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale
+\end{lema}
+\begin{proof}
+Es evidente Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale
+\end{proof}
+
+\subsection{Subsections and sample formulas}
+
+This is a subsection.
+
+Typical aligned list of formulas with labels, displayed by using the \verb+align+ environment.
+\begin{align}
+\label{eq:first}
+\left(b+a\right)\,\left(2\,b-3\,a\right) &= 2\,b^2-a\,b-3\,a^2\\
+\label{eq:second}
+123+321 &= 444
+\end{align}
+The same list without labels.
+\begin{align*}
+\left(b+a\right)\,\left(2\,b-3\,a\right) &= 2\,b^2-a\,b-3\,a^2\\
+123+321&=444
+\end{align*}
+Now the same list with custom tags.
+\begin{align*}
+\label{eq:smallstars}
+\left(b+a\right)\,\left(2\,b-3\,a\right) &= 2\,b^2-a\,b-3\,a^2
+\tag*{$(**)$}\\ %<-- \tag* does not add parentheses
+\label{eq:doubledagger}
+123+321&=444
+\tag{$\ddagger$} %<-- \tag adds parentheses
+\end{align*}
+Another example of aligned formulas
+\begin{align*}
+  1+1&=2    &    1+2&=3    &    1+3&=4   \\
+\intertext{with some text inserted between,}
+ 10+1&=11   &   10+2&=12   &   10+3&=13  \\
+100+1&=101  &  100+2&=102  &  100+3&=103
+\end{align*}
+by using the \verb|\intertext| command.
+
+\subsubsection{Polynomials of degree three}
+
+This is a ``subsubsection".
+
+Below is a complicated formula, which must be divided into several lines using, for instance, the
+\verb|align*| \ environment:
+
+\begin{scriptsize}
+\begin{align*}
+x_1 &= \left(-{{\sqrt{3}\,i}\over{2}}-{{1}\over{2}}\right)\, \left({{3^ {- {{3}\over{2}} }\,\sqrt{12\,a^4-12\,a^3+188\,a^2-432\,a +247}}\over{2}}-{{2\,a^3+72\,a-81}\over{54}}\right)^{{{1}\over{3}}}\\
+&+ {{\left({{\sqrt{3}\,i}\over{2}}-{{1}\over{2}}\right)\,\left(a^2-3 \right)}\over{9\,\left({{3^ {- {{3}\over{2}} }\,\sqrt{12\,a^4-12\,a^3 +188\,a^2-432\,a+247}}\over{2}}-{{2\,a^3+72\,a-81}\over{54}}\right) ^{{{1}\over{3}}}}}-{{a}\over{3}},\\
+x_2 &= \left({{\sqrt{3}\,i}\over{2}}- {{1}\over{2}}\right)\,\left({{3^ {- {{3}\over{2}} }\,\sqrt{12\,a^4-12 \,a^3+188\,a^2-432\,a+247}}\over{2}}-{{2\,a^3+72\,a-81}\over{54}} \right)^{{{1}\over{3}}}\\
+&+{{\left(-{{\sqrt{3}\,i}\over{2}}-{{1}\over{2 }}\right)\,\left(a^2-3\right)}\over{9\,\left({{3^ {- {{3}\over{2}} } \,\sqrt{12\,a^4-12\,a^3+188\,a^2-432\,a+247}}\over{2}}-{{2\,a^3+72\, a-81}\over{54}}\right)^{{{1}\over{3}}}}}-{{a}\over{3}},\\
+x_3 &= \left({{3 ^ {- {{3}\over{2}} }\,\sqrt{12\,a^4-12\,a^3+188\,a^2-432\,a+247} }\over{2}}-{{2\,a^3+72\,a-81}\over{54}}\right)^{{{1}\over{3}}}\\
+&+{{a^2 -3}\over{9\,\left({{3^ {- {{3}\over{2}} }\,\sqrt{12\,a^4-12\,a^3+188 \,a^2-432\,a+247}}\over{2}}-{{2\,a^3+72\,a-81}\over{54}}\right)^{{{1 }\over{3}}}}}-{{a}\over{3}}
+\end{align*}
+\end{scriptsize}
+
+\begin{teorema}[Poly]\label{th_poly3}
+The numbers $x_1,x_2,x_3$ defined above are the only complex solutions of the equation
+\[x^3+a\,x^2+x+3\,\left(a-1\right)=0.\]
+\end{teorema}
+
+\begin{proof}
+Easy calculations, using \href{http://maxima.sourceforge.net/}{Maxima} or some other free computer algebra system.
+\end{proof}
+
+\paragraph{Otros polinimios}
+
+This is a paragraph with title.
+
+One should admit that there is no general formula for the solutions of general polynomial equations and therefore sometimes we must use numerical methods.
+
+\section{Tablas y figuras}
+
+Table \ref{tab-01} shows how to show some data using the \verb+table+ environment.
+
+
+
+%% \section{}
+%% \label{}
+\section{Demostraciones Complejas}
+\label{ap1}
+Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección 
+
+\begin{lema}[Pit\'agoras \cite{euclid00}]\label{Pythagoras-famous}
+Sea $a$, $b$ y $c$ numeros entero, entoces se tiene la siguiente~\cite{euclid00} identidad pitagórica \[a^2+b^2=c^2\]
+Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale
+\end{lema}
+\begin{proof}
+Es evidente Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale Luego vale
+\end{proof}
+
+Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección 
+
+
+Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección 
+
+
+Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección Texto de la primera sección 
+
+%% References
+%%
+%% Following citation commands can be used in the body text:
+%% Usage of \cite is as follows:
+%%   \cite{key}         ==>>  [#]
+%%   \cite[chap. 2]{key} ==>> [#, chap. 2]
+%%
+
+%% References with BibTeX database:
+
+\bibliographystyle{iimat-num}
+%\bibliography{mybibfile}
+
+%% Authors are advised to use a BibTeX database file for their reference list.
+%% The provided style file elsarticle-num.bst formats references in the required Procedia style
+
+%% For references without a BibTeX database:
+
+\begin{thebibliography}{00}
+
+\bibitem{annis-etal} Anninis K., Crabi T.J., Sunday T.J., New methods for parallel computing, In: Lyonvenson S. (Ed.), Proceedings of Computer Science Conference (1--10 Jul. 2007 Haifa Israel), University Press, 2007, 13-179
+
+\bibitem{p1} Author N., Coauthor M., Title of article, J. Some Math., 2007, 56, 243--256
+
+\bibitem{katish} Katish A., The inconsistency of ZFC, preprint available at
+http://arxiv.org/abs/1234.1234
+
+\bibitem{kittel_etal} Kittel S.J., Maria G., Tuke M., Sepran D.J., Smith J., Tadeuszewicz K., et al., New class of measurable functions, J. Real Anal., 1997, 999, 234--255
+
+\bibitem{nowak1} Nowak P., New axioms for planar geometry, Eastern J. Math., 1999, 1, 324--334, (in Polish)
+
+\bibitem{nowak} Nowak P., Even better axioms for planar geometry, Eastern J. Math., (in press, in Polish), DOI: 33.1122/321
+
+\bibitem{euclid00} Pythagoras S., On the squares of sides of certain triangles, J. Ancient Math., 2003, 4, 1--30, (in Greek)
+
+\bibitem{sambrook} Sambrook J., Uncountable abelian groups, In: Sambrook J., Russell D.W. (Eds.), Contributions to Abelian groups, 3rd ed., Nauka, Moscow, 2001
+
+\bibitem{sambrook-russell} Sambrook J., Russell D.W., Abelian groups, 3rd ed., Nauka, Moscow, 2001
+
+\end{thebibliography}
+
+% \begin{thebibliography}{00}
+
+%% \bibitem must have the following form:
+%%   \bibitem{key}...
+%%
+
+% \bibitem{}
+
+% \end{thebibliography}
+
+\end{document}
+
+%%
+%% End of file `revbolmat.tex'. 

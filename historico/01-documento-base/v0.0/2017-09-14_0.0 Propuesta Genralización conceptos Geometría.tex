@@ -1,0 +1,289 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Negativas Preliminar *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[ansinew]{inputenc}
+\usepackage[spanish]{babel}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}[teo]{Proposición}
+\newtheorem{coro}[teo]{Corolario}
+\newtheorem{lema}[teo]{Lema}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}[teo]{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\nocite{*}
+%\setcounter{tocdepth}{1}
+\pagenumbering{roman}
+\renewcommand{\baselinestretch}{1.0}
+\begin{titlepage}
+  \setcounter{page}{1}
+  \begin{center}
+    \vspace*{10pt}
+    {\Large PROPUESTA: GENERALIZACIÓN DE LOS TÉRMINOS PRIMITIVOS DE LA GEOMETRÍA\\[10pt]
+    Por\\[5pt]
+    Andrés Alberdi Baptista}
+    \vfill
+  \end{center}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Índice General}}}
+\renewcommand{\baselinestretch}{1.3}
+%\tableofcontents
+\renewcommand{\baselinestretch}{1.5}
+
+\section*{Abstract}
+Históricamente la Geometría se ha basado en el punto y otros conceptos intuitivos. 
+
+\pagenumbering{arabic}
+
+\section*{Introducción}
+
+La Geometría es una disciplina que se viene estudiando desde hacen más de cinco mil años apareciendo originalmente en Babilonia e India, en esa época se comenzaban a abstraer algunas ideas básicas como triángulos, longitudes, áreas, círculos y otros para resolver problemas prácticos como medición de terrenos, construcción o astronomía para mejorar los cultivos. El proceso de abstracción era el siguiente: se hacían mediciones concretas, se generalizaban estas mediciones, se construían propiedades en base a estas generalizaciones  y usaban las mismas propiedades en otras aplicaciones concretas.\\
+
+La cultura Griega hizo significativos avances en la Geometría\footnote[0]{Se aclara que todas las referencias a enlaces de páginas Web se datan al mes de Mayo de 2017}, sobre todo con el monumental hito de \textit{Los Elementos de la Geometría} de \textit{Euclides} por el año 300 AC \footnote[1]{http://www.claymath.org/euclids-elements}. En esta obra se define por primera vez en la historia los conceptos de \textit{punto}, \textit{recta} y \textit{plano}. Esto significó a su vez un importante avance en la abstracción a nivel de conceptos, ya que estos sirven para dar fundamento a las figuras y los cuerpos. Sin embargo algunos conceptos permanecían intuitivos como las congruencias, un punto está entre otros dos puntos y otros.\\
+
+A finales del siglo XIX y principios del siglo XX, el genio de David Hilbert formalizó los conceptos que habían quedado pendientes desde la Grecia antigua, en su libro \textit{Grundlagen der Geometrie} \footnote[2]{http://www.gutenberg.org/files/17384/17384-pdf.pdf}, que inició el tratamiento contemporáneo de la Geometría Euclidiana y abrió diferentes ramas de la Geometría, muchas de las cuales se siguen desarrollando hasta nuestros días. Los conceptos primitivos de esta axiomática son: \textit{punto}, \textit{línea}, \textit{plano}, \textit{esta entre}, \textit{está contenido} y \textit{congruencia}, cuyas propiedades están determinadas en su axiomática.\\
+
+A mediados de los años 1960, Alfred Tarski postuló una importante axiomática de la Geometría\footnote[3]{http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.27.9012} \footnote[4]{ The Bulletin of Symbolic Logic Volume 5, Number 2, June 1999}, que generalizaba aun más los conceptos de Hilbert y la dotaba de propiedades deseables como ser una \textit{teoría de primer orden} (la axiomática de Hilbert es de segundo orden), ser \textit{decidible} y ser \textit{completa} (sin contradecir los teoremas de Gödel). Los conceptos primitivos en esta axiomática son: punto, \textit{estar entre} y \textit{congruencia}, estas dos últimas relaciones se describen en la axiomática.\\
+
+El estudio de los fundamentos de la Geometría es vasto, ya que contiene elementos históricos, elementos lógicos, da pié a varias áreas de la Matemática e inclusive linda con la filosofía, un interesante estudio introductorio se puede ver en la Enciclopedia de Filosofía de Stanford en línea \footnote[5]{https://plato.stanford.edu/entries/epistemology-geometry/}.\\
+
+La motivación fundamental para esta propuesta se origina en una conversación en el café de la UMSA (Universidad Mayor de San Andrés) en 1993 con el Dr. Efraín Cruz y el Dr. Eduardo Palenque, donde se conversó sobre la posibilidad de la existencia de \textit{Dimensiones Negativas}.
+
+\section*{Conceptos a Generalizar}
+
+Los objetos primitivos o nociones primitivas de la Geometría que se pretenden generalizar son los siguientes:
+
+\begin{itemize}
+	\item Punto - Este concepto primitivo es el más sencillo de entender pero el más difícil de generalizar, debido a que en cualquier estudio se debe partir de \textit{\textbf{algo}}, sobre todo en Matemática que se parte del natural 0, del conjunto vacío y otros.
+	\item Espacio - Este concepto sobreentendido es el marco en el cual se presentan las diferentes axiomáticas, es el campo de acción o universo en el cual se opera.
+	\item Está contenido - Si aceptamos que los puntos son objetos que tienen una relación con el Espacio, esa relación es de contención: \textit{un punto está contenido en un espacio}. 
+	\item Recta, Plano - En la axiomática de Hilbert se pueden observar estos conceptos primitivos, que sin embargo no son necesarios en la axiomática de Tarski.
+\end{itemize}
+
+La presente propuesta solamente trata la axiomática de Hilbert\footnote[6]{Una versión simplificada en: https://en.wikipedia.org/wiki/Hilbert's\_axioms}, es decir, generalizar lo siguiente:
+
+\begin{itemize}
+	\item Las nociones primitivas: Punto, Recta y Plano
+	\item La relación primitiva \textit{\textquotedblleft yace en\textquotedblright}
+	\item Los 8 axiomas de \textit{Incidencia}
+\end{itemize}
+
+El resto de los Axiomas II, III, IV y V pueden ser extendidos de manera sencilla para incluir la propuesta actual.\\
+
+En términos de Geometría Vectorial (Geometría desde el punto de vista Vectorial)\footnote[7]{N.V.Efímov, Geometría Superior Ed. Mir, Capítulo VII Sec 1}, usualmente se consideran los siguientes resultados:
+\begin{itemize}
+	\item El Punto tiene cero dimensiones.
+	\item La Recta tiene una dimensión.
+	\item El Plano tiene dos dimensiones.
+	\item El Espacio (regular) tiene tres dimensiones.
+	\item Se tienen espacios n-dimensionales con dimensiones mayores a 3.
+\end{itemize}
+
+De esta manera se relacionan usualmente los números naturales $\N=\{0,1,\dots\}$ con las dimensiones de los conceptos geométricos, clasificándose de cierta manera estos conceptos a partir de $\N$.\\
+
+Intuitivamente los conceptos fundamentales de este estudio serán:
+\begin{enumerate}
+	\item \textbf{\textit{$\Z$-Espacio}}: Generalizando los conceptos tradicionales de punto, recta, plano, espacio, etc., aquí se llamará $\Z$-\textit{Espacio} a cualquiera de ellos, a los espacios n-dimensionales y a otros objetos que serán definidos.
+	\item \textbf{\textit{Estar En}}: Generalizando la relación primitiva \textquotedblleft yace en\textquotedblright, a partir de una relación binaria entre $\Z$-\textit{Espacios}.
+\end{enumerate}
+
+Como se verá más adelante conforme las definiciones, el principal óbice para la construcción que se hace en el presente trabajo es la axiomática de teoría de conjuntos, que impide las construcciones infinitas de la forma $\forall i\in \N: A_{i+1} \in A_i$, debido al \textit{Axioma de regularidad}\footnote[8]{P.Suppes, Teoría Axiomática de Conjuntos, Ed Norma, pp. 34-35}, que establece:
+
+$A\ne \varnothing \rightarrow (\exists x) (x\in A \wedge (\forall y)(y \in x \rightarrow y \notin A))$\\
+
+Sin embargo, \textquotedblleft es posible construir sistemas de teoría de conjuntos que contradigan este axioma\textquotedblright \footnote[9]{P.Suppes, Teoría Axiomática de Conjuntos, Ed Norma, pág 36}, como ejemplo se tenen el sistema de ontología de Lesniewski y el sistema de Quine.\\
+
+Por otro lado, al estructurar la demostración de la consistencia del Axioma de Elección con los Axiomas de la teoría de conjuntos, K.Gödel indica que \textquotedblleft el Axioma de Regularidad no es indispensable pero simplifica el trabajo\textquotedblright \footnote[10]{K.Gödel, Obras Completas, Ed. Alianza Universidad, pág 237 y 238}.\\
+
+Reforzando estos conceptos, sobre el tema de teorías axiomáticas de conjuntos alternativas, existe un artículo extenso, con muchas referencias y bibliografía en la Enciclopedia de Filosofía de Stanford en línea\footnote[11]{https://plato.stanford.edu/entries/nonwellfounded-set-theory/}. En el mismo se puede encontrar el Axioma Fundacional (Foundation Axiom), una de cuyas equivalencias establece:
+
+$(\forall x\ne \varnothing) (\exists y \in x) (x \cap y = \varnothing )$.\\
+
+\section*{Propuesta axiomática}
+
+Sea $(\Z,+)$ el grupo de enteros con la suma usual:\\
+
+Para cada $x\in \Z$ tomamos un conjunto, denotado [x], tal que: $x \ne y \Rightarrow [x] \cap [y] = \varnothing$\\
+
+Para cada $x\in \Z$ formamos los subconjuntos de relaciones $T_x \subset [x]\times[x+1]$ y si $t \in T_x$ denotamos en lugar de $(B,A)\in t$ solamente $BtA$.\\
+
+Sea $t\in \bigcup_{x \in \Z}(T_x)$ tal que se cumplen las siguientes condiciones:
+
+\begin{description}
+	\item[1.a.] $(\forall x\in \Z)( \exists A \in [x+1])( \exists B \in [x])( BtA )$
+	\item[1.b.] $(\forall x\in \Z)( \forall B \in [x])( \exists A \in [x+1])( \exists C \in [x-1])( CtB \wedge BtA )$ 
+	\item[1.c.] $(\forall x\in \Z)( \forall B \in [x])( \exists A \in [x+1])( \exists C \in [x-1])( \neg (CtB) \wedge \neg (BtA) )$ 
+\end{description}
+
+
+2. Sea A en [x+1] y B en [x] se cumple uno y solo uno de los siguientes
+a. BtA
+b. Existe C en [x-1] tal que CtB y existe B' en [x] tal que B'tA, se cumple CtB'
+c. Para todo C en [x-1] tal que CtB, para todo B' en [x] tal que B'tA, no se cumple CtB'
+
+3. Sean A en [x+1] y B en [x] tal que no ocurre BtA entonces, existe D en [x+2] tal que AtD y
+
+a. Si 2b para todo A' en [x+1] tal que BtA' ocurre que A'tD.
+
+b. Si 2c entonces se cumple solo una de las siguientes :
+
+b1. Ó existe A' en [x+1] tal que BtA' y A'tD
+
+b2. Ó si, para todo A' en [x+1] tal que BtA', no ocurre que A'tD, entonces existe E en [x+3] tal que DtE y existe D' en [x+2] tal que AtD' y D'tE.\\
+
+\section*{Definiciones}
+
+Si A en [x+1], B en [x] y C en [x-1]:
+Si BtA, B "está totalmente en" A o A "contiene totalmente" a B
+Si CtB y BtA entonces C "está en" A o A "contiene a" C
+Si no ocurre que BtA y 2b entonces A y B "tienen comunes"
+Si no ocurre que BtA y 2c entonces A y B "no tienen comunes"
+Si A y B tienen comunes y 3a entonces A y B "generan" D
+Si A y B no tienen comunes y 3b1 entonces A y B "generan" D
+Si A y B no tienen comunes y 3b2 entonces A y B "generan" E
+Sean A y A' en [x+1], entonces
+Si para todo B en [x] tal que BtA no ocurre que BtA' entonces A "es paralela" a A'
+Si A es paralela a A' y para todo D en [x+2] tal que AtD no ocurre que A'tD entonces A y A' "son oblícuas"\\
+
+
+
+
+\section*{Algunas Propiedades básicas}
+
+Si A en [x] y B en [y], tal que x>y, entonces existen i de 1 a x-y-1 tales que Ci en [y+i] y BtC1, CitC(i+1), C(x-y-1)tA
+
+Si BtA entonces existe x en Z tal que B en [x] y A en [x+1]
+\\
+
+\section*{Ejemplos}
+
+Si x=0 los elementos de [x] pueden ser considerados como puntos
+Si x=1 los elementos de [x] pueden ser considerados como rectas
+Si x=2 los elementos de [x] pueden ser considerados como planos
+Si x=3 los elementos de [x] pueden ser considerados como espacios tridimensionales
+Si x=n con n mayor a 3, los elementos de [x] pueden ser considerados como espacios n-dimensionales
+Si x=-1 los elementos de [x] pueden ser considerados como objetos abstractos constituyentes de los puntos (elementos de [0])
+Si x=-2 los elementos de [x] pueden ser considerados como objetos abstractos constituyentes de los objetos de [-1]
+Si x=-n con n positivo, los elementos de [x] pueden ser considerados como objetos abstractos constituyentes de [-(n-1)] \\
+
+\section*{Nuevos conceptos}
+
+Estar totalmente contenido en
+Partes del punto
+Puntos paralelos
+Puntos oblícuos
+Rectas que tengan elementos en común con puntos
+Condiciones para que dos puntos formen una recta
+Condiciones para que una recta y un punto formen un plano
+Planos oblícuos
+Z-espacios y su categorización
+Dimensiones negativas\\
+
+
+% Referencias -----------------------------------------------------------------
+\pagestyle{fancy}
+\bibliographystyle{plain}
+\end{document}

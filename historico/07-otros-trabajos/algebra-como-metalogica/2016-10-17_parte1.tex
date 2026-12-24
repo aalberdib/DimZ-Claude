@@ -1,0 +1,132 @@
+% Parte 1 ------------------------------------------------------------------
+
+\chapter*{Preliminares Algebraicos}
+
+\section*{Álgebras}
+\begin{defi}
+  Un \textit{tipo} $\tipo{T}$ es un conjunto $T$ provisto de una aplicación
+  $\func{\ari}{T}{\N}$ de $T$ en el conjunto de los números enteros no
+  negativos. 
+\end{defi}
+  
+  Escribiremos $\tipo{T}=(T,\ari)$, o simplemente $T$, abusando de
+  la notación, denotaremos $T_n=\{t\in T:\ari(t)=n\}$, para todo
+  $n\in\N$.
+
+\begin{defi}
+  Un \textit{álgebra} $A$ \textit{de tipo} $T$, o una $T$-\textit{álgebra}, es
+  un conjunto $A$ provisto de una aplicación $\func{t_A}{A^{\ari(t)}}{A}$ para
+  cada $t\in T$. Los elementos $t\in T_n$ se llaman \textit{operaciones $n$-arias} de
+  $T$-álgebra.
+\end{defi}
+
+\begin{defi}
+  Dos $T$-álgebras $A$ y $B$ se llaman \textit{iguales} si y sólo si $A=B$ y
+  $t_A=t_B$ para todo $t\in T$.
+\end{defi}
+ 
+\begin{ejem}
+Los anillos pueden ser considerados como álgebras de tipo
+$\tipo{T}=(\{0,-,+,\cdot\},\ari)$, donde $\ari(0)=0$, $\ari(-)=1$, y
+$\ari(+)=\ari(\cdot)=2$. Las operaciones están dadas por
+\begin{alignat*}{4}
+  0\colon\{\vacio\}&\To A &\qquad -\colon A&\To A &\qquad +\colon A^2&\To A
+  &\qquad \cdot\colon A^2&\To A\\
+  \vacio&\longmapsto0 &\qquad a&\longmapsto-a &\qquad (a,b)&\longmapsto a+b
+  &\qquad (a,b)&\longmapsto a\cdot b.
+\end{alignat*}
+\end{ejem}
+
+\begin{ejem}
+Si $A$ es un anillo, entonces todo $A$-módulo $M$ puede ser considerado como
+un ejemplo de $T$-álgebra de tipo $\tipo{T}=(\{0,-,+\}\cup A,\ari)$, donde
+$\ari(0)=0$, $\ari(-)=1$, $\ari(+)=2$, y $\ari(a)=1$ para todo $a\in A$. Las
+operaciones están dadas por
+\begin{alignat*}{4}
+  0\colon\{\vacio\}&\To M &\qquad -\colon M&\To M &\qquad
+  +\colon M^2&\To M &\qquad a\colon M&\To M\\
+  \vacio&\longmapsto0 &\qquad m&\longmapsto-m &\qquad (m,n)&\longmapsto m+n &\qquad m&\longmapsto am.
+\end{alignat*}
+\end{ejem}
+
+\begin{defi}
+  Sea $A$ una $T$-álgebra. Un subconjunto $B$ de $A$ se llama una $T$-\textit{subálgebra} de $A$, si forma una $T$-álgebra dotándola de las
+  operaciones que son restricción de las operaciones de $A$ a $B$. Es decir, como $B \subset A$ 
+  implica que $B^{\ari(t)} \subset A^{\ari(t)}$, para cada $t\in T$ se verifica que
+  \[ \Func{t}{A^{\ari(t)}}{A}\quad\text{implica}\quad
+     \Func{t|_{B^{\ari(t)}}}{B^{\ari(t)}}{B}. 
+  \]
+\end{defi}
+
+Denotaremos convencionalmente cuando $A$ y $B$ son $T$-álgebras y $B$ es $T$-subálgebra de $A$ como $B \leq_T A$. Cuando no haya riesgo de confusión denotaremos $B \leq A$. 
+
+\begin{defi}
+Dado un subconjunto cualquiera $X$ de una $T$-álgebra $A$, la menor
+subálgebra de $A$ que contiene a $X$ es
+\[ \bigcap\{U:U \leq A, U\supseteq X\}. \]
+A esta subálgebra se la llama \textit{subálgebra generada por} $X$ y la
+denotamos por $\gen{X}_T$, o por $\gen{X}$ si no hay riesgo de confusión.
+\end{defi}
+
+\begin{defi}
+  Sean $A$ y $B$ $T$-álgebras. Un \textit{homomorfismo} de $A$ en $B$ es una
+  aplicación $\func{\varphi}{A}{B}$ tal que para todo $t\in T$ y
+  $a_1,\dots,a_n\in A$ (donde $n=\ari(t)$), se tiene que
+  \[ \varphi(t_A(a_1,\dots,a_n))=t_B(\varphi(a_1),\dots,\varphi(a_n)). \]
+ Si definimos para $\func{\varphi}{A}{B}$, la aplicación $\func{\varphi^n}{A^n}{B^n}$ por $\varphi^n(a_1,\dots,a_n)=(\varphi(a_1),\dots,\varphi(a_n))$
+ Tenemos de manera equivalente a la definición que el diagrama siguiente debe conmutar, i.e., $\varphi\circ t_A=t_B\circ\varphi^n$:
+  \[ \xymatrix{A^n\ar[r]^{t_A}\ar[d]_{\varphi^n} & A\ar[d]^\varphi\\
+               B^n\ar[r]_{t_B} & B} \]
+  
+\end{defi}
+
+\section*{Álgebras Libres}
+\begin{defi}
+  Sea $X$ un conjunto, $F$ una $T$-álgebra y $\func{\sigma}{X}{F}$ una
+  aplicación. Diremos que $F$ es una $T$-\textit{álgebra libre} (estrictamente
+  hablando sería preciso decir $(F,\sigma)$) con conjunto de
+  \textit{generadores libres} $X$ si para toda $T$-álgebra $A$ y toda
+  aplicación $\func{\tau}{X}{A}$, existe un único homomorfismo
+  $\func{\varphi}{F}{A}$ tal que $\varphi\circ\sigma=\tau$.
+  \[ \xymatrix{X\ar[rr]^\sigma\ar[rd]_\tau && F\ar@{--}[ld]^\varphi\\
+               & A} \]
+\end{defi}
+
+\begin{teo}
+  Dado un conjunto $X$ y un tipo $\tipo{T}$, existe una $T$-álgebra libre sobre
+  $X$. Dicha $T$-álgebra libre sobre $X$ es única salvo isomorfismos.
+\end{teo}
+
+\begin{obs}
+Sea $A$ una $T$-álgebra y sea $F$ la $T$-álgebra libre sobre el conjunto
+$X_n=\{x_1,\dots,x_n\}$. Para toda sucesión de elementos (no necesariamente
+distintos) $a_1,\dots,a_n\in A$, existe un único homomorfismo
+$\func{\varphi}{F}{A}$ tal que $\varphi(x_i)=a_i$ ($i=1,\dots,n$). Si $w\in
+F$, entonces $\varphi(w)\in A$ está unívocamente determinado por
+$a_1,\dots,a_n$. Luego podemos definir una aplicación $\func{w_A}{A^n}{A}$
+dada por $(a_1,\dots,a_n)\mapsto\varphi(w)$. Si en particular tomamos $A=F$ y
+$a_i=x_i$ ($i=1,\dots,n$), entonces $\varphi=1_F$ y $w(x_1,\dots,x_n)=w$.
+\end{obs}
+
+\begin{defi}
+  Una $T$-\textit{palabra} en las \textit{variables} $x_1,\dots,x_n$ es un
+  elemento de la $T$-álgebra libre sobre el conjunto $X_n=\{x_1,\dots,x_n\}$,
+  de generadores libres.
+\end{defi}
+
+\begin{defi}
+  Una \textit{palabra} en los elementos $a_1,\dots,a_n$ de la $T$-álgebra $A$
+  es un elemento $w(a_1,\dots,a_n)\in A$, donde $w$ es una $T$-palabra en las
+  variables $x_1,\dots,x_n$.
+\end{defi}
+
+\begin{defi}
+  Una \textit{variable de $T$-álgebra} es un elemento del conjunto de
+  generadores libres de una $T$-álgebra libre.
+\end{defi}
+
+Entre las palabras en las variables $x_1,\dots,x_n$ figuran las palabras $x_i$
+($i=1,\dots,n$), que tienen la propiedad de que
+\[ x_i(a_1,\dots,a_n)=a_i. \]
+
+A partir de este punto podemos observar la potencia de esta metodología, que permite contar con las definiciones de variable y de palabra (equivalente al concepto de fórmula o fórmula bien formada), que simplemente es un elemento del álgebra generada, en un numero finito de variables.
