@@ -38,6 +38,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `hilbert-congruencia` | Grupo III de Hilbert (congruencia) en coordenadas |
 | `planos-pequenos` | Anillo de coordenadas con tres puntos por recta |
 | `espacio-Kn` | Espacio igual a Kⁿ, con coordenadas en el anillo de división |
+| `orden-congruencia-Kn` | Orden y congruencia (grupos II y III de Hilbert) en el espacio Kⁿ, en todo nivel |
 | `no-euclidiana` | Modelos no euclidianos, Klein y asintóticas |
 | `fondos-internos` | Fondos ideales, envolvente modular, modelo de Witt y completación libre |
 | `didactico`, `didactico2` | Versiones didácticas (la segunda, en pausa) |
