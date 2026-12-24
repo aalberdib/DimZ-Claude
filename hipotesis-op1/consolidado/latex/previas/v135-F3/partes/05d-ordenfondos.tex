@@ -1,0 +1,215 @@
+\newpage
+% =====================================================================
+\section{Orden entre fondos}\label{sec.ordenfondos}
+
+(O1) y (O2) se piden sobre cada fondo por separado (Definición~\ref{O.D compatible}). Esta sección
+responde dos preguntas: si en fondos distintos se pueden usar órdenes distintos, y si lo que ya hay
+obliga a que los órdenes de fondos vecinos se correspondan. La respuesta a la primera es sí, sin
+ninguna restricción; por lo tanto, la respuesta a la segunda es no. Todo vale sobre fondos de
+cualquier nivel $d\in\Z$, también negativo, y no se agrega ningún axioma: la coherencia entre niveles
+se define como una propiedad de $\sep$ y se estudia qué implica. (No tiene relación con el Ax1, que
+también se llama axioma de coherencia.)
+
+\subsection{(O1) y (O2) son condiciones locales}
+
+\begin{defi}[Separación por fondos] \label{EF.D porfondo}
+Para cada fondo $o$ sea $T_o$ una relación cuaternaria. La relación \textit{pegada} es
+\[
+AB\sep CD\iff A\ne B\text{ son puntos sobre un mismo fondo }o\text{ y vale }T_o(A,B,C,D).
+\]
+\end{defi}
+\Lean{porFondo, porFondoS}
+
+\begin{teo}[Los fondos distintos no interfieren] \label{EF.T local}
+En todo modelo del sistema mínimo, también con pares sin $m$:
+\begin{itemize}
+\item[a)] Sobre cada fondo $o$ y en cada recta sobre $o$, la relación pegada coincide con $T_o$ en las
+cuádruplas con $A\ne B$.
+\item[b)] Si cada $T_o$ cumple (O1) y (O2) sobre su propio fondo $o$, la relación pegada es una
+separación compatible.
+\item[c)] En particular, si $(\sep_i)_{i\in I}$ son separaciones compatibles y $\sigma$ asigna a cada
+fondo un índice $\sigma(o)\in I$, usar $\sep_{\sigma(o)}$ sobre $o$ da una separación compatible,
+cualquiera sea $\sigma$.
+\end{itemize}
+\end{teo}
+\Lean{sepEn\_porFondo, compatible\_porFondo, mezcla\_compatible, compatible\_porFondoS}
+\begin{proof}[Idea]
+Dos puntos distintos $A,B$ sobre $o$ determinan el fondo: $A\Dn B=o$. Por eso, sobre $o$ la relación
+pegada solo usa $T_o$, y a) es inmediata; la condición $A\ne B$ sobra cuando $T_o$ cumple S1. (O1)
+habla de los puntos de una recta sobre un fondo, y (O2) de puntos, rectas y un plano sobre un mismo
+fondo: cada una de sus instancias ocurre en un solo fondo $o$ y es la de $T_o$.
+\end{proof}
+
+\subsection{Órdenes distintos sobre fondos distintos en $\Lin\K$}
+
+Sea $\K$ un cuerpo. Para un orden de cuerpo $r$ de $\K$, sea $\sep_r$ la separación por el signo de la
+razón doble (Definición~\ref{O.D linsep}) calculado con $r$; es compatible en $\Lin\K$
+(Teorema~\ref{OF.T ordenado}).
+
+\begin{defi}[Separación mixta] \label{EF.D mixta}
+Sea $\sigma$ una función que asigna a cada objeto $o$ de $\Lin\K$ un orden $\sigma(o)$ de $\K$. La
+\textit{separación mixta} $\sep_\sigma$ usa $\sep_{\sigma(o)}$ sobre cada fondo $o$.
+\end{defi}
+\Lean{OrdenDe, sepOrd, sepMixta}
+
+\begin{teo}[Todo reparto de órdenes es compatible] \label{EF.T mixta}
+Para toda función $\sigma$, la separación mixta $\sep_\sigma$ cumple (O1) y (O2) en $\Lin\K$, sobre todo
+fondo de todo nivel. En consecuencia cumple II.1--II.4 en toda carta. Además, si $\sigma\ne\tau$, las
+separaciones $\sep_\sigma$ y $\sep_\tau$ son distintas.
+\end{teo}
+\Lean{sepMixta\_compatible, sepMixta\_inj}
+\begin{proof}[Idea]
+Lo primero es el Teorema~\ref{EF.T local}~c), y II.1--II.4 salen del Teorema~\ref{O.T hilbert II}. Lo
+último es el lema siguiente, que recupera $\sigma(o)$ a partir de la separación.
+\end{proof}
+
+\begin{lema}[La separación recuerda el orden de su fondo] \label{EF.L signo}
+Sean $o$ un fondo de $\Lin\K$ y $e,f$ vectores independientes módulo $o$. Para $t\in\K$ sean
+$X_t=o+\gen{e+tf}$ y $Q=o+\gen{f}$. Entonces
+\[
+X_0\,Q\sep_\sigma X_1\,X_t\iff t<0\ \text{ en el orden }\sigma(o).
+\]
+\end{lema}
+\Lean{linSep\_signo, sep\_signo}
+\begin{proof}[Idea]
+$e+f$ y $e+tf$ tienen coeficientes $(1,1)$ y $(1,t)$ en la base $e,f$, y el producto de los cuatro es
+$t$: si $t<0$ hay separación. Si $t=0$ o $t=1$, dos de los puntos coinciden y S1 la impide. Si
+$0<t<1$, vale $X_0X_1\sep Q\,X_t$, y si $t>1$, vale $X_0X_t\sep Q\,X_1$; en ambos casos S3 (con S2)
+excluye $X_0Q\sep X_1X_t$.
+\end{proof}
+
+\begin{ejem}[$\Q(\sqrt2)$] \label{EF.E q2}
+$\Q(\sqrt2)$ tiene un orden con $\sqrt2>0$ y otro con $\sqrt2<0$: son los que hereda de $\R$ por
+$\sqrt2\mapsto\sqrt2$ y por $\sqrt2\mapsto-\sqrt2$. Por el Teorema~\ref{EF.T mixta} se puede elegir uno
+de los dos en cada fondo, por ejemplo según el nivel. Sea $n\in\Z$ y sea $\sigma$ el orden con
+$\sqrt2>0$ en los fondos de nivel $\le n$ y el orden con $\sqrt2<0$ en los de nivel $>n$. Es una
+separación compatible, y el cambio se ve en cuatro puntos. Con $n=-5$, sean
+\[
+o=S_{-5},\quad e=e_{-5},\ f=e_{-4},\quad Z=o+\gen{e_{-3}},\quad \ell=S_{-3},\quad \pi=S_{-2}.
+\]
+$Z$ es un punto sobre $o$ y también un fondo, de nivel $-4$, y sobre $Z$ el plano $\pi$ es una recta.
+\begin{itemize}
+\item Sobre $o$: como $\sqrt2>0$, no vale $X_0Q\sep X_1X_{\sqrt2}$. En la carta de $\ell$ con punto
+impropio $Q$, $X_1$ está entre $X_0$ y $X_{\sqrt2}$, porque $0<1<\sqrt2$.
+\item Sobre $Z$: los puntos $Z\Up X_t$ y $Z\Up Q$ tienen los mismos vectores $e+tf$ y $f$, pero ahora
+$\sqrt2<0$, y sí vale $(Z\Up X_0)(Z\Up Q)\sep(Z\Up X_1)(Z\Up X_{\sqrt2})$. En la carta con punto impropio
+$Z\Up Q$, el que está entre los otros dos es $Z\Up X_0$, porque $\sqrt2<0<1$.
+\end{itemize}
+\end{ejem}
+\Lean{Q2, ordMas, ordMenos, ordMas\_ne\_ordMenos, sepNiveles\_compatible, q2\_salto}
+
+\subsection{Coherencia entre niveles}
+
+El ejemplo indica qué se podría pedir. Sean $o$ un fondo, $\pi$ un plano sobre $o$, $Z$ un punto de
+$\pi$ y $\ell$ una recta de $\pi$ que no pasa por $Z$. Sobre el fondo $Z$, un nivel más arriba, $\pi$
+es una recta, y sus puntos son las rectas de $\pi$ que pasan por $Z$ (el haz de $Z$ en $\pi$). La
+aplicación $X\mapsto Z\Up X$ es una biyección de los puntos de $\ell$ sobre $o$ a los puntos de $\pi$
+sobre $Z$; su inversa es $Y\mapsto Y\Dn\ell$ (\lean{pto\_subir}, \lean{subir\_bajar}, \lean{bajar}).
+
+\begin{defi}[Coherencia entre niveles] \label{EF.D coherente}
+Una relación $\sep$ es \textit{coherente entre niveles} si, para todos $o,\pi,Z,\ell$ como arriba,
+$X\mapsto Z\Up X$ lleva separaciones de $\ell$ (sobre $o$) a separaciones de $\pi$ (sobre $Z$).
+\end{defi}
+\Lean{Coherente, CoherenteS}
+
+\begin{prop}[Consecuencias] \label{EF.P coherencia}
+Sea $\sep$ una relación que cumple (O1).
+\begin{itemize}
+\item[a)] Si es coherente entre niveles, $X\mapsto Z\Up X$ también refleja la separación: $AB\sep CD$ en
+$\ell$ si y solo si $(Z\Up A)(Z\Up B)\sep(Z\Up C)(Z\Up D)$ en $\pi$.
+\item[b)] \textit{La coherencia entre niveles implica (O2).}
+\item[c)] Si es coherente entre niveles, lo mismo vale entre dos niveles cualesquiera: si
+$o\,u\,o'$ y $\ell\Dn o'=o$, la aplicación $X\mapsto o'\Up X$ conserva y refleja la separación entre
+$\ell$ sobre $o$ y $o'\Up\ell$ sobre $o'$.
+\item[d)] Con (O2), la relación que $o$ induce sobre $Z$ al cortar con $\ell$ no depende de $\ell$.
+\end{itemize}
+\end{prop}
+\Lean{coherente\_iff\_en, AxO2\_de\_coherente, AxO2S\_de\_coherenteS, coherente\_niveles, sistema\_escalonado, inducida\_indep}
+\begin{proof}[Idea]
+a) La aplicación es inyectiva. Si las imágenes están separadas, los cuatro puntos son distintos, S4 da
+una de las tres separaciones en $\ell$, y las otras dos contradicen S3 en $\pi$. b) La perspectividad
+$X\mapsto X'=(Z\Up X)\Dn\ell'$ cumple $Z\Up X'=Z\Up X$: se sube de $\ell$ a $Z$ con la definición y se
+baja de $Z$ a $\ell'$ con a). c) Se sube punto por punto de $o$ a $o'$. En todo modelo hay un punto $Z$
+sobre $o$ con $Z\,u\,o'$, porque $u$ se forma con pasos de $t$, y la ley modular da
+$(Z\Up\ell)\Dn o'=Z$, que permite repetir. d) Es la Proposición~\ref{OF.P persp}~b).
+\end{proof}
+
+\noindent Así, sobre $Z$ hay dos separaciones: la propia y la que induce $o$, que está bien definida
+gracias a (O2). La coherencia entre niveles dice que son la misma. Es lo que en la geometría clásica
+se toma como definición del orden de un haz de rectas, a partir del orden de los puntos de una recta que
+lo corta.
+
+\begin{teo}[En $\Lin\K$, coherente es un solo orden] \label{EF.T constante}
+La separación mixta $\sep_\sigma$ es coherente entre niveles si y solo si $\sigma$ es constante, es
+decir, si usa el mismo orden de $\K$ en todos los fondos de todos los niveles.
+\end{teo}
+\Lean{sepOrd\_coherente, testigo, sepMixta\_coherente\_iff}
+\begin{proof}[Idea]
+Si $\sigma$ es constante: los testigos $a,b,c,d$ de la separación en $\ell$ sirven sobre $Z$, con los
+mismos coeficientes, y $a,b$ siguen siendo independientes módulo $Z$ porque $Z\Dn\ell=o$. Recíprocamente,
+sea $Z$ un punto sobre $o$. Se toman $e,f$ independientes módulo $Z$, que existen porque un subespacio
+conmensurable está contenido en algún $S_b$. El Lema~\ref{EF.L signo}, sobre $o$ y sobre $Z$ con los
+mismos $e,f$, dice que $t<0$ en $\sigma(o)$ si y solo si $t<0$ en $\sigma(Z)$: los dos órdenes coinciden.
+Subiendo de a un nivel, $\sigma(o)=\sigma(o\Up o')=\sigma(o')$ para dos fondos cualesquiera.
+\end{proof}
+
+\begin{coro}[La coherencia entre niveles no se deduce] \label{EF.C independencia}
+La coherencia entre niveles no se deduce del sistema mínimo con (O1) y (O2). En $\Lin\Q(\sqrt2)$ hay, para
+cada $n\in\Z$, una separación compatible que la incumple entre un fondo de nivel $n$ y uno de nivel
+$n+1$ (Ejemplo~\ref{EF.E q2}). El mismo modelo tiene también separaciones coherentes.
+\end{coro}
+\Lean{q2\_salto, coherencia\_no\_se\_deduce}
+
+\begin{teo}[Un solo fondo la determina] \label{EF.T unica}
+Sea $\K$ un cuerpo cualquiera y sean $\sep$, $\sep'$ dos relaciones en $\Lin\K$ que cumplen (O1) y son
+coherentes entre niveles. Si coinciden en las rectas sobre \textit{un} fondo, de cualquier nivel,
+coinciden en las rectas sobre todos los fondos.
+\end{teo}
+\Lean{Amplio, linK\_amplio, coherente\_unica, linK\_coherente\_unica}
+\begin{proof}[Idea]
+De $o$ a un punto $Z$ sobre $o$: cada recta $\pi$ sobre $Z$ se corta con una recta de $\pi$ que no pasa
+por $Z$. De $Z$ a $o$: si $\ell$ no pasa por $Z$, se sube a $Z\Up\ell$; si pasa, se la proyecta antes
+sobre una recta que no pasa por $Z$, con b) de la Proposición~\ref{EF.P coherencia}. Dos fondos
+cualesquiera se unen subiendo hasta $o\Up o'$ y bajando.
+\end{proof}
+
+\subsection{Modelos con pares sin $m$ y modelos distributivos}
+
+\begin{teo}[$\Af\K$ y $\Dos\,\K$] \label{EF.T afin}
+Sea $\sigma$ como en la Definición~\ref{EF.D mixta}. La restricción de $\sep_\sigma$ a $\Af\K$ y a
+$\Dos\,\K$, leída en el cociente, es una separación compatible para toda $\sigma$, y es coherente entre
+niveles si y solo si $\sigma$ es constante en los objetos del modelo.
+\end{teo}
+\Lean{inmersion, afin\_mixta, dosH\_mixta}
+\begin{proof}[Idea]
+El cociente de cada uno de estos modelos es un subconjunto de $\Lin\K$ cerrado hacia arriba, con el mismo
+nivel (Teorema~\ref{OF.T local}). Sobre cada fondo que es objeto, los puntos, rectas, planos, $\Up$ y
+$\Dn$ son los de $\Lin\K$. Dos objetos sin $m$ no tienen una cota inferior común, pero sí $o\Up o'$, y la
+prueba del Teorema~\ref{EF.T constante} solo sube.
+\end{proof}
+
+\noindent En los modelos con $D\equiv0$ (Teorema~\ref{OF.T distrib}) la separación vacía es compatible y
+coherente entre niveles (\lean{vacia\_coherenteS}).
+
+\begin{obs}[Qué queda para el orden] \label{EF.O balance}
+\begin{itemize}
+\item[a)] \textit{El grupo II de Hilbert no necesita la coherencia.} Cada carta está sobre un solo fondo,
+así que II.1--II.4 valen con cualquier reparto de órdenes.
+\item[b)] \textit{Dónde importa.} Cuando se compara el orden de los puntos de una recta (fondo $o$) con el
+de las rectas de un haz (fondo $Z$). Por ejemplo, la Definición~\ref{OF.D borde} ordena el haz de $P$ con
+la separación del fondo $P$.
+\item[c)] \textit{No hace falta un axioma.} Es una propiedad de $\sep$, como (O1) y (O2). Si se la quiere
+pedir, reemplaza a (O2) en lugar de sumarse: por la Proposición~\ref{EF.P coherencia}~b), (O1) con la
+coherencia entre niveles implica (O2). La condición resultante es estrictamente más fuerte
+(Corolario~\ref{EF.C independencia}). Si $\K$ es ordenado, $\Lin\K$, $\Af\K$ y $\Dos\,\K$ tienen
+separaciones que la cumplen, en todo nivel: las de un solo orden.
+\item[d)] \textit{Cuántas hay.} Por el resultado clásico de la Observación~\ref{OF.O clasico}, sobre cada
+fondo de $\Lin\K$ las separaciones con (O1) y (O2) corresponden a los órdenes de $\K$. Con él, las
+separaciones compatibles de $\Lin\K$ son exactamente las mixtas $\sep_\sigma$ (en las rectas), y las
+coherentes entre niveles son tantas como órdenes tiene $\K$: una para $\Q$ y para $\R$, dos para
+$\Q(\sqrt2)$. Esta correspondencia es citada; los teoremas de la sección están en Lean.
+\item[e)] \textit{Qué no se decide.} En $\Lin\K$, si hay una separación compatible, hay una coherente entre
+niveles (por el Teorema~\ref{OF.T general}, $\K$ es ordenable, y basta usar un solo orden). No se decide aquí si eso vale en todo
+modelo del sistema mínimo.
+\end{itemize}
+\end{obs}

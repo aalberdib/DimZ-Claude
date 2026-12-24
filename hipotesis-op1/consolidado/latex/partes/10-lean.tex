@@ -4,7 +4,7 @@
 
 El proyecto Lean que acompaña a este documento está organizado en bibliotecas:
 \texttt{Dimz} (estructura, axiomas, operadores, modelos e independencia), \texttt{Hilbert} (grupo I
-sobre un fondo y ventanas-plano sin Desargues), \texttt{HilbertIIIV} (Desargues espacial y en todo plano de un espacio; anillo de coordenadas con tres puntos por recta, planos pequeños, el plano $K^2$, el anillo de $\Lin\K$, orden y continuidad en coordenadas), \texttt{EspacioKn} (el espacio $K^n$ y el teorema de Veblen--Young completo), \texttt{CongruenciaIII} (grupo III de Hilbert en coordenadas), \texttt{Consolidado} (sistema mínimo y resumen), \texttt{Canedo} (modelo monoidal y
+sobre un fondo y ventanas-plano sin Desargues), \texttt{HilbertIIIV} (Desargues espacial y en todo plano de un espacio; anillo de coordenadas con tres puntos por recta, planos pequeños, el plano $K^2$, el anillo de $\Lin\K$, orden y continuidad en coordenadas), \texttt{EspacioKn} (el espacio $K^n$ y el teorema de Veblen--Young completo), \texttt{AnillosFondos} (comparación de los anillos de ventanas sobre fondos y con alturas distintos), \texttt{CongruenciaIII} (grupo III de Hilbert en coordenadas), \texttt{OrdenCongruenciaKn} (orden y grupo III en el espacio $K^n$), \texttt{Consolidado} (sistema mínimo y resumen), \texttt{Canedo} (modelo monoidal y
 familia de ortantes), \texttt{IndepD} y \texttt{BaseMin} (base mínima con el Ax3$^+$: condición~D, normalización y D0--D2 como teoremas), \texttt{Ax3Debil} (el Ax3 por predecesores y sucesores: formas equivalentes, el Ax3$^+$ como teorema, límites, base sin la condición~D y grupo I con solo el Ax3.b), \texttt{Resto} (retículo, defecto
 de distributividad y regularidad pivotal), \texttt{DistribMin} (recíproco de Dedekind, condición mínima estructural y distributividad de LibreP), \texttt{SinRombos} (subretículos sin rombos), \texttt{Secciones} (Secciones~\ref{sec.conjuntista}
 a~\ref{sec.lineal}), \texttt{Orden} y \texttt{OrdenFinal} (separación, grupo II y orden en cada modelo), \texttt{OrdenLinK} (orden en $\Lin\K$ para todo cuerpo), \texttt{PaschAxO2} (Pasch en las cartas equivale a (O2)), \texttt{OrdenFondos} (orden entre fondos y coherencia entre niveles), \texttt{Ax1Orden} (Ax1 con orden), \texttt{OperadorP} (pares sin cota inferior común), \texttt{Transitividad}
@@ -27,7 +27,7 @@ Axioma~\ref{6.A Ax3}, Definición~\ref{6.D Ax3 completo} & \lean{Ax3aPred}, \lea
 Proposición~\ref{6.P Ax3 orden} & \lean{ax3O\_iff\_ax3Orden} \\ \hline
 Proposición~\ref{6.P formas Ax3} & \lean{uno\_iff\_libre}, \lean{uno\_iff\_lejos}, \lean{uno\_iff\_pred}, \lean{unob\_iff\_libre}, \lean{unob\_iff\_lejos}, \lean{unob\_iff\_suc} \\ \hline
 Teorema~\ref{6.T construccion} & \lean{pred\_de\_uno}, \lean{suc\_de\_uno}, \lean{ax3b\_iff\_uno} \\ \hline
-Teorema~\ref{9.T fundamental}, Proposición~\ref{9.P Mm} & \lean{Dimz.Congruencia.fundamental}, \lean{cong\_por\_un\_nivel}, \lean{u\_por\_un\_nivel}, \lean{cong\_iff\_tSup}, \lean{M\_eq\_iff}, \lean{m\_eq\_iff} \\ \hline
+Teorema~\ref{9.T fundamental}, Proposición~\ref{9.P Mm} & \lean{Dimz.Congruencia.fundamental}, \lean{fundamental\_pred}, \lean{cong\_de\_uSup\_suc}, \lean{cong\_de\_uInf\_pred}, \lean{cong\_por\_un\_nivel}, \lean{u\_por\_un\_nivel}, \lean{cong\_iff\_tSup}, \lean{M\_eq\_iff}, \lean{m\_eq\_iff} \\ \hline
 Proposición~\ref{6.P Ax4} & \lean{ley\_cadenas}, \lean{ley\_modular\_dedekind} \\ \hline
 Teorema~\ref{6.T Ax5 derivado} & \lean{axDireccion\_iff\_ax5i} \\ \hline
 Teorema~\ref{6.T formula unificada} & \lean{formula\_unificada}, \lean{formula\_unificada\_minimo} \\ \hline
@@ -61,11 +61,27 @@ Teorema~\ref{H.T anillo unico} & \lean{EspAf.sumaE\_origen}, \lean{EspAf.mulE\_o
 Teorema~\ref{H.T vy completo} & \lean{EspAf.isoTotal}, \lean{nivel\_dim}, \lean{ventana\_de\_subespacios}, \lean{veblen\_young} \\ \hline
 Proposición~\ref{H.P Rn} & \lean{EspAf.espacio\_de\_anillo}, \lean{espacio\_Rn} \\ \hline
 Proposición~\ref{H.P lin Kn} & \lean{lin\_ventanas\_en\_todo\_nivel}, \lean{lin\_ventana\_Kn}, \lean{lin\_espacio\_Kn} \\ \hline
+Teorema~\ref{H.T anillo orden}, Proposición~\ref{H.P solape} & \lean{anillo\_de\_orden}, \lean{Coord.unico}, \lean{Coord.sub}, \lean{Coord.altura}, \lean{solape}, \lean{Coord.traslado} \\ \hline
+Lema~\ref{H.L enlace}, Teorema~\ref{H.T mismo fondo} & \lean{Enl.trans}, \lean{union}, \lean{mismo\_fondo}, \lean{mismo\_fondo\_distintos} \\ \hline
+Corolario~\ref{H.C criterio}, Proposición~\ref{H.P mismo techo} & \lean{criterio\_general}, \lean{mismo\_techo}, \lean{mismo\_techo\_general} \\ \hline
+Teorema~\ref{H.T un anillo} & \lean{Tiene.sube}, \lean{anillos\_iguales}, \lean{anillo\_del\_modelo}, \lean{anillo\_del\_modelo\_minimo} \\ \hline
+Corolario~\ref{H.C un anillo modelos} & \lean{lin\_coord}, \lean{afin\_coord}, \lean{dosH\_coord}, \lean{grueso\_clase\_lin}, \lean{grueso\_clase\_afin}, \lean{grueso\_clase\_dosH} \\ \hline
+Teorema~\ref{H.T dos anillos} & \lean{dosAnillos\_minimo}, \lean{dos\_anillos}, \lean{dos\_anillos\_distintos}, \lean{no\_grueso}, \lean{ejemplo\_real\_complex} \\ \hline
+Teorema~\ref{H.T ventana arbitraria} & \lean{modelo\_de\_orden}, \lean{ventana\_arbitraria} \\ \hline
+Teorema~\ref{H.T solape chico} & \lean{Pega.pareja}, \lean{solape\_modelo}, \lean{solape\_uno}, \lean{solape\_dos}, \lean{solape\_dos\_cardinal}, \lean{solape\_dos\_finito}, \lean{ejemplo\_solape\_dos} \\ \hline
 Teorema~\ref{H.T congruencia} & \lean{entre\_iff}, \lean{conmutativo}, \lean{pitagorico}, \lean{existe\_III}, \lean{congruencia\_iff}, \lean{congruencia\_en\_ventana} \\ \hline
 Proposición~\ref{H.P congruencia partes} & \lean{sin\_transporte\_carta}, \lean{Coo.sin\_transporte}, \lean{Coo.transporte\_iff}, \lean{representacion} \\ \hline
 Teorema~\ref{H.T congruencia dato} & \lean{congruencia\_no\_unica}, \lean{no\_invariante}, \lean{ortogonalidad\_de\_III}, \lean{iota\_determina}, \lean{perp\_iff} \\ \hline
 Corolario~\ref{H.C congruencia continuidad} & \lean{congruencia\_arq}, \lean{congruencia\_completa} \\ \hline
 Ejemplo~\ref{H.E congruencia} & \lean{no\_racional}, \lean{si\_real} \\ \hline
+Teoremas~\ref{H.T orden Kn}, \ref{H.T lados Kn} & \lean{EspAf.orden\_espacio}, \lean{EspAf.coordenada\_lado}, \lean{EspAf.dos\_lados\_objeto} \\ \hline
+Teorema~\ref{H.T separaciones Kn} & \lean{EspAf.separacion\_unica}, \lean{EspAf.puntosDe}, \lean{EspAf.exists\_separacion} \\ \hline
+Teorema~\ref{H.T congruencia Kn} & \lean{HilbertIIIE}, \lean{tieneIIIE\_iff}, \lean{EspAf.espacio\_III}, \lean{EspAf.espacio\_III\_plano}, \lean{EspAf.espacio\_III\_arq}, \lean{EspAf.espacio\_III\_completa} \\ \hline
+Teorema~\ref{H.T base Kn} & \lean{representacionE}, \lean{congruencia\_de\_base}, \lean{EspAf.congruencia\_en\_coordenadas}, \lean{EspAf.espacio\_no\_unica} \\ \hline
+Proposición~\ref{H.P III4 Kn} & \lean{III4\_iff}, \lean{III4\_base\_iff}, \lean{EspAf.III4\_en\_espacio} \\ \hline
+Teorema~\ref{H.T dato Kn} & \lean{Ortocompl}, \lean{Ortocompl.nivel}, \lean{EspAf.ortocomplemento\_de\_III}, \lean{EspAf.ortocomplemento\_determina} \\ \hline
+Teorema~\ref{H.T fondos Kn} & \lean{EspAf.restringe\_objeto}, \lean{EspAf.restringe\_plano}, \lean{Ortocompl.sube}, \lean{Ortocompl.baja}, \lean{EspAf.entre\_fondo}, \lean{EspAf.congruencia\_fondo} \\ \hline
+Proposición~\ref{H.P congruencia lin Kn} & \lean{lin\_congruencia}, \lean{lin\_real}, \lean{lin\_racional}, \lean{lin\_real\_todo\_nivel} \\ \hline
 Proposición~\ref{8.P p} & \lean{prop11\_2a}, \lean{prop11\_2b}, \lean{prop11\_2c}, \lean{prop11\_2d}, \lean{prop11\_2\_minimo} \\ \hline
 Proposición~\ref{8.P paralelas} & \lean{paraleloDir\_equiv}, \lean{dirLe\_trans}, \lean{cadena\_dir}, \lean{paraleloO\_de\_dir} \\ \hline
 Teorema~\ref{8.T Playfair unicidad} & \lean{playfair\_unicidad} \\ \hline

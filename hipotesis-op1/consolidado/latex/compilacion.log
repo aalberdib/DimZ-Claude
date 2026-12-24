@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.18)  24 DEC 2026 14:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.18)  24 DEC 2026 15:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -494,952 +494,1088 @@ LaTeX Info: Redefining \% on input line 1.
 [24] [25] [26] [27] [28] [29
 
 ] [30] [31]
-Underfull \hbox (badness 2150) in paragraph at lines 1347--1354
+Underfull \hbox (badness 2150) in paragraph at lines 1350--1357
 \OT1/cmr/m/n/12 Con ^^Sel to-da ven-ta-na de al-tu-ra 4 cum-plir^^S^^Pa GI1--GI
 8 (\OT1/cmtt/m/n/10.95 toda[]ventana[]generada\OT1/cmr/m/n/12 ).
  []
 
 
-Underfull \hbox (badness 1168) in paragraph at lines 1347--1354
+Underfull \hbox (badness 1168) in paragraph at lines 1350--1357
 []\U/msb/m/n/12 K$ \OT1/cmr/m/n/12 lo cum-ple (\OT1/cmtt/m/n/10.95 lin[]complem
 entos\OT1/cmr/m/n/12 ), pe-ro $\U/msb/m/n/12 Q[]$ \OT1/cmr/m/n/12 y los mo-de-l
 os de ex-po-nen-tes no
  []
 
-[32] [33] [34] [35] [36] [37] [38] [39] [40] [41] [42] [43] [44] [45] [46]
-[47]
-Underfull \hbox (badness 10000) in paragraph at lines 2164--2165
+[32] [33] [34] [35] [36] [37] [38] [39] [40] [41] [42] [43] [44]
+Underfull \hbox (badness 1436) in paragraph at lines 2054--2054
+[]|\OT1/cmr/m/n/12 El te-cho y un hi-per-plano, con
+ []
+
+[45] [46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56]
+Underfull \hbox (badness 10000) in paragraph at lines 2629--2630
 []
  []
 
-[48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58] [59] [60] [61] [62]
-[63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77]
-[78] [79] [80]
-Underfull \hbox (badness 1082) in paragraph at lines 3743--3744
+[57] [58] [59] [60] [61] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71]
+[72] [73] [74] [75] [76] [77] [78] [79] [80] [81] [82] [83] [84] [85] [86]
+[87] [88] [89]
+Underfull \hbox (badness 1082) in paragraph at lines 4210--4211
 []\OT1/cmr/m/it/12 Un iso-mor-fis-mo de or-den
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 3763--3763
+Underfull \hbox (badness 1997) in paragraph at lines 4230--4230
 []|$\U/msb/m/n/12 Q[]$\OT1/cmr/m/n/12 , $\U/msb/m/n/12 Z[]$\OT1/cmr/m/n/12 , DF
 U,
  []
 
 
-Underfull \hbox (badness 2245) in paragraph at lines 3763--3763
+Underfull \hbox (badness 2245) in paragraph at lines 4230--4230
 \OT1/cmr/m/n/12 mo-noi-dal, or-tan-
  []
 
-[81] [82] [83] [84] [85] [86] [87] [88] [89] [90] [91] [92] [93] [94
+[90] [91] [92] [93] [94] [95] [96] [97] [98] [99] [100] [101] [102] [103
 
-] [95]
-[96] [97] [98]
-Underfull \hbox (badness 2103) in paragraph at lines 4587--4590
+]
+[104] [105] [106] [107]
+Underfull \hbox (badness 2103) in paragraph at lines 5055--5058
 []\OT1/cmr/m/it/12 Observaci^^Son \OT1/cmr/m/n/12 19.14 (Las le-yes ge-ne-ra-le
 s fa-llan sin la con-di-ci^^Son)\OT1/cmr/m/it/12 . []\OT1/cmr/m/n/12 En el rom-
 bo
  []
 
-[99] [100] [101] [102] [103]
+[108] [109] [110] [111] [112]
 
 Package amsmath Warning: Bracket group [A;R\rangle &=\{B: BuR,\ \delta B=\delta
  A,\ \delta (A\Up B)=\delta R\},\\ \langle A;R] at formula start!
 (amsmath)                It could be a misspelled positional argument.
 (amsmath)                If it belongs to the formula add a \relax in
-(amsmath)                front to hide it on input line 4811.
+(amsmath)                front to hide it on input line 5279.
 
-[104] [105] [106] [107] [108] [109] [110] [111] [112] [113] [114] [115]
-[116] [117] [118
+[113] [114] [115] [116] [117] [118] [119] [120] [121] [122] [123] [124]
+[125] [126] [127
 
-] [119] [120] [121] [122] [123]
-Underfull \hbox (badness 4967) in paragraph at lines 5775--5775
+] [128] [129] [130] [131] [132]
+Underfull \hbox (badness 4967) in paragraph at lines 6265--6265
 []|\OT1/cmr/m/n/12 no se-can-tes $\OMS/cmsy/m/n/12 6\OT1/cmr/m/n/12 =$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5777--5777
+Underfull \hbox (badness 10000) in paragraph at lines 6267--6267
 []|\OT1/cmr/m/n/12 geometr^^S^^Pa hi-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5779--5779
+Underfull \hbox (badness 10000) in paragraph at lines 6269--6269
 []|\OT1/cmr/m/n/12 sin en-vol-ven-te
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5780--5780
+Underfull \hbox (badness 10000) in paragraph at lines 6270--6270
 []|\OT1/cmr/m/n/12 Completaci^^Son
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5782--5782
+Underfull \hbox (badness 10000) in paragraph at lines 6271--6271
+[]|$[]\U/msb/m/n/12 K[] \OMS/cmsy/m/n/12 ^^B
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6272--6272
+[]|\OT1/cmr/m/n/12 Pegados
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6274--6274
 []|\OT1/cmr/m/n/12 independencia
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5783--5783
+Underfull \hbox (badness 10000) in paragraph at lines 6275--6275
 []|\OT1/cmr/m/n/12 independencia
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5784--5784
+Underfull \hbox (badness 10000) in paragraph at lines 6276--6276
 []|$[][]$\OT1/cmr/m/n/12 : Ax3.a;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5786--5786
+Underfull \hbox (badness 10000) in paragraph at lines 6278--6278
 []|\OT1/cmr/m/n/12 independencia
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5787--5787
+Underfull \hbox (badness 10000) in paragraph at lines 6279--6279
 []|\OT1/cmr/m/n/12 independencia
  []
 
-[124] [125]
-Underfull \hbox (badness 10000) in paragraph at lines 5826--5826
+[133] [134]
+Underfull \hbox (badness 10000) in paragraph at lines 6318--6318
 []|\OT1/cmtt/m/n/10.95 uno[]iff[]libre\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 uno
 []iff[]lejos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 uno[]iff[]pred\OT1/cmr/m/n/12
  ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5828--5828
+Underfull \hbox (badness 10000) in paragraph at lines 6320--6320
 []|\OT1/cmr/m/n/12 Teorema 7.2[], Pro-po-si-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5828--5828
+Underfull \hbox (badness 10000) in paragraph at lines 6320--6320
 []|\OT1/cmtt/m/n/10.95 Dimz.Congruencia.fundamental\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5833--5833
+Underfull \hbox (badness 10000) in paragraph at lines 6320--6320
+\OT1/cmtt/m/n/10.95 fundamental[]pred\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 cong
+[]de[]uSup[]suc\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6320--6320
+\OT1/cmtt/m/n/10.95 cong[]de[]uInf[]pred\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 c
+ong[]por[]un[]nivel\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6325--6325
 []|\OT1/cmtt/m/n/10.95 pred[]secante\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 ax3aS
 ec[]de[]uno\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 ax3a[]iff[]uno\OT1/cmr/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5834--5834
+Underfull \hbox (badness 10000) in paragraph at lines 6326--6326
 []|\OT1/cmtt/m/n/10.95 minimo[]iff[]pred\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 m
 inimo[]iff[]uno\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5835--5835
+Underfull \hbox (badness 10000) in paragraph at lines 6327--6327
 []|\OT1/cmtt/m/n/10.95 sin[]ax4[]no[]basta\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95
  sin[]ax5[]no[]basta\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5835--5835
+Underfull \hbox (badness 10000) in paragraph at lines 6327--6327
 \OT1/cmtt/m/n/10.95 Ram.ram[]falla\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 cercano
 s[]no[]bastan[]a\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 5837--5837
+Underfull \hbox (badness 1210) in paragraph at lines 6329--6329
 []|\OT1/cmtt/m/n/10.95 tabla[]ax1\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 tabla[]a
 x2b\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 tabla[]ax3a\OT1/cmr/m/n/12 , \OT1/cmtt
 /m/n/10.95 tabla[]ax3b\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5837--5837
+Underfull \hbox (badness 10000) in paragraph at lines 6329--6329
 \OT1/cmtt/m/n/10.95 tabla[]ax4\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 tabla[]ax5i
 \OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 tabla[]consistencia\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5838--5838
+Underfull \hbox (badness 10000) in paragraph at lines 6330--6330
 []|\OT1/cmr/m/n/12 Teorema 10.6[], Co-ro-la-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5838--5838
+Underfull \hbox (badness 10000) in paragraph at lines 6330--6330
 []|\OT1/cmtt/m/n/10.95 Pre.base[]iff[]pred\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95
  Pre.d1[]de[]pred\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 1286) in paragraph at lines 5838--5838
+Underfull \hbox (badness 1286) in paragraph at lines 6330--6330
 \OT1/cmtt/m/n/10.95 Pre.d2[]de[]pred\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Pre.b
 ase[]iff\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Pre.clasico[]iff\OT1/cmr/m/n/12 ,
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5838--5838
+Underfull \hbox (badness 10000) in paragraph at lines 6330--6330
 \OT1/cmtt/m/n/10.95 Pre.base[]estructura\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 P
 re.base[]D1[]D2\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5839--5839
+Underfull \hbox (badness 10000) in paragraph at lines 6331--6331
 []|\OT1/cmtt/m/n/10.95 Pre.base[]independiente\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5840--5840
+Underfull \hbox (badness 10000) in paragraph at lines 6332--6332
 []|\OT1/cmtt/m/n/10.95 GI1\OT1/cmr/m/n/12 , ..., \OT1/cmtt/m/n/10.95 GI8\OT1/cm
 r/m/n/12 , \OT1/cmtt/m/n/10.95 sep[]hered\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5840--5840
+Underfull \hbox (badness 10000) in paragraph at lines 6332--6332
 \OT1/cmtt/m/n/10.95 existe[]espacio\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Hilber
 tB.hilbert[]solo[]b\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5843--5843
+Underfull \hbox (badness 10000) in paragraph at lines 6335--6335
 []|\OT1/cmtt/m/n/10.95 desargues[]espacial\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95
  paso[]espacial\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 2662) in paragraph at lines 5844--5844
+Underfull \hbox (badness 2662) in paragraph at lines 6336--6336
 []|\OT1/cmtt/m/n/10.95 instProducto\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 produc
 to[]sistema\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 existe[]nivel\OT1/cmr/m/n/12 ,
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5844--5844
+Underfull \hbox (badness 10000) in paragraph at lines 6336--6336
 \OT1/cmtt/m/n/10.95 Sub.generada[]plano\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 de
 sargues[]inc[]de[]ventana\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5844--5844
+Underfull \hbox (badness 10000) in paragraph at lines 6336--6336
 \OT1/cmtt/m/n/10.95 ventana[]plano[]sin[]desargues\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5845--5845
+Underfull \hbox (badness 10000) in paragraph at lines 6337--6337
 []|\OT1/cmtt/m/n/10.95 desargues[]paralelas\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
 5 tr[]unico\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5845--5845
+Underfull \hbox (badness 10000) in paragraph at lines 6337--6337
 \OT1/cmtt/m/n/10.95 tercera[]paralela\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 T[]r
 ep\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 T[]cambio\OT1/cmr/m/n/12 , \OT1/cmtt/m/
 n/10.95 T[]conm\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5847--5847
+Underfull \hbox (badness 10000) in paragraph at lines 6339--6339
 []|\OT1/cmtt/m/n/10.95 desPl[]de[]ventana\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 puntos[]de[]ventana\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5850--5850
+Underfull \hbox (badness 10000) in paragraph at lines 6342--6342
 []|\OT1/cmtt/m/n/10.95 lin[]generada\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 lin[]
 tresPuntos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 lin[]card\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 1173) in paragraph at lines 5852--5852
+Underfull \hbox (badness 1173) in paragraph at lines 6344--6344
 []|\OT1/cmtt/m/n/10.95 vec[]existe\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 indep\O
 T1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 suma[]vec\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10
 .95 mul[]vec\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 psi[]biy\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5853--5853
+Underfull \hbox (badness 10000) in paragraph at lines 6345--6345
 []|\OT1/cmtt/m/n/10.95 dos[]lados\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 entre[]t
 rans\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 infinitos\OT1/cmr/m/n/12 , \OT1/cmtt/
 m/n/10.95 persp2\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 5519) in paragraph at lines 5853--5853
+Underfull \hbox (badness 5519) in paragraph at lines 6345--6345
 \OT1/cmtt/m/n/10.95 pos[]mul\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 anillo[]orden
 ado\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 infinitas[]de[]orden\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5854--5854
+Underfull \hbox (badness 10000) in paragraph at lines 6346--6346
 []|\OT1/cmtt/m/n/10.95 conm[]de[]arq\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 arq[]
 de[]completo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 real[]de[]arq\OT1/cmr/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5854--5854
+Underfull \hbox (badness 10000) in paragraph at lines 6346--6346
 \OT1/cmtt/m/n/10.95 real[]de[]completo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 cam
 po[]de[]arq\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5856--5856
+Underfull \hbox (badness 10000) in paragraph at lines 6348--6348
 []|\OT1/cmtt/m/n/10.95 EspAf.T[]indep\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 EspA
 f.hm[]transporte\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5857--5857
+Underfull \hbox (badness 10000) in paragraph at lines 6349--6349
 []|\OT1/cmtt/m/n/10.95 EspAf.sumaE[]asoc\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 E
 spAf.mulE[]sumaE\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5857--5857
+Underfull \hbox (badness 10000) in paragraph at lines 6349--6349
 \OT1/cmtt/m/n/10.95 EspAf.dim[]total\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 EspAf
 .isoDirec\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5857--5857
+Underfull \hbox (badness 10000) in paragraph at lines 6349--6349
 \OT1/cmtt/m/n/10.95 EspAf.direccion[]subesp\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
 5 EspAf.espacio[]Kn\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5858--5858
+Underfull \hbox (badness 10000) in paragraph at lines 6350--6350
 []|\OT1/cmtt/m/n/10.95 EspAf.sumaE[]origen\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95
  EspAf.mulE[]origen\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5859--5859
+Underfull \hbox (badness 10000) in paragraph at lines 6351--6351
 []|\OT1/cmtt/m/n/10.95 EspAf.isoTotal\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 nive
 l[]dim\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5861--5861
+Underfull \hbox (badness 10000) in paragraph at lines 6353--6353
 []|\OT1/cmtt/m/n/10.95 lin[]ventanas[]en[]todo[]nivel\OT1/cmr/m/n/12 , \OT1/cmt
 t/m/n/10.95 lin[]ventana[]Kn\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5863--5863
+Underfull \hbox (badness 10000) in paragraph at lines 6354--6354
+[]|\OT1/cmr/m/n/12 Teorema 11.36[], Pro-po-si-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6354--6354
+[]|\OT1/cmtt/m/n/10.95 anillo[]de[]orden\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 C
+oord.unico\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Coord.sub\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6355--6355
+[]|\OT1/cmtt/m/n/10.95 Enl.trans\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 union\OT1
+/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 mismo[]fondo\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 4328) in paragraph at lines 6356--6356
+[]|\OT1/cmr/m/n/12 Corolario 11.41[], Pro-po-si-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6356--6356
+[]|\OT1/cmtt/m/n/10.95 criterio[]general\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 m
+ismo[]techo\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6358--6358
+[]|\OT1/cmtt/m/n/10.95 lin[]coord\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 afin[]co
+ord\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 dosH[]coord\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6358--6358
+\OT1/cmtt/m/n/10.95 grueso[]clase[]lin\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 gru
+eso[]clase[]afin\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6359--6359
+[]|\OT1/cmtt/m/n/10.95 dosAnillos[]minimo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
+dos[]anillos\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6359--6359
+\OT1/cmtt/m/n/10.95 dos[]anillos[]distintos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
+5 no[]grueso\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6361--6361
+[]|\OT1/cmtt/m/n/10.95 Pega.pareja\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 solape[
+]modelo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 solape[]uno\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6361--6361
+\OT1/cmtt/m/n/10.95 solape[]dos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 solape[]do
+s[]cardinal\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6363--6363
 []|\OT1/cmtt/m/n/10.95 sin[]transporte[]carta\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10
 .95 Coo.sin[]transporte\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5864--5864
+Underfull \hbox (badness 10000) in paragraph at lines 6364--6364
 []|\OT1/cmtt/m/n/10.95 congruencia[]no[]unica\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10
 .95 no[]invariante\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5867--5867
+Underfull \hbox (badness 10000) in paragraph at lines 6367--6367
+[]|\OT1/cmtt/m/n/10.95 EspAf.orden[]espacio\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
+5 EspAf.coordenada[]lado\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6368--6368
+[]|\OT1/cmtt/m/n/10.95 EspAf.separacion[]unica\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/1
+0.95 EspAf.puntosDe\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6370--6370
+[]|\OT1/cmtt/m/n/10.95 representacionE\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 con
+gruencia[]de[]base\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6370--6370
+\OT1/cmtt/m/n/10.95 EspAf.congruencia[]en[]coordenadas\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6372--6372
+[]|\OT1/cmtt/m/n/10.95 Ortocompl\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Ortocompl
+.nivel\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6372--6372
+\OT1/cmtt/m/n/10.95 EspAf.ortocomplemento[]de[]III\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6373--6373
+\OT1/cmtt/m/n/10.95 Ortocompl.sube\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Ortocom
+pl.baja\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6374--6374
+[]|\OT1/cmtt/m/n/10.95 lin[]congruencia\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 li
+n[]real\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 lin[]racional\OT1/cmr/m/n/12 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6375--6375
 []|\OT1/cmtt/m/n/10.95 prop11[]2a\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 prop11[]
 2b\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 prop11[]2c\OT1/cmr/m/n/12 , \OT1/cmtt/m
 /n/10.95 prop11[]2d\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5868--5868
+Underfull \hbox (badness 10000) in paragraph at lines 6376--6376
 []|\OT1/cmtt/m/n/10.95 paraleloDir[]equiv\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 dirLe[]trans\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 cadena[]dir\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 2088) in paragraph at lines 5870--5870
+Underfull \hbox (badness 2088) in paragraph at lines 6378--6378
 []|\OT1/cmtt/m/n/10.95 afin[]dir[]iff\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 afin
 []transitivo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 libreP[]dir[]iff\OT1/cmr/m/n/
 12 ,
  []
 
 
-Underfull \hbox (badness 4792) in paragraph at lines 5873--5873
+Underfull \hbox (badness 4792) in paragraph at lines 6381--6381
 []|\OT1/cmtt/m/n/10.95 Fondo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fondo.Generad
 o\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fondo.PlayfairExiste\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5874--5874
+Underfull \hbox (badness 10000) in paragraph at lines 6382--6382
 []|\OT1/cmr/m/n/12 Teorema 13.6[], Pro-po-si-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5874--5874
+Underfull \hbox (badness 10000) in paragraph at lines 6382--6382
 []|\OT1/cmtt/m/n/10.95 Fondo.GI1\OT1/cmr/m/n/12 , ..., \OT1/cmtt/m/n/10.95 Fond
 o.GI8\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5876--5876
+Underfull \hbox (badness 10000) in paragraph at lines 6384--6384
 []|\OT1/cmtt/m/n/10.95 fondoKlein\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 fondoKle
 in[]ideal\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5876--5876
+Underfull \hbox (badness 10000) in paragraph at lines 6384--6384
 \OT1/cmtt/m/n/10.95 fondoKlein[]generado\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 a
 bierto[]klein\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5876--5876
+Underfull \hbox (badness 10000) in paragraph at lines 6384--6384
 \OT1/cmtt/m/n/10.95 klein[]hilbert[]fondo[]ideal\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5877--5877
+Underfull \hbox (badness 10000) in paragraph at lines 6385--6385
 []|\OT1/cmr/m/n/12 Ejemplo 13.12[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5877--5877
+Underfull \hbox (badness 10000) in paragraph at lines 6385--6385
 []|\OT1/cmtt/m/n/10.95 klein[]plano[]hiperbolico\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5877--5877
+Underfull \hbox (badness 10000) in paragraph at lines 6385--6385
 \OT1/cmtt/m/n/10.95 dos[]no[]secantes[]ninguna[]paralela\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5878--5878
+Underfull \hbox (badness 10000) in paragraph at lines 6386--6386
 []|\OT1/cmtt/m/n/10.95 Fondo.Concurre\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fond
 o.Ultraparalelas\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5878--5878
+Underfull \hbox (badness 10000) in paragraph at lines 6386--6386
 \OT1/cmtt/m/n/10.95 Fondo.Asintoticas\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fond
 o.no[]ambas\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5878--5878
+Underfull \hbox (badness 10000) in paragraph at lines 6386--6386
 \OT1/cmtt/m/n/10.95 concurre[]iff\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 exterior
 []existe\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 polar[]e2\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5878--5878
+Underfull \hbox (badness 10000) in paragraph at lines 6386--6386
 \OT1/cmtt/m/n/10.95 borde[]c\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 klein[]asinto
 ticas[]ultraparalelas\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5880--5880
+Underfull \hbox (badness 10000) in paragraph at lines 6388--6388
 []|\OT1/cmtt/m/n/10.95 lin[]sin[]paralelas\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95
  fondoOmega\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5880--5880
+Underfull \hbox (badness 10000) in paragraph at lines 6388--6388
 \OT1/cmtt/m/n/10.95 dos[]hiperplanos[]plano\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5880--5880
+Underfull \hbox (badness 10000) in paragraph at lines 6388--6388
 \OT1/cmtt/m/n/10.95 dos[]hiperplanos[]no[]playfair\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5881--5881
+Underfull \hbox (badness 10000) in paragraph at lines 6389--6389
 []|\OT1/cmtt/m/n/10.95 dComun[]omega\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 dComu
 n[]traza\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5881--5881
+Underfull \hbox (badness 10000) in paragraph at lines 6389--6389
 \OT1/cmtt/m/n/10.95 paraleloDir[]de[]trazas\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
 5 trazas[]comunes\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5881--5881
+Underfull \hbox (badness 10000) in paragraph at lines 6389--6389
 \OT1/cmtt/m/n/10.95 paraleloDir[]iff[]trazas\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5882--5882
+Underfull \hbox (badness 10000) in paragraph at lines 6390--6390
 []|\OT1/cmtt/m/n/10.95 alineables[]iff[]mu\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95
  infimoIdeal[]mono2\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5882--5882
+Underfull \hbox (badness 10000) in paragraph at lines 6390--6390
 \OT1/cmtt/m/n/10.95 FamiliaPuntos.fondo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5882--5882
+Underfull \hbox (badness 10000) in paragraph at lines 6390--6390
 \OT1/cmtt/m/n/10.95 FamiliaPuntos.puntos[]del[]fondo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5882--5882
+Underfull \hbox (badness 10000) in paragraph at lines 6390--6390
 \OT1/cmtt/m/n/10.95 FamiliaPuntos.ideal[]iff\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5882--5882
+Underfull \hbox (badness 10000) in paragraph at lines 6390--6390
 \OT1/cmtt/m/n/10.95 Fondo.fondo[]de[]sus[]puntos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n
 /10.95 Fondo.fondo[]iff\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5884--5884
+Underfull \hbox (badness 10000) in paragraph at lines 6392--6392
 []|\OT1/cmr/m/n/12 Definici^^Son 13.27[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5884--5884
+Underfull \hbox (badness 10000) in paragraph at lines 6392--6392
 \OT1/cmtt/m/n/10.95 TrianguloCerrado\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 famil
 iaTri\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fondo.maximo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 6608) in paragraph at lines 5885--5885
+Underfull \hbox (badness 6608) in paragraph at lines 6393--6393
 []|\OT1/cmtt/m/n/10.95 dicotomia\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 estrella\
 OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 trianguloCerrado[]omega\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5886--5886
+Underfull \hbox (badness 10000) in paragraph at lines 6394--6394
 []|\OT1/cmr/m/n/12 Corolario 13.30[], Ejem-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5886--5886
+Underfull \hbox (badness 10000) in paragraph at lines 6394--6394
 []|\OT1/cmtt/m/n/10.95 linK[]no[]degenerado[]real\OT1/cmr/m/n/12 , \OT1/cmtt/m/
 n/10.95 afin[]ideal[]iff\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5886--5886
+Underfull \hbox (badness 10000) in paragraph at lines 6394--6394
 \OT1/cmtt/m/n/10.95 klein[]oculto\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 klein[]t
 riangulo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 klein[]maximo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5887--5887
+Underfull \hbox (badness 10000) in paragraph at lines 6395--6395
 []|\OT1/cmr/m/n/12 Definici^^Son 13.32[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5887--5887
+Underfull \hbox (badness 10000) in paragraph at lines 6395--6395
 []|\OT1/cmtt/m/n/10.95 EnvolventeModular\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 V
 alMod.dicotomiaL\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 2582) in paragraph at lines 5887--5887
+Underfull \hbox (badness 2582) in paragraph at lines 6395--6395
 \OT1/cmtt/m/n/10.95 ValMod.estrellaL\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Envol
 venteModular.alin[]iff\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5888--5888
+Underfull \hbox (badness 10000) in paragraph at lines 6396--6396
 []|\OT1/cmtt/m/n/10.95 SinParalelas.lat\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Si
 nParalelas.envolvente\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5888--5888
+Underfull \hbox (badness 10000) in paragraph at lines 6396--6396
 \OT1/cmtt/m/n/10.95 SinParalelas.trianguloCerrado[]sin[]paralelas\OT1/cmr/m/n/1
 2 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5888--5888
+Underfull \hbox (badness 10000) in paragraph at lines 6396--6396
 \OT1/cmtt/m/n/10.95 envolventeOmega\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 triang
 uloCerrado[]omega'\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5889--5889
+Underfull \hbox (badness 10000) in paragraph at lines 6397--6397
 []|\OT1/cmr/m/n/12 Definici^^Son 13.35[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5889--5889
+Underfull \hbox (badness 10000) in paragraph at lines 6397--6397
 []|\OT1/cmtt/m/n/10.95 delta[]sup[]alin\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 pl
 ano[]le\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 bajo[]de[]dos[]rectas\OT1/cmr/m/n/
 12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5889--5889
+Underfull \hbox (badness 10000) in paragraph at lines 6397--6397
 \OT1/cmtt/m/n/10.95 colineal\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 estrella[]rea
 l\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 delta[]inf[]vertices\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5890--5890
+Underfull \hbox (badness 10000) in paragraph at lines 6398--6398
 []|\OT1/cmtt/m/n/10.95 maximo[]real\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fondo.
 real[]maximo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5890--5890
+Underfull \hbox (badness 10000) in paragraph at lines 6398--6398
 \OT1/cmtt/m/n/10.95 Fondo.punto[]fuera\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fon
 do.ideal[]iff[]sin[]cota\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5891--5891
+Underfull \hbox (badness 10000) in paragraph at lines 6399--6399
 []|\OT1/cmtt/m/n/10.95 falla[]en[]un[]plano\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
 5 no[]alineado[]perm\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5891--5891
+Underfull \hbox (badness 10000) in paragraph at lines 6399--6399
 \OT1/cmtt/m/n/10.95 sin[]cota[]con[]vertice\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
 5 ideal[]sin[]cota\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5892--5892
+Underfull \hbox (badness 10000) in paragraph at lines 6400--6400
 []|\OT1/cmr/m/n/12 Definici^^Son 13.39[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5892--5892
+Underfull \hbox (badness 10000) in paragraph at lines 6400--6400
 \OT1/cmtt/m/n/10.95 EnvolventeModular.haz\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 haz[]sin[]paralelas\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5893--5893
+Underfull \hbox (badness 10000) in paragraph at lines 6401--6401
 []|\OT1/cmr/m/n/12 Definici^^Son 13.42[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5893--5893
+Underfull \hbox (badness 10000) in paragraph at lines 6401--6401
 []|\OT1/cmtt/m/n/10.95 RedLocal\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 producto\O
 T1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 producto[]sistema\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5894--5894
+Underfull \hbox (badness 10000) in paragraph at lines 6402--6402
 []|\OT1/cmr/m/n/12 Ejemplo 13.44[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5894--5894
+Underfull \hbox (badness 10000) in paragraph at lines 6402--6402
 []|\OT1/cmtt/m/n/10.95 Witt.G\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Witt.M[]sist
 ema\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Witt.witt[]haz[]falla\OT1/cmr/m/n/12 ,
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5894--5894
+Underfull \hbox (badness 10000) in paragraph at lines 6402--6402
 \OT1/cmtt/m/n/10.95 Witt.witt[]no[]haz\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Wit
 t.witt[]sin[]envolvente\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5896--5896
+Underfull \hbox (badness 10000) in paragraph at lines 6404--6404
 []|\OT1/cmtt/m/n/10.95 Libre.etapa\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Libre.i
 nv[]paso\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Libre.geo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5897--5897
+Underfull \hbox (badness 10000) in paragraph at lines 6405--6405
 []|\OT1/cmtt/m/n/10.95 hilbert[]II1\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 hilber
 t[]II2\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 hilbert[]II3\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5898--5898
+Underfull \hbox (badness 10000) in paragraph at lines 6406--6406
 []|\OT1/cmtt/m/n/10.95 D[]tres[]puntos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 dos
 []puntos[]si[]D0\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5899--5899
+Underfull \hbox (badness 10000) in paragraph at lines 6407--6407
 []|\OT1/cmtt/m/n/10.95 lin[]AxO1\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 lin[]AxO2
 \OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 lin[]entre[]no[]vacio\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5900--5900
+Underfull \hbox (badness 10000) in paragraph at lines 6408--6408
 []|\OT1/cmtt/m/n/10.95 Sep'.opuestos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Sep'.
 lado\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 sep[]finito\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5901--5901
+Underfull \hbox (badness 10000) in paragraph at lines 6409--6409
 []|\OT1/cmr/m/n/12 Teorema 15.4[], Pro-po-si-
  []
 
 
-Underfull \hbox (badness 7203) in paragraph at lines 5902--5902
+Underfull \hbox (badness 7203) in paragraph at lines 6410--6410
 []|\OT1/cmr/m/n/12 Proposiciones 15.6[], 15.8[],
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5903--5903
+Underfull \hbox (badness 10000) in paragraph at lines 6411--6411
 []|\OT1/cmtt/m/n/10.95 cuadrados[]mismo[]lado\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10
 .95 sin[]orden[]si[]cuadrados\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5905--5905
+Underfull \hbox (badness 10000) in paragraph at lines 6413--6413
 []|\OT1/cmtt/m/n/10.95 DatosRecta.car[]ne[]dos\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/1
 0.95 DatosRecta.armonico\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5905--5905
+Underfull \hbox (badness 10000) in paragraph at lines 6413--6413
 \OT1/cmtt/m/n/10.95 DatosRecta.pos[]neg\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Da
 tosRecta.pos[]mul\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5906--5906
+Underfull \hbox (badness 10000) in paragraph at lines 6414--6414
 []|\OT1/cmtt/m/n/10.95 ordenable[]de[]sep\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 linK[]orden[]iff\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5910--5910
+Underfull \hbox (badness 10000) in paragraph at lines 6418--6418
 []|\OT1/cmr/m/n/12 Teorema 15.23[], Co-ro-la-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5911--5911
+Underfull \hbox (badness 10000) in paragraph at lines 6419--6419
 []|\OT1/cmtt/m/n/10.95 ax1[]independiente[]con[]orden\OT1/cmr/m/n/12 , \OT1/cmt
 t/m/n/10.95 dupLin[]orden\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5912--5912
+Underfull \hbox (badness 10000) in paragraph at lines 6420--6420
 []|\OT1/cmr/m/n/12 Teoremas 15.28[], 15.31[],
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5912--5912
+Underfull \hbox (badness 10000) in paragraph at lines 6420--6420
 []|\OT1/cmtt/m/n/10.95 sistema[]distrib[]orden[]trivial\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5912--5912
+Underfull \hbox (badness 10000) in paragraph at lines 6420--6420
 \OT1/cmtt/m/n/10.95 linOrd[]AxO1[]AxO2\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 AxO
 1[]iso\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 afin[]arriba\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5913--5913
+Underfull \hbox (badness 10000) in paragraph at lines 6421--6421
 []|\OT1/cmr/m/n/12 Definici^^Son 15.36[], Teo-re-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5913--5913
+Underfull \hbox (badness 10000) in paragraph at lines 6421--6421
 []|\OT1/cmtt/m/n/10.95 Fondo.InteriorNS\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Fo
 ndo.BordeNS\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5913--5913
+Underfull \hbox (badness 10000) in paragraph at lines 6421--6421
 \OT1/cmtt/m/n/10.95 kSep\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 secante[]dir\OT1/
 cmr/m/n/12 , \OT1/cmtt/m/n/10.95 secante[]t\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5913--5913
+Underfull \hbox (badness 10000) in paragraph at lines 6421--6421
 \OT1/cmtt/m/n/10.95 asintotica[]borde\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 ultr
 aparalela[]interior\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5913--5913
+Underfull \hbox (badness 10000) in paragraph at lines 6421--6421
 \OT1/cmtt/m/n/10.95 klein[]asintoticas[]orden\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5914--5914
+Underfull \hbox (badness 10000) in paragraph at lines 6422--6422
 []|\OT1/cmtt/m/n/10.95 iso[]perp\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 iso[]temp
 oral\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 exterior[]gen\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 5914--5914
+Underfull \hbox (badness 1210) in paragraph at lines 6422--6422
 \OT1/cmtt/m/n/10.95 ultra[]gen\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 asint[]gen\
 OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 interior[]gen\OT1/cmr/m/n/12 , \OT1/cmtt/m
 /n/10.95 borde[]gen\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5917--5917
+Underfull \hbox (badness 10000) in paragraph at lines 6425--6425
 []|\OT1/cmtt/m/n/10.95 sin[]pasch[]si[]cuadrados\OT1/cmr/m/n/12 , \OT1/cmtt/m/n
 /10.95 linC[]sin[]pasch\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 2426) in paragraph at lines 5918--5918
+Underfull \hbox (badness 2426) in paragraph at lines 6426--6426
 []|\OT1/cmr/m/n/12 Teoremas 17.2[], 17.4[], Le-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5918--5918
+Underfull \hbox (badness 10000) in paragraph at lines 6426--6426
 []|\OT1/cmtt/m/n/10.95 compatible[]porFondo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.9
 5 mezcla[]compatible\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5918--5918
+Underfull \hbox (badness 10000) in paragraph at lines 6426--6426
 \OT1/cmtt/m/n/10.95 compatible[]porFondoS\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 sepMixta[]compatible\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5919--5919
+Underfull \hbox (badness 10000) in paragraph at lines 6427--6427
 []|\OT1/cmtt/m/n/10.95 coherente[]iff[]en\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 AxO2[]de[]coherente\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5919--5919
+Underfull \hbox (badness 10000) in paragraph at lines 6427--6427
 \OT1/cmtt/m/n/10.95 AxO2S[]de[]coherenteS\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 coherente[]niveles\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5920--5920
+Underfull \hbox (badness 10000) in paragraph at lines 6428--6428
 []|\OT1/cmtt/m/n/10.95 sepMixta[]coherente[]iff\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/
 10.95 linK[]coherente[]unica\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5921--5921
+Underfull \hbox (badness 10000) in paragraph at lines 6429--6429
 []|\OT1/cmr/m/n/12 Ejemplo 17.6[], Co-ro-la-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5921--5921
+Underfull \hbox (badness 10000) in paragraph at lines 6429--6429
 []|\OT1/cmtt/m/n/10.95 sepNiveles[]compatible\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10
 .95 q2[]salto\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 7203) in paragraph at lines 5927--5927
+Underfull \hbox (badness 7203) in paragraph at lines 6435--6435
 []|\OT1/cmr/m/n/12 Proposiciones 19.3[], 19.5[],
  []
 
 
-Underfull \hbox (badness 2088) in paragraph at lines 5927--5927
+Underfull \hbox (badness 2088) in paragraph at lines 6435--6435
 []|\OT1/cmtt/m/n/10.95 D[]comparables\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 D[]c
 ero[]de[]corte\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 Diamante.D[]eq\OT1/cmr/m/n/
 12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5927--5927
+Underfull \hbox (badness 10000) in paragraph at lines 6435--6435
 \OT1/cmtt/m/n/10.95 Diamante.no[]distrib\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 r
 ombo[]lineal\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5928--5928
+Underfull \hbox (badness 10000) in paragraph at lines 6436--6436
 []|\OT1/cmr/m/n/12 Teorema 19.8[], Co-ro-la-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5928--5928
+Underfull \hbox (badness 10000) in paragraph at lines 6436--6436
 []|\OT1/cmtt/m/n/10.95 dd[]eq[]ee[]iff\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 rom
 bo[]de[]defecto\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5928--5928
+Underfull \hbox (badness 10000) in paragraph at lines 6436--6436
 \OT1/cmtt/m/n/10.95 rombo[]en[]generado\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 di
 stribEn[]iff[]sin[]rombo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5931--5931
+Underfull \hbox (badness 10000) in paragraph at lines 6439--6439
 []|\OT1/cmtt/m/n/10.95 cuatro[]puntos[]lineal\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10
 .95 prop107[]ida[]falla\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5932--5932
+Underfull \hbox (badness 10000) in paragraph at lines 6440--6440
 []|\OT1/cmtt/m/n/10.95 distrib[]arriba\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 sin
 []rombo[]libreP\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 ie[]libreP\OT1/cmr/m/n/12 
 ,
  []
 
 
-Underfull \hbox (badness 1668) in paragraph at lines 5933--5933
+Underfull \hbox (badness 1668) in paragraph at lines 6441--6441
 []|\OT1/cmr/m/n/12 Definici^^Son 19.16[], Pro-po-si-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5933--5933
+Underfull \hbox (badness 10000) in paragraph at lines 6441--6441
 []|\OT1/cmtt/m/n/10.95 Resto.SinRombos.coord\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.
 95 sin[]rombo[]coord\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5933--5933
+Underfull \hbox (badness 10000) in paragraph at lines 6441--6441
 \OT1/cmtt/m/n/10.95 maximal[]coord\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 relAtom
 []red\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5933--5933
+Underfull \hbox (badness 10000) in paragraph at lines 6441--6441
 \OT1/cmtt/m/n/10.95 Resto.SinRombos.caracterizacion\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5934--5934
+Underfull \hbox (badness 10000) in paragraph at lines 6442--6442
 []|\OT1/cmr/m/n/12 Teorema 19.20[], Ejem-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5934--5934
+Underfull \hbox (badness 10000) in paragraph at lines 6442--6442
 []|\OT1/cmtt/m/n/10.95 lin[]arriba[]no[]distrib\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/
 10.95 caracterizacion[]lin\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5934--5934
+Underfull \hbox (badness 10000) in paragraph at lines 6442--6442
 \OT1/cmtt/m/n/10.95 caracterizacion[]afin\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 
 caracterizacion[]dosH\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 2088) in paragraph at lines 5937--5937
+Underfull \hbox (badness 2088) in paragraph at lines 6445--6445
 []|\OT1/cmtt/m/n/10.95 lema[]corte\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 clase[]
 sin[]m\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 tInf[]infinito[]minimo\OT1/cmr/m/n/
 12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5939--5939
+Underfull \hbox (badness 10000) in paragraph at lines 6447--6447
 []|\OT1/cmtt/m/n/10.95 minimo[]canedo\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 mini
 mo[]dfu\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 minimo[]libreP\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5939--5939
+Underfull \hbox (badness 10000) in paragraph at lines 6447--6447
 \OT1/cmtt/m/n/10.95 minimo[]lineal\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 minimo[
 ]afin\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 minimo[]dosH\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5939--5939
+Underfull \hbox (badness 10000) in paragraph at lines 6447--6447
 \OT1/cmtt/m/n/10.95 sistema[]omega\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 sistema
 []klein\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 CMC.minimo\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5940--5940
+Underfull \hbox (badness 10000) in paragraph at lines 6448--6448
 []|\OT1/cmtt/m/n/10.95 libreP[]hilbert\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 lin
 []hilbert\OT1/cmr/m/n/12 , \OT1/cmtt/m/n/10.95 CMC.hilbert\OT1/cmr/m/n/12 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 5941--5941
+Underfull \hbox (badness 10000) in paragraph at lines 6449--6449
 []|\OT1/cmtt/m/n/10.95 Exponentes.respuesta[]negativa\OT1/cmr/m/n/12 ,
  []
 
-[126] [127] [128] [129] [130] [131] [132] [133] [134]
+[135] [136] [137] [138] [139] [140] [141] [142] [143] [144]
 (./Dimensiones_Z_opcion1_consolidado.aux
 LaTeX Info: Redefining \. on input line 8.
 LaTeX Info: Redefining \% on input line 8.
@@ -1450,13 +1586,13 @@ L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 8928 strings out of 476047
- 125555 string characters out of 5792074
- 2068975 words of memory out of 5000000
- 30799 multiletter control sequences out of 15000+600000
+ 8958 strings out of 476047
+ 126066 string characters out of 5792074
+ 2086975 words of memory out of 5000000
+ 30829 multiletter control sequences out of 15000+600000
  580543 words of font info for 131 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 57i,15n,65p,3265b,595s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,16n,65p,3265b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></usr/sh
 are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/te
@@ -1480,11 +1616,11 @@ amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
 ts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
 cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/m
 sbm10.pfb>
-Output written on Dimensiones_Z_opcion1_consolidado.pdf (135 pages, 816876 byte
+Output written on Dimensiones_Z_opcion1_consolidado.pdf (145 pages, 862135 byte
 s).
 PDF statistics:
- 560 PDF objects out of 1000 (max. 8388607)
- 371 compressed objects within 4 object streams
+ 593 PDF objects out of 1000 (max. 8388607)
+ 394 compressed objects within 4 object streams
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

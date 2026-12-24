@@ -2,6 +2,7 @@ import Ax3Debil.Independencia
 import Ax3Debil.Ramillete
 import Ax3Debil.Base
 import Ax3Debil.HilbertSoloB
+import Ax3Debil.VueltaArriba
 
 open Dimz Dimz.EstructuraConglomerado Dimz.IndepD
 #print axioms uno_iff_libre
@@ -36,3 +37,6 @@ open Dimz Dimz.EstructuraConglomerado Dimz.IndepD
 #print axioms HilbertB.hilbert_solo_b
 #print axioms HilbertB.cajaMas_hilbert
 #print axioms Dimz.Ram.ram_falla
+#print axioms cong_de_uSup_suc
+#print axioms cong_de_uInf_pred
+#print axioms fundamental_pred

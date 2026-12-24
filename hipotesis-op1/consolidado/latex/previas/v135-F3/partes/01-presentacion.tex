@@ -1,0 +1,124 @@
+% =====================================================================
+\section*{Presentación}
+\addcontentsline{toc}{section}{Presentación}
+
+La teoría \textit{Dimensiones en $\Z$} estudia estructuras cuyos objetos tienen un nivel (una
+dimensión) en $\Z$ y están relacionados por una incidencia $t$ entre niveles consecutivos. Este
+documento reúne, en forma completa y ordenada, el sistema de axiomas de la \textit{opción 1}: entre
+las maneras posibles de definir el entero $M(A,B)$, la que lo define por el orden,
+\[
+M(A,B)=\min\delta(u^*(A,B)),
+\]
+de forma dual a $m(A,B)=\max\delta(u_*(A,B))$; los teoremas que se deducen, con la idea de sus
+pruebas; la geometría que resulta (el grupo I de Hilbert generalizado, el paralelismo por dirección,
+los fondos ideales con las geometrías afín e hiperbólica, las coordenadas de Veblen--Young y, con un
+orden y una igualdad métrica como datos adicionales, los grupos II, III y V en coordenadas); la
+estructura del cociente (retículo, distributividad, regularidad pivotal y resultados de
+cardinalidad y linealización), y los modelos que cumplen el sistema o separan sus axiomas.
+
+\subsection*{Todos los niveles son enteros}
+
+Los niveles recorren todo $\Z$: en todo modelo del sistema, cada entero, positivo, cero o negativo,
+es el nivel de algún objeto (Corolario~\ref{B.C D1 D2}). En
+consecuencia:
+\begin{itemize}
+\item todos los modelos tienen objetos en todos los niveles de $\Z$, y para cada uno se indica cómo
+son sus objetos de nivel negativo (Apéndice~\ref{ap.modelos});
+\item ningún teorema supone $\delta\ge0$; cuando aparece una ``altura'' $n\in\N$ se trata de una
+\textit{diferencia} de niveles, y los niveles mismos son enteros cualesquiera;
+\item los ejemplos numéricos se dan, en lo posible, en niveles negativos, y todo ejemplo se traslada
+a cualquier nivel.
+\end{itemize}
+
+\subsection*{El sistema de axiomas}
+
+Los objetos forman una \textit{preestructura} $(\C,\delta,t)$: un conjunto con un nivel
+$\delta:\C\to\Z$ y una relación de incidencia $t$, sin otra condición
+(Definición~\ref{B.D preestructura}). El sistema, la \textit{base mínima}, tiene cinco axiomas, uno
+de ellos en dos partes, y ninguna condición de existencia aparte:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|p{9.2cm}|c|}
+\hline
+\textbf{Axioma} & \textbf{Contenido} & \textbf{Sección} \\ \hline
+Ax1 & coherencia de $t$ con la congruencia & \ref{sec.congruencia} \\
+Ax2 & incidencia: existe la menor cota superior común & \ref{sec.incidencia} \\
+Ax3 (a, b) & construcción: ningún objeto está debajo de todos los predecesores de $B$, ni encima de todos los sucesores de $A$ & \ref{sec.construccion} \\
+Ax4 & modular: si existe $m$, $M=\delta A+\delta B-m$ & \ref{sec.modular} \\
+Ax5 & dirección: los pares sin $m$ tienen debajo un par de objetos \nsnombre & \ref{sec.direccion} \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent Los seis enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes
+(Teoremas~\ref{6.T independencia} y~\ref{B.T independencia}). El Ax3 se enuncia con predecesores y
+sucesores (los objetos un nivel más abajo o más arriba en el orden $u$): sus dos partes son duales y
+no presuponen $\Up$ ni $\Dn$. Su forma completa, que baja y sube a cualquier nivel por objetos
+nuevos, es un teorema: la parte b) sale con el Ax2, y la parte a) con Ax2, Ax4 y Ax5, que hacen
+falta (Teoremas~\ref{6.T construccion}, \ref{6.T construccion a} y~\ref{6.T limites}). Las
+condiciones clásicas de una Estructura de Conglomerado no son axiomas: D0 es la forma normal de $t$
+(se obtiene quitando a $t$ los pares que no unen niveles consecutivos, sin cambiar nada más), y la
+no trivialidad (hay dos niveles distintos), D1, D2 y la existencia de objetos en todo nivel de $\Z$
+son teoremas (Teorema~\ref{B.T base} y Corolario~\ref{B.C D1 D2}); la existencia la da el Ax3.
+Varias formas más fuertes
+de los axiomas son teoremas: la existencia de cotas superiores comunes y del ínfimo
+(Teorema~\ref{4.T derivados de Ax2}), el valor de la dirección común y la fórmula unificada
+$\delta(A\Up B)=\delta A+\delta B-\mu(A,B)$ (Teoremas~\ref{6.T Ax5 derivado}
+y~\ref{6.T formula unificada}), y el Ax3$^+$, en cuya parte a) se puede pedir además que exista
+$m(A,C)$ (Teorema~\ref{6.T construccion a}).
+
+\noindent Nada en este documento agrega axiomas al sistema mínimo: las paralelas, el grupo I de
+Hilbert, los fondos ideales, la distributividad y la regularidad pivotal se tratan con definiciones y
+teoremas. El orden de la recta, y con él el grupo II de Hilbert, se trata como un dato adicional (una
+relación de separación con dos condiciones, (O1) y (O2)), porque se prueba que no se deduce ni se
+define a partir del sistema (Teorema~\ref{O.T F3}); sus dos condiciones son independientes entre sí y
+del sistema (Teorema~\ref{OF.T independencia}). Del mismo modo, la igualdad métrica del grupo III es un
+dato adicional de cada plano, y Arquímedes y Dedekind, del grupo V, son propiedades que un plano puede
+tener o no (Subsecciones~\ref{H.S orden} y~\ref{H.S congruencia}).
+
+\subsection*{Organización}
+
+\begin{itemize}
+\item \textbf{Parte I} (Secciones~\ref{sec.estructura}--\ref{sec.sistema}): la preestructura y la
+normalización de $t$, los cinco axiomas con sus consecuencias inmediatas (operadores
+$\Up$ y $\Dn$, forma completa del Ax3, dirección común y fórmula unificada), la propiedad
+fundamental de la congruencia, la base mínima y la independencia.
+\item \textbf{Parte II} (Secciones~\ref{sec.hilbert}--\ref{sec.ordenfondos}): geometría. Grupo I de
+Hilbert sobre un fondo de nivel arbitrario (teorema del sistema mínimo); Desargues en todo plano de un espacio con tres puntos por recta y ventanas-plano sin Desargues, de modo que Desargues plano no se deduce del sistema; el teorema de Veblen--Young completo: toda ventana generada de altura al menos $4$ con tres puntos por recta es el retículo de subespacios de $K^N$ para un anillo de división $K$, el plano es $K^2$, también en los planos de orden $2$ a $5$, y en $\Lin\K$ el anillo es $\K$ (en $\R^n$, $\R$); con la separación el anillo es ordenado, con Arquímedes o Dedekind es un subcuerpo de $\R$ o $\R$ mismo, y el plano admite la congruencia del grupo III si y solo si el anillo es conmutativo y pitagórico; paralelas definidas por la
+dirección común, con transitividad y unicidad de Playfair como teoremas, y su diferencia con las no
+secantes; fondos reales e ideales: sobre un fondo real el plano es proyectivo, y sobre fondos ideales
+aparecen la geometría afín (Playfair completo, que en la familia $\Omega_k$ corresponde a quitar
+exactamente un hiperplano, y donde las paralelas son las rectas con la misma traza en cada
+hiperplano quitado) y la hiperbólica (modelo de Klein, con asintóticas y ultraparalelas
+distinguidas por incidencia y por el orden); la familia $\LinO$, los fondos descritos por sus puntos y la propiedad del triángulo, que vale en todo triángulo real y no se deduce del sistema (hay modelos, en todo nivel, sin envolvente modular y sin la propiedad del triángulo); orden por separación con el grupo II de Hilbert, independencia de (O1) y
+(O2), independencia de Ax1 con el orden leído en el cociente, la equivalencia, con (O1), entre Pasch
+en todas las cartas y la invariancia por perspectividades, cuándo existe ese orden en cada modelo, y la
+independencia del orden entre fondos distintos, con la coherencia entre niveles como propiedad definida.
+\item \textbf{Parte III} (Secciones~\ref{sec.reticulo}--\ref{sec.lineal}): estructura del cociente.
+Retículo sobre una cota inferior, familias finitas y teorema de incidencia; defecto de
+distributividad, rombos, recíproco de Dedekind y condición mínima de distributividad; subretículos sin
+rombos (los localmente coordenados en $\Lin\K$, $\Af\K$ y $\Dos\,\K$); regularidad pivotal; versión
+conjuntista de los axiomas, clases y separaciones, subestructuras, cardinalidad, lema de corte,
+valores de $M$ y $m$ en un nivel y conjuntos linealizables.
+\item \textbf{Apéndices}: definición precisa de todos los modelos (\ref{ap.modelos}),
+correspondencia con Lean (\ref{ap.lean}) y problemas abiertos (\ref{ap.abiertos}).
+\end{itemize}
+
+\subsection*{Verificación formal}
+
+Los enunciados que llevan al pie la marca ``Lean:'' están demostrados en Lean 4 con la biblioteca
+Mathlib, en el proyecto que acompaña a este documento. El proyecto no contiene ningún
+\texttt{sorry}, y los resultados dependen solo de los axiomas estándar de Lean (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}). Los enunciados sin esa marca tienen la prueba
+escrita en el texto, o se citan como resultados clásicos, y se señalan como no formalizados.
+
+\subsection*{Convenciones}
+
+\begin{itemize}
+\item Definiciones, teoremas, proposiciones, lemas, corolarios, ejemplos y observaciones comparten la
+numeración, por sección. Los modelos se numeran aparte (Modelo 1, 2, \dots) en el Apéndice~\ref{ap.modelos}.
+\item ``$AuB$'' se lee ``$A$ está debajo de $B$''. Como $u$ es un preorden cuyo núcleo es $\cong$
+(Proposición~\ref{3.P Rel u de orden}), en el cociente $\C/\!\cong$ es un orden parcial.
+\item ``Nivel'' y ``dimensión'' son sinónimos: $A$ tiene nivel $x$ si $\delta(A)=x$, es decir
+$A\in[x]$.
+\end{itemize}

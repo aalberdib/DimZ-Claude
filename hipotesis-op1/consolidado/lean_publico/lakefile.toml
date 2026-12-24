@@ -1,5 +1,5 @@
 name = "consolidado"
-defaultTargets = ["Dimz", "Hilbert", "Consolidado", "Canedo", "IndepD", "BaseMin", "Congruencia", "Resto", "DistribMin", "Secciones", "Abiertos", "Orden", "OrdenFinal", "Transitividad", "OperadorP", "NoEuclidiana", "SinRombos", "PaschAxO2", "Ax1Orden", "FondosInternos", "HilbertIIIV", "OrdenFondos", "OrdenLinK", "EspacioKn", "CongruenciaIII", "Ax3Debil"]
+defaultTargets = ["Dimz", "Hilbert", "Consolidado", "Canedo", "IndepD", "BaseMin", "Congruencia", "Resto", "DistribMin", "Secciones", "Abiertos", "Orden", "OrdenFinal", "Transitividad", "OperadorP", "NoEuclidiana", "SinRombos", "PaschAxO2", "Ax1Orden", "FondosInternos", "HilbertIIIV", "OrdenFondos", "OrdenLinK", "EspacioKn", "CongruenciaIII", "Ax3Debil", "AnillosFondos", "OrdenCongruenciaKn"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -116,3 +116,11 @@ globs = ["CongruenciaIII.+"]
 [[lean_lib]]
 name = "Ax3Debil"
 globs = ["Ax3Debil.+"]
+
+[[lean_lib]]
+name = "AnillosFondos"
+globs = ["AnillosFondos.+"]
+
+[[lean_lib]]
+name = "OrdenCongruenciaKn"
+globs = ["OrdenCongruenciaKn.+"]

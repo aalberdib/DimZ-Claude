@@ -451,7 +451,7 @@ Con Ax1, Ax2 y Ax3, son equivalentes:
 \end{itemize}
 Las equivalencias entre a), c), d), e), f), g) y h) no usan Ax1.
 \end{teo}
-\Lean{Dimz.Congruencia.fundamental, cong\_por\_un\_nivel, u\_por\_un\_nivel, ax3b\_iff\_uno, cong\_iff\_tSup, tSup\_eq\_of\_cong, cong\_iff\_uSup\_todo, cong\_iff\_uInf\_todo, cong\_iff\_uSup\_existe, cong\_iff\_uInf\_existe}
+\Lean{Dimz.Congruencia.fundamental, fundamental\_pred, cong\_de\_uSup\_suc, cong\_de\_uInf\_pred, cong\_por\_un\_nivel, u\_por\_un\_nivel, ax3b\_iff\_uno, cong\_iff\_tSup, tSup\_eq\_of\_cong, cong\_iff\_uSup\_todo, cong\_iff\_uInf\_todo, cong\_iff\_uSup\_existe, cong\_iff\_uInf\_existe}
 \begin{proof}[Idea]
 De a) a c) y d): $u$ es compatible con $\cong$ en ambos extremos; c) y d) dan e) y f) (con
 $z=x+1$, $w=x-1$). La clave son las vueltas.
@@ -466,6 +466,8 @@ $C\cong J\Up C'$. Por inducción $C'uB$, y entonces $C\cong J\Up C'\,u\,B$, una 
 e) $\Rightarrow$ a). Con $C\in[z]$ y $AuC$, el Ax3$^+$.b, que sale del Ax3.b con el Ax2
 (Teorema~\ref{6.T construccion}), aplicado a $AuC$ con $w=z$ da
 $D\in[z]$ con $A\cong C\Dn D$; entonces $AuD$, por hipótesis $BuC$ y $BuD$, y $B\,u\,C\Dn D\cong A$.
+Esta vuelta usa solo Ax2 y Ax3.b, y la anterior solo Ax2 y Ax3.a (\lean{cong\_de\_uSup\_suc},
+\lean{cong\_de\_uInf\_pred}).
 
 a) $\Leftrightarrow$ b). Con Ax1, $u$ y $t$ coinciden entre niveles consecutivos, así que b) es e)
 con $z=x+1$. g) y h) son la Proposición~\ref{9.P Mm}.
