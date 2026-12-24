@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,longtable,array,xcolor}
+\newcommand{\C}{\mathcal C}\newcommand{\separa}{\mathbin{/\!/}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}\renewcommand{\arraystretch}{1.25}
+\begin{document}
+{\Large\bfseries Lista de cambios: Axiomas de Orden, Parte II}\medskip
+
+Los números de proposición son los de la copia corregida. El número de axiomas de orden no cambia: AxO1 y AxO2 reemplazan a los anteriores Ax4 y Ax5. Los nombres de la última columna son teoremas de Lean, sin \lean{sorry}; ``texto'' significa que la prueba está completa en el artículo y no se formalizó aparte.
+
+\section*{1. Cambios de contenido}
+\begin{longtable}{|P{2.6cm}|P{5.6cm}|P{6.3cm}|P{5.6cm}|P{4.3cm}|}
+\hline \textbf{Dónde} & \textbf{Qué decía} & \textbf{Qué dice} & \textbf{Por qué} & \textbf{Lean}\\ \hline\endhead
+\S5, Ax4 $\to$ AxO1 & Si $\C$ es C-linealizable: $]B,C[\,\ne\emptyset$ y $r(C)-\{C\}\ne\emptyset$. & Existe una relación $\separa$ que es una Separación en cada 1-Pivote derecho. & El C-rayo constante cumple el Ax4 y el Ax5 y no ordena nada: con él falla II.2. & \lean{constante\_orden}, \lean{constante\_no\_II2}, \lean{axO1P\_iff}\\ \hline
+\S5, Ax5 $\to$ AxO2 & $\delta(\varphi(E)\downarrow(A\uparrow C))=\delta(A)$. & La función 1-pivotal d-i seguida de la i-d conserva la Separación. & La conclusión anterior se cumple siempre, sin axiomas de orden, y no dice dónde cae el corte. & \lean{pasch\_siempre}, \lean{axO2P\_iff}\\ \hline
+\S6, Prop.\ 22 (nueva) & --- & Con AxO1, el AxO2 equivale a II.4 en toda carta. & Justifica llamarlo Axioma de Pasch. & \lean{pasch\_iff\_AxO2}\\ \hline
+\S3, Prop.\ 8 (No vacuidad) & Todo 1-Pivote derecho tiene dos objetos con $\{A,B,C\}$ 1-m-acotado. & Todo 1-Pivote derecho es no vacío, y para cada $A$ y cada $OtA$ hay un $R$ cuyo pivote tiene dos. & Falso: $A=3\cdot2^n$, $R=4\cdot2^n$ en $\mathbb Q_+$ tiene un solo objeto. La prueba suponía la conclusión. & \lean{no\_vacuidad\_todo\_nivel}, \lean{no\_vacuidad}\\ \hline
+\S3, Prop.\ 10 & Existen $B,C$ con $\Delta\{A,B,C\}$ en todo pivote. & Todo par $B\ncong C$ de un pivote cumple $\Delta\{A,B,C\}$. & Dependía de la anterior. ``Admitir ternas'' no es una hipótesis. & \lean{triang\_de\_pivote}, \lean{admite\_literal\_falla}\\ \hline
+\S3, Def.\ 2, Props.\ 6 y 7 (nuevas) & --- & Puntos, rectas y planos sobre un fondo $O$ de dimensión cualquiera; el 1-Pivote derecho es el conjunto de puntos de $R$ sobre $A\downarrow R$. & Es lo que permite enunciar todo en dimensiones negativas. & \lean{pto\_inf}, \lean{corte}, \lean{pivDer\_eq\_puntos}\\ \hline
+\S4, C-linealizable & Existe un C-rayo en cada pivote. & Hay una Separación en cada pivote; el C-rayo se obtiene de ella (Prop.\ 12). & Todo conjunto tiene un C-rayo, así que la definición no pedía nada. & \lean{existe\_rayo}, \lean{crayo\_de\_separacion}\\ \hline
+\S4, Prop.\ 13 (nueva) & Eran las condiciones a) y b) del Ax4. & Son un teorema, y además no hay primer objeto. & Salen de S6. & \lean{sin\_extremos}, \lean{sep\_finito}\\ \hline
+\S4, relaciones de orden & $B<C$ si $r(C)\subsetneq r(B)$, en todo $\C/\!\sim$. & $B<C$ si $r(B)\subsetneq r(C)$, en un pivote sin su objeto impropio. & Era la convención inversa a la del Anexo 2, y dos pivotes podían dar $B<C$ y $C<B$. & \lean{dos\_rayos\_opuestos}\\ \hline
+\S5, consistencia e independencia (nuevo) & --- & Modelo $Lin(K)$, con ejemplo en $[-4]$. AxO1 y AxO2 no se deducen de Ax1--Ax3, ni AxO2 de AxO1. & En los modelos de Canedo el orden es trivial. Muestra que los dos axiomas hacen falta. & \lean{lin\_AxO1}, \lean{lin\_AxO2}, \lean{sistema\_lineal}, \lean{AxO1\_no\_se\_deduce}, \lean{AxO2\_no\_se\_deduce} (con $\mathbb C$; el ejemplo con $\mathbb Q$ es texto)\\ \hline
+\S6, Prop.\ 17 (nueva) & Remitía a los puntos de $[0]$. & Primer grupo de Hilbert sobre todo fondo y para todo $n$. & Extiende el grupo I a dimensiones negativas. & \lean{GI1} a \lean{GI8}, \lean{sep\_hered}, \lean{existe\_espacio}\\ \hline
+\S6, II.1 a II.3 & Objetos de $[0]$. II.3: al menos uno. & Puntos propios de una carta, en cualquier dimensión. II.3: exactamente uno. & II.2 no se deducía. II.3 falla si los tres no están sobre un mismo fondo, y el axioma pide ``a lo sumo uno''. & \lean{hilbert\_II1}, \lean{hilbert\_II2}, \lean{hilbert\_II3}, \lean{II3\_falla\_todo\_nivel}\\ \hline
+\S6, II.4 & Prueba sin terminar. & Prueba completa, en tres casos. & --- & \lean{hilbert\_II4}\\ \hline
+Anexo 3 & Se interrumpía en el caso de $\mathbb R^4$. & Contraejemplo explícito en toda dimensión ($1,2,4,4/15$), caso de $\mathbb R^4$ completo y condición exacta en que la técnica vale (Prop.\ 25). & En $\mathbb R^4$, con un punto o una recta $T$, la técnica sí funciona; falla al agregar el plano alabeado $S$. & \lean{tecnica\_falla}, \lean{tecnica\_punto}, \lean{salto}; $\mathbb R^4$: texto\\ \hline
+\end{longtable}
+
+\section*{2. Correcciones en el resumen de la teoría}
+\begin{longtable}{|P{2.6cm}|P{5.6cm}|P{6.3cm}|P{5.6cm}|P{4.3cm}|}
+\hline \textbf{Dónde} & \textbf{Qué decía} & \textbf{Qué dice} & \textbf{Por qué} & \textbf{Lean}\\ \hline\endhead
+\S1, Ax2 & Inclusión $\subset$. & Igualdad. & Con $\subset$ no se puede probar $AuE$ y $BuE$. Es la versión vigente en el Proyecto. & \lean{reforzado\_iff\_niveles}\\ \hline
+\S2, ``puntos paralelos'' & Existen $A,B\in[0]$ sin $m(A,B)$. & No existen, con prueba en nota al pie. & Con Ax2, Ax3 y la definición de $M$ del artículo, $m$ existe siempre. Con la opción 1 para $M$, esta nota cambia. & \lean{mExiste\_siempre}\\ \hline
+\S2, resultado final & $B,C$ cualesquiera. & $B\ncong C$. & $(B,A\uparrow B)$ no es 1-pivotal. & \lean{prop98}, \lean{prop98\_falla}\\ \hline
+Anexo 2, dos últimas proposiciones & Orden total sin reflexividad; el cociente no tenía rayo. & Relación reflexiva y rayo del cociente definido. & Con un orden estricto $k\notin r(k)$ y no es un rayo. & \lean{EsRayo.mem\_self}, \lean{rayo\_de\_preorden}; cociente: texto\\ \hline
+Anexo 2 & ``Entre $(X,Z)$ no es lo mismo que entre $(Z,X)$''. & Se quita. & Contradecía la definición d) y la última observación. & ---\\ \hline
+\end{longtable}
+
+\section*{3. Erratas}
+\begin{itemize}\itemsep1pt
+\item \S1: ``para todo $A$'' en D1 y D2; definición de $\equiv$; $D_x,D_y$ por $D_{\delta(A)},D_{\delta(B)}$ en la relación $u$; ``$n\in\mathbb N$'' sin uso.
+\item \S2: $(A,B)$ por $(A,R)$; $m(A,B)$ por $m(A,R)$; $Pp$ por $Pp_1$; paréntesis; ``el capítulos''.
+\item \S3: ``pivote izquierdo'' por ``derecho''; $i\ne j$ y conjunto no vacío en la definición de k-m-acotado; variable mal ligada en la caracterización de $\C$; ``vió el el'', ``Geomtría''; incisos fuera de lista en la Prop.\ 9.
+\item \S4: $\langle R;A]$ por $\langle A;R]$; ``recodar''. \S6: ``$\{C,S\}$'' por ``$\{C,A\}$''.
+\item Anexo 1: $\{[A]\in\C\}$ por $\{[A]\}$; paréntesis; ``consjuntsta''. Anexo 2: $=$ por $\thicksim$ en los casos a) a g); $mrl$ por $mRl$.
+\item Anexo 3: faltaba pedir que la recta, el plano o el espacio nuevo sea distinto del dado; $A,B$ por $R,S$; $\mathbb R^5$ por $\mathbb R^4$; ``intruitivo''.
+\item Reconocimientos: ``Dr. Santiag Sologuren'' por ``Santiago''.
+\item Bibliografía: se agrega Coxeter, \textit{The Real Projective Plane}, por los axiomas de separación.
+\end{itemize}
+
+\section*{4. Lo que queda sin probar o fuera del artículo}
+\begin{itemize}\itemsep1pt
+\item Los dos axiomas no relacionan el orden sobre fondos distintos. No se sabe si todo modelo que cumple AxO1 y AxO2 admite también un orden coherente entre niveles; en $Lin(K)$ sí. No se propone otro axioma.
+\item No se incluyó que $Lin(K)$ admite orden si y solo si $K$ es ordenable, que está probado aparte (\lean{linK\_orden\_iff}).
+\item El Ax3 queda como estaba en el artículo.
+\end{itemize}
+\end{document}

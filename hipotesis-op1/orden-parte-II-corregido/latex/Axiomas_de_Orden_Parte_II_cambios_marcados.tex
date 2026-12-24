@@ -1,0 +1,1697 @@
+\documentclass[preprint,12pt]{elsarticle}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL d_old.tex   Thu Dec 24 14:53:25 2026
+%DIF ADD d_new.tex   Thu Dec 24 14:53:25 2026
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{graphics}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage[all]{xy}
+\usepackage{amsthm}
+\usepackage{ulem,lipsum}
+
+%Bibstyle
+%\usepackage[backend=biber,style=numeric, citestyle=authoryear]{biblatex}
+%\addbibresource{references.bib} 
+
+\bibpunct{(}{)}{,}{n}{}{,}
+
+%\swapnumbers
+\theoremstyle{plain}
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{defi}{Definición}
+\newtheorem{ejem}{Ejemplo}
+\newtheorem{axiom}{Axioma}
+
+\def\qed{\vbox{\hrule
+ \hbox{\vrule\hbox to 5pt{\vbox to 8pt{\vfil}\hfil}\vrule}\hrule}}
+\def\proof{\par\medbreak\noindent{\bf Prueba }\enspace}
+\def\endproof{\unskip \nobreak \hskip0pt plus 1fill \qquad \qed \par}
+
+\usepackage{tikz}
+\usepackage{tkz-graph}
+
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+%DIF 46a46
+\newcommand{\separa}{\mathbin{/\!/}} %DIF > 
+%DIF -------
+
+\renewcommand{\refname}{Referencias}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\journal{Revista Boliviana de Matemática}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+% %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{{\protect\color{red}\sout{#1}}}                      %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+\newcommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\newcommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\newcommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\newcounter{zteo}\newcounter{zprop}\newcounter{zcoro}\newcounter{zdefi}\newcounter{zejem}\newcounter{zaxiom}\newcounter{zfootnote}\newcounter{zequation}
+\newcommand{\guarda}{\setcounter{zteo}{\value{teo}}\setcounter{zprop}{\value{prop}}\setcounter{zcoro}{\value{coro}}\setcounter{zdefi}{\value{defi}}\setcounter{zejem}{\value{ejem}}\setcounter{zaxiom}{\value{axiom}}\setcounter{zfootnote}{\value{footnote}}\setcounter{zequation}{\value{equation}}}
+\newcommand{\repone}{\setcounter{teo}{\value{zteo}}\setcounter{prop}{\value{zprop}}\setcounter{coro}{\value{zcoro}}\setcounter{defi}{\value{zdefi}}\setcounter{ejem}{\value{zejem}}\setcounter{axiom}{\value{zaxiom}}\setcounter{footnote}{\value{zfootnote}}\setcounter{equation}{\value{zequation}}}
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Proyecto Dimensiones en $\mathbb{Z}$: Axiomas de Orden\\ Parte II de la propuesta de generalización de los Conceptos Primitivos de la Geometría}
+
+\author[]{Andrés Alberdi\corref{cor1}}
+
+\address{Carrera de Matemática, Facultad de Ciencias Puras. Universidad Mayor de San Andrés. \\ La Paz, Bolivia.}
+\ead{aalberdi@gmail.com}
+\cortext[cor1]{Autor}
+
+\begin{abstract}
+
+Este artículo es parte del proyecto "Dimensiones en $\mathbb{Z}$" donde se presentan propuestas para dos nuevos Axiomas de Orden, como una continuación del documento "Propuesta Inicial para Generalizar los Términos Primitivos de la Geometría" versión 6.1 \cite[Alberdi6.1]{PG6.1} del mismo autor.\\
+
+Los resultados y la terminología se basan en los documentos citados, por tanto se ruega al gentil lector tomar estos documentos como referencia previa.\\
+
+\end{abstract}
+
+\begin{keyword}
+Fundamentos de la Geometría, Teoría de la Dimensión, Geometría Axiomática, Teoría de la Incidencia. 
+\MSC 51-02, 51A05, 51P05.
+\end{keyword}
+
+\end{frontmatter}
+\noindent\fbox{\parbox{0.95\textwidth}{\textbf{Copia con los cambios marcados.} En \textcolor{red}{rojo} lo que se quita y en \textcolor{blue}{azul} lo que se agrega. Las partes reescritas muestran primero el texto anterior completo y luego el nuevo.}}\par\medskip
+
+
+\addcontentsline{toc}{section}{Introducción}
+\section{Introducción}
+
+El proyecto de investigación "Dimensiones en $\Z$" inicia el año 2015, contando con el documento inicial \cite[Alberdi3.5]{DimZ} elaborado el año 2018, que gentilmente fue publicado por la Revista Boliviana de Matemática de la UMSA el año 2020, que iniciaba con las definiciones básicas del proyecto y tenía como objetivo inicial generalizar los Axiomas de Incidencia (o Axiomas de Conexión) de la Geometría de Hilbert conforme \cite[Hilbert]{Hilbert}, pp 2-3, llegando a extender estos conceptos a cualquier dimensión positiva o negativa.\\
+
+Debemos aclarar que, dentro del Proyecto de Investigación, el artículo \cite[Alberdi3.5]{DimZ} es la versión 3.5 del mismo documento \cite[Alberdi6.1]{PG6.1}: \textit{"Propuesta Inicial Para Generalizar Los Términos Primitivos De La Geometría" (versión 6.1)}, que tuvo bastantes mejoras en términos de concepción y planteamiento. El documento \cite[Alberdi6.1]{PG6.1} terminado de elaborar el año 2021 a la fecha es el documento más actualizado.\\
+
+Es importante mencionar que la Teoría de Conglomerados de Incidencia que se describe en el documento \cite[Alberdi6.1]{PG6.1} es consistente, ya que M.Canedo encontró una infinidad de modelos que cumplen con los Axiomas 1-3 descritos más abajo, como se puede ver en los documentos \cite[Canedo2019]{Canedo} y \cite[Canedo2020]{Canedo20a}.\\
+
+Por otra parte, los conceptos clave que se invita a revisar al gentil lector son los conceptos de "Regularidad pivotal", "Conjuntos linealizables" y otros relacionados, que se encuentran en los capítulos 15 y 19 del documento \cite[Alberdi6.1]{PG6.1}.
+
+\addcontentsline{toc}{section}{1. Teoría Axiomática de Conglomerados}
+\section*{1. Teoría Axiomática de Conglomerados}
+
+En esta sección se recordarán algunos conceptos básicos de la Teoría Axiomática de Conglomerados y se definirá el contexto del presente documento.
+
+\addcontentsline{toc}{subsection}{Conglomerados y Congruencia}
+\subsection*{Conglomerados y Congruencia}
+
+	Recordemos que, en el capítulo 1 del documento \cite[Alberdi6.1]{PG6.1}, se ha definido una ``\textit{Estructura de Conglomerado}'' como una terna de la forma $(\mathcal{C},\delta,t)$, donde $\mathcal{C}$ es un conjunto no vacío, tenemos la siguiente función $\delta$
+	\begin{center}
+		$\func{\delta}{\mathcal{C}}{\Z}$
+	\end{center}
+ y una relación $t$ en $\mathcal{C}$ que cumple las siguientes condiciones:
+	\begin{itemize}
+		\item[D0)] Sean $A,B \in \mathcal{C}$ con $AtB$, entonces $\delta(B)=\delta(A)+1$
+		\item[D1)] \DIFdelbegin \DIFdel{Existen }\DIFdelend \DIFaddbegin \DIFadd{Para todo $A \in \mathcal{C}$ existen }\DIFaddend $B,C \in \mathcal{C}$ tales que $\delta(B)=\delta(A)+1, \delta(C)=\delta(A)-1$ tales que 
+		$AtB$ y $CtA$
+		\item[D2)] \DIFdelbegin \DIFdel{Existen }\DIFdelend \DIFaddbegin \DIFadd{Para todo $A \in \mathcal{C}$ existen }\DIFaddend $B,C \in \mathcal{C}$ tales que $\delta(B)=\delta(A)+1, \delta(C)=\delta(A)-1$ tales que 
+		$A\xout{t}B$ y $C\xout{t}A$ 
+	\end{itemize}
+Denotamos $AtB$ en lugar de $(A,B) \in t$ y $A\xout{t}B$ en lugar de $(A,B) \notin t$.\\
+
+Definimos $\Z(\mathcal{C})$ como el cociente $\mathcal{C} \diagup \equiv$, \DIFaddbegin \DIFadd{donde $A \equiv B$ si y solo si $\delta(A)=\delta(B)$, }\DIFaddend que es \textit{el conjunto de los $\Z$-espacios}, y a la función $\func{p}{\mathcal{C}}{\Z(\mathcal{C})}$ como la proyección de $\mathcal{C}$ en $\Z(\mathcal{C})$. La clase de equivalencia de un objeto $A \in \mathcal{C}$ se denota por $\bar{A}$.\footnote{La notación de $\mathcal{C} \diagup \equiv$ cambia un poco del documento \cite[Alberdi6.1]{PG6.1}, por los resultados que usaremos en el Anexo 1 del presente documento.}\\
+
+Definimos la función \textit{brackets} denotada por $[\:]$ conforme el siguiente diagrama conmutativo\footnote{Se observa que $\delta$ es el levantamiento de $p$ y $[\:]$}, con $[\:]\circ \delta = p$:
+	\[ \xymatrix{
+		\mathcal{C} \ar[rr]^{\delta} \ar[rd]_{p} 
+		&& \delta(\mathcal{C}) \subset \Z \ar[ld]^{[\:]}\\
+		& \Z(\mathcal{C})} \]
+
+En el capítulo 2 del documento \cite[Alberdi6.1]{PG6.1}, se ha definido además la relación de congruencia: Sean $A, A'$ con $\delta(A)=\delta(A')$, se denota $A\cong A'$ y se dice que $A$ y $A'$ \textit{son congruentes} si para todo $B$ con $\delta(A)=\delta(B)+1$ se tiene que $(BtA \Leftrightarrow BtA')$. Esta relación es de equivalencia. \\
+
+Por otra parte, se definió en el capítulo 3 la relación binaria $u$ en $\mathcal{C}$, tal que, si $A, B \in \mathcal{C}$, tenemos que $(A,B) \in u$ (denotando $AuB$) si y solo si se cumplen la siguientes condiciones:
+	\begin{itemize}
+		\item[a)] $\delta(A) \le \delta(B)$
+		\item[b)] $(\forall i \in \{\delta(A),\dots,\delta(B)\})(\exists D_i \in [i])$ tal que \\\DIFdelbegin \DIFdel{$(D_x \cong A, D_y \cong B, ((\delta(A)< \delta(B)), (i \ne \delta(B)) \Rightarrow (D_i t D_{i+1})))$
+	}\DIFdelend \DIFaddbegin \DIFadd{$D_{\delta(A)} \cong A$, $D_{\delta(B)} \cong B$ y $(i \ne \delta(B) \Rightarrow D_i t D_{i+1})$
+	}\DIFaddend \end{itemize}
+
+	Denotamos $AuB$ en lugar de $(A,B) \in u$ y $A\xout{u}B$ en lugar de $(A,B) \notin u$. \footnote{De manera similar a $t$}
+
+\addcontentsline{toc}{subsection}{Resumen de la Axiomática de Incidencia}
+\subsection*{Resumen de la Axiomática de Incidencia} 
+
+Conceptualmente denominamos \textit{Teoría de Conglomerados} o \textit{Teoría Axiomática de Conglomerados} a la teoría matemática que soporta las definiciones de Conglomerados y Estructuras de Conglomerado, los axiomas correspondientes y los resultados que correspondan a estos conceptos. Denominamos \textit{Teoría de Conglomerados de Incidencia} a la Teoría de Conglomerados circunscrita a los 3 Axiomas de incidencia (Ax1, Ax2 y Ax3), con sus correspondientes resultados.\\
+
+El documento \cite[Alberdi6.1]{PG6.1} finaliza con un resumen de la Axiomática de Incidencia que permite probar el primer conjunto de Axiomas de la Geometría de Hilbert, como se ve en \cite[Hilbert]{Hilbert}. Como recordatorio, estos Axiomas son los siguientes:
+
+\begin{description} 
+	\item[Axioma de Coherencia o Ax1] \footnote{Si bien el Axioma incluye la relación $\prec$, lo mencionado en este punto es una consecuencia inmediata del Axioma ya que $A \cong B$ equivale a $A \prec B \wedge B \prec A$} Sean $A,B \in [x]$ y $C \in [x+1]$, entonces\\
+	 $(BtC \wedge A \cong B) \Rightarrow AtC$.
+	\item[Axioma de Incidencia o Ax2] \footnote{Para revisar las definiciones de las \textit{órbitas} $u_*$ y $u^*$ se puede ver el capítulo 3 del documento \cite[Alberdi6.1]{PG6.1} y las definiciones de $m$ y $M$ se encuentran más abajo en este mismo documento.} Sean $A, B \in \mathcal{C}$:
+	\begin{itemize} 
+		\item[a)] Si $\exists m(A,B)$ entonces existe $D \in [m(A,B)]$ tal que:\\
+		\DIFdelbegin \DIFdel{$(\forall z \le min\{\delta(A),\delta(B)\})(u_*(A,B)_z \subset u_*(D)_z)$
+		}\DIFdelend \newline \DIFaddbegin \DIFadd{$(\forall z \le min\{\delta(A),\delta(B)\})(u_*(A,B)_z = u_*(D)_z)$
+		}\DIFaddend \item[b)] Existe $E \in [M(A,B)]$ tal que:\\
+		\DIFdelbegin \DIFdel{$(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z \subset u^*(E)_z)$ 
+	}\DIFdelend \newline \DIFaddbegin \DIFadd{$(\forall z \ge max\{\delta(A),\delta(B)\})(u^*(A,B)_z = u^*(E)_z)$ }\footnote{\DIFadd{Se pide la igualdad, y no solo la inclusión $\subset$, para que se cumplan $AuE$ y $BuE$, que se usan en la definición de $\uparrow$.}}
+	\DIFaddend \end{itemize} 
+	\item [Axioma de Construcción o Ax3] \footnote{Más abajo se encuentran las definiciones de $\uparrow$ y $\downarrow$, que se pueden profundizar en el capítulo 5 del documento \cite[Alberdi6.1]{PG6.1}}
+	Sean los enteros $x<y$, con $A \in [x]$ y $B \in [y]$ tales que $AuB$:
+	\begin{itemize}
+		\item[a)] $(\forall z < y)(\exists C \in [z])(B \cong (A \uparrow C))$
+		\item[b)] $(\forall w > x)(\exists D \in [w])(A \cong (B \downarrow D))$
+	\end{itemize}
+\end{description}
+
+\addcontentsline{toc}{subsection}{Ecuaciones fundamentales}
+\subsection*{Ecuaciones fundamentales}
+
+Por la importancia que tienen, se presentan las ecuaciones fundamentales de la Teoría de Conglomerados de Incidencia, que en el fondo es una sola ecuación con dos diferentes notaciones y se origina en la siguiente definición:\\
+
+Sean \DIFdelbegin \DIFdel{$n \in \N$ y }\DIFdelend los objetos $A,B \in \mathcal{C}$, definimos los siguientes enteros \footnote{Necesitamos la siguiente definición: Supongamos $X \subset \mathcal{C}$, definimos la \textit{imagen de $X$ por $\delta$} como la imagen del conjunto bajo una función:
+	$\delta(X)=\{w \in \Z : (\exists A \in X)(\delta(A)=w)\}$}: 
+	\begin{itemize}
+		\item[a)] Si $\delta(u_*(A,B)) \ne \emptyset$, definimos:\\
+		$m(A,B) = max\{w \in \Z : w \in \delta(u_*(A,B)) \}$ y\\
+		$M(A,B) = \delta(A) + \delta(B)-m(A,B)$
+		\item[b)] Si $\delta(u_*(A,B)) = \emptyset$, entonces:\\
+		$m(A,B)$ no existe y \\
+		$M(A,B) = max\{\delta(A), \delta(B)\}+1$
+	\end{itemize}
+
+Así tenemos el siguiente resultado:\\
+
+Sean $A \in [x]$ y $B \in [y]$:
+	\begin{itemize} 
+		\item[a)] Si $\nexists m(A,B)$, entonces $M(A,B)=max\{x,y\}+1$ \quad \footnote{Una igualdad similar a la presentada, aunque no generalizada se puede deducir fácilmente del teorema 1.3 en el libro \cite[Artin]{Artin}} 
+		\item[b)] Si $\exists m(A,B)$, entonces $M(A,B)=y+x-m(A,B)$ \quad \footnote{Una igualdad que tiene exactamente la misma connotación, aunque carece de generalidad, se encuentra en el teorema 1.4 del libro \cite[Artin]{Artin}.}
+	\end{itemize}
+
+De estas definiciones, más el axioma 2 y resultados relacionados, definimos los \textit{Operadores Flecha}, de la siguiente manera, sean $x,y,z \in \Z$:
+
+Sean $A \in [x]$, $B \in [y]$:
+\begin{itemize}
+ \item [a)] Si $\exists m(A,B)$, existe un único $D \in [m(A,B)]$ tal que $DuA \wedge DuB$.\\  Denominamos $A \downarrow B$ a este único $D$ \footnote{Se aclara que es único considerando $\cong$-equivalencia}.
+	\item [b)] Existe un único $E \in [M(A,B)]$ tal que
+	$AuE \wedge BuE$.\\ Denominamos $A \uparrow B$ a este único $E$ \footnote{Se aclara que también es único considerando $\cong$-equivalencia}.
+\end{itemize}
+
+Re escribiendo las ecuaciones en términos de los Operadores Flecha tenemos que, si $A,B \in \mathcal{C}$:
+\begin{itemize}
+    \item[a)] Si $\nexists m(A,B)$, entonces $\delta(A \uparrow B)=max\{\delta(A), \delta(B)\}+1$ 
+	\item[b)] Si $\exists m(A,B)$, entonces $\delta(A \uparrow B)=\delta(A)+\delta(B)-\delta(A \downarrow B)$
+\end{itemize}
+
+\addcontentsline{toc}{section}{2. Regularidad Pivotal y conceptos relacionados}
+\section*{2. Regularidad Pivotal y conceptos relacionados}
+
+En esta sección se resumen las definiciones y resultados básicos que se tienen en el \DIFdelbegin \DIFdel{capítulos }\DIFdelend \DIFaddbegin \DIFadd{capítulo }\DIFaddend 15 del documento \cite[Alberdi6.1]{PG6.1}, que servirán para estructurar los Axiomas de Orden, ampliando la Teoría de Conglomerados.\\
+
+\addcontentsline{toc}{subsection}{Regularidad Pivotal}
+\subsection*{Regularidad Pivotal}
+
+Estas propiedades fueron inspiradas por los resultados del Libro \cite[Artin]{Artin}, donde se asocian unívocamente los puntos de una recta con las rectas formadas por estos puntos y un punto fijo, en un mismo plano, siendo este punto fijo una especie de \textit{pivote}, luego este concepto se pudo generalizar para cualquier dimensión.\\
+
+Podemos ver en el desarrollo y ejemplificación de la Teoría de Conglomerados de Incidencia, que existen objetos poco intuitivos como "puntos alabeados" \footnote{$A, B \in [0]$ tales que $\delta(A \uparrow B)=2$ y $\delta(A \downarrow B$)=-2} \DIFdelbegin \DIFdel{, "puntos paralelos" }\footnote{\DIFdel{$A, B \in [0]$ tales que $\delta(A \uparrow B)=1$ pero $\nexists m(A,B)$}} %DIFAUXCMD
+\addtocounter{footnote}{-1}%DIFAUXCMD
+\DIFdelend o "rectas 2-alabeadas" \footnote{$A, B \in [1]$ tales que $\delta(A \uparrow B)=4$ y $\delta(A \downarrow B$)=-2}, \DIFaddbegin \footnote{\DIFadd{También se podría pensar en ``puntos paralelos'', es decir $P,Q \in [0]$ con $\delta(P \uparrow Q)=1$ y $\nexists m(P,Q)$, pero con los Axiomas 2 y 3 y la definición de $M$ de este documento no existen: $\exists m(P,Q)$ para todo $P,Q \in \mathcal{C}$. En efecto, supongamos $\nexists m(P,Q)$ y sean $E=P \uparrow Q$ y $w>\delta(P)$. Por Ax3.b existe $D \in [w]$ con $P \cong (E \downarrow D)$. Si hubiera $X$ con $XuD$ y $XuQ$, tendríamos $XuE$ y $XuP$; por tanto $\nexists m(D,Q)$ y $\delta(D \uparrow Q)=max\{w,\delta(Q)\}+1$. Como $PuD$, $E$ y $D$ están en $D \uparrow Q$, y $\delta(E \uparrow D)=max\{\delta(P),\delta(Q)\}+1+w-\delta(P)$. Tomando $w \ge \delta(Q)$ se obtiene $\delta(Q) \le \delta(P)$ y, por simetría, $\delta(P)=\delta(Q)$. Pero entonces, como $\nexists m(D,Q)$, también $w=\delta(D)=\delta(Q)$, lo que no es posible pues $w>\delta(P)$.}} \DIFaddend aplicando los resultados de la presente sección, se limita el estudio a objetos intuitivamente "regulares" que pueden relativamente circunscribirse a la Axiomática de Hilbert. \\
+
+En el documento \cite[Alberdi6.1]{PG6.1} en el capítulo 15 desarrollamos los siguientes conceptos y términos que serán usados en este documento. En esta sección tomaremos un par de objetos $A, R \in \mathcal{C}$:\\
+
+Sean $A$ y $R$ tales que: $\delta(R)=\delta(A)+1$, $\exists m(A,R)$ \footnote{Lo que significa que existe $A \downarrow R$} y $\delta(R \uparrow A)=\delta(R)+1$, denominamos al par ordenado \DIFdelbegin \DIFdel{$(A,B)$ }\DIFdelend \DIFaddbegin \DIFadd{$(A,R)$ }\DIFaddend como \textit{Par 1-Pivotal} \footnote{Se explica la notación y definición con \textbf{1-} delante de la nomenclatura, debido a que se tiene $\delta(R)=\delta(A)+1$ y además $\delta(R \uparrow A)=\delta(R)+1$, es decir existe solamente 1 grado de diferencia entre los $\Z$-espacios $[\delta(R \uparrow A)]$, $[\delta(R)]$ y $[\delta(A)]$. Esto más la existencia de \DIFdelbegin \DIFdel{$m(A,B)$ }\DIFdelend \DIFaddbegin \DIFadd{$m(A,R)$ }\DIFaddend implica inmediatamente que $\delta(R \downarrow A)=\delta(A)-1$}.\\
+
+Se cumplen las siguientes Propiedades de objetos pivotales, donde $(A,R)$ es un Par 1-Pivotal:
+	\begin{itemize}
+		\item[a)] $A \notin u_*(R)_{\delta(A)}$
+		\item[b)] $\delta(R \downarrow A) = \delta(A)-1$
+		\item[c)] Sea $B \in u_*(R)_{\delta(A)}$ tal que $A \uparrow B \in [\delta(R)]$, entonces \\
+		$B \cong (R \downarrow(A\uparrow B))$
+		\item[d)] Sea $S \in u^*(A)_{\delta(R)}$ tal que $\exists m(R,S)$ y $R \downarrow S \in [\delta(A)]$, entonces \\
+		$S \cong (A \uparrow(R \downarrow S))$
+	\end{itemize}
+
+Tomando $(A,R)$ un Par 1-Pivotal, definimos los siguientes conjuntos:
+	\begin{itemize}
+		\item[a)] Se llama \textit{1-Pivote Derecho} a\\
+		$ [A;R \rangle_{\delta(A)} = \{B \in u_*(R)_{\delta(A)}: A \uparrow B \in [\delta(R)] \}$
+
+		\item[b)] Se llama \textit{1-Pivote Izquierdo} a\\		
+		$ \langle A;R]_{\delta(R)} = \{S \in u^*(A)_{\delta(R)}: \exists m(R,S) \wedge R \downarrow S \in [\delta(A)] \}$	
+	\end{itemize}
+
+Algunas observaciones sencillas:
+\begin{itemize}
+	\item $[A;R \rangle_{\delta(A)} \subset u_*(R)_{\delta(A)} \subset [\delta(A)]$
+    \item $ \langle A;R]_{\delta(R)} \subset u^*(A)_{\delta(R)} \subset [\delta(R)]$
+	\item $ B \in [A;R \rangle_{\delta(A)} \Rightarrow B \cong (R \downarrow (A \uparrow B))$
+	\item $ S \in \langle A;R]_{\delta(R)} \Rightarrow S \cong (A \uparrow (R \downarrow S))$
+\end{itemize}
+
+Además unos resultados probados en el documento mencionado, que servirán más adelante, tomando $(A,R)$ un Par 1-Pivotal:
+	\begin{itemize}
+		\item[a)] Si $ B,B' \in [A;R \rangle_{\delta(A)}$ con $B \ncong B'$, entonces $B \uparrow B' \cong R$
+		\item[b)] Si $S, S' \in \langle A;R]_{\delta(R)}$ con $S \ncong S'$, entonces $\exists m(S,S')$ y $S \downarrow S' \cong A$ 
+	    \item[c)] Existe una función de Conglomerados \footnote{ Sean $(\mathcal{C},\delta,t)$ y $(\mathcal{A},\gamma,t')$ Conglomerados de Incidencia se denota $\func{f}{\mathcal{C}}{\mathcal{A}}$ y se dice que $f$ es una \textit{Función de Conglomerados} si $f$ una relación $f \subset \mathcal{C} \times \mathcal{A}$ tal que:
+        \begin{itemize}
+		\item $\forall A \in \mathcal{C}$, $\exists X \in \mathcal{A}$ tal que $(A,X) \in f$
+		\item si $(A,X), (B,Y) \in f$ tal que $A \cong_\mathcal{C} B$, entonces $X \cong_\mathcal{A} Y$
+	\end{itemize}
+    se explica en detalle en el capítulo 14 de \cite[Alberdi6.1]{PG6.1}} biyectiva \footnote{Una Función de Conglomerados es \textit{biyectiva} si su función inversa también es una Función de Conglomerados, se explica en detalle en el capítulo 14 de \cite[Alberdi6.1]{PG6.1}}:
+	   \begin{align*}
+	       \func{\varphi}{[A;R \rangle_{\delta(A)}}{\langle A;R]_{\delta(R)}}
+	   \end{align*}
+    \end{itemize}
+
+\addcontentsline{toc}{subsection}{Funciones Pivotales}
+\subsection*{Funciones Pivotales}
+
+Se tienen estas definiciones:
+	\begin{itemize}
+		\item[a)]  
+		El conjunto de \textit{Pares de 1-pivotes de $\mathcal{C}$ en $x \in \Z$}:\\
+		$Pp_1(\mathcal{C})_x = \{ (A,R) \in  [x] \times [x+1]: \exists m(A,R) \wedge \delta(R \uparrow A)=\delta(R)+1 \}$
+		\item[b)] El \textit{conjunto de pares de 1-Pivotes} de $\mathcal{C}$:\\
+		$Pp_1(\mathcal{C}) = \cup_{x \in \Z} Pp_1(\mathcal{C})_x$
+        \item[c)] Sea \DIFdelbegin \DIFdel{$(A,R) \in Pp_1\mathcal{C})$}\DIFdelend \DIFaddbegin \DIFadd{$(A,R) \in Pp_1(\mathcal{C})$}\DIFaddend , entonces:
+            \begin{align*}
+	           \varphi:& [A;R \rangle_{\delta(A)} \rightarrow \langle A;R]_{\delta(R)}\\
+	               & B \longmapsto B \uparrow A
+	        \end{align*}
+	se llama \textit{Función 1-pivotal d-i} y
+	       \begin{align*}
+	           \psi:&  \langle A;R]_{\delta(R)} \rightarrow [A;R \rangle_{\delta(A)}\\
+	           & S \longmapsto S \downarrow R
+	       \end{align*}
+	se llama \textit{Función 1-pivotal i-d}.
+    \end{itemize}
+
+Se observa así que existe una función $f$ que asigna a cada par de $Pp_1(\mathcal{C})$ un 1-Pivote Derecho y otra función $g$ que asigna al mismo par un 1-Pivote Izquierdo. Esto se observa en el siguiente gráfico\footnote{Este gráfico inspira el Concepto de \textit{regularidad} pivotal.}:
+
+	\[ \xymatrix{
+		&(A,R) \in Pp_1(\mathcal{C}) \ar@{|-{>}}[rd]^{f} \ar@{|-{>}}[ld]_{g} \\
+		\langle A;R]_{\delta(R)} \ar@{|-{>}}[rr]^{biyectiva} &&[A;R \rangle_{\delta(A)} 
+	}
+	\]
+    Ambos 1-Pivotes sobre el mismo par son conjuntos biyectivos \footnote{Es decir que existe una función biyectiva de Conglomerado entre ambos conjuntos}.\\
+	Se muestra en el capítulo 15 del documento \cite[Alberdi6.1]{PG6.1} que 
+	\[ f:(A,R) \longmapsto [A;R \rangle_{\delta(A)} \subset u_*(R)_{\delta(A)} \]
+	\[ g: (A,R) \longmapsto \langle A;R]_{\delta(R)} \subset u^*(A)_{\delta(R)}\]
+	son funciones por las definiciones de los correspondientes pivotes, que dependen solamente de $A$ y $R$.\\
+
+Finalmente tenemos el siguiente Resultado:\\
+Sea $x \in \Z$, si $(A,R) \in Pp_1(\mathcal{C})_x$, con $\func{\varphi}{[A;R \rangle_{\delta(A)}}{\langle A;R]_{\delta(R)}}$ función 1-pivotal d-i. Consideramos $B,C \in [A;R \rangle_{\delta(A)}$ \DIFaddbegin \DIFadd{con $B \ncong C$}\DIFaddend , $S:=\varphi(B)$ y $T:=\varphi(C)$, entonces \DIFdelbegin \DIFdel{$(C,S),(B,T) \in Pp(\mathcal{C})_x$}\DIFdelend \DIFaddbegin \DIFadd{$(C,S),(B,T) \in Pp_1(\mathcal{C})_x$ }\footnote{\DIFadd{La condición $B \ncong C$ es necesaria: como $BuS$, el par $(B,S)$ no es 1-pivotal.}}\DIFaddend .
+
+\addcontentsline{toc}{section}{3. Resultados previos sobre Pares Pivotales}
+\section*{3. Resultados previos sobre Pares Pivotales}
+
+En esta sección probaremos algunos resultados importantes que serán claves para poder establecer los Axiomas de Orden más adelante.
+
+\addcontentsline{toc}{subsection}{Existencia de pares pivotales}
+\subsection*{Existencia de pares pivotales}
+
+Antes de seguir debemos contar con algunos resultados preliminares, siempre considerando que estamos en el marco de una estructura de conglomerado $(\mathcal{C},\delta,t)$ que cumple los Axiomas Ax1, Ax2 y Ax3, \footnote{Observamos que si $(A,R) \in Pp_1(\mathcal{C})$ es un par 1-pivotal, se denomina a $A$ \textit{Objeto Izquierdo} y a $R$ \textit{Objeto Derecho}}, que a su vez nos permitirán tener consistencia en el planteamiento de los Axiomas:
+
+\begin{prop}{Existencia de Par Pivotal a partir del objeto izquierdo}:\label{Existencia de Par Pivotal a partir del objeto izquierdo} \\
+    Si $A \in \mathcal{C}$ entonces existe $R \in \mathcal{C}$ tal que $(A,R) \in Pp_1(\mathcal{C})$.
+\end{prop}
+
+\begin{proof}
+    Si $A \in \mathcal{C}$ entonces por la definición de $t$, existe $P \in \mathcal{C}$ tal que $PtA$, es decir $\delta(P)=\delta(A)-1$.\\
+    Así por el Ax3, existe $R \in \mathcal{C}$ con $\delta(R)=\delta(A)+1$ tal que $P \cong (A \downarrow R)$, así tenemos
+    \begin{align*}
+        \delta(A \uparrow R) &= \delta(A) + \delta(R) - \delta(A \downarrow R)\\
+        &=\delta(A) + \delta(A)+1 - \delta(P)\\
+        &=\delta(A)+\delta(A)+1-\delta(A)+1\\
+        &=\delta(A)+2\\
+        &=\delta(R)+1
+    \end{align*}
+    Así, $(A,R) \in Pp_1(\mathcal{C})$ pues: 
+    \begin{itemize}
+        \item $\exists m(A,R)$,
+        \item $\delta(R)=\delta(A)+1$ y
+        \item $\delta(A \uparrow R) = \delta(R)+1$.
+    \end{itemize}  
+\end{proof}
+
+\begin{prop}{Existencia de Par Pivotal a partir del objeto derecho}
+\label{Existencia de Par Pivotal a partir del objeto derecho} \footnote{Una especie de dual del resultado anterior.}:\\
+     Si $R \in \mathcal{C}$ entonces existe $A \in \mathcal{C}$ tal que $(A,R) \in Pp_1(\mathcal{C})$.
+\end{prop}
+
+\begin{proof}
+    Si $R \in \mathcal{C}$ entonces por la definición de $t$, existe $P \in \mathcal{C}$ tal que $PuR$ y $\delta(P)=\delta(R)-2$.\\
+    Así por el Ax3, existe $A \in \mathcal{C}$ con $\delta(A)=\delta(R)-1$ tal que $P \cong (A \downarrow R)$, luego $\delta(P)=\delta(A)-1$, así tenemos
+    \begin{align*}
+        \delta(A \uparrow R) &= \delta(A) + \delta(R) - \delta(A \downarrow R)\\
+        &=\delta(A) + \delta(A)+1 - \delta(P)\\
+        &=\delta(A)+\delta(A)+1-\delta(A)+1\\
+        &=\delta(A)+2\\
+        &=\delta(R)+1
+    \end{align*}
+    Así, $(A,R) \in Pp_1(\mathcal{C})$ pues: 
+    \begin{itemize}
+        \item $\exists m(A,R)$,
+        \item $\delta(R)=\delta(A)+1$ y
+        \item $\delta(A \uparrow R) = \delta(R)+1$.
+    \end{itemize}  
+\end{proof}
+
+En resumen, las proposiciones demostradas, nos indican que para cualquier $A \in \mathcal{C}$, existen $P, R \in \mathcal{C}$ tales que $(P,A) \in Pp_1(\mathcal{C})_{\delta(P)}$ y $(A,R) \in Pp_1(\mathcal{C})_{\delta(A)}$. Esto significa que para cualquier objeto de un Conglomerado, existen otros objetos que permiten sumergirlo en los 1-Pares Pivotales\\
+
+De esta manera:
+\begin{center}
+    $A \in \mathcal{C} \Rightarrow \exists R \in \mathcal{C}: (A,R) \in Pp_1(\mathcal{C})$\\
+    $A \in \mathcal{C} \Rightarrow \exists P \in \mathcal{C}: (P,A) \in Pp_1(\mathcal{C})$
+\end{center} 
+
+\begin{prop}{Existencia de $\downarrow$ en Pivotes:} \label{Existencia de Flecha Abajo en Pivotes}\\
+    Si $(A,R) \in Pp_1(\mathcal{C})$, sea $B \in [A;R \rangle_{\delta(A)}$, entonces\\ $\exists m(A,B)$ y $A \downarrow B \cong A \downarrow R$.
+\end{prop}
+
+\begin{proof}
+    Sea $(A,R) \in Pp_1(\mathcal{C})$ con $B \in [A;R \rangle_{\delta(A)}$, entonces se ha demostrado en \cite[Alberdi6.1]{PG6.1} que $B \cong R \downarrow (A \uparrow B)$.
+    \begin{align*}
+        Au(A \uparrow B) &\Rightarrow (R \downarrow A)u(R \downarrow(A \uparrow B))\\
+        &\Rightarrow (R \downarrow A)uB
+    \end{align*}
+    Por otra parte, $(R \downarrow A)uA$ y por tanto $\exists m(A,B)$, tal que $(R \downarrow A)u(A \downarrow B)$.\\
+    Como $B \in [A;R \rangle_{\delta(A)}$, tenemos que $\delta(A \uparrow B)=\delta(R)$, y así:
+    \begin{align*}
+        \delta(A \downarrow B) &= \delta(A)+\delta(B)-\delta(A \uparrow B)\\
+        &=\delta(A)+\delta(A)-\delta(A)-1\\
+        &=\delta(A)-1\\
+        &=\delta(A \downarrow R)
+    \end{align*}
+    De esta manera $A \downarrow B \cong A \downarrow R$.
+\end{proof}
+
+Esto implica inmediatamente que todo objeto en un 1-Pivote derecho está relacionado por $\downarrow$ con $A$ y esta relación es única para todos ellos.
+
+\begin{prop}{Existencia de $\downarrow$ de una cantidad finita de  objetos:} \label{Existencia de Flecha Abajo de una cantidad finita de  objetos}\\
+Sea $I_k=\{ 1,2,\dots,k \}$ un conjunto finito y para todo $i \in I_k$, $B_i \in [A;R \rangle_{\delta(A)}$, entonces $\exists m(A,B_1,B_2,\dots,B_k)$ y $\delta(A \downarrow \underline{\downarrow}_{i \in I_k} B_i)=\delta(A)-1$.
+\end{prop}
+
+\begin{proof}
+    Supongamos $I_k=\{ 1,2,\dots,k \}$ un conjunto finito y para todo\\ $i \in I_k$, $B_i \in [A;R \rangle_{\delta(A)}$, entonces por la proposición anterior, se cumple que  $\exists m(A,B_i)$, así procedamos por inducción.
+    \begin{itemize}
+        \item[$k=1$] Si $\exists m(A,B_1)$ entonces \\
+        $\delta(A \uparrow B_1)=\delta(A)+1$ pues $B_1 \in [A;R \rangle_{\delta(A)}$, de aquí:\\
+        $\delta(A \downarrow B_1)=\delta(A)+\delta(A)-\delta(A)-1=\delta(A)-1$
+        \item[H.I] Como Hipótesis de Inducción, supongamos que se cumple: para todo $i \in I_k$, $B_i \in [A;R \rangle_{\delta(A)}$, entonces $\exists m(A,B_1,B_2,\dots,B_k)$ y $\delta(A \downarrow \underline{\downarrow}_{i \in I_k} B_i)=\delta(A)-1$.
+        \item[$k+1$] Supongamos que para todo $i \in I_{k+1}$, $B_i \in [A;R \rangle_{\delta(A)}$, probemos que:\\ $\exists m(A,B_1,B_2,\dots,B_{k+1})$ y $\delta(A \downarrow \underline{\downarrow}_{i \in I_{k+1}} B_i)=\delta(A)-1$.\\
+        Veamos:\\
+        Por H.I. tenemos que $\exists m(A,B_1,B_2,\dots,B_k)$, además sabemos que $\exists m(A,B_{k+1})$.\\
+        Entonces $\delta(A \uparrow B_{k+1})=\delta(A)+1$ pues $B_{k+1} \in [A;R \rangle_{\delta(A)}$, de aquí:\\
+        $\delta(A \downarrow B_{k+1})=\delta(A)+\delta(A)-\delta(A)-1=\delta(A)-1$\\
+        Por H.I. tenemos también: $\delta(A \downarrow \underline{\downarrow}_{i \in I_k} B_i)=\delta(A)-1$\\
+        Como $\delta(A \downarrow R)=\delta(A)-1$, $(A \downarrow B_{k+1})u(A \downarrow R)$ y \\$(A \downarrow \underline{\downarrow}_{i \in I_k} B_i)u(A \downarrow R)$, se cumple que:\\
+        $(A \downarrow B_{k+1}) \cong (A \downarrow R) \cong (A \downarrow \underline{\downarrow}_{i \in I_k} B_i)$ y así:\\
+        $(A \downarrow B_{k+1}) \downarrow (A \downarrow \underline{\downarrow}_{i \in I_k} B_i) \cong (A \downarrow R)$, es decir, reordenando:\\
+        $\delta(A \downarrow \underline{\downarrow}_{i \in I_{k+1}} B_i)=\delta(A)-1$ y $\exists m(A,B_1,B_2,\dots,B_{k+1})$
+    \end{itemize}
+\end{proof}
+
+Esta propiedad señala que dada una cantidad finita de objetos $B_i$ en el 1-pivote \DIFdelbegin \DIFdel{izquierdo}\DIFdelend \DIFaddbegin \DIFadd{derecho}\DIFaddend , entonces existe $m$ de todos ellos con $A$ y flecha abajo generalizada de todos ellos con $A$ es $\delta(A)-1$. A continuación usaremos solo dos  elementos, como se verá más abajo, por tanto, si $B,C \in [A;R \rangle_{\delta(A)}$, entonces $\exists m(A,B,C)$ y $\delta(A \downarrow B \downarrow C)=\delta(A)-1$.\\
+
+Como un resultado inmediato de la demostración de la proposición se ve que  $(A \downarrow \underline{\downarrow}_{i \in I_{k+1}} B_i) \cong (A \downarrow R)$.\\
+
+\begin{prop}{Caracterización de $\mathcal{C}$ en Pivotes}\\
+    Sea $(\mathcal{C},\delta,t)$ una estructura de conglomerado que cumple los Axiomas 1 a 3, entonces:
+    \begin{center}
+        \DIFdelbegin \DIFdel{$\mathcal{C}=\{ B \in [A;R \rangle_{\delta(A)}: \exists (A,R) \in Pp_1(\mathcal{C}) \}$
+    }\DIFdelend \DIFaddbegin \DIFadd{$\mathcal{C}=\{ B : \exists (A,R) \in Pp_1(\mathcal{C})$ tal que $B \in [A;R \rangle_{\delta(A)} \}$
+    }\DIFaddend \end{center}
+\end{prop}
+
+\begin{proof}
+    Sea $B \in \mathcal{C}$, por definición de $t$, existen $R \in [\delta(B)+1],P \in [\delta(B)-1]$ tales que  $PtBtR$.\\
+    Por axioma 3, existe $A \in [\delta(B)]$ tal que $P \cong (A \downarrow R)$, así $\exists m(A,R)$ y se cumple que:
+    \begin{align*}
+        \delta(A \uparrow R) &= \delta(A)+\delta(R)-\delta(A \downarrow R)\\
+        &= \delta(B)+(\delta(B)+1)-(\delta(B)-1)\\
+        &= \delta(B)+2=\delta(R)+1
+    \end{align*}
+    Esto significa que $(A,R) \in Pp_1(\mathcal{C})$.\\
+    Por otra parte, como $PuA$ y $PuB$, entonces $\exists m(A,B)$ y $Pu(A \downarrow B)$.\\
+    Entonces $(A \downarrow R) u (A \downarrow B)$ por propiedad de $\downarrow$.\\
+    Además, $BuR$ implica $(A \downarrow B) u (A \downarrow R)$ por compatibilidad de $\downarrow$ y $u$. De esta manera $(A \downarrow R) \cong (A \downarrow B)$.\\
+    De allí tenemos que $\delta(A \downarrow B)=\delta(B)-1$. Así:
+    \begin{align*}
+        \delta(A \uparrow B) &= \delta(A)+\delta(B)-\delta(A \downarrow B)\\
+        &= \delta(B)+\delta(B)-(\delta(B)-1)\\
+        &= \delta(B)+1=\delta(R)
+    \end{align*}
+    Esto significa que $B \in [A;R \rangle_{\delta(A)}$.\\
+    El recíproco es trivial pues $[A;R \rangle_{\delta(A)} \subset [\delta(A)] \subset \mathcal{C}$.\\
+\end{proof}
+
+Esta propiedad caracteriza a cada objeto de $\mathcal{C}$ como inmerso dentro de un 1-Pivote Derecho y por la biyección de Conglomerados que se expuso en el capítulo anterior, también se encuentra inmerso en un 1-Pivote Izquierdo.
+
+\addcontentsline{toc}{subsection}{Definición de m-acotación}
+\subsection*{Definición de m-acotación}
+
+Aquí se definirá un nuevo concepto de m-acotación, que permita precisar más adecuadamente el Axioma 3 que es muy abierto y no cuenta con mecanismos de construcción más exactos, que permitan las demostraciones precisas que se requieren a partir de este punto.\\
+
+Además, como se \DIFdelbegin \DIFdel{vió el }\DIFdelend \DIFaddbegin \DIFadd{vio en }\DIFaddend el capítulo 7 del documento base \cite[Alberdi6.1]{PG6.1}, las pruebas de los Axiomas del primer grupo de la \DIFdelbegin \DIFdel{Geomtría }\DIFdelend \DIFaddbegin \DIFadd{Geometría }\DIFaddend de Hilbert, en muchos casos requirieron la acotación inferior dada por los "puntos"\footnote{Objetos en $[0]$.}, aspecto que se refleja en la siguiente definición, de manera mucho más amplia a la mencionada.
+
+\begin{defi}{Definición de Conjunto k-m-acotado:}\\
+    En una Estructura de Conglomerado $(\mathcal{C}, \delta, t)$ donde se cumplen los Axiomas Ax1, Ax2 y Ax3, sea $k \in \N$ ($k \ne 0$) y $I$ un conjunto finito \DIFaddbegin \DIFadd{no vacío }\DIFaddend cualquiera, para todo $i \in I$ sean los objetos no congruentes de a pares $A_i \in \mathcal{C}$,\footnote{Es decir, para todo $i,j \in I$ \DIFaddbegin \DIFadd{con $i \ne j$ }\DIFaddend se tiene que $A_i \ncong A_j$} el conjunto\\ $\{ A_i:i \in I\} \subset \mathcal{C}$ se llama \textit{Conjunto k-m-acotado} si: \\
+    $\exists m(A_i:i \in I)$ y $\delta(\underline{\downarrow}_{\:i \in I} A_i)=min\{\delta(A_i):i \in I\}-k$.\footnote{Conforme las definiciones generalizadas de $m$ y $\downarrow$ en el capítulo 10 del documento \cite[Alberdi6.1]{PG6.1}} 
+\end{defi}
+
+La motivación de esta definición es contar con un concepto de limitación inferior en construcciones de un conjunto finito de objetos usando $\downarrow$, por eso la "m" en k-m-acotado, es por el operador que permite la definición de $\downarrow$.\\
+
+Observemos que el conjunto $\{ A_i:i \in I\}$  es Conjunto k-m-acotado significa que se cumple \footnote{Se observa también que no importa el orden de los objetos en un conjunto k-m-acotado.}:
+\begin{itemize}
+    \item $(\mathcal{C},\delta,t)$ es una estructura de conglomerado que cumple los Axiomas Ax1, Ax2, Ax3.\item $I$ es finito
+    \item $\{ A_i:i \in I\} \subset \mathcal{C}$
+    \item Para todo $i,j \in I$ \DIFaddbegin \DIFadd{con $i \ne j$ }\DIFaddend se tiene que $A_i \ncong A_j$
+    \item $\exists m(A_i:i \in I)$
+    \item $\delta(\underline{\downarrow}_{\:i \in I} A_i)=min\{\delta(A_i):i \in I\}-k$
+\end{itemize}
+
+En particular para los resultados posteriores, usaremos solamente la definición con $k=1$ y con un conjunto pequeño de objetos en el mismo $\Z$-espacio, de esta manera, por ejemplo, un conjunto $\{A,B,C\} \subset [\delta(A)]$  es 1-m-acotado si $\exists m(A,B,C)$ y $\delta(A \downarrow B \downarrow C) = \delta(A)-1$.\\
+
+No es coincidencia que usemos la definición restringida solo a 1-m-acotación en lugar de una más general y que nos enmarquemos en los 1-Pares Pivotales y en $Pp_1(\mathcal{C})$, como se pudo observar en el capítulo anterior no se tiene aun una definición más general de Pares Pivotales.
+
+
+
+
+\par\guarda\begingroup\color{red}\par\medskip\noindent\hrulefill\ \textbf{Texto anterior (se reemplaza)}\ \hrulefill\par\medskip
+\begin{prop}{No vacuidad de 1-Pivotes derechos:}\\
+
+     Si $(A,R) \in Pp_1(\mathcal{C})$, entonces existen $B,C \in [A;R \rangle_{\delta(A)}$ con la condición que el conjunto $\{A,B,C\} \subset [\delta(A)]$ sea 1-m-acotado. Además $(B \uparrow C) \cong R$.
+\end{prop}
+
+\begin{proof}
+    Si $(A,R) \in Pp_1(\mathcal{C})$, entonces $\delta(R)=\delta(A)+1$, $\exists m(A,R)$ y\\ $\delta(R \uparrow A)=\delta(R)+1$. Se tiene también que $\delta(R \downarrow A)=\delta(A)-1$\\
+    Por definición de $u$, $\exists B \in u_*(R)_{\delta(A)}$ tal que $(A \downarrow R)tBtR$.\\
+    Por Ax3 $\exists C \in [\delta(A)]$ tal que $(B \uparrow C) \cong R$. De aquí $CuR$ y así tenemos que $C \in u_*(R)_{\delta(A)}$.\\
+    Como parte de la hipótesis es que $\{A,B,C\}$ sea 1-m-acotado, tenemos que $\exists m(A,B,C)$ y $\delta(A \downarrow B \downarrow C)=\delta(A)-1$. Se cumple entonces que $B \ncong C$ y que $\delta(A \downarrow B \downarrow C) u (A \downarrow C)$ de donde:
+    \begin{itemize}
+        \item $\exists m(A,C)$ y $\delta(A \downarrow C)=\delta(A)-1$.
+        \item $\exists m(A,B)$ y $\delta(A \downarrow B)=\delta(A)-1$.
+        \item $\exists m(B,C)$ y $\delta(B \downarrow C)=\delta(A)-1$.
+    \end{itemize}
+    Como $(A \downarrow R)uB$ y $(A \downarrow R)uA$ entonces $(A \downarrow R)u(A \downarrow B)$, por otra parte $BuR$ implica $(A \downarrow B)u(A \downarrow R)$, por tanto $(A \downarrow B)\cong(A \downarrow R)$.\\
+    Por otra parte, se tiene: 
+    \begin{align*}
+    \delta(A \uparrow B) &= \delta(A) + \delta(B) - \delta (A \downarrow B)\\
+    &= \delta(R) -1 + \delta(R) -1 - \delta(R) +2 =\delta(R)
+    \end{align*}
+    Por tanto $B \in [A;R \rangle_{\delta(A)}$.\\
+    Y finalmente: 
+    \begin{align*}
+    \delta(A \uparrow C) &= \delta(A) + \delta(C) - \delta (A \downarrow C)\\
+    &= \delta(R) -1 + \delta(R) -1 - \delta(R) +2 =\delta(R)
+    \end{align*}
+    Por tanto $C \in [A;R \rangle_{\delta(A)}$.\\
+\end{proof}
+
+Esta proposición nos permite contar con al menos dos objetos diferentes en cualquier 1-Pivote derecho, tales que formen un conjunto 1-m-acotado y que a su vez formen por $\uparrow$ al componente derecho ($R$).\\
+
+
+\par\endgroup\repone\begingroup\color{blue}\par\medskip\noindent\hrulefill\ \textbf{Texto nuevo}\ \hrulefill\par\medskip
+\addcontentsline{toc}{subsection}{El fondo de un 1-Pivote derecho}
+\subsection*{El fondo de un 1-Pivote derecho}
+
+Todo 1-Pivote derecho tiene una lectura geométrica directa, que usaremos en los Axiomas de Orden: es el conjunto de ``puntos'' de una ``recta'', medidos sobre un objeto común que hace el papel del vacío de la Geometría clásica. Ese objeto puede estar en cualquier $\Z$-espacio, también en los de dimensión negativa.
+
+\begin{defi}{Puntos, rectas y planos sobre un fondo:}\label{Fondo}\\
+    Sea $O \in \mathcal{C}$, que llamamos \textit{fondo}, con $\delta(O)=d \in \Z$ cualquiera. Decimos que $X \in \mathcal{C}$ con $OuX$ es:
+    \begin{itemize}
+        \item un \textit{punto sobre $O$} si $\delta(X)=d+1$,
+        \item una \textit{recta sobre $O$} si $\delta(X)=d+2$,
+        \item un \textit{plano sobre $O$} si $\delta(X)=d+3$.
+    \end{itemize}
+    Si $XuY$ decimos que $X$ \textit{está en} $Y$.
+\end{defi}
+
+Con $d=-1$ se recupera la lectura usual: puntos en $[0]$, rectas en $[1]$ y planos en $[2]$. En lo que sigue ``distintos'' significa ``no congruentes'' y ``único'' significa ``único salvo congruencia''. Usaremos varias veces que, si $XuY$ y $\delta(X)=\delta(Y)$, entonces $X \cong Y$. Se observa también que, si $OuX$ y $OuY$, entonces $\exists m(X,Y)$ y $Ou(X \downarrow Y)$.
+
+\begin{prop}{Incidencia sobre un fondo:}\label{Incidencia sobre un fondo}\\
+    Sea $O \in \mathcal{C}$ un fondo con $\delta(O)=d$.
+    \begin{itemize}
+        \item[a)] Si $X \ncong Y$ son puntos sobre $O$, entonces $X \downarrow Y \cong O$ y $X \uparrow Y$ es la única recta sobre $O$ en la que están $X$ e $Y$.
+        \item[b)] Si $R$ es una recta sobre $O$ y $A$ es un punto sobre $O$ que no está en $R$, entonces $A \downarrow R \cong O$, $A \uparrow R$ es un plano sobre $O$ y $(A,R) \in Pp_1(\mathcal{C})$.
+        \item[c)] Si $R \ncong S$ son rectas sobre $O$ que están en un mismo plano sobre $O$, entonces $R \downarrow S$ es un punto sobre $O$.
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    \begin{itemize}
+        \item[a)] Tenemos $Ou(X \downarrow Y)$ y $(X \downarrow Y)uX$, luego $\delta(X \downarrow Y)$ es $d$ o $d+1$. Si fuera $d+1$, tendríamos $X \cong X \downarrow Y \cong Y$. Así $\delta(X \downarrow Y)=d$, de donde $X \downarrow Y \cong O$ y $\delta(X \uparrow Y)=(d+1)+(d+1)-d=d+2$. Si $X$ e $Y$ están en una recta $S$ sobre $O$, entonces $(X \uparrow Y)uS$ y, por tener la misma dimensión, $X \uparrow Y \cong S$.
+        \item[b)] Igual que antes, $\delta(A \downarrow R)$ es $d$ o $d+1$ y, si fuera $d+1$, tendríamos $A \cong A \downarrow R$ y $AuR$. Así $A \downarrow R \cong O$ y $\delta(A \uparrow R)=(d+1)+(d+2)-d=d+3=\delta(R)+1$. Con $\exists m(A,R)$ y $\delta(R)=\delta(A)+1$ se tiene $(A,R) \in Pp_1(\mathcal{C})$.
+        \item[c)] Si $\pi$ es el plano, $(R \uparrow S)u\pi$, luego $\delta(R \uparrow S) \le d+3$, y $\delta(R \uparrow S) > d+2$ pues $R \ncong S$. Así $\delta(R \downarrow S)=(d+2)+(d+2)-(d+3)=d+1$.
+    \end{itemize}
+\end{proof}
+
+\begin{prop}{El 1-Pivote derecho es el conjunto de puntos de una recta:}\label{Pivote y fondo}\\
+    Sea $(A,R) \in Pp_1(\mathcal{C})$ y $O := A \downarrow R$. Entonces $A$ es un punto sobre $O$, $R$ es una recta sobre $O$ y
+    \begin{center}
+        $[A;R \rangle_{\delta(A)} = \{ B \in \mathcal{C} : B$ es un punto sobre $O$ y $BuR \}$.
+    \end{center}
+    Recíprocamente, para todo fondo $O$ y toda recta $R$ sobre $O$ existe $A \in \mathcal{C}$ tal que $(A,R) \in Pp_1(\mathcal{C})$ y $A \downarrow R \cong O$.
+\end{prop}
+
+\begin{proof}
+    Como $\delta(O)=\delta(A)-1$, $A$ es un punto y $R$ una recta sobre $O$. Si $B \in [A;R \rangle_{\delta(A)}$, por la Proposición \ref{Existencia de Flecha Abajo en Pivotes} $A \downarrow B \cong O$, luego $OuB$, y además $BuR$ y $\delta(B)=\delta(A)$. Si $B$ es un punto sobre $O$ con $BuR$, entonces $B \ncong A$, porque $A$ no está en $R$, y por la Proposición \ref{Incidencia sobre un fondo}.a $\delta(A \uparrow B)=\delta(O)+2=\delta(R)$, es decir $B \in [A;R \rangle_{\delta(A)}$.\\
+    Para el recíproco, como $OuR$ y $\delta(O)<\delta(R)$, por Ax3.b existe $A \in [\delta(O)+1]$ con $O \cong (R \downarrow A)$. Así $A$ es un punto sobre $O$ y no está en $R$, pues en ese caso $R \downarrow A \cong A$. Se aplica la Proposición \ref{Incidencia sobre un fondo}.b.
+\end{proof}
+
+En particular, $[A;R \rangle_{\delta(A)}$ depende de $A$ solamente a través de $A \downarrow R$.\\
+
+\begin{prop}{No vacuidad de 1-Pivotes derechos:}\\
+\label{No vacuidad de 1-Pivotes derechos}
+    \begin{itemize}
+        \item[a)] Si $(A,R) \in Pp_1(\mathcal{C})$, entonces $[A;R \rangle_{\delta(A)} \ne \emptyset$. Si además $B,C \in [A;R \rangle_{\delta(A)}$ con $B \ncong C$, entonces $(B \uparrow C) \cong R$ y el conjunto $\{A,B,C\} \subset [\delta(A)]$ es 1-m-acotado.
+        \item[b)] Si $A,O \in \mathcal{C}$ con $OtA$, entonces existe $R \in \mathcal{C}$ tal que $(A,R) \in Pp_1(\mathcal{C})$ y $A \downarrow R \cong O$, y existen $B,C \in [A;R \rangle_{\delta(A)}$ con $B \ncong C$.
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    \begin{itemize}
+        \item[a)] Sea $O := A \downarrow R$. Como $OuR$ y $\delta(R)=\delta(O)+2$, por definición de $u$ existe $B$ con $OuB$, $BuR$ y $\delta(B)=\delta(O)+1$, que está en $[A;R \rangle_{\delta(A)}$ por la Proposición \ref{Pivote y fondo}. Si $B \ncong C$ están en $[A;R \rangle_{\delta(A)}$, son puntos sobre $O$ que están en $R$ y $B \uparrow C \cong R$. Como $A$ no está en $R$, los tres objetos son no congruentes de a pares, y por la Proposición \ref{Existencia de Flecha Abajo de una cantidad finita de  objetos} $\exists m(A,B,C)$ y $\delta(A \downarrow B \downarrow C)=\delta(A)-1$.
+        \item[b)] Como $OuA$, por Ax3.b existe $B \in [\delta(A)]$ con $O \cong (A \downarrow B)$; así $B$ es un punto sobre $O$ y $B \ncong A$. Sea $S := A \uparrow B$, que es una recta sobre $O$. Por Ax3.b, aplicado a $OuS$, existe $C \in [\delta(A)]$ con $O \cong (S \downarrow C)$; así $C$ es un punto sobre $O$ que no está en $S$, y por tanto $C \ncong B$. Sea $R := B \uparrow C$. Si $A$ estuviera en $R$, por la Proposición \ref{Incidencia sobre un fondo}.a tendríamos $R \cong A \uparrow B \cong S$ y $C$ estaría en $S$. Luego $A$ no está en $R$, y se aplican las Proposiciones \ref{Incidencia sobre un fondo}.b y \ref{Pivote y fondo}.
+    \end{itemize}
+\end{proof}
+
+Esta proposición nos permite contar, para cada objeto $A$ y cada $O$ con $OtA$, con al menos un 1-Pivote derecho que tiene dos objetos diferentes, tales que forman con $A$ un conjunto 1-m-acotado y que a su vez forman por $\uparrow$ al componente derecho ($R$).\\
+
+Se debe notar que no se puede pedir lo mismo para todo $(A,R) \in Pp_1(\mathcal{C})$. En el modelo de los racionales positivos de \cite[Canedo2019]{Canedo}, donde $\delta$ es la suma de los exponentes de la factorización en primos, para todo $n \in \Z$ el par $A=3 \cdot 2^n$, $R=4 \cdot 2^n$ es 1-pivotal, con $A \downarrow R = 2^n$ y $\delta(A \downarrow R)=n$, y su 1-Pivote derecho tiene un solo objeto: $2 \cdot 2^n$.\\
+
+
+\par\medskip\noindent\hrulefill\ \textbf{Fin del texto nuevo}\ \hrulefill\par\medskip\endgroup
+
+
+\addcontentsline{toc}{subsection}{Ternas triangulizables}
+\subsection*{Ternas triangulizables}
+
+\begin{prop}{Equivalencia de ternas triangulizables:} \label{Equivalencia de ternas triangulizables}\\
+    Sean $A,B,C \in \mathcal{C}$ tales que $\{A,B,C\} \subset [\delta(A)]$ sea 1-m-acotado.
+    Si tenemos que $(A,B \uparrow C) \in Pp_1(\mathcal{C})$, entonces:
+    \DIFaddbegin \begin{itemize}
+    \DIFaddend \item[a)] $(B,A \uparrow C) \in Pp_1(\mathcal{C})$ y
+    \item[b)] $(C,A \uparrow B) \in Pp_1(\mathcal{C})$.
+    \DIFaddbegin \end{itemize}
+\DIFaddend \end{prop}
+
+\begin{proof}
+    Sean $A,B,C \in \mathcal{C}$ tales que $\{A,B,C\} \subset [\delta(A)]$ sea 1-m-acotado, luego $\delta(A \downarrow B \downarrow C)=\delta(A)-1$ y los tres objetos no son congruentes.\\
+    Así, como $(B \downarrow C)u(B \uparrow C)$ tenemos que $A \downarrow (B \downarrow C)uA \downarrow (B \uparrow C)$, luego $A \downarrow (B \downarrow C) \cong A \downarrow (B \uparrow C)$.\\
+    Vemos también que: $A \downarrow B \downarrow C \cong A \downarrow B$ y que $A \downarrow B \downarrow C \cong A \downarrow C$.\\
+    Como $\delta(B \uparrow C)=\delta(A)+1$:
+    \begin{align*}
+        \delta(B \downarrow C) &= \delta(B)+\delta(C)-\delta(B \uparrow C)\\
+        &= \delta(A) + \delta(A) - \delta(A)-1\\
+        &= \delta(A)-1
+    \end{align*}
+    Así $A \downarrow B \downarrow C \cong B \downarrow C$.\\
+    Además: 
+    \[ \delta(A \uparrow B)=\delta(A)+\delta(B)-\delta(A \downarrow B)=\delta(A)+\delta(A)-\delta(A)+1=\delta(A)+1\]
+    Igualmente $\delta(A \uparrow C)=\delta(A)+1$.\\
+    Sabemos que $\delta(A \uparrow B \uparrow C)=\delta(A \uparrow (B \uparrow C))=\delta(B \uparrow C)+1$, por tanto: $\delta(B \uparrow (A \uparrow C))=\delta(A \uparrow C)+1$ y $\delta(C \uparrow (A \uparrow B))=\delta(A \uparrow B)+1$.\\
+    Como se cumple también que ($A \downarrow B \downarrow C) u (A \uparrow C)$ y $(A \downarrow B \downarrow C) u (A \uparrow B)$, entonces $\exists m(B,A \uparrow C)$ y $\exists m(C,A \uparrow B)$.\\
+    De esta manera se cumplen las 3 condiciones de cada par para que:\\  $(B,A \uparrow C) \in Pp_1(\mathcal{C})$ y $(C,A \uparrow B) \in Pp_1(\mathcal{C})$. \\
+\end{proof}
+
+Esta proposición indica que si $A,B,C \in \mathcal{C}$ son tales que, si el conjunto $\{A,B,C\} \subset [\delta(A)]$ es 1-m-acotado, todas las siguientes son equivalentes: $(A,B \uparrow C), (B,A \uparrow C),(C,A \uparrow B) \in Pp_1(\mathcal{C})$, puesto que no hemos tomado $A,B,C$ en un orden específico, esto genera la base para la siguiente definición:
+
+\begin{defi}
+    Sea la terna $\{A,B,C\} \subset [\delta(A)]$ 1-m-acotada, entonces decimos que la terna  $\{A,B,C\}$ es \textit{triangulizable} si $(A,B \uparrow C) \in Pp_1(\mathcal{C})$ y se denota $\Delta\{A,B,C\}$.\footnote{Por la proposición anterior y por la simetría de $\uparrow$ se cumple que son equivalentes $\Delta\{A,B,C\}$, $\Delta\{A,C,B\}$, $\Delta\{B,A,C\}$, $\Delta\{B,C,A\}$, $\Delta\{C,A,B\}$ y $\Delta\{C,B,A\}$}
+\end{defi} 
+
+Observamos que, decir que  se cumple $\Delta\{A,B,C\}$ significa que se deben cumplir todos los siguientes puntos:
+\begin{itemize}
+    \item $(\mathcal{C},\delta,t)$ es una estructura de conglomerado que cumple los Axiomas Ax1, Ax2, Ax3.
+    \item $\{ A,B,C\} \subset \mathcal{C}$
+    \item $\{ A,B,C\} \subset [\delta(A)]$
+    \item $A \ncong B$, $A \ncong C$, $B \ncong C$ \footnote{Si se diera alguna de las congruencias entonces no podría darse $(A,B \uparrow C) \in Pp_1(\mathcal{C})$.}
+    \item $\exists m(A,B,C)$
+    \item $\delta(A \downarrow B \downarrow C)=\delta(A)-1$
+    \item $(A,B \uparrow C) \in Pp_1(\mathcal{C})$ \footnote{Considerando la equivalencia de la proposición anterior.}
+\end{itemize}
+
+
+
+
+\par\guarda\begingroup\color{red}\par\medskip\noindent\hrulefill\ \textbf{Texto anterior (se reemplaza)}\ \hrulefill\par\medskip
+\begin{prop}
+    Sea $(A,R) \in Pp_1(\mathcal{C})$, entonces existen $B,C \in [A;R \rangle_{\delta(A)}$, tales que $\Delta\{A,B,C\}$, con la condición que el conjunto $\{ A,B,C \} \subset [\delta(A)]$ sea 1-m-acotado.
+\end{prop}
+
+\begin{proof}
+    Sea $(A,R) \in Pp_1(\mathcal{C})$, por la proposición anterior, se vio que  existen $B,C \in [A;R \rangle_{\delta(A)}$, tales que $R \cong (B \uparrow C)$ de esta manera \\
+    $(A,B \uparrow C) \in Pp_1(\mathcal{C})$ reemplazando $R$ y por tanto $\Delta\{A,B,C\}$.
+\end{proof}
+
+
+
+\par\endgroup\repone\begingroup\color{blue}\par\medskip\noindent\hrulefill\ \textbf{Texto nuevo}\ \hrulefill\par\medskip
+\begin{prop}{Ternas triangulizables en 1-Pivotes derechos:}\label{Ternas en pivotes}\\
+    Sea $(A,R) \in Pp_1(\mathcal{C})$. Si $B,C \in [A;R \rangle_{\delta(A)}$ con $B \ncong C$, entonces $\Delta\{A,B,C\}$. Además, para todo $A \in \mathcal{C}$ existen $R,B,C \in \mathcal{C}$ en esas condiciones.
+\end{prop}
+
+\begin{proof}
+    Por la Proposición \ref{No vacuidad de 1-Pivotes derechos}.a el conjunto $\{ A,B,C \}$ es 1-m-acotado y $R \cong (B \uparrow C)$, de esta manera $(A,B \uparrow C) \in Pp_1(\mathcal{C})$ reemplazando $R$ y por tanto $\Delta\{A,B,C\}$. La segunda parte es la Proposición \ref{No vacuidad de 1-Pivotes derechos}.b, pues por la definición de $t$ existe $O$ con $OtA$.
+\end{proof}
+
+Así, que un conglomerado ``admita ternas triangulizables'' en sus 1-Pivotes derechos no es una hipótesis adicional: se cumple siempre que $B \ncong C$, y nunca si $B \cong C$.\\
+
+
+\par\medskip\noindent\hrulefill\ \textbf{Fin del texto nuevo}\ \hrulefill\par\medskip\endgroup
+
+
+\addcontentsline{toc}{section}{4. C-linealización}
+\section*{4. C-linealización}
+
+\addcontentsline{toc}{subsection}{Contextualización}
+\subsection*{Contextualización}
+
+Para iniciar con los Axiomas de Orden, se requiere especificar algunos aspectos en la Teoría de Conglomerados, de manera que algunos Conglomerados cumplan con las condiciones que permitan que estos puedan ordenarse y en los cuales se puedan dar los mencionados Axiomas. \\
+
+Se usa fuertemente la terminología que fue recordada en las primeras secciones del presente documento, por lo que se alienta al gentil lector que pueda \DIFdelbegin \DIFdel{recodar }\DIFdelend \DIFaddbegin \DIFadd{recordar }\DIFaddend estos términos.\\
+
+La motivación del uso de Pares 1-Pivotales es la biyección entre $[A;R \rangle_{\delta(A)}$ y \DIFdelbegin \DIFdel{$\langle R;A]_{\delta(R)}$}\DIFdelend \DIFaddbegin \DIFadd{$\langle A;R]_{\delta(R)}$}\DIFaddend , que si bien restringe a un subconjunto del $\Z$-espacio, permite manejar y generalizar adecuadamente los conceptos subyacentes para llegar al Axioma de Pasch.\\
+
+Asimismo, se debe aclarar que, en el anexo 2 se definen los \textit{Conjuntos Linealizables} y se explica su contexto, se pide al amable lector considerar que el último resultado de ese anexo prueba que el concepto de Conjunto Linealizable es el mismo que el de \textit{Conjunto Totalmente Ordenado}, sin embargo, resultaría tautológico pedir que un subconjunto de un conglomerado sea Ordenado para luego especificar sus propiedades de Orden, por tanto se debe pedir \DIFdelbegin \DIFdel{que cumpla las propiedades de linealización}\DIFdelend \DIFaddbegin \DIFadd{una propiedad de la cual se deduzca el orden}\DIFaddend .\\
+
+
+
+
+\par\guarda\begingroup\color{red}\par\medskip\noindent\hrulefill\ \textbf{Texto anterior (se reemplaza)}\ \hrulefill\par\medskip
+\subsection*{Conglomerados C-linealizables}
+
+En esta sección se conjuncionan los conceptos de la Teoría Axiomática de Conglomerados con los conceptos descritos en el Anexo 2 sobre \textit{Conjuntos Linealizables} en general, que serán particularizados para los Conglomerados.\\ 
+
+Para el contexto de Conglomerados, vamos a brindar una definición más general a la que se da en el Anexo 2 de \textit{rayo} y una definición más contextualizada, basada en la definición de \textit{Conjunto Linealizable}.\\
+
+En el presente capítulo se supondrá una estructura de conglomerado $(\mathcal{C}, \delta,t)$ que cumple los Axiomas 1, 2 y 3.
+
+\begin{defi}{Definición de C-rayo}\\ Sea $x \in \Z$ y $\mathcal{D} \subset [x]$ no vacío, una función \footnote{Donde $\mathcal{P}$ denota el conjunto de partes.} 
+        \begin{align*}
+            r:\mathcal{D} &\longrightarrow \mathcal{P}(\mathcal{D}) \\
+            X &\longmapsto r(X)
+        \end{align*} 
+        se llama un \textit{C-Rayo} en $\mathcal{D}$ si, fijando un $X \in \mathcal{D}$, para todo $Y \in \mathcal{D}$, se cumple:
+	    \begin{itemize}
+	        \item[a)] $Y \in r(X) \Rightarrow r(Y) \subseteq r(X)$ y
+            \item[b)] $Y \notin r(X) \Rightarrow r(X) \subsetneq r(Y)$
+	    \end{itemize}
+\end{defi}
+   
+\begin{defi}{Definición de C-linealizable}\\
+     Sea el par $(A,R) \in Pp_1(\mathcal{C})$, si para todo $[A;R \rangle_{\delta(A)}$ 1-Pivote Derecho existe un C-Rayo en $[A;R \rangle_{\delta(A)}$, entonces se dice que $\mathcal{C}$ es un Conglomerado \textit{C-linealizable}.
+\end{defi}
+
+Una importante motivación de esta definición es la proposición que establece la existencia de un Par 1-pivotal $(A,R)$ y un 1-Pivote Derecho $[A;R \rangle_{\delta(A)}$ para cualquier objeto $B$ de $\mathcal{C}$.\\
+
+Se observa que las condiciones de C-rayo se cumplen para los 1-Pivotes derechos para la definición de un conglomerado $\mathcal{C}$ C-linealizable:
+\begin{itemize}
+    \item $\delta(A) \in \Z$ para cualquier $A \in \mathcal{C}$
+    \item Todo $[A;R \rangle_{\delta(A)}$ es no vacío como se vio en el capítulo anterior. \footnote{En caso necesario, se supondrá también que las ternas correspondientes del Conglomerado $\mathcal{C}$ son 1-m-acotadas.}
+    \item $[A;R \rangle_{\delta(A)}$ es subconjunto de $[\delta(A)]$.
+\end{itemize}
+
+Interpretando la definición de C-Rayo en los Pares Pivotales cuando se trata de un Conglomerado C-linealizable, tenemos, con $(A,R) \in Pp_1(\mathcal{C})$:
+    \begin{align*}
+        r:[A;R \rangle_{\delta(A)} &\longrightarrow \mathcal{P}([A;R \rangle_{\delta(A)}) \\
+        B &\longmapsto r(B) \subset [A;R \rangle_{\delta(A)}
+    \end{align*} 
+    es un C-Rayo en $[A;R \rangle_{\delta(A)}$ si, fijando un $B \in [A;R \rangle_{\delta(A)}$, para todo \\$C \in [A;R \rangle_{\delta(A)}$, se cumple:
+	    \begin{itemize}
+	        \item[a)] $C \in r(B) \Rightarrow r(C) \subseteq r(B)$ y
+            \item[b)] $C \notin r(B) \Rightarrow r(B) \subsetneq r(C)$
+	    \end{itemize}
+
+IMPORTANTE: Se debe notar que las definiciones anteriores, son completamente compatibles con las dadas en el Anexo 2, en el sentido que todos los resultados del Anexo 2 se mantienen para C-rayos y conglomerados C-Linealizables, observando nuevamente que:
+\begin{center}
+    $\mathcal{C}=\{ B \in [A;R \rangle_{\delta(A)}: \exists (A,R) \in Pp_1(\mathcal{C}) \}$
+\end{center}
+
+Observemos que, la definición de C-Rayo, permite que se puedan tener varias funciones $r$ por cada diferente elección de $(A,R) \in Pp_1(\mathcal{C})$, si hacemos depender $A$ y $R$ de cada objeto $B \in \mathcal{C}$. Por este motivo fijaremos inicialmente $(A,R) \in Pp_1(\mathcal{C})$ y nuestro contexto será $[A;R \rangle_{\delta(A)} \subset [\delta(A)]$, donde la función $r$ es fija.
+
+Por otra parte, siguiendo el Anexo 2, vemos que si $\mathcal{C}$ es un conglomerado C-linealizable, tenemos siempre que los objetos $B \in \mathcal{C}$ están en un 1-Pivote derecho $[A;R \rangle_{\delta(A)}$, dentro del cual podamos definir sobrecargando las relaciones $<$, $>$ y $\thicksim$ del Anexo 2 de la siguiente manera, manteniendo los resultados correspondientes:
+
+\begin{defi}{Relaciones de Orden}\\
+    Si $\mathcal{C}$ es un conglomerado C-linealizable, tal que $B,C \in [A;R \rangle_{\delta(A)}$:
+    \begin{itemize}
+    	\item[a)] Se denota $B \thicksim C$ si existen $(A,R) \in Pp_1(\mathcal{C})$ tales que\\ $B,C \in [A;R \rangle_{\delta(A)}$ y $r(B)=r(C)$.
+	    \item[b)] Se denota $B < C$ si existen $(A,R) \in Pp_1(\mathcal{C})$ tales que\\ $B,C \in [A;R \rangle_{\delta(A)}$ y$r(C) \subsetneq r(B)$ 
+	    \item[c)] Se denota $B > C$ si existen $(A,R) \in Pp_1(\mathcal{C})$ tales que\\ $B,C \in [A;R \rangle_{\delta(A)}$ y $r(B) \subsetneq r(C)$ \footnote{Se observa aquí también que $B<C$ si y solo si $C>B$.}
+    \end{itemize}
+\end{defi}
+
+Como se tiene en el Anexo 2, vemos que $<$ y $>$ son relaciones de orden estricto respecto de $\thicksim$ y que $\thicksim$ es una relación de equivalencia, todas en el contexto de $[A;R \rangle_{\delta(A)}$. Por este motivo, podemos sobrecargar la relación $\thicksim$ sobre el conglomerado C-linealizable, de la siguiente manera, con $B \in [A;R \rangle_{\delta(A)}$:
+\begin{center}
+    $\bar{B} = \{ C \in [A;R \rangle_{\delta(A)} : B \thicksim C\}$\\
+    $[A;R \rangle_{\delta(A)}/\thicksim=\{ \bar{B} : B \in [A;R \rangle_{\delta(A)}\}$\\
+    $\mathcal{C}/\thicksim=\{ [A;R \rangle_{\delta(A)}/\thicksim : \exists (A,R) \in Pp_1(\mathcal{C})\}$
+\end{center}
+
+Podemos ver que las relaciones sobrecargadas $<$ y $>$ son de orden estricto en $\mathcal{C}/\thicksim$, sin embargo solamente se cumple la tricotomía en $[A;R \rangle_{\delta(A)}/\thicksim$, no así en  $\mathcal{C}/\thicksim$.\footnote{Se puede ver mayor detalle en el Anexo 2 y en el capítulo 19 de \cite[Alberdi6.1]{PG6.1}}. De esta manera $[A;R \rangle_{\delta(A)}/\thicksim$ es totalmente ordenado.
+
+\begin{defi}{Definición de C-estar entre}\\
+    En un Conglomerado C-linealizable $\mathcal{C}$, tomando $(A,R) \in Pp_1(\mathcal{C})\}$, con $B,C,D \in [A;R \rangle_{\delta(A)}/\thicksim$ y $C \ncong D$ \footnote{También se sobrecarga la notación $\cong$ debido a que se están considerando clases de equivalencia.} se dice que $B$ \textit{C-está entre} $\{ C,D \}$ si y solo si 
+    \begin{itemize}
+        \item $C<D$ implica $C < B < D$ y
+        \item $D<C$ implica $D < B < C$
+    \end{itemize}
+\end{defi}
+
+La primera observación, por tricotomía es que $B$ \textit{C-está entre} $\{ C,D \}$ implica que $B \ncong C$ y $B \ncong D$.\\
+
+Se observa también que, para que una terna de objetos $B,C,D \in \mathcal{C}$ cumpla que $B$ \textit{C-está entre} $C,D$, significa lo siguiente:
+\begin{itemize}
+    \item El conglomerado $\mathcal{C}$ debe ser C-linealizable
+    \item Debe existir $(A,R) \in Pp_1(\mathcal{C})\}$.
+    \item $B,C,D \in [A;R \rangle_{\delta(A)}/\thicksim$
+    \item $C \ncong D$
+    \item $C<D$ implica $C < B < D$ y $D<C$ implica $D < B < C$
+\end{itemize}
+
+Finalmente tenemos las siguientes definiciones:
+
+\begin{defi}{Intervalos:}\\
+    En un Conglomerado C-linealizable $\mathcal{C}$, tomando $(A,R) \in Pp_1(\mathcal{C})\}$, con $C,D \in [A;R \rangle_{\delta(A)}/\thicksim$ y $C \ncong D$ \footnote{Se sobrecarga la notación $\cong$ debido a que se están considerando clases de equivalencia.} se denota:
+     \begin{itemize}
+        \item Si $C<D$ entonces $]C,D[=\{B \in [A;R \rangle_{\delta(A)}/\thicksim : C < B < D \}$ y
+        \item Si $D<C$ entonces $]D,C[=\{B \in [A;R \rangle_{\delta(A)}/\thicksim : D < B < C \}$
+    \end{itemize}
+\end{defi}
+
+
+\par\endgroup\repone\begingroup\color{blue}\par\medskip\noindent\hrulefill\ \textbf{Texto nuevo}\ \hrulefill\par\medskip
+\addcontentsline{toc}{subsection}{Conglomerados C-linealizables}
+\subsection*{Conglomerados C-linealizables}
+
+En esta sección se conjuncionan los conceptos de la Teoría Axiomática de Conglomerados con los conceptos descritos en el Anexo 2 sobre \textit{Conjuntos Linealizables} en general, que serán particularizados para los Conglomerados.\\ 
+
+Para el contexto de Conglomerados, vamos a brindar una definición más general a la que se da en el Anexo 2 de \textit{rayo} y una definición más contextualizada, basada en la definición de \textit{Conjunto Linealizable}.\\
+
+En el presente capítulo se supondrá una estructura de conglomerado $(\mathcal{C}, \delta,t)$ que cumple los Axiomas 1, 2 y 3.
+
+\begin{defi}{Definición de C-rayo}\label{C-rayo}\\ Sea $x \in \Z$ y $\mathcal{D} \subset [x]$ no vacío, una función \footnote{Donde $\mathcal{P}$ denota el conjunto de partes.} 
+        \begin{align*}
+            r:\mathcal{D} &\longrightarrow \mathcal{P}(\mathcal{D}) \\
+            X &\longmapsto r(X)
+        \end{align*} 
+        se llama un \textit{C-Rayo} en $\mathcal{D}$ si para todo $X \in \mathcal{D}$ y para todo $Y \in \mathcal{D}$ se cumple:
+	    \begin{itemize}
+	        \item[a)] $Y \in r(X) \Rightarrow r(Y) \subseteq r(X)$ y
+            \item[b)] $Y \notin r(X) \Rightarrow r(X) \subsetneq r(Y)$
+	    \end{itemize}
+\end{defi}
+
+La sola existencia de un C-Rayo no ordena nada: en cualquier $\mathcal{D}$ el \textit{C-Rayo constante} $r(X)=\mathcal{D}$ cumple a), y cumple b) porque nunca se da $Y \notin r(X)$. Con él $r(X)=r(Y)$ para todo par de objetos, y por tanto ninguno es menor que otro ni está entre otros dos. Por este motivo no tomaremos el C-Rayo como dato inicial, sino que lo obtendremos como resultado, a partir de una relación que sí contiene la información del orden.\\
+
+¿Cuál es esa relación? Por la Proposición \ref{Incidencia sobre un fondo}.c, dos rectas de un mismo plano, sobre un mismo fondo, siempre se cortan en un punto. Es decir que la geometría sobre cada fondo es \textit{proyectiva}, y en una recta proyectiva, que se cierra sobre sí misma, no tiene sentido decir que un punto está ``entre'' otros dos. Lo que tiene sentido es decir que dos puntos \textit{separan} a otros dos, como en \cite[Coxeter]{Coxeter}. La relación ``estar entre'' aparece cuando se aparta un punto de la recta.
+
+\begin{defi}{Definición de Separación}\label{Separacion}\\
+    Sea $x \in \Z$ y $\mathcal{D} \subset [x]$. Una relación $\separa$ entre cuatro objetos de $\mathcal{D}$, compatible con $\cong$, se llama una \textit{Separación} en $\mathcal{D}$ si para todos $A,B,C,D,E \in \mathcal{D}$ se cumple:
+    \begin{itemize}
+        \item[S1)] Si $AB \separa CD$, entonces $A,B,C,D$ son no congruentes de a pares.
+        \item[S2)] Si $AB \separa CD$, entonces $BA \separa CD$ y $CD \separa AB$.
+        \item[S3)] Si $AB \separa CD$, entonces no se cumple $AC \separa BD$.
+        \item[S4)] Si $A,B,C,D$ son no congruentes de a pares, entonces $AB \separa CD$ ó $AC \separa BD$ ó $AD \separa BC$.
+        \item[S5)] Si $AB \separa CD$ y $AC \separa BE$, entonces $AB \separa DE$.
+        \item[S6)] Si $A,B,C$ son no congruentes de a pares, entonces existe $D \in \mathcal{D}$ tal que $AB \separa CD$.
+    \end{itemize}
+    Se lee ``$C$ y $D$ separan a $A$ y $B$''.
+\end{defi}
+
+Por ejemplo, en $\Q$ la relación $(C-A)(C-B)(D-A)(D-B)<0$, que dice que exactamente uno de $C$ y $D$ está en el intervalo de extremos $A$ y $B$, es una Separación.
+
+\begin{defi}{Definición de C-linealizable}\label{C-linealizable}\\
+     Sea $\separa$ una relación entre cuatro objetos de $\mathcal{C}$ de la misma dimensión, compatible con $\cong$. Se dice que $\mathcal{C}$ es un Conglomerado \textit{C-linealizable} con $\separa$ si, para todo $(A,R) \in Pp_1(\mathcal{C})$, la restricción de $\separa$ a $[A;R \rangle_{\delta(A)}$ es una Separación en $[A;R \rangle_{\delta(A)}$.
+\end{defi}
+
+Una importante motivación de esta definición es la proposición que establece la existencia de un Par 1-pivotal $(A,R)$ y un 1-Pivote Derecho $[A;R \rangle_{\delta(A)}$ para cualquier objeto $B$ de $\mathcal{C}$. Por la Proposición \ref{Pivote y fondo}, ser C-linealizable significa que los puntos de toda recta, sobre todo fondo de cualquier dimensión, tienen una Separación.\\
+
+Veamos ahora que de una Separación se obtiene un C-Rayo. Sea $\mathcal{C}$ C-linealizable con $\separa$, $(A,R) \in Pp_1(\mathcal{C})$ y $X \in [A;R \rangle_{\delta(A)}$, que llamamos \textit{objeto impropio}. Denotamos
+\begin{center}
+    $[A;R \rangle^X = \{ B \in [A;R \rangle_{\delta(A)} : B \ncong X \}$
+\end{center}
+y, para $Y,B,Z \in [A;R \rangle^X$, escribimos $[YBZ]$ en lugar de $YZ \separa BX$.
+
+\begin{prop}{Propiedades de $[YBZ]$:}\label{Propiedades de entre}\\
+    Sean $Y,B,Z,W \in [A;R \rangle^X$.
+    \begin{itemize}
+        \item[a)] Si $[YBZ]$, entonces $Y,B,Z$ son no congruentes de a pares y $[ZBY]$.
+        \item[b)] Si $Y,B,Z$ son no congruentes de a pares, se cumple exactamente uno de $[YBZ]$, $[BYZ]$, $[YZB]$.
+        \item[c)] Si $[YBZ]$ y $W \ncong B$, entonces $[YBW]$ ó $[WBZ]$.
+        \item[d)] No se pueden cumplir a la vez $[YBZ]$, $[ZBW]$ y $[YBW]$.
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    \begin{itemize}
+        \item[a)] Es inmediato de S1 y S2.
+        \item[b)] Por S4 para $Y,Z,B,X$ se cumple $YZ \separa BX$ ó $YB \separa ZX$ ó $YX \separa ZB$, es decir $[YBZ]$ ó $[YZB]$ ó $[BYZ]$. Por S2 y S3 no se cumplen dos de ellas a la vez.
+        \item[c)] Si $W \cong Z$ se cumple $[YBW]$, y si $W \cong Y$ se cumple $[WBZ]$. En otro caso, tenemos $BX \separa YZ$ y supongamos que no se cumple $BX \separa YW$. Por S4 para $B,X,Y,W$, se cumple $BY \separa XW$ ó $BW \separa XY$. En el primer caso, S5 aplicado a $BX \separa YZ$ y $BY \separa XW$ da $BX \separa ZW$. En el segundo, por S2 tenemos $XB \separa YZ$ y $XY \separa BW$, y S5 da $XB \separa ZW$. En ambos casos $[WBZ]$.
+        \item[d)] Si se cumplieran los tres, $Y,Z,W$ serían no congruentes de a pares por a), y por b) uno de ellos cumple la relación respecto de los otros dos. Como la hipótesis es simétrica en $Y,Z,W$, podemos suponer $[YZW]$. Por c), con $B$, se cumple $[YZB]$ ó $[BZW]$. El primero contradice a $[YBZ]$ y el segundo a $[ZBW]$, por b).
+    \end{itemize}
+\end{proof}
+
+Las propiedades c) y d) dicen que cada $B$ reparte a los demás objetos de $[A;R \rangle^X$ en dos lados.
+
+\begin{prop}{C-Rayo de una Separación:}\label{C-Rayo de una Separacion}\\
+    Sea $\mathcal{C}$ C-linealizable con $\separa$, $(A,R) \in Pp_1(\mathcal{C})$ y $X \in [A;R \rangle_{\delta(A)}$, con $[A;R \rangle^X \ne \emptyset$. Entonces existe un C-Rayo $r$ en $[A;R \rangle^X$ tal que:
+    \begin{itemize}
+        \item[a)] $r(Y)=r(Z)$ si y solo si $Y \cong Z$.
+        \item[b)] $r(Y) \subsetneq r(B) \subsetneq r(Z)$ ó $r(Z) \subsetneq r(B) \subsetneq r(Y)$, si y solo si $[YBZ]$.
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    Si todos los objetos de $[A;R \rangle^X$ son congruentes, basta el C-Rayo constante. En otro caso fijemos $P \ncong Q$ en $[A;R \rangle^X$. Para $Y,Z \ncong P$ decimos que están \textit{del mismo lado} de $P$ si no se cumple $[YPZ]$. Por la Proposición \ref{Propiedades de entre}.c esta relación es de equivalencia y por \ref{Propiedades de entre}.d tiene a lo sumo dos clases. Sea $\mathcal{D}^+$ el lado de $Q$ y $\mathcal{D}^-$ el conjunto de los objetos del otro lado. Definimos $Y<Z$ si se cumple alguna de las siguientes:
+    \begin{itemize}
+        \item $Y \in \mathcal{D}^-$ y ($Z \cong P$ ó $Z \in \mathcal{D}^+$); o bien $Y \cong P$ y $Z \in \mathcal{D}^+$,
+        \item $Y,Z \in \mathcal{D}^+$ y $[PYZ]$,
+        \item $Y,Z \in \mathcal{D}^-$ y $[YZP]$.
+    \end{itemize}
+    \textit{Tricotomía.} Si $Y \ncong Z$ están del mismo lado, no se cumple $[YPZ]$, y por la Proposición \ref{Propiedades de entre}.b se cumple exactamente uno de $[PYZ]$ y $[PZY]$. Los demás casos son inmediatos.\\
+    \textit{Si $Y<B<Z$, entonces $[YBZ]$ y $Y<Z$.} Observemos primero que:
+    \begin{itemize}
+        \item[(1)] Si $[PYB]$ y $[PBZ]$, entonces $[YBZ]$ y $[PYZ]$. En efecto, de $[PBZ]$ se obtiene $[PBY]$ ó $[YBZ]$, y el primero contradice a $[PYB]$. De $[PYB]$ se obtiene $[PYZ]$ ó $[ZYB]$, y el segundo contradice a $[YBZ]$.
+        \item[(2)] Si $[YPB]$ y $[PBZ]$, entonces $[YBZ]$. En efecto, de $[PBZ]$ se obtiene $[PBY]$ ó $[YBZ]$, y el primero contradice a $[YPB]$.
+    \end{itemize}
+    Si $Y,B,Z$ están en $\mathcal{D}^+$ se aplica (1), y si $Y \cong P$ la afirmación es la definición. Si están en $\mathcal{D}^-$, o $Z \cong P$, es lo mismo invirtiendo los papeles. Si $Y \in \mathcal{D}^-$ y $Z \in \mathcal{D}^+$ tenemos $Y<Z$ por definición, y además: si $B \cong P$, se cumple $[YPZ]$ por estar en lados distintos; si $B \in \mathcal{D}^+$ se aplica (2); y si $B \in \mathcal{D}^-$ se aplica (2) invirtiendo los papeles de $Y$ y $Z$.\\
+    Así $<$ es un orden estricto total, salvo congruencia. Por el último resultado del Anexo 2, $r(Y)=\{ Z : Z<Y$ ó $Z \cong Y \}$ es un C-Rayo, que cumple a), y $r(Y) \subsetneq r(Z)$ si y solo si $Y<Z$. Una parte de b) ya se probó. Para la otra, si $[YBZ]$, los tres objetos son no congruentes y uno de ellos queda en medio según $<$; por lo probado y por la Proposición \ref{Propiedades de entre}.b, ese objeto es $B$.
+\end{proof}
+
+De esta manera los C-Rayos y los resultados del Anexo 2 se mantienen para los 1-Pivotes derechos de un conglomerado C-linealizable, una vez que se aparta un objeto impropio. Fijando uno de estos C-Rayos podemos definir, sobrecargando las relaciones $<$ y $>$ del Anexo 2:
+
+\begin{defi}{Relaciones de Orden}\\
+    Sea $\mathcal{C}$ un conglomerado C-linealizable, $(A,R) \in Pp_1(\mathcal{C})$, $X \in [A;R \rangle_{\delta(A)}$ y $r$ un C-Rayo en $[A;R \rangle^X$ como el de la Proposición \ref{C-Rayo de una Separacion}. Si $B,C \in [A;R \rangle^X$:
+    \begin{itemize}
+	    \item[a)] Se denota $B < C$ si $r(B) \subsetneq r(C)$ 
+	    \item[b)] Se denota $B > C$ si $r(C) \subsetneq r(B)$ \footnote{Se observa aquí también que $B<C$ si y solo si $C>B$.}
+    \end{itemize}
+\end{defi}
+
+Como se tiene en el Anexo 2, vemos que $<$ y $>$ son relaciones de orden estricto y que se cumple la tricotomía en $[A;R \rangle^X$ respecto de $\cong$, es decir que $[A;R \rangle^X$ es totalmente ordenado. Estas relaciones dependen de $A \downarrow R$, de $R$, del objeto impropio $X$ y del C-Rayo elegido, por lo que no se definen entre objetos cualesquiera de $\mathcal{C}$. En cambio, lo siguiente no depende del C-Rayo:
+
+\begin{defi}{Definición de C-estar entre}\label{C-estar entre}\\
+    En un Conglomerado C-linealizable $\mathcal{C}$, tomando $(A,R) \in Pp_1(\mathcal{C})$ y un objeto impropio $X \in [A;R \rangle_{\delta(A)}$, con $B,C,D \in [A;R \rangle^X$ y $C \ncong D$, se dice que $B$ \textit{C-está entre} $\{ C,D \}$ si y solo si 
+    \begin{itemize}
+        \item $C<D$ implica $C < B < D$ y
+        \item $D<C$ implica $D < B < C$
+    \end{itemize}
+\end{defi}
+
+Por la Proposición \ref{C-Rayo de una Separacion}.b tenemos que
+\begin{center}
+    $B$ C-está entre $\{ C,D \}$ si y solo si $CD \separa BX$.
+\end{center}
+
+La primera observación es que $B$ \textit{C-está entre} $\{ C,D \}$ implica que $B \ncong C$ y $B \ncong D$.\\
+
+Se observa también que, para que una terna de objetos $B,C,D \in \mathcal{C}$ cumpla que $B$ \textit{C-está entre} $\{C,D\}$, significa lo siguiente:
+\begin{itemize}
+    \item El conglomerado $\mathcal{C}$ debe ser C-linealizable
+    \item Debe existir $(A,R) \in Pp_1(\mathcal{C})$ y debe fijarse un objeto impropio $X \in [A;R \rangle_{\delta(A)}$
+    \item $B,C,D \in [A;R \rangle_{\delta(A)}$, ninguno congruente con $X$
+    \item $C \ncong D$
+    \item $CD \separa BX$
+\end{itemize}
+
+Finalmente tenemos las siguientes definiciones:
+
+\begin{defi}{Intervalos:}\\
+    En un Conglomerado C-linealizable $\mathcal{C}$, tomando $(A,R) \in Pp_1(\mathcal{C})$ y un objeto impropio $X \in [A;R \rangle_{\delta(A)}$, con $C,D \in [A;R \rangle^X$ y $C \ncong D$, se denota:
+    \begin{center}
+        $]C,D[ \: = \{B \in [A;R \rangle^X : B$ C-está entre $\{ C,D \} \}$
+    \end{center}
+    Si $C<D$, es el conjunto de los $B$ tales que $C<B<D$. A diferencia del Anexo 2, aquí $]C,D[ \: = \: ]D,C[$.
+\end{defi}
+
+\begin{prop}{Intervalos y rayos no son triviales:}\label{Intervalos no triviales}\\
+    Sea $\mathcal{C}$ C-linealizable, $(A,R) \in Pp_1(\mathcal{C})$, $X \in [A;R \rangle_{\delta(A)}$ y $B,C \in [A;R \rangle^X$ con $B<C$. Entonces:
+    \begin{itemize}
+        \item[a)] $]B,C[ \: \ne \emptyset$.
+        \item[b)] Existen $D,E \in [A;R \rangle^X$ tales que $D<B$ y $C<E$. En particular $r(C)-\{C\} \ne \emptyset$ y $r(B)-\{B\} \ne \emptyset$.
+    \end{itemize}
+    En consecuencia, todo 1-Pivote derecho de $\mathcal{C}$ tiene a lo sumo dos objetos no congruentes o tiene infinitos.
+\end{prop}
+
+\begin{proof}
+    \begin{itemize}
+        \item[a)] Por S6 aplicado a $B,C,X$ existe $D$ con $BC \separa XD$, es decir $[BDC]$.
+        \item[b)] Por S6 aplicado a $C,X,B$ existe $E$ con $CX \separa BE$, es decir $BE \separa CX$ y $[BCE]$. Como $B<C$, se tiene $B<C<E$. De la misma forma existe $D$ con $[DBC]$ y $D<B<C$.
+    \end{itemize}
+    Si $[A;R \rangle_{\delta(A)}$ tiene tres objetos no congruentes de a pares, tomamos uno de ellos como $X$ y quedan dos objetos no congruentes en $[A;R \rangle^X$. Por b), siempre hay uno mayor que cualquiera dado, y por tanto hay infinitos.
+\end{proof}
+
+
+\par\medskip\noindent\hrulefill\ \textbf{Fin del texto nuevo}\ \hrulefill\par\medskip\endgroup
+
+
+
+
+
+\par\guarda\begingroup\color{red}\par\medskip\noindent\hrulefill\ \textbf{Texto anterior (se reemplaza)}\ \hrulefill\par\medskip
+\section*{5. Axiomática de Orden}
+
+En el presente capítulo se supondrá una estructura de conglomerado $(\mathcal{C}, \delta,t)$ que cumple los Axiomas 1, 2 y 3.\\
+
+Aquí se plantean la primera parte de los Axiomas de Orden, estructurando y probando algunos resultados adicionales, que nos permitirán seguir con la segunda parte de esta Axiomática, restando solamente el Axioma de Pasch que se verá en la siguiente sección. 
+
+\subsection*{Axioma de Orden o Ax4}
+
+Este es el Axioma como parte de la Teoría Axiomática de Conglomerados, que se requiere para generalizar los primeros tres Axiomas de Orden de la Geometría de Hilbert a Dimensiones en $\Z$, de manera que sean suficientemente generales para extenderse a cualquier $\Z$-espacio.\\
+
+\textbf{[Ax4] AXIOMA DE ORDEN}: Si $\mathcal{C}$ es un conglomerado C-linealizable, para todo $(A,R) \in Pp_1(\mathcal{C})$ de manera que $B,C \in [A;R \rangle_{\delta(A)}$ implica $\Delta \{ A,B,C\}$, con $B<C$ se tiene que:
+\begin{itemize}
+    \item[a)] $]B,C[ \ne \emptyset$.
+    \item[b)] $r(C)-\{ C \} \ne \emptyset$
+\end{itemize}
+Donde $]B,C[$ es intervalo entre $B$ y $C$ en $[A;R \rangle_{\delta(A)}$. Se observa que no se pierde generalidad considerando $B<C$, por tricotomía y las últimas propiedades del Anexo 2.\\
+
+El presente axioma establece que los intervalos y los rayos de objetos no son trivialmente vacíos, respecto de $[A;R \rangle_{\delta(A)}$, en un conglomerado C-linealizable, que admite ternas triangulizables.\footnote{Se dice que un conglomerado admite ternas triangulizables si  para todo $(A,R) \in Pp_1(\mathcal{C})$ de manera que $B,C \in [A;R \rangle_{\delta(A)}$ implica $\Delta \{ A,B,C\}$.}
+
+\subsection*{Axioma de Pasch o Ax5}
+
+Este es el axioma de Pasch traducido a la terminología de la Teoría de Conglomerados, considerando que el Conglomerado $(\mathcal{C},\delta,t)$ que cumpla los Axiomas 1 a 4 de esta teoría (inclusive el reciente Axioma de Orden). \footnote{Esto implica que $\mathcal{C}$ es un conglomerado C-linealizable que admite ternas triangulizables.}\\
+
+Existen varios términos que se usan en la Geometría de Hilbert incorporados de manera inicial al postular este Axioma, que tiene a su vez una historia interesante, similar al Axioma de Euclides (de las paralelas), originando el estudio de la Geometría Proyectiva (a partir del Axioma de Veblen-Young).\\
+
+\textbf{[Ax5] AXIOMA DE PASCH}: En un Conglomerado $\mathcal{C}$ que cumple los Axiomas 1 al 4 de la Teoría, con $\Delta \{ A,B,C\}$, sea $D$ C-está entre $\{ B,C\}$, tomando $\Delta \{ A,B,D\}$ y $E \in [D;A \uparrow B \rangle_{\delta(D)}$ tal que $E$ no C-está entre $\{ A,B\}$, entonces $\delta(\varphi(E) \downarrow (A \uparrow C))=\delta(A)$.\\
+Con $\varphi$ la Función 1-pivotal d-i definida en la primera sección del primer capítulo del presente documento.\\
+
+Este axioma tiene como motivación el Axioma de Veblen-Young y la versión más moderna del Axioma de Pasch, en el sentido siguiente: tres objetos que son triangulizables en el mismo $\Z$-espacio, forman un tipo de "triángulo" donde una "recta" que pasa por uno de los "lados" de este corta a uno de los otros "lados" "por fuera" del "triángulo", corta al tercer "lado" "por dentro".
+
+
+\par\endgroup\repone\begingroup\color{blue}\par\medskip\noindent\hrulefill\ \textbf{Texto nuevo}\ \hrulefill\par\medskip
+\addcontentsline{toc}{section}{5. Axiomática de Orden}
+\section*{5. Axiomática de Orden}
+
+En el presente capítulo se supondrá una estructura de conglomerado $(\mathcal{C}, \delta,t)$ que cumple los Axiomas 1, 2 y 3.\\
+
+Aquí se plantean los dos Axiomas de Orden, que denotamos AxO1 y AxO2 \footnote{No los denotamos Ax4 y Ax5 para no confundirlos con el axioma modular y el axioma de dirección, que llevan esos números en otros desarrollos del Proyecto y no tratan del orden.}. El primero ordena los objetos de cada 1-Pivote derecho y permite probar los tres primeros Axiomas de Orden de Hilbert. El segundo relaciona el orden de distintos 1-Pivotes derechos de un mismo plano, y equivale al Axioma de Pasch. 
+
+\addcontentsline{toc}{subsection}{Axioma de Orden o AxO1}
+\subsection*{Axioma de Orden o AxO1}
+
+Este es el Axioma como parte de la Teoría Axiomática de Conglomerados, que se requiere para generalizar los primeros tres Axiomas de Orden de la Geometría de Hilbert a Dimensiones en $\Z$, de manera que sean suficientemente generales para extenderse a cualquier $\Z$-espacio.\\
+
+\textbf{[AxO1] AXIOMA DE ORDEN}: Existe una relación $\separa$ entre cuatro objetos de $\mathcal{C}$ de la misma dimensión, compatible con $\cong$, con la cual $\mathcal{C}$ es un conglomerado C-linealizable. Es decir, para todo $(A,R) \in Pp_1(\mathcal{C})$, la restricción de $\separa$ a $[A;R \rangle_{\delta(A)}$ es una Separación.\\
+
+Por la Proposición \ref{Intervalos no triviales}, los intervalos y los rayos de objetos no son trivialmente vacíos en un conglomerado que cumple el AxO1, y ningún objeto es el primero ni el último. No es necesario pedirlo en el axioma.
+
+\addcontentsline{toc}{subsection}{Axioma de Pasch o AxO2}
+\subsection*{Axioma de Pasch o AxO2}
+
+Este es el axioma de Pasch traducido a la terminología de la Teoría de Conglomerados, considerando que el Conglomerado $(\mathcal{C},\delta,t)$ cumple los Axiomas 1 a 3 y el AxO1 de esta teoría.\\
+
+Se enuncia con las Funciones 1-pivotales. Sean $(Z,R),(Z,R') \in Pp_1(\mathcal{C})$ tales que $Z \downarrow R \cong Z \downarrow R'$ y $Z \uparrow R \cong Z \uparrow R'$, es decir, dos rectas de un mismo plano, sobre un mismo fondo, y un punto $Z$ de ese plano que no está en ninguna de ellas. Tomamos la Función 1-pivotal d-i de $(Z,R)$ y la Función 1-pivotal i-d de $(Z,R')$:
+\begin{align*}
+    \varphi: [Z;R \rangle_{\delta(Z)} &\rightarrow \langle Z;R]_{\delta(R)} & \psi': \langle Z;R']_{\delta(R)} &\rightarrow [Z;R' \rangle_{\delta(Z)}\\
+    B &\longmapsto B \uparrow Z & S &\longmapsto S \downarrow R'
+\end{align*}
+
+\begin{prop}{Proyección desde un punto:}\label{Proyeccion}\\
+    En las condiciones anteriores, $\langle Z;R]_{\delta(R)} = \langle Z;R']_{\delta(R)}$, y por tanto existe la función biyectiva 
+    \begin{center}
+        $\rho=\psi' \circ \varphi: [Z;R \rangle_{\delta(Z)} \rightarrow [Z;R' \rangle_{\delta(Z)}$, \quad $\rho(B) \cong (B \uparrow Z) \downarrow R'$
+    \end{center}
+    que llamamos \textit{proyección de $R$ en $R'$ desde $Z$}. Su inversa es la proyección de $R'$ en $R$ desde $Z$, y $\rho(B) \cong B$ si $BuR'$.
+\end{prop}
+
+\begin{proof}
+    Sean $O := Z \downarrow R$ y $\pi := Z \uparrow R$, que es un plano sobre $O$. Si $S \in \langle Z;R]_{\delta(R)}$, entonces $S$ es una recta sobre $O$, y está en $\pi$ pues $S \cong Z \uparrow (R \downarrow S)$. Como $Z$ está en $S$ y no en $R'$, $S \ncong R'$, y por la Proposición \ref{Incidencia sobre un fondo}.c $R' \downarrow S \in [\delta(Z)]$, luego $S \in \langle Z;R']_{\delta(R)}$. La otra inclusión es igual. Las Funciones 1-pivotales son biyectivas, así que $\rho$ lo es, y su inversa es $B' \longmapsto (B' \uparrow Z) \downarrow R$. Si $BuR'$, entonces $B$ está en $B \uparrow Z$ y en $R'$, que se cortan en un solo punto.
+\end{proof}
+
+\textbf{[AxO2] AXIOMA DE PASCH}: En un Conglomerado $\mathcal{C}$ que cumple los Axiomas 1 al 3 y el AxO1 de la Teoría, sean $(Z,R),(Z,R') \in Pp_1(\mathcal{C})$ tales que $Z \downarrow R \cong Z \downarrow R'$ y $Z \uparrow R \cong Z \uparrow R'$, y sea $\rho$ la proyección de $R$ en $R'$ desde $Z$. Si $B,C,D,E \in [Z;R \rangle_{\delta(Z)}$ y $BC \separa DE$, entonces $\rho(B)\rho(C) \separa \rho(D)\rho(E)$.\\
+
+En la siguiente sección se prueba que, con el AxO1, este axioma equivale al Axioma II.4 de Hilbert, por lo que podemos llamarlo Axioma de Pasch. Tiene como motivación el Axioma de Veblen-Young y la versión más moderna del Axioma de Pasch, en el sentido siguiente: tres objetos que son triangulizables en el mismo $\Z$-espacio, forman un tipo de ``triángulo'' donde una ``recta'' que pasa por uno de los ``lados'' de este ``por dentro'' y no pasa por los ``vértices'', corta a uno de los otros dos ``lados'' ``por dentro''.\\
+
+Se debe distinguir lo que dice el axioma de lo que ya se sabe sin él. Que la recta corte a los otros lados no requiere ningún axioma de orden: si $\Delta \{ A,B,C\}$, $D$ y $E$ son puntos de $B \uparrow C$ y de $A \uparrow B$, con $D \ncong C$, y $\delta(D \uparrow E)=\delta(A)+1$, entonces $\delta((E \uparrow D) \downarrow (A \uparrow C))=\delta(A)$, pues son dos rectas distintas de un mismo plano (Proposición \ref{Incidencia sobre un fondo}.c). Lo que aporta el AxO2 es la \textit{posición} del punto de corte.
+
+\addcontentsline{toc}{subsection}{Consistencia e independencia}
+\subsection*{Consistencia e independencia}
+
+Los modelos de Canedo \cite[Canedo2019]{Canedo} cumplen el AxO1 y el AxO2, pero de forma trivial. En los racionales positivos, $\uparrow$ y $\downarrow$ son el mínimo común múltiplo y el máximo común divisor, que son distributivos uno respecto del otro. Si un 1-Pivote derecho sobre $O$ tuviera tres objetos distintos $B,C,D$, tendríamos $D \cong D \downarrow (B \uparrow C) \cong (D \downarrow B) \uparrow (D \downarrow C) \cong O$, lo que no es posible. Así todo 1-Pivote derecho tiene a lo sumo dos objetos, la relación vacía cumple el AxO1 y el AxO2, y ningún objeto está entre otros dos. El orden no trivial requiere otro modelo:
+
+\begin{ejem}{Modelo lineal:}\label{Modelo lineal}\\
+    Sea $K$ un cuerpo y $V$ el $K$-espacio vectorial de base $\{ e_i : i \in \Z \}$. Para $n \in \Z$ sea $S_n$ el subespacio generado por $\{ e_i : i<n \}$. Sea $Lin(K)$ el conjunto de los subespacios $A$ de $V$ tales que $A/(A \cap S_0)$ y $S_0/(A \cap S_0)$ tienen dimensión finita, con
+    \begin{center}
+        $\delta(A)=dim(A/(A \cap S_0))-dim(S_0/(A \cap S_0))$ \quad y \quad $AtB$ si y solo si $A \subset B$ y $dim(B/A)=1$.
+    \end{center}
+    Así $\delta(S_n)=n$ para todo $n \in \Z$. Aquí $\cong$ es la igualdad, $u$ es la inclusión, $A \downarrow B = A \cap B$, $A \uparrow B = A+B$ y $m(A,B)=\delta(A \cap B)$ existe siempre.
+\end{ejem}
+
+$Lin(K)$ cumple los Axiomas 1, 2 y 3. El Ax1 se cumple porque un subespacio es la suma de cualesquiera dos de sus hiperplanos distintos, de donde $\cong$ es la igualdad. El Ax2 es la fórmula $\delta(A+B)=\delta(A)+\delta(B)-\delta(A \cap B)$. Para el Ax3, sean $A \subsetneq B$ con $\delta(A)=x$ y $\delta(B)=y$: en a), si $B=A \oplus F$ y $z<y$, se toma $C=A_0 \oplus F$ con $A_0 \subset A$ y $\delta(A_0)=z-(y-x)<x$; en b), si $w>x$, se toma $D=A \oplus G$ con $dim(G)=w-x$ y $G \cap B = \{0\}$, que existe porque $V/B$ tiene dimensión infinita.
+
+\begin{prop}{Consistencia de los Axiomas de Orden:}\label{Consistencia}\\
+    Si $K$ es un cuerpo ordenado, como $\Q$ o $\R$, entonces $Lin(K)$ cumple los Axiomas 1, 2, 3, AxO1 y AxO2, y para todo $n \in \Z$ hay objetos de $[n]$ con uno de ellos entre otros dos.
+\end{prop}
+
+\begin{proof}
+    Sea $R$ una recta sobre un fondo $O$, y sean $a,b \in R$ una base de $R$ módulo $O$. Los puntos sobre $O$ que están en $R$ son los subespacios $O+\langle x a+y b \rangle$ con $(x,y) \ne (0,0)$. Si $P_1,P_2$ son puntos de coordenadas $(x_1,y_1)$ y $(x_2,y_2)$, denotamos $|P_1P_2|=x_1y_2-x_2y_1$, y definimos
+    \begin{center}
+        $AB \separa CD$ si y solo si $|AC||BD||AD||BC|<0$.
+    \end{center}
+    La definición no depende de las coordenadas elegidas para cada punto, que aparece dos veces en el producto, ni de la base, pues un cambio de base multiplica el producto por la cuarta potencia de un determinante. Dos puntos distintos determinan $O$ y $R$ (Proposición \ref{Incidencia sobre un fondo}.a), así que la relación está bien definida en $Lin(K)$.\\
+    \textit{AxO1.} S1 y S2 son inmediatos: si $A=B$ o $C=D$ el producto es un cuadrado, y en las demás igualdades es cero. Para el resto, dados $A,B,C$ distintos podemos elegir la base de manera que $A,B,C$ tengan coordenadas $(1,0)$, $(0,1)$ y $(1,1)$. Los puntos distintos de $A$ se escriben $(x,1)$ y los identificamos con $x \in K$, de modo que $B$ es $0$ y $C$ es $1$. Así, para $p,q,s \in K$, $A$ y $p$ quedan separados por $q$ y $s$ si y solo si $(q-p)(s-p)<0$. Si $D$ es $d$ y $E$ es $e$:
+    \begin{itemize}
+        \item $AB \separa CD$ equivale a $d<0$, $AC \separa BD$ equivale a $d>1$ y $AD \separa BC$ equivale a $0<d<1$. Como $d \ne 0,1$, se cumple exactamente una, lo que da S3 y S4.
+        \item Si $AB \separa CD$ y $AC \separa BE$, entonces $d<0$ y $e>1$, luego $de<0$ y $AB \separa DE$, que es S5.
+        \item Con $d=-1$ se cumple $AB \separa CD$, que es S6.
+    \end{itemize}
+    \textit{AxO2.} Sean $\pi=Z+R=Z+R'$ y $O=Z \cap R=Z \cap R'$. Como $\pi/O=(R'/O) \oplus (Z/O)$, la proyección lineal de $\pi/O$ en $R'/O$ a lo largo de $Z/O$, restringida a $R/O$, es un isomorfismo $f$, pues $Z \cap R=O$. Si $B=O+\langle v \rangle$ está en $R$, $\rho(B)=(B+Z) \cap R'$ es el punto generado por $f(v)$. Tomando en $R'$ la base $f(a),f(b)$, $\rho$ conserva las coordenadas, y por tanto la relación $\separa$.\\
+    Finalmente, dado $n \in \Z$, sobre el fondo $S_{n-1}$ la recta $S_{n+1}$ tiene los puntos $(1,0),(0,1),(1,1),(-1,1)$ en $[n]$, y se cumple $AB \separa CD$ con esos valores.
+\end{proof}
+
+\begin{ejem}{Orden en dimensión negativa:}\label{Orden negativo}\\
+    En $Lin(\R)$ tomemos el fondo $O=S_{-5}$, el plano $S_{-2}$ y la recta $H=S_{-3}$. Los puntos sobre $O$ que están en $S_{-2}$ y no en $H$ son $P(x,y)=O+\langle x e_{-5}+y e_{-4}+e_{-3} \rangle$, con $x,y \in \R$, y pertenecen a $[-4]$. Tomando en cada recta su punto de corte con $H$ como objeto impropio, que $B$ C-está entre $\{A,C\}$ es la relación usual en el plano $\R^2$ de los pares $(x,y)$.
+\end{ejem}
+
+En efecto, si $a$ y $c$ son los generadores de $P(x,y)$ y $P(x',y')$ dados arriba, el punto impropio de la recta es el generado por $c-a$, y para $b=(1-\lambda)a+\lambda c$ el producto es $-(1-\lambda)\lambda$ salvo un factor positivo, que es negativo si y solo si $0<\lambda<1$.
+
+\begin{prop}{Independencia de los Axiomas de Orden:}\label{Independencia}
+    \begin{itemize}
+        \item[a)] El AxO1 no se deduce de los Axiomas 1, 2 y 3: si $K$ es un cuerpo finito, en $Lin(K)$ ninguna relación cumple el AxO1.
+        \item[b)] El AxO2 no se deduce de los Axiomas 1, 2, 3 y el AxO1.
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    \begin{itemize}
+        \item[a)] Toda recta de $Lin(K)$, sobre todo fondo de cualquier dimensión, tiene $|K|+1 \ge 3$ puntos, que es un número finito. Esto contradice a la Proposición \ref{Intervalos no triviales}.
+        \item[b)] En $Lin(\Q)$ sea $\separa$ la relación de la Proposición \ref{Consistencia}. Elegimos una recta $R$ sobre un fondo $O$, con coordenadas como en la prueba anterior, y sea $\tau$ la función que intercambia los puntos $1$ y $2$ de $R$ y deja fijos a los demás. Cambiamos $\separa$ solamente entre los puntos de $R$, poniendo $AB \separa ' CD$ si y solo si $\tau(A)\tau(B) \separa \tau(C)\tau(D)$. Como $\tau$ es biyectiva y dos puntos distintos determinan la recta y el fondo, se cumple el AxO1. En $R$ tenemos $0,2 \separa 1,3$, luego $0,1 \separa ' 2,3$, pero no se cumple $0,1 \separa 2,3$. Si $R' \ncong R$ es otra recta de un plano que contiene a $R$ y $Z$ es un punto de ese plano que no está en ellas, la proyección $\rho$ de $R$ en $R'$ conserva $\separa$ en los dos sentidos, y por tanto $\rho(0)\rho(1) \separa \rho(2)\rho(3)$ no se cumple. Así falla el AxO2.
+    \end{itemize}
+\end{proof}
+
+Por tanto se requieren los dos axiomas y ninguno puede reemplazarse por una definición a partir de $t$. Se observa también que ambos se refieren a rectas sobre un mismo fondo, y no relacionan el orden sobre fondos distintos.
+
+
+\par\medskip\noindent\hrulefill\ \textbf{Fin del texto nuevo}\ \hrulefill\par\medskip\endgroup
+
+
+\addcontentsline{toc}{section}{6. Ejemplo con los Axiomas de Orden de Hilbert}
+\section*{6. Ejemplo con los Axiomas de Orden de Hilbert}
+
+Como fue visto en el capítulo 7 del documento \cite[Alberdi6.1]{PG6.1}, la Geometría de Incidencia de Hilbert es un ejemplo de los Axiomas de Incidencia de la Teoría de Conglomerados, veremos ahora que pasa algo similar con los Axiomas de Orden.\\
+
+En esta sección se consideran los Axiomas de Orden de la Geometría de Hilbert, siguiendo el libro Geometría Superior de Efimov \cite[Efimov]{Efimov}, puesto que los axiomas están descritos de una manera más precisa que en el libro \cite[Hilbert]{Hilbert}, además que se encuentran mejor explicados y condensados. 
+
+\addcontentsline{toc}{subsection}{Reformulación de los Axiomas de Orden de Hilbert}
+\subsection*{Reformulación de los Axiomas de Orden de Hilbert}
+
+A continuación se transcriben los Axiomas de Orden de la Geometría de Hilbert tal cual se describen en el libro \cite[Efimov]{Efimov} capítulo II sección 3:
+
+\begin{itemize}
+    \item[II.1] Si el punto B se encuentra entre el punto A y el C, entonces A, B y C son puntos diferentes de una misma recta, y B se encuentra, asimismo, entre C y A.
+    \item[II.2] Cualesquiera que sean los puntos A y C, existe al menos un punto B sobre la recta AC tal que C está entre A y B.
+    \item[II.3]  Entre tres puntos cualesquiera de una recta, a lo sumo uno de ellos puede encontrarse entre los otros dos.
+     \item[II.4] Sean A, B, C tres puntos que no pertenecen a una misma recta, y a, una recta en el plano ABC, que no contiene ninguno de los puntos A, B, C. Entonces, si la recta a pasa por algún punto del segmento AB, también pasará o bien por algún punto del segmento AC, o bien por alguno del segmento BC.
+\end{itemize}
+
+
+
+
+\par\guarda\begingroup\color{red}\par\medskip\noindent\hrulefill\ \textbf{Texto anterior (se reemplaza)}\ \hrulefill\par\medskip
+Debemos reformular lo establecido por estos axiomas, especificando las nociones a las que se hace referencia, en los términos de la Teoría de Conglomerados:
+
+\begin{itemize}
+    \item[a.]\textit{Continuación:} Las nociones previas que se expresan en el capítulo 7 del documento \cite[Alberdi6.1]{PG6.1} se mantienen.
+    \item[b.]\textit{Objetos:} Cuando se considera un punto, un plano o una recta, son efectivamente objetos del Conglomerado $\mathcal{C}$, en determinados $\Z$-espacios, sin embargo, se debe poner en contexto la interpretación precisa de estos conceptos en la Teoría de Conglomerados.
+    \item[c.]\textit{Contexto:} En el desarrollo de la Teoría se observó que existen objetos no estándar, fuera de la intuición geométrica regular, que deben ser contextualizados para que los Axiomas de Orden de Hilbert puedan ser reformulados. En este sentido, se consideran solamente objetos con \textit{Regularidad Pivotal}, que fue descrita previamente.  
+    \item[d.]\textit{Objetos con Regularidad Pivotal:} Entendemos que los objetos del Conglomerado $\mathcal{C}$ con Regularidad Pivotal son aquellos que están pareados de la manera descrita en las Proposiciones \ref{Existencia de Par Pivotal a partir del objeto izquierdo} y \ref{Existencia de Par Pivotal a partir del objeto derecho}.  
+    \item[e.]\textit{Simetría de las pruebas con "está entre":} Se observa que $B$ C-está entre $\{A, C \}$ es lo mismo que decir  $B$ C-está entre $\{C, A \}$, como se puede ver en la definición. 
+\end{itemize}
+
+Así, se tienen las siguientes reformulaciones de los Axiomas de Orden de Hilbert, con sus correspondientes pruebas. En todos los casos, se trata de objetos en un Conglomerado $\mathcal{C}$ que cumple los Axiomas 1-5 de la Teoría de Conglomerados (como se estableció en este documento):
+
+\begin{prop}{Axioma II.1} \\
+Sean $A,B,C \in [0]$ tales que $B$ C-está entre $\{A,C \}$ entonces $A, B, C$ no están relacionados por $\cong$ y $\delta(A \uparrow B \uparrow C)=1$.
+\end{prop}
+
+\begin{proof}
+    Inicialmente vemos que $A,B,C \in [0]$ tales que $B$ C-está entre $\{A,C \}$, tenemos que existe $(P,R) \in Pp_1(\mathcal{C})$, con $A,B,C \in [P;R \rangle_0$, así $AuR$, $BuR$ y $CuR$, de allí $(A \uparrow B \uparrow C)uR$ y $\delta(R)=1$.\\
+    Por otro lado, vemos que $A \ncong C$ y por tricotomía en $[P;R \rangle_0$, $B \ncong C$ y $A \ncong C$, de esta manera: $\delta (A \uparrow B \uparrow C) = 1$ y así$(A \uparrow B \uparrow C) \cong R$.\\
+    Ya se observó previamente que $B$ C-está entre $\{A,C \}$ es lo mismo que $B$ C-está entre $\{C,S \}$.
+ \end{proof}
+
+\begin{prop}{Axioma II.2}\\
+    Sean $A,C \in [0]$ entonces $\exists B \in [0]$ tal que $C$ C-está entre $\{ A,B\}$.
+\end{prop}
+
+\begin{proof}
+    Sean $A,C \in [0]$ entonces tomamos $(A \uparrow C) \in [1]$ y $P \in [0]$ tal que $(P,A \uparrow C) \in Pp_1(\mathcal{C})$, tenemos que $A,C \in [P;A \uparrow C \rangle_0$ y $\Delta \{ P,A,C\}$, podemos suponer que $A<C$ sin pérdida de generalidad y entonces tenemos que $]A,C[ \ne \emptyset$ y $r(C)-\{ C\} \ne \emptyset$, de donde $\exists B \in [P;A \uparrow C \rangle_0$ tal que $B \in r(C)$ con $B \ncong C$, luego $r(B) \subsetneq r(C)$ y así $B>C$ o $C<B$, de esta manera $A<C<B$ en $[P;A \uparrow C \rangle_0$ y por otro lado $(A \uparrow B) \cong (A \uparrow C)$, con $[P;A \uparrow B \rangle_0 = [P;A \uparrow C \rangle_0$ con $\Delta \{ P,A,B\}$ por tanto $C$ C-está entre $\{ A,B\}$. 
+\end{proof}
+
+\begin{prop}{Axioma II.3}\\
+    Sean $A,B,C \in [0]$ tales que no están relacionados por $\cong$ y con $\delta(A \uparrow B \uparrow C)=1$, entonces:
+    \begin{itemize}
+        \item $A$ C-está entre $\{ B,C\}$ ó
+        \item $B$ C-está entre $\{ A,C\}$ ó
+        \item $C$ C-está entre $\{ A,B\}$
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    Sean $A,B,C \in [0]$ tales que no están relacionados por $\cong$, $\delta(A \uparrow B \uparrow C)=1$, entonces, supongamos que $A \uparrow B \uparrow C$ lo llamamos $R$, con $\delta(R)=1$\\
+    Tenemos por una propiedad anterior que $\exists P \in [0]$ tal que $(P,R) \in Pp_1(\mathcal{C})$ y se puede observar que $A,B,C \in [P;R \rangle_0$, de manera que $\Delta \{ P, A, B\}$, $\Delta \{ P, A, C\}$ y $\Delta \{ P, B, C\}$\\
+    Se puede observar en el Anexo 2, una propiedad de tres objetos, derivada de la tricotomía, de donde se deduce que solo puede darse una de las siguientes (ya que son objetos no congruentes entre sí):
+    \begin{itemize}
+        \item $A<B<C$
+        \item $C<B<A$
+        \item $B<A<C$
+        \item $C<A<B$
+        \item $A<C<B$
+        \item $B<C<A$
+    \end{itemize}
+    De esta manera, por tricotomía podemos tomar una de las siguientes tres alternativas solamente:
+    \begin{itemize}
+        \item $\Delta \{ P, A, B\}$, donde $A<C<B$ ó $B<C<A$, lo que significa que $C$ C-está entre $\{ A,B \}$
+        \item $\Delta \{ P, A, C\}$, donde $A<B<C$ ó $C<B<A$, lo que significa que $B$ C-está entre $\{ A,C \}$
+        \item $\Delta \{ P, B, C\}$, donde $B<A<C$ ó $C<A<B$, lo que significa que $A$ C-está entre $\{ B,C \}$ 
+    \end{itemize}
+\end{proof}
+
+\begin{prop}{Axioma II.4}\\
+    Sean $A,B,C \in [0]$ tales que $\Delta \{ A,B,C\}$, sea $R$ tal que no se cumple $AuR$, $BuR$, $CuR$, si $\exists D \in ]B,C[$ con $DuR$, entonces $\exists E \in ]A,B[$ con $EuR$ ó $\exists E' \in ]A,C[$ con $E'uR$.  
+\end{prop}
+
+\begin{proof}
+    Sean $A,B,C \in [0]$ tales que $\Delta \{ A,B,C\}$, sea $R$ tal que no se cumple $AuR$, $BuR$, $CuR$, si $\exists D \in ]B,C[$ con $DuR$, supongamos que $\nexists E \in ]A,B[$ con $EuR$, entonces $B<D<C$ y $D \in [A;(B \uparrow C) \rangle_0$ y así $D$ C-está entre $\{ B,C\}$, de esta manera $\varphi(D) \in [1]$ y $\varphi(D) \cong R$, por la no existencia de $E$, podemos indicar que $E$ no C-está entre $\{ A,B\}$ tal que $E \in [D;(A \uparrow B) \rangle_0$, con $\Delta \{ D,A,B\}$. Así por Axioma 5, vemos que $\delta(\varphi(E) \downarrow (A \uparrow C))=0$. Llamamos $E'$ a $\varphi(E) \downarrow (A \uparrow C)$, vemos que $E' \in [D;(A \uparrow C) \rangle_0$ con $\Delta \{ D,A,C\}$. Por tricotomía vemos que 
+\end{proof}
+
+
+\newpage
+
+
+\par\endgroup\repone\begingroup\color{blue}\par\medskip\noindent\hrulefill\ \textbf{Texto nuevo}\ \hrulefill\par\medskip
+Debemos reformular lo establecido por estos axiomas, especificando las nociones a las que se hace referencia, en los términos de la Teoría de Conglomerados:
+
+\begin{itemize}
+    \item[a.]\textit{Continuación:} Las nociones previas que se expresan en el capítulo 7 del documento \cite[Alberdi6.1]{PG6.1} se mantienen, midiendo las dimensiones sobre un fondo $O$ con $\delta(O)=d \in \Z$ cualquiera, como en la Definición \ref{Fondo}. El caso clásico es $d=-1$.
+    \item[b.]\textit{Objetos:} Cuando se considera un punto, un plano o una recta, son efectivamente objetos del Conglomerado $\mathcal{C}$, en determinados $\Z$-espacios, sin embargo, se debe poner en contexto la interpretación precisa de estos conceptos en la Teoría de Conglomerados.
+    \item[c.]\textit{Contexto:} En el desarrollo de la Teoría se observó que existen objetos no estándar, fuera de la intuición geométrica regular, que deben ser contextualizados para que los Axiomas de Orden de Hilbert puedan ser reformulados. En este sentido, se consideran solamente objetos sobre un mismo fondo.  
+    \item[d.]\textit{Objetos con Regularidad Pivotal:} Entendemos que los objetos del Conglomerado $\mathcal{C}$ con Regularidad Pivotal son aquellos que están pareados de la manera descrita en las Proposiciones \ref{Existencia de Par Pivotal a partir del objeto izquierdo} y \ref{Existencia de Par Pivotal a partir del objeto derecho}. Por esas mismas proposiciones, todo objeto de $\mathcal{C}$ la tiene. La condición que excluye a los objetos no estándar es la del punto anterior: dos puntos sobre un mismo fondo nunca son alabeados, por la Proposición \ref{Incidencia sobre un fondo}.a.
+    \item[e.]\textit{Carta:} Sobre un fondo dos rectas de un plano siempre se cortan, mientras que en la Geometría de Hilbert puede haber rectas paralelas. Para recuperar el plano de Hilbert se aparta una recta. Una \textit{carta} es una terna $(O,\pi,H)$ donde $O$ es un fondo, $\pi$ es un plano sobre $O$ y $H$ es una recta sobre $O$ que está en $\pi$, llamada \textit{recta impropia}. Los \textit{puntos propios} de la carta son los puntos sobre $O$ que están en $\pi$ y no en $H$.
+    \item[f.]\textit{Estar entre:} Si $A \ncong C$ son puntos propios, la recta $A \uparrow C$ tiene un único punto que no es propio, $X_{AC} := (A \uparrow C) \downarrow H$. En una carta, ``$B$ C-está entre $\{ A,C \}$'' se entiende en la recta $A \uparrow C$ con objeto impropio $X_{AC}$, es decir $AC \separa BX_{AC}$, y $]A,C[$ es el conjunto de tales $B$, que son puntos propios.
+    \item[g.]\textit{Simetría de las pruebas con ``está entre'':} Se observa que $B$ C-está entre $\{A, C \}$ es lo mismo que decir  $B$ C-está entre $\{C, A \}$, como se puede ver en la definición. 
+\end{itemize}
+
+Antes de los Axiomas de Orden, verificamos que el primer grupo de Axiomas de Hilbert se cumple con estas nociones, sobre fondos de cualquier dimensión y para espacios de cualquier dimensión $n$. Decimos que $\Omega \in \mathcal{C}$ con $Ou\Omega$ es \textit{generado por sus puntos} sobre $O$ si para todo $Y$ con $OuYu\Omega$, $Y \ncong \Omega$, existe un punto sobre $O$ que está en $\Omega$ y no en $Y$.
+
+\begin{prop}{Axiomas de Incidencia de Hilbert sobre un fondo:}\label{Grupo I}\\
+    Sea $O$ un fondo con $\delta(O)=d \in \Z$ cualquiera.
+    \begin{itemize}
+        \item[a)] Dos puntos distintos están en una única recta, y tres puntos que no están en una misma recta están en un único plano. Si dos puntos distintos de una recta están en un plano, la recta está en el plano.
+        \item[b)] Para todo $n \ge 1$ existe $\Omega \in [d+n+1]$ con $Ou\Omega$, generado por sus puntos sobre $O$.
+        \item[c)] Si $\Omega$ es generado por sus puntos y $OuGu\Omega$, entonces $G$ es generado por sus puntos. En particular, toda recta de $\Omega$ tiene dos puntos distintos, y todo plano de $\Omega$ tiene tres puntos que no están en una misma recta.
+        \item[d)] Si $\Omega \in [d+4]$ es generado por sus puntos, tiene cuatro puntos que no están en un mismo plano, y dos planos distintos de $\Omega$ que tienen un punto común tienen otro punto común.
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    Observemos primero que, si $OuG$ y $P$ es un punto sobre $O$ que no está en $G$, entonces $G \downarrow P \cong O$ y $\delta(G \uparrow P)=\delta(G)+1$, con la misma prueba de la Proposición \ref{Incidencia sobre un fondo}.b.
+    \begin{itemize}
+        \item[a)] La primera parte es la Proposición \ref{Incidencia sobre un fondo}.a. Si $P,Q,S$ no están en una misma recta, $P \uparrow Q \uparrow S$ es un plano por la observación, y todo plano que contiene a los tres es congruente con él. Si $P \ncong Q$ están en la recta $R$ y en el plano $\pi$, $R \cong (P \uparrow Q)u\pi$.
+        \item[b)] Construimos $P_1,\dots,P_{n+1}$: por D1 existe $P_1$ con $OtP_1$ y, dado $G_k = P_1 \uparrow \dots \uparrow P_k \in [d+k]$, por Ax3.b aplicado a $OuG_k$ existe un punto $P_{k+1}$ sobre $O$ con $O \cong (G_k \downarrow P_{k+1})$, que no está en $G_k$. Sea $\Omega := G_{n+1}$. Si $Yu\Omega$ contiene a todos los puntos de $\Omega$, contiene a $P_1,\dots,P_{n+1}$ y así $Y \cong \Omega$.
+        \item[c)] Por inducción en $\delta(\Omega)-\delta(G)$. Si es $0$, $G \cong \Omega$. Si no, existe un punto $Q$ de $\Omega$ que no está en $G$, y por hipótesis de inducción $G \uparrow Q$ es generado por sus puntos. Sea $OuYuG$ con $Y \ncong G$; por definición de $u$ podemos suponer $\delta(Y)=\delta(G)-1$, agrandando $Y$ si es necesario. Como $\delta(Y \uparrow Q)=\delta(G)<\delta(G \uparrow Q)$, existe un punto $T$ de $G \uparrow Q$ que no está en $Y \uparrow Q$. Si $TuG$, $T$ es el punto buscado. Si no, $T \ncong Q$, la recta $T \uparrow Q$ no está en $G$ y $(T \uparrow Q) \uparrow G \cong G \uparrow Q$, de donde $T' := (T \uparrow Q) \downarrow G$ cumple $\delta(T')=(d+2)+\delta(G)-(\delta(G)+1)=d+1$ y es un punto de $G$. Si $T'$ estuviera en $Y$, como $T' \ncong Q$, la recta $T \uparrow Q \cong T' \uparrow Q$ estaría en $Y \uparrow Q$, y también $T$, lo que es una contradicción. El resto se obtiene eligiendo puntos uno por uno, cada uno fuera del objeto generado por los anteriores.
+        \item[d)] Los cuatro puntos se eligen de la misma forma. Si $\pi \ncong \pi '$ son planos de $\Omega$ con un punto común, $\delta(\pi \uparrow \pi ')=d+4$ y $\delta(\pi \downarrow \pi ')=(d+3)+(d+3)-(d+4)=d+2$. Así comparten una recta, que por c) tiene dos puntos distintos.
+    \end{itemize}
+\end{proof}
+
+Así, se tienen las siguientes reformulaciones de los Axiomas de Orden de Hilbert, con sus correspondientes pruebas. En todos los casos, se trata de puntos propios de una carta $(O,\pi,H)$, con $\delta(O) \in \Z$ cualquiera, en un Conglomerado $\mathcal{C}$ que cumple los Axiomas 1-3, AxO1 y AxO2 de la Teoría de Conglomerados (como se estableció en este documento). En las tres primeras no se usa el AxO2:
+
+\begin{prop}{Axioma II.1} \label{II.1}\\
+Sean $A,C$ puntos propios y $B$ que C-está entre $\{A,C \}$. Entonces $B$ es un punto propio, $A, B, C$ no están relacionados por $\cong$, $A \uparrow B \uparrow C$ es una recta sobre $O$ y $B$ C-está entre $\{C,A \}$.
+\end{prop}
+
+\begin{proof}
+    Tenemos $AC \separa BX_{AC}$ en la recta $A \uparrow C$. Por S1 los cuatro son no congruentes de a pares. Como $B$ está en $A \uparrow C$ y $B \ncong X_{AC}$, $B$ no está en $H$, luego es un punto propio, y $A \uparrow B \uparrow C \cong A \uparrow C$. Por S2, $CA \separa BX_{AC}$.
+ \end{proof}
+
+\begin{prop}{Axioma II.2}\label{II.2}\\
+    Sean $A \ncong C$ puntos propios, entonces existe un punto propio $B$ de la recta $A \uparrow C$ tal que $C$ C-está entre $\{ A,B\}$. Además $]A,C[ \: \ne \emptyset$.
+\end{prop}
+
+\begin{proof}
+    Por la Proposición \ref{Pivote y fondo} existe $P$ tal que $(P,A \uparrow C) \in Pp_1(\mathcal{C})$ y $P \downarrow (A \uparrow C) \cong O$, y tenemos que $A,C,X_{AC} \in [P;A \uparrow C \rangle_{\delta(P)}$. Eligiendo el C-Rayo podemos suponer que $A<C$, y por la Proposición \ref{Intervalos no triviales} existe $B \in [P;A \uparrow C \rangle_{\delta(P)}$, $B \ncong X_{AC}$, con $A<C<B$. Como $A \uparrow B \cong A \uparrow C$, el objeto impropio es el mismo y $C$ C-está entre $\{ A,B\}$. La misma proposición da $]A,C[ \: \ne \emptyset$. 
+\end{proof}
+
+\begin{prop}{Axioma II.3}\label{II.3}\\
+    Sean $A,B,C$ puntos propios no relacionados por $\cong$ y con $\delta(A \uparrow B \uparrow C)=\delta(O)+2$, entonces se cumple exactamente una de las siguientes:
+    \begin{itemize}
+        \item $A$ C-está entre $\{ B,C\}$
+        \item $B$ C-está entre $\{ A,C\}$
+        \item $C$ C-está entre $\{ A,B\}$
+    \end{itemize}
+\end{prop}
+
+\begin{proof}
+    Sea $R := A \uparrow B \uparrow C$, que es una recta sobre $O$, congruente con $A \uparrow B$, $A \uparrow C$ y $B \uparrow C$ por la Proposición \ref{Incidencia sobre un fondo}.a. Así los tres casos se refieren al mismo objeto impropio $R \downarrow H$.\\
+    Tenemos por la Proposición \ref{Pivote y fondo} que existe $P$ tal que $(P,R) \in Pp_1(\mathcal{C})$ y $A,B,C \in [P;R \rangle_{\delta(P)}$. Por la propiedad de tres objetos del Anexo 2, derivada de la tricotomía, se cumple exactamente una de las siguientes (ya que son objetos no congruentes entre sí):
+    \begin{itemize}
+        \item $A<C<B$ ó $B<C<A$, lo que significa que $C$ C-está entre $\{ A,B \}$
+        \item $A<B<C$ ó $C<B<A$, lo que significa que $B$ C-está entre $\{ A,C \}$
+        \item $B<A<C$ ó $C<A<B$, lo que significa que $A$ C-está entre $\{ B,C \}$ 
+    \end{itemize}
+\end{proof}
+
+Se observa que esta proposición es más fuerte que el Axioma II.3, que solo pide ``a lo sumo uno''.
+
+\begin{prop}{Axioma II.4}\label{II.4}\\
+    Sean $A,B,C$ puntos propios tales que $\Delta \{ A,B,C\}$, y sea $R$ una recta sobre $O$ que está en $\pi$, tal que no se cumple $AuR$, ni $BuR$, ni $CuR$. Si $\exists D \in ]B,C[$ con $DuR$, entonces $\exists E \in ]A,B[$ con $EuR$ ó $\exists E' \in ]A,C[$ con $E'uR$.  
+\end{prop}
+
+\begin{proof}
+    Como $D$ es un punto propio de $R$, $R \ncong H$ y podemos tomar $Z := R \downarrow H$, el punto impropio de $R$. Tenemos $D \ncong Z$ y $R \cong D \uparrow Z$. Además $Z$ no está en $B \uparrow C$, pues en ese caso $B \uparrow C \cong D \uparrow Z \cong R$ y $BuR$.\\
+    Si $S$ es una recta de $\pi$ en la que no está $Z$, y proyectamos en $S$ desde $Z$, tenemos:
+    \begin{itemize}
+        \item la proyección de un punto de $R$ distinto de $Z$ es $R \downarrow S$, y la de un punto de $H$ distinto de $Z$ es $H \downarrow S$;
+        \item la proyección de un punto que está en $S$ es el mismo punto.
+    \end{itemize}
+    Por hipótesis $BC \separa DX_{BC}$. Hay tres casos.\\
+    \textit{Caso 1: $Z$ está en $A \uparrow B$.} Entonces $Z$ no está en $A \uparrow C$, porque las rectas $A \uparrow B$ y $A \uparrow C$ solo comparten el punto $A$, que es propio. Proyectamos $B \uparrow C$ en $A \uparrow C$ desde $Z$: la proyección de $B$ es $(A \uparrow B) \downarrow (A \uparrow C) \cong A$, la de $C$ es $C$, la de $D$ es $E' := R \downarrow (A \uparrow C)$ y la de $X_{BC}$ es $X_{AC}$. Por AxO2, $AC \separa E'X_{AC}$, es decir $E' \in ]A,C[$ y $E'uR$.\\
+    \textit{Caso 2: $Z$ está en $A \uparrow C$.} Es igual al anterior, intercambiando $B$ y $C$, y se obtiene $E := R \downarrow (A \uparrow B) \in ]A,B[$.\\
+    \textit{Caso 3: $Z$ no está en $A \uparrow B$ ni en $A \uparrow C$.} Proyectamos $B \uparrow C$ en $A \uparrow B$ desde $Z$: la proyección de $B$ es $B$, la de $C$ es $C' := (C \uparrow Z) \downarrow (A \uparrow B)$, la de $D$ es $E := R \downarrow (A \uparrow B)$ y la de $X_{BC}$ es $X_{AB}$. Por AxO2, $BC' \separa EX_{AB}$. Como $A$ no está en $R$, $A \ncong E$, y por la Proposición \ref{Propiedades de entre}.c, aplicada en la recta $A \uparrow B$ con objeto impropio $X_{AB}$, tenemos que:
+    \begin{itemize}
+        \item $BA \separa EX_{AB}$, y entonces $E \in ]A,B[$ con $EuR$, ó
+        \item $AC' \separa EX_{AB}$. Proyectamos ahora $A \uparrow B$ en $A \uparrow C$ desde $Z$: la proyección de $A$ es $A$, la de $C'$ es $(C \uparrow Z) \downarrow (A \uparrow C) \cong C$, la de $E$ es $E' := R \downarrow (A \uparrow C)$ y la de $X_{AB}$ es $X_{AC}$. Por AxO2, $AC \separa E'X_{AC}$, y entonces $E' \in ]A,C[$ con $E'uR$.
+    \end{itemize}
+\end{proof}
+
+Finalmente, veamos que en el AxO2 no se pide más de lo necesario: es exactamente el Axioma II.4 de Hilbert.
+
+\begin{prop}{El AxO2 equivale al Axioma II.4:}\label{Equivalencia Pasch}\\
+    Sea $\mathcal{C}$ un conglomerado que cumple los Axiomas 1-3 y el AxO1. Entonces $\mathcal{C}$ cumple el AxO2 si y solo si la Proposición \ref{II.4} se cumple en toda carta.
+\end{prop}
+
+\begin{proof}
+    Una dirección es la Proposición \ref{II.4}. Para la otra, supongamos que II.4 se cumple en toda carta.\\
+    \textit{Paso 1. Las proyecciones paralelas conservan ``estar entre''.} Sean $(O,\pi,H)$ una carta, $Z$ un punto de $H$ y $L$ una recta de $\pi$ en la que no está $Z$. Denotamos $X' := (X \uparrow Z) \downarrow L$. Sean $A \ncong C$ puntos propios tales que $Z$ no está en $A \uparrow C$ y $A \uparrow C \ncong L$, y sea $B \in ]A,C[$. Probemos que $B' \in ]A',C'[$.\\
+    Si $X$ es un punto propio, $X'$ también lo es: si $X'$ estuviera en $H$, sería congruente con $(X \uparrow Z) \downarrow H \cong Z$, que no está en $L$. Las rectas $A \uparrow Z$, $B \uparrow Z$ y $C \uparrow Z$ son distintas, y dos de ellas solo comparten el punto $Z$. Sea $S := B \uparrow Z$; entonces ninguno de $A,C,A',C'$ está en $S$. Como $A \uparrow C \ncong L$, no pueden estar $A$ y $C$ en $L$ a la vez, y por simetría podemos suponer que $C$ no está en $L$, de donde $C \ncong C'$ y $C'$ no está en $A \uparrow C$.\\
+    Aplicamos II.4 al triángulo $\Delta \{ A,C,C' \}$ y la recta $S$, con $B \in ]A,C[$: $S$ tiene un punto en $]A,C'[$ o en $]C,C'[$. El segundo caso es imposible, pues ese punto estaría en $C \uparrow C' \cong C \uparrow Z$ y en $S$, y sería $Z$, que no es propio. Sea entonces $F \in ]A,C'[$ con $FuS$.\\
+    Si $A \cong A'$, entonces $A \uparrow C' \cong L$ y $F \cong S \downarrow L \cong B'$, que es lo que se quería. Si $A \ncong A'$, aplicamos II.4 al triángulo $\Delta \{ A,C',A' \}$ y la recta $S$, con $F \in ]A,C'[$ \footnote{Es un triángulo: si $C'$ estuviera en $A \uparrow A' \cong A \uparrow Z$, estaría también en $C \uparrow Z$ y sería $Z$.}: $S$ tiene un punto en $]A,A'[$ o en $]C',A'[$. El primer caso es imposible, porque ese punto estaría en $A \uparrow Z$ y en $S$. Así $S$ tiene un punto en $]C',A'[$, que está en $C' \uparrow A' \cong L$ y por tanto es $S \downarrow L \cong B'$.\\
+    \textit{Paso 2.} Sean $(Z,R),(Z,R')$ y $\rho$ como en el AxO2, con $O := Z \downarrow R$ y $\pi := Z \uparrow R$, y sean $B,C,D,E \in [Z;R \rangle_{\delta(Z)}$ con $BC \separa DE$. Si $R \cong R'$, $\rho$ es la identidad. Si no, tomamos la carta $(O,\pi,H)$ con $H := Z \uparrow E$. Tenemos $R \downarrow H \cong E$, luego $B,C,D$ son puntos propios, $X_{BC} \cong E$ y $BC \separa DE$ dice que $D \in ]B,C[$. Por el Paso 1 con $L=R'$, $\rho(D) \in ]\rho(B),\rho(C)[$. Como $\rho$ es biyectiva, $\rho(B) \uparrow \rho(C) \cong R'$, cuyo punto impropio es $R' \downarrow H \cong (E \uparrow Z) \downarrow R' \cong \rho(E)$. Es decir, $\rho(B)\rho(C) \separa \rho(D)\rho(E)$.
+\end{proof}
+
+De esta manera, los Axiomas de Orden de la Geometría de Hilbert se cumplen en toda carta de un conglomerado con los Axiomas 1-3, AxO1 y AxO2, sobre fondos de cualquier dimensión positiva o negativa. Con $\delta(O)=-1$ los puntos están en $[0]$, las rectas en $[1]$ y los planos en $[2]$, que es el caso de la Geometría clásica.
+
+
+\par\medskip\noindent\hrulefill\ \textbf{Fin del texto nuevo}\ \hrulefill\par\medskip\endgroup
+
+
+\newpage
+\addcontentsline{toc}{section}{Anexo 1: Conglomerado Cociente}
+\section*{Anexo 1: Conglomerado Cociente}
+
+\addcontentsline{toc}{subsection}{El Conglomerado cociente es Conglomerado}
+\subsection*{El Conglomerado cociente es Conglomerado}
+
+En el capítulo 2 del documento  \cite[Alberdi6.1]{PG6.1} se ha demostrado que $\cong$ es una relación de equivalencia, por tanto se puede considerar la siguiente partición:
+
+	\begin{center}
+		\DIFdelbegin \DIFdel{${\mathcal{C}}/ \cong = \{[A] \in \mathcal{C}: A \in \mathcal{C}\}$ }\DIFdelend \DIFaddbegin \DIFadd{${\mathcal{C}}/ \cong = \{[A] : A \in \mathcal{C}\}$ }\DIFaddend donde:\footnote{No confundir esta notación \textit{brackets} con la notación señalada en el capítulo 1 del documento \cite[Alberdi6.1]{PG6.1}}\\
+        si $A \in \mathcal{C}$, $[A]=\{B \in \mathcal{C}: B \cong A\}$ 
+	\end{center} 
+
+En el presente Anexo notaremos \footnote{No confundir esta notación \textit{barra arriba} con la notación señalada en el capítulo 1 del documento \cite[Alberdi6.1]{PG6.1}} ${\mathcal{C}}/ \cong$ como $\bar{\mathcal{C}}$ y quedará claro que, si $A \in \bar{\mathcal{C}}$, significa que $A$ es una clase de equivalencia.\\
+
+De la definición de $\cong$, podemos extender naturalmente la definición de $\delta$ a  $\bar{\mathcal{C}}$ con \footnote{Obviamente las dos $\delta$ son formalmente diferentes en esta igualdad} $\delta([A])=\delta(A)$.\\
+
+Se debe notar que, en los capítulos 2 y 3 del documento \cite[Alberdi6.1]{PG6.1}, se ha mostrado la compatibilidad de $\cong$ con las relaciones $t$ y $u$, por tanto ambas relaciones pueden extenderse a $\bar{\mathcal{C}}$ de forma natural. Asimismo, pueden definirse los operadores $t_*$, $t^*$, $u_*$ y $u^*$ en $\bar{\mathcal{C}}$ \footnote{Ver las definiciones en los  capítulos 1 y 3 del documento \cite[Alberdi6.1]{PG6.1}}.\\
+
+Se observa que se extienden naturalmente las definiciones y proposiciones de los capítulos 1, 2, 3, 4, 5 y 6 del documento \cite[Alberdi6.1]{PG6.1} a $\bar{\mathcal{C}}$, lo que se puede observar  por las definiciones previas y la dependencia conceptual de los capítulos señalados de las relaciones $t$, $u$ y de la función $\delta$. Este punto se refuerza aun más con los resultados del capítulo 12 "Propiedad fundamental de $\cong$ en $\Z$-espacios" del documento \cite[Alberdi6.1]{PG6.1}, donde se muestra explícitamente que los operadores $M$, $m$, $\uparrow$ y $\downarrow$ \footnote{Ver las definiciones en los  capítulos 4 y 5 del documento \cite[Alberdi6.1]{PG6.1}} son compatibles con $\cong$, así como todos los conjuntos definidos a partir de los operadores $t_*$, $t^*$, $u_*$ y $u^*$.\\
+
+De esta manera, se observa rápidamente que cuando $(\mathcal{C}, \delta,t)$ es un Conglomerado de Incidencia que cumple los Axiomas 1, 2 y 3 indicados en los capítulos 2, 4 y 6 del documento \cite[Alberdi6.1]{PG6.1}, entonces la terna $(\bar{\mathcal{C}}, \delta,t)$ \footnote{Forzando la notación para $\delta$ y $t$} también es un Conglomerado de Incidencia, que cumple los mismos Axiomas. Esto implica que también se pueden aplicar los resultados del resto de los capítulos a la terna \DIFdelbegin \DIFdel{$\bar{\mathcal{C}}, \delta,t)$}\DIFdelend \DIFaddbegin \DIFadd{$(\bar{\mathcal{C}}, \delta,t)$}\DIFaddend , ya que las condiciones están dadas.\\
+
+Finalmente observamos que este Conglomerado \DIFdelbegin \DIFdel{$\bar{\mathcal{C}}, \delta,t)$ }\DIFdelend \DIFaddbegin \DIFadd{$(\bar{\mathcal{C}}, \delta,t)$ }\DIFaddend también cumple el primer conjunto de axiomas de Hilbert para la Geometría \DIFaddbegin \DIFadd{(en el sentido de la Proposición \ref{Grupo I}) }\DIFaddend y se pueden expresar los axiomas en la versión \DIFdelbegin \DIFdel{consjuntsta}\DIFdelend \DIFaddbegin \DIFadd{conjuntista}\DIFaddend , como se puede ver en los capítulos 7 y 11 del documento \cite[Alberdi6.1]{PG6.1}.
+
+\newpage
+
+\addcontentsline{toc}{section}{Anexo 2: Conjuntos Linealizables}
+\section*{Anexo 2: Conjuntos Linealizables}
+
+Este anexo está basado en la primera versión del presente documento, que debía basarse plenamente en \textit{Conjuntos Linealizables}, sin embargo el último resultado de este anexo prueba que el concepto de Conjunto Linealizable es el mismo que el de Conjunto Totalmente Ordenado, por lo que se puede usar también el segundo.\\
+
+El desarrollo del concepto de \textit{Conjuntos Linealizables} está inspirado como construcción en las \textit{Cortaduras de Dedekind}, conforme el libro \cite[Dedekind]{Dedekind}, de manera que se pueda extender el orden definido por la jerarquía de subconjuntos al conjunto origen.\\  
+
+El concepto desarrollado de \textit{Linealizable} tiene como motivación la necesidad de los conglomerados de contar con un cierto tipo de estructura de Orden interno en cada $\Z$-espacio, independiente y que al mismo tiempo articule claramente la idea de \textit{Intervalo} o \textit{segmento}.\\
+
+El desarrollo de esta sección se encuentra detallada en el capítulo 19 del documento \cite[Alberdi6.1]{PG6.1}, donde se encuentran las pruebas y otra información adicional.\\
+
+Comencemos con algunas definiciones básicas:\\
+
+Sea $\sigma$ un conjunto no vacío \DIFaddbegin \DIFadd{y $\func{r}{\sigma}{\mathcal{P}(\sigma)}$ una función}\DIFaddend . 
+\begin{itemize}
+    \item[a)] Si $X \in \sigma$ se dice que $r(X)$ es el \textit{Rayo } de $X$ en $\sigma$, si para todo $Y \in \sigma$ tenemos que:
+    \begin{itemize}
+         \item[a.1)] $Y \in r(X) \Rightarrow r(Y) \subseteq r(X)$ \footnote{Es decir que $r(Y)=r(X)$ ó que $r(Y) \subset r(X)$} y
+	    \item[a.2)] $Y \notin r(X) \Rightarrow r(X) \subsetneq r(Y)$ \footnote{Es decir que $r(X) \ne r(Y)$ y que $r(X) \subset r(Y)$}.
+    \end{itemize}
+    \item[b)] Se dice que $\sigma$ es \textit{linealizable } \DIFaddbegin \DIFadd{con $r$ }\DIFaddend si para todo
+	$X \in \sigma$, \DIFdelbegin \DIFdel{$\exists r(X) \subset \sigma$ tal que }\DIFdelend $r(X)$ es rayo de $X$ en $\sigma$ \footnote{La definición es ligeramente diferente a la presentada en el capítulo 19 del documento \cite[Alberdi6.1]{PG6.1}, sin embargo es equivalente}.
+    \item[c)] Sea $\sigma$ un conjunto linealizable, con $X,Y \in \sigma$, entonces:
+    \begin{itemize}
+    	\item[c.1)] $r(X)=r(Y)$ se denota $X \thicksim Y$
+	    \item[c.2)] $r(X) \subsetneq r(Y)$ se denota $X < Y$ 
+	    \item[c.3)] $r(Y) \subsetneq r(X)$ se denota $X > Y$ \footnote{Se observa directamente que $X<Y$ si y solo si $Y>X$.}
+    \end{itemize}
+    \item[d)] Sea $\sigma$ un Conjunto Linealizable, con $X,Y,Z \in \sigma$ objetos tales que ningún par de ellos están relacionados por $\thicksim$ \footnote{El par de objetos $X,Y \in \sigma$ está relacionado por $\thicksim$ si $X \thicksim Y$},  se dice que $Y$ \textit{está entre }$X$ y $Z$ si se cumple $X < Y < Z$ ó $Z < Y < X$.
+    \item[e)] Sea $\sigma$ un Conjunto Linealizable, con $X,Z \in \sigma$ tales que $X < Z$.	Llamamos al conjunto $]X,Z[ := \{ Y \in \sigma : X < Y < Z \}$ \textit{el intervalo entre }$X$ y $Z$.
+\end{itemize}
+
+Con estas definiciones, se tienen las siguientes Propiedades básicas:
+\begin{itemize}
+    \item Sea $\sigma$ un Conjunto Linealizable, entonces 
+    \begin{itemize}
+        \item[a)]$\forall X \in \sigma$, $r(X) \ne \emptyset$, con $X \in r(X)$. 
+	    \item[b)] Para todo $X \in \sigma$ existe una partición de $\sigma = K_X \cup L_X$ tal que $K_X \cap L_X = \emptyset$\DIFaddbegin \DIFadd{, con $K_X=r(X)$ y $L_X=\sigma-r(X)$ }\DIFaddend \footnote{Se observa que para todo $X \in \sigma$, dado un $Y \in \sigma$ debe estar solamente en $r(X)$ o en $\sigma -r(X)$.}
+    \end{itemize}
+    \item Sea $\sigma$ un conjunto linealizable, con $X,Y \in \sigma$, entonces:
+    \begin{itemize}
+        \item[a)] $X \in r(Y)$ y $Y \in r(X)$, si y solo si $X \thicksim Y$
+	    \item[b)] La relación $\thicksim \subset \sigma \times \sigma$ es de equivalencia.
+	    \item[c)] La relación $< \subset \sigma \times \sigma$ es de orden estricto respecto de $\thicksim$.
+	    \item[d)] La relación $> \subset \sigma \times \sigma$ es de orden estricto respecto de $\thicksim$.
+    \end{itemize}
+	\item Sea $\sigma$ un conjunto linealizable, con $X,Y \in \sigma$, entonces se cumple:
+	\[ X \thicksim Y \vee X < Y \vee X > Y\]
+	Es decir se cumple la tricotomía en $\sigma$.
+    \item 	Sea $\sigma$ un conjunto linealizable, con $X,Y,Z \in \sigma$, entonces se cumple exclusivamente alguno de los siguientes:
+    \begin{itemize}    
+        \item[a)] \DIFdelbegin \DIFdel{$X=Y=Z$
+	   }\DIFdelend \DIFaddbegin \DIFadd{$X \thicksim Y \thicksim Z$
+	   }\DIFaddend \item[b)] \DIFdelbegin \DIFdel{$X=Y>Z$
+	   }\DIFdelend \DIFaddbegin \DIFadd{$X \thicksim Y>Z$
+	   }\DIFaddend \item[c)] \DIFdelbegin \DIFdel{$X=Y<Z$
+	   }\DIFdelend \DIFaddbegin \DIFadd{$X \thicksim Y<Z$
+	   }\DIFaddend \item[d)] \DIFdelbegin \DIFdel{$X=Z>Y$
+	   }\DIFdelend \DIFaddbegin \DIFadd{$X \thicksim Z>Y$
+	   }\DIFaddend \item[e)] \DIFdelbegin \DIFdel{$X=Z<Y$
+	   }\DIFdelend \DIFaddbegin \DIFadd{$X \thicksim Z<Y$
+	   }\DIFaddend \item[f)] \DIFdelbegin \DIFdel{$X>Y=Z$
+	   }\DIFdelend \DIFaddbegin \DIFadd{$X>Y \thicksim Z$
+	   }\DIFaddend \item[g)] \DIFdelbegin \DIFdel{$X<Y=Z$
+	   }\DIFdelend \DIFaddbegin \DIFadd{$X<Y \thicksim Z$
+	   }\DIFaddend \item[h)] $X>Y>Z$
+	   \item[i)] $X>Z>Y$
+	   \item[j)] $Y>X>Z$
+	   \item[k)] $Y>Z>X$
+	   \item[l)] $Z>X>Y$
+	   \item[m)] $Z>Y>X$
+    \end{itemize}
+\end{itemize}
+
+Además, sobre las definiciones y las proposiciones anteriores se tienen las siguientes observaciones:
+
+\begin{itemize}
+	\item La definición de \textit{intervalo entre} es consistente por la última Proposición, ya que se han descartado los puntos (a) hasta (g) y solamente se podría presentar alguno de los puntos (h) hasta (m), sin que exista otra posibilidad.
+	\item \DIFdelbegin \DIFdel{$Y$ está entre $(X,Z)$ no es lo mismo que $Y$ está entre $(Z,X)$
+	}%DIFDELCMD < \item %%%
+\item%DIFAUXCMD
+\DIFdelend El conjunto $]X,Z[$ es diferente del conjunto $]Z,X[$
+	\item En caso que $X>Z$ ó $X \thicksim Z$, el conjunto $]X,Z[$ es vacío.
+	\item Se observa que $]X,Z[ \subset \sigma$ y que $X,Z \notin ]X,Z[$.
+	\item Se observa que $Y$ está entre $X$ y $Z$, siempre y cuando $X<Y<Z$ ó $Z<Y<X$ y es lo mismo que decir $Y$ está entre $Z$ y $X$.
+\end{itemize}
+
+En los resultados anteriores vimos que todos los Conjuntos Linealizables son totalmente ordenados pues la relación $<$ es antisimétrica, transitiva y cumple la tricotomía, en relación a $\thicksim$.\\
+
+\DIFaddbegin \DIFadd{Se debe notar que cualquier conjunto $\sigma$ es linealizable con la función constante $r(X)=\sigma$, para la cual $X \thicksim Y$ para todo $X,Y \in \sigma$. El orden, por tanto, no es una propiedad de $\sigma$ sino de la función $r$ elegida.}\\
+
+\DIFaddend \begin{prop}
+    Si $\sigma$ es linealizable, entonces el conjunto cociente $\sigma / \thicksim$ también es linealizable. 
+\end{prop}
+
+\begin{proof}
+    Si $\sigma$ es linealizable, entonces el conjunto cociente $\sigma / \thicksim$ existe, ya que $\thicksim$ es una relación de equivalencia en $\sigma$.\\
+    Si $A \in \sigma$, $\bar{A} \in \sigma / \thicksim$, tal que $\bar{A}=\{ B \in \sigma: A \thicksim B \}$. Sean $A,B \in \sigma$, definimos $\bar{A} \bar{<} \bar{B}$ en $\sigma / \thicksim$ si y solo si $A < B$ en $\sigma$.\\
+    Se observa que $\bar{<}$ es transitiva pues $<$ lo es y que se cumple la tricotomía en $\sigma / \thicksim$ respecto de $\bar{<}$ con la igualdad, ya que se cumple la tricotomía en $\sigma$, con $<$ y $\thicksim$\DIFaddbegin \DIFadd{. Finalmente, $\bar{r}(\bar{A})=\{ \bar{B} : B \in r(A) \}$ no depende del representante, pues $r(A)=r(A')$ si $A \thicksim A'$, y $\bar{B} \in \bar{r}(\bar{A})$ si y solo si $r(B) \subseteq r(A)$. Así $\bar{r}$ cumple las condiciones de rayo porque $r$ las cumple.
+}\DIFaddend \end{proof}
+
+\begin{prop}{Conjuntos Linealizables equivalen a Totalmente Ordenados:}
+Cualquier conjunto linealizable \footnote{Sin pérdida de generalidad, tomaremos a $\sigma / \thicksim$ como el conjunto linealizable, pues mantiene las mismas propiedades de $\sigma$.} está totalmente ordenado y a partir de cualquier conjunto totalmente ordenado se puede encontrar un conjunto linealizable.
+\end{prop}
+
+\begin{proof}
+Se vio en la proposición previa que $\sigma / \thicksim$ es un conjunto totalmente ordenado por $\bar{<}$. Veamos el recíproco.\\
+
+Sea $(K,R)$ conjunto totalmente ordenado, es decir que $R$ es una relación en $K$ que es \DIFaddbegin \DIFadd{reflexiva, }\DIFaddend antisimétrica y transitiva, además que \DIFdelbegin \DIFdel{cumple la tricotomía}\DIFdelend \DIFaddbegin \DIFadd{para todo $k,l \in K$ se cumple $kRl$ ó $lRk$ }\footnote{\DIFadd{Si se parte de un orden estricto $<$, se toma $lRk$ si y solo si $l<k$ ó $l=k$.}}\DIFaddend . Debemos probar que para cada $k \in K$, existe $r(k)$, rayo de $k$ en $K$.\\
+
+Definamos $\func{r}{K}{\mathcal{P}(K)}$ tal que $r(k)=\{l \in K: lRk\}$ entonces:
+\begin{itemize}
+    \item Si $l \in r(k)$, entonces $lRk$, si $m \in r(l)$, entonces \DIFdelbegin \DIFdel{$mrl$}\DIFdelend \DIFaddbegin \DIFadd{$mRl$}\DIFaddend , por tanto $mRk$ y $m \in r(k)$, así $r(l) \subseteq r(k)$.
+    \item \DIFdelbegin \DIFdel{En caso que }\DIFdelend \DIFaddbegin \DIFadd{Si }\DIFaddend $k=l$ se cumple que $r(k)=r(l)$\DIFdelbegin \DIFdel{por el punto anterior }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend y si $r(k)=r(l)$ entonces\DIFaddbegin \DIFadd{, como $R$ es reflexiva, }\DIFaddend $lRk$ y $kRl$\DIFaddbegin \DIFadd{, y }\DIFaddend por antisimetría $k=l$
+    \item \DIFaddbegin \DIFadd{Si }\DIFaddend $l \notin r(k)$ entonces no se cumple que $lRk$, \DIFdelbegin \DIFdel{tampoco se puede cumplir $l=k$ (por tanto $r(k) \ne r(l)$), }\DIFdelend de allí se cumple que $kRl$\DIFdelbegin \DIFdel{por tricotomía, luego }\DIFdelend \DIFaddbegin \DIFadd{, luego $r(k) \subseteq r(l)$ por el primer punto, y $r(k) \ne r(l)$ pues $l \in r(l)$. Así }\DIFaddend $r(k) \subsetneq r(l)$
+\end{itemize}
+Así, para cada objeto de $K$ existe un rayo $r(k)$ en $K$, luego $K$ es un conjunto linealizable.
+\end{proof}
+
+Esta última prueba indica que se puede usar indistintamente Conjunto Linealizable\footnote{Cocientado por $\thicksim$} y Conjunto Totalmente Ordenado.
+
+\newpage
+
+\addcontentsline{toc}{section}{Anexo 3: Contraejemplo de la generalización de una técnica usada en Geometría de Hilbert}
+\section*{Anexo 3: Contraejemplo de la generalización de una técnica usada en Geometría de Hilbert}
+
+En este anexo, veremos cómo las técnicas de la Teoría de Conglomerados pueden servir para descubrir casos específicos en los que ciertas técnicas estándar no son generalizables.\\
+
+En particular veamos la siguiente prueba en la que usamos una técnica muy común en Geometría de Hilbert: \\
+
+\textbf{Teorema: }Dado un plano R, una recta B que está en R y un punto P en la recta B, existe una recta C en R\DIFaddbegin \DIFadd{, distinta de B, }\DIFaddend que pasa por P. \\
+
+\textbf{Prueba:} Dado un plano R, una recta B que está en R y un punto P en la recta B, existe un punto Q que está en R pero no está en B, ya que todo plano tiene al menos tres puntos y formamos la recta entre Q y P, la llamamos C. Como P y Q están en R, la recta C está en R\DIFaddbegin \DIFadd{, y es distinta de B porque Q no está en B}\DIFaddend .\\
+
+¿Podemos generalizar esta misma prueba a cualquier dimensión?\\
+
+Veamos algunos casos:
+\begin{itemize}
+    \item[Dim 3] Dado un espacio E, un plano R que está en E y una recta A en el plano R, existe un plano S en E\DIFaddbegin \DIFadd{, distinto de R, }\DIFaddend que contiene la recta A. La prueba es similar usando un punto fuera de R.
+    \item[Dim 4] Dado un espacio en 4 dimensiones H, un espacio E que está en H y un plano R en E, existe un espacio F en H\DIFaddbegin \DIFadd{, distinto de E, }\DIFaddend que contiene el plano R. Usamos una prueba similar indicando que en H hay 5 puntos que no están en el mismo espacio y formamos F con los 3 puntos de R y un punto adicional fuera de E.\\
+    Si bien este razonamiento parece adecuado \DIFaddbegin \DIFadd{para cualquier Conglomerado, }\DIFaddend veremos un contraejemplo en la siguiente sección\DIFaddbegin \DIFadd{, y luego en qué condiciones se cumple}\DIFaddend .
+\end{itemize}
+
+\addcontentsline{toc}{subsection}{Contraejemplo de generalización}
+\subsection*{Contraejemplo de generalización}
+
+En el estudio de Conglomerados, vemos que existen objetos que se encuentran "alabeados", dado un conglomerado $\mathcal{C}$ y $A,B \in \mathcal{C}$, decimos que están \textit{alabeados} si $\exists m(A,B)$ y $\delta(A \downarrow B) < min\{\delta(A),\delta(B)\}-1$.\\
+
+Por ejemplo:
+\begin{itemize}
+    \item[Rectas:] Se dice que las rectas \footnote{$R,S \in [1]$} R y S están alabeadas si \DIFaddbegin \DIFadd{$\delta(R\uparrow S) \ge 3$. Si }\DIFaddend $\delta(R\uparrow S)=3$ \DIFdelbegin \DIFdel{, así tenemos:
+    }\begin{align*}
+        \DIFdel{\delta(A \downarrow B) }&\DIFdel{= \delta(A) + \delta(B) - \delta(A \uparrow B)}\\
+        &\DIFdel{= 1+1-3 =-1
+    }\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{tenemos:
+    }\begin{align*}
+        \DIFadd{\delta(R \downarrow S) }&\DIFadd{= \delta(R) + \delta(S) - \delta(R \uparrow S)}\\
+        &\DIFadd{= 1+1-3 =-1
+    }\end{align*}\DIFaddend 
+    Esto significa que \DIFdelbegin \DIFdel{$\delta(A \downarrow B) = -1 < 0= 1-1= min\{\delta(A),\delta(B)\}-1$
+    }\DIFdelend \DIFaddbegin \DIFadd{$\delta(R \downarrow S) = -1 < 0= 1-1= min\{\delta(R),\delta(S)\}-1$
+    }\DIFaddend \item[Puntos:] Los puntos $P,Q \in [0]$ están alabeados si $\delta (P \downarrow Q) \le -2$, es decir el objeto que forman con flecha abajo es \DIFaddbegin \DIFadd{a lo sumo }\DIFaddend de dimensión -2.\\
+    Este ejemplo es poco \DIFdelbegin \DIFdel{intruitivo}\DIFdelend \DIFaddbegin \DIFadd{intuitivo}\DIFaddend , ya que es difícil imaginarse objetos en $[-1]$ y mucho más difícil imaginarse objetos en $[-2]$.
+    \item[Planos:] Los planos $R,S \in [2]$ están alabeados si $\delta (R \downarrow S) \le 0$. Esto no se puede dar en un espacio de 3 dimensiones, ya que $\delta (R \downarrow S) \le 0$ implica:
+    \DIFdelbegin \begin{align*}
+        \DIFdel{\delta(R \uparrow S) }&\DIFdel{= \delta(R) + \delta(R) - \delta(R \downarrow S)}\\
+        &\DIFdel{\ge 2+2-0 =4
+    }\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{align*}
+        \DIFadd{\delta(R \uparrow S) }&\DIFadd{= \delta(R) + \delta(S) - \delta(R \downarrow S)}\\
+        &\DIFadd{\ge 2+2-0 =4
+    }\end{align*}\DIFaddend 
+    De donde el \DIFdelbegin \DIFdel{mínimo }\DIFdelend espacio que forman R y S con $\uparrow$ \DIFdelbegin \DIFdel{está en $[4]$.}\DIFdelend \DIFaddbegin \DIFadd{tiene al menos dimensión 4.}\DIFaddend \\
+    Podemos ver esto en $\R ^{4}$ donde tenemos los planos \\$R=\{ (x,y,0,0): x,y \in \R\}$ y $S=\{ (0,0,z,w): z,w \in \R\}$, que forman $\R ^{4}$ ($\delta(R \uparrow S) =4$) y se cortan solamente en $(0,0,0,0) \in \R ^{4}$ ($\delta(R \downarrow S) =0$).
+\end{itemize}
+
+
+
+
+\par\guarda\begingroup\color{red}\par\medskip\noindent\hrulefill\ \textbf{Texto anterior (se reemplaza)}\ \hrulefill\par\medskip
+Veamos el contraejemplo de la técnica mencionada, usando puntos alabeados:\\
+
+\textbf{Por demostrar: }Dado un plano R, una recta B que está en R y un punto P en la recta B, existe una recta C en R que pasa por P. \\
+
+\textbf{Contraejemplo con puntos:} Dado un plano R, una recta B que está en R y un punto P en la recta B, existe un punto Q que está en R pero no está en B, sin embargo el punto Q que es el tercer punto que está en R y no está en B, podría ser alabeado del punto P y por tanto formarían un plano al menos y no una recta.\\
+
+Este contraejemplo, sin embargo, no es intuitivo por la dificultad de imaginarse objetos en $[-2]$ y por tanto imaginarse puntos alabeados. Por este motivo veremos otro contraejemplo de la generalización en $\R^{5}$.
+
+\textbf{Caso en $\R^{4}$:} Dado un espacio en 4 dimensiones H, un espacio E que está en H y un plano R en E, existe un espacio F en H que contiene el plano R.\\
+
+Si usamos una prueba similar a la de 3 dimensiones, indicando que en H hay 5 puntos que no están en el mismo espacio y formamos F con los 3 puntos de R y un punto adicional fuera de E. Podríamos tener lo siguiente:
+\begin{itemize}
+    \item $H = \{ (x,y,z,w):x,y,z,w \in \R\}$
+    \item $E = \{ (x,y,z,0):x,y,z \in \R\}$ en $H$
+    \item $R = \{ (x,y,0,0):x,y \in \R\}$ en $E$
+    \item Supongamos el plano $S=\{ (0,0,z,w):z,w \in \R\}$ y 
+\end{itemize}
+
+
+\par\endgroup\repone\begingroup\color{blue}\par\medskip\noindent\hrulefill\ \textbf{Texto nuevo}\ \hrulefill\par\medskip
+Veamos el contraejemplo de la técnica mencionada, usando puntos alabeados:\\
+
+\textbf{Por demostrar: }Dado un plano R, una recta B que está en R y un punto P en la recta B, existe una recta C en R, distinta de B, que pasa por P. \\
+
+\textbf{Contraejemplo con puntos:} Dado un plano R, una recta B que está en R y un punto P en la recta B, existe un punto Q que está en R pero no está en B, sin embargo el punto Q que es el tercer punto que está en R y no está en B, podría ser alabeado del punto P y por tanto formarían un plano al menos y no una recta.\\
+
+Esto ocurre de hecho en el modelo de los racionales positivos \cite[Canedo2019]{Canedo}, donde $AtB$ si $B/A$ es un número primo. Tomemos $P=1$, $B=2$, $R=4$ y $Q=4/15$. Tenemos entonces que $\delta(P)=\delta(Q)=0$, $\delta(B)=1$ y $\delta(R)=2$. Además $Q$ está en $R$ y no está en $B$, pero
+\begin{align*}
+    \delta(P \downarrow Q) &= \delta(1/15) = -2 \quad \text{ y } \quad P \uparrow Q = 4 = R.
+\end{align*}
+Así la ``recta'' que forman P y Q es el mismo plano R. Más aún, el único objeto $C$ con $PtCtR$ es $C=2=B$, de manera que en este caso no solamente falla la técnica, sino también el enunciado. Multiplicando los cuatro objetos por $2^n$, con $n \in \Z$, se tiene el mismo contraejemplo con $P,Q \in [n]$, es decir en cualquier dimensión positiva o negativa.\\
+
+Este contraejemplo, sin embargo, no es intuitivo por la dificultad de imaginarse objetos en $[-2]$ y por tanto imaginarse puntos alabeados. Por este motivo veremos otro ejemplo de la generalización en $\R^{4}$.\\
+
+\textbf{Caso en $\R^{4}$:} Dado un espacio en 4 dimensiones H, un espacio E que está en H y un plano R en E, existe un espacio F en H, distinto de E, que contiene el plano R.\\
+
+Si usamos una prueba similar a la de 3 dimensiones, formamos F con R y un objeto adicional que no está en E. Podríamos tener lo siguiente:
+\begin{itemize}
+    \item $H = \{ (x,y,z,w):x,y,z,w \in \R\}$
+    \item $E = \{ (x,y,z,0):x,y,z \in \R\}$ en $H$
+    \item $R = \{ (x,y,0,0):x,y \in \R\}$ en $E$
+    \item Supongamos el plano $S=\{ (0,0,z,w):z,w \in \R\}$ y también la recta $T=\{ (0,0,0,w):w \in \R\}$. Ninguno de los dos está en $E$.
+\end{itemize}
+
+Si agregamos la recta $T$, tenemos $R \downarrow T = \{(0,0,0,0)\}$, de donde
+\begin{center}
+    $\delta(R \uparrow T)=2+1-0=3$ \quad y \quad $F=R \uparrow T=\{ (x,y,0,w):x,y,w \in \R\}$,
+\end{center}
+que es un espacio distinto de E que contiene a R, y la técnica funciona. Si agregamos el plano $S$, que está alabeado con $R$, tenemos $\delta(R \uparrow S)=2+2-0=4$, de donde $R \uparrow S = H$ y no se obtiene un espacio de 3 dimensiones, aunque $S$ no está en E.\\
+
+La diferencia entre ambos casos se ve en la ecuación fundamental, que se puede escribir como
+\begin{center}
+    $\delta(A \uparrow Q)-\delta(A)=\delta(Q)-\delta(A \downarrow Q)$.
+\end{center}
+Es decir que, al agregar $Q$ a $A$, la dimensión sube en 1 si y solo si $\delta(A \downarrow Q)=\delta(Q)-1$. Esto es lo que garantiza un fondo común, y permite responder a la pregunta inicial:
+
+\begin{prop}{Alcance de la técnica:}\label{Alcance de la tecnica}\\
+    Sean $P,B,R \in \mathcal{C}$ con $PtBtR$ y sea $O$ un fondo con $OuP$. Si $Q$ es un punto sobre $O$ que está en $R$ y no está en $B$, entonces $C := P \uparrow Q$ cumple $PtCtR$ y $C \ncong B$.
+\end{prop}
+
+\begin{proof}
+    Como $OuP$ y $OuQ$, tenemos $Ou(P \downarrow Q)$ y $(P \downarrow Q)uQ$, luego $\delta(P \downarrow Q)$ es $\delta(Q)-1$ o $\delta(Q)$. En el segundo caso $Q \cong P \downarrow Q$, de donde $QuP$ y $QuB$, lo que no es posible. Así $\delta(C)=\delta(P)+1$. Como $PuC$ y $CuR$, se tiene $PtCtR$. Si fuera $C \cong B$, tendríamos $QuB$.
+\end{proof}
+
+En conclusión, la técnica se generaliza a cualquier dimensión siempre que el punto que se agrega se mida sobre un fondo común con los demás objetos, como en la Geometría de Hilbert, y ese punto existe si $R$ es generado por sus puntos sobre $O$, según la definición de la sección 6. Si se agrega un objeto alabeado, la técnica puede fallar.
+
+
+\par\medskip\noindent\hrulefill\ \textbf{Fin del texto nuevo}\ \hrulefill\par\medskip\endgroup
+
+
+\newpage
+
+\textbf{Reconocimientos}.
+
+El autor desea agradecer a c.PhD Marcos Canedo por su participación permanente en el Proyecto de Investigación "Dimensiones en $\Z$", a los valiosos participantes del Taller "Dimensiones en $\Z$" entre los años 2018 y 2019, a la Carrera de Matemática de la UMSA y a SOBOLMAT por su permanente apoyo en la divulgación del proyecto, en particular al Dr. \DIFdelbegin \DIFdel{Santiag }\DIFdelend \DIFaddbegin \DIFadd{Santiago }\DIFaddend Sologuren, el equipo de organización de SOBOLMAT, Dr. Fernando Vera, Dr. Jimmy Santamaría, c.Dr. Charlie Lozano y Dr. Efrain Cruz.
+
+\newpage
+
+\begin{thebibliography}{99}
+
+\bibitem{DimZ} A. Alberdi. Dimensiones en $\Z$. Revista Boliviana de Matemática UMSA 04: 33–46 Disponible en el sitio http://cmat.umsa.bo/revmat/rbm4/aa\textunderscore dimz.pdf, 2020
+
+\bibitem{PG6.1} A. Alberdi. Propuesta Inicial Para Generalizar Los Términos Primitivos De La Geometría versión 6.1, disponible en el sitio https://dimensionesenz.blogspot.com/2021/07/documento-base-version-61.html, 2021
+
+\bibitem{Hilbert} D. Hilbert. The Foundations of Geometry, Authorized Translation By EJ Townsend University Of Illinois Reprint Edition. The Open Court Publishing Company La Salle Illinois, 1950
+
+\bibitem{Canedo} M. Canedo. Un Modelo de Conglomerado en Racionales Positivos, 2019
+
+\bibitem{Canedo20a} Marcos Canedo, Modelos de Conglomerado a partir del Cuerpo de Fracciones de un Dominio de Factorización Única, 2020
+
+\bibitem{Efimov} N.V.Efímov, Geometría Superior Editorial Mir
+
+\bibitem{Dedekind} R. Dedekind. Continuidad y Números Irracionales, quinta edición 1927, Traducción provisional y comentarios por J. Bares y J. Climent.
+
+\bibitem{Artin} E. Artin. Geometric Algebra. Interscience Publishers, Inc., New York, 1957
+\DIFaddbegin 
+
+\bibitem{Coxeter} \DIFadd{H.S.M. Coxeter. The Real Projective Plane, tercera edición. Springer-Verlag, New York, 1993
+}\DIFaddend 
+
+\end{thebibliography}
+\end{document}
+

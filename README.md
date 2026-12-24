@@ -35,6 +35,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `distrib-min`, `sin-rombos` | Distributividad mínima y subretículos sin rombos |
 | `hilbert` | Grupo I de Hilbert generalizado |
 | `orden`, `orden-final`, `orden-linK`, `orden-fondos`, `pasch-axo2` | Grupo II de Hilbert: separación, Pasch, orden en Lin K y entre fondos |
+| `orden-parte-II-corregido` | Artículo «Axiomas de Orden, Parte II» corregido, con los cambios marcados, la lista de cambios y su Lean |
 | `hilbert-III-V` | Coordenadas, orden y continuidad, plano igual a K², anillo de Lin K |
 | `hilbert-congruencia` | Grupo III de Hilbert (congruencia) en coordenadas |
 | `planos-pequenos` | Anillo de coordenadas con tres puntos por recta |
