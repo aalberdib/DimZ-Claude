@@ -90,7 +90,8 @@ si $B\,t\,A$ hay siempre un $C$ con $C\,t\,B$ tal que el intervalo $[C,A]$ es un
 $A=B+e_i$, basta $C=B-e_i$). En este modelo, con $B=0$ y $A=x$ ($x\in X_+$), todo $C$ con $C\,t\,0$
 es un $y\in X_-$, y el intervalo $[y,x]$ tiene dos objetos de nivel $0$: $0$ y $x+y$.
 \textit{Por qué los dos infinitos:} si $X_-$ es finito falla Ax3.a, y si $X_+$ es finito falla Ax3.b
-(no quedan generadores nuevos para bajar o subir).
+(no quedan generadores nuevos para bajar o subir). Como todo par tiene $m$, aquí el Ax3 y el
+Ax3$^+$ son equivalentes (\lean{ax3a\_de\_uno\_secante}, Teorema~\ref{6.T construccion}).
 \end{modelo}
 \Lean{CMC.minimo, CMC.hilbert, CMC.resumen, CMC.distributiva, CMC.igualdad\_fundamental, CMC.no\_representable, CMC.ax3a\_falla\_N\_finito, CMC.ax3b\_falla\_P\_finito}
 
@@ -109,7 +110,8 @@ $U^+=\{i:\tau(i)\ne\mathrm{neg}\}$ (sin cota superior).
 nivel de $\Z$ (para $k<0$, $k\,e_j$ si $j\in U^-$).
 \item \textbf{Caracterización:} el modelo cumple el sistema mínimo si y solo si $U^-$ y $U^+$ son
 infinitos. Si $U^-$ es finito falla Ax3.a (al bajar a niveles negativos no quedan coordenadas
-nuevas); si $U^+$ es finito falla Ax3.b.
+nuevas); si $U^+$ es finito falla Ax3.b. Como todo par tiene $m$, el Ax3 y el Ax3$^+$ son
+equivalentes aquí.
 \item Con $U^-$ y $U^+$ infinitos vale el grupo I de Hilbert generalizado sobre fondos de todo nivel
 $d\in\Z$; el modelo es distributivo, sin rombos y sin pares sin $m$.
 \item Es un modelo de exponentes (isomorfo a $\Z^{(I)}$) si y solo si todas las coordenadas son de
@@ -298,9 +300,33 @@ $\mathrm{Caja}_{\le}=\{v\in\Zfin: v_i\le0\ \text{para } i\ge2\}$, con el orden y
 $\Zfin$. Las coordenadas $0$ y $1$ son libres, así que hay objetos en todos los niveles
 ($k\,e_0$ tiene nivel $k\in\Z$). En $\mathrm{Caja}_{\ge}$ falla Ax3.a ($A=0$, $B=e_0+e_1$, $z=0$:
 no se puede bajar por coordenadas nuevas); en $\mathrm{Caja}_{\le}$ falla Ax3.b ($A=0$,
-$B=e_0+e_1$, $w=1$). Cada una cumple los demás axiomas.
+$B=e_0+e_1$, $w=1$). Cada una cumple los demás axiomas. Fallan también la forma consecutiva y la
+forma sin niveles del Ax3 (Proposición~\ref{6.P formas Ax3}).
+\textit{Con más coordenadas libres:} para $n\ge1$, $\mathrm{Caja}^n_{\ge}=\{v\in\Zfin: v_i\ge0\
+\text{para } i\ge n+1\}$ tiene las $n+1$ coordenadas $0,\dots,n$ libres. Cumple Ax1, Ax2, Ax3$^+$.b,
+Ax4 y Ax5, y el Ax3$^+$.a para los pares con $\delta B-\delta A\le n$: alguna coordenada libre de $A$ y
+$B$ coincide y se baja por ella. Falla el Ax3.a para $A=0$ y $B=e_0+\dots+e_n$. Con $n=1$ es
+$\mathrm{Caja}_{\ge}$. $\mathrm{Caja}^n_{\le}$, con las demás coordenadas $\le0$, es el caso dual.
 \end{modelo}
-\Lean{sMas\_falla\_ax3a, sMenos\_falla\_ax3b, tabla\_ax3a, tabla\_ax3b}
+\Lean{sMas\_falla\_ax3a, sMenos\_falla\_ax3b, tabla\_ax3a, tabla\_ax3b, cajaMas\_falla, cajaMenos\_falla, caja\_cerca\_a, caja\_cerca\_b}
+
+\begin{modelo}[Ramillete: el Ax3 sin el Ax3$^+$] \label{M.ramillete}
+Sea $R\subseteq\Zfin$ un conjunto de vectores.
+\textit{Objetos:} los pares $(S,y)$ con $S\subset\N$ finito no vacío e $y\in\Zfin$; si $S$ tiene dos o
+más elementos se pide además $y\in R$.
+\textit{Orden:} $(S,y)\,u\,(S',y')$ si $S\subseteq S'$ e $y\le y'$ coordenada a coordenada; $t$ es
+el cubrimiento.
+\textit{Nivel:} $\delta(S,y)=|S|-1+\sum_iy_i$.
+\textit{Niveles negativos:} $(\{0\},-k\,e_0)$ tiene nivel $-k$.
+\textit{Pares sin $m$:} dos objetos tienen cota inferior común si y solo si sus conjuntos se cortan.
+\textit{Cumple:} con $R=\{y\ge0\}$, Ax1, Ax2, Ax3, Ax3$^+$.b y Ax4, y falla el Ax5; con
+$R=\{y\ge0\}\cup\{y\le0\}$, Ax1, Ax2, Ax3, Ax3$^+$.b y Ax5, y falla el Ax4.
+\textit{Muestra:} en los dos falla el Ax3$^+$.a para $A=(\{0\},0)$, de nivel $0$, y
+$B=(\{0,1,2\},e_0)$, de nivel $3$: un $C$ con $B\cong A\Up C$ debe contener a $1$ y a $2$ en su
+conjunto, y eso obliga a que su vector sea $e_0$, así que su nivel es $2$ o más
+(Teorema~\ref{6.T limites}).
+\end{modelo}
+\Lean{Ram, sin\_ax5\_no\_basta, sin\_ax4\_no\_basta, Ram.ram\_falla}
 
 \begin{modelo}[$\Z\times\Z$ y $\Z\times\{0,1\}$]
 $\Z^2$ con $\delta(a,b)=a+b$ y $t$ que suma $1$ a una coordenada cumple Ax1, Ax2, Ax4 y Ax5 pero
@@ -331,6 +357,7 @@ Bloques & falla Ax5 & sí & -- & -- & $\ns$ no transitiva \\ \hline
 Duplicado del $0$ & falla Ax1 & -- & -- & -- & independencia de Ax1 \\ \hline
 Corbata; $\Z\times\{0,1\}$ & falla Ax2 & -- & -- & -- & independencia de Ax2 \\ \hline
 Cajas; $\Z^2$ & falla Ax3 & -- & -- & -- & $\mathrm{Caja}_\ge$: Ax3.a; $\mathrm{Caja}_\le$: Ax3.b \\ \hline
+Ramillete & falla Ax4 o Ax5 & sí & -- & -- & cumple Ax3, no Ax3$^+$.a \\ \hline
 Hexágono & falla Ax4 & -- & -- & -- & independencia de Ax4 \\ \hline
 Gancho & falla Ax5 & -- & -- & -- & independencia de Ax5 \\ \hline
 \end{longtable}

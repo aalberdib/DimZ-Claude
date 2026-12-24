@@ -5,11 +5,14 @@
 El proyecto Lean que acompaña a este documento está organizado en bibliotecas:
 \texttt{Dimz} (estructura, axiomas, operadores, modelos e independencia), \texttt{Hilbert} (grupo I
 sobre un fondo y ventanas-plano sin Desargues), \texttt{HilbertIIIV} (Desargues espacial y en todo plano de un espacio; anillo de coordenadas con tres puntos por recta, planos pequeños, el plano $K^2$, el anillo de $\Lin\K$, orden y continuidad en coordenadas), \texttt{EspacioKn} (el espacio $K^n$ y el teorema de Veblen--Young completo), \texttt{CongruenciaIII} (grupo III de Hilbert en coordenadas), \texttt{Consolidado} (sistema mínimo y resumen), \texttt{Canedo} (modelo monoidal y
-familia de ortantes), \texttt{IndepD} y \texttt{BaseMin} (base mínima: Axioma~D, normalización y D0--D2 como teoremas), \texttt{Resto} (retículo, defecto
+familia de ortantes), \texttt{IndepD} y \texttt{BaseMin} (base mínima con el Ax3$^+$: condición~D, normalización y D0--D2 como teoremas), \texttt{Ax3Debil} (el Ax3 por predecesores y sucesores: formas equivalentes, el Ax3$^+$ como teorema, límites, base sin la condición~D y grupo I con solo el Ax3.b), \texttt{Resto} (retículo, defecto
 de distributividad y regularidad pivotal), \texttt{DistribMin} (recíproco de Dedekind, condición mínima estructural y distributividad de LibreP), \texttt{SinRombos} (subretículos sin rombos), \texttt{Secciones} (Secciones~\ref{sec.conjuntista}
 a~\ref{sec.lineal}), \texttt{Orden} y \texttt{OrdenFinal} (separación, grupo II y orden en cada modelo), \texttt{OrdenLinK} (orden en $\Lin\K$ para todo cuerpo), \texttt{PaschAxO2} (Pasch en las cartas equivale a (O2)), \texttt{OrdenFondos} (orden entre fondos y coherencia entre niveles), \texttt{Ax1Orden} (Ax1 con orden), \texttt{OperadorP} (pares sin cota inferior común), \texttt{Transitividad}
 (paralelismo), \texttt{NoEuclidiana} (fondos ideales, modelos afín y de Klein), \texttt{FondosInternos} (fondos descritos por sus puntos, subespacio oculto, propiedad del haz, modelos sin envolvente modular y completación libre), \texttt{Congruencia} (propiedad fundamental de la congruencia y familias finitas) y
-\texttt{Abiertos} (lema de corte). Cada resultado formalizado lleva al pie el nombre de su teorema; la tabla reúne los
+\texttt{Abiertos} (lema de corte). Las bibliotecas anteriores a \texttt{Ax3Debil} enuncian el sistema con
+el Ax3$^+$ (\lean{Ax3O}); por el Corolario~\ref{6.C sistema Ax3} (\lean{minimo\_iff\_pred}) y el
+Teorema~\ref{B.T base} (\lean{Pre.base\_iff\_pred}) es el mismo sistema, así que sus resultados
+valen con el Ax3. Cada resultado formalizado lleva al pie el nombre de su teorema; la tabla reúne los
 principales.
 
 \begin{center}
@@ -20,17 +23,23 @@ principales.
 \endhead
 Proposición~\ref{B.P normalizacion} & \lean{Pre.norm\_D0}, \lean{Pre.norm\_sistema}, \lean{Pre.D0\_iff\_norm} \\ \hline
 Teorema~\ref{4.T derivados de Ax2} & \lean{axiomas\_derivados}, \lean{ax2bLibre\_iff} \\ \hline
+Axioma~\ref{6.A Ax3}, Definición~\ref{6.D Ax3 completo} & \lean{Ax3aPred}, \lean{Ax3bSuc}, \lean{Ax3O} \\ \hline
 Proposición~\ref{6.P Ax3 orden} & \lean{ax3O\_iff\_ax3Orden} \\ \hline
-Teorema~\ref{9.T fundamental}, Proposición~\ref{9.P Mm} & \lean{Dimz.Congruencia.fundamental}, \lean{cong\_iff\_tSup}, \lean{M\_eq\_iff}, \lean{m\_eq\_iff} \\ \hline
+Proposición~\ref{6.P formas Ax3} & \lean{uno\_iff\_libre}, \lean{uno\_iff\_lejos}, \lean{uno\_iff\_pred}, \lean{unob\_iff\_libre}, \lean{unob\_iff\_lejos}, \lean{unob\_iff\_suc} \\ \hline
+Teorema~\ref{6.T construccion} & \lean{pred\_de\_uno}, \lean{suc\_de\_uno}, \lean{ax3b\_iff\_uno} \\ \hline
+Teorema~\ref{9.T fundamental}, Proposición~\ref{9.P Mm} & \lean{Dimz.Congruencia.fundamental}, \lean{cong\_por\_un\_nivel}, \lean{u\_por\_un\_nivel}, \lean{cong\_iff\_tSup}, \lean{M\_eq\_iff}, \lean{m\_eq\_iff} \\ \hline
 Proposición~\ref{6.P Ax4} & \lean{ley\_cadenas}, \lean{ley\_modular\_dedekind} \\ \hline
 Teorema~\ref{6.T Ax5 derivado} & \lean{axDireccion\_iff\_ax5i} \\ \hline
 Teorema~\ref{6.T formula unificada} & \lean{formula\_unificada}, \lean{formula\_unificada\_minimo} \\ \hline
 Proposición~\ref{6.P cadenas general} & \lean{ley\_cadenas\_general}, \lean{caso\_mixto} \\ \hline
+Lema~\ref{6.L pred secante}, Teorema~\ref{6.T construccion a} & \lean{pred\_secante}, \lean{ax3aSec\_de\_uno}, \lean{ax3a\_iff\_uno}, \lean{minimo\_secante}, \lean{ax3a\_de\_uno\_secante} \\ \hline
+Corolario~\ref{6.C sistema Ax3} & \lean{minimo\_iff\_pred}, \lean{minimo\_iff\_uno}, \lean{minimo\_iff\_libre} \\ \hline
+Teorema~\ref{6.T limites}, Modelo~\ref{M.ramillete} & \lean{sin\_ax4\_no\_basta}, \lean{sin\_ax5\_no\_basta}, \lean{Ram.ram\_falla}, \lean{cercanos\_no\_bastan\_a}, \lean{cercanos\_no\_bastan\_b} \\ \hline
 Teorema~\ref{6.T completo iff minimo} & \lean{completo\_iff\_minimo} \\ \hline
-Teorema~\ref{6.T independencia} & \lean{tabla\_ax1}, \lean{tabla\_ax2b}, \lean{tabla\_ax3a}, \lean{tabla\_ax3b}, \lean{tabla\_ax4}, \lean{tabla\_ax5i}, \lean{tabla\_consistencia} \\ \hline
-Teorema~\ref{B.T base}, Corolario~\ref{B.C D1 D2} & \lean{Pre.base\_iff}, \lean{Pre.clasico\_iff}, \lean{Pre.base\_estructura}, \lean{Pre.base\_D1\_D2}, \lean{Pre.base\_niveles} \\ \hline
-Teorema~\ref{B.T independencia} & \lean{Pre.base\_independiente}, \lean{sinD0\_base} \\ \hline
-Teoremas~\ref{7.T GI1-5}--\ref{7.T existencia} & \lean{GI1}, \dots, \lean{GI8}, \lean{sep\_hered}, \lean{existe\_espacio} \\ \hline
+Teorema~\ref{6.T independencia} & \lean{tabla\_ax1}, \lean{tabla\_ax2b}, \lean{tabla\_ax3a}, \lean{tabla\_ax3b}, \lean{tabla\_ax4}, \lean{tabla\_ax5i}, \lean{tabla\_consistencia}, \lean{debil\_ax1}, \dots, \lean{debil\_ax5} \\ \hline
+Teorema~\ref{B.T base}, Corolario~\ref{B.C D1 D2} & \lean{Pre.base\_iff\_pred}, \lean{Pre.d1\_de\_pred}, \lean{Pre.d2\_de\_pred}, \lean{Pre.base\_iff}, \lean{Pre.clasico\_iff}, \lean{Pre.base\_estructura}, \lean{Pre.base\_D1\_D2}, \lean{Pre.base\_niveles} \\ \hline
+Teorema~\ref{B.T independencia} & \lean{Pre.base\_independiente}, \lean{Pre.libre\_D\_independiente}, \lean{sinD0\_base} \\ \hline
+Teoremas~\ref{7.T GI1-5}--\ref{7.T existencia} & \lean{GI1}, \dots, \lean{GI8}, \lean{sep\_hered}, \lean{existe\_espacio}, \lean{HilbertB.hilbert\_solo\_b}, \lean{HilbertB.cajaMas\_hilbert} \\ \hline
 Proposición~\ref{O.P corte} & \lean{corte}, \lean{corte\_eq} \\ \hline
 Teorema~\ref{7.T sistema minimo} & \lean{hilbert\_grupo\_I} \\ \hline
 Teoremas~\ref{H.T desesp}, \ref{H.T vy} & \lean{desargues\_espacial}, \lean{paso\_espacial}, \lean{desargues\_plano}, \lean{desargues\_en\_ventana} \\ \hline

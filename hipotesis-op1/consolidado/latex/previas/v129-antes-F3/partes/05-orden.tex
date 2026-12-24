@@ -1,0 +1,179 @@
+\newpage
+% =====================================================================
+\section{Orden y grupo II de Hilbert}\label{sec.orden}
+
+El sistema mínimo no fija ningún orden sobre los puntos de una recta, y no se le agregan axiomas
+para ello. El orden se trata como una \textit{estructura adicional}, igual que en la geometría
+clásica el orden de la recta real es un dato que se agrega a la incidencia: se define qué es una
+separación compatible con el conglomerado y se prueban los axiomas del grupo II de Hilbert para toda
+estructura que la tenga. Todo ocurre sobre un fondo de nivel arbitrario.
+
+En esta sección se trabaja en el cociente, sobre un modelo del sistema mínimo. Sea $o$ un fondo de
+nivel $d\in\Z$ que es objeto; punto, recta y plano sobre $o$ son como en la Definición~\ref{7.D fondo} (niveles
+$d+1$, $d+2$, $d+3$).
+
+\subsection{Por qué separación y no ``estar entre''}
+
+\noindent Por la Proposición~\ref{O.P corte}, la geometría sobre cada fondo que es objeto es
+\textit{proyectiva}. En una recta
+proyectiva no hay una relación ternaria ``$B$ está entre $A$ y $C$'' con sentido intrínseco (la recta
+es cerrada); lo que tiene sentido es la \textit{separación} cuaternaria $AB\sep CD$, ``$C$ y $D$
+separan a $A$ y $B$''. La relación ``entre'' aparece al quitar una recta: en cada \textit{carta afín}.
+
+\subsection{Separación compatible}
+
+\begin{defi}[Separación sobre una recta] \label{O.D sep}
+Sea $L$ el conjunto de puntos de una recta. Una \textit{separación} sobre $L$ es una relación
+cuaternaria $AB\sep CD$ entre puntos de $L$ que cumple, para todos $A,B,C,D,E\in L$:
+\begin{itemize}
+\item[S1)] si $AB\sep CD$, los cuatro puntos son distintos;
+\item[S2)] si $AB\sep CD$, entonces $BA\sep CD$ y $CD\sep AB$;
+\item[S3)] si $AB\sep CD$, no vale $AC\sep BD$;
+\item[S4)] si los cuatro son distintos, vale $AB\sep CD$, $AC\sep BD$ o $AD\sep BC$;
+\item[S5)] si $AB\sep CD$ y $AC\sep BE$, entonces $AB\sep DE$;
+\item[S6)] si $A,B,C$ son distintos, hay $D$ con $AB\sep CD$.
+\end{itemize}
+\end{defi}
+\Lean{Orden.Sep}
+
+\noindent Son los axiomas de separación de la recta proyectiva real (Coxeter). En $\Q$ (o $\R$) los
+cumple $AB\sep CD\iff(C-A)(C-B)(D-A)(D-B)<0$, el signo de la razón doble (\lean{sepQ\_sep}).
+
+\begin{defi}[Separación compatible] \label{O.D compatible}
+Una \textit{separación compatible} con el conglomerado es una relación $\sep$ entre puntos tal que:
+\begin{itemize}
+\item[(O1)] sobre todo fondo $o$ que es objeto, de cualquier nivel, y sobre toda recta $\ell$ sobre $o$, la
+restricción de $\sep$ a los puntos de $\ell$ es una separación (Definición~\ref{O.D sep});
+\item[(O2)] (\textit{perspectividad}) si $\ell,\ell'$ son rectas de un plano $\pi$ sobre $o$ y $Z$
+es un punto de $\pi$ que no está en $\ell$ ni en $\ell'$, la proyección $X\mapsto(Z\Up X)\Dn\ell'$
+lleva separaciones de $\ell$ a separaciones de $\ell'$.
+\end{itemize}
+\end{defi}
+\Lean{AxO1, AxO2}
+
+\noindent La proyección de (O2) está bien definida por la Proposición~\ref{O.P corte}: $Z\Up X$ es
+una recta del plano y corta a $\ell'$ en un punto (\lean{proy\_fija}, \lean{proy\_recta}). Ninguna de las dos
+condiciones relaciona fondos distintos (Sección~\ref{sec.ordenfondos}).
+
+\subsection{Carta afín y relación ``entre''}
+
+\begin{defi}[Carta afín] \label{O.D carta}
+Sea $\pi$ un plano sobre $o$ y $h$ una recta de $\pi$ (la \textit{recta impropia}). Los puntos
+\textit{afines} son los puntos de $\pi$ que no están en $h$. Para puntos afines $A\ne C$ sea
+$X_\infty=(A\Up C)\Dn h$, el punto impropio de la recta $A\Up C$. Se define
+\[
+B \text{ está entre } A \text{ y } C \iff B\text{ está en }A\Up C\ \text{ y }\ AC\sep B\,X_\infty .
+\]
+\end{defi}
+\Lean{Afin, EntreAf}
+
+\noindent Es la construcción clásica: en la recta real proyectiva, $B$ está entre $A$ y $C$ si y
+solo si $B$ y el punto del infinito separan a $A$ y $C$.
+
+\begin{teo}[Grupo II de Hilbert en toda carta afín] \label{O.T hilbert II}
+Sea $\sep$ una separación compatible. En toda carta afín de todo plano sobre todo fondo, de
+cualquier nivel entero:
+\begin{itemize}
+\item[II.1)] si $B$ está entre $A$ y $C$, los tres son puntos distintos de una recta y $B$ está
+entre $C$ y $A$;
+\item[II.2)] dados $A\ne C$, hay $B$ tal que $C$ está entre $A$ y $B$; y hay un punto entre $A$ y $C$
+(densidad);
+\item[II.3)] de tres puntos distintos de una recta, exactamente uno está entre los otros dos;
+\item[II.4)] (\textit{Pasch}) si $A,B,C$ no son colineales y una recta afín $\ell$ que no pasa por
+ninguno de ellos contiene un punto entre $A$ y $B$, entonces contiene un punto entre $A$ y $C$ o uno
+entre $B$ y $C$.
+\end{itemize}
+II.1--II.3 usan solo (O1); II.4 usa (O1) y (O2). Recíprocamente, con (O1), II.4 en todas las cartas
+de un plano da (O2) en ese plano (Teorema~\ref{PA.T equivalencia}).
+\end{teo}
+\Lean{hilbert\_II1, hilbert\_II2, hilbert\_densidad, hilbert\_II3, hilbert\_II4, Sep.sep\_parte}
+\begin{proof}[Idea]
+II.1 son las simetrías de la separación. II.2 y la densidad salen de S6 aplicada a ternas que
+contienen $X_\infty$. II.3: S4 sobre $\{A,B,C,X_\infty\}$ da al menos uno y S3 a lo sumo uno.
+Para II.4 se usa el \textit{paso unidimensional} (\lean{Sep.sep\_parte}): si $FX\sep PR$ y $Q$ es
+otro punto de la recta, entonces $FX\sep PQ$ o $FX\sep QR$ (por S4 y S5). Sea $Z=\ell\Dn h$, el
+punto impropio de $\ell$; como $D=\ell\Dn(A\Up B)$ es afín, $Z$ no está en $A\Up B$.
+(a) Si $Z$ está en $A\Up C$, se proyecta $A\Up B$ sobre $B\Up C$ desde $Z$: $A$ va a $C$, $B$ queda
+fijo, $D$ va a $\ell\Dn(B\Up C)$ y el punto impropio de $A\Up B$ va al de $B\Up C$; (O2) da el punto
+interior en $BC$. (b) Si $Z$ está en $B\Up C$, lo mismo hacia $A\Up C$. (c) En otro caso se proyecta
+$A\Up B$ sobre $A\Up C$; $B$ va a $B'=(Z\Up B)\Dn(A\Up C)$ y queda un punto $F$ de $\ell$ entre $A$
+y $B'$. El paso unidimensional con $Q=C$ da $F$ entre $A$ y $C$, o $F$ entre $B'$ y $C$; en el
+segundo caso, proyectar de vuelta $A\Up C$ sobre $B\Up C$ desde $Z$ da el punto interior en $BC$.
+\end{proof}
+
+\subsection{Dónde hay orden: el defecto de distributividad}
+
+\begin{teo}[El orden vive donde $D>0$] \label{O.T D}
+Sobre todo fondo:
+\begin{itemize}
+\item[a)] tres puntos distintos de una misma recta tienen defecto $D=1$
+(Definición~\ref{R.D defecto});
+\item[b)] si $D=0$ en los puntos de una recta, la recta tiene a lo sumo dos puntos, y la relación
+vacía es una separación sobre esa recta.
+\end{itemize}
+En consecuencia, una separación no vacía solo existe sobre rectas con infinitos puntos
+(Teorema~\ref{OF.T caract O1}), y en particular donde hay rombos y el defecto de distributividad es positivo.
+\end{teo}
+\Lean{D\_tres\_puntos, dos\_puntos\_si\_D0, orden\_vacio\_si\_D0}
+
+\subsection{Modelos}
+
+\begin{itemize}
+\item \textit{Modelos distributivos} ($\Q_+$, $\Zfin$, la familia de ortantes, el modelo monoidal):
+toda recta tiene a lo sumo dos puntos y la separación vacía es compatible. No hay orden que estudiar, en
+ningún nivel (Teorema~\ref{O.T D}).
+\item \textit{$\Lin\K$ con $\K$ ordenado}, en particular $\Lin\Q$ y $\Lin\R$ (Modelo~\ref{M.Lin}): tienen
+una separación compatible no vacía en todos los niveles (Teorema~\ref{O.T lin} para $\Q$;
+Teorema~\ref{OF.T ordenado} en general).
+\end{itemize}
+
+\begin{defi}[Separación por la razón doble] \label{O.D linsep}
+En $\Lin\Q$, sobre un fondo $o$, cada punto es $o+\gen{x}$. Se define $AB\sep CD$ si hay $a\in A$,
+$b\in B$ independientes módulo $o=A\Dn B$, $c\in C$ y $d\in D$ con $c\equiv\alpha a+\beta b$ y
+$d\equiv\gamma a+\delta' b$ (mód $o$) y $\alpha\beta\gamma\delta'<0$. En coordenadas homogéneas
+$u_A,\dots,u_D$ de la recta,
+$AB\sep CD\iff\det(u_A,u_C)\det(u_B,u_D)\det(u_A,u_D)\det(u_B,u_C)<0$: es el signo de la razón
+doble.
+\end{defi}
+\Lean{linSep}
+
+\begin{teo}[$\Lin\Q$ en todo nivel] \label{O.T lin}
+La relación de la Definición~\ref{O.D linsep} es una separación compatible en $\Lin\Q$, sobre todo
+fondo. En consecuencia $\Lin\Q$ cumple II.1--II.4 en toda carta, y el orden no es vacío en ningún
+nivel: sobre el fondo $S_n$, para todo $n\in\Z$, hay tres puntos afines con uno entre los otros dos.
+\end{teo}
+\Lean{lin\_AxO1, lin\_AxO2, lin\_hilbert\_II4, lin\_entre\_no\_vacio}
+\begin{proof}[Idea]
+(O1): con coordenadas en la recta, la separación coincide con el signo de la razón doble
+(\lean{sepEn\_iff}), que cumple S1--S6 por la relación de Plücker
+$\det(a,b)\det(c,d)=\det(a,c)\det(b,d)-\det(a,d)\det(b,c)$ (\lean{sepVec\_sep}).
+(O2): cada vector de $\ell$ se escribe $y+tz$ módulo $o$ con $y\in\ell'$ y $z$ en el centro $Z$;
+las proyecciones de los testigos conservan los coeficientes $\alpha,\beta,\gamma,\delta'$.
+\end{proof}
+
+\begin{ejem}[Orden en el nivel $-4$] \label{O.E nivel}
+En $\Lin\R$, con la separación del Teorema~\ref{OF.T ordenado}, sobre el fondo $o=S_{-5}$, el plano $\pi=S_{-2}$ y la recta impropia
+$h=S_{-3}=S_{-5}+\gen{e_{-5},e_{-4}}$, los puntos afines son $S_{-5}+\gen{x\,e_{-5}+y\,e_{-4}+e_{-3}}$
+($x,y\in\R$), de nivel $-4$, y ``estar entre'' es la relación usual entre los pares $(x,y)$ del plano
+afín $\R^2$.
+\end{ejem}
+
+\subsection{La separación no se deduce ni se define}
+
+\begin{teo} \label{O.T F3}
+Una recta con tres puntos distintos y a lo sumo cuatro no admite separación. El modelo
+$\Lin\mathbb{F}_3$ (Modelo~\ref{M.Lin} con $\K=\mathbb{F}_3$) cumple el sistema mínimo y, sobre el
+fondo $S_n$ de cualquier nivel $n$, la recta $S_{n+2}$ tiene exactamente cuatro puntos. Por lo tanto
+$\Lin\mathbb{F}_3$ no tiene ninguna separación compatible.
+\end{teo}
+\Lean{sep\_cuatro, F3\_cuatro\_puntos, AxO1\_no\_se\_deduce}
+\begin{proof}[Idea]
+Con $A,B,C$ distintos, S6 da $D$ con $AB\sep CD$ y $D'$ con $AC\sep BD'$; ambos tienen que ser el
+cuarto punto, y S3 impide las dos separaciones a la vez.
+\end{proof}
+
+\noindent Así, una separación compatible no se deduce del sistema mínimo ni puede definirse a partir
+de $u$ de un modo que funcione en todos los modelos. Por eso el orden se trata como un dato
+adicional (la relación $\sep$ con sus condiciones (O1) y (O2)) y no como un axioma más del
+sistema: los modelos del sistema mínimo que no la admiten, como $\Lin\mathbb{F}_3$, siguen siendo
+modelos.

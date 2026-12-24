@@ -137,33 +137,38 @@ a cualquier nivel.
 
 Los objetos forman una \textit{preestructura} $(\C,\delta,t)$: un conjunto con un nivel
 $\delta:\C\to\Z$ y una relación de incidencia $t$, sin otra condición
-(Definición~\ref{B.D preestructura}). El sistema, la \textit{base mínima}, tiene una condición de
-existencia y cinco axiomas, uno de ellos en dos partes:
+(Definición~\ref{B.D preestructura}). El sistema, la \textit{base mínima}, tiene cinco axiomas, uno
+de ellos en dos partes, y ninguna condición de existencia aparte:
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|p{9.2cm}|c|}
 \hline
 \textbf{Axioma} & \textbf{Contenido} & \textbf{Sección} \\ \hline
-D & existencia: hay dos objetos de nivel distinto & \ref{sec.estructura} \\
 Ax1 & coherencia de $t$ con la congruencia & \ref{sec.congruencia} \\
 Ax2 & incidencia: existe la menor cota superior común & \ref{sec.incidencia} \\
-Ax3 (a, b) & construcción: se baja y se sube por objetos nuevos & \ref{sec.construccion} \\
+Ax3 (a, b) & construcción: ningún objeto está debajo de todos los predecesores de $B$, ni encima de todos los sucesores de $A$ & \ref{sec.construccion} \\
 Ax4 & modular: si existe $m$, $M=\delta A+\delta B-m$ & \ref{sec.modular} \\
 Ax5 & dirección: los pares sin $m$ tienen debajo un par de objetos \nsnombre & \ref{sec.direccion} \\ \hline
 \end{tabular}
 \end{center}
 
-\noindent Los siete enunciados D, Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes
-(Teoremas~\ref{6.T independencia} y~\ref{B.T independencia}). Las condiciones clásicas de una
-Estructura de Conglomerado no son axiomas: D0 es la forma normal de $t$ (se obtiene quitando a $t$
-los pares que no unen niveles consecutivos, sin cambiar nada más), y D1, D2 y la existencia de
-objetos en todo nivel de $\Z$ son teoremas (Teorema~\ref{B.T base} y Corolario~\ref{B.C D1 D2}).
+\noindent Los seis enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes
+(Teoremas~\ref{6.T independencia} y~\ref{B.T independencia}). El Ax3 se enuncia con predecesores y
+sucesores (los objetos un nivel más abajo o más arriba en el orden $u$): sus dos partes son duales y
+no presuponen $\Up$ ni $\Dn$. Su forma completa, que baja y sube a cualquier nivel por objetos
+nuevos, es un teorema: la parte b) sale con el Ax2, y la parte a) con Ax2, Ax4 y Ax5, que hacen
+falta (Teoremas~\ref{6.T construccion}, \ref{6.T construccion a} y~\ref{6.T limites}). Las
+condiciones clásicas de una Estructura de Conglomerado no son axiomas: D0 es la forma normal de $t$
+(se obtiene quitando a $t$ los pares que no unen niveles consecutivos, sin cambiar nada más), y la
+no trivialidad (hay dos niveles distintos), D1, D2 y la existencia de objetos en todo nivel de $\Z$
+son teoremas (Teorema~\ref{B.T base} y Corolario~\ref{B.C D1 D2}); la existencia la da el Ax3.
 Varias formas más fuertes
 de los axiomas son teoremas: la existencia de cotas superiores comunes y del ínfimo
 (Teorema~\ref{4.T derivados de Ax2}), el valor de la dirección común y la fórmula unificada
 $\delta(A\Up B)=\delta A+\delta B-\mu(A,B)$ (Teoremas~\ref{6.T Ax5 derivado}
-y~\ref{6.T formula unificada}).
+y~\ref{6.T formula unificada}), y el Ax3$^+$, en cuya parte a) se puede pedir además que exista
+$m(A,C)$ (Teorema~\ref{6.T construccion a}).
 
 \noindent Nada en este documento agrega axiomas al sistema mínimo: las paralelas, el grupo I de
 Hilbert, los fondos ideales, la distributividad y la regularidad pivotal se tratan con definiciones y
@@ -178,8 +183,8 @@ tener o no (Subsecciones~\ref{H.S orden} y~\ref{H.S congruencia}).
 
 \begin{itemize}
 \item \textbf{Parte I} (Secciones~\ref{sec.estructura}--\ref{sec.sistema}): la preestructura y la
-normalización de $t$, el Axioma~D y los cinco axiomas con sus consecuencias inmediatas (operadores
-$\Up$ y $\Dn$, forma de orden del Ax3, dirección común y fórmula unificada), la propiedad
+normalización de $t$, los cinco axiomas con sus consecuencias inmediatas (operadores
+$\Up$ y $\Dn$, forma completa del Ax3, dirección común y fórmula unificada), la propiedad
 fundamental de la congruencia, la base mínima y la independencia.
 \item \textbf{Parte II} (Secciones~\ref{sec.hilbert}--\ref{sec.ordenfondos}): geometría. Grupo I de
 Hilbert sobre un fondo de nivel arbitrario (teorema del sistema mínimo); Desargues en todo plano de un espacio con tres puntos por recta y ventanas-plano sin Desargues, de modo que Desargues plano no se deduce del sistema; el teorema de Veblen--Young completo: toda ventana generada de altura al menos $4$ con tres puntos por recta es el retículo de subespacios de $K^N$ para un anillo de división $K$, el plano es $K^2$, también en los planos de orden $2$ a $5$, y en $\Lin\K$ el anillo es $\K$ (en $\R^n$, $\R$); con la separación el anillo es ordenado, con Arquímedes o Dedekind es un subcuerpo de $\R$ o $\R$ mismo, y el plano admite la congruencia del grupo III si y solo si el anillo es conmutativo y pitagórico; paralelas definidas por la
@@ -226,17 +231,19 @@ $A\in[x]$.
 \section{Preestructura, base y Estructura de Conglomerado}\label{sec.estructura}
 
 Los objetos de la teoría son los elementos de un conjunto con un nivel entero y una relación de
-incidencia entre ellos. El sistema de axiomas tiene una única condición de existencia, el
-Axioma~D, y cinco axiomas sobre el orden que define la incidencia (Ax1--Ax5, Secciones
-\ref{sec.congruencia} a~\ref{sec.direccion}). Las condiciones clásicas D0, D1 y D2 no son axiomas:
-D0 es la forma normal de $t$, y D1 y D2 son teoremas (Sección~\ref{sec.base}).
+incidencia entre ellos. El sistema de axiomas tiene cinco axiomas sobre el orden que define la
+incidencia (Ax1--Ax5, Secciones \ref{sec.congruencia} a~\ref{sec.direccion}) y ninguna condición de
+existencia aparte: la existencia la da el Ax3. Las condiciones clásicas D0, D1 y D2 no son axiomas:
+D0 es la forma normal de $t$, y D1, D2 y la condición~D de no trivialidad son teoremas
+(Sección~\ref{sec.base}).
 
 \begin{defi}[Preestructura] \label{B.D preestructura}
 Una \textit{preestructura} es un conjunto no vacío $\C$ con una función $\delta:\C\to\Z$ y una
 relación $t\subseteq\C\times\C$, sin ninguna otra condición. Las nociones $\prec$, $\cong$, $u$,
 $u^*$, $u_*$, $M$, $m$, $\ns$, $d$ y los enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 se definen con
-el mismo texto que en las Secciones~\ref{sec.congruencia} a~\ref{sec.direccion}; Ax3.a y Ax3.b se
-toman en la forma de orden de la Proposición~\ref{6.P Ax3 orden}, que no usa $\Up$ ni $\Dn$.
+el mismo texto que en las Secciones~\ref{sec.congruencia} a~\ref{sec.direccion}; el Ax3 se escribe
+solo con $\delta$ y $u$, y el Ax3$^+$ se toma en la forma de orden de la
+Proposición~\ref{6.P Ax3 orden}, que no usa $\Up$ ni $\Dn$.
 \end{defi}
 \Lean{Pre, Pre.SistemaMinimo, Pre.D0, Pre.D1, Pre.D2, pre\_minimo\_iff}
 
@@ -251,13 +258,14 @@ $[\;]\circ\delta=p$; se identifica $[x]$ con $\delta^{-1}(x)$. Los conjuntos $[x
 $t_*(A)=\{C\in[x-1]:CtA\}$.
 \end{defi}
 
-\begin{axioma}{D}{no trivialidad} \label{B.A D}
+\begin{defi}[Condición D: no trivialidad] \label{B.A D}
 Existen $A,B\in\C$ con $\delta(A)\neq\delta(B)$.
-\end{axioma}
+\end{defi}
 \Lean{Pre.Dstar}
 
-\noindent Es la única condición de existencia del sistema: sin ella solo queda el caso de un único
-nivel, donde no hay puntos, rectas ni planos sobre ningún fondo.
+\noindent Sin ella solo queda el caso de un único nivel, donde no hay puntos, rectas ni planos sobre
+ningún fondo. No es un axioma: es un teorema de la base mínima (Corolario~\ref{B.C D1 D2}), porque
+el Ax3 da a cada objeto un predecesor.
 
 \subsection{Las condiciones D0, D1 y D2}
 
@@ -309,7 +317,7 @@ $\delta$, $u$ y $\cong$. (c) y (d) son inmediatas.
 relaciones que dan la misma estructura, la que no tiene pares superfluos.
 
 \noindent Por el Teorema~\ref{B.T base}, toda preestructura que cumple la base mínima
-(Axioma~D y Ax1--Ax5), una vez normalizada, es una Estructura de Conglomerado con los mismos
+(Ax1--Ax5), una vez normalizada, es una Estructura de Conglomerado con los mismos
 $\prec$, $\cong$, $u$, $M$, $m$ y $d$. Por eso, en las Secciones~\ref{sec.congruencia} a~\ref{sec.direccion} y hasta la
 Subsección~\ref{sec.base}, se trabaja sobre Estructuras de Conglomerado: los enunciados que usan solo
 algunos de los axiomas suponen D0, D1 y D2, y para los modelos de la base mínima esto no pierde
@@ -322,8 +330,8 @@ biyectiva. En particular, para todo $x\in\Z$, positivo o negativo, el nivel $[x]
 \Lean{prop4\_delta\_sobreyectiva, prop5\_corchete\_biyectiva}
 \begin{proof}[Idea]
 Partiendo de un objeto de nivel $x_0$, D1 da objetos en $x_0\pm1$, y por inducción en ambos sentidos
-se alcanzan todos los enteros. Con la base mínima se obtiene además directamente del Axioma~D, Ax2 y
-Ax3 (Corolario~\ref{B.C D1 D2}).
+se alcanzan todos los enteros. Con la base mínima se obtiene directamente de Ax1, Ax2, Ax3 y Ax5
+(Corolario~\ref{B.C D1 D2}).
 \end{proof}
 
 \begin{prop} \label{1.P cadenas} Todo $[x]$ tiene dos elementos distintos. Si $A\in[x]$ y $x<y$,
@@ -527,21 +535,42 @@ $A$ y $B$; dual para $\Dn$.
 % =====================================================================
 \section{Construcción}\label{sec.construccion}
 
+Los \textit{predecesores} de un objeto $B$ son los $C$ con $\delta C=\delta B-1$ y $CuB$, y los
+\textit{sucesores} de $A$ son los $D$ con $\delta D=\delta A+1$ y $AuD$. Con Ax1 son los $C$ con
+$C\,t\,B$ y los $D$ con $A\,t\,D$ (Proposición~\ref{3.P Rel u de orden}.a). Se definen con $u$ para
+que el axioma siguiente no dependa de Ax1.
+
 \begin{axioma}{Ax3}{construcción} \label{6.A Ax3}
-Sean $x<y$ enteros, $A\in[x]$, $B\in[y]$ con $AuB$.
+Sean $A,B\in\C$.
 \begin{itemize}
-\item[a)] $(\forall z<y)(\exists C\in[z])\ (B\cong A\Up C)$.
-\item[b)] $(\forall w>x)(\exists D\in[w])\ (\exists m(B,D)\wedge A\cong B\Dn D)$.
+\item[a)] Existe un predecesor $C$ de $B$ tal que $A$ no está debajo de $C$.
+\item[b)] Existe un sucesor $D$ de $A$ tal que $D$ no está debajo de $B$.
 \end{itemize}
 \end{axioma}
+\Lean{Ax3aPred, Ax3bSuc}
+
+\noindent Es decir, ningún objeto está debajo de todos los predecesores de $B$, y ningún objeto está
+encima de todos los sucesores de $A$. Las dos partes son duales palabra por palabra, usan solo
+$\delta$ y $u$, y no presuponen $\Up$ ni $\Dn$. Con $A=B$ dicen que todo objeto tiene un predecesor
+y un sucesor: el Ax3 es también la condición de existencia del sistema (Corolario~\ref{B.C D1 D2}).
+
+\begin{defi}[Forma completa del Ax3] \label{6.D Ax3 completo}
+El enunciado Ax3$^+$ es: sean $x<y$ enteros, $A\in[x]$, $B\in[y]$ con $AuB$;
+\begin{itemize}
+\item[a)] $(\forall z<y)(\exists C\in[z])\ (B\cong A\Up C)$;
+\item[b)] $(\forall w>x)(\exists D\in[w])\ (\exists m(B,D)\wedge A\cong B\Dn D)$.
+\end{itemize}
+\end{defi}
 \Lean{Ax3O}
 
-\noindent En a) el nivel $z$ puede ser
-arbitrariamente negativo: $B$ se obtiene como supremo de $A$ con objetos de cualquier nivel por
-debajo de $y$. Con el Ax2, el Ax3 equivale a una forma que usa solo el orden:
+\noindent En a) el nivel $z$ puede ser arbitrariamente negativo: $B$ se obtiene como supremo de $A$ con
+objetos de cualquier nivel por debajo de $y$. El Ax3$^+$ no es un axioma: su parte b) sale del Ax3
+con el Ax2 (Teorema~\ref{6.T construccion}) y su parte a), con Ax2, Ax4 y Ax5
+(Teorema~\ref{6.T construccion a}). Así, en el sistema mínimo vale el Ax3$^+$. Con el Ax2, el
+Ax3$^+$ equivale a una forma que usa solo el orden:
 
-\begin{prop}[Ax3 en forma de orden] \label{6.P Ax3 orden}
-Supongamos Ax2. El Ax3 equivale a: para $A\in[x]$, $B\in[y]$, $x<y$, $AuB$,
+\begin{prop}[Ax3$^+$ en forma de orden] \label{6.P Ax3 orden}
+Supongamos Ax2. El Ax3$^+$ equivale a: para $A\in[x]$, $B\in[y]$, $x<y$, $AuB$,
 \begin{itemize}
 \item[a)] para todo $z<y$ hay $C\in[z]$ con $CuB$ tal que todo $X$ con $AuX$ y $CuX$ cumple $BuX$;
 \item[b)] para todo $w>x$ hay $D\in[w]$ con $AuD$ tal que todo $X$ con $XuB$ y $XuD$ cumple $XuA$.
@@ -554,12 +583,53 @@ de $C$ y está debajo de toda otra; eso es exactamente a). El caso b) es dual, c
 que $AuD$ y $AuB$ dan la existencia de $m(B,D)$.
 \end{proof}
 
-\noindent Como $\Up$ y $\Dn$ presuponen el Ax2, donde el Ax2 no se supone (en las preestructuras, en la
-base mínima y en los separadores de la independencia, en particular el que falla el Ax2) el Ax3 se
-lee en esta forma de orden; con el Ax2 las dos formas son equivalentes.
+\noindent Donde el Ax2 no se supone (en las preestructuras y en el separador que falla el Ax2), el
+Ax3$^+$ se lee en esta forma de orden.
+
+\begin{prop}[Formas equivalentes del Ax3] \label{6.P formas Ax3}
+En una Estructura de Conglomerado son equivalentes, para la parte a):
+\begin{itemize}
+\item[(i)] la \textit{forma consecutiva}: el Ax3$^+$.a solo con $z=\delta B-1$;
+\item[(ii)] la \textit{forma sin niveles}: si $AuB$ y $A\ncong B$, hay $C\ncong B$ con $CuB$ tal que
+toda cota superior común de $A$ y $C$ está sobre $B$;
+\item[(iii)] la forma consecutiva solo para los pares con $\delta B-\delta A\ge n$, para un $n\in\Z$
+fijo cualquiera.
+\end{itemize}
+Con el Ax2, las tres equivalen al Ax3.a. Lo mismo vale, en forma dual, para la parte b).
+\end{prop}
+\Lean{uno\_iff\_libre, uno\_iff\_lejos, uno\_iff\_pred, unob\_iff\_libre, unob\_iff\_lejos, unob\_iff\_suc}
+\begin{proof}[Idea]
+De (ii) a (i): si $CuB$ y $C\ncong B$, la sucesión de $C$ a $B$ pasa por un $C'$ de nivel $\delta B-1$
+con $CuC'$, y $C'$ también sirve. De (iii) a (i): si $A'uA$ y $C$ sirve para el par $(A',B)$, sirve
+para $(A,B)$; basta bajar $A'$ lo suficiente. Del Ax3.a a (i): si $C$ es un predecesor de $B$ y $A$
+no está debajo de $C$, entonces $A\Up C$ está debajo de $B$ y tiene nivel mayor que $C$, así que
+es $B$. De (i) al Ax3.a: si $AuB$ con $\delta A<\delta B$, sirve el $C$ de (i), porque $A\,u\,C$
+daría $B\,u\,C$; en los demás casos sirve cualquier predecesor de $B$, que existe por D1: si $A$
+estuviera debajo de él, estaría debajo de $B$ con nivel menor.
+\end{proof}
+
+\begin{teo}[Construcción, parte b)] \label{6.T construccion}
+En una Estructura de Conglomerado:
+\begin{itemize}
+\item[a)] el Ax3$^+$ implica el Ax3;
+\item[b)] con el Ax2, el Ax3.b equivale al Ax3$^+$.b.
+\end{itemize}
+\end{teo}
+\Lean{pred\_de\_uno, suc\_de\_uno, ax3b\_iff\_uno}
+\begin{proof}[Idea]
+a) Es la Proposición~\ref{6.P formas Ax3}, de (i) al Ax3. b) Por la
+Proposición~\ref{6.P formas Ax3} basta la forma consecutiva. Si $D\in[w]$ cumple $A\cong B\Dn D$, sea
+$S=B\Up D$. Como $D\ncong S$ (si no, $BuD$ y $B\cong A$), la forma consecutiva aplicada a $D\,u\,S$
+da $D'\in[w+1]$ con $D\cong S\Dn D'$. Lo que está debajo de $B$ y de $D'$ está debajo de $S$ y de
+$D'$, luego de $D$, luego de $A$: $A\cong B\Dn D'$. Por inducción se sube a todo $w>x$.
+\end{proof}
+
+\noindent El mismo argumento no sirve para la parte a), porque $A$ y el $C$ ya hallado pueden no
+tener cota inferior común; la parte a) completa se prueba en la Subsección~\ref{sec.ax3completo}, con
+Ax4 y Ax5, y sin ellos es falsa (Teorema~\ref{6.T limites}).
 
 \begin{prop} \label{6.P 41-43}
-Con Ax2 y Ax3: a) Para $y>\delta A$ hay $B\in[y]$ con $A$ no debajo de $B$; dual hacia abajo.
+Con Ax2 y Ax3$^+$: a) Para $y>\delta A$ hay $B\in[y]$ con $A$ no debajo de $B$; dual hacia abajo.
 b) Si $x<y$, $AuB$: hay $C\in[x]$ con $B\cong A\Up C$ y $A\ncong C$, y hay $D\in[y]$ con
 $A\cong B\Dn D$ y $B\ncong D$.
 c) Para todos $x,y\in\Z$ y $A\in[x]$ hay $B\in[y]$ tal que $\exists m(A,B)$.
@@ -567,13 +637,18 @@ d) Si $x<y$, $x<z$ y $\delta(A)=x$, hay $B\in[y]$ y $C\in[z]$ con $A\cong B\Dn C
 \end{prop}
 \Lean{prop37O, prop41aO, prop41bO, prop42O, prop43O}
 
+\noindent En el sistema mínimo vale el Ax3$^+$, así que la proposición vale en todo modelo. La
+primera afirmación de b) no vale con Ax2 y Ax3 sin Ax4 o sin Ax5: en el modelo del ramillete
+falla para $A$ de nivel $0$ y $B$ de nivel $3$ (Teorema~\ref{6.T limites}).
+
 
 \newpage
 % =====================================================================
 \section{Propiedad fundamental de la congruencia}\label{sec.congfund}
 
 La congruencia $A\cong B$ se definió mirando un solo nivel: los predecesores inmediatos
-($t_*(A)=t_*(B)$). Con Ax2 y Ax3 basta mirar cualquier otro nivel, arriba o abajo. En toda la
+($t_*(A)=t_*(B)$). Con Ax2 y Ax3 basta mirar cualquier otro nivel, arriba o abajo; no hacen falta
+Ax4 ni Ax5. En toda la
 sección $A,B\in[x]$, con $x\in\Z$ cualquiera.
 
 \begin{prop}[Congruencia por los niveles de $M$ y $m$] \label{9.P Mm}
@@ -604,17 +679,20 @@ Con Ax1, Ax2 y Ax3, son equivalentes:
 \end{itemize}
 Las equivalencias entre a), c), d), e), f), g) y h) no usan Ax1.
 \end{teo}
-\Lean{Dimz.Congruencia.fundamental, cong\_iff\_tSup, tSup\_eq\_of\_cong, cong\_iff\_uSup\_todo, cong\_iff\_uInf\_todo, cong\_iff\_uSup\_existe, cong\_iff\_uInf\_existe}
+\Lean{Dimz.Congruencia.fundamental, cong\_por\_un\_nivel, u\_por\_un\_nivel, ax3b\_iff\_uno, cong\_iff\_tSup, tSup\_eq\_of\_cong, cong\_iff\_uSup\_todo, cong\_iff\_uInf\_todo, cong\_iff\_uSup\_existe, cong\_iff\_uInf\_existe}
 \begin{proof}[Idea]
 De a) a c) y d): $u$ es compatible con $\cong$ en ambos extremos; c) y d) dan e) y f) (con
 $z=x+1$, $w=x-1$). La clave son las vueltas.
 
-f) $\Rightarrow$ a). Sea $D\in[w]$ con $DuA$ (existe por la Proposición~\ref{3.P Rel u de orden}.d).
-El Ax3.a aplicado a $DuA$ con $z=w$ da $C\in[w]$ con $A\cong D\Up C$. Entonces $C\in u_*(A)_w$, y
-por hipótesis $C$ y $D$ están debajo de $B$; luego $A\cong D\Up C\,u\,B$, y como $A$ y $B$ tienen el
-mismo nivel, $A\cong B$.
+f) $\Rightarrow$ a). Se prueba que todo $C$ con $\delta C\ge w$ tal que los objetos de nivel $w$ debajo
+de $C$ están debajo de $B$ cumple $CuB$; con $C=A$ da $AuB$ y, por el nivel, $A\cong B$. Es por
+inducción en $\delta C-w$. Si $C$ no estuviera debajo de $B$, sea $E$ de nivel $w$ debajo de $C$; como
+$E$ está también debajo de $B$, existe $J=C\Dn B$, y $\delta J<\delta C$. La forma consecutiva del
+Ax3.a (Proposición~\ref{6.P formas Ax3}) para $J\,u\,C$ da un predecesor $C'$ de $C$ con
+$C\cong J\Up C'$. Por inducción $C'uB$, y entonces $C\cong J\Up C'\,u\,B$, una contradicción.
 
-e) $\Rightarrow$ a). Es el dual: con $C\in[z]$ y $AuC$, el Ax3.b aplicado a $AuC$ con $w=z$ da
+e) $\Rightarrow$ a). Con $C\in[z]$ y $AuC$, el Ax3$^+$.b, que sale del Ax3.b con el Ax2
+(Teorema~\ref{6.T construccion}), aplicado a $AuC$ con $w=z$ da
 $D\in[z]$ con $A\cong C\Dn D$; entonces $AuD$, por hipótesis $BuC$ y $BuD$, y $B\,u\,C\Dn D\cong A$.
 
 a) $\Leftrightarrow$ b). Con Ax1, $u$ y $t$ coinciden entre niveles consecutivos, así que b) es e)
@@ -801,17 +879,89 @@ a) y b) son inmediatos de la Definición~\ref{6.D paralelas}. c) y d) salen del
 Teorema~\ref{6.T Ax5 derivado}.
 \end{proof}
 
+\subsection{El Ax3 en todo nivel}\label{sec.ax3completo}
+
+Con el Ax4 y el Ax5 la parte a) del Ax3 da la forma completa. La clave es elegir siempre un $C$ que
+tenga cota inferior común con $A$.
+
+\begin{lema}[Predecesor secante] \label{6.L pred secante}
+Con Ax2, Ax3, Ax4 y Ax5: si $EuC$, hay un predecesor $C'$ de $C$ tal que $E$ no está debajo de $C'$
+y existe $m(E,C')$.
+\end{lema}
+\Lean{pred\_secante}
+\begin{proof}
+Por inducción en $\delta C-\delta E$. Si es $0$, sirve cualquier predecesor de $C$. Si no, la forma
+consecutiva (Proposición~\ref{6.P formas Ax3}) da un predecesor $C_1$ de $C$ con $C\cong E\Up C_1$. Si
+existe $m(E,C_1)$, terminamos. Supongamos que no existe.
+\begin{enumerate}
+\item Por el Ax5, con el nivel de la dirección común (Teorema~\ref{6.T Ax5 derivado}), hay
+$E_1\,u\,C_1$ con $\delta E_1=\delta E$ y $\delta(E\Up E_1)=\delta E+1$.
+\item La hipótesis de inducción en $(E_1,C_1)$ da un predecesor $C_2$ de $C_1$ con $E_1$ no debajo de
+$C_2$ y con $m(E_1,C_2)$. Sea $Z=E_1\Dn C_2$. Por el Ax4, $\delta Z=\delta E-1$.
+\item $E$ y $Z$ no tienen cota inferior común y $E\Up Z\cong E\Up E_1$. Otra vez por el Ax5 hay
+$Y\,u\,E$ con $\delta Y=\delta E-1$ y $H=Y\Up Z$ de nivel $\delta E$.
+\item Sea $C'=C_2\Up H$. Como $H\Dn C_2\cong Z$, el Ax4 da $\delta C'=\delta C-1$. Además $Y$ está
+debajo de $E$ y de $C'$, así que existe $m(E,C')$.
+\item Si fuera $E\,u\,C'$, también $E\Up Z\,u\,C'$, luego $E_1\,u\,C'$, luego
+$C_1\cong E_1\Up C_2\,u\,C'$ y por último $C\cong E\Up C_1\,u\,C'$, absurdo por el nivel.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{teo}[Construcción, parte a)] \label{6.T construccion a}
+Con Ax2, Ax4 y Ax5, el Ax3.a equivale al Ax3$^+$.a. Además, para todo nivel $z<\delta B$ el objeto
+$C\in[z]$ con $B\cong A\Up C$ se puede elegir de modo que exista $m(A,C)$.
+\end{teo}
+\Lean{ax3a\_iff\_uno, ax3aSec\_de\_uno, minimo\_secante}
+\begin{proof}[Idea]
+Se baja de a un nivel desde $C=B$. Si $C\in[z]$ cumple $B\cong A\Up C$ y existe $I=A\Dn C$, el
+Lema~\ref{6.L pred secante} para $I\,u\,C$ da un predecesor $C'$ de $C$ con $I\Up C'\cong C$ y con
+$m(I,C')$. Entonces $A\Up C'$ está encima de $I$ y de $C'$, luego de $C$, luego es $B$; y existe
+$m(A,C')$.
+\end{proof}
+
+\noindent La segunda afirmación hace de a) el dual exacto de b), que ya pide la existencia de
+$m(B,D)$. Si todo par tiene $m$, a) sale de la forma consecutiva solo con el Ax2
+(\lean{ax3a\_de\_uno\_secante}).
+
+\begin{coro}[El sistema mínimo no cambia] \label{6.C sistema Ax3}
+Una Estructura de Conglomerado cumple Ax1, Ax2, Ax3, Ax4 y Ax5 si y solo si cumple Ax1, Ax2,
+Ax3$^+$, Ax4 y Ax5. Lo mismo vale con el Ax3 en cualquiera de las formas de la
+Proposición~\ref{6.P formas Ax3}.
+\end{coro}
+\Lean{minimo\_iff\_pred, minimo\_iff\_uno, minimo\_iff\_libre}
+
+\begin{teo}[Límites] \label{6.T limites}
+\begin{itemize}
+\item[a)] El Ax4 y el Ax5 hacen falta en el Teorema~\ref{6.T construccion a}: hay Estructuras de
+Conglomerado, con objetos en todos los niveles de $\Z$, que cumplen Ax1, Ax2, Ax3 y Ax3$^+$.b, y
+además Ax4 (la primera) o Ax5 (la segunda), y no cumplen el Ax3$^+$.a (Modelo~\ref{M.ramillete}).
+\item[b)] Pedir el Ax3$^+$.a solo para pares cercanos no basta: para cada $n\ge1$ hay una Estructura
+de Conglomerado que cumple Ax1, Ax2, Ax3$^+$.b, Ax4 y Ax5, y el Ax3$^+$.a para todos los pares con
+$\delta B-\delta A\le n$, y que no cumple el Ax3.a (Modelo~\ref{M.cajas}). Lo dual vale para b).
+\end{itemize}
+\end{teo}
+\Lean{sin\_ax4\_no\_basta, sin\_ax5\_no\_basta, Ram.ram\_falla, cercanos\_no\_bastan\_a, cercanos\_no\_bastan\_b}
+\begin{proof}[Idea]
+a) En los dos modelos del ramillete, para $A$ de nivel $0$ y $B$ de nivel $3$, un $C$ con
+$B\cong A\Up C$ tiene nivel $2$ o más. b) En la caja con $n+1$ coordenadas libres dos objetos
+con $\delta B-\delta A\le n$ tienen una coordenada libre en la que se puede bajar, pero para $A=0$ y
+$B=e_0+\dots+e_n$ no la hay.
+\end{proof}
+
+
 \newpage
 % =====================================================================
 \section{Sistema mínimo, equivalencias e independencia}\label{sec.sistema}
 
 \begin{defi}[Sistema mínimo y sistema extendido] \label{6.D sistemas}
 El \textit{sistema mínimo} es: Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 sobre una Estructura de
-Conglomerado. Por el Teorema~\ref{B.T base} equivale a la \textit{base mínima}: Axioma~D y
-Ax1--Ax5 sobre una preestructura (Definición~\ref{B.D base}). El \textit{sistema
+Conglomerado. Por el Corolario~\ref{6.C sistema Ax3} es el mismo sistema que se obtiene con el Ax3$^+$
+en lugar del Ax3. Por el Teorema~\ref{B.T base} equivale a la \textit{base mínima}: Ax1--Ax5 sobre una
+preestructura (Definición~\ref{B.D base}). El \textit{sistema
 extendido} agrega las formas fuertes que son teoremas: la existencia de cotas superiores comunes y
 del ínfimo cuando hay cota inferior común (Teorema~\ref{4.T derivados de Ax2}), las igualdades de
-órbitas para $\Up$ y $\Dn$, la forma de orden del Ax3 (Proposición~\ref{6.P Ax3 orden}) y el
+órbitas para $\Up$ y $\Dn$, el Ax3$^+$ con $m(A,C)$ en a) y en forma de orden
+(Teorema~\ref{6.T construccion a} y Proposición~\ref{6.P Ax3 orden}) y el
 axioma de dirección extendido (Teorema~\ref{6.T Ax5 derivado}).
 \end{defi}
 \Lean{SistemaMinimo, SistemaCompleto}
@@ -822,17 +972,17 @@ En particular, en todo modelo del sistema mínimo valen la fórmula unificada
 (Teorema~\ref{6.T formula unificada}) y todas las propiedades de las Secciones~\ref{sec.incidencia}
 a~\ref{sec.direccion}.
 \end{teo}
-\Lean{completo\_iff\_minimo, axiomas\_derivados, formula\_unificada\_minimo}
+\Lean{completo\_iff\_minimo, minimo\_iff\_pred, axiomas\_derivados, formula\_unificada\_minimo}
 \begin{proof}[Idea]
-De extendido a mínimo solo se olvidan cláusulas. De mínimo a extendido: los
-Teoremas~\ref{4.T derivados de Ax2} y~\ref{6.T Ax5 derivado} y la
-Proposición~\ref{6.P Ax3 orden}.
+De extendido a mínimo solo se olvidan cláusulas (y el Ax3 sale del Ax3$^+$, Teorema~\ref{6.T construccion}).
+De mínimo a extendido: los Teoremas~\ref{4.T derivados de Ax2}, \ref{6.T Ax5 derivado}
+y~\ref{6.T construccion a} y la Proposición~\ref{6.P Ax3 orden}.
 \end{proof}
 
 \begin{obs}[Una variante más fuerte del Ax2]
 Si se pide además que $M(A,B)=\delta A+\delta B-m(A,B)$ cuando existe $m$ y
 $M(A,B)=\max\{\delta A,\delta B\}+1$ cuando no existe, se obtiene un sistema más fuerte que fuerza a
-que $m$ exista para todo par (con Ax3). Todo modelo de ese sistema más fuerte es modelo del sistema
+que $m$ exista para todo par (con Ax3$^+$). Todo modelo de ese sistema más fuerte es modelo del sistema
 mínimo, pero no al revés: LibreP y $\Af\K$ tienen pares sin $m$.
 \end{obs}
 \Lean{oficial\_implica\_opcion1, oficial\_implica\_minimo, ax2\_iff\_sinFormula}
@@ -841,8 +991,9 @@ mínimo, pero no al revés: LibreP y $\Af\K$ tienen pares sin $m$.
 
 \begin{teo}[Independencia] \label{6.T independencia}
 Los seis enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes: para cada uno hay una
-Estructura de Conglomerado que lo falla y cumple los otros cinco (el Ax3, en la forma de orden de la
-Proposición~\ref{6.P Ax3 orden}). Y hay un modelo de los seis.
+Estructura de Conglomerado que lo falla y cumple los otros cinco. Y hay un modelo de los seis. Lo
+mismo vale con el Ax3$^+$, en la forma de orden de la Proposición~\ref{6.P Ax3 orden}, en lugar
+del Ax3, y con las formas de la Proposición~\ref{6.P formas Ax3}: los modelos son los mismos.
 \end{teo}
 
 \begin{center}
@@ -850,24 +1001,25 @@ Proposición~\ref{6.P Ax3 orden}). Y hay un modelo de los seis.
 \begin{tabular}{|l|p{6.6cm}|l|}
 \hline
 \textbf{Falla} & \textbf{Modelo} & \textbf{Lean} \\ \hline
-Ax1 & Duplicado del $0$ en $\Zfin$ (Modelo~\ref{M.dup}) & \lean{tabla\_ax1} \\
-Ax2 & Corbata $\times\,\Zfin$ (Modelo~\ref{M.prod}) & \lean{tabla\_ax2b} \\
-Ax3.a & $\mathrm{Caja}_{\ge}$ (Modelo~\ref{M.cajas}) & \lean{tabla\_ax3a} \\
-Ax3.b & $\mathrm{Caja}_{\le}$ (Modelo~\ref{M.cajas}) & \lean{tabla\_ax3b} \\
-Ax4 & Hexágono $\times\,\Zfin$ (Modelo~\ref{M.prod}) & \lean{tabla\_ax4} \\
-Ax5 & Gancho $\times\,\Zfin$ (Modelo~\ref{M.prod}) & \lean{tabla\_ax5i} \\ \hline
+Ax1 & Duplicado del $0$ en $\Zfin$ (Modelo~\ref{M.dup}) & \lean{tabla\_ax1}, \lean{debil\_ax1} \\
+Ax2 & Corbata $\times\,\Zfin$ (Modelo~\ref{M.prod}) & \lean{tabla\_ax2b}, \lean{debil\_ax2} \\
+Ax3.a & $\mathrm{Caja}_{\ge}$ (Modelo~\ref{M.cajas}) & \lean{tabla\_ax3a}, \lean{debil\_ax3a} \\
+Ax3.b & $\mathrm{Caja}_{\le}$ (Modelo~\ref{M.cajas}) & \lean{tabla\_ax3b}, \lean{debil\_ax3b} \\
+Ax4 & Hexágono $\times\,\Zfin$ (Modelo~\ref{M.prod}) & \lean{tabla\_ax4}, \lean{debil\_ax4} \\
+Ax5 & Gancho $\times\,\Zfin$ (Modelo~\ref{M.prod}) & \lean{tabla\_ax5i}, \lean{debil\_ax5} \\ \hline
 ninguno & $\Zfin$ (Modelo~\ref{M.Q}) & \lean{tabla\_consistencia} \\ \hline
 \end{tabular}
 \end{center}
 
 \begin{proof}[Idea]
 Cada separador es un producto de un orden finito pequeño con $\Zfin$, un subconjunto de $\Zfin$, o $\Zfin$ con un objeto duplicado.
-El factor $\Zfin$ da objetos en todos los niveles de $\Z$ y garantiza D1, D2 y el Ax3; el factor
+El factor $\Zfin$ da objetos en todos los niveles de $\Z$ y garantiza D1, D2 y el Ax3$^+$, luego el Ax3; el factor
 finito (o la restricción) rompe exactamente un axioma: la corbata tiene dos cotas superiores
 minimales incomparables (falla Ax2), el hexágono no es modular (falla Ax4), el gancho tiene pares sin
 cota inferior común que no tienen debajo ningún par de objetos \nsnombre\ (falla Ax5), las cajas prohíben bajar (o subir) por
-coordenadas nuevas (fallan Ax3.a o Ax3.b), y el duplicado del $0$ tiene dos objetos congruentes y
-distintos con distinto $t^*$ (falla Ax1). Los detalles están en el Apéndice~\ref{ap.modelos}.
+coordenadas nuevas (fallan Ax3.a o Ax3.b, también en la forma consecutiva), y el duplicado del $0$
+tiene dos objetos congruentes y distintos con distinto $t^*$ (falla Ax1; aquí sirve que el Ax3 se
+defina con $u$ y no con $t$). Los detalles están en el Apéndice~\ref{ap.modelos}.
 \end{proof}
 
 Con una separación compatible (Sección~\ref{sec.orden}), los axiomas siguen siendo independientes
@@ -879,14 +1031,14 @@ todo nivel (Teorema~\ref{AO.T independencia}).
 
 \subsection{Base mínima}\label{sec.base}
 
-En presencia de Ax1--Ax5, las condiciones D0, D1 y D2 de la Definición~\ref{1.D.Definicion t} se
-reducen al Axioma~D, que no menciona $t$.
+En presencia de Ax1--Ax5, las condiciones D0, D1 y D2 de la Definición~\ref{1.D.Definicion t} y la
+condición~D sobran: D0 es solo una normalización y lo demás son teoremas.
 
 \begin{defi}[Base mínima] \label{B.D base}
-Una preestructura cumple la \textit{base mínima} si cumple el Axioma~D y Ax1, Ax2, Ax3.a, Ax3.b,
-Ax4 y Ax5. La base mínima no incluye D0, D1 ni D2.
+Una preestructura cumple la \textit{base mínima} si cumple Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5. La
+base mínima no incluye D0, D1, D2 ni la condición~D.
 \end{defi}
-\Lean{Pre.BaseMinima}
+\Lean{Pre.BasePred}
 
 \begin{teo}[Base mínima] \label{B.T base}
 Sea $(\C,\delta,t)$ una preestructura.
@@ -901,25 +1053,24 @@ $M$, $m$, $\ns$ y $d$ que $(\C,\delta,t)$. En particular, todos los resultados d
 valen para las preestructuras con la base mínima.
 \end{enumerate}
 \end{teo}
-\Lean{Pre.base\_iff, Pre.clasico\_iff, Pre.base\_estructura, reemplazo}
+\Lean{Pre.base\_iff\_pred, Pre.norm\_pred, Pre.base\_iff, Pre.clasico\_iff, Pre.base\_estructura, reemplazo}
 
-\begin{coro}[D1, D2 y los niveles como teoremas] \label{B.C D1 D2}
+\begin{coro}[D, D1, D2 y los niveles como teoremas] \label{B.C D1 D2}
 Con la base mínima:
 \begin{enumerate}
-\item[(a)] $\hat t$ cumple D1 y D2.
-\item[(b)] Todo entero es nivel de algún objeto: para cada $z\in\Z$, positivo, cero o negativo,
+\item[(a)] vale la condición~D: hay dos objetos de nivel distinto;
+\item[(b)] $\hat t$ cumple D1 y D2;
+\item[(c)] todo entero es nivel de algún objeto: para cada $z\in\Z$, positivo, cero o negativo,
 existe $X$ con $\delta(X)=z$.
 \end{enumerate}
-Más en detalle, sin usar D0 en ningún caso: D2 se deduce de D1 y de Ax3.a y Ax3.b en forma de orden; D1 se deduce de
-D2, Ax1, Ax2 y Ax5.
+Más en detalle, sin usar D0 en ningún caso: D1 se deduce de Ax1, Ax2, Ax3 y Ax5, y D2 de D1 y del
+Ax3.
 \end{coro}
-\Lean{Pre.base\_D1\_D2, Pre.base\_niveles, Pre.niveles, Pre.d2\_de\_d1, Pre.d1\_de\_d2}
+\Lean{Pre.d1\_de\_pred, Pre.d2\_de\_pred, Pre.base\_D1\_D2, Pre.base\_niveles, Pre.niveles}
 
 \begin{proof}[Idea de las pruebas de \ref{B.T base} y \ref{B.C D1 D2}]
-\textit{Todos los niveles.} Si $\delta(A)\neq\delta(B)$, Ax2 da una cota superior común $E$ de $A$
-y $B$; el de nivel menor, llamado $P$, cumple $PuE$ y $\delta(P)<\delta(E)$. Ax3.a, aplicado a
-$PuE$, da objetos en todo nivel $z<\delta(E)$, y Ax3.b da objetos en todo nivel $w>\delta(P)$.
-Entre los dos cubren $\Z$.
+\textit{Condición D.} El Ax3, con $A=B$, da a cada objeto $A$ un predecesor, de nivel
+$\delta(A)-1$, y un sucesor, de nivel $\delta(A)+1$.
 
 \textit{D1 arriba (Ax1 y Ax2).} Dado $A$, sea $X$ de nivel mayor. Ax2 da una cota superior común
 $E$ de $A$ y $X$ con $\delta(E)>\delta(A)$. La sucesión que define $AuE$ empieza en
@@ -932,31 +1083,36 @@ $D_{\delta(A)-1}\in t_*(A)$. Entonces $A$ e $Y$ no tienen cota inferior común, 
 Ax5 da $CuA$, $DuY$ con $C\ns D$, en particular $\delta(C)=\delta(D)$; pero
 $\delta(C)=\delta(A)>\delta(Y)\ge\delta(D)$.
 
-\textit{D2 (Ax3).} Arriba: D1 dos veces da $A\,t\,A_1\,t\,B$, luego $AuB$ con
-$\delta(B)=\delta(A)+2$. Ax3.a con $z=\delta(A)+1$ da $C$ de ese nivel tal que toda cota superior
-común de $A$ y $C$ está sobre $B$. Si fuera $A\,t\,C$, $C$ mismo sería esa cota, y $BuC$ con
-$\delta(B)>\delta(C)$: absurdo. Luego $A\ntt C$. Abajo es dual, con Ax3.b.
+\textit{D2 (Ax3).} Arriba: D1 dos veces da $A\,t\,A_1\,t\,B$, con $\delta(B)=\delta(A)+2$. El Ax3.a
+para el par $(A,B)$ da un predecesor $C$ de $B$, de nivel $\delta(A)+1$, que no está sobre $A$;
+luego $A\ntt C$. Abajo es dual, con el Ax3.b.
+
+\textit{Todos los niveles.} Es D1 aplicado una y otra vez, hacia arriba y hacia abajo.
 
 \textit{Teorema~\ref{B.T base}.} Por la Proposición~\ref{B.P normalizacion} la base mínima vale
 para $t$ si y solo si vale para $\hat t$, y $\hat t$ cumple D0. Con lo anterior, $\hat t$ cumple D1
-y D2. Recíprocamente, D1 da un objeto en el nivel $\delta(A)+1$, luego el Axioma~D.
+y D2, y el Corolario~\ref{6.C sistema Ax3} identifica el sistema con el Ax3 y con el Ax3$^+$.
 \end{proof}
 
-\begin{prop}[Formas equivalentes del Axioma D] \label{B.P formas D}
-Sea $(\C,\delta,t)$ una preestructura que cumple Ax1--Ax5. Son equivalentes:
+\begin{prop}[Formas equivalentes de la condición D] \label{B.P formas D}
+Sea $(\C,\delta,t)$ una preestructura que cumple Ax1, Ax2, Ax3$^+$ (en la forma de orden), Ax4 y
+Ax5. Son equivalentes:
 \begin{enumerate}
-\item[(i)] el Axioma~D: hay dos objetos de nivel distinto;
+\item[(i)] la condición~D: hay dos objetos de nivel distinto;
 \item[(ii)] existen $A,B$ con $A\,t\,B$ y $\delta(B)=\delta(A)+1$, es decir, $\hat t\neq\emptyset$;
 \item[(iii)] todo entero es nivel de algún objeto;
 \item[(iv)] existen $A,B$ con $A\not\cong B$.
 \end{enumerate}
-La equivalencia (i)$\iff$(iv) no usa ningún axioma.
+La equivalencia (i)$\iff$(iv) no usa ningún axioma. Con el Ax3 en lugar del Ax3$^+$, las cuatro
+valen siempre (Corolario~\ref{B.C D1 D2}).
 \end{prop}
 \Lean{Pre.dstar\_iff\_paso, Pre.dstar\_iff\_niveles, Pre.dstar\_iff\_no\_cong}
 
 \begin{proof}[Idea]
-(i)$\Rightarrow$(ii) es «D1 arriba» aplicado al objeto de nivel menor, y (i)$\Rightarrow$(iii) es
-«todos los niveles». Las vueltas son inmediatas. Para (iv): objetos congruentes tienen el mismo
+(i)$\Rightarrow$(ii): si $\delta(A)\neq\delta(B)$, Ax2 da una cota superior común $E$, y «D1 arriba»
+se aplica al objeto de nivel menor. (i)$\Rightarrow$(iii): el de nivel menor, $P$, cumple $PuE$ y
+$\delta(P)<\delta(E)$, y el Ax3$^+$ aplicado a $PuE$ da objetos en todo nivel $z<\delta(E)$ y en todo
+nivel $w>\delta(P)$. Las vueltas son inmediatas. Para (iv): objetos congruentes tienen el mismo
 nivel; si todos los objetos tienen el mismo nivel, no hay objetos en el nivel anterior y todo par
 es congruente.
 \end{proof}
@@ -965,27 +1121,32 @@ es congruente.
 
 \begin{teo}[Independencia] \label{B.T independencia}
 \begin{enumerate}
-\item[(a)] El Axioma~D no se deduce de Ax1--Ax5, ni aun con D0: para cada $d\in\Z$, también
+\item[(a)] Los seis enunciados de la base mínima son independientes: los modelos del
+Teorema~\ref{6.T independencia} son preestructuras, y cada uno falla exactamente uno de ellos.
+\item[(b)] La condición~D se deduce del Ax3, pero no del Ax3$^+$: para cada $d\in\Z$, también
 negativo (por ejemplo $d=-3$), la preestructura de un solo objeto de nivel $d$ y $t=\emptyset$
-cumple D0 y Ax1--Ax5, y no cumple el Axioma~D.
-\item[(b)] D0 no se deduce de la base mínima, y tampoco le agrega nada: en todo modelo
+cumple D0, Ax1, Ax2, Ax3$^+$, Ax4 y Ax5, y no cumple la condición~D. Tampoco se deduce de la forma
+sin niveles del Ax3 (Proposición~\ref{6.P formas Ax3}): ese mismo objeto la cumple. Ese objeto
+no cumple el Ax3, porque no tiene predecesor.
+\item[(c)] D0 no se deduce de la base mínima, y tampoco le agrega nada: en todo modelo
 $(\C,\delta,t)$ del sistema mínimo, la relación
 $t'=t\cup\{(A,B):\delta(B)\neq\delta(A)+1\}$ no cumple D0, $(\C,\delta,t')$ cumple la base mínima y
 su normalizada es $(\C,\delta,t)$.
 \end{enumerate}
 \end{teo}
-\Lean{Pre.base\_independiente, Pre.un\_nivel, Pre.sep\_d12, sinD0\_base, sepD0\_de}
+\Lean{debil\_ax1, debil\_ax2, debil\_ax3a, debil\_ax3b, debil\_ax4, debil\_ax5, Pre.base\_independiente, Pre.libre\_D\_independiente, Pre.un\_nivel, Pre.sep\_d12, sinD0\_base, sepD0\_de}
 
 \begin{proof}[Idea]
-(a) Con un solo nivel, $\cong$ y $u$ relacionan todo par, $M=m=d$, Ax1 y Ax3 no tienen casos,
-siempre existe $m$ y Ax5 no tiene casos. (b) $A\,t'A$ contradice D0, y $\hat{t'}=\hat t=t$ porque
+(b) Con un solo nivel, $\cong$ y $u$ relacionan todo par, $M=m=d$, Ax1 y Ax3$^+$ no tienen casos,
+siempre existe $m$ y Ax5 no tiene casos. (c) $A\,t'A$ contradice D0, y $\hat{t'}=\hat t=t$ porque
 $t$ cumple D0; se aplica la Proposición~\ref{B.P normalizacion}.
 \end{proof}
 
 \begin{obs} \label{B.O existencia}
-El Axioma~D es la única condición de existencia de la base. Sin él, el único caso que queda es el
-de un solo nivel, donde no hay objetos de nivel $d+1$ sobre un fondo de nivel $d$: no hay puntos,
-rectas ni planos. Cumple así el papel de los axiomas de existencia del grupo I de Hilbert.
+La única exigencia de existencia de la base es el Ax3: todo objeto tiene un predecesor y un sucesor.
+Sin ella podría quedar un solo nivel, donde no hay objetos de nivel $d+1$ sobre un fondo de nivel
+$d$: no hay puntos, rectas ni planos. Cumple así el papel de los axiomas de existencia del grupo I
+de Hilbert.
 \end{obs}
 
 \subsubsection*{La base mínima en los modelos}
@@ -1012,8 +1173,8 @@ $\Dos\,\Q$ (Modelo~\ref{M.DosH}) & \lean{base\_dosH} \\ \hline
 \end{tabular}
 \end{center}
 
-\noindent El separador del Axioma~D (un solo objeto de nivel $d$, por ejemplo $d=-3$, con $t=\emptyset$)
-cumple D0 y Ax1--Ax5, pero no es modelo del sistema mínimo ni de la base mínima
+\noindent La preestructura de un solo objeto de nivel $d$ (por ejemplo $d=-3$, con $t=\emptyset$)
+cumple D0, Ax1, Ax2, Ax3$^+$, Ax4 y Ax5, pero no el Ax3: no es modelo de la base mínima
 (Teorema~\ref{B.T independencia}).
 
 \parte{Parte II}{Geometría}
@@ -1027,7 +1188,7 @@ niveles adyacentes y con el Ax3 como axioma que garantiza la existencia de los e
 \subsection{Por qué se mide sobre un fondo}
 
 Una lectura global, con punto $=$ objeto de un nivel fijo, recta $=$ objeto del nivel siguiente y
-plano $=$ objeto del nivel que sigue a ese, no funciona en ningún modelo: por Ax3, dos puntos distintos de un mismo nivel
+plano $=$ objeto del nivel que sigue a ese, no funciona en ningún modelo: por el Ax3$^+$ (Definición~\ref{6.D Ax3 completo}), dos puntos distintos de un mismo nivel
 pueden tener supremo en cualquier nivel más alto (\lean{pares\_corte\_profundo}); con Ax4, dos
 puntos de nivel $x$ están en un objeto común de nivel $x+1$ si y solo si $m=x-1$
 (\lean{recta\_iff\_m}). Por eso los enunciados I1, I3 e I6 leídos sobre todo $\C$ son falsos en todo
@@ -1064,7 +1225,7 @@ $d,d+1,\dots,d+n+1$ son enteros cualesquiera. Con $d=-1$ y $n=3$ se recupera la 
 tridimensional vive en los niveles $-5,\dots,-1$.
 
 \begin{prop}[Los puntos son los $t$-sucesores del fondo] \label{7.P punto t}
-Con Ax1, Ax2 y Ax3: $p$ es un punto sobre $o$ si y solo si $o\,t\,p$.
+Con Ax1, Ax2 y Ax3$^+$: $p$ es un punto sobre $o$ si y solo si $o\,t\,p$.
 \end{prop}
 \Lean{punto\_iff\_t}
 \begin{proof}[Idea]
@@ -1082,7 +1243,7 @@ $y\ncong x$ hay un punto $q$ sobre $o$ con $qux$ y $q$ no yace en $y$.
 
 \subsection{Los ocho enunciados de Hilbert como teoremas}
 
-En lo que sigue rigen Ax2, Ax3 y Ax4. Sea $o$ un fondo de nivel $d\in\Z$ cualquiera.
+En lo que sigue rigen Ax2, Ax3.b y Ax4; no se usan el Ax3.a ni el Ax5 (\lean{hilbert\_solo\_b}). Sea $o$ un fondo de nivel $d\in\Z$ cualquiera.
 
 \begin{teo}[GI1--GI5, sobre todo fondo] \label{7.T GI1-5}
 \begin{itemize}
@@ -1146,11 +1307,11 @@ del rombo.
 \end{proof}
 
 \begin{teo}[Existencia en todo nivel y toda dimensión] \label{7.T existencia}
-Con Ax2, Ax3 y Ax4: sobre todo fondo $o$ y para todo $n\in\N$ hay un espacio $\Omega$ de dimensión
+Con Ax2, Ax3.b y Ax4: sobre todo fondo $o$ y para todo $n\in\N$ hay un espacio $\Omega$ de dimensión
 $n$ sobre $o$ cuya ventana es generada. En particular, para todo $d\in\Z$ hay un fondo de nivel $d$
 y un espacio de dimensión 3 sobre él donde valen GI1--GI8.
 \end{teo}
-\Lean{existe\_espacio, existe\_fondo, espacio\_hilbert\_en\_todo\_nivel}
+\Lean{existe\_espacio, existe\_fondo, espacio\_hilbert\_en\_todo\_nivel, HilbertB.hilbert\_solo\_b}
 
 \begin{proof}[Idea de la prueba]
 Por inducción en $n$. Dada una ventana generada $[o,\Omega]$, el Ax3.b (aplicado a $o$ y a $\Omega$)
@@ -1167,7 +1328,11 @@ espacio $\Omega$ de dimensión 3 sobre $o$ con ventana generada; en él valen GI
 
 \noindent Así se cumplen los ocho axiomas, extendidos a $\R^n$ (espacios de dimensión $n$ arbitraria) y a niveles
 negativos (fondo de nivel $d\in\Z$ arbitrario), con $t$ como relación de incidencia entre niveles
-adyacentes y con Ax3 como el axioma que garantiza la existencia de los espacios.
+adyacentes y con Ax3 como el axioma que garantiza la existencia de los espacios. Del Ax3 se usa
+solo la parte b), y solo en la forma del axioma, entre niveles consecutivos: con Ax2, Ax3.b y Ax4
+valen GI1--GI8 en todo nivel. La parte a) hace lo dual, da predecesores hacia los niveles negativos;
+en $\mathrm{Caja}_{\ge}$ (Modelo~\ref{M.cajas}) vale el grupo I en todo nivel y falla el Ax3.a
+(\lean{HilbertB.cajaMas\_hilbert}).
 
 \subsection{Por qué ventanas generadas y no un axioma nuevo}
 
@@ -3385,8 +3550,7 @@ de Ax2, Ax3, Ax4 y Ax5 (Bloques, productos con $\Zfin$, Cajas y $\Z\times\Z$, Mo
 \ref{M.prod} y~\ref{M.cajas}) los intervalos por encima de un fondo son intervalos de $\Zfin$ o de un
 producto con un orden finito pequeño, y toda recta tiene a lo sumo dos puntos; la relación vacía cumple
 (O1) y (O2) y la independencia de esos axiomas se mantiene con el orden. Para Ax1 la independencia también se mantiene, con el orden leído en el cociente, como en todo
-el texto (Observación~\ref{AO.O lectura} y Teorema~\ref{AO.T independencia}). Para el Axioma~D, su
-separador tiene un solo nivel y ninguna recta, así que la relación vacía cumple (O1) y (O2).
+el texto (Observación~\ref{AO.O lectura} y Teorema~\ref{AO.T independencia}).
 \end{obs}
 
 \subsection{Ax1 y el orden}\label{sec.ax1orden}
@@ -4746,7 +4910,7 @@ Sobre una Estructura de Conglomerado:
 t^*(B)\subseteq t^*(A)$.
 \item[b)] Con $M$ definido por el orden, Ax2 equivale a: para todos $A,B$ existe $E\in[M(A,B)]$
 con $u^*(A,B)=u^*(E)$ (igualdad de órbitas, sin restringir niveles).
-\item[c)] Ax3 equivale a: si $AuB$ y $\delta A<\delta B$, entonces $w_*(B,A)_z\neq\emptyset$ para
+\item[c)] Ax3$^+$ equivale a: si $AuB$ y $\delta A<\delta B$, entonces $w_*(B,A)_z\neq\emptyset$ para
 todo $z<\delta B$ y $w^*(A,B)_w\neq\emptyset$ para todo $w>\delta A$.
 \end{itemize}
 \end{prop}
@@ -4827,7 +4991,7 @@ en cada nivel inferior.
 
 \begin{proof}
 a) Es la Proposición~\ref{S.P clases}.d, con $C$ dado por la Proposición~\ref{3.P Rel u de orden}.d. b) Sean $L=A\Dn C$ y $E=A\Up C$. Como no $CuA$, $\delta A<\delta E$; además $LuE$ y
-$\delta L<\delta E$. Por Ax3.a hay $B\in[\delta A]$ con $E\cong L\Up B$. Entonces $B\,u\,E$ y
+$\delta L<\delta E$. Por el Ax3$^+$.a (Teorema~\ref{6.T construccion a}) hay $B\in[\delta A]$ con $E\cong L\Up B$. Entonces $B\,u\,E$ y
 $C\,u\,E$, luego $B\Up C\,u\,E$; y $L\,u\,C\,u\,B\Up C$ da $E\cong L\Up B\,u\,B\Up C$. Así
 $B\Up C\cong E=A\Up C$. Si fuera $B\cong A$, como $LuA$ tendríamos $E\cong L\Up A\cong A$, con
 niveles distintos.
@@ -4935,7 +5099,7 @@ que $M_{\mathcal U}$ y $m_{\mathcal U}$ no tienen por qué coincidir con $M$ y $
 
 \begin{ejem}
 En $\Q_+$, los números $2^a3^b$ ($a,b\in\Z$) forman una subestructura ($\Z^2$ con $t$ sumar $1$ a
-una coordenada) que cumple Ax1, Ax2, Ax4 y Ax5 pero no Ax3: para $A=(0,0)$ y $B=(1,1)$ no hay
+una coordenada) que cumple Ax1, Ax2, Ax4 y Ax5 pero no Ax3 (ni el Ax3$^+$): para $A=(0,0)$ y $B=(1,1)$ no hay
 $C\in[0]$ con $B\cong A\Up C$. Por lo tanto no es un subconglomerado de incidencia.
 \end{ejem}
 \Lean{ZZ\_opcion1, ZZ\_no\_ax3}
@@ -5013,7 +5177,7 @@ Para todo $x\in\Z$, $|[x]|_c\ge\aleph_0$.
 
 \begin{proof}
 Sea $A\in[x]$. Para cada $n\in\N$ tomemos $B_n$ con $AuB_n$ y $\delta B_n=x+n+1$
-(Proposición~\ref{3.P Rel u de orden}.d); por Ax3.a hay $A_n\in[x]$ con $B_n\cong A\Up A_n$. Si
+(Proposición~\ref{3.P Rel u de orden}.d); por el Ax3$^+$.a (Teorema~\ref{6.T construccion a}) hay $A_n\in[x]$ con $B_n\cong A\Up A_n$. Si
 $A_i\cong A_j$, entonces $B_i\cong A\Up A_i\cong A\Up A_j\cong B_j$, y sus niveles dan $i=j$. Así
 $n\mapsto\bar A_n$ es inyectiva.
 \end{proof}
@@ -5028,7 +5192,8 @@ Sea $A\in\C$ (con Ax1).
 \end{teo}
 
 \begin{proof}
-a) Construimos $L_0\,t\,A$ y, para cada $n$, por Ax3.a aplicado a $L_n\,u\,A$, un $B_n\in
+a) Construimos $L_0\,t\,A$ y, para cada $n$, por la forma consecutiva del Ax3.a
+(Proposición~\ref{6.P formas Ax3}) aplicada a $L_n\,u\,A$, un $B_n\in
 [\delta A-1]$ con $A\cong L_n\Up B_n$; luego $L_{n+1}=L_n\Dn B_n$. Así $B_n\,u\,A$ (es decir
 $B_n\in t_*(A)$) y $L_m\,u\,B_k$ para todo $k<m$. Si $B_k\cong B_m$ con $k<m$, entonces
 $L_m\,u\,B_m$ y $A\cong L_m\Up B_m\cong B_m$, con niveles distintos. b) $A/p$, para cada primo
@@ -5043,7 +5208,7 @@ $p\ge5$, está en $t_*(A)$, y son dos a dos distintos.
 \section{El lema de corte}\label{sec.corte}
 
 En esta sección $\C$ es un modelo del sistema mínimo (Definición~\ref{6.D sistemas}) y los niveles
-recorren todo $\Z$. Se usan Ax2, Ax3.a, Ax4 y Ax5; Ax4 solo a través del
+recorren todo $\Z$. Se usan Ax2, Ax3$^+$.a, Ax4 y Ax5; Ax4 solo a través del
 Teorema~\ref{6.T Ax5 derivado}. Escribimos $t_*(A)=\{B:\delta B=\delta A-1,\ BtA\}$ para el
 conjunto de \textit{predecesores inmediatos} de $A$.
 
@@ -5074,8 +5239,11 @@ $m(L,B)$.
 \end{teo}
 \Lean{lema\_corte}
 
+\noindent Es el Lema~\ref{6.L pred secante}, que se prueba solo con la forma consecutiva del Ax3.a
+(\lean{pred\_secante}). Aquí se da la prueba con el Ax3$^+$.a.
+
 \begin{proof}
-Sea $x=\delta A$. Por Ax3.a hay $F\in[x-2]$ con $A\cong L\Up F$; en particular $FuA$. Primero
+Sea $x=\delta A$. Por el Ax3$^+$.a hay $F\in[x-2]$ con $A\cong L\Up F$; en particular $FuA$. Primero
 buscamos $F_2$ con
 \[
 F_2\,u\,A,\qquad \delta F_2<x,\qquad A\,u\,L\Up F_2,\qquad \exists\, m(L,F_2).
@@ -5097,7 +5265,7 @@ común de $L$ y $F_2$ es cota inferior común de $L$ y $B$, así que existe $m(L
 \end{proof}
 
 \begin{ejem}
-El paso de $F$ a $F_2$ hace falta. En LibreP (Modelo~\ref{M.LibreP}), con $A=6$ y $L=2$, Ax3.a
+El paso de $F$ a $F_2$ hace falta. En LibreP (Modelo~\ref{M.LibreP}), con $A=6$ y $L=2$, el Ax3$^+$.a
 puede dar $F=3/5$, pues $2\Up(3/5)=6$, y no existe $m(2,3/5)$. Del mismo modo, el predecesor
 $3\in t_*(6)$ no tiene a $2$ debajo pero tampoco tiene $m$ con él. Un $B$ como el del lema es, por
 ejemplo, $6/5$, con $2\Dn(6/5)=2/5$.
@@ -5127,7 +5295,7 @@ $m(C,A)$) y $B\Up C\cong E$ por el Lema~\ref{A.L cubre}.
 
 \textit{Caso $\delta E>\delta A+1$.} Sea $d=d(A,C)$ y sean $X\,u\,A$, $Q\,u\,C$ con $X\ns Q$ y
 $\delta X=\delta Q=d$ (Ax5). El par $Q,A$ no tiene $m$ y $X\ns Q$ está debajo de ellos, así que
-$d(Q,A)=d$ y $\delta(Q\Up A)=\delta A+1<\delta E$. Por Ax3.a aplicado a $Q\,u\,E$ hay
+$d(Q,A)=d$ y $\delta(Q\Up A)=\delta A+1<\delta E$. Por el Ax3$^+$.a aplicado a $Q\,u\,E$ hay
 $B\in[\delta A]$ con $E\cong Q\Up B$. Si fuera $B\cong A$, tendríamos $E\cong Q\Up A$, de nivel
 $\delta A+1$. Por último $B\Up C\,u\,E$, y $Q\,u\,C$ da $E\cong Q\Up B\,u\,B\Up C$, así que
 $B\Up C\cong E=A\Up C$.
@@ -5347,7 +5515,8 @@ si $B\,t\,A$ hay siempre un $C$ con $C\,t\,B$ tal que el intervalo $[C,A]$ es un
 $A=B+e_i$, basta $C=B-e_i$). En este modelo, con $B=0$ y $A=x$ ($x\in X_+$), todo $C$ con $C\,t\,0$
 es un $y\in X_-$, y el intervalo $[y,x]$ tiene dos objetos de nivel $0$: $0$ y $x+y$.
 \textit{Por qué los dos infinitos:} si $X_-$ es finito falla Ax3.a, y si $X_+$ es finito falla Ax3.b
-(no quedan generadores nuevos para bajar o subir).
+(no quedan generadores nuevos para bajar o subir). Como todo par tiene $m$, aquí el Ax3 y el
+Ax3$^+$ son equivalentes (\lean{ax3a\_de\_uno\_secante}, Teorema~\ref{6.T construccion}).
 \end{modelo}
 \Lean{CMC.minimo, CMC.hilbert, CMC.resumen, CMC.distributiva, CMC.igualdad\_fundamental, CMC.no\_representable, CMC.ax3a\_falla\_N\_finito, CMC.ax3b\_falla\_P\_finito}
 
@@ -5366,7 +5535,8 @@ $U^+=\{i:\tau(i)\ne\mathrm{neg}\}$ (sin cota superior).
 nivel de $\Z$ (para $k<0$, $k\,e_j$ si $j\in U^-$).
 \item \textbf{Caracterización:} el modelo cumple el sistema mínimo si y solo si $U^-$ y $U^+$ son
 infinitos. Si $U^-$ es finito falla Ax3.a (al bajar a niveles negativos no quedan coordenadas
-nuevas); si $U^+$ es finito falla Ax3.b.
+nuevas); si $U^+$ es finito falla Ax3.b. Como todo par tiene $m$, el Ax3 y el Ax3$^+$ son
+equivalentes aquí.
 \item Con $U^-$ y $U^+$ infinitos vale el grupo I de Hilbert generalizado sobre fondos de todo nivel
 $d\in\Z$; el modelo es distributivo, sin rombos y sin pares sin $m$.
 \item Es un modelo de exponentes (isomorfo a $\Z^{(I)}$) si y solo si todas las coordenadas son de
@@ -5555,9 +5725,33 @@ $\mathrm{Caja}_{\le}=\{v\in\Zfin: v_i\le0\ \text{para } i\ge2\}$, con el orden y
 $\Zfin$. Las coordenadas $0$ y $1$ son libres, así que hay objetos en todos los niveles
 ($k\,e_0$ tiene nivel $k\in\Z$). En $\mathrm{Caja}_{\ge}$ falla Ax3.a ($A=0$, $B=e_0+e_1$, $z=0$:
 no se puede bajar por coordenadas nuevas); en $\mathrm{Caja}_{\le}$ falla Ax3.b ($A=0$,
-$B=e_0+e_1$, $w=1$). Cada una cumple los demás axiomas.
+$B=e_0+e_1$, $w=1$). Cada una cumple los demás axiomas. Fallan también la forma consecutiva y la
+forma sin niveles del Ax3 (Proposición~\ref{6.P formas Ax3}).
+\textit{Con más coordenadas libres:} para $n\ge1$, $\mathrm{Caja}^n_{\ge}=\{v\in\Zfin: v_i\ge0\
+\text{para } i\ge n+1\}$ tiene las $n+1$ coordenadas $0,\dots,n$ libres. Cumple Ax1, Ax2, Ax3$^+$.b,
+Ax4 y Ax5, y el Ax3$^+$.a para los pares con $\delta B-\delta A\le n$: alguna coordenada libre de $A$ y
+$B$ coincide y se baja por ella. Falla el Ax3.a para $A=0$ y $B=e_0+\dots+e_n$. Con $n=1$ es
+$\mathrm{Caja}_{\ge}$. $\mathrm{Caja}^n_{\le}$, con las demás coordenadas $\le0$, es el caso dual.
 \end{modelo}
-\Lean{sMas\_falla\_ax3a, sMenos\_falla\_ax3b, tabla\_ax3a, tabla\_ax3b}
+\Lean{sMas\_falla\_ax3a, sMenos\_falla\_ax3b, tabla\_ax3a, tabla\_ax3b, cajaMas\_falla, cajaMenos\_falla, caja\_cerca\_a, caja\_cerca\_b}
+
+\begin{modelo}[Ramillete: el Ax3 sin el Ax3$^+$] \label{M.ramillete}
+Sea $R\subseteq\Zfin$ un conjunto de vectores.
+\textit{Objetos:} los pares $(S,y)$ con $S\subset\N$ finito no vacío e $y\in\Zfin$; si $S$ tiene dos o
+más elementos se pide además $y\in R$.
+\textit{Orden:} $(S,y)\,u\,(S',y')$ si $S\subseteq S'$ e $y\le y'$ coordenada a coordenada; $t$ es
+el cubrimiento.
+\textit{Nivel:} $\delta(S,y)=|S|-1+\sum_iy_i$.
+\textit{Niveles negativos:} $(\{0\},-k\,e_0)$ tiene nivel $-k$.
+\textit{Pares sin $m$:} dos objetos tienen cota inferior común si y solo si sus conjuntos se cortan.
+\textit{Cumple:} con $R=\{y\ge0\}$, Ax1, Ax2, Ax3, Ax3$^+$.b y Ax4, y falla el Ax5; con
+$R=\{y\ge0\}\cup\{y\le0\}$, Ax1, Ax2, Ax3, Ax3$^+$.b y Ax5, y falla el Ax4.
+\textit{Muestra:} en los dos falla el Ax3$^+$.a para $A=(\{0\},0)$, de nivel $0$, y
+$B=(\{0,1,2\},e_0)$, de nivel $3$: un $C$ con $B\cong A\Up C$ debe contener a $1$ y a $2$ en su
+conjunto, y eso obliga a que su vector sea $e_0$, así que su nivel es $2$ o más
+(Teorema~\ref{6.T limites}).
+\end{modelo}
+\Lean{Ram, sin\_ax5\_no\_basta, sin\_ax4\_no\_basta, Ram.ram\_falla}
 
 \begin{modelo}[$\Z\times\Z$ y $\Z\times\{0,1\}$]
 $\Z^2$ con $\delta(a,b)=a+b$ y $t$ que suma $1$ a una coordenada cumple Ax1, Ax2, Ax4 y Ax5 pero
@@ -5588,6 +5782,7 @@ Bloques & falla Ax5 & sí & -- & -- & $\ns$ no transitiva \\ \hline
 Duplicado del $0$ & falla Ax1 & -- & -- & -- & independencia de Ax1 \\ \hline
 Corbata; $\Z\times\{0,1\}$ & falla Ax2 & -- & -- & -- & independencia de Ax2 \\ \hline
 Cajas; $\Z^2$ & falla Ax3 & -- & -- & -- & $\mathrm{Caja}_\ge$: Ax3.a; $\mathrm{Caja}_\le$: Ax3.b \\ \hline
+Ramillete & falla Ax4 o Ax5 & sí & -- & -- & cumple Ax3, no Ax3$^+$.a \\ \hline
 Hexágono & falla Ax4 & -- & -- & -- & independencia de Ax4 \\ \hline
 Gancho & falla Ax5 & -- & -- & -- & independencia de Ax5 \\ \hline
 \end{longtable}
@@ -5608,11 +5803,14 @@ $^\dagger$Sobre toda cota (Teorema~\ref{R.T libreP}).}
 El proyecto Lean que acompaña a este documento está organizado en bibliotecas:
 \texttt{Dimz} (estructura, axiomas, operadores, modelos e independencia), \texttt{Hilbert} (grupo I
 sobre un fondo y ventanas-plano sin Desargues), \texttt{HilbertIIIV} (Desargues espacial y en todo plano de un espacio; anillo de coordenadas con tres puntos por recta, planos pequeños, el plano $K^2$, el anillo de $\Lin\K$, orden y continuidad en coordenadas), \texttt{EspacioKn} (el espacio $K^n$ y el teorema de Veblen--Young completo), \texttt{CongruenciaIII} (grupo III de Hilbert en coordenadas), \texttt{Consolidado} (sistema mínimo y resumen), \texttt{Canedo} (modelo monoidal y
-familia de ortantes), \texttt{IndepD} y \texttt{BaseMin} (base mínima: Axioma~D, normalización y D0--D2 como teoremas), \texttt{Resto} (retículo, defecto
+familia de ortantes), \texttt{IndepD} y \texttt{BaseMin} (base mínima con el Ax3$^+$: condición~D, normalización y D0--D2 como teoremas), \texttt{Ax3Debil} (el Ax3 por predecesores y sucesores: formas equivalentes, el Ax3$^+$ como teorema, límites, base sin la condición~D y grupo I con solo el Ax3.b), \texttt{Resto} (retículo, defecto
 de distributividad y regularidad pivotal), \texttt{DistribMin} (recíproco de Dedekind, condición mínima estructural y distributividad de LibreP), \texttt{SinRombos} (subretículos sin rombos), \texttt{Secciones} (Secciones~\ref{sec.conjuntista}
 a~\ref{sec.lineal}), \texttt{Orden} y \texttt{OrdenFinal} (separación, grupo II y orden en cada modelo), \texttt{OrdenLinK} (orden en $\Lin\K$ para todo cuerpo), \texttt{PaschAxO2} (Pasch en las cartas equivale a (O2)), \texttt{OrdenFondos} (orden entre fondos y coherencia entre niveles), \texttt{Ax1Orden} (Ax1 con orden), \texttt{OperadorP} (pares sin cota inferior común), \texttt{Transitividad}
 (paralelismo), \texttt{NoEuclidiana} (fondos ideales, modelos afín y de Klein), \texttt{FondosInternos} (fondos descritos por sus puntos, subespacio oculto, propiedad del haz, modelos sin envolvente modular y completación libre), \texttt{Congruencia} (propiedad fundamental de la congruencia y familias finitas) y
-\texttt{Abiertos} (lema de corte). Cada resultado formalizado lleva al pie el nombre de su teorema; la tabla reúne los
+\texttt{Abiertos} (lema de corte). Las bibliotecas anteriores a \texttt{Ax3Debil} enuncian el sistema con
+el Ax3$^+$ (\lean{Ax3O}); por el Corolario~\ref{6.C sistema Ax3} (\lean{minimo\_iff\_pred}) y el
+Teorema~\ref{B.T base} (\lean{Pre.base\_iff\_pred}) es el mismo sistema, así que sus resultados
+valen con el Ax3. Cada resultado formalizado lleva al pie el nombre de su teorema; la tabla reúne los
 principales.
 
 \begin{center}
@@ -5623,17 +5821,23 @@ principales.
 \endhead
 Proposición~\ref{B.P normalizacion} & \lean{Pre.norm\_D0}, \lean{Pre.norm\_sistema}, \lean{Pre.D0\_iff\_norm} \\ \hline
 Teorema~\ref{4.T derivados de Ax2} & \lean{axiomas\_derivados}, \lean{ax2bLibre\_iff} \\ \hline
+Axioma~\ref{6.A Ax3}, Definición~\ref{6.D Ax3 completo} & \lean{Ax3aPred}, \lean{Ax3bSuc}, \lean{Ax3O} \\ \hline
 Proposición~\ref{6.P Ax3 orden} & \lean{ax3O\_iff\_ax3Orden} \\ \hline
-Teorema~\ref{9.T fundamental}, Proposición~\ref{9.P Mm} & \lean{Dimz.Congruencia.fundamental}, \lean{cong\_iff\_tSup}, \lean{M\_eq\_iff}, \lean{m\_eq\_iff} \\ \hline
+Proposición~\ref{6.P formas Ax3} & \lean{uno\_iff\_libre}, \lean{uno\_iff\_lejos}, \lean{uno\_iff\_pred}, \lean{unob\_iff\_libre}, \lean{unob\_iff\_lejos}, \lean{unob\_iff\_suc} \\ \hline
+Teorema~\ref{6.T construccion} & \lean{pred\_de\_uno}, \lean{suc\_de\_uno}, \lean{ax3b\_iff\_uno} \\ \hline
+Teorema~\ref{9.T fundamental}, Proposición~\ref{9.P Mm} & \lean{Dimz.Congruencia.fundamental}, \lean{cong\_por\_un\_nivel}, \lean{u\_por\_un\_nivel}, \lean{cong\_iff\_tSup}, \lean{M\_eq\_iff}, \lean{m\_eq\_iff} \\ \hline
 Proposición~\ref{6.P Ax4} & \lean{ley\_cadenas}, \lean{ley\_modular\_dedekind} \\ \hline
 Teorema~\ref{6.T Ax5 derivado} & \lean{axDireccion\_iff\_ax5i} \\ \hline
 Teorema~\ref{6.T formula unificada} & \lean{formula\_unificada}, \lean{formula\_unificada\_minimo} \\ \hline
 Proposición~\ref{6.P cadenas general} & \lean{ley\_cadenas\_general}, \lean{caso\_mixto} \\ \hline
+Lema~\ref{6.L pred secante}, Teorema~\ref{6.T construccion a} & \lean{pred\_secante}, \lean{ax3aSec\_de\_uno}, \lean{ax3a\_iff\_uno}, \lean{minimo\_secante}, \lean{ax3a\_de\_uno\_secante} \\ \hline
+Corolario~\ref{6.C sistema Ax3} & \lean{minimo\_iff\_pred}, \lean{minimo\_iff\_uno}, \lean{minimo\_iff\_libre} \\ \hline
+Teorema~\ref{6.T limites}, Modelo~\ref{M.ramillete} & \lean{sin\_ax4\_no\_basta}, \lean{sin\_ax5\_no\_basta}, \lean{Ram.ram\_falla}, \lean{cercanos\_no\_bastan\_a}, \lean{cercanos\_no\_bastan\_b} \\ \hline
 Teorema~\ref{6.T completo iff minimo} & \lean{completo\_iff\_minimo} \\ \hline
-Teorema~\ref{6.T independencia} & \lean{tabla\_ax1}, \lean{tabla\_ax2b}, \lean{tabla\_ax3a}, \lean{tabla\_ax3b}, \lean{tabla\_ax4}, \lean{tabla\_ax5i}, \lean{tabla\_consistencia} \\ \hline
-Teorema~\ref{B.T base}, Corolario~\ref{B.C D1 D2} & \lean{Pre.base\_iff}, \lean{Pre.clasico\_iff}, \lean{Pre.base\_estructura}, \lean{Pre.base\_D1\_D2}, \lean{Pre.base\_niveles} \\ \hline
-Teorema~\ref{B.T independencia} & \lean{Pre.base\_independiente}, \lean{sinD0\_base} \\ \hline
-Teoremas~\ref{7.T GI1-5}--\ref{7.T existencia} & \lean{GI1}, \dots, \lean{GI8}, \lean{sep\_hered}, \lean{existe\_espacio} \\ \hline
+Teorema~\ref{6.T independencia} & \lean{tabla\_ax1}, \lean{tabla\_ax2b}, \lean{tabla\_ax3a}, \lean{tabla\_ax3b}, \lean{tabla\_ax4}, \lean{tabla\_ax5i}, \lean{tabla\_consistencia}, \lean{debil\_ax1}, \dots, \lean{debil\_ax5} \\ \hline
+Teorema~\ref{B.T base}, Corolario~\ref{B.C D1 D2} & \lean{Pre.base\_iff\_pred}, \lean{Pre.d1\_de\_pred}, \lean{Pre.d2\_de\_pred}, \lean{Pre.base\_iff}, \lean{Pre.clasico\_iff}, \lean{Pre.base\_estructura}, \lean{Pre.base\_D1\_D2}, \lean{Pre.base\_niveles} \\ \hline
+Teorema~\ref{B.T independencia} & \lean{Pre.base\_independiente}, \lean{Pre.libre\_D\_independiente}, \lean{sinD0\_base} \\ \hline
+Teoremas~\ref{7.T GI1-5}--\ref{7.T existencia} & \lean{GI1}, \dots, \lean{GI8}, \lean{sep\_hered}, \lean{existe\_espacio}, \lean{HilbertB.hilbert\_solo\_b}, \lean{HilbertB.cajaMas\_hilbert} \\ \hline
 Proposición~\ref{O.P corte} & \lean{corte}, \lean{corte\_eq} \\ \hline
 Teorema~\ref{7.T sistema minimo} & \lean{hilbert\_grupo\_I} \\ \hline
 Teoremas~\ref{H.T desesp}, \ref{H.T vy} & \lean{desargues\_espacial}, \lean{paso\_espacial}, \lean{desargues\_plano}, \lean{desargues\_en\_ventana} \\ \hline

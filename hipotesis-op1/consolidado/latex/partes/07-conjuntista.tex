@@ -55,7 +55,7 @@ Sobre una Estructura de Conglomerado:
 t^*(B)\subseteq t^*(A)$.
 \item[b)] Con $M$ definido por el orden, Ax2 equivale a: para todos $A,B$ existe $E\in[M(A,B)]$
 con $u^*(A,B)=u^*(E)$ (igualdad de órbitas, sin restringir niveles).
-\item[c)] Ax3 equivale a: si $AuB$ y $\delta A<\delta B$, entonces $w_*(B,A)_z\neq\emptyset$ para
+\item[c)] Ax3$^+$ equivale a: si $AuB$ y $\delta A<\delta B$, entonces $w_*(B,A)_z\neq\emptyset$ para
 todo $z<\delta B$ y $w^*(A,B)_w\neq\emptyset$ para todo $w>\delta A$.
 \end{itemize}
 \end{prop}
@@ -136,7 +136,7 @@ en cada nivel inferior.
 
 \begin{proof}
 a) Es la Proposición~\ref{S.P clases}.d, con $C$ dado por la Proposición~\ref{3.P Rel u de orden}.d. b) Sean $L=A\Dn C$ y $E=A\Up C$. Como no $CuA$, $\delta A<\delta E$; además $LuE$ y
-$\delta L<\delta E$. Por Ax3.a hay $B\in[\delta A]$ con $E\cong L\Up B$. Entonces $B\,u\,E$ y
+$\delta L<\delta E$. Por el Ax3$^+$.a (Teorema~\ref{6.T construccion a}) hay $B\in[\delta A]$ con $E\cong L\Up B$. Entonces $B\,u\,E$ y
 $C\,u\,E$, luego $B\Up C\,u\,E$; y $L\,u\,C\,u\,B\Up C$ da $E\cong L\Up B\,u\,B\Up C$. Así
 $B\Up C\cong E=A\Up C$. Si fuera $B\cong A$, como $LuA$ tendríamos $E\cong L\Up A\cong A$, con
 niveles distintos.
@@ -244,7 +244,7 @@ que $M_{\mathcal U}$ y $m_{\mathcal U}$ no tienen por qué coincidir con $M$ y $
 
 \begin{ejem}
 En $\Q_+$, los números $2^a3^b$ ($a,b\in\Z$) forman una subestructura ($\Z^2$ con $t$ sumar $1$ a
-una coordenada) que cumple Ax1, Ax2, Ax4 y Ax5 pero no Ax3: para $A=(0,0)$ y $B=(1,1)$ no hay
+una coordenada) que cumple Ax1, Ax2, Ax4 y Ax5 pero no Ax3 (ni el Ax3$^+$): para $A=(0,0)$ y $B=(1,1)$ no hay
 $C\in[0]$ con $B\cong A\Up C$. Por lo tanto no es un subconglomerado de incidencia.
 \end{ejem}
 \Lean{ZZ\_opcion1, ZZ\_no\_ax3}
@@ -322,7 +322,7 @@ Para todo $x\in\Z$, $|[x]|_c\ge\aleph_0$.
 
 \begin{proof}
 Sea $A\in[x]$. Para cada $n\in\N$ tomemos $B_n$ con $AuB_n$ y $\delta B_n=x+n+1$
-(Proposición~\ref{3.P Rel u de orden}.d); por Ax3.a hay $A_n\in[x]$ con $B_n\cong A\Up A_n$. Si
+(Proposición~\ref{3.P Rel u de orden}.d); por el Ax3$^+$.a (Teorema~\ref{6.T construccion a}) hay $A_n\in[x]$ con $B_n\cong A\Up A_n$. Si
 $A_i\cong A_j$, entonces $B_i\cong A\Up A_i\cong A\Up A_j\cong B_j$, y sus niveles dan $i=j$. Así
 $n\mapsto\bar A_n$ es inyectiva.
 \end{proof}
@@ -337,7 +337,8 @@ Sea $A\in\C$ (con Ax1).
 \end{teo}
 
 \begin{proof}
-a) Construimos $L_0\,t\,A$ y, para cada $n$, por Ax3.a aplicado a $L_n\,u\,A$, un $B_n\in
+a) Construimos $L_0\,t\,A$ y, para cada $n$, por la forma consecutiva del Ax3.a
+(Proposición~\ref{6.P formas Ax3}) aplicada a $L_n\,u\,A$, un $B_n\in
 [\delta A-1]$ con $A\cong L_n\Up B_n$; luego $L_{n+1}=L_n\Dn B_n$. Así $B_n\,u\,A$ (es decir
 $B_n\in t_*(A)$) y $L_m\,u\,B_k$ para todo $k<m$. Si $B_k\cong B_m$ con $k<m$, entonces
 $L_m\,u\,B_m$ y $A\cong L_m\Up B_m\cong B_m$, con niveles distintos. b) $A/p$, para cada primo
@@ -352,7 +353,7 @@ $p\ge5$, está en $t_*(A)$, y son dos a dos distintos.
 \section{El lema de corte}\label{sec.corte}
 
 En esta sección $\C$ es un modelo del sistema mínimo (Definición~\ref{6.D sistemas}) y los niveles
-recorren todo $\Z$. Se usan Ax2, Ax3.a, Ax4 y Ax5; Ax4 solo a través del
+recorren todo $\Z$. Se usan Ax2, Ax3$^+$.a, Ax4 y Ax5; Ax4 solo a través del
 Teorema~\ref{6.T Ax5 derivado}. Escribimos $t_*(A)=\{B:\delta B=\delta A-1,\ BtA\}$ para el
 conjunto de \textit{predecesores inmediatos} de $A$.
 
@@ -383,8 +384,11 @@ $m(L,B)$.
 \end{teo}
 \Lean{lema\_corte}
 
+\noindent Es el Lema~\ref{6.L pred secante}, que se prueba solo con la forma consecutiva del Ax3.a
+(\lean{pred\_secante}). Aquí se da la prueba con el Ax3$^+$.a.
+
 \begin{proof}
-Sea $x=\delta A$. Por Ax3.a hay $F\in[x-2]$ con $A\cong L\Up F$; en particular $FuA$. Primero
+Sea $x=\delta A$. Por el Ax3$^+$.a hay $F\in[x-2]$ con $A\cong L\Up F$; en particular $FuA$. Primero
 buscamos $F_2$ con
 \[
 F_2\,u\,A,\qquad \delta F_2<x,\qquad A\,u\,L\Up F_2,\qquad \exists\, m(L,F_2).
@@ -406,7 +410,7 @@ común de $L$ y $F_2$ es cota inferior común de $L$ y $B$, así que existe $m(L
 \end{proof}
 
 \begin{ejem}
-El paso de $F$ a $F_2$ hace falta. En LibreP (Modelo~\ref{M.LibreP}), con $A=6$ y $L=2$, Ax3.a
+El paso de $F$ a $F_2$ hace falta. En LibreP (Modelo~\ref{M.LibreP}), con $A=6$ y $L=2$, el Ax3$^+$.a
 puede dar $F=3/5$, pues $2\Up(3/5)=6$, y no existe $m(2,3/5)$. Del mismo modo, el predecesor
 $3\in t_*(6)$ no tiene a $2$ debajo pero tampoco tiene $m$ con él. Un $B$ como el del lema es, por
 ejemplo, $6/5$, con $2\Dn(6/5)=2/5$.
@@ -436,7 +440,7 @@ $m(C,A)$) y $B\Up C\cong E$ por el Lema~\ref{A.L cubre}.
 
 \textit{Caso $\delta E>\delta A+1$.} Sea $d=d(A,C)$ y sean $X\,u\,A$, $Q\,u\,C$ con $X\ns Q$ y
 $\delta X=\delta Q=d$ (Ax5). El par $Q,A$ no tiene $m$ y $X\ns Q$ está debajo de ellos, así que
-$d(Q,A)=d$ y $\delta(Q\Up A)=\delta A+1<\delta E$. Por Ax3.a aplicado a $Q\,u\,E$ hay
+$d(Q,A)=d$ y $\delta(Q\Up A)=\delta A+1<\delta E$. Por el Ax3$^+$.a aplicado a $Q\,u\,E$ hay
 $B\in[\delta A]$ con $E\cong Q\Up B$. Si fuera $B\cong A$, tendríamos $E\cong Q\Up A$, de nivel
 $\delta A+1$. Por último $B\Up C\,u\,E$, y $Q\,u\,C$ da $E\cong Q\Up B\,u\,B\Up C$, así que
 $B\Up C\cong E=A\Up C$.

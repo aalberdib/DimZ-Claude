@@ -34,33 +34,38 @@ a cualquier nivel.
 
 Los objetos forman una \textit{preestructura} $(\C,\delta,t)$: un conjunto con un nivel
 $\delta:\C\to\Z$ y una relación de incidencia $t$, sin otra condición
-(Definición~\ref{B.D preestructura}). El sistema, la \textit{base mínima}, tiene una condición de
-existencia y cinco axiomas, uno de ellos en dos partes:
+(Definición~\ref{B.D preestructura}). El sistema, la \textit{base mínima}, tiene cinco axiomas, uno
+de ellos en dos partes, y ninguna condición de existencia aparte:
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|p{9.2cm}|c|}
 \hline
 \textbf{Axioma} & \textbf{Contenido} & \textbf{Sección} \\ \hline
-D & existencia: hay dos objetos de nivel distinto & \ref{sec.estructura} \\
 Ax1 & coherencia de $t$ con la congruencia & \ref{sec.congruencia} \\
 Ax2 & incidencia: existe la menor cota superior común & \ref{sec.incidencia} \\
-Ax3 (a, b) & construcción: se baja y se sube por objetos nuevos & \ref{sec.construccion} \\
+Ax3 (a, b) & construcción: ningún objeto está debajo de todos los predecesores de $B$, ni encima de todos los sucesores de $A$ & \ref{sec.construccion} \\
 Ax4 & modular: si existe $m$, $M=\delta A+\delta B-m$ & \ref{sec.modular} \\
 Ax5 & dirección: los pares sin $m$ tienen debajo un par de objetos \nsnombre & \ref{sec.direccion} \\ \hline
 \end{tabular}
 \end{center}
 
-\noindent Los siete enunciados D, Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes
-(Teoremas~\ref{6.T independencia} y~\ref{B.T independencia}). Las condiciones clásicas de una
-Estructura de Conglomerado no son axiomas: D0 es la forma normal de $t$ (se obtiene quitando a $t$
-los pares que no unen niveles consecutivos, sin cambiar nada más), y D1, D2 y la existencia de
-objetos en todo nivel de $\Z$ son teoremas (Teorema~\ref{B.T base} y Corolario~\ref{B.C D1 D2}).
+\noindent Los seis enunciados Ax1, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 son independientes
+(Teoremas~\ref{6.T independencia} y~\ref{B.T independencia}). El Ax3 se enuncia con predecesores y
+sucesores (los objetos un nivel más abajo o más arriba en el orden $u$): sus dos partes son duales y
+no presuponen $\Up$ ni $\Dn$. Su forma completa, que baja y sube a cualquier nivel por objetos
+nuevos, es un teorema: la parte b) sale con el Ax2, y la parte a) con Ax2, Ax4 y Ax5, que hacen
+falta (Teoremas~\ref{6.T construccion}, \ref{6.T construccion a} y~\ref{6.T limites}). Las
+condiciones clásicas de una Estructura de Conglomerado no son axiomas: D0 es la forma normal de $t$
+(se obtiene quitando a $t$ los pares que no unen niveles consecutivos, sin cambiar nada más), y la
+no trivialidad (hay dos niveles distintos), D1, D2 y la existencia de objetos en todo nivel de $\Z$
+son teoremas (Teorema~\ref{B.T base} y Corolario~\ref{B.C D1 D2}); la existencia la da el Ax3.
 Varias formas más fuertes
 de los axiomas son teoremas: la existencia de cotas superiores comunes y del ínfimo
 (Teorema~\ref{4.T derivados de Ax2}), el valor de la dirección común y la fórmula unificada
 $\delta(A\Up B)=\delta A+\delta B-\mu(A,B)$ (Teoremas~\ref{6.T Ax5 derivado}
-y~\ref{6.T formula unificada}).
+y~\ref{6.T formula unificada}), y el Ax3$^+$, en cuya parte a) se puede pedir además que exista
+$m(A,C)$ (Teorema~\ref{6.T construccion a}).
 
 \noindent Nada en este documento agrega axiomas al sistema mínimo: las paralelas, el grupo I de
 Hilbert, los fondos ideales, la distributividad y la regularidad pivotal se tratan con definiciones y
@@ -75,8 +80,8 @@ tener o no (Subsecciones~\ref{H.S orden} y~\ref{H.S congruencia}).
 
 \begin{itemize}
 \item \textbf{Parte I} (Secciones~\ref{sec.estructura}--\ref{sec.sistema}): la preestructura y la
-normalización de $t$, el Axioma~D y los cinco axiomas con sus consecuencias inmediatas (operadores
-$\Up$ y $\Dn$, forma de orden del Ax3, dirección común y fórmula unificada), la propiedad
+normalización de $t$, los cinco axiomas con sus consecuencias inmediatas (operadores
+$\Up$ y $\Dn$, forma completa del Ax3, dirección común y fórmula unificada), la propiedad
 fundamental de la congruencia, la base mínima y la independencia.
 \item \textbf{Parte II} (Secciones~\ref{sec.hilbert}--\ref{sec.ordenfondos}): geometría. Grupo I de
 Hilbert sobre un fondo de nivel arbitrario (teorema del sistema mínimo); Desargues en todo plano de un espacio con tres puntos por recta y ventanas-plano sin Desargues, de modo que Desargues plano no se deduce del sistema; el teorema de Veblen--Young completo: toda ventana generada de altura al menos $4$ con tres puntos por recta es el retículo de subespacios de $K^N$ para un anillo de división $K$, el plano es $K^2$, también en los planos de orden $2$ a $5$, y en $\Lin\K$ el anillo es $\K$ (en $\R^n$, $\R$); con la separación el anillo es ordenado, con Arquímedes o Dedekind es un subcuerpo de $\R$ o $\R$ mismo, y el plano admite la congruencia del grupo III si y solo si el anillo es conmutativo y pitagórico; paralelas definidas por la

@@ -9,7 +9,7 @@ niveles adyacentes y con el Ax3 como axioma que garantiza la existencia de los e
 \subsection{Por qué se mide sobre un fondo}
 
 Una lectura global, con punto $=$ objeto de un nivel fijo, recta $=$ objeto del nivel siguiente y
-plano $=$ objeto del nivel que sigue a ese, no funciona en ningún modelo: por Ax3, dos puntos distintos de un mismo nivel
+plano $=$ objeto del nivel que sigue a ese, no funciona en ningún modelo: por el Ax3$^+$ (Definición~\ref{6.D Ax3 completo}), dos puntos distintos de un mismo nivel
 pueden tener supremo en cualquier nivel más alto (\lean{pares\_corte\_profundo}); con Ax4, dos
 puntos de nivel $x$ están en un objeto común de nivel $x+1$ si y solo si $m=x-1$
 (\lean{recta\_iff\_m}). Por eso los enunciados I1, I3 e I6 leídos sobre todo $\C$ son falsos en todo
@@ -46,7 +46,7 @@ $d,d+1,\dots,d+n+1$ son enteros cualesquiera. Con $d=-1$ y $n=3$ se recupera la 
 tridimensional vive en los niveles $-5,\dots,-1$.
 
 \begin{prop}[Los puntos son los $t$-sucesores del fondo] \label{7.P punto t}
-Con Ax1, Ax2 y Ax3: $p$ es un punto sobre $o$ si y solo si $o\,t\,p$.
+Con Ax1, Ax2 y Ax3$^+$: $p$ es un punto sobre $o$ si y solo si $o\,t\,p$.
 \end{prop}
 \Lean{punto\_iff\_t}
 \begin{proof}[Idea]
@@ -64,7 +64,7 @@ $y\ncong x$ hay un punto $q$ sobre $o$ con $qux$ y $q$ no yace en $y$.
 
 \subsection{Los ocho enunciados de Hilbert como teoremas}
 
-En lo que sigue rigen Ax2, Ax3 y Ax4. Sea $o$ un fondo de nivel $d\in\Z$ cualquiera.
+En lo que sigue rigen Ax2, Ax3.b y Ax4; no se usan el Ax3.a ni el Ax5 (\lean{hilbert\_solo\_b}). Sea $o$ un fondo de nivel $d\in\Z$ cualquiera.
 
 \begin{teo}[GI1--GI5, sobre todo fondo] \label{7.T GI1-5}
 \begin{itemize}
@@ -128,11 +128,11 @@ del rombo.
 \end{proof}
 
 \begin{teo}[Existencia en todo nivel y toda dimensión] \label{7.T existencia}
-Con Ax2, Ax3 y Ax4: sobre todo fondo $o$ y para todo $n\in\N$ hay un espacio $\Omega$ de dimensión
+Con Ax2, Ax3.b y Ax4: sobre todo fondo $o$ y para todo $n\in\N$ hay un espacio $\Omega$ de dimensión
 $n$ sobre $o$ cuya ventana es generada. En particular, para todo $d\in\Z$ hay un fondo de nivel $d$
 y un espacio de dimensión 3 sobre él donde valen GI1--GI8.
 \end{teo}
-\Lean{existe\_espacio, existe\_fondo, espacio\_hilbert\_en\_todo\_nivel}
+\Lean{existe\_espacio, existe\_fondo, espacio\_hilbert\_en\_todo\_nivel, HilbertB.hilbert\_solo\_b}
 
 \begin{proof}[Idea de la prueba]
 Por inducción en $n$. Dada una ventana generada $[o,\Omega]$, el Ax3.b (aplicado a $o$ y a $\Omega$)
@@ -149,7 +149,11 @@ espacio $\Omega$ de dimensión 3 sobre $o$ con ventana generada; en él valen GI
 
 \noindent Así se cumplen los ocho axiomas, extendidos a $\R^n$ (espacios de dimensión $n$ arbitraria) y a niveles
 negativos (fondo de nivel $d\in\Z$ arbitrario), con $t$ como relación de incidencia entre niveles
-adyacentes y con Ax3 como el axioma que garantiza la existencia de los espacios.
+adyacentes y con Ax3 como el axioma que garantiza la existencia de los espacios. Del Ax3 se usa
+solo la parte b), y solo en la forma del axioma, entre niveles consecutivos: con Ax2, Ax3.b y Ax4
+valen GI1--GI8 en todo nivel. La parte a) hace lo dual, da predecesores hacia los niveles negativos;
+en $\mathrm{Caja}_{\ge}$ (Modelo~\ref{M.cajas}) vale el grupo I en todo nivel y falla el Ax3.a
+(\lean{HilbertB.cajaMas\_hilbert}).
 
 \subsection{Por qué ventanas generadas y no un axioma nuevo}
 

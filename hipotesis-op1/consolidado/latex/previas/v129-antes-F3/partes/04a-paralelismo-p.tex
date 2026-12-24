@@ -1,0 +1,31 @@
+\newpage
+% =====================================================================
+\section{Paralelismo}\label{sec.paralelismo}
+
+\subsection{Pares sin cota inferior común}
+
+\begin{defi}[Operador $p$] Para $A\in\C$ e $y\in\Z$: $p(A)_y=\{B\in[y]:\nexists m(A,B)\}$ y
+$p(A)=\bigcup_y p(A)_y$.
+\end{defi}
+
+\begin{prop} \label{8.P p}
+\begin{itemize}
+\item[a)] $B\in p(A)\Leftrightarrow A\in p(B)$; si $B\in p(A)$ entonces $A\ncong B$ y $B\notin
+u^*(A)\cup u_*(A)$.
+\item[b)] Si $B\in p(A)$, $CuB$ y $DuA$, entonces $C\in p(D)$.
+\item[c)] Si $A\cong C$ entonces $p(A)=p(C)$.
+\item[d)] Si $XuY$ entonces $p(Y)\subseteq p(X)$. En particular $p(A\Up B)\subseteq p(A)\cap p(B)$ y, si
+$\exists m(A,B)$, $p(A)\cup p(B)\subseteq p(A\Dn B)$ y $p(A\Up B)\subseteq p(A\Dn B)$.
+\end{itemize}
+\end{prop}
+\Lean{prop11\_2a, prop11\_2b, prop11\_2c, prop11\_2d, prop11\_2d\_flechas, prop11\_2\_minimo}
+\begin{proof}
+Todo se sigue de la Proposición~\ref{4.P basicas}.b ($\exists m(X,Y)$ si y solo si $X,Y$ tienen una
+cota inferior común). Para b): si $\exists m(C,D)$, una cota inferior común de $C$ y $D$ lo sería de
+$B$ y $A$, por transitividad. Para d): es b) con $A=Y$, $D=X$ y $C=B$. Lo demás es
+simetría y la Proposición~\ref{4.P basicas}.e.
+\end{proof}
+
+\noindent En los modelos donde todo par tiene $m$ ($\Q_+$, $\Lin\K$, la familia de ortantes) el
+operador $p$ es vacío. En $\Af\K$, $\Dos\,\K$ y LibreP no lo es.
+
