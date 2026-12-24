@@ -1,0 +1,23 @@
+% Para insertar en 09-modelos.tex, después del Modelo M.witt («Geometrías de bloques por Lin Q»).
+
+\begin{modelo}[$\Lin\K_1\times\Lin\K_2$: dos anillos] \label{M.dosanillos}
+\textit{Objetos:} los pares $(A_1,A_2)$ con $A_1\in\Lin\K_1$ y $A_2\in\Lin\K_2$, para dos cuerpos $\K_1$ y $\K_2$.
+\textit{Nivel:} $\delta A_1+\delta A_2$. \textit{Orden:} inclusión en cada coordenada; $\cong$ es la igualdad;
+$\Up$ y $\Dn$ son la suma y la intersección en cada coordenada.
+\textit{Niveles negativos:} $(S_a,S_0)$ tiene nivel $a$, para todo $a\in\Z$.
+\textit{Cumple:} el sistema mínimo, sin pares sin $m$; todas sus ventanas son generadas.
+\textit{Muestra:} sobre un mismo fondo hay ventanas con anillo $\K_1$ y con anillo $\K_2$
+(Teorema~\ref{H.T dos anillos}), y rectas con solo dos puntos: «tres puntos por recta» no se deduce del sistema.
+\end{modelo}
+\Lean{dosAnillos\_minimo, dos\_anillos, no\_grueso}
+
+\begin{modelo}[Pegados por $\Zfin$] \label{M.pegado}
+\textit{Objetos:} los pares $(g,w)$ con $w\in\Zfin$ y $g$ en el pegado $G$ de los retículos de subespacios de $D_1^{N_1}$ y
+$D_2^{N_2}$ por una ventana de altura $h\in\{1,2\}$ (Teorema~\ref{H.T solape chico}).
+\textit{Nivel:} el de $g$ en $G$ más $\sum_iw_i$. \textit{Orden:} coordenada a coordenada; $\cong$ es la igualdad.
+\textit{Niveles negativos:} $(g,-k\,e_0)$ está $k$ niveles por debajo de $(g,0)$.
+\textit{Cumple:} el sistema mínimo, sin pares sin $m$ (Teorema~\ref{H.T ventana arbitraria}).
+\textit{Muestra:} dos ventanas con una parte común de altura $1$ o $2$ pueden tener anillos distintos. No todas
+sus ventanas son generadas.
+\end{modelo}
+\Lean{modelo\_de\_orden, solape\_modelo, ejemplo\_solape\_dos}

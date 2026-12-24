@@ -1,0 +1,251 @@
+% Para insertar en 03-hilbert.tex después de la subsección «El espacio es $K^n$» (H.S espacio Kn) y
+% antes de «La congruencia en coordenadas» (H.S congruencia).
+% Otros cambios que pide: ver cambios-consolidado-anillos-fondos.md en esta misma carpeta.
+% Fuente Lean: hipotesis-op1/anillos-fondos/lean/AnillosFondos/.
+
+\subsection{Los anillos de fondos y alturas distintos}\label{H.S anillos fondos}
+
+El Teorema~\ref{H.T vy completo} da coordenadas a cada ventana por separado. Aquí se comparan los
+anillos de dos ventanas cualesquiera: sobre el mismo fondo o sobre fondos distintos, con la misma altura
+o con otra. La respuesta depende de una sola propiedad del modelo. Si toda recta tiene tres puntos, hay un único
+anillo para todos los fondos y todos los niveles. Si no, puede haber varios, aun sobre el mismo fondo.
+
+\begin{defi}[Ventana coordenada] \label{H.D coordenada}
+Sea $D$ un anillo de división. La ventana $[o,\Omega]$, de altura $N=\delta\Omega-\delta o$, está
+\textit{coordenada por $D$} si es isomorfa, como conjunto ordenado, al retículo de los subespacios de $D^N$.
+\end{defi}
+\Lean{Coord, Coord.altura\_eq}
+
+\noindent Por el Teorema~\ref{H.T vy completo}, con $N\ge4$ esto equivale a que la ventana sea generada y
+tenga tres puntos por recta. Con $N=3$ lo cumplen los planos desarguesianos.
+
+\begin{teo}[El orden de la ventana determina su anillo] \label{H.T anillo orden}
+Si $[o,\Omega]$ tiene altura al menos $3$ y está coordenada por $D$ y por $D'$, entonces $D\cong D'$. Más
+en general, si $V$ es un espacio vectorial a izquierda sobre $D$ con tres vectores independientes y sus
+subespacios forman el mismo orden que los de un espacio $V'$ sobre $D'$, entonces $D\cong D'$.
+\end{teo}
+\Lean{anillo\_de\_orden, Coord.unico}
+\begin{proof}
+Es la parte del teorema fundamental de la geometría proyectiva que se necesita aquí. Sea $e$ el isomorfismo de orden, y
+sean $x,y,z$ independientes con $e\gen{x}=\gen{x'}$. Para cada $y$ independiente de $x$ hay un único $y'$
+con $e\gen{y}=\gen{y'}$ y $e\gen{x+y}=\gen{x'+y'}$. Si $x,y,z$ son independientes, $(y+z)'=y'+z'$, porque
+$\gen{x+y+z}$ es el corte de $\gen{x+y}\Up\gen{z}$ con $\gen{x+z}\Up\gen{y}$, y $\gen{y+z}$ el de
+$\gen{y}\Up\gen{z}$ con $\gen{x+y+z}\Up\gen{x}$. Entonces $(ay)'=\sigma(a)\,y'$, y $\sigma(a)$ es el mismo
+para $y$ y para $z$, porque $\gen{a(y+z)}=\gen{y+z}$. De ahí $\sigma(ab)=\sigma(a)\sigma(b)$. Para la suma se
+escribe $(a+b)y=(ay+z)+(by-z)$, que son independientes con $x$ si $a+b\ne0$. Todo punto de
+$\gen{x'}\Up\gen{y'}$ viene de uno de $\gen{x}\Up\gen{y}$, así que $\sigma$ es biyectiva.
+\end{proof}
+
+\begin{prop}[Subventanas, solapes y traslados] \label{H.P solape}
+\begin{enumerate}
+\item[(a)] Si $[o,\Omega]$ está coordenada por $D$, toda ventana $[a,b]$ con $o\,u\,a\,u\,b\,u\,\Omega$
+también.
+\item[(b)] Si dos ventanas coordenadas por $D_1$ y $D_2$ contienen una misma ventana de altura al menos
+$3$, entonces $D_1\cong D_2$.
+\item[(c)] Si $\exists m(a,b)$, $[a\Dn b,a]$ está coordenada por $D$ si y solo si lo está $[b,a\Up b]$.
+\end{enumerate}
+\end{prop}
+\Lean{Coord.sub, Coord.altura, solape, Coord.traslado}
+\begin{proof}[Idea]
+(a) Los subespacios entre $U$ y $W$ son los de $W/U$. (b) sale de (a) y del
+Teorema~\ref{H.T anillo orden}. (c) $x\mapsto x\Up b$ e $y\mapsto a\Dn y$ son inversas una de otra, por el Ax4.
+\end{proof}
+
+\subsubsection*{Sobre el mismo fondo basta un punto}
+
+\begin{defi}[Puntos enlazados] \label{H.D enlace}
+Dos puntos $p,q$ sobre $o$ están \textit{enlazados} si $p=q$ o si la recta $p\Up q$ tiene un tercer punto.
+\end{defi}
+\Lean{Enl, tres\_iff}
+
+\begin{lema} \label{H.L enlace}
+Sobre cada fondo, estar enlazados es una relación de equivalencia. Si $[o,\Omega_1]$ y $[o,\Omega_2]$ son
+generadas y con tres puntos por recta, y un punto de una está enlazado con un punto de la otra, entonces
+$[o,\Omega_1\Up\Omega_2]$ es generada y con tres puntos por recta.
+\end{lema}
+\Lean{Enl.trans, generada\_sup, union}
+\begin{proof}
+\textit{Transitividad.} Sean $X$ un tercer punto de $A\Up P$ e $Y$ uno de $P\Up B$, con $A\ne B$. Si $P$ está en $A\Up B$, es
+el tercer punto. Si no, $A,B,P$ generan un plano y, por el Ax4, las rectas distintas $X\Up Y$ y $A\Up B$ se cortan
+en un punto. Ese punto no es $A$: si $A$ estuviera en $X\Up Y$, esa recta sería $A\Up P$ y tendríamos $Y=P$. Igual
+con $B$.
+
+\textit{Unión.} Es generada porque un objeto que contiene todos los puntos de las dos contiene a $\Omega_1$ y a
+$\Omega_2$. Sea $Q$ un punto de $\Omega_1\Up\Omega_2$ que no está en ninguna de las dos. Por el Ax4,
+$(Q\Up\Omega_1)\Dn\Omega_2$ está un nivel por encima de $\Omega_1\Dn\Omega_2$, así que contiene un punto $B$
+que no está en $\Omega_1$, y la recta $Q\Up B$ corta a $\Omega_1$ en un punto $A$. Los puntos $A$, $B$ y $Q$ son
+distintos y están en una recta: $Q$ está enlazado con $A$. Por la transitividad, todos los puntos están enlazados.
+\end{proof}
+
+\begin{teo}[Mismo fondo] \label{H.T mismo fondo}
+Sean $[o,\Omega_1]$ y $[o,\Omega_2]$ de altura al menos $3$, coordenadas por $D_1$ y $D_2$. Si tienen un punto
+en común, o un punto de una está enlazado con uno de la otra, entonces $D_1\cong D_2$. Por lo tanto, si
+$D_1\not\cong D_2$, entonces $\Omega_1\Dn\Omega_2\cong o$ y toda recta que une un punto de una con uno de la
+otra tiene exactamente esos dos puntos.
+\end{teo}
+\Lean{mismo\_fondo, mismo\_fondo\_distintos}
+\begin{proof}
+Si $\Omega_1\Up\Omega_2$ tiene altura $3$, las dos ventanas son la misma y basta el
+Teorema~\ref{H.T anillo orden}. Si tiene altura $4$ o más, por el Lema~\ref{H.L enlace} y el
+Teorema~\ref{H.T vy completo} está coordenada por un $K$, y la Proposición~\ref{H.P solape} da
+$D_1\cong K\cong D_2$.
+\end{proof}
+
+\begin{coro}[Fondos distintos] \label{H.C criterio}
+Sean $[o_1,\Omega_1]$ y $[o_2,\Omega_2]$ coordenadas por $D_1$ y $D_2$, con fondos y alturas cualesquiera, y sea
+$j$ encima de $o_1$ y de $o_2$ con $\delta(j\Up\Omega_i)\ge\delta j+3$. Si un punto sobre $j$ de
+$j\Up\Omega_1$ está enlazado con uno de $j\Up\Omega_2$, entonces $D_1\cong D_2$. No hace falta que $o_1$ y
+$o_2$ tengan cota inferior común.
+\end{coro}
+\Lean{desde, criterio\_general}
+\begin{proof}
+Por la Proposición~\ref{H.P solape}, partes (a) y (c), $[j,j\Up\Omega_i]$ está coordenada por $D_i$. Se aplica el
+Teorema~\ref{H.T mismo fondo} sobre $j$.
+\end{proof}
+
+\begin{prop}[Mismo techo] \label{H.P mismo techo}
+Si $[o_1,\Omega]$ y $[o_2,\Omega]$, de altura al menos $3$, están coordenadas por $D_1$ y $D_2$, existe
+$m(o_1,o_2)$ y hay un $H$ con $o_1uH$, $o_2uH$, $Hu\Omega$ y $\delta H=\delta\Omega-1$, entonces
+$D_1\cong D_2$.
+\end{prop}
+\Lean{dual\_ventana, mismo\_techo, mismo\_techo\_general}
+\begin{proof}[Idea]
+El orden dual de una ventana generada con tres puntos por recta también lo es: los complementos dan los
+hiperplanos que faltan, y el tercer hiperplano por $A\Dn B$ sale del tercer punto de una recta complementaria. Se aplica
+el Lema~\ref{H.L enlace} al dual.
+\end{proof}
+
+\subsubsection*{Con tres puntos por recta hay un solo anillo}
+
+\begin{defi}[Modelo grueso] \label{H.D grueso}
+Un modelo es \textit{grueso} si, sobre todo fondo de cualquier nivel, dos puntos cualesquiera están enlazados: toda
+recta que une dos puntos tiene un tercero.
+\end{defi}
+\Lean{Grueso}
+
+\noindent Es una propiedad de cada modelo, no un axioma. $\Lin\K$, $\Af\K$ y $\Dos\,\K$ son gruesos; el
+Teorema~\ref{H.T dos anillos} da un modelo que no lo es.
+
+\begin{teo}[Un solo anillo para todo el modelo] \label{H.T un anillo}
+En todo modelo grueso del sistema mínimo hay un anillo de división $K$, único salvo isomorfismo, tal que
+\emph{toda} ventana generada $[o,\Omega]$, sobre un fondo de cualquier nivel y de cualquier altura $N$, es el
+retículo de los subespacios de $K^N$.
+\end{teo}
+\Lean{punto\_fuera, agranda, Tiene.sube, anillos\_iguales, anillo\_del\_modelo, anillo\_del\_modelo\_minimo}
+\begin{proof}
+\textit{Ventanas grandes.} El Ax3.b dice justamente que, para toda ventana $[o,\Omega]$, hay un punto sobre $o$ que no está en
+$\Omega$. Agregando puntos, toda ventana generada está contenida en una generada de altura tan grande como se quiera, que
+tiene tres puntos por recta porque el modelo es grueso. Por el Teorema~\ref{H.T vy completo} está coordenada, y
+por la Proposición~\ref{H.P solape} el anillo no cambia al agrandar.
+
+\textit{Subir un nivel.} Sea $o'$ con $o\,u\,o'$ y $\delta o'=\delta o+1$. Entonces $o'$ es un punto sobre $o$, así que
+está en una ventana grande $[o,\Omega]$, y $[o',\Omega]$ es una subventana suya: sobre $o$ y sobre $o'$ el anillo es el
+mismo.
+
+\textit{Fondos cualesquiera.} Dados $o_1$ y $o_2$, se sube nivel por nivel de cada uno a $o_1\Up o_2$, que siempre existe.
+Ahí se comparan dos ventanas sobre el mismo fondo, contenidas en una sola ventana grande.
+\end{proof}
+
+\begin{coro} \label{H.C un anillo modelos}
+En $\Lin\K$, $\Af\K$ y $\Dos\,\K$ toda ventana de altura $N$, en cualquier nivel, es el retículo de los subespacios
+de $\K^N$. En $\Af\K$ y $\Dos\,\K$ esto incluye fondos sin cota inferior común.
+\end{coro}
+\Lean{lin\_coord, afin\_coord, dosH\_coord, grueso\_clase\_lin, grueso\_clase\_afin, grueso\_clase\_dosH}
+
+\subsubsection*{Modelos con dos anillos}
+
+\begin{teo}[Dos anillos sobre el mismo fondo] \label{H.T dos anillos}
+Sean $\K_1$ y $\K_2$ cuerpos. $\Lin\K_1\times\Lin\K_2$, con el orden coordenada a coordenada y
+$\delta(A_1,A_2)=\delta A_1+\delta A_2$, cumple el sistema mínimo, todo par tiene $m$ y todas sus ventanas son
+generadas. Para todo $d\in\Z$, positivo o negativo, y todos $N_1,N_2$ hay un fondo $o$ de nivel $d$ y ventanas
+$[o,\Omega_1]$, $[o,\Omega_2]$ de alturas $N_1$ y $N_2$, coordenadas por $\K_1$ y por $\K_2$. Si
+$\K_1\not\cong\K_2$ y $N_1,N_2\ge3$, ningún anillo coordena las dos.
+\end{teo}
+\Lean{dosAnillos\_minimo, generada\_red, dos\_anillos, dos\_anillos\_distintos, no\_grueso, ejemplo\_real\_complex}
+\begin{proof}
+El producto de dos retículos graduados modulares sin bordes también lo es. Con $o=(a,b)$ se toman
+$\Omega_1=(A,b)$ y $\Omega_2=(a,B)$: $[o,\Omega_1]$ es $[a,A]$ en $\Lin\K_1$ y $[o,\Omega_2]$ es $[b,B]$ en
+$\Lin\K_2$. Lo último es el Teorema~\ref{H.T anillo orden}.
+\end{proof}
+
+\noindent Por ejemplo, en $\Lin\R\times\Lin\mathbb C$ hay, sobre un mismo fondo de nivel $-5$, un espacio con anillo $\R$ y
+otro con anillo $\mathbb C$. Una recta que une un punto de uno con uno del otro tiene solo dos puntos, como dice el
+Teorema~\ref{H.T mismo fondo}. En consecuencia, \emph{«tres puntos por recta» no se deduce del
+sistema mínimo}, ni siquiera cuando todas las ventanas son generadas.
+
+La altura $3$ de la Proposición~\ref{H.P solape}.(b) tampoco se puede bajar. Los modelos que lo
+muestran tienen ventanas que no son generadas.
+
+\begin{teo}[Toda ventana modular aparece] \label{H.T ventana arbitraria}
+Sea $G$ un retículo con mínimo y máximo y una función de nivel $r:G\to\Z$ estrictamente creciente, sin huecos y con
+$r(a\Up b)+r(a\Dn b)=r(a)+r(b)$. Entonces $G\times\Zfin$, con el orden coordenada a coordenada y
+$\delta(g,w)=r(g)+\sum_i w_i$, cumple el sistema mínimo, y para todo $d\in\Z$ tiene una ventana isomorfa a $G$ con
+fondo de nivel $d$.
+\end{teo}
+\Lean{modelo\_de\_orden, ventana\_arbitraria}
+\begin{proof}
+Es la receta del Teorema~\ref{A.T receta}. El Ax2 y el Ax4 se leen coordenada a coordenada, y no hay pares sin $m$.
+Para el Ax3$^+$.a, dados $(g,w)\,u\,(g',w')$ y un nivel $z$, sirve $C=(g',w'-ke_i)$ con una coordenada $i$
+donde $w_i=w'_i$ y $k$ el que da el nivel: no se usa ningún complemento en $G$. El Ax3$^+$.b es dual. La ventana es la
+de los $(g,w)$ con $w$ fijo.
+\end{proof}
+
+\noindent Así, el sistema mínimo no impone a una ventana ninguna ley de orden aparte de la modular. Lo que da las
+coordenadas es ser generada y tener tres puntos por recta.
+
+\begin{teo}[Solapes de altura $1$ y $2$] \label{H.T solape chico}
+Sean $D_1$ y $D_2$ anillos de división, $d\in\Z$ y $N_1,N_2\ge3$.
+\begin{enumerate}
+\item[(a)] Hay un modelo del sistema mínimo con ventanas $[o_1,\Omega_1]$ y $[o_2,\Omega_2]$ de alturas $N_1$ y
+$N_2$, coordenadas por $D_1$ y $D_2$, con $o_1\,u\,o_2\,t\,\Omega_1\,u\,\Omega_2$ y $\delta o_1=d$: tienen en común un
+paso.
+\item[(b)] Si $D_1$ y $D_2$ tienen el mismo cardinal, hay un modelo igual con
+$\delta\Omega_1=\delta o_2+2$: tienen en común una ventana de altura $2$.
+\item[(c)] Si dos ventanas coordenadas por $D_1$ y $D_2$ tienen en común una ventana de altura $2$, $D_1$ y $D_2$
+tienen el mismo cardinal.
+\end{enumerate}
+\end{teo}
+\Lean{Pega, Pega.pareja, Pega.isoA, Pega.isoB, solape\_modelo, solape\_uno, medio\_dos, solape\_dos, solape\_dos\_cardinal, solape\_dos\_finito, ejemplo\_solape\_dos}
+\begin{proof}
+\textit{El pegado.} Sean $L_1$ y $L_2$ los retículos de subespacios de $D_1^{N_1}$ y $D_2^{N_2}$, $X\in L_1$ de
+codimensión $h$ y $Y\in L_2$ de dimensión $h$, y $\varphi$ un isomorfismo de orden de $\{U\in L_1:X\subseteq U\}$ en
+$\{W\in L_2:W\subseteq Y\}$. Se pone $L_2$ encima de $L_1$, identificando cada $U\supseteq X$ con $\varphi(U)$
+(construcción de Hall y Dilworth). Para $U\in L_1$ y $W\in L_2$ con $W\not\subseteq Y$, $U$ está debajo de $W$ si
+$\varphi(U+X)\subseteq W$. El resultado $G$ es un retículo. Si $U'=\varphi^{-1}(W\cap Y)$, el ínfimo de $U$ y $W$ es
+$U\cap U'$ y el supremo es $\varphi(U+X)+W$. La fórmula de los niveles vale porque
+$(U+X)\cap U'=X+(U\cap U')$, que es la ley modular en $L_1$. Los demás pares están en $L_1$ o en $L_2$. Entonces $G$ cumple
+las hipótesis del Teorema~\ref{H.T ventana arbitraria}, y $L_1$ y $L_2$ son ventanas de $G$ con la parte común
+$\{U:X\subseteq U\}$, de altura $h$.
+
+\textit{El isomorfismo $\varphi$.} Esa parte común es el orden de los subespacios de $D_1^h$. Para $h=1$ son
+dos objetos, y $\varphi$ existe siempre: es (a). Para $h=2$ son el mínimo, el máximo y las rectas de $D_1^2$, que son
+$\gen{(0,1)}$ y las $\gen{(1,a)}$ con $a\in D_1$, sin más relaciones entre ellas. Por lo tanto $\varphi$ existe si y solo si
+hay una biyección entre $D_1$ y $D_2$ más un elemento cada uno, es decir, si tienen el mismo cardinal: son (b) y (c).
+\end{proof}
+
+\noindent Por ejemplo, hay un modelo con ventanas de altura $4$ de anillos $\R$ y $\mathbb C$, la primera entre los niveles $-7$
+y $-3$ y la segunda entre $-5$ y $-1$, con una ventana común de altura $2$ entre $-5$ y $-3$. Con altura $3$ en común ya no es
+posible. Si $D_1$ y $D_2$ son finitos, el solape de altura $2$ sí los hace isomorfos, porque un cuerpo finito está determinado por su
+número de elementos.
+
+\begin{obs}[Resumen] \label{H.O resumen anillos}
+Sean dos ventanas de altura al menos $3$, coordenadas por $D_1$ y $D_2$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{6.2cm}|p{6.6cm}|}
+\hline
+\textbf{Qué tienen en común} & \textbf{Qué se puede decir} \\ \hline
+El modelo es grueso (nada más) & $D_1\cong D_2$ \\ \hline
+Una ventana de altura $\ge3$ & $D_1\cong D_2$ \\ \hline
+El fondo y un punto & $D_1\cong D_2$ \\ \hline
+El techo y un hiperplano, con $m(o_1,o_2)$ & $D_1\cong D_2$ \\ \hline
+Solo el fondo & pueden ser distintos \\ \hline
+Una ventana de altura $2$ & solo el mismo cardinal \\ \hline
+Un paso (altura $1$) & pueden ser distintos \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent No se agrega ningún axioma, y todo vale con fondos de cualquier nivel. La compatibilidad del orden y de la
+congruencia entre fondos se puede plantear así, en un modelo grueso, sobre un solo anillo $K$.
+\end{obs}
