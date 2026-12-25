@@ -1,0 +1,90 @@
+% Para insertar en 03-hilbert.tex después de la prueba y los ejemplos del Teorema H.T solape chico y antes de la
+% Observación H.O resumen anillos. Otros cambios que pide: cambios-consolidado-mismo-techo.md, en esta carpeta.
+% Fuente Lean: hipotesis-op1/anillos-fondos/mismo-techo/lean/AnillosFondos/.
+
+\subsubsection*{Bajo el mismo techo, sin cota inferior común}
+
+La Proposición~\ref{H.P mismo techo} pide que exista $m(o_1,o_2)$. Con el Ax5 esa hipótesis sobra, salvo en un solo
+caso: dos planos cuyos fondos son \nsnombre.
+
+\begin{lema}[Un sucesor con $m$] \label{H.L sucesor m}
+Con Ax2, Ax4 y Ax5: si $\nexists m(a,b)$, hay un sucesor $b'$ de $b$ con $b'\,u\,a\Up b$ y $\exists m(a,b')$.
+\end{lema}
+\Lean{sucesor\_con\_m}
+\begin{proof}
+Por el Ax5 hay $Cua$ y $Dub$ con $\delta C=\delta D$, sin $m(C,D)$ y con $\delta(C\Up D)=\delta C+1$. Sea $b'=b\Up C$, que es
+$b\Up(C\Up D)$. El objeto $b\Dn(C\Up D)$ está encima de $D$ y no es $C\Up D$, porque $C$ no está debajo de $b$; entonces es del nivel de
+$D$, y el Ax4 da $\delta b'=\delta b+1$. Además $C$ está debajo de $a$ y de $b'$.
+\end{proof}
+
+\begin{teo}[Mismo techo] \label{H.T mismo techo}
+Sean $[o_1,\Omega]$ y $[o_2,\Omega]$ de alturas $N_1,N_2\ge3$, coordenadas por $D_1$ y $D_2$, con un hiperplano común: hay un $H$
+con $o_1uH$, $o_2uH$, $Hu\Omega$ y $\delta H=\delta\Omega-1$. Entonces $D_1\cong D_2$, salvo quizá si se cumplen a la vez
+\[
+N_1=N_2=3,\qquad \nexists m(o_1,o_2),\qquad \delta(o_1\Up o_2)=\delta o_1+1=\delta o_2+1,
+\]
+es decir, si las ventanas son dos planos y sus fondos son distintos y \nsnombre. En ese caso $D_1$ y $D_2$ tienen el mismo cardinal; si
+son finitos, también $D_1\cong D_2$.
+\end{teo}
+\Lean{mismo\_techo\_alto, mismo\_techo\_tres, mismo\_techo\_total, mismo\_techo\_finito, mismo\_techo\_minimo}
+\begin{proof}
+Si existe $m(o_1,o_2)$ es la Proposición~\ref{H.P mismo techo}. Si no, sea $o_2'$ el sucesor de $o_2$ del
+Lema~\ref{H.L sucesor m}, que tiene $m$ con $o_1$ y cumple $o_2'\,u\,o_1\Up o_2\,u\,H$.
+
+\textit{$N_2\ge4$.} La ventana $[o_2',\Omega]$ tiene altura $N_2-1\ge3$ y está coordenada por $D_2$
+(Proposición~\ref{H.P solape}.a). La Proposición~\ref{H.P mismo techo}, aplicada a $o_1$ y $o_2'$, da $D_1\cong D_2$.
+El caso $N_1\ge4$ es igual.
+
+\textit{$N_1=N_2=3$ y $\delta(o_1\Up o_2)=\delta o_1+2$.} Ahora $[o_2',\Omega]$ tiene altura $2$, pero sigue siendo generada y con tres
+puntos por recta. Sea $x=o_1\Dn o_2'$. Como $o_1\Up o_2'\cong o_1\Up o_2$, el Ax4 da $\delta x=\delta o_1-1$, así que $[x,\Omega]$
+tiene altura $4$. Por el Lema~\ref{H.L enlace} aplicado al orden dual, $[x,\Omega]$ es generada y con tres puntos por recta. Por el
+Teorema~\ref{H.T vy completo} está coordenada, y su anillo es $D_1$ porque contiene a $[o_1,\Omega]$. Las ventanas
+$[x,\Omega]$ y $[o_2,\Omega]$ están en el caso anterior.
+
+\textit{Lo que queda.} Como $o_1\Up o_2\,u\,H$, solo falta $N_1=N_2=3$ con $\delta(o_1\Up o_2)=\delta o_1+1$. Ahí las dos ventanas
+tienen en común $[o_1\Up o_2,\Omega]$, de altura $2$, y se aplica el Teorema~\ref{H.T solape chico}.(c).
+\end{proof}
+
+\begin{teo}[La excepción existe] \label{H.T excepcion techo}
+Sean $D_1$ y $D_2$ anillos de división con el mismo cardinal y $d\in\Z$. Hay un modelo del sistema mínimo con dos ventanas
+$[o_1,\Omega]$ y $[o_2,\Omega]$ de altura $3$, coordenadas por $D_1$ y $D_2$, con un hiperplano común,
+$\delta o_1=\delta o_2=d$, $\nexists m(o_1,o_2)$ y $\delta(o_1\Up o_2)=d+1$.
+\end{teo}
+\Lean{PegaT, PegaT.sup\_ex, PegaT.inf\_ex, PegaT.par\_ex, PegaT.isoA, PegaT.isoB, modelo\_de\_pega, techo\_modelo, ejemplo\_techo}
+\begin{proof}
+\textit{El pegado por arriba.} Sean $L_1$ y $L_2$ los retículos de subespacios de $D_1^3$ y $D_2^3$, y $X\in L_1$, $Y\in L_2$ de dimensión
+$1$. Los subespacios que contienen a $X$ forman el orden de los subespacios de $D_1^2$, y los que contienen a $Y$, el de $D_2^2$. Como
+$D_1$ y $D_2$ tienen el mismo cardinal, hay un isomorfismo de orden $\varphi$ entre esas dos partes (prueba del
+Teorema~\ref{H.T solape chico}). Sea $G$ la unión de $L_1$ y $L_2$ en la que cada $U\supseteq X$ se identifica con $\varphi(U)$.
+Un $W\in L_2$ que no contiene a $Y$ está debajo de $U\in L_1$ si $X\subseteq U$ y $W\subseteq\varphi(U)$. Un $U\in L_1$ que no contiene a $X$ no
+está debajo de ningún $W\in L_2$ que no contenga a $Y$, ni tiene cota inferior común con él.
+
+\textit{Los axiomas.} Toda pareja de $G$ tiene supremo: el de $U$ y $W$ es $U+\varphi^{-1}(W+Y)$. Si dos objetos tienen cota inferior común, los
+dos están en $L_1$ o los dos en $L_2$, y ahí hay ínfimo y vale la fórmula de los niveles. Si no la tienen, uno está encima
+del mínimo $0_1$ de $L_1$ y el otro encima del mínimo $0_2$ de $L_2$. Estos dos son del mismo nivel, no tienen cota inferior común y su supremo es
+$X=\varphi^{-1}(Y)$, un nivel más arriba: $0_1$ y $0_2$ son \nsnombre, que es lo que pide el Ax5. Por la receta del
+Teorema~\ref{A.T receta}, $G\times\Zfin$ cumple el sistema mínimo.
+
+\textit{Las ventanas.} Con $w\in\Zfin$ de suma $d$, se toman $o_1=(0_1,w)$, $o_2=(0_2,w)$ y $\Omega=(D_1^3,w)$. Entonces $[o_i,\Omega]$ es $L_i$,
+$o_1\Up o_2=(X,w)$, y todo subespacio de dimensión $2$ que contiene a $X$ da un hiperplano común.
+\end{proof}
+
+\noindent Por ejemplo, hay un modelo con dos planos de anillos $\R$ y $\mathbb C$ que tienen los fondos en el nivel $-5$ y el mismo techo en
+el nivel $-2$. Comparten el haz de rectas que pasan por un punto, de altura $2$. Con altura $4$ en una de las dos ventanas ya no es posible.
+
+Con alturas al menos $4$ tampoco hace falta que el hiperplano sea el mismo. Es el dual del Teorema~\ref{H.T mismo fondo}, sin pedir
+cota inferior común de los fondos.
+
+\begin{prop}[Hiperplanos enlazados] \label{H.P techo enlazado}
+Sean $[o_1,\Omega]$ y $[o_2,\Omega]$ de alturas al menos $4$, coordenadas por $D_1$ y $D_2$, y sean $H_1\ne H_2$ de nivel $\delta\Omega-1$ con
+$o_iuH_iu\Omega$. Si existe $m(H_1,H_2)$ y hay un tercer objeto de nivel $\delta\Omega-1$ entre $H_1\Dn H_2$ y $\Omega$, entonces
+$D_1\cong D_2$.
+\end{prop}
+\Lean{haz, baja\_a\_haz, techo\_enlazados}
+\begin{proof}
+Sea $k=H_1\Dn H_2$, de nivel $\delta\Omega-2$. La ventana $[k,\Omega]$ es generada y con tres puntos por recta. Si existe $m(o_1,k)$, sea
+$x_1=o_1\Dn k$. Si no, sea $x_1=o_1'\Dn k$, donde $o_1'$ es el sucesor de $o_1$ del Lema~\ref{H.L sucesor m}; $o_1'$ no está debajo
+de $k$, porque $o_1$ no lo está. En los dos casos $[x_1,\Omega]$ tiene altura al menos $4$ y, por el Lema~\ref{H.L enlace} dual con el hiperplano común $H_1$, está
+coordenada por $D_1$. Igual se obtiene $x_2uk$ con anillo $D_2$. Como $x_1$ y $x_2$ están debajo de $k$, tienen el hiperplano común
+$H_1$, y se aplica el Teorema~\ref{H.T mismo techo}.
+\end{proof}
