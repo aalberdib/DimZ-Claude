@@ -1,0 +1,643 @@
+% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Art% -----------------------------------------------------------------------------
+% *****************************************************************************
+% Artículo *******************************************************************
+% Dimensiones Enteras ver 5.0 *************************************
+% Javier Andrés Alberdi Baptista **********************************************
+% *****************************************************************************
+% -----------------------------------------------------------------------------
+\documentclass[12pt]{report}
+
+% Paquetes --------------------------------------------------------------------
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{ulem}
+\usepackage{etoolbox}
+\AtBeginEnvironment{align}{\setcounter{equation}{0}}
+\usepackage{upgreek}
+%\usepackage{XThesis}
+
+% -----------------------------------------------------------------------------
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+
+% Márgenes --------------------------------------------------------------------
+%\geometry{twoside=true}
+\geometry{hdivide={1.5in,*,1in}}
+\geometry{vdivide={1.25in,*,1.25in}}
+\geometry{headheight=15pt}
+\geometry{headsep=10pt}
+
+% Cabeceras de Capítulos ------------------------------------------------------
+
+% Cabeceras y pies de páginas -------------------------------------------------
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\itshape#1}{}}
+%\renewcommand{\thepage}{\footnotesize{\textit{\arabic{page}}}}
+%\fancyhead[LE]{\footnotesize{\leftmark}}
+\fancyhead[LO]{\footnotesize{\leftmark}}
+%\fancyhead[RE]{\footnotesize{\thepage}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% definiciones ----------------------------------------------------------------
+\newcommand{\norm}[2]{\lVert#1\rVert_{#2}}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\tipo}[1]{\mathcal{#1}}
+\newcommand{\func}[3]{#1\colon #2\to#3}
+\newcommand{\Func}[3]{#1\colon #2\To#3}
+\newcommand{\gen}[1]{\left\langle#1\right\rangle}
+\newcommand{\equivsem}{\models\!\mid}
+\newcommand{\cupdot}{\mathbin{\mathaccent\cdot\cup}}
+
+\def\vacio{\emptyset}
+\def\bysame{\underline{\hspace{.5in}}}
+\def\scsty{\scriptstyle}
+\def\To{\longrightarrow}
+\def\mono{\succ\!\longrightarrow}
+\def\epi{\longrightarrow\!\succ}
+\def\ToV{\bigl\downarrow}
+\def\TToV{\bigl\downarrow\!\bigl\downarrow}
+\newcommand{\ex}{\addtocounter{ejer}{1}\par\arabic{chapter}.\Alph{ejer}.
+                 \hspace{5pt}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\p}{\mathbb{P}}
+\newcommand{\C}{\mathbb{C}}
+
+% Operadores ------------------------------------------------------------------
+\DeclareMathOperator{\ari}{ar} \DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Max}{Max} \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\add}{add} \DeclareMathOperator{\coim}{coim}
+\DeclareMathOperator{\sub}{sub} \DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Int}{Int} \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\mult}{mult} \DeclareMathOperator{\Ded}{Ded}
+\DeclareMathOperator{\al}{al} \DeclareMathOperator{\Prop}{Prop}
+\DeclareMathOperator{\ord}{or} \DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\diag}{diag} \DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\rank}{rango} \DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\dem}{dem} \DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\seq}{seq} \DeclareMathOperator{\Pred}{Pred}
+\DeclareMathOperator{\rel}{rel} \DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\teor}{teorema}
+
+%\bibliography{bibfile}
+\bibliographystyle{alpha}
+
+% Teoremas --------------------------------------------------------------------
+%\swapnumbers
+\theoremstyle{plain}
+%\newtheorem{teo}{Teorema}[section]
+\newtheorem{teo}{Teorema}
+\newtheorem{prop}{Proposición}
+\newtheorem{coro}{Corolario}
+\newtheorem{lema}{Lema}
+\newtheorem{axiom}{Axioma}
+
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem*{obs}{Observación}
+\newtheorem*{obss}{Observaciones}
+\newtheorem*{nota}{Nota}
+
+
+% --- Marcas de la copia corregida (25 de diciembre de 2026) -------------------
+\usepackage{xcolor}
+\newcommand{\nuevo}[1]{{\color{blue}#1}}
+\newcommand{\quita}[1]{{\color{red}\sout{\mbox{#1}}}}
+\newcommand{\cambio}[1]{\marginpar{\raggedright\footnotesize\color{blue}Cambio #1}}
+\newenvironment{azul}{\color{blue}}{}
+
+% Referencias a otras secciones de la version 6.1, con su numeracion original
+\makeatletter
+\newlabel{1.D.Conglomerado}{{1}{8}}
+\newlabel{1.D.Definicion t}{{5}{10}}
+\newlabel{1.P.Escala hacia abajo}{{8}{14}}
+\newlabel{1.P.Escala hacia arriba}{{7}{14}}
+\newlabel{11.D Conglomerado de Incidencia}{{24}{97}}
+\newlabel{2.P.Cong de eq}{{10}{17}}
+\newlabel{2.P.Prop Ini Congruencia}{{9}{17}}
+\newlabel{3.D.Definicion u}{{10}{19}}
+\newlabel{4.P existe m ssi u* no vacio}{{19}{27}}
+\newlabel{5.D.Definiciones de flechas}{{15}{37}}
+\newlabel{5.P Propiedad fundamental de Flechas}{{39}{45}}
+\newlabel{5.P.Proposiciones basicas de flecha arriba}{{29}{38}}
+\makeatother
+
+% Documento -------------------------------------------------------------------
+
+\begin{document}
+\pagestyle{fancy}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\Z$, versión 6.1, Sección 14 corregida}}}
+\renewcommand{\baselinestretch}{1.3}\normalsize
+
+\begin{center}
+	{\Large \textbf{DIMENSIONES EN $\Z$}}\\[6pt]
+	{\large Propuesta inicial para generalizar los términos primitivos de la geometría}\\[4pt]
+	Andrés Alberdi Baptista\\[8pt]
+	\nuevo{Sección 14 de la versión 6.1, con correcciones marcadas, 25 de diciembre de 2026}
+\end{center}
+
+Esta copia conserva el texto original. Lo agregado está en \nuevo{azul}, lo que se quita está en \quita{rojo tachado} y cada cambio lleva su número al margen. Cuando se reemplaza un pasaje largo, se dice en azul qué se quitó. La numeración es la de la versión 6.1, también en las referencias a otras secciones.
+
+\begin{azul}
+\noindent\textbf{Cambian un enunciado:}
+\begin{enumerate}
+	\item \textbf{Relación-T, parte a)} (Proposición \ref{14.P Propiedades de Relacion-T}). La igualdad estaba al revés: si $AtB$, entonces $\gamma(\varphi(B))=\gamma(\varphi(A))+1$.
+\end{enumerate}
+\textbf{Corrigen una prueba:}
+\begin{enumerate}
+	\setcounter{enumi}{1}
+	\item \textbf{Relación-T, partes b) y c)}. Los objetos de la cadena son $D_i=E_{k(i)}$, sin $\varphi$, que si no queda aplicada dos veces. En c), el índice que se excluye es $x$ y no $y$.
+	\item \textbf{Relación-T sobreyectiva, parte a)} (Proposición \ref{14.P Propiedades de Relacion-T inversa y sobreyectiva}). Se agrega por qué las dos imágenes tienen la misma dimensión.
+	\item \textbf{Relación-T sobreyectiva, parte b)}. La prueba usaba el Axioma 1 sin decirlo. Se da otra más corta que no lo usa.
+\end{enumerate}
+\textbf{Agregan una observación:}
+\begin{enumerate}
+	\setcounter{enumi}{4}
+	\item La hipótesis $AtB \Leftrightarrow \varphi(A)t'\varphi(B)$ se puede debilitar.
+	\item Una Relación-T no tiene por qué ser c-Función, con un ejemplo.
+\end{enumerate}
+\textbf{Corrigen una definición:}
+\begin{enumerate}
+	\setcounter{enumi}{6}
+	\item \textbf{c-Función invertible} (Definición \ref{14.D Tipos de c-Funciones}.c). Donde decía $h(A)$ va $f(A)$, y donde decía $\varphi^{-1}$ va $f^{-1}$.
+	\item \textbf{c-Función sobreyectiva}. Se aclara cómo leerla cuando $f$ es una función entre conjuntos.
+	\item \textbf{Congruencia en relaciones} (Definición \ref{14.D Congruencia en relaciones} y Proposición \ref{14.P Congruencia en relaciones es de equivalencia}). Se define entre $n$-tuplas del producto, porque dentro de $r \times s$ solo puede ser de equivalencia si $r=s$. También se corrige un índice.
+\end{enumerate}
+\end{azul}
+\newpage
+
+\setcounter{teo}{35}
+\setcounter{prop}{85}
+\addcontentsline{toc}{section}{14. Relaciones entre Conglomerados}
+\section*{14. Relaciones entre Conglomerados}
+
+En esta sección definiremos algunas relaciones importantes entre los Conglomerados y las Estructuras de Conglomerado, que nos servirán para las siguientes secciones.\\
+
+En la presente sección tomamos los Conglomerados $(\mathcal{C},\delta)$, $(\mathcal{A},\gamma)$ y $(\mathcal{B},\epsilon)$, con sus correspondientes estructuras de Conglomerado $(\mathcal{C},\delta,t)$, $(\mathcal{A},\gamma,t')$ y $(\mathcal{B},\epsilon,t'')$, conforme la Definición \ref{1.D.Conglomerado} correspondiente.\\
+
+\addcontentsline{toc}{subsection}{Relaciones p-dim}
+\subsection*{Relaciones p-dim}
+
+\begin{defi} \label{14.D p-dim}
+	Decimos que la relación $\varphi$ \textit{preserva la dimensión} o que $\varphi$ es \textit{p-dim entre los conglomerados} $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$ siempre y cuando se cumpla:
+	\begin{itemize}
+		\item[a)] Si $\varphi \subset \mathcal{C} \times \mathcal{A}$
+		\item[b)] Si $(A,X) \in \varphi$ entonces $\delta(A)=\gamma(X) \in \Z$.\\
+		Podemos ver el comportamiento de este tipo de relación en el siguiente diagrama de objetos:
+		\[ 
+		\xymatrix{
+			A \ar@{|-{>}}[rr]^{\varphi} \ar@{|-{>}}[rd]_{\delta} 
+			&& X \ar@{|-{>}}[ld]^{\gamma}\\
+			& \delta(A)=\gamma(X) \in \Z
+		}
+		\]
+		Viendo como un diagrama con cuatro objetos (dos en $\mathcal{C}$ y dos en $\mathcal{A}$), tenemos:
+		\[ 
+		\xymatrix{
+			&A \ar@{|-{>}}[r]^{\varphi} \ar@{|-{>}}[ld]_{\delta} &X \ar@{|-{>}}[rd]^{\gamma} \\
+			\delta(A)=\delta(B)&\ar@{=}[r]^-{iguales\: en \:\Z}&&\gamma(X)=\gamma(Y)\\
+			&B \ar@{|-{>}}[r]^{\varphi} \ar@{|-{>}}[lu]_{\delta} &Y \ar@{|-{>}}[ru]^{\gamma}
+		}
+		\]
+		
+	\end{itemize}
+	Si $(\mathcal{C},\delta) = (\mathcal{A}, \gamma)$ como pares, se dice que $\varphi$ \textit{es p-dim en $(\mathcal{C},\delta)$ }.
+\end{defi}
+
+\begin{prop} \label{14.P identidad es pdim}
+	Sea la relación $1_\mathcal{C}=\{ (A,A) \in \mathcal{C} \times \mathcal{C}: A \in \mathcal{C} \}$, entonces $1_\mathcal{C}$ es p-dim en $(\mathcal{C},\delta)$.
+\end{prop}
+
+\begin{proof}
+	Sea la relación $1_\mathcal{C}=\{ (A,A) \in \mathcal{C} \times \mathcal{C}: A \in \mathcal{C} \}$, entonces:
+	\begin{itemize}
+		\item[a)] $1_\mathcal{C} \subset \mathcal{C} \times \mathcal{C}$ por definición.
+		\item[b)] Si $(A,X) \in 1_\mathcal{C}$ entonces $A=X \in \mathcal{C}$ por definición, luego $\delta(A)=\delta(X) \in \Z$ pues $\delta$ es función.
+	\end{itemize}
+	Por tanto $1_\mathcal{C}$ es p-dim en $(\mathcal{C},\delta)$
+\end{proof}
+
+Podemos ver el comportamiento de esta relación $1_\mathcal{C}$ en el siguiente diagrama de objetos:
+\[ 
+\xymatrix{
+	A \ar@{|-{>}}[rr]^{1_\mathcal{C}} \ar@{|-{>}}[rd]_{\delta} 
+	&& A \ar@{|-{>}}[ld]^{\delta}\\
+	& \delta(A)=\delta(A) \in \Z
+}
+\]
+
+
+\begin{prop} \label{14.P inversa de pdim}
+	Si la relación $\varphi \subset \mathcal{C} \times \mathcal{A} $ es p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$, entonces la relación $\psi = \{ (X,A) \in \mathcal{A} \times \mathcal{C}: (A,X) \in \varphi \}$ es p-dim entre $(\mathcal{A},\gamma)$ y $(\mathcal{C},\delta)$.
+\end{prop}
+
+\begin{proof}
+	Sea la relación $\varphi \subset \mathcal{C} \times \mathcal{A} $ p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$. Construimos la relación $\psi = \{ (X,A) \in \mathcal{A} \times \mathcal{C}: (A,X) \in \varphi \}$, entonces:
+	\begin{itemize}
+		\item[a)] $\psi \subset \mathcal{A} \times \mathcal{C}$ por definición.
+		\item[b)] Si $(X,A) \in \psi$ entonces $(A,X) \in \varphi$ por definición, luego $\delta(A)=\gamma(X) \in \Z$ pues $\varphi$ es p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$. Así $\gamma(X)=\delta(A) \in \Z$.
+	\end{itemize}
+	Por tanto $\psi$ es p-dim entre $(\mathcal{A},\gamma)$ y $(\mathcal{C},\delta)$
+\end{proof}
+
+Podemos ver el comportamiento de estas relaciones $\varphi$y $\psi$ en el siguiente diagrama de objetos:
+\[ 
+\xymatrix{
+	A \ar@{|-{>}}[rr]^{\varphi} \ar@{|-{>}}[rd]_{\delta} 
+	&& X \ar@{|-{>}}[ld]^{\gamma}\\
+	& \delta(A)=\gamma(X) \in \Z\\
+	A  \ar@{|-{>}}[ru]_{\delta} 
+	&& X \ar@{|-{>}}[ll]^{\psi} \ar@{|-{>}}[lu]^{\gamma}
+}
+\]
+
+
+\begin{prop} \label{14.P composicion de pdim}
+	Si la relación $\varphi$ es p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$y $\psi$ es p-dim entre $(\mathcal{A},\gamma)$ y $(\mathcal{B},\epsilon)$, entonces la relación\\
+	$\psi \circ \varphi =\{ (A,R) \in \mathcal{C} \times \mathcal{B} : (\exists X \in \mathcal{A}) ((A,X) \in \varphi \wedge (X,R) \in \psi) \}$\\
+	es p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{B},\epsilon)$.
+\end{prop}
+
+\begin{proof}
+	Sean las relaciones $\varphi$ p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$ y $\psi$ p-dim entre $(\mathcal{A},\gamma)$ y $(\mathcal{B},\epsilon)$, sea además la relación\\
+	$\psi \circ \varphi =\{ (A,R) \in \mathcal{C} \times \mathcal{B} : (\exists X \in \mathcal{A}) ((A,X) \in \varphi \wedge (X,R) \in \psi) \}$, entonces:
+	\begin{itemize}
+		\item[a)] $\psi \circ \varphi \subset \mathcal{C} \times \mathcal{B}$ por definición
+		\item[b)] Si $(A,R) \in \psi \circ \varphi$ entonces $\exists X \in \mathcal{A}$ tal que $(A,X) \in \varphi$ y $(X,R) \in \psi$, de donde\\ $\delta(A)=\gamma(X)$ y $\gamma(X)=\epsilon(R)$, así $\delta(A)=\epsilon(R)$
+	\end{itemize}
+	Por tanto $\psi \circ \varphi$ es p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{B},\epsilon)$.	
+\end{proof}
+
+Podemos ver el comportamiento de estas relaciones $\varphi$ y $\psi$ en el siguiente diagrama de objetos:
+\[ 
+\xymatrix{
+	A \ar@{|-{>}}[r]^{\varphi} \ar@{|-{>}}[rd]_{\delta} \ar@/^2pc/[rr]^{\psi \circ \varphi}
+	& X \ar@{|-{>}}[r]^{\psi} \ar@{|-{>}}[d]^{\gamma}
+	& R \ar@{|-{>}}[ld]^{\epsilon}\\
+	& \delta(A)=\gamma(X)=\epsilon(R) \in \Z\\
+}
+\]
+
+
+\addcontentsline{toc}{subsection}{Relaciones t-dim}
+\subsection*{Relaciones t-dim}
+
+\begin{defi} \label{14.D t-dim}
+	Sea una relación $\varphi \subset \mathcal{C} \times \mathcal{A}$ y sea la función $\func{f}{\Z}{\Z}$, decimos que el par $(\varphi,f)$ \textit{transforma la dimensión} o que $\varphi$ es \textit{t-dim entre los conglomerados} $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$ siempre y cuando se cumpla:
+	\begin{itemize}
+		\item[a)] Si $\varphi \subset \mathcal{C} \times \mathcal{A}$
+		\item[b)] Si $\func{f}{\Z}{\Z}$ es función
+		\item[c)] Si $(A,X) \in \varphi$ entonces $\gamma(X)=f(\delta(A)) \in \Z$
+	\end{itemize}
+	Si $(\mathcal{C},\delta) = (\mathcal{A}, \gamma)$ como pares, se dice que $(\varphi,f)$ \textit{es t-dim en $(\mathcal{C},\delta)$ }.
+\end{defi}
+
+Podemos ver el comportamiento de este tipo de relación en el siguiente diagrama de objetos:
+\[ 
+\xymatrix{
+	A \ar@{|-{>}}[r]^{\varphi} \ar@{|-{>}}[d]_{\delta} 
+	& X \ar@{|-{>}}[rd]^{\gamma}\\
+	\delta(A) \ar@{|-{>}}[r]^f 
+	&f(\delta(A)) \ar@{|-{>}}[r]^= &\gamma(X)
+}
+\]
+Viendo como un diagrama con cuatro objetos (dos en $\mathcal{C}$ y dos en $\mathcal{A}$), tenemos:
+\[ 
+\xymatrix{
+	A \ar@{|-{>}}[r]^{\varphi} \ar@{|-{>}}[d]_{\delta} &X \ar@{|-{>}}[rd]^{\gamma} \\
+	\delta(A)=\delta(B) \ar@{|-{>}}[r]^f&f(\delta(A))=f(\delta(B)) \ar@{|-{>}}[r]^{=}&\gamma(X)=\gamma(Y)\\
+	B \ar@{|-{>}}[r]^{\varphi} \ar@{|-{>}}[u]_{\delta} &Y \ar@{|-{>}}[ru]^{\gamma}
+}
+\]
+
+
+
+\begin{prop} \label{14.P pdim es tdim}
+	Sea la relación $\varphi$ p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$. Entonces existe $\func{f}{\Z}{\Z}$ tal que $(\varphi,f)$ es t-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$
+\end{prop}
+
+\begin{proof}
+	Sea la relación $\varphi$ p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$. Definamos $\func{f}{\Z}{\Z}$ tal que $(\forall x \in \Z)(f(x)=x)$, entonces:
+	\begin{itemize}
+		\item[a)] $\varphi \subset \mathcal{C} \times \mathcal{A}$
+		\item[b)] $\func{f}{\Z}{\Z}$ tal que $(\forall x \in \Z)(f(x)=x)$ es función
+		\item[c)] Si $(A,X) \in \varphi$ entonces $\gamma(X)=\delta(A)$ pues $\varphi$ es p-dim $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$, luego $\gamma(X)=\delta(A)=f(\delta(A)) \in \Z$ por definición de $f$.
+	\end{itemize}
+	Por tanto $(\varphi,f)$ es t-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$
+\end{proof}
+
+\begin{obs}
+	Si $\varphi$ es p-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$ o si $(\varphi,f)$ es t-dim entre $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$, cuando quede sobreentendido cuáles son los conglomerados $(\mathcal{C},\delta)$ y $(\mathcal{A},\gamma)$ a los que se hace referencia, se mencionará solamente que $\varphi$ es p-dim o que $(\varphi,f)$ es t-dim.
+\end{obs}
+
+\addcontentsline{toc}{subsection}{Relaciones-T}
+\subsection*{Relaciones-T}
+
+En la presente subsección, describiremos las Relaciones-T, que permitirán extender los conceptos sobre a las relaciones t de cada Estructura de Conglomerado, que se vayan construyendo para relacionar los conglomerados entre si.
+
+\begin{defi} \label{14.D Relacion-T}
+	Sean $(\mathcal{C},\delta, t)$ y $(\mathcal{A},\gamma,t')$ dos Estructuras de Conglomerado. Decimos que $\varphi \subset \mathcal{C} \times \mathcal{A}$ es una \textit{Relación-T} entre las estructuras de conglomerado $\mathcal{C}$ y $\mathcal{A}$ si se cumple que $A,B \in \mathcal{C}$ tales que $A t B$, con $(A,X), (B,Y) \in \varphi$, entonces $X t' Y$.\\
+	Notamos que $A t B \Rightarrow X t' Y$
+\end{defi}
+
+Podemos ver el comportamiento de este tipo de relación en el siguiente diagrama de objetos:
+\[ 
+\xymatrix{
+	B \ar@{|-{>}}[r]^{\varphi}	&Y\\
+	A \ar@{|-{>}}[r]^{\varphi} \ar@{|-{>}}[u]_{t} 
+	& X \ar@{|-{>}}[u]^{t'}	
+}
+\]
+
+\begin{prop} \label{14.P Propiedades de Relacion-T}
+	Sean $(\mathcal{C},\delta, t)$ y $(\mathcal{A},\gamma,t')$ dos Estructuras de Conglomerado, sea $\varphi \subset \mathcal{C} \times \mathcal{A}$ una Relación-T, que también es una función $\func{\varphi}{\mathcal{C}}{\mathcal{A}}$ entre los conjuntos ${\mathcal{A}}$ y ${\mathcal{C}}$, entonces:
+	\item[a)] Si se cumple que $A,B \in \mathcal{C}$ tales que $A t B$, entonces \cambio{1}\quita{$\gamma(\varphi(A)) = \gamma(\varphi(B))+1$} \nuevo{$\gamma(\varphi(B)) = \gamma(\varphi(A))+1$}.
+	\item[b)] Para todos $x,y \in\Z$, tal que $x<y$, dado $\varphi(A) \in [x]_\mathcal{A}$ \footnote{Denotamos $[\:]_\mathcal{A}$ a la función equivalente a $[\:]$ en $\mathcal{C}$, que se deriva de $\gamma$.} tenemos que:\\
+	existe $\varphi(B) \in [y]_\mathcal{A}$ y existe $I=\{x,x+1,\dots, y-1,y\}$ tal que $(\forall i \in I)( \exists \varphi(D_i) \in [i]_\mathcal{A})$ donde $\varphi(D_y)=\varphi(B)$, $\varphi(D_x)=\varphi(A)$ y además $i \ne y \Rightarrow (\varphi(D_i) t' \varphi(D_{i+1}))$.
+	\item[c)] Para todos $x,y \in\Z$, tal que $y<x$, dado $\varphi(A) \in [x]_\mathcal{A}$ tenemos que:\\
+	existe $\varphi(B) \in [y]_\mathcal{A}$ y existe $I=\{y,y+1,\dots, x-1,x\}$ tal que $(\forall i \in I)( \exists \varphi(D_i) \in [i]_\mathcal{A})$ donde $\varphi(D_y)=\varphi(B)$, $\varphi(D_x)=\varphi(A)$ y además $i \ne x \Rightarrow (\varphi(D_i) t' \varphi(D_{i+1}))$.
+\end{prop}
+
+\begin{proof}
+	Sean $(\mathcal{C},\delta, t)$ y $(\mathcal{A},\gamma,t')$ dos Estructuras de Conglomerado, sea $\varphi \subset \mathcal{C} \times \mathcal{A}$ una Relación-T que también es una función $\func{\varphi}{\mathcal{C}}{\mathcal{A}}$ entre los conjuntos ${\mathcal{A}}$ y ${\mathcal{C}}$, entonces:
+	\item[a)] Si se cumple que $A,B \in \mathcal{C}$ tales que $A t B$, entonces como $\varphi$ es una función, existen $\varphi(A), \varphi(B) \in \mathcal{A}$, además como $\varphi$ es Relación-T, tenemos que $\varphi(A) t' \varphi(B)$, por tanto, debido a la condición D0 de la Definición \ref{1.D.Definicion t}, tenemos que \cambio{1}\quita{$\gamma(\varphi(A)) = \gamma(\varphi(B))+1$} \nuevo{$\gamma(\varphi(B)) = \gamma(\varphi(A))+1$}.
+	\item[b)] Para todos $x,y \in\Z$, tal que $x<y$, dado $\varphi(A) \in [x]_\mathcal{A}$ tenemos que:\\
+	$A \in [\delta(A)]_\mathcal{C}$ y por Proposición \ref{1.P.Escala hacia arriba}, existe $B \in [\delta(A)+y-x]_\mathcal{C}$ y existe\\ $J=\{\delta(A),\delta(A)+1,\dots,\delta(A)+y-x-1,\delta(A)+y-x \}$ tal que $(\forall j \in J)( \exists E_j \in [j]_\mathcal{C})$ donde $E_{\delta(A)+y-x}:=B$, $E_{\delta(A)}:=A$ y $j \ne \delta(A)+y-x \Rightarrow (E_j t E_{j+1})$.\\
+	Construyamos la función $\func{h}{J}{\Z}$ tal que $h(j)=j-\delta(A)+x$ y veamos los elementos de la imagen $h(J)=\{ x, x+1,\dots, y-1, y\}$, llamemos $I=h(J)$ y vemos que restringiendo $\func{h}{J}{I}$ es biyectiva, pues $\func{k}{I}{J}$ tal que $k(i)=i+\delta(A)-x$ es la función inversa de $h$.\\
+	Observamos inmediatamente que, si $n \in \Z$, entonces $k(i+n) =i+\delta(A)-x +n = k(i)+n$\\
+	Sea $i \in I$, entonces tomemos \cambio{2}\quita{$D_i = \varphi(E_{k(i)})$} \nuevo{$D_i = E_{k(i)}$}, así tenemos que \nuevo{$D_x = E_{\delta(A)} = A$ y $D_y = E_{y+\delta(A)-x} = B$, es decir} $\nuevo{\varphi(D_x)} = \varphi(E_{\delta(A)}) = \varphi(A)$ y $\nuevo{\varphi(D_y)} = \varphi(E_{y+\delta(A)-x}) = \varphi(B)$ y además si $i \ne y$, entonces $k(i) \ne k(y)$ y por tanto $k(i) \ne \delta(A)+y-x$, de donde $E_{k(i)} t E_{k(i)+1}$ y $E_{k(i)+1}=E_{k(i+1)}$ por la observación.\\
+	Como $\varphi$ es Relación -T, tenemos que $\varphi(E_{k(i)}) t' \varphi(E_{k(i+1)})$ finalmente $\varphi(D_i) t' \varphi(D_{i+1})$.
+	\item[c)] Para todos $x,y \in\Z$, tal que $y<x$, dado $\varphi(A) \in [x]_\mathcal{A}$ tenemos que:\\
+	$A \in [\delta(A)]_\mathcal{C}$ y por Proposición \ref{1.P.Escala hacia abajo}, existe $B \in [\delta(A)+y-x]_\mathcal{C}$ y existe\\ $J=\{\delta(A)+y-x,\delta(A)+y-x+1,\dots,\delta(A)-1,\delta(A) \}$ tal que $(\forall j \in J)( \exists E_j \in [j]_\mathcal{C})$ donde $E_{\delta(A)+y-x}:=B$, $E_{\delta(A)}:=A$ y $j \ne \delta(A) \Rightarrow (E_j t E_{j+1})$.\\
+	Construyamos la función $\func{h}{J}{\Z}$ tal que $h(j)=j-\delta(A)+x$ y veamos los elementos de la imagen $h(J)=\{ y, y+1,\dots, x-1, x\}$, llamemos $I=h(J)$ y vemos que restringiendo $\func{h}{J}{I}$ es biyectiva, pues $\func{k}{I}{J}$ tal que $k(i)=i+\delta(A)-x$ es la función inversa de $h$.\\
+	Observamos inmediatamente que, si $n \in \Z$, entonces $k(i+n) =i+\delta(A)-x +n = k(i)+n$\\
+	Sea $i \in I$, entonces tomemos \cambio{2}\quita{$D_i = \varphi(E_{k(i)})$} \nuevo{$D_i = E_{k(i)}$}, así tenemos que \nuevo{$D_x = E_{\delta(A)} = A$ y $D_y = E_{y+\delta(A)-x} = B$, es decir} $\nuevo{\varphi(D_x)} = \varphi(E_{\delta(A)}) = \varphi(A)$ y $\nuevo{\varphi(D_y)} = \varphi(E_{y+\delta(A)-x}) = \varphi(B)$ y además si \quita{$i \ne y$} \nuevo{$i \ne x$}, entonces \quita{$k(i) \ne k(y)$} \nuevo{$k(i) \ne k(x)$} y por tanto \quita{$k(i) \ne \delta(A)+y-x$} \nuevo{$k(i) \ne \delta(A)$}, de donde $E_{k(i)} t E_{k(i)+1}$ y $E_{k(i)+1}=E_{k(i+1)}$ por la observación.\\
+	Como $\varphi$ es Relación -T, tenemos que $\varphi(E_{k(i)}) t' \varphi(E_{k(i+1)})$ finalmente $\varphi(D_i) t' \varphi(D_{i+1})$.
+\end{proof}
+
+\begin{prop} \label{14.P Propiedades de Relacion-T inversa y sobreyectiva}
+	Sean $(\mathcal{C},\delta, t)$ y $(\mathcal{A},\gamma,t')$ dos Estructuras de Conglomerado, sea $\varphi \subset \mathcal{C} \times \mathcal{A}$ una Relación-T, que también sea una función sobreyectiva $\func{\varphi}{\mathcal{C}}{\mathcal{A}}$ entre los conjuntos ${\mathcal{A}}$ y ${\mathcal{C}}$, además se cumple que $\forall A,B \in \mathcal{C}$, $AtB \Leftrightarrow \varphi(A) t' \varphi(B)$ entonces tenemos que:
+	\item[a)] $\forall A,B \in \mathcal{C}$, $A \cong_\mathcal{C} B \Leftrightarrow \varphi(A) \cong_\mathcal{A} \varphi(B)$
+	\item[b)] $\forall A,B \in \mathcal{C}$, $A u B \Leftrightarrow \varphi(A) u' \varphi(B)$, donde $u' \subset \mathcal{A} \times \mathcal{A}$ es el equivalente a $u$ en $\mathcal{C}$, conforme la definición \ref{3.D.Definicion u}.
+	\item[c)] $\forall A,B \in \mathcal{C}$, se cumple que $\varphi(A \uparrow_\mathcal{C} B) \cong_{\mathcal{A}} (\varphi(A) \uparrow_\mathcal{A} \varphi(B))$ \footnote{En este caso se denota $\uparrow_\mathcal{A}$ al operador $\uparrow$ en la Estructura de Conglomerado $\mathcal{A}$, de acuerdo a la Definición \ref{5.D.Definiciones de flechas}.b}.
+	\item[d)] $\forall A,B \in \mathcal{C}$, tal que $\exists m(A,B)$ se cumple que $\varphi(A \downarrow_\mathcal{C} B) \cong_{\mathcal{A}} (\varphi(A) \downarrow_\mathcal{A} \varphi(B))$ \footnote{En este caso se denota $\downarrow_\mathcal{A}$ al operador $\downarrow$ en la Estructura de Conglomerado $\mathcal{A}$, de acuerdo a la Definición \ref{5.D.Definiciones de flechas}.a}.
+\end{prop}
+
+\begin{proof}
+	Sean $(\mathcal{C},\delta, t)$ y $(\mathcal{A},\gamma,t')$ dos Estructuras de Conglomerado, sea $\varphi \subset \mathcal{C} \times \mathcal{A}$ una Relación-T, que también sea una función sobreyectiva $\func{\varphi}{\mathcal{C}}{\mathcal{A}}$ entre los conjuntos ${\mathcal{A}}$ y ${\mathcal{C}}$, además se cumple que $\forall A,B \in \mathcal{C}$, $AtB \Leftrightarrow \varphi(A) t' \varphi(B)$ entonces tenemos que:
+	\item[a)] Sean $A,B \in \mathcal{C}$.\\
+	Supongamos que $A \cong_\mathcal{C} B$ entonces $\varphi(A), \varphi(B) \in \mathcal{A}$\nuevo{\cambio{3} y están en el mismo $\Z$-Espacio: por D1 hay $C$ con $CtA$, luego $CtB$, de donde $\gamma(\varphi(A)) = \gamma(\varphi(C))+1 = \gamma(\varphi(B))$. Ahora}, si tomamos $X \in \mathcal{A}$ tal que $X t' \varphi(A)$, entonces $\exists C \in \mathcal{C}$ tal que $X=\varphi(C)$, pues $\varphi$ es función sobreyectiva, de donde $\varphi(C) t' \varphi(A)$, entonces, por la hipótesis de la Proposición tenemos que $CtA$, de donde $CtB$ pues $A \cong_\mathcal{C} B$ por la Proposición \ref{2.P.Prop Ini Congruencia}.a. De allí $\varphi(C) t' \varphi(B)$ nuevamente por la hipótesis, de donde $X t' \varphi(B)$, lo que significa que $\varphi(A) \prec_{\mathcal{A}} \varphi(B)$. De manera análoga tenemos que $\varphi(B) \prec_{\mathcal{A}} \varphi(A)$, luego, por la Obs 2.1 tenemos que $\varphi(A) \cong_{\mathcal{A}} \varphi(B)$\\
+	Recíprocamente, suponemos que $\varphi(A) \cong_{\mathcal{A}} \varphi(B)$ y tomamos $C \in \mathcal{C}$ tal que $CtA$, entonces $\varphi(C) t' \varphi(A)$ por la hipótesis de la Proposición, como $\mathcal{A}$ es Estructura de Conglomerado, entonces aplicando la Proposición \ref{2.P.Prop Ini Congruencia}.a, tenemos que $\varphi(C) t' \varphi(B)$ y nuevamente aplicando la hipótesis tenemos $CtB$, de donde $A \prec_\mathcal{C} B$. De manera análoga tenemos que $B \prec_\mathcal{C} A$ y finalmente por la Obs 2.1 tenemos que $A \cong_\mathcal{C} B$
+	\item[b)] Tomemos $u' \subset \mathcal{A} \times \mathcal{A}$ el equivalente a $u$ en $\mathcal{C}$, conforme la Definición \ref{3.D.Definicion u} y sean $A,B \in \mathcal{C}$.
+	
+	\item[b $\Rightarrow$)] Supongamos que $AuB$, con $\delta(A)=x$ y $\delta(B)=y$ entonces $x \le y$, además
+	\[(\forall i \in \{x,\dots,y\})(\exists D_i \in [i])(D_x \cong A \wedge D_y \cong B \wedge ((x < y)\wedge(i \ne y) \Rightarrow (D_i t D_{i+1}))) \]
+	\cambio{4}\nuevo{(Se quitó la inducción sobre $y-x$ del original: para pasar de $AuB$ con $y=x+1$ a $AtB$ usaba el Axioma 1 sin decirlo. La prueba siguiente no lo necesita.)}\\
+	\begin{azul}
+	Los objetos $\varphi(D_i)$ cumplen $\varphi(D_i)\, t'\, \varphi(D_{i+1})$ para $i \ne y$, pues $\varphi$ es Relación-T, de modo que sus dimensiones son consecutivas. Por la parte a), $\varphi(D_x) \cong_{\mathcal{A}} \varphi(A)$ y $\varphi(D_y) \cong_{\mathcal{A}} \varphi(B)$. Esto es exactamente lo que pide la Definición \ref{3.D.Definicion u}, luego $\varphi(A) u' \varphi(B)$. Si $x=y$ hay un solo $D_i$ y el argumento es el mismo.
+	\end{azul}
+
+	\item[b $\Leftarrow$)] Supongamos que $\varphi(A) u' \varphi(B)$, con $\gamma(\varphi(A))=x'$ y $\gamma(\varphi(B))=y'$ entonces\\
+	$x' \le y'$, además	para todo $ j \in \{x',\dots,y'\} $, existen $ Y_j \in [j]_\mathcal{A} $ tales que $ Y_{x'} \cong_{\mathcal{A}} \varphi(A)$, $Y_{y'} \cong_{\mathcal{A}} \varphi(B)$ y se cumple que $((x' < y')\wedge(j \ne y') \Rightarrow (Y_j t' Y_{j+1}))) $\\
+	\cambio{4}\nuevo{(También se quitó la inducción sobre $y'-x'$.)}\\
+	\begin{azul}
+	Como $\varphi$ es sobreyectiva, para cada $j$ existe $D_j \in \mathcal{C}$ con $\varphi(D_j)=Y_j$. Si $j \ne y'$, de $\varphi(D_j)\, t'\, \varphi(D_{j+1})$ sale $D_j t D_{j+1}$ por la hipótesis de la Proposición. Por la parte a), de $\varphi(D_{x'}) \cong_{\mathcal{A}} \varphi(A)$ sale $D_{x'} \cong_{\mathcal{C}} A$, y de la misma manera $D_{y'} \cong_{\mathcal{C}} B$. Los $D_j$ forman entonces una cadena de $A$ a $B$ con dimensiones consecutivas, que empieza en $\delta(A)$, y por la Definición \ref{3.D.Definicion u} tenemos $A u B$.
+	\end{azul}
+
+	\item[c)] $\forall A,B \in \mathcal{C}$, vemos que $A u (A\uparrow_\mathcal{C} B)$ y $B u (A\uparrow_\mathcal{C} B)$, por tanto $\varphi(A) u' \varphi(A\uparrow_\mathcal{C} B)$ y $\varphi(B) u' \varphi(A\uparrow_\mathcal{C} B)$ por la parte b) de la presente Proposición. Supongamos que $X \in \mathcal{A}$ tal que $\varphi(A)u'X$ y $\varphi(B)u'X$, entonces como $\varphi$ es sobreyectiva, existe $C \in \mathcal{C}$ tal que $\varphi(C)=X$, por tanto $\varphi(A)u'\varphi(C)$ y $\varphi(B)u'\varphi(C)$, de donde $AuC$ y $BuC$ por hipótesis de la Proposición. De aquí tenemos que $(A \uparrow_\mathcal{C} B) u C$, por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b. Aplicando nuevamente la parte b), tenemos $\varphi(A \uparrow_\mathcal{C} B) u' \varphi(C) \cong_\mathcal{A} X$. Aplicando la Proposición \ref{5.P Propiedad fundamental de Flechas}.a, se cumple que $\varphi(A \uparrow_\mathcal{C} B) \cong_{\mathcal{A}} (\varphi(A) \uparrow_\mathcal{A} \varphi(B))$. 
+	\item[d)] $\forall A,B \in \mathcal{C}$, tal que $\exists m(A,B)$, vemos que $(A\downarrow B)uA$ y que $(A\downarrow B)uB$, luego por la parte b) de esta Proposición vemos que $\varphi(A\downarrow B)u' \varphi(A)$ y $\varphi(A\downarrow B)u' \varphi(B)$, de donde se observa que $u'_*(\varphi(A),\varphi(B)) \ne \emptyset$ y así, por la Proposición \ref{4.P existe m ssi u* no vacio}, tenemos que $\exists m(\varphi(A),\varphi(B))$ y por tanto existe $(\varphi(A) \downarrow_\mathcal{A} \varphi(B))$ por la Definición \ref{5.D.Definiciones de flechas}.a.\\
+	Supongamos que $X \in \mathcal{A}$ tal que $X u' \varphi(A)$ y $X u'\varphi(B)$, entonces como $\varphi$ es sobreyectiva, existe $C \in \mathcal{C}$ tal que $\varphi(C)=X$, por tanto $\varphi(C) u' \varphi(A)$ y $\varphi(C) u' \varphi(B)$, de donde $CuA$ y $CuB$ por hipótesis de esta Proposición. De aquí tenemos que $Cu(A \downarrow_\mathcal{C} B)$, por la Proposición \ref{5.P.Proposiciones basicas de flecha arriba}.b. Aplicando nuevamente la parte b), tenemos\\
+	 $X \cong_\mathcal{A} \varphi(C) u' \varphi(A \downarrow_\mathcal{C} B)$. Aplicando la Proposición \ref{5.P Propiedad fundamental de Flechas}.b, se cumple que\\
+	  $\varphi(A \downarrow_\mathcal{C} B) \cong_{\mathcal{A}} (\varphi(A) \downarrow_\mathcal{A} \varphi(B))$
+\end{proof}
+
+\begin{azul}
+\begin{obs}[Agregada: sobre la hipótesis de la Proposición \ref{14.P Propiedades de Relacion-T inversa y sobreyectiva}] \cambio{5}
+	Si las dos estructuras cumplen los axiomas de este documento, no hace falta pedir la equivalencia $AtB \Leftrightarrow \varphi(A) t' \varphi(B)$. Basta que $\varphi$ sea Relación-T, que $A \cong B$ equivalga a $\varphi(A) \cong \varphi(B)$ y que todo $X \in \mathcal{A}$ sea congruente con algún $\varphi(A)$; el regreso de $t'$ a $t$ es entonces un teorema.
+\end{obs}
+
+\begin{obs}[Agregada: una Relación-T no tiene por qué respetar $\cong$] \cambio{6}
+	Sean $\mathcal{C}=\Q^{\times}$, los racionales no nulos, y $\mathcal{A}=\Q_+$, los positivos. En los dos, $\delta(q)$ es la suma de los exponentes de $\vert q \vert$ en su factorización en primos; en $\Q_+$ se tiene $q\,t'\,r$ si $r=pq$, y en $\Q^{\times}$, $q\,t\,r$ si $r=\pm pq$, con $p$ primo. En $\Q^{\times}$ es $1 \cong -1$. Definimos
+	\[ \varphi(q)=2^{\delta(q)} \text{ si } \delta(q)<0 \text{ o si } \delta(q)=0 \text{ y } q>0, \qquad \varphi(q)=3 \cdot 2^{\delta(q)-1} \text{ en los demás casos.} \]
+	Si $\delta(q)=-1$, entonces $\varphi(q)=1/2$, y sus sucesores van a $1=2 \cdot \frac12$ o a $\frac32=3 \cdot \frac12$. Si $\delta(q)=0$, los sucesores van a $3$, que es $3 \cdot 1$ y $2 \cdot \frac32$. En los demás niveles se multiplica por $2$. Luego $\varphi$ es Relación-T, y sin embargo $\varphi(1)=1 \ncong \frac32=\varphi(-1)$. Para conservar $\cong$ y $u$ hay que pedir que $\varphi$ sea además c-Función.
+\end{obs}
+\end{azul}
+
+
+
+\addcontentsline{toc}{subsection}{Funciones de Conglomerado o c-Funciones}
+\subsection*{Funciones de Conglomerado o c-Funciones}
+
+En la presente subsección, describiremos las c-Funciones, que permitirán hacer una analogía completa con las funciones regulares, en el contexto de Conglomerados y permitirán extender los conceptos que se vayan construyendo para relacionar los conglomerados entre si.
+
+\begin{defi} \label{14.D Funciones de Conglomerado}
+	Con el objetivo de guardar relación directa con la terminología usual, cuidando que el lenguaje estándar usado en las Funciones de Conglomerado sea similar al lenguaje usado en funciones regulares, definimos las \textit{Funciones de Conglomerados} o \textit{c-Funciones} de la siguiente manera \footnote{Solo como referencia, para distinguir los objetos significativos de estudio, utilizaremos un recurso similar de notación como en la Obs 13.8, para no perder contexto.}:
+	\begin{itemize}
+		\item Sean $(\mathcal{C},\delta,t)$ y $(\mathcal{A},\gamma,t')$ Conglomerados de Incidencia, conforme la definición \ref{11.D Conglomerado de Incidencia}.
+		\item Sea $f$ una relación $f \subset \mathcal{C} \times \mathcal{A}$ 
+		\item $\forall A \in \mathcal{C}$, $\exists X \in \mathcal{A}$ tal que $(A,X) \in f$
+		\item si $(A,X), (B,Y) \in f$ tal que $A \cong_\mathcal{C} B$, entonces $X \cong_\mathcal{A} Y$
+	\end{itemize}
+	Con estas condiciones, se denota $\func{f}{\mathcal{C}}{\mathcal{A}}$ y se dice que $f$ es una \textit{Función de Conglomerados} o una \textit{c-Función}.
+\end{defi}
+
+La anterior definición se puede describir en el siguiente gráfico:
+
+	\[ 
+\xymatrix{
+	A \ar@{|-{>}}[r]^{f} \ar@{|-{>}}[d]_{\cong_\mathcal{C}} 
+	& X=f(A) \ar@{|-{>}}[d]^{\cong_\mathcal{A}}\\	
+	B \ar@{|-{>}}[r]^{f}	& Y=f(B)
+}
+\]
+
+
+Asimismo, podemos tomar funciones de Conglomerados en un mismo $\mathcal{C}$, es decir $\func{f}{\mathcal{C}}{\mathcal{C}}$, que cumplan las mismas condiciones citadas:
+\begin{itemize}
+	\item[a)] $\forall A \in \mathcal{C}$, $\exists B \in \mathcal{C}$ tal que $(A,B) \in f$
+	\item[b)] Si $(A,X), (B,Y) \in f$ tal que $A \cong B$, entonces $X \cong Y$
+\end{itemize}
+
+Generalizando un poco, se pueden tomar subconjuntos de $\mathcal{C}$, por ejemplo si $\mathcal{U} \subset \mathcal{C}$ y $\mathcal{V} \subset \mathcal{C}$, podremos tomar una función $\func{f}{\mathcal{U}}{\mathcal{V}}$, que cumpla condiciones similares a las mencionadas. 
+
+\begin{itemize}
+	\item[a)] $\forall A \in \mathcal{U}$, $\exists B \in \mathcal{V}$ tal que $(A,B) \in f$
+	\item[b)] Si $(A,X), (B,Y) \in f$ tal que $A \cong B$, entonces $X \cong Y$
+\end{itemize}
+
+Asimismo, todas las definiciones y proposiciones de la presente sección se mantienen, cuando corresponda, con la restricción $f \subset \mathcal{U} \times \mathcal{V}$.\\
+
+En este caso se denota sin pérdida de generalidad que $f(A) \cong_{\mathcal{A}} f(B) \cong_{\mathcal{A}} X \cong_{\mathcal{A}} Y$
+
+\begin{defi} \label{14.D Tipos de c-Funciones}
+	Sean $(\mathcal{C},\delta, t)$, $(\mathcal{A},\gamma,t')$, $(\mathcal{D},\theta,t'')$ y $(\mathcal{B},\epsilon,t''')$ Estructuras de Conglomerado, sean $\func{f}{\mathcal{C}}{\mathcal{A}}$, $\func{g}{\mathcal{D}}{\mathcal{B}}$ c-Funciones entre las estructuras de conglomerado $\mathcal{C}$ y $\mathcal{A}$, y $\mathcal{D}$ y $\mathcal{B}$ respectivamente. Definimos lo siguiente:
+	\begin{itemize}
+		\item[a)] Se dice que las c-Funciones $f$ y $g$ \textit{Son Congruentes} si se cumple lo siguiente:
+ 		 \item $(\mathcal{C},\delta, t) = (\mathcal{D},\theta,t'')$ y $(\mathcal{A},\gamma,t') = (\mathcal{B},\epsilon,t''')$ como ternas.
+		 \item Para todo $A \in \mathcal{C}$ se tiene que $f(A) \cong_{\mathcal{A}} g(A)$.
+		 \item En este caso se denota $f \cong g$
+		 \item Podemos ver el comportamiento en el siguiente diagrama de objetos:
+			\[ 
+		\xymatrix{
+			A \ar@{|-{>}}[r]^{f} \ar@{|-{>}}[d]_{=} 
+			& X \cong f(A) \ar@{|-{>}}[d]^{\cong}\\	
+			A \ar@{|-{>}}[r]^{g}	& Y \cong g(A)
+		}
+		\]
+		\item[b)] Se dice que la c-Función $f$ es \textit{De Identidad} si se cumple lo siguiente:
+		 \item $(\mathcal{C},\delta, t) = (\mathcal{A},\gamma,t')$ como ternas.
+		 \item Para todo $A \in \mathcal{C}$ se tiene que $f(A) \cong_{\mathcal{C}} A$.
+		 \item En este caso se denota $f := 1_\mathcal{C}$
+		 \item Podemos ver el comportamiento en el siguiente diagrama de objetos:
+	\[ 
+\xymatrix{
+	A \ar@{|-{>}}[r]^{f} \ar@{|-{>}}[d]_{=} 
+	& A \cong f(A) \ar@{|-{>}}[d]^{\cong}\\	
+	A \ar@{|-{>}}[r]^{1_\mathcal{C}}	& A \cong 1_\mathcal{C}(A)
+}
+\]
+		\item[c)] Se dice que la c-Función $f$ es \textit{Invertible} si se cumple lo siguiente:
+		 \item Existe $h \subset \mathcal{A} \times \mathcal{C}$, tal que $(X,A) \in h \Leftrightarrow (A,X) \in f$ es c-Función
+		 \item Para todo $A \in \mathcal{C}$ \cambio{7}\nuevo{y todo $X \in \mathcal{A}$} se tiene que $h(X) \cong_{\mathcal{C}} A \Leftrightarrow$ \quita{$h(A)$} \nuevo{$f(A)$} $\cong_{\mathcal{A}} X$.
+		 \item En este caso se denota $h :=$ \quita{$\varphi^{-1}$} \nuevo{$f^{-1}$}
+		 \item Podemos ver el comportamiento en el siguiente diagrama de objetos:
+	\[ 
+\xymatrix{
+	&A \ar@{|-{>}}[r]^{f} \ar@{|-{>}}[d]_{\cong} 
+	& X \cong f(A) \ar@{|-{>}}[d]^{\cong}\\	
+	&A \cong h(X) & X \ar@{|-{>}}[l]_{h}	 
+}
+\]
+
+		\item[d)] Se dice que las c-Funciones $f$ y $g$ \textit{se pueden componer} si se cumple lo siguiente:
+		\item $(\mathcal{D},\theta,t'') = (\mathcal{A},\gamma,t')$ como ternas.
+		\item Para todo $A \in \mathcal{C}, X \in \mathcal{A}, Z \in \mathcal{B}$ tales que $(A,X) \in f$ y $(X,Z) \in g$, se cumple que la relación $h \subset \mathcal{C} \times \mathcal{B}$ es c-Función entre $\mathcal{C}$ y $\mathcal{B}$ tal que $(A,Z) \in h$ donde $Z \cong_{\mathcal{B}} h(A) \cong_{\mathcal{B}} g(f(A))$, sin pérdida de generalidad.
+		\item En este caso se denota $h := g \circ f$ y se dice que $h$ es \textit{la composición de }$g$ y $f$.
+		\item Podemos ver el comportamiento en el siguiente diagrama de objetos:
+	\[ 
+\xymatrix{
+	A \ar@{|-{>}}[r]^{f} \ar@{|-{>}}[d]_{\cong} \ar@/^2pc/[rr]^{g \circ f}
+	& X \ar@{|-{>}}[r]^{g} 
+	& Z \ar@{|-{>}}[d]^{\cong}\\
+	A \ar@{|-{>}}[rr]^{h} && Z \cong g(f(A))\\
+}
+\]
+
+	\end{itemize}
+\end{defi}
+
+\begin{description}
+	\item[Obs 14.1)] Se puede observar que las c-Funciones tienen el mismo principio que las funciones regulares, excepto por la congruencia que sustituye la igualdad. Esto se debe a que la relación fundamental de identidad en Conglomerados se dá por la congruencia y no por la igualdad.
+	\item[Obs 14.2] En los casos mencionados previamente, no se pierde generalidad al indicar la relación de congruencia, debido a que la Estructura de Conglomerado donde estas relaciones se dan están bien definidas. Solo el caso en que se utiliza el símbolo $\cong$ para relacionar c-Funciones quita de contexto de una Estructura de Conglomerado específica, sin embargo no existe más de una interpretación para su aplicación, conforme fue expresado en las definiciones correspondientes.
+	\item[Obs 14.3] Por otra parte, las c-Funciones tienen la misma connotación conjuntista que las funciones regulares, por tanto, debido a que la construcción de pares ordenados está bien definida en teoría de conjuntos, podremos construir c-Funciones de la misma manera en que se construyen funciones entre conjuntos.
+	\item[Obs 14.4] El producto Cartesiano regular, así como las definiciones y las observaciones anteriores, contemplan tres resultados que son igualmente sencillos de interpretar y probar, tomando en cuenta el Contexto ya descrito de las Estructuras de Conglomerado correspondientes, que no es necesario explicitar:
+	\item Si $f$ es invertible, tal que $h^{-1} \cong f$ entonces $f^{-1} \cong h$
+	\item Si $f$ es invertible, tal que $h^{-1} \cong f$, entonces $(h^{-1})^{-1} \cong h$ y $(f^{-1})^{-1} \cong f$ 
+	\item Si $f$ es invertible, tal que $h^{-1} \cong f$, entonces $h \circ f \cong 1_\mathcal{C}$ y $f \circ h \cong 1_\mathcal{A}$    
+	\item[Obs 14.5] Se observa de la definición que no todas las c-Funciones son funcionesen el sentido conjuntista  y tampoco todas las funciones en el sentido conjuntista son c-Funciones:\\
+	 $X=Y \Rightarrow f(X)=f(Y)$ no equivale a $X \cong_\mathcal{C} Y \Rightarrow f(X) \cong_\mathcal{A} f(Y)$.
+\end{description}
+
+\begin{defi} \label{14.D c-Funciones inyectivas, sobreyectivas y biyectivas}
+	Sean $(\mathcal{C},\delta, t)$, $(\mathcal{A},\gamma,t')$, Estructuras de Conglomerado, sea $\func{f}{\mathcal{C}}{\mathcal{A}}$, c-Función entre $\mathcal{C}$ y $\mathcal{A}$, definimos lo siguiente:
+	\begin{itemize}
+		\item[a)] La c-Función $f$ se dice que es \textit{inyectiva} si para todo $(A,X),(B,Y) \in f$ tal que $X \cong_\mathcal{A} Y$ implica $A \cong_\mathcal{C} B$. Es decir $f(A) \cong_\mathcal{A} f(B) \Rightarrow A \cong_\mathcal{C} B$
+		\item[b)] Se dice que la c-Función $f$ es \textit{Sobreyectiva} si se cumple que Para todo $X \in \mathcal{A}$, existe $A \in \mathcal{C}$ tal que $(A,X) \in f$.
+		\item[c)] Se dice que la c-Función $f$ es \textit{Biyectiva} si se cumple que $f$ es c-Función Inyectiva y Sobreyectiva
+	\end{itemize}
+\end{defi}
+
+\begin{azul}
+\begin{obs}[Agregada] \cambio{8}
+	Si la c-Función se da como una función entre conjuntos, la parte b) se lee módulo $\cong$: para todo $X \in \mathcal{A}$ existe $A \in \mathcal{C}$ con $f(A) \cong_\mathcal{A} X$. Por ejemplo, la inclusión $q \mapsto q$ de $\Q_+$ en $\Q^{\times}$ no toma valores negativos, pero $-q \cong q$, y es biyectiva como c-Función.
+\end{obs}
+\end{azul}
+
+\begin{prop} \label{14.P Funcion-C biyectiva es invertible}
+	Sean $(\mathcal{C},\delta, t)$, $(\mathcal{A},\gamma,t')$, Estructuras de Conglomerado, sea $f \subset \mathcal{C} \times \mathcal{A}$, c-Función entre las estructuras de conglomerado $\mathcal{C}$ y $\mathcal{A}$, entonces tenemos que $f$ es c-Función biyectiva si y solamente si es invertible.
+\end{prop}
+
+\begin{proof}
+	Sean $(\mathcal{C},\delta, t)$, $(\mathcal{A},\gamma,t')$, Estructuras de Conglomerado, sea $f \subset \mathcal{C} \times \mathcal{A}$, Función-C entre las estructuras de conglomerado $\mathcal{C}$ y $\mathcal{A}$, entonces tenemos que:
+	\begin{itemize}
+		\item[$\Rightarrow$)] Supongamos que $f$ es c-Función biyectiva, conforme la Definición \ref{14.D c-Funciones inyectivas, sobreyectivas y biyectivas}.c, entonces tenemos que la c-Función $f$ cumple que $f(A) \cong_\mathcal{A} f(B) \Rightarrow A \cong_\mathcal{C} B$ y que para todo $X \in \mathcal{A}$, existe $A \in \mathcal{C}$ tal que $(A,X) \in f$.\\
+		Esto significa que podemos construir la c-Función $h \subset \mathcal{A} \times \mathcal{C}$, tal que\\
+		$(X,A) \in h \Leftrightarrow (A,X) \in f$, donde, para todo $A \in \mathcal{C}$ se tiene que\\
+		 $h(X) \cong_{\mathcal{C}} A \Leftrightarrow f(A) \cong_{\mathcal{A}} X$, ya que se cumplen las dos condiciones de c-Función para $h$ establecidas en la Definición \ref{14.D Funciones de Conglomerado}.
+		\item[$\Leftarrow$)] Supongamos que $f$ es c-Función invertible conforme la Definición \ref{14.D Tipos de c-Funciones}.c. Entonces existe $h \subset \mathcal{A} \times \mathcal{C}$, tal que $(X,A) \in h \Leftrightarrow (A,X) \in f$, que es c-Función y así para todo $A \in \mathcal{C}$ se tiene que $h(X) \cong_\mathcal{C} A \Leftrightarrow f(A) \cong_\mathcal{A} X$.\\
+		De esta manera se cumple lo siguiente:
+		\item Supongamos $(A,X),(B,Y) \in f$ tal que $X \cong_\mathcal{A} Y$, entonces $f(A) \cong_\mathcal{A} f(B)$, como la relación $h \subset \mathcal{A} \times \mathcal{C}$ cumple la Definición \ref{14.D Funciones de Conglomerado}, entonces tendrá que ser $A \cong_\mathcal{C} B$, que implica, por definición \ref{14.D c-Funciones inyectivas, sobreyectivas y biyectivas}.a que $f$ es Inyectiva.
+		\item Sea $X \in \mathcal{A}$, como $h$ es c-Función existe $A \in \mathcal{C}$ tal que $(X,A) \in h$, pero por Definición \ref{14.D Tipos de c-Funciones}.c de $h$, $(X,A) \in h \Leftrightarrow (A,X) \in f$. De aquí, $f$ cumple la definición \ref{14.D c-Funciones inyectivas, sobreyectivas y biyectivas}.b de c-Función Sobreyectiva.
+	\end{itemize}
+\end{proof}
+
+
+\addcontentsline{toc}{subsection}{Congruencia en relaciones}
+\subsection*{Congruencia en relaciones}
+
+
+\begin{defi} \label{14.D Congruencia en relaciones}
+	Sea $n \in \N$, supongamos que $\forall i \in \{1, \dots, n\}$, $\mathcal{C}_i$ sean Conglomerados de Incidencia y sean $r, s$ relaciones de todos los conglomerados $\mathcal{C}_i$\\
+	Es decir $r,s \subset \mathcal{C}_1 \times \mathcal{C}_2 \times \dots \times \mathcal{C}_n$.	También supongamos que $\forall i \in \{1,2, \dots,n\}$ las congruencias se denotan $\cong_{\mathcal{C}_i}$ en cada $\mathcal{C}_i$.\\
+	Entonces definimos \textit{la congruencia} \cambio{9}\quita{\textit{en las relaciones $r$ y $s$ de}} \nuevo{\textit{entre las $n$-tuplas de}} $\mathcal{C}_1,  \mathcal{C}_2 \dots, \mathcal{C}_n$, como la relación \quita{$\cong_i \subset r \times s$} \nuevo{$\cong$ en $\mathcal{C}_1 \times \dots \times \mathcal{C}_n$} tal que, si $(A_i)_{i=1}^n$, \quita{$(B_i)_{i=1}^k$} \nuevo{$(B_i)_{i=1}^n$} \nuevo{son dos $n$-tuplas}, entonces
+	\[ 
+	(A_i)_{i=1}^n \cong (B_i)_{i=1}^n \Leftrightarrow \forall i \in \{1, \dots, n\}: A_i \cong_{\mathcal{C}_i} B_i 
+	\]
+	\nuevo{Con ella se comparan las $n$-tuplas de $r$ con las de $s$, y también las de una misma relación.}
+\end{defi}
+
+\begin{prop} \label{14.P Congruencia en relaciones es de equivalencia}
+	Con las suposiciones de la Definición \ref{14.D Congruencia en relaciones}, tenemos que la relación \cambio{9}\quita{$\cong \subset r \times s$} \nuevo{$\cong$ en $\mathcal{C}_1 \times \dots \times \mathcal{C}_n$} es de equivalencia\nuevo{, y también lo es restringida a cada $r \subset \mathcal{C}_1 \times \dots \times \mathcal{C}_n$}.
+\end{prop}
+
+\begin{proof}
+	\cambio{9}\nuevo{(Se quitó la repetición de la Definición. Como subconjunto de $r \times s$, la relación solo puede ser reflexiva si $r=s$; por eso se la toma en todo el producto, y su restricción a $r$ hereda las tres propiedades.)}
+
+	Pasemos a la demostración de la proposición:
+	\begin{description}
+		\item[Reflexividad.] Sea $(A_i)_{i=1}^n \in$ \quita{$r$} \nuevo{$\mathcal{C}_1 \times \dots \times \mathcal{C}_n$}, es decir $\forall i \in \{1, \dots, n\}: A_i \in \mathcal{C}_i$\\
+		Por la Proposición \ref{2.P.Cong de eq}.a tenemos que $\forall i \in \{1, \dots, n\}: A_i \cong_{\mathcal{C}_i} A_i$.\\
+		Por tanto $(A_i)_{i=1}^n \cong (A_i)$\nuevo{$_{i=1}^n$} y $\cong$ es Reflexiva.
+		\item[Simetría.] Sean $(A_i)_{i=1}^n$\nuevo{,} $(B_i)_{i=1}^n \in$ \nuevo{$\mathcal{C}_1 \times \dots \times \mathcal{C}_n$}, es decir $\forall i \in \{1, \dots, n\}: A_i, B_i  \in \mathcal{C}_i$\\
+		Si suponemos que $(A_i)_{i=1}^n \cong (B_i)_{i=1}^n$, entonces $\forall i \in \{1, \dots, n\}: A_i \cong_{\mathcal{C}_i} B_i $.\\
+		De allí: $ B_i \cong_{\mathcal{C}_i} A_i $, por la Proposición \ref{2.P.Cong de eq}.b.\\
+		Por tanto $\forall i \in \{1, \dots, n\}: B_i \cong_{\mathcal{C}_i} A_i $, luego $(B_i)_{i=1}^n \cong (A_i)_{i=1}^n$, por tanto $\cong$ es Simétrica.
+		\item[Transitividad.] Sean $(A_i)_{i=1}^n$, $(B_i)_{i=1}^n$, $(C_i)_{i=1}^n \in$ \nuevo{$\mathcal{C}_1 \times \dots \times \mathcal{C}_n$}, \\
+		es decir $\forall i \in \{1, \dots, n\}: A_i, B_i, C_i  \in \mathcal{C}_i$\\
+		Si suponemos que $(A_i)_{i=1}^n \cong (B_i)_{i=1}^n$ y que $(B_i)_{i=1}^n \cong (C_i)_{i=1}^n$, entonces $\forall i \in \{1, \dots, n\}: A_i \cong_{\mathcal{C}_i} B_i $ y $B_i \cong_{\mathcal{C}_i} C_i $.\\
+		De allí: $ A_i \cong_{\mathcal{C}_i} C_i $, por la Proposición \ref{2.P.Cong de eq}.c.\\
+		Por tanto $\forall i \in \{1, \dots, n\}: A_i \cong_{\mathcal{C}_i} C_i $, luego $(A_i)_{i=1}^n \cong (C_i)_{i=1}^n$, por tanto $\cong$ es Transitiva.
+	\end{description}
+\end{proof}
+
+\begin{obs}
+	Se debe aclarar que la relación $\cong$ entre dos objetos que estén en un subconjunto de una estructura de Conglomerado no significa que el mismo subconjunto deba ser un subconglomerado o una subestructura de conglomerado, solo se refiere a propiedades intrínsecas referidas a la Estructura de Conglomerado a la que pertenecen. 
+\end{obs}
+
+
+
+
+\end{document}

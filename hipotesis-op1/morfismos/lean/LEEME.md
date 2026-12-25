@@ -21,6 +21,16 @@ globs = ["Morfismos.+"]
 | `Reticulo` | morfismos reticulares: Ax2, Ax4 y Ax5 pasan a la imagen |
 | `Modelos` | Af K en Lin K, ℚ₊ en Lin K |
 | `HilbertOrden` | grupo I, ventanas generadas y separación |
-| `Axiomas` | `#print axioms` de los 201 resultados; salida en `logs/axiomas-morfismos.log` |
+| `Paralelas` | el paralelismo se ve dentro de `C ⇧ D` (testigos); cuándo una incrustación lo conserva |
+| `ParalelasModelo` | LibreP en DosH K: `2s ∥ 3s` y sus imágenes no lo son, en todo nivel |
+| `Coatomos` | no basta mirar el nivel de `C` y `D` |
+| `Lineal` | aplicaciones lineales, corrimiento |
+| `Automorfismos` | cuáles dan automorfismos de Lin K; no basta pedirlo en un nivel |
+| `DualLin` | `W ↦ W^⊥` en Lin K |
+| `Otros` | criterio del Ax3, proyección, extensión de cuerpos, producto, `W + ⟨v⟩`, Lin K no cabe en ℚ₊ |
+| `Rombo` | `M₃ × ℤ^(ℕ)` en Lin K; rectas con tres puntos |
+| `Defecto` | el defecto de distributividad se conserva |
+| `Metrica` | igualdad métrica hacia atrás; de ℝ a ℚ se pierde III.1 |
+| `Axiomas` | `#print axioms` de los 344 resultados; salida en `logs/axiomas-morfismos.log` |
 
 No hay `sorry`. Los resultados usan solo `propext`, `Classical.choice` y `Quot.sound`.

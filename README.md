@@ -42,7 +42,8 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `espacio-Kn` | Espacio igual a Kⁿ, con coordenadas en el anillo de división |
 | `anillos-fondos` | Comparación de los anillos de coordenadas de ventanas sobre fondos y alturas distintos |
 | `orden-congruencia-Kn` | Orden y congruencia (grupos II y III de Hilbert) en el espacio Kⁿ, en todo nivel |
-| `morfismos` | Qué conserva cada morfismo entre conglomerados, qué axiomas pasan o se reflejan, y dualidad |
+| `morfismos` | Qué conserva cada morfismo entre conglomerados, qué axiomas pasan o se reflejan, cuándo se conserva el paralelismo, y dualidad |
+| `morfismos-corregido` | «Parte 2: morfismos» 2.0 y la Sección 14 de la 6.1, con correcciones marcadas |
 | `no-euclidiana` | Modelos no euclidianos, Klein y asintóticas |
 | `fondos-internos` | Fondos ideales, envolvente modular, modelo de Witt y completación libre |
 | `didactico`, `didactico2` | Versiones didácticas (la segunda, en pausa) |
