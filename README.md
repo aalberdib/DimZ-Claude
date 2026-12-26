@@ -32,6 +32,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `resto`, `secciones11-19`, `abiertos11-19` | Resto del paper frente a la opción 1 |
 | `prop11-2` | Proposición 11.2 (operador p) |
 | `transitividad` | Paralelas por dirección, Playfair y modelo DosH |
+| `teorema-incidencia` | Teorema de Incidencia para toda familia finita, qué falla en la inclusión-exclusión y qué usar en su lugar |
 | `distrib-min`, `sin-rombos` | Distributividad mínima y subretículos sin rombos |
 | `hilbert` | Grupo I de Hilbert generalizado |
 | `orden`, `orden-final`, `orden-linK`, `orden-fondos`, `pasch-axo2` | Grupo II de Hilbert: separación, Pasch, orden en Lin K y entre fondos |
@@ -47,6 +48,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `coordenadas-cartesianas` | Sistemas de ejes y coordenadas cartesianas en todo nivel, solo con incidencia: demostración paso a paso, sección LaTeX y Lean |
 | `no-euclidiana` | Modelos no euclidianos, Klein y asintóticas |
 | `fondos-internos` | Fondos ideales, envolvente modular, modelo de Witt y completación libre |
+| `ejemplos-didacticos` | La escalera, la gradería y otros ejemplos para la versión didáctica: propuesta, muestra dibujada y comprobación de las cuentas |
 | `didactico`, `didactico2` | Versiones didácticas (la segunda, en pausa) |
 
 ## Cómo agregar documentos nuevos
