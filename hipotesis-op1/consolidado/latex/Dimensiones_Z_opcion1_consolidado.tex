@@ -185,7 +185,7 @@ y~\ref{H.S orden congruencia Kn}).
 \begin{itemize}
 \item \textbf{Parte I} (Secciones~\ref{sec.estructura}--\ref{sec.sistema}): la preestructura y la
 normalización de $t$, los cinco axiomas con sus consecuencias inmediatas (operadores
-$\Up$ y $\Dn$, forma completa del Ax3, dirección común y fórmula unificada), la propiedad
+$\Up$ y $\Dn$, forma completa del Ax3, dirección común, fórmula unificada y distancia de niveles), la propiedad
 fundamental de la congruencia, la base mínima y la independencia.
 \item \textbf{Parte II} (Secciones~\ref{sec.hilbert}--\ref{sec.ordenfondos}): geometría. Grupo I de
 Hilbert sobre un fondo de nivel arbitrario (teorema del sistema mínimo). Desargues vale en todo plano
@@ -886,6 +886,61 @@ en $\mathrm{Dir}(A,B)$ en el nivel $\min\{\delta A,\delta B\}$, que es el máxim
 $\delta A=\delta B=d(A,B)$, un par \nsnombre\ de ese nivel debajo de $A$ y $B$ es congruente con
 $(A,B)$. d) sale del Teorema~\ref{6.T Ax5 derivado}.
 \end{proof}
+
+\subsection{La distancia de niveles}\label{sec.rho}
+
+\begin{defi}[Distancia de niveles] \label{6.D rho}
+Para $A,B\in\C$ de cualquier nivel, $\rho(A,B)=2M(A,B)-\delta A-\delta B$.
+\end{defi}
+\Lean{HilbertIIIV.rho, rhoN}
+
+\noindent $\rho$ está definida para todo par, con $m$ o sin él, porque $M$ siempre existe (Ax2). Mide
+cuánto hay que subir desde $A$ y desde $B$ hasta $A\Up B$.
+
+\begin{teo}[$\rho$ es una métrica] \label{6.T rho}
+Con Ax2 y Ax4, para objetos $A,B,C$ de cualquier nivel, también negativo:
+\begin{itemize}
+\item[a)] $\rho(A,B)\ge0$, $\rho(A,B)=\rho(B,A)$, $\rho(A,B)=0$ si y solo si $A\cong B$, y
+$\rho(A,C)\le\rho(A,B)+\rho(B,C)$. Así $\rho$ es una métrica en $\C/{\cong}$.
+\item[b)] Si existe $m(A,B)$, $\rho(A,B)=M(A,B)-m(A,B)$. Con Ax5,
+$\rho(A,B)=(\delta A-\mu(A,B))+(\delta B-\mu(A,B))$, con $\mu$ el ínfimo ideal
+(Definición~\ref{6.D mu}).
+\item[c)] $\rho(A,B)=\rho(A,A\Up B)+\rho(A\Up B,B)$, y si existe $m(A,B)$, también
+$\rho(A,B)=\rho(A,A\Dn B)+\rho(A\Dn B,B)$.
+\item[d)] $|\delta A-\delta B|\le\rho(A,B)$ y $\rho(A,B)\equiv\delta A-\delta B\pmod 2$.
+\item[e)] Si $A\,u\,B$, $\rho(A,B)=\delta B-\delta A$; si $A\,u\,B\,u\,C$, $\rho(A,C)=\rho(A,B)+\rho(B,C)$; y
+para todo $n\ge0$ hay objetos encima y debajo de $A$ a distancia $n$.
+\end{itemize}
+\end{teo}
+\Lean{rho\_nonneg, rho\_symm, rho\_eq\_zero\_iff, rho\_triangulo, rho\_eq\_sup\_sub\_inf, rho\_mu, rho\_por\_arriba, rho\_por\_abajo, rho\_cota\_niveles, rho\_paridad, rho\_cadena, rho\_aditiva, rho\_transporte}
+\begin{proof}[Idea]
+a) Como $M(A,B)\ge\max\{\delta A,\delta B\}$, $\rho\ge0$, y $\rho=0$ fuerza $A\cong A\Up B\cong B$. Para la
+desigualdad triangular, $B$ es cota inferior común de $A\Up B$ y $B\Up C$, así que existe su ínfimo
+$D$, que está encima de $B$. Por el Ax4,
+$\delta\big((A\Up B)\Up(B\Up C)\big)=M(A,B)+M(B,C)-\delta D\le M(A,B)+M(B,C)-\delta B$, y $A\Up C$ está
+debajo de ese objeto. b) Con $m$ es el Ax4; con Ax5 es la fórmula unificada
+(Teorema~\ref{6.T formula unificada}). c), d) y e) son cuentas con $\delta$.
+\end{proof}
+
+\begin{teo}[$\rho$ cuenta pasos de $t$] \label{6.T rho pasos}
+Un \textit{paso} es un par $X,Y$ con $X\,t\,Y$ o $Y\,t\,X$. Con Ax2 y Ax4, todo camino de $n$ pasos
+de $A$ a $B$ cumple $n\ge\rho(A,B)$, y hay un camino de exactamente $\rho(A,B)$ pasos, que sube de $A$
+a $A\Up B$ y baja a $B$.
+\end{teo}
+\Lean{HilbertIIIV.Paso, rho\_paso, Camino, rho\_le\_camino}
+\begin{proof}[Idea]
+Un paso mide $1$, y la desigualdad triangular da la cota. El camino que la alcanza son las dos
+familias de la Definición~\ref{3.D u}, de $A$ a $A\Up B$ y de $B$ a $A\Up B$, con
+$(M(A,B)-\delta A)+(M(A,B)-\delta B)=\rho(A,B)$ pasos. Esta última parte está escrita y no en Lean.
+\end{proof}
+
+\begin{obs}[Lo que $\rho$ no da] \label{6.O rho}
+Dos puntos distintos sobre un mismo fondo, de cualquier nivel, están a distancia $2$
+(\lean{rho\_puntos}). Dentro de una ventana $\rho$ es discreta y no puede dar la igualdad de segmentos
+de Hilbert, que es un dato del modelo (Subsección~\ref{H.S congruencia}). Tampoco hay completitud entre
+niveles: una sucesión estrictamente decreciente de objetos no tiene cota inferior, porque los
+niveles bajan al menos uno en cada paso (\lean{sin\_cota\_inferior}).
+\end{obs}
 
 \subsection{El Ax3 en todo nivel}\label{sec.ax3completo}
 
@@ -2777,7 +2832,8 @@ y dos objetos no secantes con $m$ son congruentes.
 \end{proof}
 
 \begin{obs}[La existencia no se decide]
-Sobre un fondo que es objeto, la parte a) falla en todo modelo (Corolario~\ref{NE.C sin paralelas}):
+Sobre un fondo que es objeto, la parte a) falla en todo modelo (Corolario~\ref{NE.C sin paralelas},
+\lean{playfair\_fondo\_imposible}):
 dos rectas de un plano sobre él siempre se cortan (Proposición~\ref{O.P corte}). Sobre un fondo ideal
 (Definición~\ref{NE.D fondo}) el sistema mínimo no la decide: vale en $\Af\K$ sobre la cola $S_a$,
 $a\le0$, donde $\pll$ es el paralelismo afín usual (Teorema~\ref{NE.T afin}), y falla en el modelo de
@@ -4259,7 +4315,8 @@ el Teorema~\ref{OF.T caract O1} da (O1).
 de Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 de la tabla del Teorema~\ref{6.T independencia} (corbata, hexágono y
 gancho por $\Zfin$, Modelo~\ref{M.prod}, y las cajas, Modelo~\ref{M.cajas}) los intervalos por encima
 de un fondo son intervalos de $\Zfin$ o de un producto de un orden finito pequeño con $\Zfin$, y toda
-recta tiene a lo sumo dos puntos (observación escrita, no formalizada); la relación vacía cumple
+recta tiene a lo sumo dos puntos, porque esos intervalos son retículos distributivos y en un retículo
+distributivo ninguna recta tiene tres puntos (\lean{distributivo\_dos\_puntos}); la relación vacía cumple
 (O1) y (O2) y la independencia de esos axiomas se mantiene con el orden. Para Ax1 la independencia también se mantiene, con el orden leído en el cociente, como en todo
 el texto (Observación~\ref{AO.O lectura} y Teorema~\ref{AO.T independencia}).
 \end{obs}
@@ -7977,6 +8034,8 @@ Teorema~\ref{9.T fundamental} & \lean{Dimz.Congruencia.fundamental}, \lean{funda
 Proposición~\ref{6.P Ax4} & \lean{ley\_cadenas}, \lean{ley\_modular\_dedekind} \\ \hline
 Teorema~\ref{6.T Ax5 derivado} & \lean{axDireccion\_iff\_ax5i} \\ \hline
 Teorema~\ref{6.T formula unificada} & \lean{formula\_unificada}, \lean{formula\_unificada\_minimo} \\ \hline
+Definición~\ref{6.D rho}, Teorema~\ref{6.T rho} & \lean{HilbertIIIV.rho}, \lean{rhoN}, \lean{rho\_nonneg}, \lean{rho\_symm}, \lean{rho\_eq\_zero\_iff}, \lean{rho\_triangulo}, \lean{rho\_eq\_sup\_sub\_inf}, \lean{rho\_mu}, \lean{rho\_por\_arriba}, \lean{rho\_por\_abajo}, \lean{rho\_cota\_niveles}, \lean{rho\_paridad}, \lean{rho\_cadena}, \lean{rho\_aditiva}, \lean{rho\_transporte} \\ \hline
+Teorema~\ref{6.T rho pasos}, Observación~\ref{6.O rho} & \lean{Paso}, \lean{rho\_paso}, \lean{Camino}, \lean{rho\_le\_camino}, \lean{rho\_puntos}, \lean{sin\_cota\_inferior} \\ \hline
 Corolario~\ref{6.C fuertes}, Proposición~\ref{6.P nosecantes} & \lean{MValO\_sin\_m}, \lean{sin\_m\_fuerte\_iff}, \lean{paraleloO\_iff\_ax5}, \lean{paralelas\_bajo\_m} \\ \hline
 Proposición~\ref{6.P cadenas general} & \lean{ley\_cadenas\_general}, \lean{caso\_mixto} \\ \hline
 Lema~\ref{6.L pred secante}, Teorema~\ref{6.T construccion a} & \lean{pred\_secante}, \lean{ax3aSec\_de\_uno}, \lean{ax3a\_iff\_uno}, \lean{minimo\_secante}, \lean{ax3a\_de\_uno\_secante} \\ \hline
