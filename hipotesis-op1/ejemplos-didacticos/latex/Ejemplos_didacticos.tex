@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1in,headheight=14pt]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{float,enumitem,longtable,array,booktabs,xcolor,caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Dimensiones en $\mathbb{Z}$: ejemplos para la versión didáctica}}
+\fancyhead[R]{\footnotesize\thepage}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2.5em
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\newcommand{\Up}{\mathbin{\uparrow}}\newcommand{\Dn}{\mathbin{\downarrow}}
+\newcommand{\pll}{\parallel}\newcommand{\ns}{\mathrel{\asymp}}
+\newcommand{\gen}[1]{\langle #1\rangle}\newcommand{\f}[2]{#1/#2}
+% Caja: la imagen, y siempre su límite
+\newtcolorbox{imagen}[1]{breakable,enhanced,colback=orange!4,colframe=orange!65!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={La imagen: #1},fonttitle=\bfseries\small}
+\newcommand{\limite}{\par\smallskip\textbf{Hasta dónde llega.} }
+\newtcolorbox{negativos}{breakable,enhanced,colback=green!3,colframe=green!40!black,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,title={En niveles negativos},fonttitle=\bfseries\small}
+% Gradería: \grada{x izquierda}{x derecha}{altura}{etiqueta}
+\colorlet{piso}{brown!18}\colorlet{canto}{brown!45}
+\newcommand{\grada}[4]{\fill[piso] (#1,#3-0.10) rectangle (#2,#3+0.10);
+  \fill[canto] (#1,#3-0.18) rectangle (#2,#3-0.10);
+  \node[left,font=\footnotesize,gray!60!black] at (#1-0.05,#3) {$#4$};}
+\tikzset{lugar/.style={circle,fill=black,inner sep=1.5pt},
+  paso/.style={-{Stealth[length=5pt]},shorten >=2pt,shorten <=2pt,thick,blue!60!black},
+  ruta/.style={paso,very thick,orange!85!black},
+  noc/.style={-{Stealth[length=5pt]},shorten >=2pt,shorten <=2pt,thick,dashed,red!70!black},
+  sube/.style={paso,very thick,teal!70!black},
+  et/.style={font=\footnotesize,inner sep=1.5pt,fill=white,fill opacity=0.9,text opacity=1,rounded corners=1pt}}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries La escalera y otros ejemplos}\\[4pt]
+{\large Propuesta y muestra para la versión didáctica de \textit{Dimensiones en $\Z$}}\\[4pt]
+{\small Teoría de Andrés Alberdi Baptista. Sistema de la opción 1. 26 de diciembre de 2026}
+\end{center}
+
+\section{La propuesta en una página}
+
+La escalera de las presentaciones explica muy bien tres cosas: que cada clase es un peldaño, que $t$ es
+subir uno y que no hay piso ni techo. Se queda corta en lo que sigue, porque en una escalera de mano hay
+un solo camino, y en un conglomerado hay muchos. La propuesta es ensancharla:
+
+\begin{enumerate}
+\item \textbf{De la escalera a la gradería.} Se empieza con la escalera de mano y se pasa enseguida a una
+\textit{gradería ancha}, donde cada peldaño tiene muchos lugares y de cada lugar salen y llegan varios
+pasos. Con ese único dibujo se explican $t$, $u$, $\cong$, $m$, $M$, $\Up$, $\Dn$, los axiomas Ax2 a Ax5
+y los rombos. El artículo conceptual de 2022 ya lo anuncia: ``no se tiene solamente un peldaño simple''.
+\item \textbf{El ojo y la foto}, para los fondos, las ventanas y las paralelas. Es la ``proyección inversa''
+de las láminas, con un cambio: todas las rectas pasan por un mismo ojo.
+\item \textbf{Cada imagen lleva su límite.} En la caja de cada ejemplo, la última línea dice hasta dónde
+llega la imagen, para que nadie la tome por una prueba.
+\item \textbf{Cada imagen se dibuja también en niveles negativos}, con objetos concretos. Ninguna de las
+que se proponen necesita que el nivel sea positivo ni agrega axiomas.
+\end{enumerate}
+
+\noindent Dos hallazgos de la revisión de las láminas:
+\begin{itemize}
+\item \textbf{La opción 1 ya estaba en las presentaciones.} En la sesión de diciembre de 2017 (p.~34) y en
+la reseña de 2018 (p.~19), $M(A,B)$ se define como el \textit{mínimo} de los niveles que están sobre
+$A$ y $B$, que es la opción 1. Desde el XXIII Congreso (2022) se define por la fórmula y el mínimo queda como propiedad. En la gradería, $M$ es el primer descanso donde los dos caminos se
+encuentran: la escalera explica mejor esta definición que la fórmula $M=\delta A+\delta B-m$.
+\item \textbf{Una lámina necesita corrección.} En ``Alabeo'' (2018, p.~13 y 14), las rectas $(x,0,0,0)$ y
+$(0,y,1,1)$ aparecen generando un espacio de dimensión 4. Generan uno de dimensión 3. La
+Sección~\ref{alabeo} da un ejemplo que sí funciona.
+\end{itemize}
+
+\section{Las imágenes que ya existen}
+
+Se revisaron una por una las láminas de las presentaciones de 2017 a 2025, el artículo conceptual de 2022
+y el documento conceptual de 2025. La página es la del PDF. ``Sirve para'' y ``se corta en'' se juzgan
+frente al sistema vigente: Ax3 por predecesores y sucesores, $M$ por el orden y paralelas por dirección.
+
+{\small
+\begin{longtable}{L{2.8cm}L{3.8cm}L{3.6cm}L{4.2cm}}
+\toprule
+\textbf{Imagen} & \textbf{Dónde está} & \textbf{Sirve para} & \textbf{Se corta en}\\ \midrule
+\endhead
+\textbf{Escalera de mano} con $+$, $0$ y $-$ &
+Jornadas Académicas 2022, p.~24; LV Aniversario 2022, p.~10; UMSS 2023, p.~11; Seminario 2024, p.~14.
+Escrita en el artículo de 2022 y en el documento de 2025 &
+Clases, $\delta$, $t$, $u$, niveles sin piso ni techo &
+Hay un solo camino: no muestra que dos objetos puedan no estar relacionados, ni $\cong$, ni $m$ y $M$\\
+\textbf{La grilla}: líneas horizontales, objetos y flechas &
+Casi todas desde octubre de 2017; con ese nombre en 2025, p.~61 a 64 &
+Todo el sistema; es la gradería vista de frente &
+Con letras generales el lector no puede hacer cuentas: conviene poner objetos concretos\\
+\textbf{Punto, segmento, cuadrado, cubo} y cubos de dimensión 4 y 5 &
+Alabeo 2018, p.~2; Reseña 2018, p.~2; Jornadas 2022, p.~3; LV Aniversario, p.~3; UMSS 2023, p.~4;
+Seminario 2024, p.~7 &
+La idea de dimensión. Leído de otro modo, el cubo es una ventana (Sección~\ref{cubo}) &
+Los objetos de la teoría son rectas y planos completos, no figuras con borde\\
+\textbf{El vacío en $-1$}, ``convención'' &
+Jornadas 2022, p.~5; LV Aniversario, p.~5; UMSS 2023, p.~6; Seminario 2024, p.~9 &
+Preguntar qué hay a la izquierda del cero &
+El vacío es uno solo, y en el nivel $-1$ hay infinitos objetos. Con paralelas da $1+1+1=3$, y generan un plano\\
+\textbf{Proyección inversa}: puntos como rectas ``de lado'' &
+Reseña 2018, p.~4 y 5; Jornadas 2022, p.~7; LV Aniversario, p.~7; UMSS 2023, p.~9; Seminario 2024, p.~12 &
+Un punto puede tener ``partes'': cambiar de fondo &
+La propia lámina marca ``2 en uno'': dos rectas dan el mismo punto. Se arregla con un ojo (Sección~\ref{ojo})\\
+\textbf{Alabeo} y $\dim R+\dim S-\dim(R\cap S)$ &
+Alabeo 2018, p.~3 a 15 &
+Ax4 y pares sin $m$ &
+$R\cap S=\emptyset$ no es un objeto; el número correcto es $\mu$. Falla el doble alabeo en $\R^4$\\
+\textbf{Nube y óvalo} de objetos con flecha a $\Z$ &
+Jornadas 2022, p.~11; XXIII Congreso 2022, p.~7; XXIV Congreso 2023, p.~19; XXVI Congreso 2025, p.~9 &
+$\delta$ y la partición en clases &
+No muestra la relación $t$\\
+\textbf{Órbitas}: abanico hacia arriba y hacia abajo &
+Diciembre de 2017, p.~32; XXIII Congreso, p.~15 a 17 &
+$u^*$ y $u_*$: un reloj de arena con $A$ en la cintura &
+Fuera del reloj también hay objetos (Ax3)\\
+\textbf{Tres rectas por un punto}, en un plano y en el espacio &
+XXIV Congreso 2023, p.~12 a 17 &
+Es exactamente un rombo (Sección~\ref{rombo}) y su versión sin rombo &
+Allí se usa para el Teorema de Dimensiones Incidentes, sin decir que la distributividad falla\\
+\textbf{$\Q_+$}: factores primos &
+XXIII Congreso, p.~33; UMSS 2023 y Seminario 2024, p.~41; XXVI Congreso, p.~36 &
+Poner números a la gradería en todo nivel &
+No tiene pares sin $m$ ni rombos: hacen falta otros dos modelos\\
+\bottomrule
+\end{longtable}}
+
+\noindent ``Caminando por los Conglomerados'', el título del seminario de 2024, encaja con la gradería: los
+objetos son lugares, y las relaciones, caminos.
+
+\section{Muestra: así quedarían en la versión didáctica}
+
+Los objetos de los dibujos son de modelos que cumplen todo el sistema, salvo donde se dice lo contrario. En
+$\Q_+$ se sube un nivel multiplicando por un primo, y el nivel es la cantidad de primos del numerador
+menos la del denominador: $\f1{30}$ está en el nivel $-3$. Las cuentas se comprobaron con un programa.
+
+\subsection{De la escalera a la gradería: clases, $\delta$ y niveles negativos}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.92]
+% escalera de mano
+\begin{scope}
+\draw[line width=2.2pt,gray!70] (0,-0.55)--(0.75,5.05); \draw[line width=2.2pt,gray!70] (1.15,-0.55)--(1.9,5.05);
+\foreach \k/\l in {0/-3,1/-2,2/-1,3/0,4/1}{
+ \pgfmathsetmacro{\y}{\k*1.05+0.15}\pgfmathsetmacro{\dx}{0.75*(\y+0.55)/5.6}
+ \draw[line width=1.8pt,gray!70] (\dx,\y)--(\dx+1.15,\y); \node[left,font=\footnotesize] at (\dx-0.1,\y) {$\l$};}
+\draw[-{Stealth},thick] (2.25,3.7)--(2.4,4.9) node[midway,right,font=\small]{$+$};
+\draw[-{Stealth},thick] (1.75,0.75)--(1.6,-0.45) node[midway,right,font=\small]{$-$};
+\node[font=\small] at (1,-1.1) {escalera de mano};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\foreach \k/\l in {0/-3,1/-2,2/-1,3/0,4/1}{\grada{0}{8.6}{\k*1.05+0.15}{\l}}
+\foreach \n/\x/\y in {a/2/0.15,b/5.6/0.15,c/1/1.2,d/3.8/1.2,e/6.2/1.2,g/1/2.25,h/3.8/2.25,i/6.2/2.25,j/2.4/3.3,k/6.2/3.3,l/2.4/4.35,m/6.2/4.35}
+ {\node[lugar] (\n) at (\x,\y) {};}
+\foreach \a/\b in {a/c,a/d,b/d,b/e,c/g,d/h,e/i,g/j,h/j,i/k,j/l,k/m}{\draw[paso] (\a)--(\b);}
+\foreach \n/\t/\po in {a/{\f1{30}}/right,b/{\f1{42}}/right,c/{\f1{15}}/right,d/{\f16}/right,e/{\f1{21}}/right,g/{\f15}/right,h/{\f12}/right,
+ i/{\f5{21}}/right,j/1/right,k/{\f57}/right,l/3/right,m/{\f{15}7}/right}{\node[et,\po=5pt] at (\n) {$\t$};}
+\foreach \y in {0.15,1.2,2.25,3.3,4.35}{\node at (8.2,\y) {$\cdots$};}
+\node at (4.3,5.0) {$\vdots$}; \node at (4.3,-0.4) {$\vdots$};
+\node[font=\small] at (4.3,-1.1) {gradería: muchos lugares por peldaño (en $\Q_+$)};
+\end{scope}
+\end{tikzpicture}
+\caption{La misma idea, ensanchada. El número del peldaño es $\delta$.}\label{fig:grad}
+\end{figure}
+
+\begin{imagen}{la gradería}
+Cada clase $[x]$ es un peldaño, y $\delta$ dice en qué peldaño está cada lugar. Ningún peldaño es el
+primero: los niveles negativos son como los sótanos de un edificio, el $-3$ es un piso como cualquier otro.
+Los pasos unen lugares de peldaños vecinos, y no todos: esa es la relación $t$.
+\limite El dibujo muestra pocos lugares; en un modelo, cada peldaño tiene infinitos lugares no congruentes.
+La altura cuenta pasos, no metros.
+\end{imagen}
+
+\subsection{Subir uno, subir varios: $t$, $u$ y las ventanas}\label{cubo}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\foreach \k/\l in {0/-3,1/-2,2/-1,3/0}{\grada{-0.4}{6.4}{\k*1.35}{\l}}
+\node[lugar] (o) at (3,0) {};\node[lugar] (T) at (3,4.05) {};
+\foreach \n/\x in {p2/0.6,p3/3,p5/5.4}{\node[lugar] (\n) at (\x,1.35) {};}
+\foreach \n/\x in {l23/0.6,l25/3,l35/5.4}{\node[lugar] (\n) at (\x,2.7) {};}
+\draw[paso](o)--(p3);\draw[paso](o)--(p5);\draw[paso](p2)--(l25);\draw[paso](p3)--(l23);\draw[paso](p3)--(l35);
+\draw[paso](p5)--(l25);\draw[paso](p5)--(l35);\draw[paso](l25)--(T);\draw[paso](l35)--(T);
+\draw[ruta](o)--(p2);\draw[ruta](p2)--(l23);\draw[ruta](l23)--(T);
+\draw[noc] (p2) to[bend right=14] node[pos=0.80,below right,font=\footnotesize,red!70!black]{no} (l35);
+\foreach \n/\t/\po in {o/{\f1{30}}/below,p2/{\f1{15}}/below left,p3/{\f1{10}}/below right,p5/{\f16}/below right,l23/{\f15}/above left,l25/{\f13}/above right,l35/{\f12}/above right,T/1/above}
+ {\node[et,\po=3pt] at (\n) {$\t$};}
+\end{scope}
+\begin{scope}[xshift=8.4cm,yshift=0.6cm,scale=1.15]
+\coordinate (a) at (0,0);\coordinate (b) at (2,0);\coordinate (c) at (0,2);\coordinate (d) at (2,2);
+\coordinate (a') at (0.8,0.65);\coordinate (b') at (2.8,0.65);\coordinate (c') at (0.8,2.65);\coordinate (d') at (2.8,2.65);
+\draw[thick,blue!60!black] (b)--(d)--(c) (b)--(b')--(d')--(c')--(c) (d)--(d') ;
+\draw[thick,blue!60!black] (a')--(b') (a')--(c') (a)--(a') ;
+\draw[very thick,orange!85!black] (a)--(b);\draw[very thick,orange!85!black] (b)--(d);\draw[very thick,orange!85!black] (d)--(d');
+\foreach \p/\t/\po in {a/{\f1{30}}/below,b/{\f1{15}}/below,c/{\f1{10}}/left,a'/{\f16}/above left,d/{\f15}/below right,b'/{\f13}/right,c'/{\f12}/above,d'/{1}/above right}
+ {\fill (\p) circle (1.4pt);\node[et,\po=3pt] at (\p) {$\t$};}
+\node[font=\small] at (1.4,-0.75) {el mismo dibujo, como cubo};
+\end{scope}
+\end{tikzpicture}
+\caption{La ventana entre $\f1{30}$ y $1$ en $\Q_+$, toda en niveles $-3$ a $0$. En naranja, una de las seis
+rutas. De $\f1{15}$ no se sube a $\f12$, aunque $\f12$ esté más arriba.}\label{fig:cubo}
+\end{figure}
+
+\begin{imagen}{caminar por la gradería}
+$A\,t\,B$ es subir un peldaño. $A\,u\,B$ es que haya un camino que solo sube, de cero o más pasos. Entre
+dos lugares puede haber varias rutas, y todas tienen el mismo número de pasos: $\delta B-\delta A$. Y puede
+no haber ninguna: estar más arriba no es estar encima.
+
+Los lugares entre un punto de partida (el \textit{fondo}) y uno de llegada forman una \textit{ventana}. El
+cubo de las láminas es una ventana de altura 3: sus aristas son los pasos de $t$. El cubo de dimensión 4 es la
+ventana entre $\f1{210}$ y $1$, y así sucesivamente.
+\limite No todas las ventanas son cubos: eso pasa en $\Q_+$ si los primos no se repiten. En los subespacios de
+$\R^n$ hay infinitos lugares en cada peldaño intermedio.
+\end{imagen}
+
+\subsection{Dos lugares con las mismas llegadas: congruencia}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.95]
+\grada{-0.6}{10}{0}{-4}\grada{-0.6}{10}{1.6}{-3}
+\foreach \n/\x/\t in {a/0.5/{\pm\f1{60}},b/2.8/{\pm\f1{90}},c/5.1/{\pm\f1{210}},d/8.3/{\pm\f1{84}}}
+ {\node[lugar] (\n) at (\x,0) {};\node[et,below] at (\x,-0.18) {$\t$};}
+\foreach \n/\x/\t in {A/1.5/{\f1{30}},B/4.0/{-\f1{30}},C/7.3/{\f1{42}}}{\node[lugar] (\n) at (\x,1.6) {};\node[et,above] at (\x,1.78) {$\t$};}
+\foreach \x in {a,b,c}{\draw[paso] (\x)--(A);\draw[paso,teal!70!black] (\x)--(B);}
+\draw[paso] (c)--(C);\draw[paso] (d)--(C);
+\node at (6.6,0.0) {$\cdots$};\node at (9.6,0) {$\cdots$};
+\draw[<->,thick,gray] (1.5,2.32) to[bend left=22] node[above,font=\small]{$\cong$} (4.0,2.32);
+\end{tikzpicture}
+\caption{En $\Q^\times$, $\f1{30}$ y $-\f1{30}$ son lugares distintos con las mismas llegadas. $\f1{42}$ comparte una
+con ellos, y no todas.}\label{fig:cong}
+\end{figure}
+
+\begin{imagen}{las mismas llegadas}
+Para saber si dos lugares del mismo peldaño son ``el mismo'' no hace falta mirarlos: se mira desde dónde se
+llega a cada uno. Si las llegadas coinciden, son congruentes. El Ax1 dice que entonces también coinciden las salidas.
+\limite Estar en el mismo peldaño no es ser congruentes: eso solo dice $\delta A=\delta B$.
+\end{imagen}
+
+\subsection{Dónde se encuentran dos caminos: $m$, $M$, $\Dn$, $\Up$, Ax2 y Ax4}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+\foreach \k/\l in {0/-5,1/-4,2/-3,3/-2,4/-1,5/0}{\grada{0}{6.6}{\k*0.95}{\l}}
+\node[lugar] (D) at (3,0) {};
+\node[lugar] (A) at (1,1.9) {};
+\node[lugar] (B) at (5,2.85) {};
+\node[lugar] (E) at (3,4.75) {};
+\coordinate (a1) at (2,0.95);\coordinate (b1) at (3.67,0.95);\coordinate (b2) at (4.33,1.9);
+\coordinate (c1) at (1.67,2.85);\coordinate (c2) at (2.33,3.8);\coordinate (d1) at (4,3.8);
+\foreach \p in {a1,b1,b2,c1,c2,d1}{\fill (\p) circle (1.3pt);}
+\draw[sube](D)--(a1);\draw[sube](a1)--(A);\draw[ruta](D)--(b1);\draw[ruta](b1)--(b2);\draw[ruta](b2)--(B);
+\draw[ruta](A)--(c1);\draw[ruta](c1)--(c2);\draw[ruta](c2)--(E);\draw[sube](B)--(d1);\draw[sube](d1)--(E);
+\node[et,below] at (3,-0.22) {$A\Dn B=\f1{2310}$};\node[et,above] at (3,4.9) {$A\Up B=1$};
+\node[et] at (2.15,1.98) {$A=\f1{385}$};\node[et,right] at (5.12,2.93) {$B=\f16$};
+\node[et,text=teal!70!black] at (1.15,0.98) {2 pasos};\node[et,text=teal!70!black] at (4.95,4.05) {2 pasos};
+\node[et,text=orange!85!black] at (5.1,1.45) {3 pasos};\node[et,text=orange!85!black] at (1.05,3.42) {3 pasos};
+\end{scope}
+\begin{scope}[xshift=9cm,yshift=0.6cm]
+\foreach \k/\l in {0/-3,1/-2,2/-1}{\grada{0}{4}{\k*1.5}{\l}}
+\node[lugar,label={[et]below:$A$}] (A) at (1,0) {};\node[lugar,label={[et]below:$B$}] (B) at (3,0) {};
+\node[lugar,label={[et]above left:$C$}] (C) at (1,1.5) {};\node[lugar,label={[et]above right:$D$}] (Dd) at (3,1.5) {};
+\node[lugar] (T) at (2,3) {};
+\draw[paso](A)--(C);\draw[paso](A)--(Dd);\draw[paso](B)--(C);\draw[paso](B)--(Dd);\draw[paso](C)--(T);\draw[paso](Dd)--(T);
+\node[font=\small,align=center] at (2,-1.15) {el Ax2 prohíbe esto:\\dos primeros encuentros};
+\end{scope}
+\end{tikzpicture}
+\caption{Izquierda: en $\Q_+$, los tramos opuestos tienen los mismos pasos. Derecha: el modelo de la corbata, que
+falla el Ax2.}\label{fig:Mm}
+\end{figure}
+
+\begin{imagen}{el último cruce y el primer encuentro}
+Dos personas están en $A$ y en $B$. $m(A,B)$ es el peldaño más alto desde el que se puede llegar a las
+dos; $M(A,B)$, el peldaño más bajo donde pueden encontrarse subiendo. El Ax2 pide que ese primer
+encuentro sea un solo lugar, $A\Up B$, y que todo encuentro posterior pase por él.
+
+El Ax4 dice que los tramos opuestos miden igual: de $A\Dn B$ a $A$ hay tantos pasos como de $B$ a
+$A\Up B$. En la figura, $M-\delta B=\delta A-m=2$, es decir, $0=-3-2-(-5)$.
+\limite El encuentro es el primero para \textit{los dos}, no el más cercano a uno de ellos. Y un par puede no tener
+último cruce: es el caso de la Sección~\ref{sinm}.
+\end{imagen}
+
+\subsection{Siempre hay otra entrada y otra salida: Ax3}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\grada{0}{6}{0}{-2}\grada{0}{6}{1.7}{-1}
+\node[lugar] (A) at (1.5,0) {};\node[et,below] at (1.5,-0.18) {$A=\f1{15}$};
+\node[lugar] (C) at (4.5,0) {};\node[et,below] at (4.5,-0.18) {$C=\f1{35}$};
+\node[lugar] (D) at (1.5,1.7) {};\node[et,above] at (1.5,1.8) {$D=\f7{15}$};
+\node[lugar] (B) at (4.5,1.7) {};\node[et,above] at (4.5,1.8) {$B=\f15$};
+\draw[paso](A)--(B);\draw[ruta](C)--(B) node[midway,right,font=\footnotesize]{otra entrada};\draw[sube](A)--(D) node[midway,left,font=\footnotesize]{otra salida};
+\node[font=\small] at (3,-1.15) {en $\Q_+$ siempre queda un primo nuevo};
+\end{scope}
+\begin{scope}[xshift=9cm,yshift=-0.35cm]
+\foreach \k/\l in {0/-3,1/-2,2/-1}{\grada{0}{4.4}{\k*1.2}{\l}}
+\node[lugar] (A) at (2.2,0) {};\node[et,below] at (2.2,-0.2) {$A$};
+\node[lugar] (p) at (1.2,1.2) {};\node[lugar] (q) at (3.2,1.2) {};\node[lugar] (B) at (2.2,2.4) {};\node[et,above] at (2.2,2.52) {$B$};
+\draw[paso](A)--(p);\draw[paso](A)--(q);\draw[paso](p)--(B);\draw[paso](q)--(B);
+\node[font=\small,align=center] at (2.2,-0.98) {$\Z^2$, con dos direcciones: falla};
+\end{scope}
+\end{tikzpicture}
+\caption{Izquierda: a $B$ se entra también por $C$, al que no se llega desde $A$; de $A$ se sale también a $D$,
+que no lleva a $B$. Derecha: en $\Z^2$, desde $A=(-2,-1)$ se llega a todas las entradas de $B=(-1,0)$.}\label{fig:ax3}
+\end{figure}
+
+\begin{imagen}{ningún lugar controla a otro}
+Por más que usted esté en $A$, siempre hay una entrada a $B$ a la que no se llega desde $A$ (Ax3.a), y
+siempre hay una salida de $A$ que no lleva a $B$ (Ax3.b). Con $A=B$, esto dice que de todo lugar se baja y se
+sube: por eso la gradería no tiene piso ni techo, y no hace falta pedirlo aparte.
+
+Con los demás axiomas, la otra entrada puede buscarse tan abajo como se quiera: $\f1{15}$ y
+$\f1{5005}$, de nivel $-4$, generan juntos $\f15$.
+\limite El Ax3 da al menos una entrada y una salida más; el dibujo no dice cuántas hay en total.
+\end{imagen}
+
+\subsection{Dos graderías que no se cruzan al bajar: pares sin $m$, no secantes y Ax5}\label{sinm}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.92]
+\foreach \k/\l in {0/-5,1/-4,2/-3,3/-2,4/-1}{\grada{0}{10}{\k*1.15}{\l}}
+\node[lugar] (C) at (3.4,1.15) {};
+\node[lugar] (D) at (6.6,1.15) {};
+\node[lugar] (X) at (5,2.3) {};\node[et,above] at (5,2.38) {$C\Up D$};
+\node[lugar] (A) at (1.6,2.3) {};
+\node[lugar] (B) at (8.4,2.3) {};
+\node[lugar] (M) at (5,4.6) {};
+\coordinate (a1) at (3.3,3.45);\coordinate (b1) at (6.7,3.45);\fill (a1) circle (1.3pt);\fill (b1) circle (1.3pt);
+\coordinate (c0) at (3.4,0);\coordinate (d0) at (6.6,0);\fill (c0) circle (1.3pt);\fill (d0) circle (1.3pt);
+\draw[paso](C)--(A);\draw[paso](D)--(B);\draw[ruta](C)--(X);\draw[ruta](D)--(X);
+\draw[paso](A)--(a1);\draw[paso](a1)--(M);\draw[paso](B)--(b1);\draw[paso](b1)--(M);
+\draw[paso](c0)--(C);\draw[paso](d0)--(D);
+\draw[dotted,very thick,blue!60!black] (c0)--(3.0,-0.75);\draw[dotted,very thick,blue!60!black] (d0)--(7.0,-0.75);
+\node[et,right] at (3.55,1.05) {$C=2/(49N)$};\node[et,right] at (6.8,1.05) {$D=3/(49N)$};
+\node[et,above] at (1.6,2.45) {$A=10/(49N)$};\node[et,above] at (8.4,2.45) {$B=3/(7N)$};\node[et,above] at (5,4.75) {$A\Up B=30/(7N)$};
+\node[font=\footnotesize,align=center] at (5,-1.25) {bajando nunca se encuentran:\\a la izquierda siempre queda un $2$; a la derecha, un $3$};
+\end{tikzpicture}
+\caption{Un par sin $m$ en LibreP, con $N=11\cdot13\cdot17$. $C$ y $D$ son vecinos: un solo paso los junta. $A$ y $B$
+se encuentran dos peldaños más arriba.}\label{fig:sinm}
+\end{figure}
+
+\begin{imagen}{vecinos que no se cruzan}
+Hay pares que bajan para siempre sin cruzarse: no tienen $m$. Dos lugares así, del mismo peldaño, son
+\textit{no secantes} si un solo paso hacia arriba los junta: son vecinos, como $C$ y $D$. El Ax5 dice que
+debajo de todo par sin cruce hay un par de vecinos. El más alto da el nivel de la dirección común, $d$, y con él
+se calcula el encuentro: $M=\delta A+\delta B-d+1=-3-3+4+1=-1$.
+\limite No secantes no es lo mismo que paralelas. Para ser paralelas, dos lugares deben tener la misma $d$ con
+\textit{todo} otro objeto (Sección~\ref{ojo}).
+\end{imagen}
+
+\subsection{El ojo y la foto: fondos, puntos sobre un fondo y paralelas}\label{ojo}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\coordinate (o) at (0,1.4);
+\draw[fill=cyan!8,draw=cyan!50!black] (3.0,-0.2)--(4.9,0.6)--(4.9,3.5)--(3.0,2.7)--cycle;
+\fill[orange!18] (o)--(3.5,0.9)--(4.5,2.75)--cycle;
+\foreach \x/\y in {3.5/0.9,4.5/2.75,3.4/2.3}{\draw[thick,blue!60!black] ($(o)!-0.12!(\x,\y)$)--($(o)!1.22!(\x,\y)$);\fill[red!70!black] (\x,\y) circle (1.8pt);}
+\draw[thick,orange!85!black] ($(3.5,0.9)!-0.22!(4.5,2.75)$)--($(3.5,0.9)!1.2!(4.5,2.75)$);
+\fill (o) circle (2.4pt) node[above left,et] {ojo $o$};
+\node[font=\small,align=center] at (2.6,-1.0) {recta por el ojo $=$ punto de la foto\\plano por el ojo $=$ recta de la foto};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=0.1cm]
+\draw[fill=cyan!8,draw=cyan!50!black] (0,-0.2) rectangle (5,3.4);
+\draw[dashed,gray] (0,2.4)--(5,2.4);
+\draw[very thick,gray!60!black] (0.7,-0.2)--(2.5,2.4) (4.3,-0.2)--(2.5,2.4);
+\foreach \y in {0.05,0.55,0.98,1.34,1.64,1.88}{\pgfmathsetmacro{\q}{(\y+0.2)/2.6}\draw[thick,brown!60!black] ({0.7+1.8*\q-0.22*(1-\q)},\y)--({4.3-1.8*\q+0.22*(1-\q)},\y);}
+\fill[red!70!black] (2.5,2.4) circle (2.4pt);\node[et,above] at (2.5,2.55) {dirección común};
+\node[font=\small,align=center] at (2.5,-1.1) {los rieles no se cortan;\\en la foto, sí};
+\end{scope}
+\end{tikzpicture}
+\caption{Izquierda: la geometría sobre un fondo es la foto que toma un ojo puesto en él. Derecha: la dirección
+común de dos paralelas se ve como un punto.}\label{fig:ojo}
+\end{figure}
+
+\begin{imagen}{una recta vista de punta}
+Una recta que pasa por el ojo se ve como un punto, y un plano que pasa por el ojo se ve como una recta. Así,
+``punto'' no es un nivel fijo: es lo que está un peldaño encima del fondo que se eligió. Si el ojo baja un
+peldaño, lo que era punto se ve como recta. Es la proyección inversa de las láminas, sin el problema de los
+``2 en uno'': por el ojo pasa una sola recta hacia cada punto de la foto.
+
+La foto también explica por qué sobre un fondo que es objeto no hay paralelas: dos planos distintos por el ojo, si
+están en un mismo espacio, siempre se cortan en una recta por el ojo. Dos rieles son paralelos porque, desde \textit{cualquier} ojo, se
+juntan en su misma dirección.
+\limite En una foto toda pareja de rectas del plano parece cortarse. Una sola foto no decide si son paralelas:
+hay que compararlas con todo objeto, que es lo que pide la definición de $\pll$.
+\end{imagen}
+
+\begin{negativos}
+Todo esto ocurre igual en el modelo afín $\mathrm{Af}\,\R$ con el ojo en $S_{-4}+\gen{e_0}$, de nivel $-3$: los puntos
+de la foto son los objetos de nivel $-2$, las rectas los de nivel $-1$ y los planos los de nivel $0$. Los rieles son dos
+objetos de nivel $-2$ sin cota inferior común, y su dirección común se ve, desde el ojo, como un objeto de nivel $-2$.
+\end{negativos}
+
+\subsection{Tres rampas entre los mismos descansos: rombos}\label{rombo}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.92]
+\begin{scope}
+\draw[fill=blue!4,draw=blue!50,dashed] (-1.7,-1.6) rectangle (1.7,1.6);
+\foreach \a in {0,55,125}{\draw[very thick] (\a:-1.45)--(\a:1.45);}
+\fill[red!75!black] (0,0) circle (2.6pt);\node[et,below=4pt] at (0,0) {$P$};
+\node[et] at (1.35,0.25) {$X$};\node[et] at (1.05,1.2) {$Y$};\node[et] at (-1.05,1.2) {$Z$};\node[et] at (1.45,-1.35) {$T$};
+\node[font=\small,align=center] at (0,-2.65) {tres rectas por un punto,\\en un plano};
+\end{scope}
+\begin{scope}[xshift=3.4cm,yshift=-1.5cm]
+\foreach \k/\l in {0/-5,1/-4,2/-3}{\grada{-0.2}{4.2}{\k*1.5}{\l}}
+\node[lugar] (P) at (2,0) {};\node[et,below] at (2,-0.2) {$P$};
+\foreach \n/\x in {X/0.7,Y/2,Z/3.3}{\node[lugar] (\n) at (\x,1.5) {};}
+\node[lugar] (T) at (2,3) {};\node[et,above] at (2,3.12) {$T$};
+\foreach \n in {X,Y,Z}{\draw[paso](P)--(\n);\draw[paso](\n)--(T);}
+\node[et,left=4pt] at (X) {$X$};\node[et,right=4pt] at (Y) {$Y$};\node[et,right=4pt] at (Z) {$Z$};
+\node[font=\small,align=center] at (2,-1.15) {rombo: los tres pares\\se encuentran en $T$};
+\end{scope}
+\begin{scope}[xshift=9.2cm,yshift=-1.5cm]
+\foreach \k/\l in {0/-3,1/-2,2/-1}{\grada{-0.3}{4.6}{\k*1.5}{\l}}
+\node[lugar] (P) at (2.2,0) {};\node[et,below] at (2.2,-0.2) {$\f1{30}$};
+\foreach \n/\x/\t in {X/0.7/{\f1{15}},Y/2.2/{\f1{10}},Z/3.7/{\f16}}{\node[lugar] (\n) at (\x,1.5) {};}
+\foreach \n/\x/\t in {a/0.7/{\f15},b/2.2/{\f13},c/3.7/{\f12}}{\node[lugar] (\n) at (\x,3) {};\node[et,above] at (\x,3.12) {$\t$};}
+\foreach \n in {X,Y,Z}{\draw[paso](P)--(\n);}
+\draw[paso](X)--(a);\draw[paso](Y)--(a);\draw[paso](X)--(b);\draw[paso](Z)--(b);\draw[paso](Y)--(c);\draw[paso](Z)--(c);
+\node[et,left=4pt] at (X) {$\f1{15}$};\node[et,right=6pt] at (Y) {$\f1{10}$};\node[et,right=4pt] at (Z) {$\f16$};
+\node[font=\small,align=center] at (2.2,-1.15) {sin rombo, en $\Q_+$: cada par\\se encuentra en otro lugar};
+\end{scope}
+\end{tikzpicture}
+\caption{La lámina de las tres rectas (2023) es un rombo. En $\mathrm{Lin}\,\R$ se puede poner en cualquier nivel: aquí
+$P=S_{-5}$ y $T=S_{-3}$.}\label{fig:rombo}
+\end{figure}
+
+\begin{imagen}{tres rampas}
+De $P$ a $T$ suben tres rampas. Dos cualesquiera solo comparten el comienzo y el final. Entonces no da lo
+mismo juntar primero y cruzar después: $X\Dn(Y\Up Z)=X$, pero $(X\Dn Y)\Up(X\Dn Z)=P$. Eso es que la
+distributividad falla, y pasa en toda geometría con tres rectas por un punto en un plano.
+\limite Dos rampas no hacen un rombo: con dos no hay nada que distribuir.
+\end{imagen}
+
+\subsection{El alabeo, corregido}\label{alabeo}
+
+La fórmula de las láminas de 2018 vale siempre si en el lugar de $\dim(R\cap S)$ se pone $\mu$: el nivel $m$ si
+hay cruce, y $d-1$ si no lo hay. Las cuatro primeras filas son de $\R^n$, con los puntos en el nivel $0$; la última es de
+$\Q_+$, en niveles negativos.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Par} & \textbf{niveles} & $\boldsymbol{\mu}$ & $\boldsymbol{M}$ & \textbf{Lectura}\\ \midrule
+dos rectas que se cortan & $1,\,1$ & $0$ & $2$ & plano\\
+dos rectas paralelas distintas & $1,\,1$ & $1-1=0$ & $2$ & plano, no espacio\\
+dos rectas alabeadas & $1,\,1$ & $0-1=-1$ & $3$ & espacio\\
+$(x,0,0,0)$ y $(0,y,1,1)$ & $1,\,1$ & $-1$ & $3$ & \textbf{dimensión 3, no 4}\\ \midrule
+$\f1{17017}$ y $\f1{510}$ & $-4,\,-4$ & $-7$ & $-1$ & tres peldaños arriba\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent En $\R^n$ dos rectas nunca generan más que dimensión 3. El ``doble alabeo'', con el cruce dos peldaños
+debajo de los puntos y el encuentro tres peldaños encima de las rectas, sí existe en los conglomerados, porque
+ahí hay objetos de todo nivel negativo. La última fila lo muestra: $M=-4-4-(-7)=-1$. Es un buen ejemplo de lo
+que agregan los niveles negativos.
+
+\section{Qué ejemplo usar para cada objeto y propiedad}
+
+``Existente'': la imagen ya está en las presentaciones o el artículo. ``Ajustada'': está, con un cambio. ``Nueva'': se
+propone ahora. El lugar es el capítulo de la versión didáctica en pausa, que no se modificó.
+
+{\small
+\begin{longtable}{L{2.9cm}L{4.8cm}L{1.7cm}L{1.9cm}L{2.6cm}}
+\toprule
+\textbf{Objeto o propiedad} & \textbf{Ejemplo} & \textbf{Origen} & \textbf{Figura} & \textbf{Capítulo}\\ \midrule
+\endhead
+Clases y $\delta$ & Peldaños de la gradería & Ajustada & \ref{fig:grad} & La idea geométrica\\
+Niveles negativos & Escalera sin piso; sótanos de un edificio & Existente & \ref{fig:grad} & La idea geométrica\\
+$t$ & Subir un peldaño, por un paso que existe & Existente & \ref{fig:grad} & Preestructuras\\
+$u$ & Un camino que solo sube; varias rutas, o ninguna & Ajustada & \ref{fig:cubo} & La relación $u$\\
+$u^*$ y $u_*$ & Reloj de arena con $A$ en la cintura & Existente & láminas & La relación $u$\\
+$\cong$ y Ax1 & Dos lugares con las mismas llegadas & Nueva & \ref{fig:cong} & Congruencia\\
+$m$ y $M$ & Último cruce y primer encuentro & Nueva & \ref{fig:Mm} & $m$, $M$ e incidencia\\
+Ax2, $\Up$ y $\Dn$ & Un solo primer encuentro; contraejemplo de la corbata & Nueva & \ref{fig:Mm} & Incidencia; $\Up$ y $\Dn$\\
+Ax3 & Siempre hay otra entrada y otra salida & Nueva & \ref{fig:ax3} & Construcción\\
+Ax4 & Los tramos opuestos tienen los mismos pasos & Nueva & \ref{fig:Mm} & El axioma modular\\
+Pares sin $m$, no secantes, $d$ y Ax5 & Graderías que no se cruzan al bajar; vecinos & Nueva & \ref{fig:sinm} & Pares no secantes\\
+Fondos y puntos sobre un fondo & El ojo y la foto (proyección inversa) & Ajustada & \ref{fig:ojo} & Grupo I de Hilbert\\
+Ventanas & El cubo de las láminas & Ajustada & \ref{fig:cubo} & Grupo I de Hilbert\\
+Paralelas & Los rieles, desde todo ojo & Nueva & \ref{fig:ojo} & Paralelismo\\
+No secantes sin ser paralelas & Plano con dos horizontes & Ya está & la del capítulo & La idea geométrica\\
+Rombos & Tres rampas; tres rectas por un punto & Ajustada & \ref{fig:rombo} & Distributividad\\
+Fórmula con $\mu$ & Tabla del alabeo corregida & Ajustada & Sección~\ref{alabeo} & Pares no secantes\\
+\bottomrule
+\end{longtable}}
+
+\section{Dónde irían}
+
+\textbf{En la versión didáctica, sí, todos.} Conviene que la gradería aparezca en el capítulo ``La idea geométrica''
+y que después cada capítulo use el mismo dibujo con sus objetos, de modo que el lector aprenda una sola imagen. La
+caja naranja se agrega al estilo que ya tiene el texto, junto a las de intuición y niveles negativos.
+Ese texto se escribió antes del cambio del Ax3 y todavía llama axioma a la condición D: al retomarlo hay que
+actualizarlo, y las imágenes de esta muestra ya siguen el Ax3 vigente.
+
+\medskip\noindent\textbf{En el consolidado, solo tres dibujos y sin analogías.} Es el texto técnico de referencia, y una metáfora ahí
+resta más de lo que suma. Pero no tiene ninguna figura, y tres diagramas neutros ayudarían a leerlo: la
+Figura~\ref{fig:Mm} izquierda en el axioma modular, la Figura~\ref{fig:cubo} izquierda en el grupo I de Hilbert y la
+Figura~\ref{fig:sinm} en el axioma de dirección. Irían como diagramas de Hasse por niveles, sin gradas.
+
+\medskip\noindent\textbf{Lo que conviene dejar fuera.} El vacío en $-1$ solo como pregunta inicial, porque da mal las
+paralelas. La fotografía de la escalera se reemplaza por un dibujo propio, como el de la Figura~\ref{fig:grad}, para no
+depender de una imagen ajena. Y del artículo conceptual de 2022 no conviene repetir que todo par sin $m$ se encuentra un
+peldaño más arriba: con la opción 1 eso vale para los no secantes, y la Figura~\ref{fig:sinm} muestra un par que sube dos.
+\end{document}

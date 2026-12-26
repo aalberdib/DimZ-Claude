@@ -46,6 +46,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `morfismos-corregido` | «Parte 2: morfismos» 2.0 y la Sección 14 de la 6.1, con correcciones marcadas |
 | `no-euclidiana` | Modelos no euclidianos, Klein y asintóticas |
 | `fondos-internos` | Fondos ideales, envolvente modular, modelo de Witt y completación libre |
+| `ejemplos-didacticos` | La escalera, la gradería y otros ejemplos para la versión didáctica: propuesta, muestra dibujada y comprobación de las cuentas |
 | `didactico`, `didactico2` | Versiones didácticas (la segunda, en pausa) |
 
 ## Cómo agregar documentos nuevos
