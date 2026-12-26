@@ -1,0 +1,381 @@
+% =====================================================================
+%  Sección nueva para el consolidado: ejes y coordenadas en todo nivel.
+%  Lugar propuesto: Parte III, después de 06-reticulo.tex.
+%  Lean: carpeta CoordCart (espacio de nombres CoordCart).
+% =====================================================================
+\section{Sistemas de ejes y coordenadas en todo nivel}\label{sec.coordenadas}
+
+Esta sección reconstruye, solo con incidencia, la demostración de que los sistemas de coordenadas
+cartesianos existen en todo conglomerado y en todo nivel de $\Z$. La idea es una inducción: unos objetos de
+un mismo nivel que solo tienen en común un objeto $B$ del nivel anterior se comportan como ejes, y siempre
+se puede agregar uno más. De ahí salen un sistema completo de coordenadas, con objetos en todos los niveles,
+y una coordenada en cada eje para cada punto. No se usa Playfair, ni orden, ni congruencia, ni un anillo, y
+no se agrega ningún axioma. Se trabaja en el cociente $\C/\!\cong$.
+
+\subsection{Ejes}
+
+\begin{defi}[Sistema de ejes] \label{CC.D ejes}
+Sean $x\in\Z$ y $B\in[x-1]$. Los objetos $A_0,\dots,A_{n-1}\in[x]$, con $n\ge1$, son \textit{ejes por} $B$ si
+$B\,u\,A_i$ para todo $i$ y su supremo $C=A_0\Up\cdots\Up A_{n-1}$ cumple
+\[
+\delta(C)=x+n-1 .
+\]
+También se admite el sistema vacío ($n=0$), con $C=B$.
+\end{defi}
+\Lean{CoordCart.Ejes}
+
+\begin{obs}[Los niveles] \label{CC.O indices}
+Con los índices $0,1,\dots,n-1$, que es la convención de las familias finitas de la Sección~\ref{sec.reticulo},
+los niveles son exactos: $n$ ejes forman un objeto de $[x+n-1]$ y $n+1$ ejes uno de $[x+n]$. Si los índices
+fueran $1,\dots,n-1$, habría solo $n-1$ objetos, y su supremo tiene a lo sumo nivel $x+n-2$
+(Proposición~\ref{CC.P independencia}.a): con esa numeración los dos niveles bajan en uno.
+\end{obs}
+\Lean{CoordCart.cota\_de\_indices}
+
+\begin{prop}[Qué quiere decir «solo tienen $B$ en común»] \label{CC.P independencia}
+Sean $A_0,\dots,A_{n-1}\in[x]$ sobre $B\in[x-1]$, y $S_k=A_0\Up\cdots\Up A_k$. Con Ax2 y Ax4:
+\begin{itemize}
+\item[a)] $\delta(S_{n-1})\le x+n-1$;
+\item[b)] son equivalentes: \textup{(i)} los $A_i$ son ejes por $B$; \textup{(ii)} $S_k\Dn A_{k+1}\cong B$ para
+todo $k<n-1$; \textup{(iii)} cada $A_i$ corta al supremo de los demás solo en $B$;
+\item[c)] si son ejes, toda parte de ellos es un sistema de ejes, y para $S,T\subseteq\{0,\dots,n-1\}$ el
+ínfimo de los supremos de $S$ y de $T$ es el supremo de $S\cap T$ (el supremo de la parte vacía es $B$).
+\end{itemize}
+\end{prop}
+\Lean{CoordCart.v\_J\_le, indep\_puntos, indep\_iff\_pasos, indep\_iff\_resto, Indep.sub, Indep.inf\_J, Ejes.sub, Ejes.glb\_J}
+\begin{proof}
+$B$ es cota inferior común, así que todos los ínfimos existen y vale la fórmula de cadena
+(Teorema~\ref{R.T cadena familia}.b):
+\[
+\delta(S_{n-1})=nx-\sum_{k=0}^{n-2}\delta(S_k\Dn A_{k+1}).
+\]
+Cada $S_k\Dn A_{k+1}$ está sobre $B$, así que tiene nivel al menos $x-1$, y tiene ese nivel si y solo si es
+$B$. Por lo tanto $\delta(S_{n-1})\le nx-(n-1)(x-1)=x+n-1$, con igualdad si y solo si se cumple (ii). Como la
+condición (i) no depende del orden de los objetos, se puede poner cualquier $A_i$ al final, y eso da (iii). La
+parte c) es el argumento de la Proposición~\ref{R.P coordenado}.
+\end{proof}
+
+\noindent Así, la hipótesis $\delta(C)=x+n-1$ ya contiene la independencia: no hay que pedir nada más. No
+alcanza, en cambio, con que los objetos solo tengan $B$ en común de a dos.
+
+\begin{ejem}[De a dos no alcanza] \label{CC.E tres rectas}
+En $\Lin\K$, sobre $B=S_n$ con $n\in\Z$ cualquiera, los objetos $S_n+\gen{e_n}$, $S_n+\gen{e_{n+1}}$ y
+$S_n+\gen{e_n+e_{n+1}}$ se cortan de a dos en $B$, pero su supremo es $S_{n+2}$, de nivel $\delta B+2$ y no
+$\delta B+3$: son tres rectas de un plano por un punto (el rombo del Ejemplo~\ref{R.E rombo}). Es la única
+manera de fallar: donde no hay rombos sobre $B$, como en $\Q_+$, los ortantes y LibreP, objetos distintos de
+$[x]$ sobre $B$ siempre son ejes, porque
+$A_i\Dn\bigUp_{j\ne i}A_j\cong\bigUp_{j\ne i}(A_i\Dn A_j)\cong B$.
+\end{ejem}
+\Lean{CoordCart.tres\_por\_un\_punto}
+
+\subsection{Siempre se puede agregar un eje}
+
+\begin{teo}[Un eje más] \label{CC.T un eje mas}
+Sean $x\in\Z$, $n\ge1$ y $A_0,\dots,A_{n-1}\in[x]$ ejes por $B\in[x-1]$, con supremo $C\in[x+n-1]$. Con Ax2,
+Ax3.b y Ax4 existe $A_n\in[x]$ con $B\,u\,A_n$, que no está debajo de $C$, y para todo $A_n$ así los objetos
+$A_0,\dots,A_n$ son ejes por $B$ y
+\[
+D=A_0\Up\cdots\Up A_n\in[x+n].
+\]
+\end{teo}
+\Lean{CoordCart.sube, Ejes.agrega, prolonga\_de\_suc, paso\_en\_conglomerado}
+\begin{proof}
+\textit{Existencia.} El Ax3.b para el par $(B,C)$ da un sucesor $A_n$ de $B$ que no está debajo de $C$; su nivel
+es $\delta(B)+1=x$.
+
+\textit{Nivel.} $B$ es cota inferior común de $C$ y $A_n$, así que existe $C\Dn A_n$ (Ax2,
+Teorema~\ref{4.T derivados de Ax2}.c), y $B\,u\,(C\Dn A_n)\,u\,A_n$. Entre $B$ y $A_n$ hay un solo nivel de
+diferencia, luego $C\Dn A_n$ es $B$ o $A_n$; no es $A_n$, porque $A_n$ no está debajo de $C$. Entonces
+$C\Dn A_n\cong B$ y, por el Ax4,
+\[
+\delta(D)=\delta(C\Up A_n)=(x+n-1)+x-(x-1)=x+n.\qedhere
+\]
+\end{proof}
+
+\noindent La misma cuenta sale de la fórmula de cadena:
+$\delta(D)=(n+1)x-n(x-1)=x+n$. No se usan el Ax1, el Ax3.a ni el Ax5, no importa el signo de $x$, y los pares
+sin $m$ no estorban, porque todos los pares que aparecen tienen a $B$ debajo.
+
+\begin{teo}[Equivale al Ax3.b] \label{CC.T equivale}
+En una Estructura de Conglomerado con Ax2 y Ax4 son equivalentes:
+\begin{itemize}
+\item[(i)] el Ax3.b;
+\item[(ii)] todo sistema de $n\ge1$ ejes, por un objeto de cualquier nivel, se puede prolongar con un eje más.
+\end{itemize}
+\end{teo}
+\Lean{CoordCart.prolonga\_arriba\_iff, prolonga\_arriba\_iff\_ax3b}
+\begin{proof}
+(i)$\Rightarrow$(ii) es el Teorema~\ref{CC.T un eje mas}. (ii)$\Rightarrow$(i): supongamos que todos los
+sucesores de $A$ están debajo de $B'$. Por D1, $A$ tiene un sucesor, que es un sistema de un eje por $A$; por
+(ii) se agregan ejes uno a uno, y todos están debajo de $B'$. Entonces su supremo, de nivel $\delta(A)+n$, está
+debajo de $B'$ para todo $n$, lo que es imposible cuando $n>\delta(B')-\delta(A)$.
+\end{proof}
+
+\noindent La existencia de sistemas de coordenadas de cualquier dimensión no es una consecuencia más del
+sistema: es otra manera de decir el Ax3.b. Donde el Ax3.b falla, como en $\mathrm{Caja}_{\le}$
+(Modelo~\ref{M.cajas}), hay sistemas de ejes que no se prolongan (\lean{caja\_no\_prolonga}).
+
+\begin{ejem}[En el nivel $-2$] \label{CC.E Q}
+En $\Q_+$, sean $B=1/8$, de nivel $-3$, y $A_0=3/8$, $A_1=5/8$, de nivel $x=-2$. Con $n=2$: $C=15/8$, de nivel
+$-1=x+n-1$. El eje $A_2=7/8$ no está debajo de $C$ y $D=105/8$ tiene nivel $0=x+n$.
+\end{ejem}
+
+\subsection{Hacia los niveles de abajo}
+
+Agregar ejes hace crecer $D$, pero deja fijo a $B$. Para llegar a todos los niveles también hay que bajar $B$.
+
+\begin{teo}[Bajar un sistema de ejes] \label{CC.T baja}
+En un modelo del sistema mínimo, sean $A_0,\dots,A_{n-1}\in[x]$ ejes por $B\in[x-1]$, con supremo $C$. Hay
+$o\in[x-2]$ con $o\,u\,B$ y objetos $a_0,\dots,a_{n-1}\in[x-1]$ sobre $o$ tales que
+\[
+B\Up a_i\cong A_i\quad(0\le i<n)
+\]
+y $B,a_0,\dots,a_{n-1}$ son $n+1$ ejes por $o$, con supremo $C$.
+\end{teo}
+\Lean{CoordCart.baja, Baja.J\_eq, Baja.ejes}
+\begin{proof}
+Por el Lema~\ref{6.L pred secante} (que usa Ax2, Ax3.a, Ax4 y Ax5), $C$ tiene un predecesor $H$ que no está
+sobre $B$ y para el que existe $o=B\Dn H$. Como $B\Up H\cong C$, el Ax4 da
+$\delta(o)=\delta(B)+\delta(H)-\delta(C)=\delta(B)-1$. Sea $a_i=A_i\Dn H$, que existe porque $o$ está debajo de
+$A_i$ y de $H$. Como $A_i\Up H\cong C$, el Ax4 da $\delta(a_i)=x-1$. Además $a_i$ no está debajo de $B$, porque
+estaría debajo de $o$; así $B\Up a_i$ está debajo de $A_i$ y tiene nivel mayor que $B$: es $A_i$. Por último,
+$B$ y los $a_i$ son $n+1$ objetos de $[x-1]$ sobre $o$, y su supremo es
+$\bigUp_i(B\Up a_i)\cong C$ (o $B$ si $n=0$), de nivel $(x-1)+(n+1)-1$.
+\end{proof}
+
+\begin{prop}[Qué pide bajar] \label{CC.P baja iff}
+Con Ax2 y Ax4, si todo sistema de ejes se puede bajar, vale el Ax3.a. Con Ax2, Ax4 y Ax5, que todo sistema de
+ejes se pueda bajar equivale al Ax3.a. Sin el Ax5 puede fallar: el primer modelo del ramillete
+(Modelo~\ref{M.ramillete}) cumple Ax1, Ax2, Ax3 y Ax4, y tiene un sistema de un solo eje que no se puede bajar.
+\end{prop}
+\Lean{CoordCart.pred\_de\_prolonga\_abajo, prolonga\_abajo\_iff\_ax3a, ram\_no\_baja}
+\begin{proof}[Idea]
+Si $A$ estuviera debajo de todos los predecesores de $B'$, bajando una y otra vez el sistema vacío por $B'$ se
+obtienen sistemas de $n$ ejes por objetos $o_n$, todos con supremo $B'$ y $\delta(o_n)=\delta(B')-n$. En cada
+paso el supremo de los ejes nuevos $a_i$ es un predecesor de $B'$, luego está sobre $A$, y por eso $A\,u\,o_n$
+para todo $n$, imposible. En el ramillete sirven $B=(\{0\},0)$ y el eje $A_0=(\{0,1\},0)$: todo objeto de nivel
+$0$ debajo de $A_0$ que tenga con $B$ una cota inferior común está sobre $B$.
+\end{proof}
+
+\begin{teo}[Sistema completo de coordenadas] \label{CC.T completo}
+En un modelo del sistema mínimo, sean $A_0,\dots,A_{k-1}$ ejes por $B$, de cualquier nivel ($k\ge0$). Sea
+$\mathcal Z$ la familia de los conjuntos $S\subseteq\Z$ que difieren de $\Z_{<0}$ en un número finito de
+elementos. Hay una aplicación $S\mapsto X_S$ de $\mathcal Z$ en $\C/\!\cong$ con
+\[
+X_{\Z_{<0}}\cong B,\qquad X_{\Z_{<0}\cup\{i\}}\cong A_i\quad(0\le i<k),
+\]
+y, para todos $S,T\in\mathcal Z$,
+\[
+X_{S\cup T}\cong X_S\Up X_T,\qquad X_{S\cap T}\cong X_S\Dn X_T,\qquad X_S\,u\,X_T\iff S\subseteq T,
+\]
+\[
+\delta(X_S)=\delta(B)+|S\cap\Z_{\ge0}|-|\Z_{<0}\setminus S| .
+\]
+\end{teo}
+\Lean{CoordCart.sistema\_completo, sistema\_completo\_minimo, existe\_sigue}
+\begin{proof}
+Se construyen etapas. La etapa $m$ es un sistema de ejes $a^{(m)}_i$ por $o_m$, con índices
+$-m\le i<k+m$; la etapa $0$ es la dada. Para pasar a la etapa $m+1$ se agrega un eje de índice $k+m$
+(Teorema~\ref{CC.T un eje mas}) y se baja el sistema (Teorema~\ref{CC.T baja}); el objeto $o_m$ pasa a ser el eje
+de índice $-m-1$ sobre $o_{m+1}$. Para un conjunto $S$ de índices de la etapa $m$ sea $J_m(S)$ el supremo de
+$o_m$ y de los $a^{(m)}_i$ con $i\in S$. Como $o_m\Up a^{(m+1)}_i\cong a^{(m)}_i$, resulta
+\[
+J_{m+1}(S\cup\{-m-1\})\cong J_m(S).
+\]
+Si $S\in\mathcal Z$, desde cierta etapa $S$ contiene todos los índices menores que $-m$ y ninguno desde $k+m$;
+desde ahí $J_m(S\cap[-m,k+m))$ no cambia, y ese es $X_S$. Las cuatro propiedades se leen en una etapa que sirva
+para $S$ y para $T$, con la Proposición~\ref{CC.P independencia}.c. Si $X_S\,u\,X_T$, entonces
+$X_{S\cap T}\cong X_S$ y, comparando niveles, $S\cap T=S$.
+\end{proof}
+
+\noindent En particular, los objetos $X_{\{i<m\}}$, $m\in\Z$, forman una cadena con un objeto en cada nivel,
+positivo o negativo, y hay infinitos ejes por $B$. En $\Lin\K$ con los ejes usuales, $X_S=\gen{e_i:i\in S}$; en
+$\Q_+$, si los índices se asocian a primos distintos $p_i$ y $B=1$, $X_S$ es el producto de los $p_i$ con
+$i\in S$, $i\ge0$, dividido por el producto de los $p_i$ con $i<0$, $i\notin S$. El teorema dice que todo modelo
+contiene una copia de este esqueleto, y que se puede empezar por cualquier objeto y por cualesquiera ejes. Usa
+los axiomas Ax2 a Ax5; el Ax1 solo interviene para leer $u$ como $t$ entre niveles consecutivos.
+
+\subsection{Las coordenadas de un punto}
+
+Falta lo que hace \textit{cartesiano} al sistema: que cada punto tenga una coordenada en cada eje y que las
+coordenadas lo determinen. Para proyectar en la dirección de los otros ejes hacen falta las direcciones de los
+ejes, que son los objetos $a_i$ del Teorema~\ref{CC.T baja}. La construcción vale para objetos de cualquier
+nivel, no solo para puntos y rectas.
+
+\begin{defi}[Marco, coordenadas] \label{CC.D marco}
+Un \textit{marco} sobre un fondo $o\in\C$ consta de un \textit{origen} $B$ y de \textit{direcciones}
+$a_1,\dots,a_n$, todos sobre $o$ y de niveles cualesquiera, con
+\[
+\delta\big(B\Up a_1\Up\cdots\Up a_n\big)=\delta(B)+\sum_{i=1}^n\big(\delta(a_i)-\delta(o)\big).
+\]
+Se escribe $H=\bigUp_ia_i$ (la \textit{dirección total}), $D=B\Up H$, $H_i=\bigUp_{j\ne i}a_j$ ($o$ si $n=1$),
+$A_i=B\Up a_i$ (los \textit{ejes}) y $C_i=B\Up H_i$ (los \textit{hiperplanos coordenados}). Un objeto $Q$ es
+\textit{transversal} a $H$ en $D$ si $Q\Dn H\cong o$ y $Q\Up H\cong D$. Su \textit{coordenada} $i$ es
+\[
+\pi_i(Q)=(Q\Up H_i)\Dn A_i .
+\]
+\end{defi}
+\Lean{CoordCart.Marco, Trans, Hh, Hs, Marco.coo}
+
+\noindent $Q\Up H_i$ es el objeto que pasa por $Q$ en la dirección de los demás ejes, es decir, en la dirección de
+$C_i$. Si $B$ y los $a_i$ son del nivel siguiente a $o$ (puntos), los transversales de $H$ son los puntos de $D$
+sobre $o$ que no están en $H$, y los transversales de $a_i$ en $A_i$ son los puntos de $A_i$ distintos de $a_i$. $H$
+hace el papel del hiperplano impropio, y los $a_i$ el de los puntos impropios de los ejes. Si $B$ tiene un nivel
+más alto, los transversales son los objetos del nivel de $B$ que solo cortan a $H$ en $o$.
+
+\begin{teo}[Coordenadas] \label{CC.T coordenadas}
+Con Ax2 y Ax4, en todo marco, sobre un fondo de cualquier nivel de $\Z$:
+\[
+Q\longmapsto\big(\pi_1(Q),\dots,\pi_n(Q)\big)
+\]
+es una biyección entre los objetos transversales a $H$ en $D$ y las familias $(q_1,\dots,q_n)$ con cada $q_i$
+transversal a $a_i$ en $A_i$, elegidos con independencia. La inversa es
+\[
+(q_1,\dots,q_n)\longmapsto \bigDn_{i}\,(q_i\Up H_i).
+\]
+Todas las coordenadas del origen son $B$, y $\pi_i(Q)\cong B$ si y solo si $Q\,u\,C_i$.
+\end{teo}
+\Lean{CoordCart.Marco.coordenadas, Marco.trans\_coo, Marco.trans\_obj, Marco.coo\_obj, Marco.obj\_coo, Marco.coo\_origen, Marco.coo\_eq\_origen\_iff}
+\begin{proof}
+Todo está sobre $o$, así que se trabaja en el retículo $\mathrm{Arriba}(o)$, donde $\delta$ es una valuación
+modular (Teorema~\ref{R.T valuado}). Se escribe $\bar\delta=\delta-\delta(o)$, $\beta=\bar\delta(B)$ y
+$\alpha_i=\bar\delta(a_i)$.
+
+\textit{Preparación.} Como el supremo sube a lo sumo la suma de las subidas, la definición de marco obliga a que
+$B\Dn H\cong o$ y a que los $a_i$ sean independientes. Entonces $\bar\delta(H)=\sum\alpha_j$,
+$\bar\delta(H_i)=\sum_{j\ne i}\alpha_j$, $\bar\delta(A_i)=\beta+\alpha_i$ y $\bar\delta(D)=\beta+\sum\alpha_j$;
+además $A_i\Dn H_i\cong o$ y $a_i\Dn H_i\cong o$. Todo transversal a $H$ en $D$, y todo transversal a $a_i$ en
+$A_i$, tiene el nivel de $B$.
+
+\textit{Las coordenadas son transversales.} Sea $Q$ transversal y $K_i=Q\Up H_i$. Como $Q\Dn H_i\cong o$,
+$\bar\delta(K_i)=\beta+\sum_{j\ne i}\alpha_j$. Además $K_i\Up A_i$ está sobre $Q$ y sobre $a_i\Up H_i\cong H$, luego
+es $D$, y el Ax4 da $\bar\delta(\pi_i(Q))=\beta$. Por la ley modular, $K_i\Dn H\cong H_i\Up(Q\Dn H)\cong H_i$; así
+$\pi_i(Q)\Dn a_i$ está debajo de $H_i\Dn a_i\cong o$. Por el nivel, $\pi_i(Q)\Up a_i\cong A_i$.
+
+\textit{Toda familia aparece.} Sean $q_i$ transversales, $K_i=q_i\Up H_i$ y $Y=\bigDn_iK_i$ (con $Y=D$ si $n=0$).
+Como $q_i\Dn H_i$ está debajo de $A_i\Dn H_i\cong o$, $\bar\delta(K_i)=\beta+\sum_{j\ne i}\alpha_j$, y como
+$K_i\Up H\cong D$, el Ax4 da $K_i\Dn H\cong H_i$. Entonces $Y\Dn H$ está debajo de todos los $H_i$, cuyo ínfimo
+es $o$. Cada corte con $K_i$ baja a lo sumo $\delta(D)-\delta(K_i)=\alpha_i$ niveles, así que
+$\bar\delta(Y)\ge\beta$; y $\bar\delta(Y)=\bar\delta(Y\Up H)-\bar\delta(H)\le\beta$. Luego $\bar\delta(Y)=\beta$ y
+$Y$ es transversal. Por último $Y\Up H_i$ está debajo de $K_i$ y tiene su nivel, así que es $K_i$, y
+$\pi_i(Y)\cong K_i\Dn A_i$ está sobre $q_i$ y tiene su nivel: es $q_i$.
+
+\textit{Las coordenadas determinan a $Q$.} Con $q_i=\pi_i(Q)$, $q_i\Up H_i$ está debajo de $Q\Up H_i$ y tiene su
+nivel, así que son congruentes, y $Q$ está debajo de $\bigDn_i(q_i\Up H_i)$, que tiene el nivel de $Q$.
+
+\textit{Última afirmación.} $Q\,u\,C_i$ equivale a $Q\Up H_i\cong B\Up H_i$, porque tienen el mismo nivel, y por lo
+anterior eso equivale a $\pi_i(Q)\cong\pi_i(B)\cong B$.
+\end{proof}
+
+\begin{coro}[Todo sistema de ejes da coordenadas] \label{CC.C ejes}
+En un modelo del sistema mínimo, sean $A_1,\dots,A_n$ ejes por $B$, de cualquier nivel de $\Z$, con supremo $D$. Hay un
+fondo $o$, un nivel debajo de $B$, y un marco sobre $o$ con origen $B$ y ejes $A_i$. Cada punto de $D$ sobre $o$ que no
+está en $H$ queda determinado por sus $n$ coordenadas, una en cada eje, y toda elección de coordenadas es la de un
+punto. Si los ejes no están dados y se pueden elegir, bastan Ax2, Ax3.b y Ax4.
+\end{coro}
+\Lean{CoordCart.coordenadas\_de\_ejes, coordenadas\_minimo, Baja.marco, existe\_marco}
+\begin{proof}
+El marco es el del Teorema~\ref{CC.T baja}. Si los ejes se eligen, se toma un predecesor $o$ de $B$ y se agregan a $B$,
+uno por uno, ejes $a_1,\dots,a_n$ por $o$ (Teorema~\ref{CC.T un eje mas}).
+\end{proof}
+
+\begin{coro}[Coordenadas en un solo conjunto] \label{CC.C Kn}
+En un marco, supongamos que para cada $i\ge2$ hay un objeto $c_i$ transversal a $a_1$ y a $a_i$ en $a_1\Up a_i$
+(si $a_1$ y $a_i$ son puntos, un tercer punto de la recta $a_1\Up a_i$). Entonces $q\mapsto(q\Up c_i)\Dn A_i$ lleva
+uno a uno las coordenadas del eje $A_1$ a las del eje $A_i$ y deja fijo el origen, y los objetos transversales a $H$ se
+corresponden uno a uno con $K^n$, donde $K$ es el conjunto de las coordenadas del eje $A_1$.
+\end{coro}
+\Lean{CoordCart.Une.cambioEje, Une.cambio\_origen, Marco.coordenadasK}
+\begin{proof}[Idea]
+En $B\Up a_1\Up a_i$ la proyección desde $c_i$ es transversal por la misma cuenta de niveles del
+Teorema~\ref{CC.T coordenadas}, y la proyección desde $c_i$ en sentido contrario la deshace.
+\end{proof}
+
+\begin{teo}[Versión dual: ecuación segmentaria] \label{CC.T segmentaria}
+Con Ax2 y Ax4, en todo marco, $K\mapsto(K\Dn A_1,\dots,K\Dn A_n)$ es una biyección entre los objetos transversales al
+origen $B$ en $D$ y las familias $(t_1,\dots,t_n)$ con $t_i$ transversal a $B$ en $A_i$. La inversa es
+$(t_i)\mapsto\bigUp_it_i$.
+\end{teo}
+\Lean{CoordCart.Marco.segmentaria, Marco.v\_corte, Marco.trans\_sup}
+\begin{proof}
+Si $K$ es transversal a $B$, $K\Up A_i\cong D$ y el Ax4 da $\delta(K\Dn A_i)=\delta(a_i)$; como
+$K\Dn A_i\Dn B\cong o$, $t_i=K\Dn A_i$ es transversal. Al revés, si los $t_i$ son transversales, $T=\bigUp_it_i$
+cumple $T\Up B\cong\bigUp_iA_i\cong D$ y $\bar\delta(T)\le\sum\alpha_i=\bar\delta(D)-\beta$, así que por el Ax4
+$T\Dn B\cong o$ y vale la igualdad. Las dos composiciones son la identidad porque los objetos que se comparan son
+comparables y del mismo nivel.
+\end{proof}
+
+\noindent Si $B$ es un punto sobre $o$, los $K$ son los hiperplanos de $D$ que no pasan por el origen, y el teorema dice que
+quedan determinados por sus cortes con los ejes, incluidos los puntos impropios $a_i$: es la ecuación
+$\frac{x_1}{t_1}+\dots+\frac{x_n}{t_n}=1$ sin números.
+
+\subsection{Ejemplos y límites}
+
+\begin{ejem}[En $\Lin\K$] \label{CC.E Lin}
+Sean $o=S_{-5}$, $B=o+\gen{e_{-5}}$, $a_1=o+\gen{e_{-4}}$ y $a_2=o+\gen{e_{-3}}$, de nivel $-4$. Los ejes tienen nivel
+$-3$ y $D=S_{-2}$ nivel $-2$. Los puntos de $D$ que no están en $H=a_1\Up a_2$ son los
+$Q=o+\gen{e_{-5}+x\,e_{-4}+y\,e_{-3}}$, con $x,y\in\K$, y sus coordenadas son $o+\gen{e_{-5}+x\,e_{-4}}$ y
+$o+\gen{e_{-5}+y\,e_{-3}}$: las coordenadas cartesianas de $\K^2$, en niveles negativos. Si $B$ tiene nivel
+$\delta(o)+r$ y las direcciones $a_i$ nivel $\delta(o)+s_i$, los transversales a $H$ son los gráficos de las aplicaciones
+lineales $B/o\to H/o$, y las coordenadas son sus componentes en cada $a_i/o$.
+\end{ejem}
+
+\begin{ejem}[En $\Af\K$] \label{CC.E Af}
+Sobre un fondo que es objeto, $\mathrm{Arriba}(o)$ es el de $\Lin\K$ (Teorema~\ref{R.T afin dosH}.a) y vale lo anterior.
+La lectura afín usual se obtiene sobre un fondo ideal: se toma $o=S_a$, $a\le0$, que no es objeto de $\Af\K$, y como $H$
+la traza del hiperplano quitado, que tampoco lo es. El Teorema~\ref{CC.T coordenadas}, aplicado en $\Lin\K$, dice que los
+objetos de $\Af\K$ de nivel $a+1$ entre $S_a$ y $D$, que se leen como puntos, son exactamente los que tienen coordenadas en
+los ejes, aunque dos puntos distintos no tengan $m$ en $\Af\K$.
+\end{ejem}
+
+\begin{ejem}[Coordenadas triviales] \label{CC.E triviales}
+Si $\mathrm{Arriba}(o)$ es distributivo, el origen es el único objeto transversal a $H$, porque en un retículo
+distributivo el complemento es único. Pasa en $\Q_+$, los ortantes y LibreP, en todo nivel: con $o=1/16$, $B=1/8$,
+$a_1=3/16$ y $a_2=5/16$, los ejes son $3/8$ y $5/8$, $H=15/16$, $D=15/8$ y el único punto de $D$ fuera de $H$ es $1/8$. El
+sistema de ejes existe y el Teorema~\ref{CC.T completo} vale, pero cada eje tiene una sola coordenada. Para tener más
+hace falta que la recta $B\Up a_i$ tenga al menos tres puntos.
+\end{ejem}
+\Lean{CoordCart.unico\_distrib}
+
+\begin{ejem}[Ejes con distinta cantidad de coordenadas] \label{CC.E dos anillos}
+En $\Lin\K_1\times\Lin\K_2$ (Modelo~\ref{M.dosanillos}) sean $o=(S_a,S_b)$, $B=(S_a+\gen{e_a},S_b)$,
+$a_1=(S_a+\gen{e_{a+1}},S_b)$ y $a_2=(S_a,S_b+\gen{e_b})$, para $a,b\in\Z$ cualesquiera. Las coordenadas del primer eje
+son los $(S_a+\gen{e_a+x\,e_{a+1}},S_b)$, una por cada $x\in\K_1$, y la única del segundo es $B$. El
+Teorema~\ref{CC.T coordenadas} vale, pero no hay un mismo conjunto de coordenadas para los dos ejes: la recta
+$a_1\Up a_2$ solo tiene dos puntos, y falla la hipótesis del Corolario~\ref{CC.C Kn}.
+\end{ejem}
+
+\begin{ejem}[Las proyecciones no determinan a las rectas] \label{CC.E diagonales}
+La fórmula $\pi_i(Y)=(Y\Up H_i)\Dn A_i$ tiene sentido para todo $Y$ sobre $o$ y debajo de $D$, pero solo determina a los
+transversales. En $\Lin\K$, sobre cualquier $o$, en el marco del Ejemplo~\ref{CC.E Lin}, las rectas $y=x$ y $x+y=1$ son
+distintas y las dos se proyectan sobre los dos ejes enteros.
+\end{ejem}
+\Lean{CoordCart.coo\_todo, dos\_objetos\_mismas\_proyecciones}
+
+\begin{obs}[Qué usa cada parte] \label{CC.O que usa}
+Cada paso usa solo una parte del sistema.
+\begin{itemize}
+\item \textit{Agregar un eje:} Ax2, Ax3.b y Ax4, y el Ax3.b es necesario (Teorema~\ref{CC.T equivale}).
+\item \textit{Bajar un sistema dado:} además, Ax3.a y Ax5 (Teorema~\ref{CC.T baja}, Proposición~\ref{CC.P baja iff}).
+\item \textit{Que las coordenadas determinen al punto, y que toda elección sea la de un punto:} Ax2 y Ax4.
+\item \textit{Que haya más de una coordenada por eje, y las mismas en todos:} tres puntos en las rectas $B\Up a_i$ y
+$a_1\Up a_i$, que es una propiedad de la ventana y no un axioma.
+\item \textit{Sumar y multiplicar coordenadas:} que la ventana sea generada con tres puntos por recta y, si $n=2$,
+Desargues. Entonces $K$ es un anillo de división y, por las partes 1 y 3 del Teorema~\ref{H.T espacio Kn}, las coordenadas son las
+componentes en una base con un vector en cada eje. Este resultado y el Corolario~\ref{CC.C Kn} no se repiten: aquí se obtiene $K^n$ como
+conjunto, también en planos sin Desargues (Teorema~\ref{H.T nodes}) y en ventanas no generadas; allí se obtiene su
+álgebra.
+\end{itemize}
+Sin el Ax4 la cuenta de niveles falla en el primer paso: en Hexágono $\times\,\Zfin$ (Modelo~\ref{M.prod}) hay dos
+objetos de un mismo nivel sobre un $B$ del nivel anterior, que solo tienen $B$ en común y cuyo supremo está tres niveles
+encima de $B$, no dos.
+\end{obs}
+
+\begin{obs}[Dónde entra Playfair] \label{CC.O playfair}
+No hizo falta Playfair porque todo está sobre un fondo $o$ que es objeto: ahí $Q\Up H_i$ existe siempre y siempre corta
+al eje. Si $Q$ y $B$ no tienen cota inferior común, no hay un fondo así, y el objeto por $Q$ «paralelo» a $C_i$ puede no
+existir. En $\Af\K$ existe, y el Ejemplo~\ref{CC.E Af} da las coordenadas usuales. En el modelo de Klein, sobre el fondo ideal
+$S_0$ y con origen en el centro del disco $x^2+y^2<1$, cada punto visible sigue determinado por sus dos coordenadas,
+porque el Teorema~\ref{CC.T coordenadas} vale en $\Lin\Q$, pero no toda elección es la de un punto visible:
+$(\tfrac9{10},0)$ y $(0,\tfrac9{10})$ son visibles y $(\tfrac9{10},\tfrac9{10})$ no, porque $2\cdot\tfrac{81}{100}>1$.
+\end{obs}
