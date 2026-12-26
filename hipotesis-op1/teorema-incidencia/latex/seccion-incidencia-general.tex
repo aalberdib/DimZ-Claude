@@ -71,7 +71,7 @@ En un modelo del sistema mínimo con envolvente modular $\varphi:\C\to\mathcal E
 \]
 Así $\mu(A_i:i\in I)$ está bien definido.
 \end{teo}
-\Lean{corte\_ideal, mu\_eq\_ideal, mu\_unico, mu\_env, φ\_inf}
+\Lean{corte\_ideal, mu\_eq\_ideal, mu\_unico, mu\_env}
 \begin{proof}
 Por la fórmula unificada, $\mu(P,Q)=v(\varphi P\wedge\varphi Q)$ para todo par, y si $\exists m(P,Q)$,
 $\varphi(P\Dn Q)=\varphi P\wedge\varphi Q$, porque son comparables y tienen el mismo nivel. Entonces
@@ -100,7 +100,7 @@ Teorema~\ref{R.T cadena familia}.a, que vale para toda familia.
 objeto del modelo; en LibreP también, porque está entre $A_{k+1}$ y $S_{k+1}$. En esos modelos todos los términos
 de la suma son niveles de objetos o ínfimos ideales de pares, aunque $L_k$ no sea un objeto.
 
-\begin{teo}[Dónde existe] \label{R.T existe representa}
+\begin{teo}[Dónde existe] \label{R.T existe representa}\leavevmode
 \begin{itemize}
 \item[a)] Sea $\Omega$ tal que, para todo subespacio conmensurable $W$, hay $f,g\in\Omega$ linealmente
 independientes módulo $W$. Entonces toda familia finita no vacía de $\LinO$ tiene representante y
@@ -248,7 +248,7 @@ supremo de los $A_{K\cup J}$ con $K\in\mathcal U$, que están debajo de algún $
 es una igualdad. La equivalencia con los rombos es el Corolario~\ref{R.C dedekind}.
 \end{proof}
 
-\begin{obs}[Cómo decidir y qué usar] \label{R.O usar}
+\begin{obs}[Cómo decidir y qué usar] \label{R.O usar}\leavevmode
 \begin{itemize}
 \item \textit{Para calcular el nivel de un supremo:} la fórmula de cadena
 $\delta(S_n)=\sum_i\delta A_i-\sum_k\mu(S_k,A_{k+1})$ (Teorema~\ref{R.T cadena familia}.a). Vale para toda familia, en todo

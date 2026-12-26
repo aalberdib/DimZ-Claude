@@ -2,8 +2,8 @@
 
 `python3 inserta-en-copia.py <latex/partes> <carpeta nueva>` hace los seis cambios sobre una copia, sin tocar el original.
 Probado con la versión de 177 páginas (26-12-2026): todos los puntos de inserción se encuentran, no queda ninguna referencia
-sin rótulo y no hay rótulos repetidos. **El LaTeX no se compiló** (en este entorno no hay LaTeX): falta compilar y revisar
-los cortes de línea.
+sin rótulo y no hay rótulos repetidos. La copia compila sin errores ni referencias indefinidas y queda en 182 páginas.
+Páginas nuevas en `vista-previa-incidencia.pdf`.
 
 1. **Sección `sec.reticulo`**, después del Teorema `R.T incidencia`: bloque A de `seccion-incidencia-general.tex`.
    Rótulos nuevos: `R.T incidencia ax4`, `sec.incidencia general`, `R.D representa`, `R.P representa`, `R.T mu unico`,
