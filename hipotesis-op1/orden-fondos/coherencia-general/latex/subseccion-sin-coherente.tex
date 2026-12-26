@@ -1,0 +1,147 @@
+\subsection{No todo modelo admite una separación coherente}
+
+En $\Lin\K$, si hay una separación compatible también hay una coherente entre niveles
+(Observación~\ref{EF.O balance}~e). En general no es así: esta subsección construye un modelo del sistema mínimo con una separación
+compatible donde ninguna relación con (O1) es coherente, y la falla aparece en todo nivel de $\Z$. El
+modelo es $G\times\Lin\Q$ (Teorema~\ref{FI.T bloques}) con una geometría de bloques $G$ que, vista desde
+cada punto, es el plano proyectivo racional.
+
+Para $a,b,c\in\Q^3$ se escribe $\det(a,b,c)$ para el determinante.
+
+\begin{defi}[Geometría local racional] \label{EF.D racional}
+Una \textit{geometría local racional} es un conjunto $E$ con al menos tres puntos y, para cada par de
+puntos distintos $a,u$, un vector $f_a(u)\in\Q^3$ (la posición de $u$ vista desde $a$) tales que:
+\begin{itemize}
+\item[(i)] si $a,u,v$ son distintos, $f_a(u)$ y $f_a(v)$ no son proporcionales;
+\item[(ii)] que cuatro puntos sean coplanares no depende de desde cuál se mire: si $a,u,v,w$ son distintos
+y $\det(f_a(u),f_a(v),f_a(w))=0$, también es cero el determinante de $f_u(a)$, $f_u(v)$ y $f_u(w)$;
+\item[(iii)] para todo $a$ y todo $p\in\Q^3$ no nulo hay un punto $u\ne a$ con $f_a(u)$ proporcional a $p$.
+\end{itemize}
+Los \textit{bloques} de $E$ son los conjuntos $\{a\}\cup\{w:\det(f_a(u),f_a(v),f_a(w))=0\}$, con $a,u,v$
+distintos.
+\end{defi}
+\Lean{SinCoh.Local, SinCoh.Local.bl}
+
+\begin{prop}[Es una geometría de bloques] \label{EF.P racional}
+Los bloques de una geometría local racional $E$ forman una geometría de bloques
+(Definición~\ref{FI.D bloques}). En consecuencia $E\times\Lin\Q$ cumple el sistema mínimo.
+\end{prop}
+\Lean{SinCoh.Local.bl\_key, SinCoh.Local.geo}
+\begin{proof}[Idea]
+Por (i) y (ii), tres puntos distintos cualesquiera de un bloque determinan el mismo bloque: se cambia de
+a un punto, con (ii) para cambiar el punto desde donde se mira. Dos bloques distintos con un punto común $a$ son, vistos desde $a$, dos planos
+distintos de $\Q^3$; se cortan en una recta, y por (iii) hay un punto de $E$ en esa dirección, que está
+en los dos bloques. También por (iii) hay puntos fuera de cada bloque.
+\end{proof}
+
+\begin{prop}[Tiene separación compatible] \label{EF.P compatible}
+Si $E$ es una geometría local racional, $E\times\Lin\Q$ tiene una separación que cumple (O1) y (O2).
+\end{prop}
+\Lean{SinCoh.inm, SinCoh.es\_inm, SinCoh.Inm.O1, SinCoh.Inm.O2, SinCoh.hay\_compatible}
+\begin{proof}[Idea]
+Por el Teorema~\ref{EF.T local} basta dar una sobre cada fondo $o=(g,q)$. Se elige un punto $a\in g$. A
+cada plano $h$ de $E$ que contiene a $a$ le toca el subespacio $W_h\subseteq\Q^3$ generado por las
+posiciones $f_a(u)$ con $u\in h$, y a $(h,q')$ el subespacio $W_h\oplus q'$ de $\Q^3\oplus\Q^{(\Z)}$,
+que, al renumerar las coordenadas, es un objeto de $\Lin\Q$. Esta aplicación
+conserva y refleja el orden (por (i), $f_a(u)\in W_h$ solo si $u\in h$) y conserva las diferencias de
+nivel, porque agregar un punto a $h$ agrega un vector a $W_h$. Por (iii), una recta sobre $o$ que sube dos
+niveles en una misma coordenada va a dar a una recta completa de $\Lin\Q$. Una recta que sube un nivel en
+cada coordenada tiene solo dos puntos, y sobre ella (O1) no pide nada. Entonces la separación de
+$\Lin\Q$, traída por esta aplicación, cumple (O1) y (O2) sobre el fondo $o$.
+\end{proof}
+
+\noindent Las elecciones de $a$ en fondos distintos no tienen por qué corresponderse. La configuración
+siguiente muestra que en algunos casos no hay ninguna manera de hacerlas corresponder.
+
+\begin{defi}[Giro] \label{EF.D giro}
+Un \textit{giro} en una geometría de bloques son puntos $x,y,z,w$ y ternas $p_0,p_1,p_2$; $s_0,s_1,s_2$;
+$t_0,t_1,t_2$ (índices módulo $3$), los $13$ distintos, tales que
+\begin{itemize}
+\item[a)] $x,w,p_0,p_1,p_2$ están en un bloque que no contiene a $y$ ni a $z$; $y,w,s_0,s_1,s_2$, en uno
+que no contiene a $z$ ni a $x$; y $z,w,t_0,t_1,t_2$, en uno que no contiene a $x$ ni a $y$;
+\item[b)] para cada $i$ son coplanares $\{x,y,p_i,s_i\}$, $\{y,z,s_i,t_i\}$ y $\{z,x,t_i,p_{i+1}\}$.
+\end{itemize}
+\end{defi}
+\Lean{SinCoh.Giro}
+
+\begin{teo}[Un giro impide la coherencia] \label{EF.T giro}
+Sea $G$ una geometría de bloques con un giro. En $G\times\Lin\Q$ ninguna relación que cumple (O1) es
+coherente entre niveles. Más aún, para cada relación con (O1) y cada $n\in\Z$, hay un fondo de nivel $n$
+desde el cual la coherencia falla al pasar al nivel $n+1$.
+\end{teo}
+\Lean{SinCoh.traslado, SinCoh.giro\_rota, SinCoh.giro\_no\_nivel, SinCoh.giro\_no\_coherente}
+\begin{proof}[Idea]
+Sea $q\in\Lin\Q$ de nivel $n-1$. Se escribe $xp_i$ para el objeto $(\{x,p_i\},q)$, y del mismo modo los
+demás. Sobre el fondo $x$, de nivel $n$, el bloque de $x,w,p_0,p_1,p_2$ es una recta con puntos $xw$ y
+$xp_i$. El punto $xy$ no está en ella, y subir al fondo $xy$ lleva $xp_i$ al bloque de $x,y,p_i$ y $xw$ al
+de $x,y,w$. Desde el fondo $y$ y el bloque de $y,w,s_0,s_1,s_2$ se llega a los mismos cuatro objetos,
+porque $x,y,p_i,s_i$ son coplanares. Con la coherencia, y con a) de la Proposición~\ref{EF.P coherencia},
+la separación de los $xp_i$ y $xw$ es la de los $ys_i$ y $yw$. Lo mismo vale de $y$ a $z$ y de $z$ a $x$,
+pero al volver $p_i$ se cambió por $p_{i+1}$:
+\[
+(xp_i)(xp_j)\sep(xp_k)(xw)\iff(xp_{i+1})(xp_{j+1})\sep(xp_{k+1})(xw).
+\]
+Por S4 los puntos $xp_0,xp_1,xp_2,xw$ cumplen una de las tres separaciones posibles. Al rotar los índices
+cumplen también otra de las tres, y eso contradice S3.
+\end{proof}
+
+\begin{lema}[Extensión libre por un punto] \label{EF.L extension}
+Sea $E_0$ un conjunto finito con al menos tres puntos y posiciones que cumplen (i) y (ii). Sean $a\in E_0$ y $p\in\Q^3$ no
+proporcional a ningún $f_a(u)$. Entonces se puede agregar un punto $b$ con $f_a(b)=p$, sin cambiar las
+posiciones anteriores, de modo que (i) y (ii) sigan valiendo.
+\end{lema}
+\Lean{SinCoh.Est.paso, SinCoh.Est.elige\_u, SinCoh.Est.elige\_N}
+\begin{proof}[Idea]
+Se decide primero qué cuaternas con $b$ serán coplanares: solo las que están en un plano que también pasa por
+$a$, es decir, donde dos puntos $u,v\ne a$ cumplen $\det(f_a(u),f_a(v),p)=0$. Visto desde $u\ne a$, el
+punto $b$ se pone en el plano que comparte con $a$, si en ese plano hay otro punto $v$, en la posición
+$f_u(a)+\lambda f_u(v)$; si no lo hay, en $(1,\lambda,\lambda^2)$. Visto desde $b$, el punto $a$ se pone en
+$p$ y el punto $u$, con número de orden $k_u$, en $f_a(u)+\mu^{k_u+1}p$. Cada coincidencia que hay que evitar es una raíz de un polinomio no nulo
+en $\lambda$ o en $\mu$; son un número finito, y $\Q$ es infinito.
+\end{proof}
+
+\begin{prop}[Existe una geometría local racional con un giro] \label{EF.P existe}
+Hay una geometría local racional numerable que contiene los $13$ puntos de un giro.
+\end{prop}
+\Lean{SinCoh.tabla, SinCoh.ini, SinCoh.lim, SinCoh.lim\_pi, SinCoh.giro}
+\begin{proof}[Idea]
+Se parte de los $13$ puntos con estas posiciones enteras, vistas desde $x$, desde $w$ y desde $p_0$:
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c||c|c|c|c|}
+\hline
+ & \textbf{$x$} & \textbf{$w$} & \textbf{$p_0$} & & \textbf{$x$} & \textbf{$w$} & \textbf{$p_0$} \\ \hline
+$x$ & & $(1,0,2)$ & $(3,-2,3)$ & $s_0$ & $(1,2,2)$ & $(-2,-1,-1)$ & $(-3,-2,-1)$ \\ \hline
+$y$ & $(2,2,0)$ & $(2,-1,-1)$ & $(3,0,2)$ & $s_1$ & $(3,3,2)$ & $(2,3,3)$ & $(3,-1,-3)$ \\ \hline
+$z$ & $(2,-2,1)$ & $(0,-1,2)$ & $(-3,2,3)$ & $s_2$ & $(-6,-3,-2)$ & $(2,-3,-3)$ & $(3,0,-2)$ \\ \hline
+$w$ & $(-2,-1,-2)$ & & $(-2,3,-2)$ & $t_0$ & $(5,-3,4)$ & $(-2,-1,0)$ & $(1,-3,-3)$ \\ \hline
+$p_0$ & $(0,-1,-2)$ & $(1,-1,0)$ & & $t_1$ & $(6,-1,3)$ & $(-2,-3,4)$ & $(-1,-1,-3)$ \\ \hline
+$p_1$ & $(1,1,2)$ & $(2,-1,2)$ & $(1,1,1)$ & $t_2$ & $(4,-5,0)$ & $(-4,-3,2)$ & $(-3,2,1)$ \\ \hline
+$p_2$ & $(-4,-1,-2)$ & $(0,-1,-2)$ & $(-1,1,-1)$ & & & & \\ \hline
+\end{tabular}
+\end{center}
+Las demás salen de la sustitución $\rho$: $x\mapsto y\mapsto z\mapsto x$, $w\mapsto w$,
+$p_i\mapsto s_i\mapsto t_i\mapsto p_{i+1}$, con $f_{\rho(a)}(\rho(u))=f_a(u)$: una vez para $y$, dos
+para $z$, y de una a ocho para las otras ternas. Las condiciones (i) y (ii), y que los únicos bloques con más
+de tres de estos puntos son los doce de la Definición~\ref{EF.D giro}, son una cuenta finita. Luego se
+recorren todos los pedidos $(a,p)$, que son numerables, repitiendo cada uno infinitas veces; en cada etapa,
+si no hay todavía un punto en la dirección $p$ vista desde $a$, se agrega con el
+Lema~\ref{EF.L extension}. La unión de las etapas cumple (iii), y sus posiciones entre los $13$ puntos
+son las iniciales.
+\end{proof}
+
+\begin{coro}[La respuesta es no] \label{EF.C sin coherente}
+Hay un modelo del sistema mínimo, con niveles en todo $\Z$, que tiene una separación compatible y donde
+ninguna relación con (O1) es coherente entre niveles, desde ningún nivel. Es $E\times\Lin\Q$, con $E$ la geometría de la
+Proposición~\ref{EF.P existe}.
+\end{coro}
+\Lean{SinCoh.contra\_sistema, SinCoh.contra\_sin\_coherente, SinCoh.contra\_todo\_nivel, SinCoh.no\_todo\_modelo}
+
+\begin{ejem}[Con un nivel negativo] \label{EF.E giro negativo}
+Con $q=S_{-6}$, el fondo $(\{x\},S_{-6})$ tiene nivel $-5$. Los puntos $xp_0,xp_1,xp_2,xw$ tienen nivel
+$-4$ y están en una recta de nivel $-3$. Al subir por $xy$ se comparan con cuatro objetos de nivel $-3$,
+que son puntos sobre el fondo $xy$, de nivel $-4$. La vuelta $x\to y\to z\to x$ usa solo objetos de niveles
+$-5$, $-4$, $-3$ y $-2$.
+\end{ejem}
+
