@@ -1,0 +1,265 @@
+% Bloque A: va en la sección sec.reticulo, después del Teorema R.T incidencia y su prueba.
+% =====================================================================
+\noindent El teorema es el Ax4 escrito para una familia. Con dos objetos es una identidad y no dice nada;
+con tres ya contiene todo el Ax4.
+
+\begin{teo}[Incidencia y Ax4] \label{R.T incidencia ax4}
+Con solo el Ax2 son equivalentes:
+\begin{itemize}
+\item[i)] el Ax4;
+\item[ii)] la fórmula del Teorema~\ref{R.T incidencia} para toda familia finita con cota inferior común;
+\item[iii)] la misma fórmula para toda familia de tres objetos con cota inferior común.
+\end{itemize}
+\end{teo}
+\Lean{Dimz.Congruencia.incidencia\_iff\_ax4, incide\_terna\_iff, incide\_dos}
+\begin{proof}
+i)$\Rightarrow$ii) es el Teorema~\ref{R.T incidencia} y ii)$\Rightarrow$iii) es inmediato.
+iii)$\Rightarrow$i): sean $X,Z$ con $\exists m(X,Z)$ y tómese la familia $X,\ X\Up Z,\ Z$, que tiene a
+$X\Dn Z$ como cota inferior común. Aquí $S_1\cong S_2\cong X\Up Z$, $I_1\cong X$ e $I_2\cong X\Dn Z$, y la
+fórmula dice
+\[
+\delta(X\Up Z)-\delta(X\Dn Z)=\big(\delta(X\Up Z)-\delta X\big)+\big(\delta(X\Up Z)-\delta Z\big),
+\]
+es decir, $\delta(X\Up Z)=\delta X+\delta Z-\delta(X\Dn Z)$.
+\end{proof}
+
+\subsection{Familias sin cota inferior común}\label{sec.incidencia general}
+
+Si la familia no tiene cota inferior común, $I_n$ no existe y el Teorema~\ref{R.T incidencia} no tiene
+enunciado. La fórmula del supremo sigue valiendo (Teorema~\ref{R.T cadena familia}.a); falta algo que ocupe el
+lugar del ínfimo de la familia, como $\mu(A,B)$ ocupa el del ínfimo de un par. No se agrega ningún axioma: es
+una definición.
+
+\begin{defi}[Representante del ínfimo] \label{R.D representa}
+Sea $(A_i)_{i\in I}$ una familia finita no vacía. Un par $(X,Y)$ de objetos \textit{representa el ínfimo} de la
+familia si
+\[
+\bigDn_{i}(A_i\Up X)\cong X,\qquad \bigDn_{i}(A_i\Up Y)\cong Y,\qquad
+(A_i\Up X)\Dn(A_i\Up Y)\cong A_i\ \text{ para todo } i.
+\]
+Se escribe $\mu(A_i:i\in I)=\mu(X,Y)$ cuando este valor no depende del representante.
+\end{defi}
+\Lean{Dimz.Incidencia.Representa, corte\_iff}
+
+\noindent Todos los ínfimos de la definición existen, porque $X$, $Y$ y $A_i$ son cotas inferiores comunes. Las
+dos primeras condiciones dicen que $X$ e $Y$ están encima del ínfimo que se busca; la tercera, que lo que $X$ e
+$Y$ tienen en común está debajo de cada $A_i$. La definición no menciona ningún orden de la familia.
+
+\begin{prop}[Casos conocidos] \label{R.P representa}
+En todo modelo del sistema mínimo:
+\begin{itemize}
+\item[a)] $(A,B)$ representa a $\{A,B\}$: la definición extiende el ínfimo ideal de un par;
+\item[b)] si la familia tiene cota inferior común y su ínfimo es $L$, $(L,L)$ la representa, y todo
+representante cumple $\mu(X,Y)=\delta L$;
+\item[c)] $X$ e $Y$ tienen las mismas cotas inferiores comunes que la familia; en particular, tienen
+$m$ si y solo si la familia tiene cota inferior común;
+\item[d)] ser representante no depende del orden ni de los índices de la familia.
+\end{itemize}
+\end{prop}
+\Lean{representa\_par, representa\_cota, con\_cota\_mu, cota\_iff, Representa.reindexar}
+\begin{proof}[Idea]
+a) $A\Up A\cong A$ y $A\Dn(A\Up B)\cong A$. c) Si $Z\,u\,X$ y $Z\,u\,Y$, entonces $Z$ está debajo de
+$A_i\Up X$ y de $A_i\Up Y$, y por la tercera condición $Z\,u\,A_i$; si $Z\,u\,A_i$ para todo $i$, las dos primeras
+dan $Z\,u\,X$ y $Z\,u\,Y$. b) Por c), $X\Dn Y\cong L$. d) Las tres condiciones hablan de todos los $i$ a la vez.
+\end{proof}
+
+\begin{teo}[El valor no depende del representante] \label{R.T mu unico}
+En un modelo del sistema mínimo con envolvente modular $\varphi:\C\to\mathcal E$, de nivel $v$
+(Definición~\ref{FI.D envolvente}), si $(X,Y)$ representa a la familia,
+\[
+\varphi X\wedge\varphi Y=\bigwedge_i\varphi A_i,\qquad \mu(X,Y)=v\Big(\bigwedge_i\varphi A_i\Big).
+\]
+Así $\mu(A_i:i\in I)$ está bien definido.
+\end{teo}
+\Lean{corte\_ideal, mu\_eq\_ideal, mu\_unico, mu\_env, φ\_inf}
+\begin{proof}
+Por la fórmula unificada, $\mu(P,Q)=v(\varphi P\wedge\varphi Q)$ para todo par, y si $\exists m(P,Q)$,
+$\varphi(P\Dn Q)=\varphi P\wedge\varphi Q$, porque son comparables y tienen el mismo nivel. Entonces
+$\varphi X=\bigwedge_i(\varphi A_i\vee\varphi X)\ge\bigwedge_i\varphi A_i$, y lo mismo con $Y$. Por la tercera
+condición, $\varphi X\wedge\varphi Y\le(\varphi A_i\vee\varphi X)\wedge(\varphi A_i\vee\varphi Y)=\varphi A_i$ para
+todo $i$.
+\end{proof}
+
+\begin{teo}[Teorema de incidencia para toda familia finita] \label{R.T incidencia general}
+Sea $\C$ un modelo del sistema mínimo con envolvente modular. Para toda familia $A_0,\dots,A_n$, tenga o no cota
+inferior común, sea $L_k=\bigwedge_{i\le k}\varphi A_i$. Entonces
+\[
+\delta(S_n)-\mu(A_0,\dots,A_n)=\sum_{k=0}^{n-1}\Big(v(L_k\vee\varphi A_{k+1})-\mu(S_k,A_{k+1})\Big),
+\qquad \mu(A_0,\dots,A_n)=v(L_n).
+\]
+Si hay cota inferior común, $L_k=\varphi I_k$ y es la fórmula del Teorema~\ref{R.T incidencia}.
+\end{teo}
+\Lean{incidencia\_general, incidencia\_representada, cadena\_ideal, infE\_eq, infE\_cota}
+\begin{proof}
+Con $\mathcal E$ modular, $v(L_{k+1})=v(L_k)+\delta A_{k+1}-v(L_k\vee\varphi A_{k+1})$; por inducción
+$v(L_n)=\sum_i\delta A_i-\sum_kv(L_k\vee\varphi A_{k+1})$. Se resta del
+Teorema~\ref{R.T cadena familia}.a, que vale para toda familia.
+\end{proof}
+
+\noindent En $\LinO$, $L_k\vee\varphi A_{k+1}=\big(\bigcap_{i\le k}A_i\big)+A_{k+1}$ contiene a $A_{k+1}$, así que es un
+objeto del modelo; en LibreP también, porque está entre $A_{k+1}$ y $S_{k+1}$. En esos modelos todos los términos
+de la suma son niveles de objetos o ínfimos ideales de pares, aunque $L_k$ no sea un objeto.
+
+\begin{teo}[Dónde existe] \label{R.T existe representa}
+\begin{itemize}
+\item[a)] Sea $\Omega$ tal que, para todo subespacio conmensurable $W$, hay $f,g\in\Omega$ linealmente
+independientes módulo $W$. Entonces toda familia finita no vacía de $\LinO$ tiene representante y
+$\mu(A_i:i\in I)=\delta\big(\bigcap_iA_i\big)$, con la intersección calculada en $\Lin\K$. Cumplen la condición
+$\Lin\K$, $\Af\K$, $\Dos\,\K$ y $\Kl$.
+\item[b)] En LibreP toda familia finita no vacía tiene representante y $\mu(A_i:i\in I)$ es el grado del mínimo
+coordenada a coordenada.
+\end{itemize}
+\end{teo}
+\Lean{representa\_omega, amplio\_lin, amplio\_afin, amplio\_dos, amplio\_klein, representa\_libreP}
+\begin{proof}
+a) Sean $M=\bigcap_iA_i$, $W=\sum_iA_i$, y $f,g\in\Omega$ independientes módulo $W$. Tómense
+$X=M+\gen f$ e $Y=M+\gen g$, que son objetos. Si $x\in A_i+\gen f$ para todo $i$, el coeficiente de $f$ es el
+mismo para todos, porque $f\notin W$, y $x\in M+\gen f$: es la primera condición. La segunda es igual. Si
+$x\in(A_i+\gen f)\cap(A_i+\gen g)$, la independencia módulo $W$ da $x\in A_i$. Además $X\cap Y=M$.
+En $\Af\K$ sirven $f=e_0+e_m$ y $g=e_0+e_{m+1}$ con $m$ grande; en $\Dos\,\K$, $e_0+e_1+e_m$ y
+$e_0+e_1+e_{m+1}$; en $\Kl$, $2e_0+e_m$ y $2e_0+e_{m+1}$.
+b) Sea $M$ el mínimo. $X$ se obtiene de $M$ poniendo $1$ en la coordenada $0$, e $Y$ poniendo $1$ en la
+coordenada $1$. Las tres condiciones se comprueban coordenada a coordenada.
+\end{proof}
+
+\begin{ejem}[Tres paralelas en niveles negativos] \label{R.E tres paralelas}
+En $\Af\K$ sea $P=S_{-5}+\gen{e_1}$, de nivel $-4$, que no es objeto, y sean $A_0=P+\gen{e_0}$,
+$A_1=P+\gen{e_0+e_2}$ y $A_2=P+\gen{e_0+e_3}$, de nivel $-3$: tres paralelas que no están en un mismo plano. No
+tienen cota inferior común ni de a dos. $S_2=P+\gen{e_0,e_2,e_3}$ tiene nivel $-1$ y
+$\mu(A_0,A_1,A_2)=\delta P=-4$; lo representan $P+\gen{e_0+e_4}$ y $P+\gen{e_0+e_5}$. Los dos términos de la suma
+son $\delta(A_0\Up A_1)-\mu(A_0,A_1)=-2+4=2$ y $\delta(P+A_2)-\mu(S_1,A_2)=-3+4=1$, y $-1-(-4)=2+1$.
+
+En LibreP sean $A_0=2/5^4$, $A_1=3/5^4$ y $A_2=14/5^5$, de nivel $-3$. Entonces $S_2=42/5^4$ tiene nivel $-1$ y el
+ínfimo ideal es $1/5^5$, de nivel $-5$, que no es objeto. Los términos son $-2+4=2$ y
+$\delta(14/5^4)-\mu(6/5^4,\,14/5^5)=-2+4=2$, y $-1-(-5)=2+2$.
+\end{ejem}
+
+\begin{teo}[Límites] \label{R.T limites representa}
+El sistema mínimo no da ni la unicidad ni la existencia, en ningún nivel:
+\begin{itemize}
+\item[a)] en $W_{22}\times\Lin\Q$ (Modelo~\ref{M.witt}), para todo $n\in\Z$ hay un par $\{A,B\}$ con
+$\mu(A,B)=n$ y otro representante $(X,Y)$ de ese mismo par con $\mu(X,Y)=n-1$;
+\item[b)] en $\Lin_\Omega$ sobre $\Q$ con $\Omega=\{e_n,e_{n+1},e_{n+2}\}$, $n\in\Z$, las tres rectas de
+$S_{n+3}$ dadas por $x_{n+1}=x_{n+2}$, $x_n=x_{n+2}$ y $x_{n+1}=2x_n$ no tienen ningún representante.
+\end{itemize}
+\end{teo}
+\Lean{witt\_no\_unico, corte\_planos, sin\_representante}
+\begin{proof}
+a) Con las cuatro rectas $p,q,s,s'$ del Teorema~\ref{FI.T witt}, los planos $p\Up s$ y $q\Up s$ son distintos y se
+cortan exactamente en $s$; lo mismo con los otros pares. Así $(s,s')$ representa a $\{p,q\}$, pero $p,q$
+generan un plano y $s,s'$ no. b) Cada recta contiene un solo vector de $\Omega$. Si $X\ni e_i$ e $Y\ni e_k$, sea
+$j$ la recta cuyo vector visible no es ni $e_i$ ni $e_k$: $A_j+\gen{e_i}=A_j+\gen{e_k}=S_{n+3}$, así que
+$(A_j\Up X)\Dn(A_j\Up Y)$ está encima de $S_{n+3}$ y no es $A_j$.
+\end{proof}
+
+\noindent En b) hay envolvente modular ($\Lin\Q$), así que el Teorema~\ref{R.T incidencia general} vale con $v(L_n)$; lo que
+falta es expresar ese número con dos objetos del modelo. En a) falla la propiedad del haz: es el mismo obstáculo
+que impide la envolvente.
+
+% =====================================================================
+% Bloque B: va en la sección sec.distrib, después de la Observación R.O falla y antes de «Dónde vale».
+% =====================================================================
+\subsection{Qué falla en la inclusión-exclusión y qué usar en su lugar}\label{sec.ie falla}
+
+\noindent\textit{El paso que se rompe.} Al agregar un objeto $A_n$, el Ax4 da siempre
+$\delta(S_n)=\delta(S_{n-1})+\delta A_n-\delta(S_{n-1}\Dn A_n)$. La inclusión-exclusión reemplaza
+$S_{n-1}\Dn A_n$ por el supremo de los $A_i\Dn A_n$, es decir, usa
+\[
+(S\Up A)\Dn B\ \cong\ (S\Dn B)\Up(A\Dn B),
+\]
+que es la ley distributiva. Los axiomas solo dan que el lado derecho está debajo del izquierdo
+(Teorema~\ref{R.T defecto}); la diferencia de niveles es $D(B,S,A)$. Guardando esa diferencia en cada paso se obtiene
+una fórmula que vale siempre.
+
+\begin{teo}[Inclusión-exclusión exacta] \label{R.T ie exacta}
+Sea $A_0,\dots,A_n$ una familia con cota inferior común. Con $A_J=\bigDn_{j\in J}A_j$,
+\[
+\delta(S_n)=IE(A)-E(A),\qquad
+E(A)=\sum_{\emptyset\ne J\subseteq\{0,\dots,n\}}(-1)^{|J|+1}\sum_{0\le i,\ i+1<\min J}D(A_J,\,S_i,\,A_{i+1}).
+\]
+En particular, la inclusión-exclusión da el nivel del supremo si y solo si $E(A)=0$.
+\end{teo}
+\Lean{Resto.ErrorIE.ie\_exacta, corte, ie\_iff}
+\begin{proof}[Idea]
+Para todo $B$ sobre la cota y todo $j\ge1$, el Ax4 y la definición de $D$ dan
+$\delta(S_j\Dn B)=\delta(S_{j-1}\Dn B)+\delta(A_j\Dn B)-\delta(S_{j-1}\Dn A_j\Dn B)+D(B,S_{j-1},A_j)$. Se aplica
+por inducción en $j$, a $B$ y a $A_j\Dn B$, y después a $B=A_n$.
+\end{proof}
+
+\noindent Con tres objetos $E=D(A_2,A_0,A_1)\ge0$: la inclusión-exclusión nunca se queda corta
+(Teorema~\ref{R.T defecto}). Desde cuatro objetos el error no tiene signo.
+
+\begin{ejem}[El error en los dos sentidos] \label{R.E ie signos}
+En $\Lin\K$, para todo cuerpo $\K$ y todo $n\in\Z$, sobre la cola $S_n$ y dentro de $S_{n+3}$:
+\begin{itemize}
+\item[a)] cuatro puntos en posición general (Observación~\ref{R.O cuatro}): $IE=n+4$ y el supremo tiene nivel $n+3$;
+\item[b)] las cuatro rectas de ecuaciones $x_n=0$, $x_{n+1}=0$, $x_{n+2}=0$ y $x_n+x_{n+1}+x_{n+2}=0$, sin tres por
+un mismo punto: $IE=4(n+2)-6(n+1)+4n-n=n+2$, y el supremo tiene nivel $n+3$.
+\end{itemize}
+Por ejemplo, con $n=-7$, b) da $-5$ en lugar de $-4$. Que la cuenta salga bien tampoco asegura nada: en el rombo
+$(S_n,X,Y,Z,T)$ la familia $X,Y,Z,T$ da $IE=\delta T$ y contiene la terna $X,Y,Z$, donde la fórmula falla.
+\end{ejem}
+\Lean{cuatro\_puntos\_lineal, cuatro\_rectas\_lineal, cuatro\_rectas, prop107\_vuelta\_falla}
+
+\noindent Hay otra suma, con los mismos objetos, que sí tiene signo y decide el problema.
+
+\begin{defi}[Capas] \label{R.D capas}
+Para $\emptyset\ne J\subseteq I$, la \textit{capa} de $J$ es
+\[
+w_J=\delta(A_J)-\delta\Big(\bigUp_{i\notin J}(A_J\Dn A_i)\Big)\quad(J\ne I),\qquad w_I=\delta(A_I).
+\]
+\end{defi}
+\Lean{Resto.Capas.w, w\_eq, w\_univ, w\_empty}
+
+\noindent $w_J$ mide lo que está en todos los $A_j$ con $j\in J$ y no viene de los demás. Con tres objetos,
+$\sum_Jw_J=IE_3$.
+
+\begin{teo}[Suma de capas: cota y criterio] \label{R.T capas}
+Sea $(A_i)_{i\in I}$ una familia finita no vacía con cota inferior común, de cualquier nivel, y $\mathcal G$ el
+subretículo que genera.
+\begin{itemize}
+\item[a)] Siempre $\ \delta\big(\bigUp_iA_i\big)\le\sum_{\emptyset\ne J\subseteq I}w_J$.
+\item[b)] Hay igualdad si y solo si $\mathcal G$ es distributivo, es decir, si no contiene rombos. En ese caso
+valen en $\mathcal G$ la inclusión-exclusión y las leyes distributivas del Teorema~\ref{R.T ie}.
+\end{itemize}
+Con envolvente modular vale para toda familia finita, leyendo en la envolvente los ínfimos que falten.
+\end{teo}
+\Lean{v\_le\_capas, criterio\_capas, criterio\_rombo, capas\_exacta, T\_inter, capas\_opcion1, criterio\_opcion1, capas\_envolvente}
+\begin{proof}
+Para una familia $\mathcal U$ de partes no vacías de $I$, cerrada hacia arriba y con $I\in\mathcal U$, sean
+$T_{\mathcal U}=\bigUp_{J\in\mathcal U}A_J$ y $w(\mathcal U)=\sum_{J\in\mathcal U}w_J$. Si $J\notin\mathcal U$ y
+$\mathcal U\cup\{J\}$ también es cerrada hacia arriba, cada $J\cup\{i\}$ con $i\notin J$ está en $\mathcal U$, así que
+$\bigUp_{i\notin J}(A_J\Dn A_i)\,u\,T_{\mathcal U}\Dn A_J$ y, por el Ax4,
+\[
+\delta(T_{\mathcal U\cup\{J\}})=\delta(T_{\mathcal U})+\delta(A_J)-\delta(T_{\mathcal U}\Dn A_J)\le\delta(T_{\mathcal U})+w_J.
+\]
+Agregando las partes de mayor a menor, desde $\{I\}$, donde $\delta(A_I)=w_I$, se llega a a).
+
+b) Supóngase la igualdad en a). Toda $\mathcal U$ cerrada hacia arriba está en una de esas cadenas; como el total es
+exacto, cada paso lo es, y $\delta(T_{\mathcal U})=w(\mathcal U)$ para toda $\mathcal U$. Entonces, por el Ax4,
+\[
+\delta(T_{\mathcal U}\Dn T_{\mathcal V})=w(\mathcal U)+w(\mathcal V)-w(\mathcal U\cup\mathcal V)=w(\mathcal U\cap\mathcal V)
+=\delta(T_{\mathcal U\cap\mathcal V}),
+\]
+y como $T_{\mathcal U\cap\mathcal V}\,u\,T_{\mathcal U}\Dn T_{\mathcal V}$, son congruentes. Así
+$\mathcal U\mapsto T_{\mathcal U}$ lleva $\cup$ y $\cap$ a $\Up$ y $\Dn$, los $T_{\mathcal U}$ forman un subretículo
+distributivo y contienen a cada $A_i$. Recíprocamente, si $\mathcal G$ es distributivo, $T_{\mathcal U}\Dn A_J$ es el
+supremo de los $A_{K\cup J}$ con $K\in\mathcal U$, que están debajo de algún $A_J\Dn A_i$ con $i\notin J$: cada paso
+es una igualdad. La equivalencia con los rombos es el Corolario~\ref{R.C dedekind}.
+\end{proof}
+
+\begin{obs}[Cómo decidir y qué usar] \label{R.O usar}
+\begin{itemize}
+\item \textit{Para calcular el nivel de un supremo:} la fórmula de cadena
+$\delta(S_n)=\sum_i\delta A_i-\sum_k\mu(S_k,A_{k+1})$ (Teorema~\ref{R.T cadena familia}.a). Vale para toda familia, en todo
+nivel, sin distributividad y sin cota inferior común. Pide $n$ cortes en lugar de $2^{n+1}-1$.
+\item \textit{Para saber si la inclusión-exclusión se puede aplicar:} comparar $\sum_Jw_J$ con $\delta(S_n)$. Si no
+coinciden, la familia genera un rombo y no se debe aplicar.
+\item \textit{No bastan} como prueba: que las ternas de la familia tengan $D=0$ (Observación~\ref{R.O cuatro}), ni que
+$IE$ coincida con el nivel del supremo (Ejemplo~\ref{R.E ie signos}).
+\item \textit{Casos seguros, sin cuentas:} los modelos sin rombos (exponentes, ortantes, LibreP) y, en $\Lin\K$ y
+$\Af\K$, las familias que se escriben en una misma referencia coordenada (Teorema~\ref{R.T sinrombos}).
+\end{itemize}
+En el rombo del Ejemplo~\ref{R.E rombo}, $\sum w_J=n+3$ contra $n+2$; en los cuatro puntos, $n+4$ contra $n+3$; en las
+cuatro rectas, $n+6$ contra $n+3$. Ni el teorema de incidencia ni su versión general usan la inclusión-exclusión.
+\end{obs}

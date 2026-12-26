@@ -32,6 +32,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `resto`, `secciones11-19`, `abiertos11-19` | Resto del paper frente a la opción 1 |
 | `prop11-2` | Proposición 11.2 (operador p) |
 | `transitividad` | Paralelas por dirección, Playfair y modelo DosH |
+| `teorema-incidencia` | Teorema de Incidencia para toda familia finita, qué falla en la inclusión-exclusión y qué usar en su lugar |
 | `distrib-min`, `sin-rombos` | Distributividad mínima y subretículos sin rombos |
 | `hilbert` | Grupo I de Hilbert generalizado |
 | `orden`, `orden-final`, `orden-linK`, `orden-fondos`, `pasch-axo2` | Grupo II de Hilbert: separación, Pasch, orden en Lin K y entre fondos |
