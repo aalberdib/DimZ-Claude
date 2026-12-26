@@ -1,0 +1,160 @@
+\subsection{Congruencias compatibles en todo el modelo} \label{H.S congruencias compatibles}
+
+El Teorema~\ref{H.T fondos Kn} elige igualdades métricas compatibles dentro de una ventana. Aquí se eligen
+a la vez las de todas las ventanas, sobre fondos y techos de cualquier nivel, también cuando no comparten el
+hiperplano impropio. No se agrega ningún axioma ni se pide que la separación sea coherente entre niveles.
+
+En esta subsección el modelo se lee en el cociente por congruencia y, salvo que se diga otra cosa, no tiene
+paralelas: existe $m(A,B)$ para todo par, de modo que el cociente es un retículo graduado modular.
+
+\subsubsection*{Qué se pide}
+
+El dato de una igualdad métrica en la ventana $[o,\Omega]$ con hiperplano impropio $I$ es una
+ortocomplementación de $[o,I]$ (Teorema~\ref{H.T dato Kn}). Si $[o,I]$ es el retículo de subespacios de
+$K^n$, la que viene de una forma simétrica definida positiva $B$ cuyos valores $B(v,v)$ son cuadrados se
+llama \textit{euclídea}: $\tau d$ es el ortogonal de $d$ para $B$.
+
+\begin{defi}[Familia compatible] \label{H.D familia compatible}
+Una familia de funciones $\tau_{o,I}$ de $[o,I]$ en sí mismo, una para cada par $o\,u\,I$, es
+\textit{compatible} si, siempre que $o\,u\,o'\,u\,I'\,u\,I$ y $d$ esté en $[o',I']$,
+\[
+\tau_{o',I'}(d)=\bigl(\tau_{o,I}(d)\Up o'\bigr)\Dn I' .
+\]
+\end{defi}
+\Lean{Compatible}
+
+\noindent Es decir, la perpendicularidad de una ventana es la que induce cualquier ventana que la contiene.
+Para $I'=I$ es la fórmula $d\mapsto\tau d\Up o'$ del Teorema~\ref{H.T fondos Kn}.
+
+\subsubsection*{Existencia}
+
+\begin{teo}[Una familia para todo el modelo] \label{H.T familia compatible}
+Sea un modelo en el que toda ventana $[o,I]$ es el retículo de subespacios de un $K^n$, con $K$ un cuerpo
+ordenado y pitagórico, y en el que hay ventanas de altura al menos $3$. Entonces hay una familia compatible
+de ortocomplementaciones euclídeas $\tau_{o,I}$, una para cada par $o\,u\,I$, en todos los niveles de $\Z$.
+Además, para toda separación con AxO1 y AxO2, cada ventana $[o,\Omega]$ de altura al menos $3$ con
+hiperplano impropio $I$ tiene una igualdad métrica con III.1--III.5 cuyo dato es $\tau_{o,I}$, y es la única
+con ese dato.
+\end{teo}
+\Lean{compatibles, congruencias\_compatibles, EspAf.ortocomplemento\_determina}
+\begin{proof}[Idea]
+En una sola ventana, una forma induce una perpendicularidad en cada intervalo contenido en ella, y esas son
+compatibles. El problema es que no hay una ventana que contenga a todas: los fondos bajan y los techos suben
+sin fin.
+
+\textit{Agregar una dirección.} Se fija una ventana $[o_0,b_0]$ de altura al menos $3$, con su forma.
+Supongamos hecha la elección en todos los $[o,b]$ con $o$ en un conjunto $D$ de fondos por debajo de $o_0$ y
+$b$ en un conjunto $U$ de techos por encima de $b_0$, y sea $p$ un objeto un nivel por encima de $j$, que
+ningún techo de $U$ contiene. Para subir los techos con $p$ hay que decidir, sobre cada fondo $o\in D$, qué
+punto $\ell_o$ será el perpendicular a $j$ en $[o,p]$, y la compatibilidad pide
+$\ell_{o'}=\ell_o\Up o'$ cuando $o\,u\,o'$. Esa elección simultánea existe: se toma un filtro maximal de
+objetos $x\,u\,p$ con $x\Up j=p$, y $\ell_o$ sale de los $x\Up o$. Queda libre la longitud de la dirección
+nueva respecto de las anteriores. Se elige una vez, en $[o_0,b_0\Up\ell_{o_0}]$, y en cada $[o,b\Up p]$ hay
+una y solo una perpendicularidad euclídea que extiende a la de $[o,b]$, tiene a $\ell_o$ como ortogonal de
+$b$ e induce la elegida. La unicidad da la compatibilidad de las nuevas entre sí.
+
+\textit{Todos los techos y todos los fondos.} Por el lema de Zorn, los techos llegan a pasar por encima de
+cualquier objeto. El orden inverso cambia fondos por techos y conserva las hipótesis, así que el mismo
+argumento baja los fondos por debajo de cualquier objeto. Entonces todo par $o\,u\,I$ está en alguna de las
+ventanas elegidas, y lo que inducen dos de ellas en $[o,I]$ coincide porque hay una tercera que contiene a
+las dos.
+
+\textit{La igualdad métrica.} En las coordenadas de $[o,\Omega]$ la ortocomplementación viene de una forma
+sobre $K\times V$ (teorema fundamental de la geometría proyectiva, que lleva unas coordenadas en otras).
+Restringida a $V$ es una forma con valores cuadrados, y su igualdad de segmentos y ángulos cumple
+III.1--III.5 (Teorema~\ref{H.T congruencia Kn}). La compatibilidad dice que su dato es $\tau_{o,I}$. La
+unicidad es el Teorema~\ref{H.T dato Kn}\,b).
+\end{proof}
+
+\noindent La altura al menos $3$ de $[o_0,b_0]$ se usa para que la perpendicularidad determine la forma salvo
+un factor. La base usual de $\Lin\K$ no alcanza: si se declara ortonormal, los
+$x\in S_0$ cuyas coordenadas suman $0$ forman un objeto de nivel $-1$ sin ningún vector de $S_0$ perpendicular a él.
+Por eso la prueba elige las direcciones con el lema de Zorn.
+
+\begin{coro}[Una ventana decide] \label{H.C una ventana decide}
+Sea un modelo grueso con toda ventana generada y con separación (AxO1 y AxO2 sobre cada fondo). Si una sola
+ventana de altura al menos $3$, sobre un fondo de cualquier nivel, admite una igualdad métrica con
+III.1--III.5, entonces la admiten todas, en todos los niveles, y pueden elegirse con una familia de datos
+compatible.
+\end{coro}
+\Lean{cierre, ventanas\_red}
+\begin{proof}
+Todas las ventanas tienen el mismo anillo $K$ (Teorema~\ref{H.T un anillo}). La ventana dada dice que $K$ es
+conmutativo y pitagórico (Teorema~\ref{H.T congruencia Kn}), y se aplica el Teorema~\ref{H.T familia compatible}.
+\end{proof}
+
+\begin{coro}[En el modelo lineal] \label{H.C lin compatibles}
+Sea $\Lin\K$ con cualquier separación que cumpla (O1) y (O2). Hay igualdades métricas con III.1--III.5 en
+todas las ventanas de altura al menos $3$, de todo nivel, con datos compatibles, si y solo si $\K$ es
+pitagórico. En $\Lin\R$, con su separación usual, las hay.
+\end{coro}
+\Lean{lin\_cierre, lin\_real\_cierre}
+
+\begin{obs}[Modelos con paralelas] \label{H.O compatibles paralelas}
+En $\Af\K$ y en $\Dos\,\K$ hay pares sin $m$, pero todo objeto que contiene a uno del modelo está en el modelo, y
+las ventanas son las mismas de $\Lin\K$. La familia de $\Lin\K$, restringida a los pares $o\,u\,I$ del modelo,
+sigue siendo compatible, porque la condición de la Definición~\ref{H.D familia compatible} ocurre dentro de
+$[o,I]$. Lo mismo vale para toda parte cerrada hacia arriba de un modelo como el del
+Teorema~\ref{H.T familia compatible}. Esta observación se deduce por escrito y no tiene un enunciado propio
+en Lean.
+\end{obs}
+
+\subsubsection*{Sin tres puntos por recta}
+
+Que el modelo sea grueso no es necesario. Tampoco hace falta un solo anillo.
+
+\begin{prop}[Dos anillos] \label{H.P compatibles producto}
+Sean $P$ y $Q$ dos modelos como en el Teorema~\ref{H.T familia compatible}, con cuerpos pitagóricos $K_1$ y
+$K_2$ que pueden no ser isomorfos. En $P\times Q$, para toda separación con AxO1 y AxO2, hay igualdades
+métricas con III.1--III.5 en todas las ventanas generadas de altura al menos $3$ con tres puntos por recta
+(y Desargues, si la altura es $3$), en todos los niveles, con datos compatibles. En particular, las hay en
+$\Lin\K_1\times\Lin\K_2$.
+\end{prop}
+\Lean{Compatible.prod, ventana\_en\_factor, prod\_cierre, dos\_anillos\_cierre}
+\begin{proof}
+El producto de dos familias compatibles es compatible, coordenada por coordenada. Una ventana con tres puntos
+por recta está dentro de un factor: si sube en los dos, la recta que une un punto de cada uno solo tiene esos
+dos puntos. En esa ventana la familia producto es la del factor.
+\end{proof}
+
+En general, sin embargo, la familia completa puede no existir.
+
+\begin{teo}[Contraejemplo, en todo nivel] \label{H.T sin familia}
+Para todo cuerpo ordenado y pitagórico $K$ (por ejemplo $\R$) y todo $m\in\Z$ hay un modelo del sistema
+mínimo con dos ventanas $[o_1,\Omega_1]$ y $[o_2,\Omega_2]$, $o_1\,u\,o_2\,u\,\Omega_1\,u\,\Omega_2$, con
+$\delta o_1=m$, $\delta o_2=m+1$ y $\delta\Omega_1=m+3$, las dos isomorfas al retículo de subespacios de $K^3$,
+tal que ninguna ortocomplementación euclídea de la primera y ninguna de la segunda inducen la misma en
+$[o_2,\Omega_1]$. En ese modelo no hay una familia compatible que sea euclídea en las dos ventanas.
+\end{teo}
+\Lean{pega\_cartas, ciclo\_no, contraejemplo}
+\begin{proof}[Idea]
+La parte común $[o_2,\Omega_1]$ tiene altura $2$, y su orden solo recuerda cuántos puntos tiene. Entonces
+las dos ventanas se pueden pegar con cualquier permutación $\sigma$ de los puntos de la recta proyectiva de
+$K^2$, como en el Teorema~\ref{H.T solape chico}. Sea $\sigma$ el ciclo $P\mapsto Q\mapsto R\mapsto P$ de
+$P=(1,0)$, $Q=(0,1)$ y $R=(1,1)$, que deja fijos los demás. Cada ventana induce en la recta la
+perpendicularidad de una forma definida positiva de $K^2$. Si coincidieran, $\sigma$ llevaría una en la
+otra. Fuera de una cantidad finita de puntos $\sigma$ es la identidad, y dos formas con las mismas
+perpendiculares en tres puntos así son proporcionales; luego las dos perpendicularidades son la misma,
+$\perp$, y $\sigma$ conmuta con ella. El punto $P^\perp$ no es $P$. Si $P^\perp$ no es $Q$ ni $R$, entonces
+$P^\perp=\sigma(P^\perp)=Q^\perp$, que es imposible. Si $P^\perp=Q$, entonces $Q^\perp=\sigma(Q)=R$, y si
+$P^\perp=R$, entonces $Q^\perp=\sigma(R)=P$; las dos cosas contradicen que $\perp$ es una involución.
+\end{proof}
+
+\begin{obs} \label{H.O alcance compatibles}
+El Teorema~\ref{H.T sin familia} dice que en el Teorema~\ref{H.T familia compatible} no se puede quitar la
+hipótesis sobre las ventanas. No dice que falten congruencias compatibles en ese modelo. Allí $[o_1,\Omega_1]$
+no es el intervalo $[o,I]$ de ninguna ventana con igualdad métrica: si $\Omega_1$ fuera hiperplano impropio de
+una ventana $[o_1,\Omega]$ generada y con tres puntos por recta, $[o_2,\Omega]$ y $[o_2,\Omega_2]$
+compartirían una recta con más de dos puntos, $[o_2,\Omega\Up\Omega_2]$ sería un $K^n$
+(Lema~\ref{H.L enlace}) y las dos perpendicularidades se podrían elegir de acuerdo, contra el teorema. Este argumento es escrito y no está en Lean. Queda abierto si,
+en un modelo que no es grueso, los datos de las igualdades métricas, que son solo los de esos intervalos
+$[o,I]$, siempre pueden elegirse compatibles (Apéndice~\ref{ap.abiertos}).
+\end{obs}
+
+\begin{ejem} \label{H.E compatibles}
+En $\Lin\R$ sean $I=S_{-2}$ y los fondos $S_{-5}$, $S_{-9}$ y $S_{-40}$: una sola familia da la
+igualdad métrica de los tres espacios de puntos afines de $[S_{-5},S_{-1}]$, $[S_{-9},S_{-1}]$ y
+$[S_{-40},S_{-1}]$, que son $\R^3$, $\R^7$ y $\R^{38}$, y cada una es la que inducen las de fondo más bajo.
+La misma familia sirve para $[S_{-3},S_4]$, con hiperplano impropio $S_3$, que no comparte con ellas ni el
+fondo ni el hiperplano impropio.
+\end{ejem}

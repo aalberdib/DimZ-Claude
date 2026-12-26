@@ -41,7 +41,7 @@ Se conservan las rutas originales. Dentro de cada carpeta de `hipotesis-op1/` su
 | `planos-pequenos` | Anillo de coordenadas con tres puntos por recta |
 | `espacio-Kn` | Espacio igual a Kⁿ, con coordenadas en el anillo de división |
 | `anillos-fondos` | Comparación de los anillos de coordenadas de ventanas sobre fondos y alturas distintos |
-| `orden-congruencia-Kn` | Orden y congruencia (grupos II y III de Hilbert) en el espacio Kⁿ, en todo nivel |
+| `orden-congruencia-Kn` | Orden y congruencia (grupos II y III de Hilbert) en el espacio Kⁿ, en todo nivel; en `compatibilidad-global/`, congruencias compatibles en todo el modelo |
 | `no-euclidiana` | Modelos no euclidianos, Klein y asintóticas |
 | `fondos-internos` | Fondos ideales, envolvente modular, modelo de Witt y completación libre |
 | `didactico`, `didactico2` | Versiones didácticas (la segunda, en pausa) |
