@@ -1,5 +1,5 @@
 name = "consolidado"
-defaultTargets = ["Dimz", "Hilbert", "Consolidado", "Canedo", "IndepD", "BaseMin", "Congruencia", "Resto", "DistribMin", "Secciones", "Abiertos", "Orden", "OrdenFinal", "Transitividad", "OperadorP", "NoEuclidiana", "SinRombos", "PaschAxO2", "Ax1Orden", "FondosInternos", "HilbertIIIV", "OrdenFondos", "OrdenLinK", "EspacioKn", "CongruenciaIII", "Ax3Debil", "AnillosFondos", "OrdenCongruenciaKn"]
+defaultTargets = ["Dimz", "Hilbert", "Consolidado", "Canedo", "IndepD", "BaseMin", "Congruencia", "Resto", "DistribMin", "Secciones", "Abiertos", "Orden", "OrdenFinal", "Transitividad", "OperadorP", "NoEuclidiana", "SinRombos", "PaschAxO2", "Ax1Orden", "FondosInternos", "HilbertIIIV", "OrdenFondos", "OrdenLinK", "EspacioKn", "CongruenciaIII", "Ax3Debil", "AnillosFondos", "OrdenCongruenciaKn", "Morfismos", "CongruenciaGlobal", "SeccionesV", "Incidencia", "CoordCart"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -124,3 +124,23 @@ globs = ["AnillosFondos.+"]
 [[lean_lib]]
 name = "OrdenCongruenciaKn"
 globs = ["OrdenCongruenciaKn.+"]
+
+[[lean_lib]]
+name = "Morfismos"
+globs = ["Morfismos.+"]
+
+[[lean_lib]]
+name = "CongruenciaGlobal"
+globs = ["CongruenciaGlobal.+"]
+
+[[lean_lib]]
+name = "SeccionesV"
+globs = ["SeccionesV.+"]
+
+[[lean_lib]]
+name = "Incidencia"
+globs = ["Incidencia.+"]
+
+[[lean_lib]]
+name = "CoordCart"
+globs = ["CoordCart.+"]

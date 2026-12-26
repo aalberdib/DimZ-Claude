@@ -1,0 +1,668 @@
+\newpage
+% =====================================================================
+\section{Orden: existencia, independencia y modelos}\label{sec.ordenfinal}
+
+Esta sección responde, para el sistema, tres preguntas sobre la separación compatible de la
+Sección~\ref{sec.orden}: cuándo existe, si sus dos condiciones (O1) y (O2) son independientes entre sí
+y del sistema, y qué ocurre en cada modelo. No se agrega ningún axioma: (O1) y (O2) siguen siendo
+condiciones sobre un dato adicional, la relación $\sep$.
+
+Todo se enuncia sobre un fondo $o$ de nivel $d\in\Z$ arbitrario, también negativo; puntos, rectas y
+planos sobre $o$ tienen niveles $d+1$, $d+2$, $d+3$ (Definición~\ref{7.D fondo}). Sobre $o$ los objetos
+forman un retículo con valuación (Sección~\ref{sec.reticulo}), también en los modelos con pares sin
+$m$, porque $o$ es cota inferior común. Para un modelo $\C$ cualquiera del sistema, (O1) y (O2) se
+leen en cada uno de esos retículos (\lean{AxO1S}, \lean{AxO2S}).
+
+\subsection{Una sola recta: cuándo admite separación}
+
+Sea $L$ un conjunto (los puntos de una recta) y $\sep$ una separación sobre $L$
+(Definición~\ref{O.D sep}).
+
+\begin{lema}[Paridad] \label{OF.L paridad}
+Sean $P,Q,X,Y,Z\in L$ distintos.
+\begin{itemize}
+\item[a)] Si $PQ\sep XY$ y $PQ\sep YZ$, entonces no vale $PQ\sep XZ$.
+\item[b)] Si $PQ\sep XZ$, entonces $PQ\sep XY$ o $PQ\sep YZ$.
+\end{itemize}
+Es decir, el par $P,Q$ reparte los demás puntos de la recta en dos lados.
+\end{lema}
+\Lean{Sep'.opuestos, Sep'.lado}
+\begin{proof}[Idea]
+b) es el paso unidimensional de Pasch (S4 y S5). Para a) se aplica S4 a $P,X,Y,Z$; en cada uno de
+los tres casos, dos aplicaciones de S5 y las simetrías llevan a $PQ\sep XY$ junto con $PX\sep QY$, que
+S3 prohíbe.
+\end{proof}
+
+\begin{teo}[Rectas finitas] \label{OF.T finita}
+Una recta finita con al menos tres puntos no admite separación.
+\end{teo}
+\Lean{sep\_finito, Sep'.entre\_trans}
+\begin{proof}[Idea]
+Se fija un punto $X$ como impropio y otro $A$ como origen. ``$B$ está entre $A$ y $C$'' ($AC\sep BX$)
+es un orden estricto entre los puntos distintos de $A$ y $X$: es transitivo por S4, S5 y S3. Sobre un
+conjunto finito tiene un elemento minimal $C$; la densidad (S6 aplicada a $A,C,X$) da un punto entre
+$A$ y $C$, que contradice la minimalidad.
+\end{proof}
+
+\noindent Este teorema contiene al Teorema~\ref{O.T F3} (rectas de tres o cuatro puntos).
+
+\begin{teo}[Rectas infinitas] \label{OF.T infinita}
+Todo conjunto infinito admite una separación. En un orden lineal denso y sin mínimo, la relación
+``$A,B,C,D$ son distintos y exactamente uno de $C,D$ está estrictamente entre $A$ y $B$'' es una
+separación.
+\end{teo}
+\Lean{sep\_infinito, sepO\_sep}
+\begin{proof}[Idea]
+Las condiciones S1--S5 hablan de a lo sumo cinco puntos; cinco puntos de un orden lineal se llevan a
+$\Q$ por una aplicación estrictamente creciente, y en $\Q$ la relación es el signo de la razón doble
+(Sección~\ref{sec.orden}). S6 sale de la densidad y de la falta de mínimo. Para un conjunto infinito
+$L$, se tiene $|L\times\Q|=|L|$; el orden lexicográfico de $L\times\Q$ (con $L$ bien ordenado) es denso
+y sin mínimo, y se transporta a $L$ por una biyección.
+\end{proof}
+
+\begin{teo}[Caracterización de (O1)] \label{OF.T caract O1}
+En un retículo con valuación hay una relación que cumple (O1) si y solo si toda recta, sobre todo
+fondo, tiene a lo sumo dos puntos o infinitos puntos.
+\end{teo}
+\Lean{existe\_AxO1\_iff, recta\_unica, AxO1\_pegar}
+\begin{proof}[Idea]
+Dos puntos distintos $X,Y$ determinan el fondo ($X\Dn Y$) y la recta ($X\Up Y$). Por eso las
+separaciones de las distintas rectas no interfieren y se pueden elegir una por una: la vacía en las
+rectas de a lo sumo dos puntos y la del Teorema~\ref{OF.T infinita} en las infinitas. El recíproco es
+el Teorema~\ref{OF.T finita}.
+\end{proof}
+
+\begin{prop}[Cartas con rectas de dos puntos] \label{OF.P carta}
+Si dos puntos afines distintos $A,C$ de una carta (Definición~\ref{O.D carta}) existen, la recta
+$A\Up C$ tiene tres puntos distintos: $A$, $C$ y su punto impropio. En consecuencia, si toda recta
+tiene a lo sumo dos puntos, cada carta tiene a lo sumo un punto afín, y II.1--II.4 se cumplen de manera
+vacía.
+\end{prop}
+\Lean{carta\_dos\_afines, carta\_un\_afin}
+
+\subsection{Perspectividades y el argumento de los cuadrados}
+
+\begin{prop}[Las perspectividades conservan y reflejan la separación] \label{OF.P persp}
+Sean $\ell,m$ rectas de un plano $\pi$ sobre $o$ y $Z$ un punto de $\pi$ fuera de ambas.
+\begin{itemize}
+\item[a)] $X\mapsto(Z\Up X)\Dn m$ lleva puntos de $\ell$ a puntos de $m$, y proyectar de vuelta desde
+$Z$ devuelve el punto: $(Z\Up((Z\Up X)\Dn m))\Dn\ell=X$.
+\item[b)] Con (O2), $AB\sep CD$ en $\ell$ si y solo si sus proyecciones están separadas en $m$.
+\item[c)] Lo mismo vale para la composición $\ell\to m\to\ell$ de dos perspectividades (una
+\textit{proyectividad} de $\ell$ en sí misma).
+\end{itemize}
+\end{prop}
+\Lean{proy\_pto, proy\_vuelta, persp\_iff, proyec\_pto, proyectividad\_iff}
+
+\begin{lema}[Cuadrados] \label{OF.L cuadrado}
+Sea $g$ una biyección de una recta que conserva y refleja la separación y fija dos puntos $P,Q$. Si
+$X$, $g(X)$ y $g(g(X))$ son distintos entre sí y de $P,Q$, entonces $P,Q$ no separan a $X$ de
+$g(g(X))$.
+\end{lema}
+\Lean{cuadrado}
+\begin{proof}[Idea]
+Si $PQ\sep X\,g(X)$, aplicando $g$ también $PQ\sep g(X)\,g(g(X))$, y el Lema~\ref{OF.L paridad}~a)
+impide $PQ\sep X\,g(g(X))$. Si no, y valiera $PQ\sep X\,g(g(X))$, el Lema~\ref{OF.L paridad}~b) da
+$PQ\sep g(X)\,g(g(X))$, y aplicando $g^{-1}$ se obtiene $PQ\sep X\,g(X)$, contradicción.
+\end{proof}
+
+En $\Lin\K$ (Modelo~\ref{M.Lin}), con $\K$ un cuerpo cualquiera, se fija $n\in\Z$ y
+\[
+o=S_n,\quad \ell=S_{n+2},\quad \pi=S_{n+3},\quad e=e_n,\ f=e_{n+1},\ w=e_{n+2}.
+\]
+Los puntos de $\ell$ sobre $o$ son exactamente $X_t=o+\gen{e+t f}$ ($t\in\K$) y $Q=o+\gen{f}$
+(\lean{punto\_de\_recta}).
+
+\begin{prop}[La multiplicación es una proyectividad] \label{OF.P mult}
+Sea $b\in\K$, $b\ne0$, y sean $m=o+\gen{e,w}$, $Z_1=o+\gen{f+w}$ y $Z_2=o+\gen{b f+w}$. La proyección
+desde $Z_1$ de $\ell$ en $m$ seguida de la proyección desde $Z_2$ de $m$ en $\ell$ es
+\[
+X_t\ \mapsto\ o+\gen{e-t w}\ \mapsto\ X_{bt},\qquad Q\mapsto o+\gen{w}\mapsto Q .
+\]
+Vale sobre el fondo $S_n$ de todo nivel $n\in\Z$.
+\end{prop}
+\Lean{proy1, proy2, proyQ1, proyQ2, mult\_X, mult\_Q}
+\begin{proof}[Idea]
+$e-tw=(e+tf)-t(f+w)$ está en $Z_1\Up X_t$ y en $m$; $e+btf=(e-tw)+t(bf+w)$ está en
+$Z_2\Up(o+\gen{e-tw})$ y en $\ell$. Como dos rectas de un plano se cortan en un solo punto
+(Proposición~\ref{O.P corte}), esos son los cortes. Las coordenadas $n,n+1,n+2$ muestran que $Z_1,Z_2$
+no están en $\ell$ ni en $m$.
+\end{proof}
+
+\begin{teo}[Los cuadrados quedan del lado de $1$] \label{OF.T cuadrados}
+Supongamos que la separación de la recta $\ell$ sobre $S_n$ cumple (O1) y que vale (O2). Para todo
+$b\ne0,1$, los puntos $X_0$ y $Q$ no separan a $X_1$ de $X_{b^2}$.
+\end{teo}
+\Lean{cuadrados\_mismo\_lado}
+\begin{proof}[Idea]
+Lema~\ref{OF.L cuadrado} con la proyectividad $g$ de la Proposición~\ref{OF.P mult}, que fija $X_0$ y
+$Q$ y manda $X_1\mapsto X_b\mapsto X_{b^2}$.
+\end{proof}
+
+\begin{teo}[Cuerpos donde todo es un cuadrado] \label{OF.T sin orden}
+Si todo elemento de $\K$ es un cuadrado, ninguna relación cumple (O1) en la recta $S_{n+2}$ sobre $S_n$
+y (O2) a la vez, cualquiera sea el nivel $n\in\Z$. En particular $\Lin\mathbb{C}$ no tiene separación
+compatible en ningún nivel.
+\end{teo}
+\Lean{sin\_orden\_si\_cuadrados, linC\_sin\_orden}
+\begin{proof}[Idea]
+Por S6 hay un punto $D$ con $X_0Q\sep X_1D$; $D$ es un $X_a$ con $a\ne0,1$. Si $a=b^2$, el
+Teorema~\ref{OF.T cuadrados} dice lo contrario.
+\end{proof}
+
+\begin{obs} \label{OF.O clasico}
+Es un resultado clásico de la geometría proyectiva ordenada que un plano proyectivo desarguesiano sobre
+un cuerpo conmutativo $\K$ admite una separación invariante por perspectividades si y solo si $\K$ es
+ordenable, y que esas separaciones corresponden a los órdenes de $\K$. Aquí está formalizado lo que se
+usa: si $\K$ es ordenado hay separación compatible (Teorema~\ref{OF.T ordenado}); si todo es cuadrado,
+o si $\K$ es finito, no la hay. La equivalencia entre la invariancia por perspectividades y Pasch
+en las cartas está probada en la Sección~\ref{sec.paschaxo2}. El caso general, para todo cuerpo $\K$
+(por ejemplo $\K=\Q(i)$), está probado en la Subsección~\ref{OF.S general}. La correspondencia entre
+separaciones y órdenes está probada, en toda ventana generada con tres puntos por recta y Desargues, en el
+Teorema~\ref{H.T separaciones Kn}.
+\end{obs}
+
+
+\subsection{El caso general: $\Lin\K$ tiene orden si y solo si $\K$ es ordenable}\label{OF.S general}
+
+En esta subsección $\K$ es un cuerpo cualquiera y $n\in\Z$ es un nivel cualquiera, positivo, nulo o
+negativo. Se mantienen las notaciones $o=S_n$, $\ell=S_{n+2}$, $\pi=S_{n+3}$, $e,f,w$, $X_t$ y $Q$ de
+la Proposición~\ref{OF.P mult}. La implicación de a) a c) del Teorema~\ref{OF.T general} es, en
+$\Lin\K$, el Teorema~\ref{H.T anillo ordenado}, porque el anillo de coordenadas de $\Lin\K$ es $\K$
+(Teorema~\ref{H.T anillo LinK}); aquí se prueba pidiendo (O1) en una sola recta y con dos
+proyectividades explícitas del modelo. Todo lo que sigue está probado en Lean; lo citado, que no se
+usa en las pruebas, está en la Observación~\ref{OF.O artin}.
+
+\begin{prop}[La traslación es una proyectividad] \label{OF.P trasl}
+Sea $c\in\K$ y sean $m'=o+\gen{f,w}$, $W_1=o+\gen{e+w}$ y $W_2=o+\gen{e+cf+w}$. La proyección desde
+$W_1$ de $\ell$ en $m'$ seguida de la proyección desde $W_2$ de $m'$ en $\ell$ es
+\[
+X_t\ \mapsto\ o+\gen{tf-w}\ \mapsto\ X_{t+c},\qquad Q\mapsto Q\mapsto Q .
+\]
+Vale sobre el fondo $S_n$ de todo nivel $n\in\Z$.
+\end{prop}
+\Lean{proyT1, proyT2, trasl\_X, trasl\_Q, rec\_m2, P3\_le\_m2}
+\begin{proof}[Idea]
+$tf-w=(e+tf)-(e+w)$ está en $W_1\Up X_t$ y en
+$m'$, y $e+(t+c)f=(tf-w)+(e+cf+w)$ está en $W_2\Up(o+\gen{tf-w})$ y en $\ell$. Como dos rectas de un
+plano se cortan en un solo punto (Proposición~\ref{O.P corte}), esos son los cortes. $Q$ está en $\ell$
+y en $m'$, así que ambas proyecciones lo fijan. La coordenada $n$ vale $1$ en $W_1$ y $W_2$ y vale $0$ en
+todo punto de $m'$; la coordenada $n+2$ vale $1$ en $W_1$ y $W_2$ y $0$ en $\ell$: los centros no están
+en $\ell$ ni en $m'$.
+\end{proof}
+
+Con la Proposición~\ref{OF.P persp}, tanto la multiplicación por $b\ne0$ (Proposición~\ref{OF.P mult})
+como la traslación por $c$ conservan y reflejan la separación de $\ell$ cuando valen (O1) en $\ell$ y
+(O2). Esas dos familias de proyectividades bastan para leer un orden de $\K$ en la recta.
+
+\begin{defi}[Positivos de una separación] \label{OF.D pos}
+Supongamos que la separación de $\ell$ sobre $S_n$ cumple (O1) y que vale (O2). Un $a\in\K$ es
+\emph{positivo} si $a\ne0$ y $X_0,Q$ no separan a $X_1$ de $X_a$; es decir, si $X_a$ queda del lado de
+$X_1$ respecto del par $\{X_0,Q\}$.
+\end{defi}
+
+\begin{lema}[Los positivos forman un cono de orden] \label{OF.L cono}
+Con las hipótesis de la Definición~\ref{OF.D pos}:
+\begin{itemize}
+\item[a)] $1+1\ne0$ en $\K$.
+\item[b)] $X_0Q\sep X_1X_{-1}$ ($X_1$ y $X_{-1}$ son conjugados armónicos respecto de $X_0,Q$).
+\item[c)] Para cada $a\ne0$, exactamente uno de $a$ y $-a$ es positivo.
+\item[d)] Si $a$ y $b$ son positivos, $ab$ y $a+b$ también lo son.
+\end{itemize}
+\end{lema}
+\Lean{DatosRecta.car\_ne\_dos, DatosRecta.armonico, DatosRecta.pos\_neg, DatosRecta.pos\_mul,
+DatosRecta.pos\_add, DatosRecta.cono}
+\begin{proof}[Idea]
+Se escribe $B(c;a,b)$ por $X_aX_b\sep X_cQ$. La multiplicación por $k\ne0$ y la traslación por $d$
+fijan $Q$, así que $B(c;a,b)\iff B(kc;ka,kb)\iff B(c+d;a+d,b+d)$.
+a) Si $1+1=0$, por S6 hay $X_a$ con $X_0X_1\sep X_aQ$; trasladando por $a$ y por $1$ se obtiene una
+cadena de separaciones que, con S2 y S5, contradice S3.
+b) Los puntos $X_1,X_{-1},X_0,Q$ son distintos (usa a)), así que S4 da uno de sus tres emparejamientos;
+la multiplicación por $-1$ intercambia $X_1$ y $X_{-1}$ y fija $X_0$ y $Q$, y en los dos
+emparejamientos distintos de $X_0Q\sep X_1X_{-1}$ produce la separación que S3 prohíbe.
+c) Multiplicando b) por $a$: $X_0Q\sep X_aX_{-a}$. Con S5 (transitividad de ``estar del mismo lado'') y
+S3, exactamente uno de $X_a$, $X_{-a}$ queda del lado de $X_1$.
+d) Producto: multiplicar por $a$ manda el par $(X_1,X_b)$ al par $(X_a,X_{ab})$, que no se separa; como
+$X_a$ está del lado de $X_1$, también $X_{ab}$. Suma: trasladar por $a$ manda $(X_0,X_b)$ a
+$(X_a,X_{a+b})$ y fija $Q$; con b) y c) se descarta que $X_0,Q$ separen a $X_a$ de $X_{a+b}$.
+\end{proof}
+
+\begin{teo}[Orden en $\Lin\K$ para todo cuerpo] \label{OF.T general}
+Sea $\K$ un cuerpo cualquiera y $n\in\Z$. Son equivalentes:
+\begin{itemize}
+\item[a)] hay una relación que cumple (O1) en la recta $S_{n+2}$ sobre el fondo $S_n$ y cumple (O2);
+\item[b)] $\Lin\K$ admite una separación compatible: una relación que cumple (O1) y (O2) en todo fondo y
+toda recta, de todo nivel;
+\item[c)] $\K$ admite un orden de cuerpo.
+\end{itemize}
+Además, el orden de c) se obtiene de la separación de a): sus positivos son los de la
+Definición~\ref{OF.D pos}.
+\end{teo}
+\Lean{ordenable\_de\_sep, linK\_orden\_iff, linK\_orden\_iff\_nivel, DatosRecta.ordenable}
+\begin{proof}[Idea]
+a)$\Rightarrow$c): por el Lema~\ref{OF.L cono} los positivos junto con $0$ forman un subsemianillo
+$P$ de $\K$ con $P\cap(-P)=\{0\}$ y $P\cup(-P)=\K$; eso es exactamente un orden de cuerpo
+($x\le y\iff y-x\in P$). c)$\Rightarrow$b): es el Teorema~\ref{OF.T ordenado}, con la separación por
+el signo de la razón doble. b)$\Rightarrow$a): basta mirar la recta $S_{n+2}$ sobre $S_n$.
+\end{proof}
+
+La prueba no usa ningún axioma nuevo: solo (O1) en una recta, (O2) y las dos proyectividades
+construidas dentro del modelo. Tampoco depende del nivel: el mismo argumento vale sobre $S_n$ con $n$
+negativo.
+
+\begin{coro}[Si $-1$ es un cuadrado no hay orden] \label{OF.C i}
+Si hay $i\in\K$ con $i^2=-1$, ninguna relación cumple (O1) en la recta $S_{n+2}$ sobre $S_n$ y (O2), en
+ningún nivel $n\in\Z$. En particular $\Lin\Q(i)$ no tiene separación compatible. Con una separación
+compatible, $\K$ es formalmente real ($-1$ no es suma de cuadrados).
+\end{coro}
+\Lean{no\_ordenable\_si\_i, sin\_orden\_si\_i, formalmente\_real\_de\_sep}
+\begin{proof}[Idea]
+En un cuerpo ordenado $i^2\ge0>-1$. Lo último: en un cuerpo ordenado una suma de cuadrados es $\ge0$.
+\end{proof}
+
+\begin{ejem}[$\Lin\Q(i)$ en el nivel $-6$] \label{OF.E Qi}
+En $\Lin\Q(i)$ sean $o=S_{-6}$ y $\ell=S_{-4}$, con $X_t=S_{-6}+\gen{e_{-6}+t\,e_{-5}}$ y
+$Q=S_{-6}+\gen{e_{-5}}$. Si una relación cumpliera (O1) en $\ell$ y (O2), la multiplicación por $i$
+(Proposición~\ref{OF.P mult}) fijaría $X_0$ y $Q$ y mandaría $X_1\mapsto X_i\mapsto X_{-1}$, y el
+Lema~\ref{OF.L cuadrado} diría que $X_0,Q$ no separan a $X_1$ de $X_{-1}$. Pero el
+Lema~\ref{OF.L cono}~b) dice que sí los separan. Ninguno de los dos argumentos usa que el nivel sea
+positivo.
+\end{ejem}
+
+\begin{obs}[Lo citado] \label{OF.O artin}
+El teorema de Artin--Schreier (un cuerpo es ordenable si y solo si es formalmente real) no está en Lean
+ni se usa en las pruebas; permite releer el Teorema~\ref{OF.T general} como ``$\Lin\K$ tiene orden
+compatible si y solo si $-1$ no es suma de cuadrados en $\K$''. La correspondencia exacta entre
+separaciones compatibles y órdenes de $\K$ (cada orden da una, y la separación se recupera de su cono
+de positivos) sí está formalizada, en toda ventana generada con tres puntos por recta y Desargues:
+es el Teorema~\ref{H.T separaciones Kn}.
+\end{obs}
+
+
+\subsection{Independencia}
+
+\begin{teo}[Independencia de (O1) y (O2)] \label{OF.T independencia}
+\begin{itemize}
+\item[a)] (O1) no se deduce del sistema: $\Lin\K$ con $\K$ finito cumple el sistema y, sobre el
+fondo $S_n$ de todo nivel $n$, la recta $S_{n+2}$ es finita con al menos tres puntos; ninguna
+relación cumple (O1).
+\item[b)] (O1) no se deduce del sistema y (O2): la relación vacía cumple (O2) en todo modelo y no cumple
+(O1) en $\Lin\K$, en ningún nivel.
+\item[c)] (O2) no se deduce del sistema y (O1): en $\Lin\mathbb{C}$ hay relaciones que cumplen (O1)
+(todas sus rectas son infinitas), y ninguna de ellas cumple (O2) (Teorema~\ref{OF.T sin orden}).
+\end{itemize}
+\end{teo}
+\Lean{linK\_finito\_sin\_AxO1, AxO1\_no\_se\_deduce\_de\_AxO2, AxO2\_vacia, vacia\_no\_AxO1, rec\_infinita, linK\_AxO1, AxO2\_no\_se\_deduce}
+\begin{proof}[Idea]
+a) Teorema~\ref{OF.T finita}. b) (O2) solo habla de cuádruplas separadas, y la relación vacía no tiene
+ninguna; en cambio S6 exige un punto separado en toda recta de al menos tres puntos. c) En $\Lin\K$ con $\K$
+infinito, toda recta $o+\gen{e,f}$ contiene los puntos $o+\gen{e+tf}$, distintos para $t$ distintos;
+el Teorema~\ref{OF.T caract O1} da (O1).
+\end{proof}
+
+\begin{obs}[Los axiomas del sistema siguen siendo independientes con el orden] \label{OF.O sistema}
+(O1) y (O2) son condiciones sobre $\sep$ y no implican nada sobre $\C$. En los modelos de independencia
+de Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 de la tabla del Teorema~\ref{6.T independencia} (corbata, hexágono y
+gancho por $\Zfin$, Modelo~\ref{M.prod}, y las cajas, Modelo~\ref{M.cajas}) los intervalos por encima
+de un fondo son intervalos de $\Zfin$ o de un producto de un orden finito pequeño con $\Zfin$, y toda
+recta tiene a lo sumo dos puntos (observación escrita, no formalizada); la relación vacía cumple
+(O1) y (O2) y la independencia de esos axiomas se mantiene con el orden. Para Ax1 la independencia también se mantiene, con el orden leído en el cociente, como en todo
+el texto (Observación~\ref{AO.O lectura} y Teorema~\ref{AO.T independencia}).
+\end{obs}
+
+\subsection{Ax1 y el orden}\label{sec.ax1orden}
+
+Esta subsección prueba que Ax1 sigue siendo independiente cuando se agrega una separación
+compatible. La respuesta depende de dónde se lea el orden, así que primero se fija esa lectura y
+después se da el modelo. No se agrega ningún axioma.
+
+\begin{obs}[El orden se lee en el cociente] \label{AO.O lectura}
+En el sistema, (O1) y (O2) se leen en el cociente $\C/\!\cong$, con $u$ como orden, y no en el
+conglomerado. Hay tres razones.
+\begin{itemize}
+\item[a)] \textit{Es la definición del texto.} Las Secciones~\ref{sec.hilbert} y~\ref{sec.orden}
+trabajan en el cociente: ``$p\ne q$'' significa $p\ncong q$ y ``$p$ yace en $x$'' significa $pux$.
+En Lean, (O1) y (O2) de un modelo son \lean{AxO1S} y \lean{AxO2S}, sobre la estructura del cociente
+que construye \lean{Hilbert.Puente.estructuraO}, y esa construcción no usa Ax1.
+\item[b)] \textit{(O2) solo tiene sentido en el cociente.} $A\Up B$ y $A\Dn B$ son únicos salvo
+$\cong$ (Definición~\ref{5.D flechas}). La proyección $X\mapsto(Z\Up X)\Dn\ell'$ de (O2) es una
+función entre clases de congruencia, no entre objetos.
+\item[c)] \textit{La otra lectura contradice resultados del texto.} En $\Q^\times$
+(Modelo~\ref{M.DFU}), que cumple Ax1, sea el fondo $o=1/30$, de nivel $-3$, y la recta
+$\ell=1/5$, de nivel $-1$. En el conglomerado, sus puntos sobre $o$ serían los cuatro objetos
+$1/15$, $-1/15$, $1/10$ y $-1/10$, de nivel $-2$, y por el Teorema~\ref{OF.T finita} la recta no
+admitiría separación. Pero $\Q^\times$ tiene la separación vacía como separación compatible
+(Teorema~\ref{OF.T distrib}), porque en el cociente $q\cong-q$ y la recta tiene dos puntos.
+\end{itemize}
+Con la lectura en el conglomerado, el Modelo~\ref{M.dup} pierde el orden por la misma razón que
+$\Q^\times$, que cumple Ax1. Esa lectura no mide Ax1: mide si hay objetos congruentes distintos.
+\end{obs}
+
+\begin{prop}[Duplicar un objeto no cambia el cociente] \label{AO.P duplicado}
+Sea $\mathcal{D}$ una Estructura de Conglomerado donde $\cong$ es la igualdad, y sean $a_0,b_0\in\mathcal{D}$
+con $a_0\,t\,b_0$. Sea $\mathcal{D}'=\mathcal{D}\sqcup\{a_0'\}$, con $\delta(a_0')=\delta(a_0)$,
+$t_*(a_0')=t_*(a_0)$ y $t^*(a_0')=\{b_0\}$; entre los objetos de $\mathcal{D}$, $t$ no cambia. Sea
+$\pi:\mathcal{D}'\to\mathcal{D}$ la función que manda $a_0'$ a $a_0$ y deja fijo lo demás.
+\begin{itemize}
+\item[a)] $\pi$ conserva el nivel, y $X\cong Y\iff\pi X=\pi Y$, $XuY\iff(\pi X)u(\pi Y)$. En
+particular $a_0'\cong a_0$.
+\item[b)] $\pi$ induce un isomorfismo de orden $\mathcal{D}'/\!\cong\ \to\ \mathcal{D}/\!\cong$ que conserva
+el nivel.
+\item[c)] Si $\mathcal{D}$ cumple Ax2, Ax3.a, Ax3.b, Ax4 y Ax5, $\mathcal{D}'$ también, y cumple D0, D1 y D2.
+\item[d)] Si $a_0$ tiene otro sucesor $c_0\ne b_0$, $\mathcal{D}'$ no cumple Ax1: $a_0'\cong a_0$,
+$a_0\,t\,c_0$ y $a_0'\ntt c_0$.
+\end{itemize}
+El Modelo~\ref{M.dup} es el caso $\mathcal{D}=\Zfin$.
+\end{prop}
+\Lean{Dup, Dup.cong\_iff, Dup.u\_iff, isoDup, isoDup\_$\delta$, Dup.resto, Dup.no\_ax1}
+\begin{proof}[Idea]
+a) Los objetos debajo de $a_0'$ son los de $a_0$, así que $a_0'\cong a_0$; los demás $t_*$ no cambian.
+Una sucesión de $t$ en $\mathcal{D}'$ que pasa por $a_0'$ pasa también por $a_0$ (porque
+$a_0\,t\,b_0$), y al revés las sucesiones de $\mathcal{D}$ siguen en $\mathcal{D}'$. b) Por a), $\pi$
+pasa al cociente, es biyectiva y conserva y refleja $u$. c) Ax2--Ax5 se escriben solo con $\delta$,
+$u$ y $\cong$, que $\pi$ conserva y refleja, y $\pi$ es sobreyectiva (en Lean,
+\lean{Transferencia}). D1 y D2 para $a_0'$ salen de los de $a_0$. d) Es la definición de Ax1
+(Sección~\ref{sec.congruencia}) con $A=a_0'$, $B=a_0$, $C=c_0$.
+\end{proof}
+
+\begin{teo}[El orden pasa por isomorfismos de cocientes] \label{AO.T transporte}
+Sean $\C_1$, $\C_2$ modelos de Ax2, Ax3 y Ax4, y $\psi:\C_1/\!\cong\ \to\ \C_2/\!\cong$ un isomorfismo
+de orden que conserva el nivel. Si $\sep$ es una separación compatible en $\C_2$, la relación
+$AB\sep_\psi CD\iff\psi A\,\psi B\sep\psi C\,\psi D$ es una separación compatible en $\C_1$.
+\end{teo}
+\Lean{AxO1S\_trans, AxO2S\_trans, AxO1S\_iso, AxO2S\_iso, AxO1\_restr, AxO2\_restr}
+\begin{proof}[Idea]
+(O1) y (O2) se piden en el retículo de los objetos sobre cada cota $L$ (Sección~\ref{sec.reticulo}).
+$\psi$ lleva ese retículo de $\C_1$ al de $\psi L$ en $\C_2$, con los mismos niveles, supremos e
+ínfimos; los puntos, rectas y planos sobre un fondo van a puntos, rectas y planos sobre su imagen, y
+las proyecciones de (O2) se corresponden.
+\end{proof}
+
+\begin{coro}[Duplicar un objeto no cambia el orden] \label{AO.C dup orden}
+En la situación de la Proposición~\ref{AO.P duplicado}, toda separación compatible de $\mathcal{D}$
+da una separación compatible de $\mathcal{D}'$, con las mismas cuádruplas separadas salvo $\cong$.
+\end{coro}
+\Lean{dup\_orden}
+
+\begin{teo}[Ax1 sigue siendo independiente con el orden] \label{AO.T independencia}
+Ax1 no se deduce de Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 junto con una separación compatible. Más aún,
+para todo $n\in\Z$, también negativo, hay una Estructura de Conglomerado tal que:
+\begin{itemize}
+\item[a)] cumple D0, D1, D2, Ax2, Ax3.a, Ax3.b, Ax4 y Ax5, y no cumple Ax1;
+\item[b)] el objeto duplicado tiene nivel $n$;
+\item[c)] tiene una separación compatible, (O1) y (O2) en el cociente, sobre todo fondo;
+\item[d)] la separación no es vacía en ningún nivel: para todo $k\in\Z$ hay cuatro puntos de nivel
+$k$ en una recta, con dos de ellos separados por los otros dos.
+\end{itemize}
+Es el duplicado de $S_n$ en $\Lin\R$ (Modelo~\ref{M.Lin}).
+\end{teo}
+\Lean{ax1\_independiente\_con\_orden, dupLin\_orden, dupLin\_no\_vacio, dos\_sucesores, isoDupRed}
+\begin{proof}[Idea]
+En $\Lin\R$, $\cong$ es la igualdad, y $S_n$ tiene dos sucesores distintos $b_0$, $c_0$
+(\lean{dos\_sucesores}). La Proposición~\ref{AO.P duplicado} da a) y b), y el cociente del duplicado
+es $\Lin\R$ mismo, con el nivel. La separación por el signo de la razón doble es compatible en
+$\Lin\R$ (Teorema~\ref{OF.T ordenado}), y el Teorema~\ref{AO.T transporte} la pasa al duplicado: c).
+Para d), sobre el fondo $S_{k-1}$ la recta $S_{k+1}$ tiene infinitos puntos de nivel $k$; tres de
+ellos y S6 dan una cuádrupla separada.
+\end{proof}
+
+\begin{ejem}[El duplicado en el nivel $-3$] \label{AO.E nivel}
+En $\Lin\R$ sea $a_0=S_{-3}$, de nivel $-3$, con los sucesores $b_0=S_{-2}=S_{-3}+\gen{e_{-3}}$ y
+$c_0=S_{-3}+\gen{e_5}$, de nivel $-2$. Se agrega $a_0'$ con los mismos objetos debajo que $S_{-3}$ (los
+subespacios de nivel $-4$ contenidos en $S_{-3}$) y con un solo sucesor, $S_{-2}$. Entonces
+$a_0'\cong S_{-3}$, $S_{-3}\,t\,c_0$ y $a_0'\ntt c_0$: Ax1 falla. En el cociente $a_0'$ y $S_{-3}$ son
+el mismo objeto y la geometría es la de $\Lin\R$. Por ejemplo, sobre el fondo $S_{-5}$ la recta $S_{-3}$, que en el cociente es la
+clase de $S_{-3}$ y $a_0'$, tiene los puntos $S_{-5}+\gen{e_{-5}+x\,e_{-4}}$ ($x\in\R$) y $S_{-5}+\gen{e_{-4}}$, de nivel $-4$, y
+los de parámetros $x=0$ y $x=2$ quedan separados por los de $x=1$ y $x=-1$, porque la razón doble
+es negativa.
+\end{ejem}
+
+\begin{obs}[Por qué el orden no puede obligar a Ax1] \label{AO.O por que}
+Ax1 es el único axioma del sistema que mira dentro de una clase de congruencia: dice que objetos
+con los mismos predecesores tienen los mismos sucesores (Proposición~\ref{2.P cong}). Ax2--Ax5, los
+enunciados de Hilbert sobre un fondo y (O1), (O2) se escriben con $\delta$, $u$ y $\cong$, es decir,
+en el cociente. El duplicado cambia el interior de una clase y deja el cociente igual. Por eso
+ninguna condición sobre el cociente, en particular ninguna condición de orden, implica Ax1. El
+Modelo~\ref{M.dup} leído en el cociente también sirve, pero ahí el orden es vacío (sus rectas tienen
+dos puntos); el Teorema~\ref{AO.T independencia} muestra que la independencia se mantiene con un
+orden que no es vacío en ningún nivel.
+\end{obs}
+
+\subsection{El orden en cada modelo}
+
+\begin{teo}[Modelos con $D\equiv0$] \label{OF.T distrib}
+Si sobre toda cota el defecto de distributividad (Definición~\ref{R.D defecto}) es nulo, entonces, sobre
+todo fondo de todo nivel: toda recta tiene a lo sumo dos puntos; toda relación que cumple (O1) es vacía
+en las rectas; la relación vacía cumple (O1) y (O2); y cada carta tiene a lo sumo un punto afín, así que
+II.1--II.4 valen de manera vacía. En la forma ``toda recta con dos puntos tiene un tercero'', II.2 falla
+en todo nivel.
+\end{teo}
+\Lean{distrib\_orden\_trivial, sistema\_distrib\_orden\_trivial, exponentes\_orden\_trivial, D\_E, libreP\_orden\_trivial}
+
+\noindent Lo cumplen $\Q_+$ y $\Zfin$ (Modelo~\ref{M.Q}; Lean: \lean{exponentes\_orden\_trivial}),
+$\Q^\times$ y los DFU con infinitos irreducibles (cuyo cociente es un $\Z^{(I)}$), el modelo monoidal, la familia de ortantes y
+LibreP (Lean: \lean{libreP\_orden\_trivial}). Para el monoidal y los ortantes la distributividad está
+formalizada en su propio lenguaje (\lean{CMC.distributiva}, \lean{distributiva}); el paso al retículo
+sobre una cota es el mismo que para $\Q_+$ y no está formalizado.
+
+\begin{ejem}[$\Q_+$ en el nivel $-4$] \label{OF.E Q}
+Fondo $o=1/210=1/(2\cdot3\cdot5\cdot7)$, de nivel $-4$. El plano $\pi=o\cdot2\cdot3\cdot5=1/7$ (nivel
+$-1$) tiene tres puntos, $1/105$, $1/70$ y $1/42$ (nivel $-3$), y tres rectas, $1/35$, $1/21$ y $1/14$
+(nivel $-2$), cada una con dos puntos: por ejemplo $1/35$ contiene $1/105$ y $1/70$. Con la recta
+impropia $h=1/35$, el único punto afín es $1/42$.
+\end{ejem}
+
+\begin{ejem}[LibreP en el nivel $-2$] \label{OF.E LibreP}
+Fondo $o=2/385=2/(5\cdot7\cdot11)$, de nivel $-2$. El plano $o\cdot3\cdot5\cdot7=6/11$ (nivel $1$)
+tiene los puntos $6/385$, $2/77$ y $2/55$ (nivel $-1$) y las rectas $6/77$, $6/55$ y $2/11$ (nivel $0$),
+de dos puntos cada una.
+\end{ejem}
+
+\begin{teo}[$\Lin\K$ con $\K$ ordenado] \label{OF.T ordenado}
+Si $\K$ es un cuerpo ordenado ($\Q$, $\R$, $\Q(\sqrt2)$, \dots), la separación por el signo de la razón
+doble (Definición~\ref{O.D linsep}, con $\K$ en lugar de $\Q$) cumple (O1) y (O2) sobre todo fondo. Por
+lo tanto $\Lin\K$ cumple II.1--II.4 en toda carta de todo plano sobre todo fondo, en todo nivel. En
+particular cada $\R^n$, que aparece como ventana $[S_a,S_{a+n}]$ de $\Lin\R$ en todas las alturas de
+$\Z$, hereda su orden usual.
+\end{teo}
+\Lean{OK.sepVec\_sep, OK.lin\_AxO1, OK.lin\_AxO2, OK.lin\_hilbert\_II4, linOrd\_AxO1\_AxO2, linR\_AxO1\_AxO2}
+\begin{proof}[Idea]
+Es la prueba del Teorema~\ref{O.T lin}: la relación de Plücker y la monotonía del producto solo usan
+que $\K$ es un cuerpo ordenado.
+\end{proof}
+
+\begin{ejem}[Pasch en el nivel $-4$] \label{OF.E Pasch}
+Con los datos del Ejemplo~\ref{O.E nivel} (en $\Lin\R$, fondo $o=S_{-5}$, plano $S_{-2}$, recta
+impropia $h=S_{-3}$), los puntos afines son
+$P(x,y)=o+\gen{x\,e_{-5}+y\,e_{-4}+e_{-3}}$, de nivel $-4$. Con $A=P(0,0)$, $B=P(2,0)$, $C=P(0,2)$ y la
+recta $\ell=P(1,0)\Up P(1,1)$: $P(1,0)$ está entre $A$ y $B$, porque en la recta $A\Up B$, de punto
+impropio $o+\gen{e_{-5}}$, $P(1,0)$ y ese punto separan a $A$ y $B$. La recta $\ell$ no pasa por $A,B,C$ y
+corta a $B\Up C$ en $P(1,1)$, que está entre $B$ y $C$, como pide II.4.
+\end{ejem}
+
+\begin{ejem}[$\Lin\mathbb{C}$ en el nivel $-8$] \label{OF.E C}
+Fondo $o=S_{-8}$, recta $\ell=S_{-6}$, plano $S_{-5}$; los puntos de $\ell$ (nivel $-7$) son
+$X_t=o+\gen{e_{-8}+t\,e_{-7}}$ y $Q=o+\gen{e_{-7}}$. Con $m=o+\gen{e_{-8},e_{-6}}$ y los centros
+$o+\gen{e_{-7}+e_{-6}}$ y $o+\gen{i\,e_{-7}+e_{-6}}$, la proyectividad de la
+Proposición~\ref{OF.P mult} es $X_t\mapsto X_{it}$: lleva $X_1\mapsto X_i\mapsto X_{-1}$. Si una separación
+compatible pusiera $X_0Q\sep X_1X_{-1}$, el Teorema~\ref{OF.T cuadrados} con $b=i$ lo impide; si pusiera
+$X_0Q\sep X_1X_a$ para otro $a$, lo impide con $b=\sqrt a$. Como S6 obliga a que exista algún $X_a$
+así, no hay separación compatible. En cambio, (O1) por sí sola sí se puede cumplir (Teorema~\ref{OF.T caract O1}).
+\end{ejem}
+
+\begin{ejem}[$\Lin\mathbb{F}_5$ en el nivel $-3$] \label{OF.E F5}
+Sobre el fondo $S_{-3}$, la recta $S_{-1}$ tiene seis puntos: $S_{-3}+\gen{e_{-3}+t\,e_{-2}}$
+($t\in\mathbb{F}_5$) y $S_{-3}+\gen{e_{-2}}$. Por el Teorema~\ref{OF.T finita} no admite separación.
+\end{ejem}
+
+\begin{teo}[El orden es local: $\Af\K$ y $\Dos\,\K$] \label{OF.T local}
+\begin{itemize}
+\item[a)] Un isomorfismo de orden que respeta el nivel transporta (O1) y (O2) (caso particular del
+Teorema~\ref{AO.T transporte}).
+\item[b)] En $\Af\K$ y en $\Dos\,\K$ (Modelos~\ref{M.afin} y~\ref{M.DosH}), todo subespacio conmensurable
+que contiene a un objeto del modelo es un objeto del modelo, y las intersecciones de objetos que
+contienen un mismo objeto del modelo están en el modelo.
+\end{itemize}
+Por lo tanto, sobre cada fondo que es objeto, $\Af\K$ y $\Dos\,\K$ tienen la misma geometría que
+$\Lin\K$: con $\K$ ordenado cumplen (O1), (O2) y II.1--II.4 en todo nivel; con $\K=\mathbb{C}$ cumplen
+(O1), pero no (O1) y (O2) a la vez; con $\K$ finito no cumplen (O1).
+\end{teo}
+\Lean{AxO1\_iso, AxO2\_iso, afin\_arriba, afin\_inf, dosH\_arriba, dosH\_inf}
+\noindent Lean verifica a) y b), y para $\K$ ordenado también (O1) y (O2) en el cociente de $\Af\K$ y
+$\Dos\,\K$ (Teorema~\ref{EF.T afin}); para los otros cuerpos la conclusión se deduce por escrito de a) y b) y no tiene enunciado propio en Lean. Los fondos de nivel negativo existen: en $\Af\K$, $o=S_{-4}+\gen{e_0}$ tiene
+nivel $-3$; en $\Dos\,\K$, $o=S_{-4}+\gen{e_0+e_1}$ también. Para no tocar $e_0$ y $e_1$ se usan como
+$e,f,w$ los vectores $e_{-4},e_{-3},e_{-2}$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{3.2cm}|c|c|p{5.4cm}|}
+\hline
+\textbf{Modelo} & \textbf{(O1)} & \textbf{(O1)+(O2)} & \textbf{II.1--II.4 en las cartas} \\ \hline
+$\Q_+$, $\Zfin$, DFU, monoidal, ortantes, LibreP & sí (vacía) & sí (vacía) & valen de manera vacía: a lo sumo un punto afín por carta \\ \hline
+$\Lin\K$, $\K$ ordenado ($\Q$, $\R$) & sí & sí & valen y no son vacías, en todo nivel \\ \hline
+$\Lin\mathbb{C}$ & sí & no & II.1--II.3 valen con (O1); II.4 falla en alguna carta del plano $S_{n+3}$ sobre $S_n$, para todo $n\in\Z$ (Corolario~\ref{PA.C LinC}) \\ \hline
+$\Lin\K$, $\K$ finito & no & no & -- \\ \hline
+$\Af\K$, $\Dos\,\K$ & como $\Lin\K$ & como $\Lin\K$ & como $\Lin\K$ \\ \hline
+\end{longtable}
+\end{center}
+
+\subsection{Orden y pivotes}
+
+El pivote derecho de un par pivotal (Definición~\ref{R.D pivotal}) es exactamente el conjunto de
+puntos de una recta sobre el fondo $A\Dn R$ (\lean{pivDer\_eq\_puntos}); por eso ordenar pivotes es
+ordenar rectas, como en esta sección. Otra lectura posible, elegir en cada pivote un objeto de
+referencia (un ``rayo'') y ordenar respecto de él, no restringe nada: esas elecciones siempre existen
+(\lean{existe\_rayo}), pueden tomarse constantes sin violar sus condiciones (\lean{constante\_orden}), y
+entonces no se cumple II.2. La separación compatible es la noción que sí ordena.
+
+\subsection{Asintóticas y orden: el borde de las no secantes}\label{OF.S asint}
+
+En el modelo de Klein, la incidencia ya distingue las asintóticas de las ultraparalelas
+(Teorema~\ref{NE.T asint}). El orden da la misma distinción en su forma clásica: las asintóticas
+son el borde del conjunto de no secantes que pasan por un punto.
+
+\begin{defi}[No secantes interiores y de borde] \label{OF.D borde}
+Sean $F$ un fondo, $\pi$ un plano, $\ell$ una recta de $\pi$ y $P$ un punto de $\pi$ fuera de
+$\ell$, todos sobre $F$, y sea $\sep$ una separación compatible. El \textit{haz} de $P$ en $\pi$
+son las rectas de $\pi$ sobre $F$ que pasan por $P$. Las del haz que se cortan con $\ell$ sobre $F$
+son las \textit{secantes}; las demás forman el conjunto $N$ de \textit{no secantes}. Una recta
+$m\in N$ es \textit{interior} a $N$ si hay $u,v\in N$, distintas de $m$, con $uv\sep mx$ para
+toda secante $x$; es \textit{de borde} si no es interior.
+\end{defi}
+\Lean{Fondo.HazNoSec, Fondo.HazSec, Fondo.InteriorNS, Fondo.BordeNS}
+
+\noindent El haz de $P$ en $\pi$ es una recta sobre el fondo real $P$: sus puntos son las rectas
+que pasan por $P$. Por (O1), la separación se restringe a él. En $\Kl$, todo lo que contiene a un
+punto es objeto, así que sobre $P$ la separación es la de $\Lin\Q$ (Definición~\ref{O.D linsep},
+Teorema~\ref{O.T lin}) sin cambios (\lean{kSep}, \lean{rec\_haz}, \lean{mem\_haz}).
+
+\begin{teo}[Asintótica es borde, ultraparalela es interior] \label{OF.T asint}
+Sea $a\le0$ y, sobre el fondo ideal $F_a$ de $\Kl$, sean $\Pi=S_a+\gen{e_0,e_1,e_2}$,
+$P=S_a+\gen{e_0}$ y $\ell,\ell_1,\ell_2$ las rectas del Ejemplo~\ref{NE.E klein}, con la separación
+de la Definición~\ref{O.D linsep}. Escribimos $(x,y)$ para la recta $S_a+\gen{e_0,\,xe_1+ye_2}$.
+\begin{itemize}
+\item[a)] Toda recta de $\Pi$ por $P$ es de la forma $(x,y)$. Si $(x,y)$ es secante, entonces
+$9y^2<16x^2$. Para todo $t>0$, la recta $(3+t,4)$ es secante.
+\item[b)] La asintótica $\ell_2=(3,4)$ es de borde.
+\item[c)] La ultraparalela $\ell_1=(0,1)$ es interior: $u=(1,2)$ y $v=(1,-2)$ son no secantes y
+$uv\sep\ell_1x$ para toda secante $x$.
+\end{itemize}
+Con $a=-4$, el punto $P$ está en el nivel $-3$, las rectas en el nivel $-2$ y el plano en el
+nivel $-1$.
+\end{teo}
+\Lean{dir\_de, secante\_dir, secante\_t, kSep\_de, asintotica\_borde, ultraparalela\_interior, klein\_asintoticas\_orden, klein\_asintoticas\_orden\_negativo}
+\begin{proof}[Idea]
+a) Un vector de $(x,y)\cap\ell$ es $(c,\,dx,\,dy)$ en $e_0,e_1,e_2$, con $3c=5dx$ porque los vectores
+de $\ell$ cumplen $3x_0=5x_1$. Si es temporal, $d^2x^2+d^2y^2<c^2=\tfrac{25}{9}d^2x^2$, es decir
+$d^2(9y^2-16x^2)<0$. Para $(3+t,4)$, el vector $\bigl(\tfrac{5(3+t)}3,\,3+t,\,4\bigr)$ está en las
+dos rectas y $q=16-\tfrac{16}{9}(3+t)^2<0$.
+
+c) Por a), $u$ y $v$ son no secantes ($36\ge16$). En la base $u,v$:
+$e_2=\tfrac14(e_1+2e_2)-\tfrac14(e_1-2e_2)$ y
+$xe_1+ye_2=\tfrac{2x+y}4(e_1+2e_2)+\tfrac{2x-y}4(e_1-2e_2)$. El producto de los coeficientes es
+$-\tfrac1{256}(4x^2-y^2)$, que es negativo porque una secante cumple $y^2<\tfrac{16}9x^2<4x^2$.
+
+b) Supongamos que $u,v\in N$, distintas de $\ell_2$, cumplen $uv\sep\ell_2x$ para toda secante
+$x$. Por S1, $u\ne v$. Sean $p,q$ sus direcciones, $D=\det((3,4),p)$ y $E=\det((3,4),q)$, ambos no
+nulos. Se toma $t>0$ tan chico que $D+tp_2$ y $E+tq_2$ tengan el signo de $D$ y de $E$, y la secante
+$x=(3+t,4)$. La razón doble muestra que $\ell_2$ y una de las rectas $u,v$ separan a la otra de $x$.
+Por S2 y S3, entonces $u,v$ no separan a $\ell_2$ de $x$: contradicción. Las secantes se acercan a
+$\ell_2$ tanto como se quiera, y ningún par de otras rectas las separa a todas de $\ell_2$.
+\end{proof}
+
+\noindent En este ejemplo, la distinción por incidencia (Teorema~\ref{NE.T asint}) y la distinción
+por el orden coinciden. Ninguna agrega axiomas, y con $a\le-4$ todo ocurre en niveles negativos.
+
+\subsection{Incidencia y orden coinciden en todo Klein}\label{OF.S coinciden}
+
+En todo fondo ideal $F_a$ con $a\le0$, en todo plano y para toda no secante por todo punto, la
+incidencia (Teorema~\ref{NE.T asint}) y el orden (Teorema~\ref{OF.T asint}) dan la misma
+clasificación. No se agregan axiomas; con $a\le-4$ todo ocurre en niveles negativos. Usamos la forma
+$q(f)=-f(0)^2+\sum_{i\ne0}f(i)^2$ de $\Kl$ y su forma bilineal $B$, con $q(f)=B(f,f)$.
+
+\begin{lema}[Vectores isótropos] \label{OF.L iso}
+Si $q(c)=0$, $c\ne0$ y $B(c,z)=0$, entonces $q(z)\ge0$, y $q(z)=0$ solo si $z$ es múltiplo de $c$.
+En particular, $B(c,y)\ne0$ para todo vector temporal $y$.
+\end{lema}
+\Lean{iso\_perp, iso\_temporal}
+\begin{proof}
+Como $q(c)=0$ y $c\ne0$, es $c(0)\ne0$. Sea $z'=z-\frac{z(0)}{c(0)}c$. Entonces $z'(0)=0$, así que
+$q(z')$ es una suma de cuadrados, y $q(z)=q(z')$ porque $B(c,z')=0$ y $q(c)=0$.
+\end{proof}
+
+\noindent Llamamos \textit{parte $\ge a$} al subespacio de los vectores con soporte en $[a,\infty)$.
+Todo objeto sobre $F_a$ es $S_a$ más su parte $\ge a$. Si $s\in S_a$ y $w$ está en la parte $\ge a$,
+entonces $B(s,w)=0$ y $q(s)\ge0$, así que $q(s+w)\ge q(w)$.
+
+\begin{teo}[Incidencia y orden coinciden] \label{OF.T coinciden}
+Sean $a\le0$, $\pi$ un plano sobre $F_a$, $\ell$ una recta de $\pi$, $P$ un punto de $\pi$ fuera de
+$\ell$ y $m$ una recta de $\pi$ por $P$ que no corta a $\ell$ sobre $F_a$. Hay $c\ne0$ en la parte
+$\ge a$ con $\ell\cap m=S_a+\gen{c}$, y $q(c)\ge0$. Con la separación de la
+Definición~\ref{O.D linsep}:
+\begin{itemize}
+\item[a)] si $q(c)>0$, $m$ es ultraparalela a $\ell$ (Definición~\ref{NE.D asint}) e interior a las
+no secantes por $P$ (Definición~\ref{OF.D borde});
+\item[b)] si $q(c)=0$, $m$ es asintótica a $\ell$ y de borde.
+\end{itemize}
+En consecuencia, $m$ es asintótica si y solo si es de borde, es ultraparalela si y solo si es
+interior, y siempre es una de las dos.
+\end{teo}
+\Lean{klein\_coinciden, klein\_clasifica, ultra\_gen, asint\_gen, interior\_gen, borde\_gen}
+\begin{proof}[Idea]
+\textit{Reducción.} Por la observación previa, todo objeto tiene un vector temporal en su parte
+$\ge a$, y $S_a+\gen{x}$, con $x$ en la parte $\ge a$, tiene vectores temporales si y solo si
+$q(x)<0$ (\lean{temporal\_up}, \lean{sin\_temporal'}). Las dos rectas se cortan en un subespacio de
+nivel $a+1$, que es $S_a+\gen{c}$ (\lean{rep\_up}, \lean{dim\_inf}); como no se cortan sobre $F_a$,
+$q(c)\ge0$. Cada recta $k$ de $\pi$ por $P$ corta a $\ell$ en $S_a+\gen{x_k}$ y es $P+\gen{x_k}$; es
+secante si y solo si $q(x_k)<0$ (\lean{pencil\_dir}, \lean{secante\_iff}). La separación del haz es el
+signo de la razón doble de los $x_k$ en $\ell$ (\lean{kSep\_gen}). Siempre hay puntos exteriores a
+$\pi$, por ejemplo $S_a+\gen{2e_0+e_b}$ con $b$ fuera de la ventana de $\pi$ (\lean{exterior\_gen}), y
+desde cualquiera de ellos concurrir es contener a $S_a+\gen{c}$ (\lean{concurre\_gen}).
+
+a) \textit{Incidencia.} $n=\pi\cap c^{\perp}$ es una recta: $\pi=n+\gen{c}$, y si $w$ es temporal,
+$w-\frac{B(c,w)}{q(c)}c$ está en $n$ y es temporal. Toda recta $k\ni c$ de $\pi$ corta a $n$ en la
+proyección de un vector temporal de $k$. \textit{Orden.} Sea $f\in\ell$ con $B(c,f)=0$ y $q(f)<0$, y
+sean $A=q(c)$, $B'=-q(f)$ y $s=\min(1,A/B')$. Las rectas $u=P+\gen{c+sf}$ y $v=P+\gen{c-sf}$ no son
+secantes. Si $\xi c+\eta f$ es el punto de una secante, entonces $\xi^2A<\eta^2B'$; además
+$2c=(c+sf)+(c-sf)$ y $2s(\xi c+\eta f)=(s\xi+\eta)(c+sf)+(s\xi-\eta)(c-sf)$, con
+$(s\xi+\eta)(s\xi-\eta)<0$. Así $u$ y $v$ separan a $m$ de toda secante.
+
+b) \textit{Incidencia.} Para cada recta $n$ de $\pi$ se busca una recta $k\ni c$ de $\pi$ que no la
+corte. Si $c\in n$, sirve $k=S_a+\gen{c,r}$ con $r\notin n$ y $B(c,r)\ne0$: corta a $n$ solo en
+$S_a+\gen{c}$, sin vectores temporales. Si $c\notin n$, se toman $y,x\in n$ independientes, con $y$
+temporal, y $z=B(c,y)\,x-B(c,x)\,y$. Este vector está en $n\cap c^{\perp}$, y por el
+Lema~\ref{OF.L iso} cumple $q(z)>0$. Para $t>0$ pequeño, $r=z+ty$ cumple $q(r)\ge0$ y
+$B(c,r)\ne0$, y $k=S_a+\gen{c,r}$ corta a $n$ solo en $S_a+\gen{r}$. \textit{Orden.} Sea $f\in\ell$
+temporal, con $B(c,f)\ne0$ por el lema. Las secantes $P+\gen{c+t'f}$, con $t'$ de signo opuesto a
+$B(c,f)$ y pequeño, se acercan a $m$ tanto como se quiera. Como en el Teorema~\ref{OF.T asint},
+para dos no secantes $u,v$ distintas de $m$ hay una de ellas que, junto con $m$, separa a la otra de
+una de esas secantes, y S3 contradice $uv\sep mx$.
+\end{proof}
+
+\begin{obs}[Planos sin asintóticas] \label{OF.O sin asint}
+Sobre $\Q$, la cónica $q=0$ de un plano puede no tener puntos. Por ejemplo, en
+$\pi=S_a+\gen{e_0,\,e_1+e_2+e_3,\,e_4+e_5+e_6}$ la forma es $-x_0^2+3x_1^2+3x_2^2$, y
+$x_0^2=3(x_1^2+x_2^2)$ solo tiene la solución nula en $\Q$ (descenso módulo $3$). En ese plano no hay
+asintóticas: toda no secante es ultraparalela e interior, y el Teorema~\ref{OF.T coinciden} vale solo
+con el caso a). Este ejemplo es un argumento elemental, no formalizado en Lean.
+\end{obs}

@@ -1,0 +1,152 @@
+\newpage
+% =====================================================================
+\section{Pasch y perspectividad}\label{sec.paschaxo2}
+
+La Sección~\ref{sec.orden} pide a la separación dos condiciones: (O1), que cada recta tenga una
+separación, y (O2), que las perspectividades la conserven; con ambas se prueba II.4 (Pasch) en toda
+carta (Teorema~\ref{O.T hilbert II}). Esta sección prueba el recíproco: \textit{con (O1), II.4 en
+todas las cartas implica (O2)}. Así, la segunda condición del orden puede enunciarse indistintamente
+como invariancia por perspectividades o como el axioma de Pasch de Hilbert en las cartas; las dos
+formas son equivalentes y no se agrega nada al sistema.
+
+Todo ocurre en un plano $\pi$ sobre un fondo $o$ de nivel $d\in\Z$ arbitrario, también negativo, y
+solo usa los puntos, rectas y cartas de ese plano (Definición~\ref{O.D carta}).
+
+\begin{defi}[Condiciones en un plano] \label{PA.D plano}
+Sea $\pi$ un plano sobre $o$ y $\sep$ una relación entre puntos.
+\begin{itemize}
+\item \textit{(O1) en $\pi$}: la restricción de $\sep$ a cada recta de $\pi$ es una separación
+(Definición~\ref{O.D sep}).
+\item \textit{(O2) en $\pi$}: para rectas $\ell,m$ de $\pi$ y un punto $Z$ de $\pi$ fuera de ambas,
+$X\mapsto(Z\Up X)\Dn m$ lleva separaciones de $\ell$ a separaciones de $m$.
+\item \textit{Pasch en todas las cartas de $\pi$}: para toda recta $h$ de $\pi$, II.4 vale en la
+carta de recta impropia $h$, en la forma del Teorema~\ref{O.T hilbert II}.
+\end{itemize}
+(O1) y (O2) de la Definición~\ref{O.D compatible} son estas condiciones en todos los planos sobre
+todos los fondos.
+\end{defi}
+\Lean{AxO1En, AxO2En, PaschEn, PaschCartas, axO2\_iff}
+
+\subsection{La proyección paralela}
+
+En una carta de recta impropia $h$, si el centro $Z$ está en $h$, las rectas $Z\Up X$ con $X$ afín
+son ``paralelas'': dos de ellas solo comparten el punto impropio $Z$. La proyección desde $Z$ es
+entonces una proyección paralela.
+
+\begin{lema}[Incidencia] \label{PA.L incidencia}
+En un plano $\pi$ sobre $o$, sin usar orden:
+\begin{itemize}
+\item[a)] dos rectas distintas que pasan por un punto $Z$ no tienen otro punto común;
+\item[b)] si $Z$ no está en la recta $\ell$ y $X$ es un punto de $\ell$, la recta $Z\Up X$ corta a
+$\ell$ solo en $X$;
+\item[c)] si $Z$ está en la recta impropia $h$ y no en la recta $m$, la proyección
+$X\mapsto(Z\Up X)\Dn m$ lleva puntos afines a puntos afines.
+\end{itemize}
+\end{lema}
+\Lean{solo\_Z, no\_en\_rayo, afin\_proy}
+\begin{proof}[Idea]
+a) y b) son la Proposición~\ref{O.P corte}. c) Si $(Z\Up X)\Dn m$ estuviera en $h$, estaría en
+$(Z\Up X)\Dn h=Z$, y $Z$ estaría en $m$.
+\end{proof}
+
+\begin{teo}[La proyección paralela conserva ``estar entre''] \label{PA.T paralela}
+Supongamos (O1) en $\pi$ y Pasch en la carta de recta impropia $h$. Sean $Z$ un punto de $h$, $m$ una
+recta de $\pi$ que no pasa por $Z$, y $A,B,C$ puntos afines con $B$ entre $A$ y $C$, tales que
+$Z\notin A\Up C$ y $A\Up C\ne m$. Con $X'=(Z\Up X)\Dn m$, el punto $B'$ está entre $A'$ y $C'$.
+\end{teo}
+\Lean{paralela\_aux, paralela}
+\begin{proof}[Idea]
+Como $A\Up C\ne m$, a lo sumo uno de $A,C$ está en $m$; por la simetría II.1 se puede suponer
+$C\ne C'$. Sea $k=Z\Up B$. Por el Lema~\ref{PA.L incidencia}, $k$ no pasa por $A$, $C$, $C'$ ni $A'$,
+y $C'\notin A\Up C$.
+
+\textit{Primer Pasch}, triángulo $A\,C\,C'$: $k$ contiene a $B$, que está entre $A$ y $C$, así que
+contiene un punto entre $A$ y $C'$ o uno entre $C$ y $C'$. El segundo caso es imposible: ese punto
+estaría en $C\Up C'=Z\Up C$ y en $k=Z\Up B$, luego sería $Z$, que no es afín. Queda un punto $F$ de $k$
+entre $A$ y $C'$.
+
+Si $A=A'$ (es decir, $A$ es el punto común de $A\Up C$ y $m$), la recta $A\Up C'$ es $m$ y $F=k\Dn m=B'$.
+
+Si $A\ne A'$, \textit{segundo Pasch}, triángulo $A\,C'\,A'$ (no colineal: si lo fuera, $C'$ estaría en
+$A\Up A'=Z\Up A$ y en $Z\Up C$): $k$ contiene a $F$, entre $A$ y $C'$, así que contiene un punto
+entre $A$ y $A'$ o uno entre $C'$ y $A'$. El primero estaría en $Z\Up A$ y en $Z\Up B$, y sería $Z$.
+El segundo está en $C'\Up A'=m$ y en $k$: es $B'$.
+\end{proof}
+
+\noindent Es el argumento clásico de Hilbert para las proyecciones paralelas; aquí se hace dentro de
+una carta de un plano sobre un fondo de cualquier nivel, y la recta impropia puede ser cualquiera.
+
+\subsection{El teorema}
+
+\begin{teo}[Pasch en todas las cartas equivale a (O2)] \label{PA.T equivalencia}
+Sea $\pi$ un plano sobre un fondo $o$ de nivel $d\in\Z$ cualquiera. Si $\sep$ cumple (O1) en $\pi$ y
+Pasch en todas las cartas de $\pi$, entonces cumple (O2) en $\pi$. En consecuencia, para una relación
+que cumple (O1):
+\[
+\text{II.4 en toda carta de todo plano sobre todo fondo}\iff\text{(O2)}.
+\]
+\end{teo}
+\Lean{axO2En\_de\_pasch, axO2\_de\_pasch, pasch\_iff\_AxO2, pasch\_de\_O1\_O2}
+\begin{proof}[Idea]
+Sean $\ell,m$ rectas de $\pi$, $Z$ fuera de ambas y $AB\sep CD$ en $\ell$. Si $\ell=m$ la proyección
+es la identidad. Si no, se usa la carta cuya recta impropia es $h=Z\Up D$. Su punto impropio en
+$\ell$ es $D$ (Lema~\ref{PA.L incidencia}~b)), así que $A,B,C$ son afines y $AB\sep CD$ dice
+exactamente que $C$ está entre $A$ y $B$. Como $Z$ está en $h$, la proyección es paralela, y por el
+Teorema~\ref{PA.T paralela} $C'$ está entre $A'$ y $B'$. La proyección es inyectiva (se deshace
+proyectando de vuelta desde $Z$), así que $A'\Up B'=m$, y el punto impropio de $m$ en esta carta es
+$h\Dn m=D'$. Por lo tanto $A'B'\sep C'D'$. El recíproco es el Teorema~\ref{O.T hilbert II}.
+\end{proof}
+
+\begin{obs} \label{PA.O alcance}
+\begin{itemize}
+\item[a)] La prueba solo usa Pasch en las cartas cuya recta impropia pasa por el centro de la
+proyección, y solo en el mismo plano: la equivalencia es local, plano por plano y fondo por fondo.
+\item[b)] (O1) es indispensable para hablar de ``entre'' y de II.1--II.3; por eso la pregunta tiene
+sentido con (O1) dado. (O1) sola no da Pasch: en $\Lin\mathbb{C}$ falla
+(Corolario~\ref{PA.C LinC}), igual que (O2) (Teorema~\ref{OF.T independencia}~c)).
+\item[c)] No se agrega ningún axioma: (O2) y ``Pasch en todas las cartas'' son dos formulaciones de la
+misma condición sobre $\sep$, y se puede usar la que convenga. La de Pasch es la del grupo II de
+Hilbert; la de (O2) es la de la geometría proyectiva ordenada.
+\end{itemize}
+\end{obs}
+
+\subsection{Consecuencia en $\Lin\mathbb{C}$}
+
+\begin{coro}[Pasch falla en $\Lin\mathbb{C}$ en todo nivel] \label{PA.C LinC}
+Si todo elemento de $\K$ es un cuadrado, para todo $n\in\Z$ y toda relación que cumpla (O1) en el
+plano $S_{n+3}$ sobre $S_n$ de $\Lin\K$, hay una carta de ese plano donde II.4 falla. En particular
+esto vale en $\Lin\mathbb{C}$ en cada nivel, también negativo, y ninguna relación sobre $\Lin\mathbb{C}$
+cumple (O1) y Pasch en todas las cartas. Lo mismo vale en $\Af\mathbb{C}$ y $\Dos\,\mathbb{C}$, que
+sobre cada fondo que es objeto tienen la geometría de $\Lin\mathbb{C}$ (Teorema~\ref{OF.T local}; el
+transporte se hace por escrito y no está formalizado).
+\end{coro}
+\Lean{persp\_iff\_en, cuadrados\_en, sin\_pasch\_si\_cuadrados, linC\_sin\_pasch, linC\_sin\_pasch\_global}
+\begin{proof}[Idea]
+Si Pasch valiera en todas las cartas del plano, el Teorema~\ref{PA.T equivalencia} daría (O2) en ese
+plano. El argumento de los cuadrados (Proposición~\ref{OF.P mult}, Teorema~\ref{OF.T cuadrados}) solo
+usa (O2) en ese mismo plano, y el Teorema~\ref{OF.T sin orden} da una contradicción.
+\end{proof}
+
+\noindent Esto justifica la fila de $\Lin\mathbb{C}$ de la tabla de la Sección~\ref{sec.ordenfinal}: en
+$\Lin\mathbb{C}$ hay relaciones que cumplen (O1), y por lo tanto II.1--II.3 en todas las cartas, pero
+ninguna cumple además II.4 en todas las cartas. La geometría de $\Lin\mathbb{C}$ sobre un fondo no
+es un plano de Hilbert ordenado, en ningún nivel.
+
+\subsection{Ejemplos}
+
+\begin{ejem}[Una proyección paralela en el nivel $-4$] \label{PA.E paralela}
+En $\Lin\R$, fondo $o=S_{-5}$, plano $S_{-2}$. En la recta $\ell=S_{-3}$ los puntos son
+$X_t=o+\gen{e_{-5}+t\,e_{-4}}$ y $Q=o+\gen{e_{-4}}$, de nivel $-4$; sea $m=o+\gen{e_{-5},e_{-3}}$ y
+$Z=o+\gen{e_{-4}+e_{-3}}$. La separación del Teorema~\ref{OF.T ordenado} da $X_0X_2\sep X_1Q$. En la
+prueba del Teorema~\ref{PA.T equivalencia} se toma la carta de recta impropia
+$h=Z\Up Q=o+\gen{e_{-4},e_{-3}}$: en ella $X_1$ está entre $X_0$ y $X_2$, y las rectas $Z\Up X_t$ son
+paralelas. La proyección es $X_t\mapsto o+\gen{e_{-5}-t\,e_{-3}}$ (pues
+$e_{-5}-t\,e_{-3}=(e_{-5}+t\,e_{-4})-t(e_{-4}+e_{-3})$) y $Q\mapsto o+\gen{e_{-3}}=h\Dn m$. En $m$,
+con la coordenada $s$ de $e_{-5}+s\,e_{-3}$, los puntos $0,-1,-2$ cumplen que $-1$ está entre $0$ y
+$-2$: es el caso $A=A'$ de la prueba, porque $X_0=\ell\Dn m$.
+\end{ejem}
+
+\noindent En el Ejemplo~\ref{OF.E C} (fondo $o=S_{-8}$, plano $S_{-5}$), toda relación que cumple (O1) en
+ese plano da II.1--II.3 en cada carta, y por el Corolario~\ref{PA.C LinC} II.4 falla en alguna carta:
+la prueba la encuentra en una carta cuya recta impropia pasa por uno de los centros
+$o+\gen{e_{-7}+e_{-6}}$ u $o+\gen{i\,e_{-7}+e_{-6}}$.

@@ -2,22 +2,25 @@
 % =====================================================================
 \section{Problemas abiertos}\label{ap.abiertos}
 
+Ninguna de las propiedades siguientes se propone como axioma.
+
 \begin{enumerate}
-\item \textit{Coherencia entre niveles.} En $\Lin\K$ se pueden usar órdenes distintos sobre fondos
-distintos, y la coherencia entre niveles no se deduce del sistema con (O1) y (O2)
-(Sección~\ref{sec.ordenfondos}). Falta saber si todo modelo del sistema mínimo que tiene una separación
-compatible tiene también una coherente entre niveles; en $\Lin\K$ es así
-(Observación~\ref{EF.O balance}). No se propone como axioma.
-\item \textit{Congruencias compatibles entre niveles.} Dentro de una ventana está resuelto: si un
-plano admite igualdad métrica, hay una sola que sirve para todos los planos y, con separación coherente
-entre niveles, para todos los fondos que están en el hiperplano impropio
-(Teoremas~\ref{H.T congruencia Kn} y~\ref{H.T fondos Kn}). En un modelo grueso todas las ventanas tienen el
-mismo anillo, así que todas admiten igualdad métrica o ninguna (Observación~\ref{H.O orden congruencia Kn}).
-Falta saber si pueden elegirse compatibles las de los fondos que no están en ese hiperplano y las de
-ventanas que no lo comparten, hasta cubrir todo el modelo. No se propone como axioma.
-\item \textit{Anillos bajo un mismo techo.} En un modelo grueso todas las ventanas tienen el mismo anillo, y sin
-esa propiedad puede haber varios (Subsección~\ref{H.S anillos fondos}). Dos ventanas con el mismo techo y un
-hiperplano común tienen el mismo anillo si sus fondos tienen cota inferior común
-(Proposición~\ref{H.P mismo techo}). Falta decidir si pasa lo mismo cuando los fondos no tienen cota inferior
-común, el modelo no es grueso y la parte común de las ventanas tiene altura $1$ o $2$.
+\item \textit{Congruencias compatibles en modelos que no son gruesos.} En un modelo grueso, sin paralelas y con
+toda ventana generada, el problema está resuelto: si una ventana admite igualdad métrica, la admiten todas y se
+pueden elegir compatibles en todos los niveles (Corolario~\ref{H.C una ventana decide}); lo mismo vale en
+$\Af\K$ y $\Dos\,\K$ con $\K$ pitagórico y en productos con dos anillos. Sin tres puntos por recta, las
+perpendicularidades de todas las ventanas pueden no ser compatibles (Teorema~\ref{H.T sin familia}). Falta
+saber si, en un modelo que no es grueso y cuyas ventanas generadas con tres puntos por recta admiten todas
+igualdad métrica, los datos de esas igualdades métricas pueden elegirse compatibles
+(Observación~\ref{H.O alcance compatibles}), y qué pasa en los modelos gruesos con paralelas que no están en un
+modelo grueso sin ellas o que tienen ventanas no generadas.
+\item \textit{Playfair en LibreP.} En LibreP las paralelas son los pares no secantes
+(Proposición~\ref{8.P modelos}.c), y sobre un fondo real no hay paralelas distintas
+(Corolario~\ref{NE.C sin paralelas}). Falta saber si LibreP tiene un fondo ideal donde por todo punto
+exterior a una recta pase una paralela.
+\item \textit{El ínfimo ideal de una familia sin representante.} Con envolvente modular, el teorema de incidencia
+vale para toda familia finita (Teorema~\ref{R.T incidencia general}), y el ínfimo ideal se lee con dos objetos del
+modelo cuando hay un representante (Definición~\ref{R.D representa}). Hay modelos con envolvente y familias sin
+representante (Teorema~\ref{R.T limites representa}.b). Falta una descripción de ese valor que use solo $u$,
+$\Up$, $\Dn$ y $\delta$, y saber qué modelos sin envolvente modular admiten un valor único para toda familia.
 \end{enumerate}

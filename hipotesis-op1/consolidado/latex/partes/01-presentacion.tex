@@ -42,7 +42,7 @@ de ellos en dos partes, y ninguna condición de existencia aparte:
 \begin{tabular}{|l|p{9.2cm}|c|}
 \hline
 \textbf{Axioma} & \textbf{Contenido} & \textbf{Sección} \\ \hline
-Ax1 & coherencia de $t$ con la congruencia & \ref{sec.congruencia} \\
+Ax1 & coherencia de $t$ con la semicongruencia & \ref{sec.congruencia} \\
 Ax2 & incidencia: existe la menor cota superior común & \ref{sec.incidencia} \\
 Ax3 (a, b) & construcción: ningún objeto está debajo de todos los predecesores de $B$, ni encima de todos los sucesores de $A$ & \ref{sec.construccion} \\
 Ax4 & modular: si existe $m$, $M=\delta A+\delta B-m$ & \ref{sec.modular} \\
@@ -56,7 +56,7 @@ sucesores (los objetos un nivel más abajo o más arriba en el orden $u$): sus d
 no presuponen $\Up$ ni $\Dn$. Su forma completa, que baja y sube a cualquier nivel por objetos
 nuevos, es un teorema: la parte b) sale con el Ax2, y la parte a) con Ax2, Ax4 y Ax5, que hacen
 falta (Teoremas~\ref{6.T construccion}, \ref{6.T construccion a} y~\ref{6.T limites}). Las
-condiciones clásicas de una Estructura de Conglomerado no son axiomas: D0 es la forma normal de $t$
+condiciones clásicas de una Estructura de Conglomerado no son axiomas: D0 solo pide que $t$ esté en forma normal
 (se obtiene quitando a $t$ los pares que no unen niveles consecutivos, sin cambiar nada más), y la
 no trivialidad (hay dos niveles distintos), D1, D2 y la existencia de objetos en todo nivel de $\Z$
 son teoremas (Teorema~\ref{B.T base} y Corolario~\ref{B.C D1 D2}); la existencia la da el Ax3.
@@ -85,22 +85,35 @@ normalización de $t$, los cinco axiomas con sus consecuencias inmediatas (opera
 $\Up$ y $\Dn$, forma completa del Ax3, dirección común y fórmula unificada), la propiedad
 fundamental de la congruencia, la base mínima y la independencia.
 \item \textbf{Parte II} (Secciones~\ref{sec.hilbert}--\ref{sec.ordenfondos}): geometría. Grupo I de
-Hilbert sobre un fondo de nivel arbitrario (teorema del sistema mínimo); Desargues en todo plano de un espacio con tres puntos por recta y ventanas-plano sin Desargues, de modo que Desargues plano no se deduce del sistema; el teorema de Veblen--Young completo: toda ventana generada de altura al menos $4$ con tres puntos por recta es el retículo de subespacios de $K^N$ para un anillo de división $K$, el plano es $K^2$, también en los planos de orden $2$ a $5$, y en $\Lin\K$ el anillo es $\K$ (en $\R^n$, $\R$); si toda recta tiene tres puntos hay un solo anillo para todos los fondos y niveles, y sin esa propiedad puede haber varios, aun sobre el mismo fondo; con la separación el anillo es ordenado, con Arquímedes o Dedekind es un subcuerpo de $\R$ o $\R$ mismo, y el plano admite la congruencia del grupo III si y solo si el anillo es conmutativo y pitagórico; en el espacio $K^n$ vale lo mismo, con un solo orden y una sola igualdad métrica para todos los planos; paralelas definidas por la
+Hilbert sobre un fondo de nivel arbitrario (teorema del sistema mínimo). Desargues vale en todo plano
+de un espacio con tres puntos por recta, y hay ventanas-plano sin Desargues, de modo que Desargues
+plano no se deduce del sistema. Teorema de Veblen--Young completo: toda ventana generada de altura
+al menos $4$ con tres puntos por recta es el retículo de subespacios de $K^N$ para un anillo de
+división $K$, y su plano es $K^2$; lo mismo vale en los planos de orden $2$ a $5$ de $\Lin\K$
+(Proposición~\ref{H.T pequenos}), y en $\Lin\K$ el anillo es $\K$ (en $\R^n$, $\R$). Si toda recta
+tiene tres puntos hay un solo anillo para todos los fondos y niveles; sin esa propiedad puede haber
+varios, aun sobre el mismo fondo. Con la separación el anillo es ordenado; con Arquímedes o Dedekind
+es un subcuerpo de $\R$ o $\R$ mismo; el plano admite la congruencia del grupo III si y solo si el
+anillo es conmutativo y pitagórico; en el espacio $K^n$ vale lo mismo, con un solo orden y una sola
+igualdad métrica para todos los planos; si además toda recta tiene tres puntos, las igualdades métricas de
+todas las ventanas, en todos los niveles, pueden elegirse compatibles. Paralelas definidas por la
 dirección común, con transitividad y unicidad de Playfair como teoremas, y su diferencia con las no
 secantes; fondos reales e ideales: sobre un fondo real el plano es proyectivo, y sobre fondos ideales
 aparecen la geometría afín (Playfair completo, que en la familia $\Omega_k$ corresponde a quitar
 exactamente un hiperplano, y donde las paralelas son las rectas con la misma traza en cada
 hiperplano quitado) y la hiperbólica (modelo de Klein, con asintóticas y ultraparalelas
-distinguidas por incidencia y por el orden); la familia $\LinO$, los fondos descritos por sus puntos y la propiedad del triángulo, que vale en todo triángulo real y no se deduce del sistema (hay modelos, en todo nivel, sin envolvente modular y sin la propiedad del triángulo); orden por separación con el grupo II de Hilbert, independencia de (O1) y
+distinguidas por incidencia y por el orden); la familia $\LinO$, los fondos descritos por sus puntos y la propiedad del triángulo, que vale en todo triángulo real pero no en todo triángulo, así que no se deduce del sistema (hay modelos, en todo nivel, sin envolvente modular y sin la propiedad del triángulo); orden por separación con el grupo II de Hilbert, independencia de (O1) y
 (O2), independencia de Ax1 con el orden leído en el cociente, la equivalencia, con (O1), entre Pasch
 en todas las cartas y la invariancia por perspectividades, cuándo existe ese orden en cada modelo, y la
-independencia del orden entre fondos distintos, con la coherencia entre niveles como propiedad definida.
+independencia del orden entre fondos distintos, con la coherencia entre niveles como propiedad
+definida y un modelo donde ninguna separación compatible la cumple.
 \item \textbf{Parte III} (Secciones~\ref{sec.reticulo}--\ref{sec.lineal}): estructura del cociente.
-Retículo sobre una cota inferior, familias finitas y teorema de incidencia; defecto de
+Retículo sobre una cota inferior, familias finitas y teorema de incidencia, con o sin cota inferior común; qué falla en la inclusión-exclusión y qué usar en su lugar; sistemas de ejes y coordenadas en todo nivel; defecto de
 distributividad, rombos, recíproco de Dedekind y condición mínima de distributividad; subretículos sin
 rombos (los localmente coordenados en $\Lin\K$, $\Af\K$ y $\Dos\,\K$); regularidad pivotal; versión
-conjuntista de los axiomas, clases y separaciones, subestructuras, cardinalidad, lema de corte,
-valores de $M$ y $m$ en un nivel y conjuntos linealizables.
+conjuntista de los axiomas, clases y separaciones, subestructuras, morfismos (qué conserva cada uno, el teorema de rigidez de las incrustaciones, qué
+axiomas se reflejan o pasan a la imagen y dualidad), cardinalidad, predecesores y sucesores infinitos,
+valores de $M$ y $m$ y conjuntos linealizables.
 \item \textbf{Apéndices}: definición precisa de todos los modelos (\ref{ap.modelos}),
 correspondencia con Lean (\ref{ap.lean}) y problemas abiertos (\ref{ap.abiertos}).
 \end{itemize}
@@ -111,7 +124,8 @@ Los enunciados que llevan al pie la marca ``Lean:'' están demostrados en Lean 4
 Mathlib, en el proyecto que acompaña a este documento. El proyecto no contiene ningún
 \texttt{sorry}, y los resultados dependen solo de los axiomas estándar de Lean (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}). Los enunciados sin esa marca tienen la prueba
-escrita en el texto, o se citan como resultados clásicos, y se señalan como no formalizados.
+escrita en el texto o, si son resultados clásicos, se citan como tales. Cuando la versión Lean
+usa hipótesis más fuertes que el enunciado, la línea gris lo indica.
 
 \subsection*{Convenciones}
 

@@ -1,0 +1,573 @@
+\parte{Parte III}{Estructura del cociente}
+
+% =====================================================================
+\section{El retículo sobre una cota inferior}\label{sec.reticulo}
+
+En esta parte $\C$ es un modelo del sistema mínimo y se trabaja en el cociente $\C/\!\cong$, donde $u$
+es un orden parcial, $\Up$ es el supremo y $\Dn$ el ínfimo cuando existe. Los niveles son enteros
+cualesquiera.
+
+\begin{defi}[Objetos sobre una cota] \label{R.D arriba}
+Para $L\in\C$, $\mathrm{Arriba}(L)=\{X\in\C/\!\cong\,:\ LuX\}$.
+\end{defi}
+\Lean{Resto.Arriba}
+
+\begin{teo}[Retículo con valuación] \label{R.T valuado}
+Para todo $L$, $\mathrm{Arriba}(L)$ con $\Up$ y $\Dn$ es un retículo, y $\delta$ es una valuación
+modular entera:
+\[
+\delta(X\Up Y)+\delta(X\Dn Y)=\delta X+\delta Y\qquad(X,Y\in\mathrm{Arriba}(L)).
+\]
+En particular es un retículo modular: si $XuZ$, entonces $X\Up(Y\Dn Z)\cong(X\Up Y)\Dn Z$.
+\end{teo}
+\Lean{Resto.Arriba.valuado, Resto.Arriba.isGLB\_inf, Resto.Valuado.modular}
+\begin{proof}[Idea]
+$L$ es cota inferior común de dos objetos de $\mathrm{Arriba}(L)$, así que el ínfimo existe
+(Teorema~\ref{4.T derivados de Ax2}) y también está sobre $L$; el supremo existe siempre. La
+valuación es el Ax4. La modularidad sale de comparar niveles: los dos lados son comparables y tienen el
+mismo nivel por la valuación.
+\end{proof}
+
+\noindent La asociatividad y la conmutatividad de $\Up$ y de $\Dn$ (para familias con cota inferior
+común) son las del supremo y el ínfimo de un orden; no requieren prueba aparte. Una familia finita
+tiene ínfimo si y solo si tiene una cota inferior común: es la condición natural para todas las leyes
+de esta parte.
+
+\begin{teo}[Fórmula de cadena] \label{R.T cadena}
+Si $A_0,\dots,A_n$ tienen una cota inferior común,
+\[
+\delta(A_0\Up\cdots\Up A_n)=\sum_{i=0}^{n}\delta A_i-\sum_{k=0}^{n-1}\delta\big((A_0\Up\cdots\Up A_k)\Dn A_{k+1}\big).
+\]
+\end{teo}
+\Lean{Resto.Valuado.cadena}
+\begin{proof}[Idea]
+Inducción en $n$, aplicando el Ax4 al par $(A_0\Up\cdots\Up A_k,\ A_{k+1})$.
+\end{proof}
+
+\noindent Es el análogo de $\dim(U_0+\cdots+U_n)=\sum\dim U_i-\sum\dim((U_0+\cdots+U_k)\cap U_{k+1})$
+y vale sin ninguna hipótesis de distributividad. Es también la primera fórmula del
+Teorema~\ref{R.T cadena familia}.b.
+
+\subsection{Familias finitas: asociatividad, cadenas y teorema de incidencia}
+
+Para una familia $A_0,\dots,A_n$ (niveles $x_i\in\Z$ cualesquiera) se definen el
+\textit{supremo iterado} $S_0=A_0$, $S_{k+1}=S_k\Up A_{k+1}$, y, cuando existen los ínfimos
+parciales, el \textit{ínfimo iterado} $I_0=A_0$, $I_{k+1}=I_k\Dn A_{k+1}$.
+
+\begin{prop}[Asociatividad y condición de asociatividad] \label{R.P asociatividad}
+\begin{itemize}
+\item[a)] $(A\Up B)\Up C\cong A\Up(B\Up C)$ para todos $A,B,C$, y $S_n$ es, salvo $\cong$, el supremo de
+la familia: $S_n\,u\,X$ si y solo si $A_i\,u\,X$ para todo $i$. Cualquier forma de asociar con
+paréntesis da un objeto congruente con $S_n$.
+\item[b)] Los ínfimos parciales $I_k\Dn A_{k+1}$ existen para todo $k<n$ si y solo si la familia tiene
+una cota inferior común. En ese caso $X\,u\,I_n$ si y solo si $X\,u\,A_i$ para todo $i$, el ínfimo es
+asociativo, $(A\Dn B)\Dn C\cong A\Dn(B\Dn C)$, y cualquier forma de asociar da un objeto
+congruente con $I_n$.
+\end{itemize}
+\end{prop}
+\Lean{Dimz.Congruencia.sup\_assoc, supIt\_le\_iff, le\_supIt, inf\_assoc, cag\_iff\_cota, infIt\_spec, le\_infIt\_iff}
+\begin{proof}[Idea]
+a) $\Up$ es el supremo en el cociente. b) Si todos los ínfimos parciales existen, $I_n$ está debajo de
+toda la familia. Recíprocamente, una cota inferior común $L$ está debajo de cada $I_k$ (inducción) y
+de $A_{k+1}$, así que $I_k\Dn A_{k+1}$ existe. Con la cota común todo ocurre en el retículo
+$\mathrm{Arriba}(L)$.
+\end{proof}
+
+\noindent Así, la condición que se necesita para operar con $\Dn$ sobre una familia finita es
+exactamente que tenga una cota inferior común; no hace falta pedirla par por par.
+
+\begin{teo}[Fórmulas de cadena] \label{R.T cadena familia}
+\begin{itemize}
+\item[a)] Para toda familia, sin hipótesis:
+\[
+\delta(S_n)=\sum_{i=0}^{n}x_i-\sum_{k=0}^{n-1}\mu(S_k,A_{k+1}).
+\]
+\item[b)] Si la familia tiene una cota inferior común:
+\[
+\delta(S_n)=\sum_{i=0}^{n}x_i-\sum_{k=0}^{n-1}\delta(S_k\Dn A_{k+1}),\qquad
+\delta(I_n)=\sum_{i=0}^{n}x_i-\sum_{k=0}^{n-1}\delta(I_k\Up A_{k+1}).
+\]
+\end{itemize}
+\end{teo}
+\Lean{Dimz.Congruencia.cadena\_sup\_mu, cadena\_sup\_cota, cadena\_inf, mu\_eq\_inf\_cadena, paso\_modular}
+\begin{proof}[Idea]
+a) Inducción con la fórmula unificada (Teorema~\ref{6.T formula unificada}) aplicada al par
+$(S_k,A_{k+1})$. b) Con cota común existe $m(S_k,A_{k+1})$ y $\mu=\delta(S_k\Dn A_{k+1})$; la
+segunda fórmula es la misma inducción con el Ax4 escrito como
+$\delta(X\Dn Y)=\delta X+\delta Y-\delta(X\Up Y)$.
+\end{proof}
+
+\noindent La fórmula a) vale aunque haya pares sin cota inferior común: el ínfimo ideal $\mu$ ocupa el
+lugar del nivel del ínfimo. Por ejemplo, dos objetos de nivel $-4$ sin cota inferior común y con dirección
+común en el nivel $-5$ ($\mu=-6$), como dos rectas que se cruzan en el espacio, generan un objeto de
+nivel $-4-4+6=-2$.
+
+\begin{teo}[Teorema de incidencia] \label{R.T incidencia}
+Si la familia $A_0,\dots,A_n$ tiene una cota inferior común,
+\[
+\delta(S_n)-\delta(I_n)=\sum_{k=0}^{n-1}\Big(\delta(I_k\Up A_{k+1})-\delta(S_k\Dn A_{k+1})\Big).
+\]
+\end{teo}
+\Lean{Dimz.Congruencia.incidencia}
+\begin{proof}[Idea]
+Se restan las dos fórmulas del Teorema~\ref{R.T cadena familia}.b.
+\end{proof}
+
+% =====================================================================
+\section{Defecto de distributividad}\label{sec.distrib}
+
+La distributividad no es un axioma del sistema: $\Lin\K$ cumple el sistema mínimo y no es
+distributivo. Esta sección mide cuánto falla, da la condición mínima para que valga, la caracteriza
+por la ausencia de rombos (recíproco de Dedekind), dice dónde se cumple y describe los subretículos sin
+rombos de $\Lin\K$, $\Af\K$ y $\Dos\,\K$. Todo vale en cualquier
+nivel entero; ningún resultado usa $\delta\ge0$.
+
+\begin{defi}[Defecto] \label{R.D defecto}
+Para $A,B,C$ con cota inferior común,
+\[
+\begin{aligned}
+D(A,B,C)={}&\delta(A\Up B)+\delta(A\Up C)+\delta(B\Up C)-\delta A-\delta B-\delta C\\
+&-\delta(A\Up B\Up C)+\delta(A\Dn B\Dn C).
+\end{aligned}
+\]
+Sea además
+$IE_3(A,B,C)=\delta A+\delta B+\delta C-\delta(A\Dn B)-\delta(A\Dn C)-\delta(B\Dn C)+\delta(A\Dn B\Dn C)$,
+el valor que da la inclusión-exclusión.
+\end{defi}
+\Lean{Resto.Valuado.D, Resto.Valuado.IE3}
+
+\begin{teo}[Defecto y leyes distributivas] \label{R.T defecto}
+Para $A,B,C$ con cota inferior común:
+\begin{itemize}
+\item[a)] $D$ es simétrico y $D(A,B,C)\ge0$;
+\item[b)] $\delta(A\Up B\Up C)=IE_3(A,B,C)-D(A,B,C)$;
+\item[c)] $\delta\big(A\Dn(B\Up C)\big)-\delta\big((A\Dn B)\Up(A\Dn C)\big)=D(A,B,C)
+=\delta\big((A\Up B)\Dn(A\Up C)\big)-\delta\big(A\Up(B\Dn C)\big)$;
+\item[d)] son equivalentes: $D(A,B,C)=0$; $A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$;
+$A\Up(B\Dn C)\cong(A\Up B)\Dn(A\Up C)$; $\delta(A\Up B\Up C)=IE_3(A,B,C)$.
+\end{itemize}
+\end{teo}
+\Lean{Resto.Valuado.D\_nonneg, Resto.D\_nonneg\_opcion1, Resto.Valuado.rombo3, Resto.Valuado.v\_dist\_inf, Resto.Valuado.v\_dist\_sup, Resto.Valuado.prop101, Resto.Valuado.prop104, dist\_sup\_iff, dist\_inf\_iff}
+\begin{proof}[Idea]
+b) Se reemplaza cada $\delta(X\Dn Y)$ por $\delta X+\delta Y-\delta(X\Up Y)$ (Ax4). c) Se aplica
+el Ax4 a los pares $(A,\,B\Up C)$ y $(A\Dn B,\,A\Dn C)$, y a $(A\Up B,\,A\Up C)$ y $(A,\,B\Dn C)$.
+a) y d): siempre $(A\Dn B)\Up(A\Dn C)\,u\,A\Dn(B\Up C)$ y $A\Up(B\Dn C)\,u\,(A\Up B)\Dn(A\Up C)$; por
+c) la diferencia de niveles es $D$, y dos objetos comparables del mismo nivel son congruentes.
+\end{proof}
+
+\begin{prop}[Condiciones suficientes] \label{R.P suficientes}
+$D(A,B,C)=0$ si dos de los tres son comparables, o si $C\Dn(A\Up B)\,u\,A$ (``$C$ corta a $A\Up B$ solo
+dentro de $A$'').
+\end{prop}
+\Lean{D\_comparables, D\_cero\_de\_corte}
+
+\subsection{Rombos}
+
+\begin{defi}[Rombo] \label{R.D rombo}
+Cinco objetos $P,X,Y,Z,T$ con cota inferior común forman un \textit{rombo} si
+\[
+X\Dn Y\cong X\Dn Z\cong Y\Dn Z\cong P,\qquad X\Up Y\cong X\Up Z\cong Y\Up Z\cong T,
+\qquad P\not\cong T.
+\]
+$P$ es el \textit{piso} y $T$ el \textit{techo}. No se pide altura $2$: $\delta T-\delta P$ puede ser
+cualquier entero par positivo.
+\end{defi}
+\Lean{Resto.Diamante}
+
+\begin{prop}[Niveles y defecto de un rombo] \label{R.P rombo}
+En un rombo $(P,X,Y,Z,T)$:
+\begin{itemize}
+\item[a)] los cinco objetos son distintos y $P\,u\,X,Y,Z\,u\,T$;
+\item[b)] $\delta X=\delta Y=\delta Z$ y $2\,\delta X=\delta P+\delta T$;
+\item[c)] $D(X,Y,Z)=\delta X-\delta P>0$ y $\delta T=\delta P+2\,D(X,Y,Z)$. En particular
+$X\Dn(Y\Up Z)\cong X$ mientras que $(X\Dn Y)\Up(X\Dn Z)\cong P$: la terna no es distributiva.
+\end{itemize}
+\end{prop}
+\Lean{Diamante.distintos, Diamante.niveles, Diamante.D\_eq, Diamante.D\_pos, Diamante.no\_distrib}
+\begin{proof}[Idea]
+El Ax4 aplicado a cada par da $\delta X+\delta Y=\delta X+\delta Z=\delta Y+\delta Z=\delta P+\delta T$.
+Como $X\Up Y\Up Z\cong T$ y $X\Dn Y\Dn Z\cong P$, la definición de $D$ da
+$D=3\delta T-3\delta X-\delta T+\delta P=\delta X-\delta P$, positivo porque $P$ está estrictamente
+debajo de $T$.
+\end{proof}
+
+\begin{ejem}[Rombo en cualquier nivel] \label{R.E rombo}
+En $\Lin\K$, para cualquier $n\in\Z$ (por ejemplo $n=-5$), sean $X=S_n+\gen{e_n}$,
+$Y=S_n+\gen{e_{n+1}}$ y $Z=S_n+\gen{e_n+e_{n+1}}$, de nivel $n+1$. Dos cualesquiera se cortan en
+$S_n$ y generan $S_{n+2}$: $(S_n,X,Y,Z,S_{n+2})$ es un rombo de altura $2$ con piso de nivel $n$, y
+$D(X,Y,Z)=1$. Es el rombo $M_3$: tres rectas por un punto en un plano.
+\end{ejem}
+\Lean{D\_rombo, rombo\_lineal, rombo\_en, lineal\_tiene\_rombo, Diamante.of\_rombo, distributividad\_falla\_en, distributividad\_falla\_negativo, distributividad\_no\_se\_deduce}
+
+\subsection{Recíproco de Dedekind}
+
+\begin{defi}[Construcción de Dedekind] \label{R.D dedekind}
+Para $A,B,C$ con cota inferior común sean
+\[
+\begin{aligned}
+P(A,B,C)&=(A\Dn B)\Up(B\Dn C)\Up(C\Dn A),\\
+T(A,B,C)&=(A\Up B)\Dn(B\Up C)\Dn(C\Up A),
+\end{aligned}
+\]
+y $A'=(A\Dn T)\Up P$, $B'=(B\Dn T)\Up P$, $C'=(C\Dn T)\Up P$ (con $P=P(A,B,C)$, $T=T(A,B,C)$).
+$P$ y $T$ son simétricos en $A,B,C$; $A'$ es la proyección de $A$ sobre el intervalo entre $P$ y $T$.
+\end{defi}
+\Lean{Resto.dd, Resto.ee, Resto.pr, dd\_cyc, ee\_cyc}
+
+\begin{teo}[Rombo de Dedekind] \label{R.T dedekind}
+Sean $A,B,C$ con cota inferior común y $D=D(A,B,C)$.
+\begin{itemize}
+\item[a)] $P\,u\,A',B',C'\,u\,T$, con $\delta A'=\delta B'=\delta C'=\delta P+D$ y $\delta T=\delta P+2D$.
+\item[b)] $A'\Dn B'\cong A'\Dn C'\cong B'\Dn C'\cong P$ y $A'\Up B'\cong A'\Up C'\cong B'\Up C'\cong T$.
+\item[c)] $P\cong T$ si y solo si $D=0$. Por lo tanto, si $D\neq0$, $(P,A',B',C',T)$ es un rombo de
+altura exactamente $2D$, construido con $\Up$ y $\Dn$ a partir de $A,B,C$: está en el subretículo que
+$A,B,C$ generan.
+\end{itemize}
+\end{teo}
+\Lean{dd\_le\_ee, v\_pr, v\_pr', v\_ee, inf\_aux, sup\_aux, dd\_eq\_ee\_iff, rombo\_de\_defecto, rombo\_en\_generado}
+\begin{proof}[Idea]
+Con la ley modular (Teorema~\ref{R.T valuado}) se obtienen $A\Dn T\cong A\Dn(B\Up C)$,
+$A\Up P\cong A\Up(B\Dn C)$, $P\Dn A\cong(A\Dn B)\Up(C\Dn A)$ y $A\Up T\cong(A\Up B)\Dn(A\Up C)$.
+El Ax4 aplicado a $(A\Dn T,\,P)$ y la primera igualdad del Teorema~\ref{R.T defecto}.c dan
+$\delta A'=\delta P+D$. Escribiendo $A'\cong(A\Up P)\Dn T$ (modularidad, pues $P\,u\,T$), el Ax4 y la
+segunda igualdad dan $\delta A'=\delta T-D$; de ahí $\delta T=\delta P+2D$, lo que prueba a) y c).
+Para b): por modularidad $A'\Dn B'\cong P\Up\big((A\Dn T)\Dn B'\big)$, y
+$(A\Dn T)\Dn B'\,u\,A\Dn\big(B\Up(C\Dn A)\big)\cong(A\Dn B)\Up(C\Dn A)\,u\,P$, así que $A'\Dn B'\cong P$.
+Entonces $\delta(A'\Up B')=\delta A'+\delta B'-\delta P=\delta P+2D=\delta T$ y, como $A'\Up B'\,u\,T$,
+son congruentes. Los otros pares salen por simetría.
+\end{proof}
+
+\begin{coro}[Recíproco de Dedekind] \label{R.C dedekind}
+Un subretículo $\mathcal L$ de $\mathrm{Arriba}(L)$ cumple $D(A,B,C)=0$ para todos $A,B,C\in\mathcal L$
+si y solo si no contiene ningún rombo. En particular, $\mathrm{Arriba}(L)$ (o el modelo entero, si
+toda familia tiene cota inferior común) es distributivo si y solo si no tiene rombos.
+\end{coro}
+\Lean{distribEn\_iff\_sin\_rombo, distrib\_iff\_sin\_rombo, en\_opcion1}
+\begin{proof}[Idea]
+Si hay un rombo en $\mathcal L$, la Proposición~\ref{R.P rombo} da $D>0$ en una terna de $\mathcal L$.
+Si $D(A,B,C)\neq0$ con $A,B,C\in\mathcal L$, el Teorema~\ref{R.T dedekind} construye un rombo con
+objetos de $\mathcal L$, que es cerrado por $\Up$ y $\Dn$.
+\end{proof}
+
+\noindent Este es el resultado clásico de Dedekind para retículos modulares; aquí sale del Ax4 y
+además da la altura del rombo: el defecto es la mitad de la distancia entre su piso y su techo.
+
+\subsection{Condición mínima para familias finitas}
+
+\begin{defi}[Subretículo distributivo] \label{R.D distribEn}
+Un subretículo $\mathcal L$ de $\mathrm{Arriba}(L)$ es \textit{distributivo} si $D(A,B,C)=0$ para
+todos $A,B,C\in\mathcal L$; por el Corolario~\ref{R.C dedekind}, si y solo si no contiene rombos.
+\end{defi}
+\Lean{DistribEn, distribEn\_iff\_sin\_rombo}
+
+Para una familia finita $(A_i)_{i\in I}$ sea
+$IE(A)=\sum_{\emptyset\ne J\subseteq I}(-1)^{|J|+1}\,\delta\big(\bigDn_{j\in J}A_j\big)$.
+
+\begin{teo}[Teorema dimensional $n$-ario y distributividad general] \label{R.T ie}
+Sea $\mathcal L$ un subretículo distributivo y $(A_i)_{i\in I}$ una familia finita en $\mathcal L$.
+Entonces:
+\begin{itemize}
+\item[a)] $\delta\big(\bigUp_iA_i\big)=IE(A)$;
+\item[b)] para todo $P\in\mathcal L$: $P\Up\bigDn_iA_i\cong\bigDn_i(P\Up A_i)$ y
+$P\Dn\bigUp_iA_i\cong\bigUp_i(P\Dn A_i)$.
+\end{itemize}
+La hipótesis es mínima: $\mathcal L$ es distributivo si y solo si a) vale para toda terna de
+$\mathcal L$. Y el modelo entero es distributivo si y solo si $D\equiv0$.
+\end{teo}
+\Lean{ie\_en, prop107\_en, prop108\_en, distribEn\_iff\_ie3, distrib\_iff\_D, ie\_distrib}
+\begin{proof}[Idea]
+b) por inducción en $|I|$ usando la ley de tres objetos en cada paso (los supremos e ínfimos
+parciales siguen en $\mathcal L$). a) por inducción con la fórmula de cadena (Teorema~\ref{R.T cadena}) y b): el término
+$\delta((A_0\Up\cdots\Up A_k)\Dn A_{k+1})$ se desarrolla como supremo de los $A_i\Dn A_{k+1}$.
+\end{proof}
+
+\begin{coro}[Condición mínima en forma estructural] \label{R.C estructural}
+Sea $(A_i)_{i\in I}$ una familia finita con cota inferior común y $\mathcal G$ el subretículo que
+genera. Las conclusiones a) y b) del Teorema~\ref{R.T ie} valen para toda subfamilia de $\mathcal G$
+si y solo si $\mathcal G$ no contiene rombos. Si $\mathcal G$ contiene una terna con $D\neq0$, contiene un
+rombo de altura $2D$ construido a partir de esa terna.
+\end{coro}
+\Lean{condicion\_minima\_estructural, rombo\_en\_generado, en\_opcion1}
+
+\begin{obs}[Mirar las ternas de la familia no basta] \label{R.O cuatro}
+La condición debe valer en el subretículo generado, no solo en las ternas de la familia. En
+$\Lin\K$, sobre el fondo $S_n$ ($n\in\Z$ cualquiera), los cuatro puntos
+$a=S_n+\gen{e_n}$, $b=S_n+\gen{e_{n+1}}$, $c=S_n+\gen{e_{n+2}}$, $d=S_n+\gen{e_n+e_{n+1}+e_{n+2}}$
+tienen $D=0$ en sus cuatro ternas, pero $IE=n+4$ mientras que su supremo $S_{n+3}$ tiene nivel $n+3$.
+El rombo que predice el Corolario~\ref{R.C estructural} es explícito: la recta $a\Up b$ corta a la
+recta $c\Up d$ en un punto $p=(a\Up b)\Dn(c\Up d)$ distinto de $a$ y de $b$, y
+$(S_n,a,b,p,a\Up b)$ es un rombo de altura $2$ dentro del subretículo generado. Lo mismo vale para
+cuatro objetos cualesquiera de nivel $\delta L+1$ sobre un fondo $L$, en posición general y bajo un
+objeto de nivel $\delta L+3$.
+\end{obs}
+\Lean{cuatro\_puntos, cuatro\_puntos\_lineal, cuatro\_puntos\_rombo}
+
+\begin{obs}[Las leyes generales fallan sin la condición] \label{R.O falla}
+En el rombo $(S_n,X,Y,Z,S_{n+2})$ del Ejemplo~\ref{R.E rombo} fallan, para familias de cuatro
+objetos, las leyes $n$-arias del Teorema~\ref{R.T ie}.b, y fallan las dos implicaciones entre las
+partes a) y b) de ese teorema.
+\end{obs}
+\Lean{prop107\_ida\_falla, prop107\_vuelta\_falla, prop108\_falla}
+
+\subsection{Dónde vale}
+
+\begin{teo}[LibreP] \label{R.T libreP}
+En LibreP (Modelo~\ref{M.LibreP}), que tiene objetos de todo nivel entero y pares sin $m$:
+\begin{itemize}
+\item[a)] $A\Dn B$ existe si y solo si $A$ y $B$ tienen cota inferior común, y entonces es el
+mínimo coordenada a coordenada de los exponentes;
+\item[b)] para toda cota $L$, de cualquier nivel, $D\equiv0$ en $\mathrm{Arriba}(L)$: no hay rombos y
+el Teorema~\ref{R.T ie} vale para toda familia finita con cota inferior común;
+\item[c)] sin cota común, cada ley distributiva vale en cuanto existen los $\Dn$ que menciona:
+$A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$ si existen los tres ínfimos, y
+$A\Up(B\Dn C)\cong(A\Up B)\Dn(A\Up C)$ si existen los dos.
+\end{itemize}
+Por ejemplo, $2$ y $3$ no tienen cota inferior común (así que $D(6,2,3)$ no está definido), pero
+$6\Dn(2\Up3)=6=2\Up3=(6\Dn2)\Up(6\Dn3)$.
+\end{teo}
+\Lean{Resto.LibrePDist.coord\_glb, glb\_iff\_cota, niveles, distrib\_arriba, D\_libreP, sin\_rombo\_libreP, ie\_libreP, prop107\_libreP, prop108\_libreP, dist\_parcial\_inf, dist\_parcial\_sup, ejemplo\_623}
+\begin{proof}[Idea]
+Cada clase se identifica con su vector de exponentes en $\Zfin$, y el orden es el coordenada a
+coordenada. Una cota inferior común $L$ de $A$ y $B$ cumple $L\le\min(A,B)\le A$; la condición de las
+coordenadas especiales es convexa, así que $\min(A,B)$ es un objeto y es el ínfimo. Todo ínfimo es
+entonces el mínimo de exponentes y todo supremo el máximo, y en $\Zfin$ el mínimo y el máximo
+distribuyen. El nivel $n$ lo realiza, por ejemplo, $2\cdot5^{\,n-1}$.
+\end{proof}
+
+\begin{itemize}
+\item \textit{En todo el modelo:} $\Q_+$, $\Zfin$, $\Q^\times$ y DFU (en el cociente) (supremo e ínfimo son máximo y mínimo de
+exponentes), la familia de ortantes y el modelo monoidal (Modelos~\ref{M.Q},~\ref{M.ortantes},
+\ref{M.monoidal}), en todos los niveles.
+\item \textit{Sobre toda cota:} LibreP (Teorema~\ref{R.T libreP}), en todos los niveles; los pares sin
+$m$ no impiden las leyes donde sus términos existen.
+\item \textit{Localmente en $\Lin\K$:} los subespacios coordenados, generados por una cola $S_n$ y
+vectores básicos $e_i$, forman un subretículo distributivo con objetos de todo nivel entero; es el caso
+$L=S_n$ de los subretículos coordenados (Proposición~\ref{R.P coordenado}).
+\item \textit{No vale:} exactamente en los subretículos que contienen un rombo
+(Corolario~\ref{R.C dedekind}), como el del Ejemplo~\ref{R.E rombo} o el de la
+Observación~\ref{R.O cuatro}, en cualquier nivel. En $\Lin\K$, $\Af\K$ y $\Dos\,\K$ ningún $\mathrm{Arriba}(L)$
+es distributivo, y sus subretículos sin rombos son los localmente coordenados
+(Teorema~\ref{R.T afin dosH}).
+\end{itemize}
+\Lean{distrib\_Z3, coordenados\_distrib, S\_coordenado, CMC.distributiva, distributiva, D\_libreP, distribEn\_iff\_sin\_rombo}
+
+\subsection{Subretículos sin rombos en $\Lin\K$, $\Af\K$ y $\Dos\,\K$}\label{sec.sinrombos}
+
+Esta subsección describe, en cualquier nivel entero, todos los subretículos sin rombos de $\Lin\K$,
+$\Af\K$ y $\Dos\,\K$, donde ningún $\mathrm{Arriba}(L)$ es distributivo: son exactamente los que,
+localmente, están generados por puntos independientes sobre la cota. Primero se definen los
+subretículos coordenados en cualquier $\mathrm{Arriba}(L)$; luego se prueba la caracterización y se
+aplica a los tres modelos. No se usa ningún axioma nuevo: todo sale del Ax4 (valuación modular) y de
+la existencia de puntos, que en estos modelos es una propiedad del modelo.
+
+\begin{defi}[Puntos, independencia, subretículo coordenado] \label{R.D punto}
+Sea $L\in\C$, de cualquier nivel.
+\begin{itemize}
+\item Un \textit{punto sobre $L$} es un $p$ con $L\,u\,p$ y $\delta p=\delta L+1$.
+\item Para una familia finita $S$ de objetos de $\mathrm{Arriba}(L)$ sea
+$J_L(S)=L\Up\bigUp_{x\in S}x$, con $J_L(\emptyset)=L$.
+\item Un conjunto finito $P$ de puntos sobre $L$ es \textit{independiente} si
+$\delta J_L(P)=\delta L+|P|$.
+\item Si $P$ es independiente, su \textit{subretículo coordenado} es
+$\mathcal C_L(P)=\{J_L(S):S\subseteq P\}$.
+\end{itemize}
+\end{defi}
+\Lean{Resto.SinRombos.Punto, J, Indep, coord}
+
+\noindent En $\Lin\K$ los puntos sobre $L$ son los $L+\gen{w}$ con $w\notin L$, y $\mathcal C_L(P)$ es la
+familia de los subespacios generados por $L$ y por una parte de un conjunto fijo de direcciones.
+
+\begin{prop}[El subretículo coordenado] \label{R.P coordenado}
+Sea $P$ un conjunto independiente de puntos sobre $L$.
+\begin{itemize}
+\item[a)] Para todo $S\subseteq P$, $S$ es independiente: $\delta J_L(S)=\delta L+|S|$.
+\item[b)] Para $S,T\subseteq P$: $J_L(S)\Up J_L(T)\cong J_L(S\cup T)$ y
+$J_L(S)\Dn J_L(T)\cong J_L(S\cap T)$.
+\item[c)] $\mathcal C_L(P)$ es un subretículo de $\mathrm{Arriba}(L)$ con $D\equiv0$; por lo tanto no
+contiene rombos. Es isomorfo al retículo de las partes de $P$, con $\delta J_L(S)=\delta L+|S|$.
+\item[d)] (\textit{Maximalidad}) Si $\mathcal G$ es un subretículo sin rombos que contiene a
+$\mathcal C_L(P)$ y $X\in\mathcal G$ cumple $L\,u\,X\,u\,J_L(P)$, entonces
+$X\cong J_L(\{p\in P: p\,u\,X\})\in\mathcal C_L(P)$.
+\end{itemize}
+\end{prop}
+\Lean{Indep.v\_sub, Indep.sub, J\_union, inf\_J, distribEn\_coord, sin\_rombo\_coord, inf\_J\_filter, maximal\_coord}
+\begin{proof}[Idea]
+a) Un punto sube a lo sumo un nivel: si $L\,u\,X$, el Ax4 da
+$\delta(X\Up p)=\delta X+\delta p-\delta(X\Dn p)\le\delta X+1$ porque $L\,u\,X\Dn p$. Entonces
+$\delta J_L(P)\le\delta J_L(S)+|P\setminus S|$ y $\delta J_L(S)\le\delta L+|S|$; como
+$\delta J_L(P)=\delta L+|P|$, las dos desigualdades son igualdades.
+b) La primera es la asociatividad del supremo. Para la segunda, $J_L(S\cap T)$ está debajo de los dos;
+por el Ax4 y a),
+$\delta(J_L(S)\Dn J_L(T))=\delta L+|S|+|T|-|S\cup T|=\delta L+|S\cap T|$, y dos objetos comparables
+del mismo nivel son congruentes.
+c) Por b), $S\mapsto J_L(S)$ lleva $\cup$ y $\cap$ a $\Up$ y $\Dn$; como la unión y la intersección
+de conjuntos distribuyen, la ley $A\Dn(B\Up C)\cong(A\Dn B)\Up(A\Dn C)$ vale en $\mathcal C_L(P)$, y
+por el Teorema~\ref{R.T defecto}.d, $D=0$. El Corolario~\ref{R.C dedekind} da la ausencia de rombos.
+La aplicación es inyectiva: si $J_L(S)\cong J_L(T)$, b) y a) dan $|S\cap T|=|S|=|T|$, luego $S=T$.
+d) En $\mathcal G$ vale la distributividad (Corolario~\ref{R.C dedekind}), así que
+$X\cong X\Dn J_L(P)\cong\bigUp_{p\in P}(X\Dn p)$ (con $L$ como término inicial). Cada $X\Dn p$ está
+entre $L$ y el punto $p$, luego es $L$ o $p$, y es $p$ exactamente cuando $p\,u\,X$.
+\end{proof}
+
+\begin{defi}[Atomicidad relativa] \label{R.D relatom}
+Un modelo es \textit{relativamente atómico} si, para todos $B\,u\,Y$ con $Y\,u\,X$ y $Y\not\cong X$,
+hay un punto $p$ sobre $B$ con $p\,u\,X$ y $p\not\!u\,Y$.
+\end{defi}
+\Lean{Resto.SinRombos.RelAtom, relAtom\_red}
+
+\noindent En $\Lin\K$ esto vale: si $B\subseteq Y\subsetneq X$, basta $p=B+\gen{w}$ con $w\in X\setminus Y$.
+Más en general vale en todo retículo graduado modular con la propiedad de cubrimiento (si $C$ cubre a
+$Y$ y $B\le Y$, hay $p$ que cubre a $B$ con $p\le C$ y $p\not\le Y$), que es la hipótesis de
+\lean{relAtom\_red}. No vale en todo modelo: en $\Q_+$, con $B=1/8$, $Y=1/4$ y $X=1/2$ (niveles
+$-3,-2,-1$), el único punto sobre $B$ debajo de $X$ es $Y$. Allí la caracterización no hace falta,
+porque $\Q_+$ no tiene rombos.
+
+\begin{teo}[Caracterización de los subretículos sin rombos] \label{R.T sinrombos}
+Sea el modelo relativamente atómico y $\mathcal L$ un subretículo de $\mathrm{Arriba}(L)$, con $L$ de
+cualquier nivel. Son equivalentes:
+\begin{itemize}
+\item[i)] $\mathcal L$ no contiene rombos;
+\item[ii)] $D(A,B,C)=0$ para todos $A,B,C\in\mathcal L$;
+\item[iii)] $\mathcal L$ es \textit{localmente coordenado}: para toda familia finita $F\subseteq\mathcal L$
+hay un conjunto independiente $P$ de puntos sobre $L$ con $F\subseteq\mathcal C_L(P)$.
+\end{itemize}
+Además $P$ puede elegirse con $J_L(P)\cong J_L(F)$. Si $\mathcal L$ es finito, iii) dice que
+$\mathcal L\subseteq\mathcal C_L(P)$ para un solo $P$.
+\end{teo}
+\Lean{Resto.SinRombos.caracterizacion, caracterizacion\_finita, existe\_base, extension, levanta, inf'\_sup\_eq, distribEn\_conBase}
+\begin{proof}[Idea]
+i)$\Leftrightarrow$ii) es el Corolario~\ref{R.C dedekind}. iii)$\Rightarrow$i): un rombo $(P_0,X,Y,Z,T)$
+de $\mathcal L$ tendría $X,Y,Z$ en un $\mathcal C_L(P)$, donde $D=0$, mientras que
+$D(X,Y,Z)>0$ (Proposición~\ref{R.P rombo}).
+
+ii)$\Rightarrow$iii). Agregar $L$ a $\mathcal L$ no cambia $D=0$, porque $D$ se anula si dos de los tres
+son comparables (Proposición~\ref{R.P suficientes}). Se prueba, por inducción en $|F|$ y para
+toda cota $L$ del subretículo, que hay $P$ independiente con $J_L(P)\cong J_L(F)$ y cada miembro de
+$F$ igual a un $J_L(S)$. Se elige $A\in F$ y $F'=F\setminus\{A\}$.
+\begin{itemize}
+\item \textit{Debajo de $A$}: la hipótesis aplicada a $\{C\Dn A: C\in F'\}$ con cota $L$ da $P_1$; con la
+atomicidad relativa se agregan puntos $Q$ sobre $L$ hasta llegar a $A$, uno por nivel. Entonces
+$P_1\cup Q$ es independiente y $J_L(P_1\cup Q)\cong A$.
+\item \textit{Encima de $A$}: la hipótesis aplicada a $\{C\Up A: C\in F'\}$ con cota $A$ da puntos $q$
+sobre $A$.
+\item \textit{Bajar los puntos}: para cada $q$ sea $X$ el ínfimo de los $C\in F'$ con $q\,u\,C\Up A$
+(si no hay ninguno, basta un punto $p$ sobre $L$ con $p\,u\,q$ y $p\not\!u\,A$).
+Por la ley distributiva $n$-aria (Teorema~\ref{R.T ie}.b), $q\,u\,X\Up A$, y por la ley modular
+$X\Dn A$ está estrictamente debajo de $X\Dn q$. La atomicidad relativa da un punto $p$ sobre $L$
+con $p\,u\,X\Dn q$ y $p\not\!u\,A$; entonces $p\Up A\cong q$ y $p\,u\,C$ para todo $C$ con
+$q\,u\,C\Up A$.
+\end{itemize}
+Sea $P$ la unión de $P_1\cup Q$ y de los puntos bajados. Por el Ax4 su nivel es
+$\delta A+(\text{número de }q)=\delta L+|P|$: es independiente. Para $C\in F'$ sea $R=J_L(S)$ con $S$
+formado por los puntos de $C\Dn A$ y los bajados de los $q$ de $C\Up A$. Entonces $R\,u\,C$,
+$R\Dn A\cong C\Dn A$ y $R\Up A\cong C\Up A$, así que el Ax4 da $\delta R=\delta C$ y $R\cong C$.
+Ningún paso usa el signo de los niveles.
+\end{proof}
+
+\begin{teo}[$\Lin\K$, $\Af\K$ y $\Dos\,\K$] \label{R.T afin dosH}
+Sea $L$ un objeto de $\Lin\K$, de $\Af\K$ o de $\Dos\,\K$ (Modelos~\ref{M.Lin}, \ref{M.afin} y~\ref{M.DosH}), de
+cualquier nivel.
+\begin{itemize}
+\item[a)] (\textit{Reducción}) Todo subespacio conmensurable $X\supseteq L$ es objeto del modelo. Por
+lo tanto $\mathrm{Arriba}(L)$ en $\Af\K$ (o en $\Dos\,\K$) es el mismo conjunto ordenado que en $\Lin\K$,
+con el mismo $\Up$ (la suma), el mismo $\Dn$ (la intersección) y el mismo nivel.
+\item[b)] $\mathrm{Arriba}(L)$ contiene un rombo de altura $2$: si $L\subseteq S_n$, los puntos
+$L+\gen{e_n}$, $L+\gen{e_{n+1}}$, $L+\gen{e_n+e_{n+1}}$ con piso $L$ y techo $L+\gen{e_n,e_{n+1}}$.
+Ningún $\mathrm{Arriba}(L)$ es distributivo, a diferencia de LibreP (Teorema~\ref{R.T libreP}).
+\item[c)] Los subretículos sin rombos de $\mathrm{Arriba}(L)$ son exactamente los localmente coordenados
+(Teorema~\ref{R.T sinrombos}), y cada $\mathcal C_L(P)$ es maximal entre ellos dentro de
+$[L,J_L(P)]$ (Proposición~\ref{R.P coordenado}.d).
+\end{itemize}
+\end{teo}
+\Lean{esAfin\_of\_le, esDosH\_of\_le, arribaAfin, arribaDosH, glb\_afin, glb\_dosH, rombo\_sobre, diamante\_de\_tres, afin\_rombo\_sobre, dosH\_rombo\_sobre, lin\_arriba\_no\_distrib, caracterizacion\_lin, caracterizacion\_afin, caracterizacion\_dosH, maximal\_lin}
+\begin{proof}[Idea]
+a) En $\Lin\K$ no hay nada que probar. En $\Af\K$, $L$ tiene un vector $f$ con $f(0)\ne0$ (y $f(1)\ne0$ en
+$\Dos\,\K$), y $X\supseteq L$ lo contiene.
+En estos modelos $u$ es la inclusión y $\cong$ la igualdad (Teorema~\ref{A.T receta}), así que
+$\mathrm{Arriba}(L)$ es el intervalo de los subespacios que contienen a $L$; la intersección de dos de
+ellos contiene a $L$ y es su $m$. b) Los tres puntos son distintos dos a dos (se comparan las
+coordenadas $n$ y $n+1$) y el tercero está en el supremo de los otros dos; el Ax4 da los ínfimos
+$\cong L$ y los supremos $\cong L+\gen{e_n,e_{n+1}}$. c) $\Lin\K$ es relativamente atómico y, por a), también lo son $\Af\K$ y $\Dos\,\K$ sobre cada cota.
+\end{proof}
+
+\begin{obs}[Toda la familia $\LinO$]
+La prueba de a) y b) solo usa que los objetos forman un conjunto cerrado hacia arriba en $\Lin\K$
+(Teorema~\ref{NE.T omega}). Por lo tanto, en todo $\LinO$, en particular en $\Kl$, cada
+$\mathrm{Arriba}(L)$ es el de $\Lin\K$, contiene un rombo de altura $2$, y sus subretículos sin rombos
+son los localmente coordenados; ningún $\LinO$ es distributivo. (Lean cubre $\Lin\K$, $\Af\K$ y
+$\Dos\,\K$.)
+\end{obs}
+
+\noindent \textit{Lectura lineal.} En $\Lin\K$, los puntos $L+\gen{w_1},\dots,L+\gen{w_k}$ son
+independientes exactamente cuando $w_1,\dots,w_k$ son linealmente independientes módulo $L$ (los dos
+lados dicen $\dim\big((L+\gen{w_1,\dots,w_k})/L\big)=k$). Así, un subretículo de $\mathrm{Arriba}(L)$
+no tiene rombos si y solo si cada parte finita suya está formada por subespacios
+$L+\gen{w_j:j\in S}$ generados por partes de un mismo conjunto de vectores independientes módulo $L$:
+una \textit{referencia coordenada local}. En la lectura geométrica de $\Af\K$, son las familias de
+subespacios por $L$ que se pueden escribir en una misma referencia de direcciones; tres rectas de un
+plano por $L$ ya forman un rombo. Los pares sin $m$ no intervienen: un rombo tiene cota inferior
+común.
+
+\begin{ejem}[En niveles negativos] \label{R.E sinrombos}
+En $\Dos\,\K$ (y en $\Af\K$) sea $L_0=S_{-5}+\gen{e_0+e_1}$, de nivel $-4$. Los puntos
+$p=L_0+\gen{e_2}$, $q=L_0+\gen{e_3}$ y $r=L_0+\gen{e_2+e_3}$ tienen nivel $-3$ y forman un rombo con
+piso $L_0$ y techo $p\Up q$ de nivel $-2$, así que $\mathrm{Arriba}(L_0)$ no es distributivo. El
+conjunto $\{p,q\}$ es independiente y $\mathcal C_{L_0}(\{p,q\})=\{L_0,p,q,p\Up q\}$, de niveles
+$-4,-3,-3,-2$, no tiene rombos. Por el Teorema~\ref{R.T afin dosH}.b y la Proposición~\ref{R.P coordenado}, lo
+mismo ocurre sobre cualquier cota, de cualquier nivel.
+\end{ejem}
+\Lean{ejemplo\_negativo, L0\_nivel, L0\_dosH, L0\_afin}
+
+% =====================================================================
+\section{Regularidad pivotal}\label{sec.pivotal}
+
+\begin{defi}[Par pivotal y pivotes] \label{R.D pivotal}
+$(A,R)$ es un \textit{par pivotal} si $\delta R=\delta A+1$, existe $m(A,R)$ y
+$\delta(R\Up A)=\delta R+1$. Su \textit{pivote derecho} y su \textit{pivote izquierdo} son
+\[
+\begin{aligned}
+[A;R\rangle&=\{B: BuR,\ \delta B=\delta A,\ \delta(A\Up B)=\delta R\},\\
+\langle A;R]&=\{S: AuS,\ \delta S=\delta R,\ \delta(R\Dn S)=\delta A\}.
+\end{aligned}
+\]
+\end{defi}
+\Lean{ParPivotal, PivDer, PivIzq}
+
+\begin{teo}[Regularidad pivotal] \label{R.T pivotal}
+Sea $(A,R)$ un par pivotal.
+\begin{itemize}
+\item[a)] $A$ no está debajo de $R$ y $\delta(R\Dn A)=\delta A-1$.
+\item[b)] Para $B\in[A;R\rangle$: $B\cong R\Dn(A\Up B)$; para $S\in\langle A;R]$: $S\cong A\Up(R\Dn S)$.
+\item[c)] Si $B\ncong B'$ están en $[A;R\rangle$, $B\Up B'\cong R$; si $S\ncong S'$ están en
+$\langle A;R]$, $S\Dn S'\cong A$.
+\item[d)] $B\mapsto A\Up B$ es una biyección de $[A;R\rangle$ en $\langle A;R]$, con inversa
+$S\mapsto R\Dn S$.
+\item[e)] Si $B,C\in[A;R\rangle$ y $B\ncong C$, entonces $(C,A\Up B)$ y $(B,A\Up C)$ son pares
+pivotales. La hipótesis $B\ncong C$ es necesaria: $(B,A\Up B)$ nunca es pivotal.
+\item[f)] Todo el pivote derecho está sobre $A\Dn R$, y para toda familia finita no vacía
+$B_1,\dots,B_k$ del pivote, $A\Dn B_1\Dn\cdots\Dn B_k$ existe y es $A\Dn R$, de nivel $\delta A-1$.
+\end{itemize}
+\end{teo}
+\Lean{prop94, lema95a, lema95b, prop96a, prop96b, prop97, prop98, prop98\_falla, pivote\_sobre\_glb, flecha\_abajo\_pivote, flecha\_abajo\_finita}
+\begin{proof}[Idea]
+Todo se reduce al Ax4 en $\mathrm{Arriba}(A\Dn R)$. a) Si $AuR$, $R\Up A=R$; luego el Ax4 da el nivel
+de $R\Dn A$. b) $B\,u\,R\Dn(A\Up B)$ y los niveles coinciden por la valuación. c) $B\Up B'$ está
+entre $B$ y $R$, que difieren en un nivel, y no es $B$. d) Es b) en las dos direcciones.
+\end{proof}
+
+\begin{teo}[Existencia] \label{R.T pivotal existe}
+Todo objeto $A$ es el izquierdo de un par pivotal, todo $R$ es el derecho de uno, y todo objeto
+pertenece al pivote derecho de algún par pivotal.
+\end{teo}
+\Lean{existe\_par\_izq, existe\_par\_der, Resto.caracterizacion}
+\begin{proof}[Idea]
+Ax3.b da, encima de $A\Dn X$ para un $X$ adecuado, un objeto de nivel $\delta A+1$ que no está sobre
+$A$; con el Ax4 se ajustan los niveles.
+\end{proof}
+
+\begin{ejem}[Pivotes en niveles negativos]
+En $\Zfin$ (exponentes de $2,3,5$), $A=1/15$ (nivel $-2$) y $R=1/2$ (nivel $-1$) forman un par
+pivotal: $A\Dn R=1/30$ y $A\Up R=1$ tiene nivel $0$. El pivote derecho es $\{1/10,1/6\}$ y el
+izquierdo $\{1/5,1/3\}$; la biyección lleva $1/10\mapsto1/5$ y $1/6\mapsto1/3$.
+\end{ejem}
+\Lean{ejemplo\_Z3\_negativo}

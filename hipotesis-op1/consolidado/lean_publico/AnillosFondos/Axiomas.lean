@@ -1,4 +1,5 @@
 import AnillosFondos.PegaModelo
+import AnillosFondos.UnAnilloMetrica
 
 /-! # Axiomas de Lean usados por los resultados principales -/
 
@@ -44,3 +45,6 @@ open AnillosFondos
 #print axioms solape_dos_cardinal
 #print axioms solape_dos_finito
 #print axioms ejemplo_solape_dos
+#print axioms AnillosFondos.todas_o_ninguna
+#print axioms AnillosFondos.todas_o_ninguna_grueso
+#print axioms AnillosFondos.espacio_III_anillo

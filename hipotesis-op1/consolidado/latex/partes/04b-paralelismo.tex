@@ -49,8 +49,8 @@ La recíproca de c) falla: ser no secantes no implica ser paralelas, y la relaci
 transitiva. En el Modelo~\ref{M.DosH} hay, en todo nivel, tres objetos con $\ell_1\ns\ell_2$,
 $\ell_2\ns\ell_3$ y $\ell_1\not\ns\ell_3$; en particular $\ell_1\ns\ell_2$ pero
 $\ell_1\not\pll\ell_2$ (Teorema~\ref{8.T DosH}). Así que $\pll$ es estrictamente más fina que
-$\ns$, y la diferencia no se puede salvar con condiciones naturales (las tres rectas están en un
-mismo plano y sobre un mismo fondo).
+$\ns$, y la diferencia aparece ya en la situación más restringida: las tres rectas están en un mismo
+plano y sobre un mismo fondo ideal, el de los objetos que contienen al subespacio $Z$ de la prueba.
 \end{obs}
 
 \subsection{El postulado de Playfair}
@@ -61,7 +61,7 @@ exactamente una paralela a ella}. Tiene dos partes, independientes en la geometr
 \textit{existencia} (pasa al menos una) y \textit{unicidad} (pasa a lo sumo una).
 En un conglomerado se lee sobre un fondo de nivel $d$, cualquiera en $\Z$ (también negativo), real
 como en la Sección~\ref{sec.hilbert} o ideal (Definición~\ref{NE.D fondo}): un \textit{punto} es un
-objeto del fondo de nivel $d+1$, una \textit{recta} uno de nivel $d+2$ y un \textit{plano} uno de
+objeto sobre el fondo, de nivel $d+1$, una \textit{recta} uno de nivel $d+2$ y un \textit{plano} uno de
 nivel $d+3$. Sean $\Pi$ un plano, $\ell$
 una recta con $\ell\,u\,\Pi$ y $P$ un punto con $P\,u\,\Pi$ y $P$ no debajo de $\ell$.
 \begin{itemize}
@@ -94,23 +94,12 @@ Klein (Corolario~\ref{NE.C klein}) y en $\Dos\,\K$ (Ejemplo~\ref{8.E negativo},
 Teorema~\ref{NE.T kH}). El resumen por modelos está en la Subsección~\ref{NE.S resumen}.
 \end{obs}
 
-\noindent\textbf{Resumen de Playfair.} Fijados un fondo de nivel $d\in\Z$ cualquiera, real o ideal, un
-plano $\Pi$, una recta $\ell$ de $\Pi$ y un punto $P$ de $\Pi$ fuera de $\ell$ (niveles $d+3$, $d+2$ y
-$d+1$), la pregunta ``¿cuántas rectas paralelas a $\ell$ pasan por $P$ dentro de $\Pi$?'' tiene tres
-respuestas posibles (ninguna, una o varias), y el sistema mínimo descarta solo la última: la unicidad es
-un teorema porque el paralelismo es transitivo por definición (misma dirección común con todo objeto;
-Proposición~\ref{8.P paralelas}.a). La existencia depende del fondo: sobre un fondo que es objeto no
-hay paralelas distintas, en todo modelo; sobre el fondo ideal de $\Af\K$, el modelo con un hiperplano
-quitado, aparecen las paralelas usuales, y sobre los de Klein y $\Dos\,\K$ no aparece ninguna
-(Sección~\ref{sec.noeuclid}). Por $P$ pueden pasar varias rectas no secantes con $\ell$
-(Ejemplo~\ref{8.E negativo}); cuando pasan dos distintas, ninguna recta por $P$ es paralela a $\ell$
-(Teorema~\ref{NE.T firma}).
 
 \subsection{El paralelismo en los modelos}
 
 \begin{prop}[Paralelas en los modelos] \label{8.P modelos}
 \begin{itemize}
-\item[a)] En $\Q_+$, $\Q^\times$, el modelo monoidal y $\Lin\K$ todo par tiene $m$, así que
+\item[a)] En $\Q_+$, $\Q^\times$, la familia de ortantes (con el modelo monoidal) y $\Lin\K$ todo par tiene $m$, así que
 $C\pll D\iff C\ns D\iff C\cong D$.
 \item[b)] En $\Af\K$, $d(C,X)=\delta(C\cap X\cap H)+1$ para todo par, donde $C\cap X\cap H$ se
 calcula en $\Lin\K$ (la dirección de un subespacio afín es su traza en el hiperplano $H$). Dos
@@ -120,7 +109,8 @@ paralelismo afín usual, y es transitivo.
 factores especiales $2$ y $3$ con la misma parte $s$, y eso no cambia $d(\cdot,X)$ para ningún $X$.
 Por ejemplo, por $P=2\cdot5/(7^2\cdot11^k)$, de nivel $-k$, no pasa ninguna paralela a $2/11^k$, de
 nivel $1-k$; es un caso del Corolario~\ref{NE.C sin paralelas}, porque $2/(7^2\cdot11^k)$ es una cota
-inferior común (un fondo real).
+inferior común (un fondo real). En Lean está el caso $k=0$ (\lean{sin\_paralela\_por\_Pq}, que excluye
+incluso las no secantes); los demás salen de multiplicar por $11^{-k}$, una traslación de nivel del modelo.
 \item[d)] En $\Dos\,\K$ la relación $\pll$ es estrictamente más fina que $\ns$
 (Teorema~\ref{8.T DosH}).
 \end{itemize}
@@ -128,7 +118,9 @@ inferior común (un fondo real).
 \Lean{lin\_dir\_iff, dComun\_eq\_mu, dComun\_afin, afin\_dir\_iff, afin\_transitivo, libreP\_dir\_iff, sin\_paralela\_por\_Pq, dosH\_separa}
 
 \begin{proof}[Idea]
-En un orden graduado afín (como $\Af\K$, LibreP o $\Dos\,\K$) vale
+En un \textit{orden graduado afín} (un orden graduado con supremos, con ínfimo cuando hay cota
+inferior común y con un ínfimo ideal $\mu$ que cumple la ley modular, \lean{RedAfin}; por ejemplo
+$\Af\K$, LibreP, $\Dos\,\K$ o $\LinO$) vale
 $d(A,B)=\mu(A,B)+\varepsilon$, con $\mu$ el ínfimo ideal y $\varepsilon=0$ si hay cota inferior común,
 $\varepsilon=1$ si no (\lean{dComun\_eq\_mu}). b) En $\Af\K$, $\mu(C,X)=\delta(C\cap X)$, y
 $\delta(C\cap X)=\delta(C\cap X\cap H)+1$ si $C\cap X\not\subset H$ (es decir, si hay $m$); en los dos
@@ -170,8 +162,8 @@ porque tienen $m$ de nivel $k-1$; así $d(\ell_1,X)\ne d(\ell_2,X)$ con $X=\ell_
 \end{proof}
 
 \begin{ejem}[Rectas no secantes por un punto, en niveles negativos] \label{8.E negativo}
-En $\Dos\,\K$ tómese el fondo ideal $S_{-3}$, de nivel $-3$ (no es objeto: sus vectores tienen
-nulas las coordenadas $0$ y $1$), y
+En $\Dos\,\K$ tómese el fondo ideal de los objetos que contienen a $S_{-3}$, de nivel $-3$ ($S_{-3}$
+no es objeto: sus vectores tienen nulas las coordenadas $0$ y $1$), y
 \[
 P=S_{-3}+\gen{e_0+e_1+e_2}\ (\text{nivel }-2),\qquad
 \Pi=S_{-3}+\gen{e_0,e_1,e_2}\ (\text{nivel }0),
@@ -181,14 +173,10 @@ P=S_{-3}+\gen{e_0+e_1+e_2}\ (\text{nivel }-2),\qquad
 \ell''=S_{-3}+\gen{e_0,e_1+e_2}\quad(\text{nivel }-1).
 \]
 Sobre ese fondo, $P$ es un punto, $\ell,\ell',\ell''$ son rectas y $\Pi$ es el plano que las
-contiene.
-\begin{itemize}
-\item $P$ no está en $\ell$: los vectores de $\ell$ tienen la coordenada $2$ nula y $e_0+e_1+e_2$ no.
-\item $P$ está en $\ell'$ y en $\ell''$: $e_0+e_1+e_2=e_1+(e_0+e_2)=e_0+(e_1+e_2)$.
-\item $\ell'\ns\ell$ y $\ell''\ns\ell$: un vector común a $\ell'$ y $\ell$ cumple $g_0=g_2=0$, uno
-común a $\ell''$ y $\ell$ cumple $g_1=g_2=0$; ningún objeto está debajo, y cada par genera $\Pi$.
-\item $\ell'\ne\ell''$, porque $e_0\in\ell''$ y $e_0\notin\ell'$.
-\end{itemize}
+contiene. Es la configuración de la prueba del Teorema~\ref{8.T DosH} con $k=-1$ ($Z=S_{-3}$,
+$\ell=\ell_2$, $\ell'=\ell_1$, $\ell''=\ell_3$, $P=R$): $P$ está en $\ell'$ y en $\ell''$, que son
+distintas y no secantes con $\ell$. Además $P$ no está en $\ell$, porque los vectores de $\ell$
+tienen la coordenada $2$ nula y $e_0+e_1+e_2$ no.
 Por $P$ pasan dos rectas distintas no secantes con $\ell$, como en el plano hiperbólico. Visto en
 el plano proyectivo $\gen{e_0,e_1,e_2}$, $\ell$ corta a $\ell'$ en $\gen{e_1}\subset H_0$ y a $\ell''$
 en $\gen{e_0}\subset H_1$: esos cortes no son objetos del modelo. Por el Teorema~\ref{NE.T firma}, ninguna recta que pasa por $P$ es

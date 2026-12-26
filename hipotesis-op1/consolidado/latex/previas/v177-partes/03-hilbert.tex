@@ -1,0 +1,1470 @@
+\parte{Parte II}{Geometría}
+
+\section{Grupo I de Hilbert generalizado}\label{sec.hilbert}
+
+El objetivo de esta sección es que los ocho axiomas del grupo I de Hilbert (incidencia) se cumplan
+extendidos a $\R^n$ y a niveles negativos, con la relación $t$ como relación de incidencia entre
+niveles adyacentes y con el Ax3 como axioma que garantiza la existencia de los espacios.
+
+\subsection{Por qué se mide sobre un fondo}
+
+Una lectura global, con punto $=$ objeto de un nivel fijo, recta $=$ objeto del nivel siguiente y
+plano $=$ objeto del nivel que sigue a ese, no funciona en ningún modelo: por el Ax3$^+$ (Definición~\ref{6.D Ax3 completo}), dos puntos distintos de un mismo nivel
+pueden tener supremo en cualquier nivel más alto (\lean{pares\_corte\_profundo}); con Ax4, dos
+puntos de nivel $x$ están en un objeto común de nivel $x+1$ si y solo si $m=x-1$
+(\lean{recta\_iff\_m}). Por eso los enunciados I1, I3 e I6 leídos sobre todo $\C$ son falsos en todo
+modelo (\lean{no\_hilbert\_I1}, \lean{no\_hilbert\_I3}, \lean{no\_hilbert\_I6}), mientras I2, I4, I5,
+I7 e I8 sí valen (\lean{hilbert\_I2}, \lean{hilbert\_I4}, \lean{hilbert\_I5},
+\lean{hilbert\_I7\_recta}, \lean{hilbert\_I7\_plano}, \lean{hilbert\_I8}). Además, D1 impide que haya
+un nivel máximo. La salida es relativizar: los puntos, rectas y planos se miden \textit{sobre un
+fondo} común, que hace el papel del vacío de la geometría clásica, y el fondo puede estar en
+cualquier nivel entero.
+
+\subsection{Definiciones}
+
+En esta sección se trabaja en el cociente $\C/\!\cong$: ``$p\ne q$'' significa $p\ncong q$, y
+``$p$ yace en $x$'' significa $pux$, que también se escribe $p\le x$.
+
+\begin{defi}[Fondo y objetos sobre un fondo] \label{7.D fondo}
+Sea $o\in\C$ (el \textit{fondo}), de nivel $\delta(o)=d\in\Z$ cualquiera. Sobre $o$:
+\begin{itemize}
+\item $p$ es un \textit{punto} si $oup$ y $\delta p=d+1$;
+\item $r$ es una \textit{recta} si $our$ y $\delta r=d+2$;
+\item $\pi$ es un \textit{plano} si $ou\pi$ y $\delta\pi=d+3$;
+\item $\Omega$ es un \textit{espacio de dimensión $n$} ($n\in\N$) si $ou\Omega$ y
+$\delta\Omega=d+n+1$; la \textit{ventana} $[o,\Omega]$ es el conjunto de los $x$ con $oux$ y $xu\Omega$.
+\end{itemize}
+Tres puntos son \textit{colineales} si yacen en una misma recta sobre $o$; cuatro son
+\textit{coplanares} si yacen en un mismo plano sobre $o$.
+\end{defi}
+\Lean{Punto, Recta, Plano, EspacioN, ColSobre, CopSobre}
+
+\noindent Aquí $n$ es la dimensión del espacio y $n+1=\delta\Omega-\delta o$ es la \textit{altura} de la
+ventana, una diferencia de niveles; los niveles
+$d,d+1,\dots,d+n+1$ son enteros cualesquiera. Con $d=-1$ y $n=3$ se recupera la lectura clásica
+(puntos en $[0]$, rectas en $[1]$, planos en $[2]$, espacio en $[3]$); con $d=-5$ el mismo espacio
+tridimensional vive en los niveles $-5,\dots,-1$.
+
+\begin{prop}[Los puntos son los $t$-sucesores del fondo] \label{7.P punto t}
+En el sistema mínimo, y usando de él solo el Ax1: $p$ es un punto sobre $o$ si y solo si $o\,t\,p$.
+\end{prop}
+\Lean{punto\_iff\_t}
+\begin{proof}[Idea]
+Es la Proposición~\ref{3.P Rel u de orden}.a ($u$ y $t$ coinciden entre niveles adyacentes, por
+Ax1), pasada al cociente.
+\end{proof}
+
+\begin{defi}[Ventana generada] \label{7.D generada}
+La ventana $[o,x]$ es \textit{generada por sus puntos} si para todo $y$ de la ventana con
+$y\ncong x$ hay un punto $q$ sobre $o$ con $qux$ y $q$ no yace en $y$.
+\end{defi}
+\Lean{Separa}
+
+\noindent Es decir, ningún objeto propio de la ventana contiene todos sus puntos.
+
+\subsection{Los ocho enunciados de Hilbert como teoremas}
+
+En lo que sigue rigen Ax2, Ax3.b y Ax4; no se usan el Ax3.a ni el Ax5 (\lean{hilbert\_solo\_b}). Sea $o$ un fondo de nivel $d\in\Z$ cualquiera.
+
+\begin{teo}[GI1--GI5, sobre todo fondo] \label{7.T GI1-5}
+\begin{itemize}
+\item[GI1)] Si $p\ne q$ son puntos sobre $o$, $p\Up q$ es una recta sobre $o$ que contiene a $p$ y a $q$.
+\item[GI2)] Toda recta sobre $o$ que contiene a dos puntos distintos $p,q$ es $p\Up q$.
+\item[GI3)] Si $p,q,s$ son puntos sobre $o$ no colineales, $p\Up q\Up s$ es un plano sobre $o$ que
+los contiene.
+\item[GI4)] Todo plano sobre $o$ que contiene a tres puntos no colineales $p,q,s$ es $p\Up q\Up s$.
+\item[GI5)] Si dos puntos distintos de una recta $r$ yacen en un plano $\pi$, entonces $r$ yace en $\pi$.
+\end{itemize}
+\end{teo}
+\Lean{GI1, GI2, GI3, GI4, GI5}
+
+\begin{proof}[Idea de la prueba]
+La clave es: si $oux$ y $p$ es un punto sobre $o$ que no yace en $x$, entonces
+$\delta(x\Up p)=\delta x+1$ (\lean{$\delta$\_sup\_punto}). En efecto, el ínfimo de $x$ y $p$ está
+entre $o$ y $p$, que difieren en un nivel, y no es $p$; luego es $o$, y el Ax4 da
+$M(x,p)=\delta x+(d+1)-d$. GI1 y GI3 aplican esto una y dos veces. GI2 y GI4 salen de que un objeto
+que contiene a $p\Up q$ (o a $p\Up q\Up s$) y tiene su mismo nivel es congruente con él. GI5 de que
+$r=p\Up q$ es el supremo de $p$ y $q$.
+\end{proof}
+
+\begin{teo}[GI6 en forma de recta, en todo espacio] \label{7.T GI6 recta}
+Si $\Omega$ es un espacio de dimensión 3 sobre $o$ y $\pi\ne\sigma$ son planos sobre $o$ en $\Omega$
+con un punto común $p$, entonces comparten una recta sobre $o$ que contiene a $p$.
+\end{teo}
+\Lean{GI6\_recta}
+\begin{proof}[Idea]
+$\pi\Up\sigma$ está en $\Omega$ y sube un nivel desde $\pi$, así que es $\Omega$; como $p$ está debajo
+de ambos, $m(\pi,\sigma)$ existe, y el Ax4 da $\delta(\pi\Dn\sigma)=(d+3)+(d+3)-(d+4)=d+2$: el
+ínfimo es una recta que contiene a $p$.
+\end{proof}
+
+\begin{prop}[Sobre un fondo, dos rectas de un plano se cortan] \label{O.P corte}
+Si $\ell\ne\ell'$ son rectas sobre $o$ contenidas en un plano $\pi$ sobre $o$, entonces
+$\ell\Dn\ell'$ es un punto sobre $o$.
+\end{prop}
+\Lean{corte, corte\_eq}
+\begin{proof}[Idea]
+$o$ es cota inferior común, así que existe $m(\ell,\ell')$; como $\ell\Up\ell'$ sube un nivel, es
+$\pi$, y el Ax4 da $\delta(\ell\Dn\ell')=2(d+2)-(d+3)=d+1$.
+\end{proof}
+
+\begin{teo}[GI6--GI8, en espacios generados] \label{7.T GI6-8}
+Sea $\Omega$ un espacio de dimensión 3 sobre $o$ cuya ventana $[o,\Omega]$ es generada.
+\begin{itemize}
+\item[GI6)] Si dos planos distintos de $\Omega$ tienen un punto común, tienen otro punto común.
+\item[GI7)] Toda recta de $\Omega$ tiene dos puntos distintos; todo plano de $\Omega$ tiene tres puntos
+no colineales.
+\item[GI8)] $\Omega$ tiene cuatro puntos no coplanares.
+\end{itemize}
+Además, si $[o,\Omega]$ es generada, toda subventana $[o,x]$ con $xu\Omega$ también lo es.
+\end{teo}
+\Lean{GI6, GI7\_recta, GI7\_plano, GI8, sep\_hered}
+\begin{proof}[Idea]
+GI7 y GI8: se eligen puntos uno a uno; si los ya elegidos generan un objeto propio de la ventana,
+la generación da un punto fuera de él, y el supremo sube un nivel (Teorema~\ref{7.T GI1-5}). GI6:
+la recta común del Teorema~\ref{7.T GI6 recta} es una ventana generada (herencia, que usa Ax4), así
+que tiene otro punto. La herencia se prueba descomponiendo $x$ como supremo de puntos con la regla
+del rombo.
+\end{proof}
+
+\begin{teo}[Existencia en todo nivel y toda dimensión] \label{7.T existencia}
+Con Ax2, Ax3.b y Ax4: sobre todo fondo $o$ y para todo $n\in\N$ hay un espacio $\Omega$ de dimensión
+$n$ sobre $o$ cuya ventana es generada. En particular, para todo $d\in\Z$ hay un fondo de nivel $d$
+y un espacio de dimensión 3 sobre él donde valen GI1--GI8.
+\end{teo}
+\Lean{existe\_espacio, existe\_fondo, espacio\_hilbert\_en\_todo\_nivel, HilbertB.hilbert\_solo\_b}
+
+\begin{proof}[Idea de la prueba]
+Por inducción en $n$. Dada una ventana generada $[o,\Omega]$, el Ax3.b (aplicado a $o$ y a $\Omega$)
+da un punto $p$ sobre $o$ que no yace en $\Omega$; entonces $\Omega\Up p$ sube un nivel y la ventana
+$[o,\Omega\Up p]$ sigue generada. El fondo de nivel $d$ existe por la
+Proposición~\ref{1.P sobre}.
+\end{proof}
+
+\begin{coro}[Grupo I de Hilbert en el sistema mínimo] \label{7.T sistema minimo}
+Por el Teorema~\ref{7.T existencia}, todo modelo no vacío del sistema mínimo tiene, para cada $d\in\Z$, un fondo $o$ de nivel $d$ y un
+espacio $\Omega$ de dimensión 3 sobre $o$ con ventana generada; en él valen GI1--GI8.
+\end{coro}
+\Lean{hilbert\_grupo\_I}
+
+\noindent Así se cumplen los ocho axiomas, extendidos a $\R^n$ (espacios de dimensión $n$ arbitraria) y a niveles
+negativos (fondo de nivel $d\in\Z$ arbitrario), con $t$ como relación de incidencia entre niveles
+adyacentes y con Ax3 como el axioma que garantiza la existencia de los espacios. Del Ax3 se usa
+solo la parte b) (Teorema~\ref{7.T existencia}). La parte a), dual, da predecesores, y no hace falta aquí:
+en $\mathrm{Caja}_{\ge}$ (Modelo~\ref{M.cajas}) vale el grupo I en todo nivel y falla el Ax3.a
+(\lean{HilbertB.cajaMas\_hilbert}).
+
+\subsection{Por qué ventanas generadas y no un axioma nuevo}
+
+GI1--GI5 valen sobre todo fondo; GI6--GI8 valen en los espacios generados por sus puntos, que
+existen sobre todo fondo de todo nivel y en toda dimensión (Teorema~\ref{7.T existencia}). Así el
+grupo I completo es un teorema del sistema mínimo, sin agregar ningún axioma.
+
+Exigir que \textit{toda} ventana sea generada sería un axioma adicional (de complementos
+relativos):
+\[
+\forall o,x,y:\ oux,\ ouy,\ yux,\ y\ncong x\ \Rightarrow\ \exists q\ (o\,t\,q,\ qux,\ q \text{ no yace en } y).
+\]
+Con él toda ventana de altura 4 cumpliría GI1--GI8 (\lean{toda\_ventana\_generada}).
+$\Lin\K$ lo cumple (\lean{lin\_complementos}), pero $\Q_+$ y los modelos de exponentes no
+(\lean{canedo\_no\_complementos}): en $\Q_+$ la ventana $[1/16,1]$ (niveles $-4$ a $0$) es una
+cadena, cuya única ``recta'' $1/4$ tiene un solo punto, $1/8$ (\lean{degenerada\_no\_generada},
+trasladado de nivel). Ese axioma excluiría modelos del sistema mínimo y no hace falta para el
+grupo I.
+
+\subsection{Desargues en todo plano de un espacio}\label{H.S vy}
+
+Una ventana $[o,\Omega]$ tiene \textit{tres puntos por recta} si toda recta sobre $o$ contenida en
+$\Omega$ tiene al menos tres puntos. En una ventana de altura $4$ (un \textit{espacio}), dos planos
+distintos se cortan en una recta (Ax4), y eso da la forma espacial de Desargues.
+
+\begin{teo}[Desargues espacial] \label{H.T desesp}
+Sea $[o,\Omega]$ una ventana con $\delta\Omega=\delta o+4$, de cualquier nivel. Si los triángulos
+$abc$ y $a'b'c'$ de puntos sobre $o$ están en dos planos distintos contenidos en $\Omega$, en
+perspectiva desde un punto $p$ ($a'\,u\,(p\Up a)$, $b'\,u\,(p\Up b)$, $c'\,u\,(p\Up c)$), son no
+degenerados y sus lados correspondientes son distintos, entonces los dos planos se cortan en una
+recta, y $(a\Up b)\Dn(a'\Up b')$, $(a\Up c)\Dn(a'\Up c')$ y $(b\Up c)\Dn(b'\Up c')$ son puntos de esa
+recta.
+\end{teo}
+\Lean{desargues\_espacial, corte\_lados, plano\_dos\_rectas}
+\begin{proof}[Idea]
+Las rectas $a\Up a'$ y $b\Up b'$ pasan por $p$, así que $a,b,a',b'$ están en un plano y las rectas
+$a\Up b$ y $a'\Up b'$ de ese plano se cortan en un punto (Proposición~\ref{O.P corte}); ese punto está
+en los dos planos de los triángulos. Lo mismo para los otros dos pares de lados. Los dos planos son
+distintos y están en un espacio, así que por el Ax4 su ínfimo es una recta, que contiene los tres
+cortes.
+\end{proof}
+
+\begin{teo}[Veblen--Young, parte geométrica] \label{H.T vy}
+Sea $[o,\Omega]$ una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, en
+cualquier nivel $\delta o\in\Z$. Todo plano $\pi$ sobre $o$ contenido en $\Omega$ cumple Desargues: si
+dos triángulos $PQR$ y $P'Q'R'$ de $\pi$ están en perspectiva desde $O$, son no degenerados y sus
+lados correspondientes son distintos, los puntos $(P\Up Q)\Dn(P'\Up Q')$, $(P\Up R)\Dn(P'\Up R')$ y
+$(Q\Up R)\Dn(Q'\Up R')$ están en una recta de $\pi$.
+\end{teo}
+\Lean{fuera\_corta, rec\_inf\_planos, lado\_no\_centro, paso\_espacial, U\_ne\_V, desargues\_plano,
+desargues\_en\_ventana}
+\begin{proof}[Idea]
+Como la ventana es generada, hay un punto $V$ en $\Omega$ fuera de $\pi$, y $\pi\Up V$ es un espacio.
+Sea $V'$ un tercer punto de la recta $O\Up V$; no está en $\pi$. Los triángulos $PQV$ y $P'Q'V'$
+están en perspectiva desde $O$ y en planos distintos; por el Teorema~\ref{H.T desesp}, el corte
+$(P\Up Q)\Dn(P'\Up Q')$ está en la recta de $U_1=(P\Up V)\Dn(P'\Up V')$ y
+$U_2=(Q\Up V)\Dn(Q'\Up V')$. Lo mismo vale con $PRV$, $P'R'V'$ y con $QRV$, $Q'R'V'$, usando
+$U_3=(R\Up V)\Dn(R'\Up V')$. Los $U_i$ son distintos y están fuera de $\pi$. Si generan un plano
+$\tau$, entonces $\tau\ne\pi$ y los tres cortes están en la recta $\tau\Dn\pi$. Si están alineados,
+los tres cortes están en esa recta y en $\pi$, así que coinciden.
+\end{proof}
+
+\noindent En $\Lin\K$ cada recta tiene $|\K|+1\ge3$ puntos, así que el Teorema~\ref{H.T vy} se
+aplica en toda ventana generada de altura al menos $4$, en todo nivel. La otra mitad del teorema de
+Veblen--Young, que da coordenadas en un anillo de división y el espacio $K^n$, está en las
+Subsecciones~\ref{H.S anillo}, \ref{H.S K2} y~\ref{H.S espacio Kn}.
+
+\subsection{Ventanas-plano sin Desargues}\label{H.S nodes}
+
+Una ventana $[o,\Omega]$ con $\delta\Omega=\delta o+3$ es una \textit{ventana-plano}. Desargues en una
+ventana-plano se enuncia solo con $\Up$, $\Dn$ y niveles: si dos triángulos $abc$ y $a'b'c'$ de
+puntos sobre $o$ están en perspectiva desde un punto $p$ ($a'\,u\,(p\Up a)$, $b'\,u\,(p\Up b)$,
+$c'\,u\,(p\Up c)$), son no degenerados ($c$ no yace en $a\Up b$, $c'$ no yace en $a'\Up b'$, todos
+los puntos son distintos de $p$ y los vértices correspondientes son distintos) y sus lados
+correspondientes son distintos, entonces los tres cortes $(a\Up b)\Dn(a'\Up b')$,
+$(a\Up c)\Dn(a'\Up c')$ y $(b\Up c)\Dn(b'\Up c')$ están en una recta de la ventana.
+
+Sea $\Pi$ un plano proyectivo (dos puntos distintos están en una única recta, dos rectas distintas se
+cortan, toda recta tiene dos puntos y deja un punto fuera) y $\mathrm{Sub}\,\Pi$ el retículo de sus
+subespacios (vacío, puntos, rectas y el plano), con valuación $v=0,1,2,3$. Para un retículo graduado
+modular $Q$ sin mínimo ni máximo, con la propiedad de \textit{cubrimiento} (si $B$ cubre a $B'$ y
+$C'\le B'$, hay $C$ que cubre a $C'$ con $C\le B$ y $C\not\le B'$) y la de \textit{salida} (si $D\le E$, hay $D'$ que
+cubre a $D$ tal que todo $X\le E$ con $X\le D'$ cumple $X\le D$), como $\Lin\Q$ (Apéndice~\ref{ap.modelos}), se toma el producto $\mathrm{Sub}\,\Pi\times Q$, con el orden coordenada a
+coordenada y el nivel
+\[
+\delta(x,q)=v(x)+\delta(q).
+\]
+
+\begin{teo}[Ventana-plano sin Desargues, en todo nivel] \label{H.T nodes}
+Sean $\Pi$ un plano proyectivo, $Q$ como arriba y $n\in\Z$ cualquiera, también negativo.
+\begin{itemize}
+\item[a)] $\mathrm{Sub}\,\Pi\times Q$ es un modelo del sistema mínimo en el que todo par tiene $m$.
+\item[b)] Hay una ventana-plano $[o,\Omega]$ con $\delta o=n$, generada por sus puntos
+(Definición~\ref{7.D generada}) e isomorfa a $\mathrm{Sub}\,\Pi$.
+\item[c)] Si esa ventana cumple Desargues, $\Pi$ cumple Desargues.
+\end{itemize}
+En consecuencia, si $\Pi$ no es desarguesiano, la ventana tampoco lo es: Desargues en una
+ventana-plano no se deduce del sistema mínimo, ni siquiera en ventanas generadas, en ningún nivel.
+\end{teo}
+\Lean{instProducto, producto\_sistema, existe\_nivel, generada\_plano, generada\_$\iota$, desargues\_$\iota$,
+desargues\_inc\_de\_ventana, ventana\_plano\_sin\_desargues, ventana\_plano\_sin\_desargues\_lin}
+\begin{proof}[Idea]
+a) En $\mathrm{Sub}\,\Pi$ todo subespacio no contenido en otro tiene un punto fuera de él; con la ley
+modular eso da los cubrimientos. Los pasos de a uno, los cubrimientos y la ley modular del producto
+se verifican coordenada por coordenada, y los objetos de abajo y las salidas los aporta $Q$. Así el
+producto es un retículo graduado modular con cubrimiento y salida, y es un modelo del sistema mínimo.
+b) En $Q$ hay objetos de todo nivel entero; se toma $e$ con $\delta e=n$. La inclusión
+$x\mapsto(x,e)$ preserva $\Up$, $\Dn$ y el orden, y suma $\delta e$ al nivel; todo objeto entre
+$(\emptyset,e)$ y $(\Pi,e)$ tiene segunda coordenada $e$. Por eso $[(\emptyset,e),(\Pi,e)]$ es una
+copia de $\mathrm{Sub}\,\Pi$, y es generada porque $\mathrm{Sub}\,\Pi$ lo es.
+c) Desargues pasa por la copia. En $\mathrm{Sub}\,\Pi$, $a\Up b$ es la recta por $a$ y $b$, y el
+ínfimo de dos rectas distintas es su punto de corte: el enunciado reticular es el Desargues clásico.
+\end{proof}
+
+\noindent Existen planos proyectivos no desarguesianos: el de Hilbert (1899), el plano de Moulton
+(1902) y los planos de Hall, los menores de orden~$9$. Esa existencia es clásica; se cita y no está
+formalizada. Con ella, el Teorema~\ref{H.T nodes} da, en todo nivel $n\in\Z$, un modelo del sistema
+mínimo con una ventana-plano generada que no cumple Desargues.
+
+\begin{obs}[Dónde vale Desargues plano] \label{H.O espacio}
+Una ventana-plano contenida en una ventana generada de altura al menos $4$ con tres puntos por recta
+es desarguesiana (Teorema~\ref{H.T vy}). En el ejemplo del Teorema~\ref{H.T nodes}, toda ventana de
+altura $4$ que contiene a la ventana-plano es $\mathrm{Sub}\,\Pi\times\{f,g\}$, con $f\le e\le g$ en $Q$ y
+$\delta g=\delta f+1$ (es decir, $g=e$ o $f=e$), y en ella la recta $(p,g)$ sobre $(\emptyset,f)$, con $p$ un punto de $\Pi$,
+tiene solo dos puntos, $(p,f)$ y $(\emptyset,g)$: no tiene tres puntos por recta, y por eso no hay contradicción.
+La frontera queda así: una ventana-plano es desarguesiana si está dentro de una ventana generada de
+altura al menos $4$ con tres puntos por recta, y puede no serlo si no lo está. Para dar coordenadas a
+un plano sin agregar axiomas basta trabajar dentro de esas ventanas (Teorema~\ref{H.T anillo ventana}).
+\end{obs}
+
+\subsection{Coordenadas: el anillo de división de un plano desarguesiano}\label{H.S anillo}
+
+Sea $\pi$ un plano sobre un fondo $o$ de cualquier nivel, $h\le\pi$ una recta (la recta impropia)
+y supongamos que $\pi$ cumple Desargues y que cada recta de $\pi$ tiene al menos tres puntos. Los
+puntos de $\pi$ que no están en $h$ son los \emph{puntos afines}; los de $h$, las
+\emph{direcciones}. Dos rectas afines son paralelas si cortan a $h$ en el mismo punto. Si cada recta
+de $\pi$ tiene $q+1$ puntos, $q$ es el \emph{orden} de $\pi$; tres puntos por recta es orden $q\ge2$,
+el mínimo posible.
+
+\begin{teo}[Grupo de traslaciones] \label{H.T grupo}
+Fijado un punto afín $O$, sea $X+Y$ la imagen de $Y$ por la traslación que lleva $O$ a $X$
+(construida por paralelogramos). Los puntos afines forman un grupo abeliano con neutro $O$, y cada
+recta afín por $O$ es un subgrupo.
+\end{teo}
+\Lean{desargues\_paralelas, tr\_unico, tercera\_paralela, T\_rep, T\_cambio, T\_conm, T\_comp, T\_inv,
+grupo, subgrupo}
+
+\begin{proof}[Idea]
+La traslación de $A$ a $B$ lleva un punto $X$ fuera de $A\Up B$ al punto $Y$ tal que $ABYX$ es
+un paralelogramo; que no dependa del paralelogramo usado es Desargues con centro en $h$
+(el ``pequeño Desargues''). Para $X$ en la recta $A\Up B$ se pasa por un punto auxiliar $W$ fuera de
+ella. Que el resultado no dependa de $W$ se ve así: si dos auxiliares están en paralelas distintas,
+se cambia de uno a otro; si están en la misma paralela y dieran imágenes distintas, la recta
+$A\Up B$ tendría tres puntos afines, luego habría una tercera paralela y se pasaría por ella.
+
+La conmutatividad $X+Y=Y+X$ es inmediata si $O,X,Y$ no están alineados. Si lo están y su recta tiene
+un cuarto punto afín, hay cinco direcciones y se descompone $Y=Q+P$ con $P,Q$ fuera de la recta. Si
+no lo tiene, los puntos afines de la recta son $O,X,Y$; la traslación $O\mapsto X$ es inyectiva y no
+fija ningún punto, así que lleva $Y$ a $O$, y lo mismo la traslación $O\mapsto Y$ con $X$: las dos
+sumas valen $O$. La composición de traslaciones sale de la conmutatividad y del cambio de base.
+\end{proof}
+
+\begin{teo}[Anillo de división] \label{H.T anillo}
+Sean $O\neq E$ puntos afines y $L=O\Up E$. Para $a,b$ puntos afines de $L$, sea $a\cdot b$ la imagen
+de $b$ por la homotecia de centro $O$ que lleva $E$ a $a$ (y $O\cdot b=O$). Los puntos afines de $L$,
+con $+$ y $\cdot$, forman un anillo de división con cero $O$ y uno $E$. Esto vale en cualquier nivel
+$\delta o\in\Z$ y en cualquier orden $q\ge2$, finito o infinito.
+\end{teo}
+\Lean{desargues\_centro, libre\_por\_O, Hm\_comp, Hm\_inv, Hm\_dil, Hm\_suma, uniq, mul\_asoc,
+suma\_mul, mul\_inv, anillo, esAnillo}
+
+\begin{proof}[Idea]
+La homotecia de centro $O$ que lleva $A$ a $B$ se define por rectas paralelas, y Desargues con
+centro afín $O$ la hace independiente de las elecciones; basta que por $O$ pasen tres rectas. Las
+homotecias se componen, se invierten, preservan direcciones y llevan paralelogramos en
+paralelogramos; por eso son aditivas, lo que da la distributividad izquierda. Para la derecha se usa
+la unicidad de Artin: un endomorfismo aditivo del grupo que lleva cada $X$ a la recta $O\Up X$ queda
+determinado por la imagen de $E$.
+\end{proof}
+
+\begin{teo}[Coordenadas en ventanas] \label{H.T anillo ventana}
+Sea $[o,\Omega]$ una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, en
+cualquier nivel. Si $\pi$ es un plano sobre $o$ contenido en $\Omega$, cada recta afín de $\pi$ es un
+anillo de división con las operaciones anteriores.
+\end{teo}
+\Lean{desPl\_de\_ventana, puntos\_de\_ventana, carta\_en\_ventana, anillo\_en\_ventana\_tres}
+
+\begin{proof}[Idea]
+Desargues en $\pi$ es el Teorema~\ref{H.T vy}, y los tres puntos en cada recta de $\pi$ son la
+hipótesis sobre la ventana. No hace falta nada más.
+\end{proof}
+
+\begin{prop}[Planos finitos] \label{H.T finitos}
+Si la recta $L$ tiene un número finito $q$ de puntos afines, el anillo es un cuerpo conmutativo y $q$
+es potencia de un primo.
+\end{prop}
+\Lean{conm\_de\_finita, orden\_potencia\_primo}
+
+\begin{proof}
+Es el teorema de Wedderburn (todo anillo de división finito es conmutativo) aplicado al anillo del
+Teorema~\ref{H.T anillo}, más el número de elementos de un cuerpo finito.
+\end{proof}
+
+\begin{prop}[Orden $2$ sin suponer Desargues] \label{H.T orden2}
+Un plano con exactamente tres puntos en cada recta cumple Desargues. Luego sus rectas afines son
+anillos de división aunque el plano no esté dentro de una ventana mayor.
+\end{prop}
+\Lean{desPl\_orden2, anillo\_orden2}
+
+\begin{proof}
+Sean $PQR$ y $P'Q'R'$ en perspectiva desde $O$, con las condiciones de no degeneración. La recta
+$O\Up P$ es $\{O,P,P'\}$ y corta a $Q\Up R$, que no pasa por $O$ ni por $P$; luego $P'\le Q\Up R$. Igual
+$Q'\le P\Up R$. La recta $P'\Up Q'$ no pasa por $O$ ni por $R$, así que corta a $O\Up R=\{O,R,R'\}$ en
+$R'$. Entonces $P',Q',R'$ están alineados, contra la hipótesis: no hay configuración que comprobar.
+\end{proof}
+
+\begin{prop}[Los planos pequeños aparecen en todo nivel] \label{H.T pequenos}
+Sea $\K$ un cuerpo cualquiera. Toda ventana de $\Lin\K$ es generada y tiene tres puntos por recta, y
+cada recta afín de cada plano de $\Lin\K$ tiene exactamente $|\K|$ puntos afines. Para todo
+$n\in\Z$ hay en $\Lin\K$ un plano de orden $|\K|$ sobre un fondo de nivel $n$. En particular, con
+$|\K|=2,3,4,5$ hay planos de orden $2$, $3$, $4$ y $5$ en todo nivel, también negativo, y en todos vale
+el Teorema~\ref{H.T anillo ventana}.
+\end{prop}
+\Lean{lin\_generada, lin\_tresPuntos, lin\_card, psi\_biy, lin\_anillo, planos\_en\_todo\_nivel}
+
+\begin{proof}[Idea]
+Un punto sobre $o$ es $o+\gen{x}$. Entre dos puntos $o+\gen{x}$ y $o+\gen{y}$ está siempre
+$o+\gen{x+y}$, que es un tercero. Si $O=o+\gen{x}$ y la dirección de la recta es $o+\gen{z}$, los
+puntos afines son $o+\gen{x+kz}$ con $k\in\K$, todos distintos.
+\end{proof}
+
+\begin{obs}
+En un plano que no está dentro de una ventana de altura $\ge4$, Desargues es una hipótesis: el menor
+orden con planos que no la cumplen es $9$. En orden $2$ es la Proposición~\ref{H.T orden2}. En los
+órdenes $3$, $4$, $5$, $7$ y $8$ también se cumple siempre, porque el plano de cada uno de esos órdenes es único (y no hay planos de orden $6$);
+ese resultado es clásico y aquí se cita sin formalizar. No se usa en los teoremas de esta subsección.
+\end{obs}
+
+\subsection{El plano es $K^2$}\label{H.S K2}
+
+Sea $K$ el anillo de división de la recta $L=O\Up E$ (Teorema~\ref{H.T anillo}). Para $a\in K$ y
+un punto afín $P$, sea $a\cdot P$ la imagen de $P$ por la homotecia de centro $O$ que lleva $E$ a
+$a$ (y $0\cdot P=O$).
+
+\begin{teo}[Veblen--Young, parte final] \label{H.T plano K2}
+Con la suma por traslaciones y el producto $a\cdot P$, los puntos afines de $\pi$ forman un espacio
+vectorial a izquierda sobre $K$ de dimensión $2$: $E$ y cualquier punto afín $E'$ fuera de $L$ son
+una base. La biyección lineal $\Phi$ de los puntos afines en $K^2$ con $\Phi(O)=0$,
+$\Phi(E)=(1,0)$, $\Phi(E')=(0,1)$ lleva las rectas de $\pi$ exactamente a las rectas afines de
+$K^2$: para $X\neq P$,
+\[
+Z\le X\Up P \iff \Phi(Z)=\Phi(X)+a\,(\Phi(P)-\Phi(X)) \text{ para algún } a\in K .
+\]
+Esto vale en cualquier nivel $\delta o\in\mathbb Z$, y en toda ventana generada de altura $\ge4$ con
+tres puntos por recta.
+\end{teo}
+\Lean{T\_dir, resta\_val, dif\_O, modulo, linea\_O, rectas, base, plano\_K2, plano\_K2\_en\_ventana\_tres}
+
+\begin{proof}[Idea]
+Los axiomas de espacio vectorial son los del anillo, ya probados para puntos cualesquiera: la
+homotecia es aditiva, la composición de homotecias da el producto y la distributividad a derecha sale
+de la unicidad de Artin. Las traslaciones son dilataciones, así que $Z$ está en $X\Up P$ si y solo
+si $Z-X$ está en la recta por $O$ y $P-X$, cuyos puntos son los múltiplos $a\cdot(P-X)$: la homotecia
+de centro $O$ que lleva $P-X$ a $Z-X$ coincide con la que lleva $E$ a algún $a\in L$. Para la base,
+la paralela a $O\Up E'$ por $P$ corta a $L$ en un punto $x$, y $P-x$ está en $O\Up E'$; así
+$P=x\cdot E+t\cdot E'$. La independencia es porque $L$ y $O\Up E'$ solo se cortan en $O$.
+\end{proof}
+
+
+\subsection{El anillo de coordenadas del modelo lineal}\label{H.S anillo LinK}
+
+\begin{teo}[El anillo de $\Lin\K$ es $\K$] \label{H.T anillo LinK}
+Sea $\K$ un cuerpo cualquiera. En $\Lin\K$, para todo fondo $o$ de cualquier nivel
+$\delta o\in\mathbb Z$, todo plano $\pi$ sobre $o$, toda recta $h\le\pi$ y todo par de puntos afines
+$O\neq E$, el anillo de división de la recta $O\Up E$ (Teorema~\ref{H.T anillo}) es isomorfo a $\K$.
+En particular, en el modelo $\mathbb R^n=\Lin\mathbb R$ el anillo de coordenadas es $\mathbb R$ y cada
+plano es $\mathbb R^2$ con sus rectas afines (Teorema~\ref{H.T plano K2}), en cualquier nivel.
+\end{teo}
+\Lean{vec\_existe, indep, suma\_vec, mul\_vec, psi\_biy, anillo\_K, anillo\_lin\_K,
+anillo\_lin\_real}
+
+\begin{proof}[Idea]
+Se eligen vectores $x$ para $O$, $z$ para la dirección de $L=O\Up E$ (de modo que $x+z$ represente
+a $E$) y $u$ para otra dirección de $h$; son independientes sobre el fondo. Los puntos afines de $L$
+son los $x+kz$ con $k\in\K$. La suma de la carta se puede calcular con cualquier punto auxiliar fuera
+de $L$; con $W=x+u$, la traslación lleva $W$ a $x+kz+u$ y luego $x+k'z$ a $x+(k+k')z$. La homotecia
+de centro $O$ que lleva $E$ a $x+kz$ lleva $W$ a $x+ku$ y $x+k'z$ a $x+kk'z$. Cada paso identifica un
+punto porque su vector está en las dos rectas que se cortan en él.
+\end{proof}
+
+\subsection{Orden y continuidad en coordenadas}\label{H.S orden}
+
+Sea $\pi$ un plano desarguesiano con recta impropia $h$, $O\neq E$ puntos afines, $L=O\Up E$ y
+$X_\infty=L\Dn h$. Supongamos que hay una separación compatible, es decir, que valen (O1) y (O2) (Definición~\ref{O.D compatible}). Un punto afín $r\neq O$ de $L$ es \emph{positivo} si el
+par $O,X_\infty$ no separa $E$ de $r$, es decir, si $r$ está del lado de $O$ donde está $E$.
+
+\begin{teo}[Orden en coordenadas] \label{H.T anillo ordenado}
+Con (O1) y (O2), el anillo de división de $L$ (Teorema~\ref{H.T anillo}) es un anillo de división
+ordenado cuyos positivos son los puntos del lado de $E$. En particular su característica no es $2$.
+En una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta, esto vale en todo
+plano y en cualquier nivel $\delta o\in\mathbb Z$, sin otra hipótesis sobre el número de puntos: con tres
+puntos por recta, la separación ya hace infinitas las rectas.
+\end{teo}
+\Lean{dos\_lados, entre\_trans, infinitos, persp2, sep\_suma, sep\_mul, uno\_mas\_uno, pos\_tri,
+pos\_add, pos\_mul, anillo\_ordenado, infinitas\_de\_orden, anillo\_ordenado\_en\_ventana}
+
+\begin{proof}[Idea]
+Sumar un elemento fijo y multiplicar por uno no nulo, restringidos a $L$, son la composición de dos
+perspectividades: de $L$ a $h$ desde un punto afín $Z$ y de $h$ a $L$ desde otro $Z'$. Por (O2)
+conservan la separación y fijan $X_\infty$. Si $a,b$ son positivos y $O$ separara $E$ de $a+b$,
+entonces separaría $a$ de $a+b$; trasladando por $-a$, el punto $-a$ quedaría entre $O$ y $b$, lo
+que contradice que $O$ separa $-a$ de $b$ (pues $-a$ no es positivo y $b$ sí). El producto es igual, multiplicando por
+$a^{-1}$. La tricotomía sale de que la homotecia de razón $-1$ intercambia $r$ y $-r$, y la
+característica $2$ queda excluida porque la traslación por $E$ sería una involución que no respeta
+el orden de un punto entre $O$ y $E$.
+\end{proof}
+
+En la recta $L$ ordenada así se enuncian, sin congruencia, las dos formas de continuidad.
+\emph{Arquímedes}: para todo positivo $a$ y todo $b$ existe $n$ con $b\le n\,a$, donde $n\,a$ se
+obtiene llevando $n$ veces el segmento $Oa$ desde $O$ por traslaciones. \emph{Dedekind}: todo
+conjunto no vacío de puntos de $L$ acotado superiormente tiene supremo. Ambas son propiedades del
+plano, no axiomas nuevos.
+
+\begin{teo}[Continuidad en coordenadas] \label{H.T continuidad}
+En la situación del Teorema~\ref{H.T anillo ordenado}:
+\begin{itemize}
+\item si vale Arquímedes, el anillo de $L$ es conmutativo (un cuerpo) y se sumerge en $\mathbb R$
+conservando suma, producto y orden;
+\item si vale Dedekind, vale Arquímedes y el anillo de $L$ es isomorfo a $\mathbb R$ como cuerpo
+ordenado.
+\end{itemize}
+Ambas afirmaciones valen en cualquier nivel.
+\end{teo}
+\Lean{conm\_de\_arq, arq\_de\_completo, real\_de\_arq, real\_de\_completo, campo\_de\_arq,
+real\_de\_completa, continuidad\_en\_ventana}
+
+\begin{proof}[Idea]
+La conmutatividad es el teorema de Hilbert: los elementos $k/N$ con $k\in\mathbb Z$, $N\in\mathbb N$
+son centrales y, por Arquímedes, aproximan a cualquier $x$ con error menor que $1/N$. Si
+$x=c+u$, $y=c'+v$ con $c,c'$ centrales, entonces $xy-yx=uv-vu$, cuyo valor absoluto es menor que
+$2/N^2$; tomando $N$ grande se obtiene $xy=yx$. Un cuerpo ordenado arquimediano se sumerge en
+$\mathbb R$, y si además es completo la inmersión es un isomorfismo. Dedekind implica Arquímedes: si
+los múltiplos $n\,a$ estuvieran acotados, su supremo $m$ cumpliría $m-a\ge n\,a$ para todo $n$.
+\end{proof}
+
+\begin{obs}
+Así, el orden de Hilbert (grupo II) equivale en coordenadas a que el anillo sea ordenado (el recíproco es el
+Teorema~\ref{H.T separaciones Kn}\,b)), y la
+continuidad (grupo V) a que sea un subcuerpo de $\mathbb R$ (Arquímedes) o $\mathbb R$ mismo
+(Dedekind). Con un cuerpo conmutativo vale el teorema de Pappus en el plano (resultado clásico, no
+formalizado aquí). La congruencia (grupo III) se trata en la Subsección~\ref{H.S congruencia}.
+\end{obs}
+
+\subsection{El espacio es $K^n$}\label{H.S espacio Kn}
+
+Sea $[o,\Omega]$ una ventana generada con tres puntos por recta, sobre un fondo de cualquier nivel
+$\delta o\in\Z$, y sea $\delta\Omega=\delta o+n+1$. Se fija un \emph{hiperplano impropio}: un objeto
+$I$ de la ventana con $\delta I=\delta\Omega-1$. Los puntos de la ventana que no están en $I$ son los
+\emph{puntos afines}. Se fijan dos puntos afines $O\ne E$; $K$ es el conjunto de puntos afines de la
+recta $O\Up E$, y $V$ el de todos los puntos afines. El plano (Teorema~\ref{H.T plano K2}) es el caso
+$n=2$, donde $I$ es la recta impropia.
+
+Se supone $n\ge2$ y que todo plano de la ventana cumple Desargues. Si $n\ge3$ eso no es una hipótesis: es el
+Teorema~\ref{H.T vy}.
+
+\begin{lema}[Prisma] \label{H.L prisma}
+Sean $A,B,C$ puntos afines no alineados y $A',B',C'$ puntos afines con $B'\ne C'$, tales que $B'$ está
+en la paralela a $A\Up B$ por $A'$ y $C'$ en la paralela a $A\Up C$ por $A'$. Si $B,C,B',C'$ están en
+un plano que no contiene a $A$, las rectas $B\Up C$ y $B'\Up C'$ son paralelas.
+\end{lema}
+\Lean{EspAf.prisma}
+\begin{proof}
+Sea $s$ el supremo de las direcciones de $A\Up B$ y $A\Up C$. Por modularidad, la dirección de
+$B'\Up C'$ está en $(A'\Up s)\Dn I=s$, luego en el plano $\sigma=A\Up B\Up C$. También está en el plano
+$\rho$ de $B,C,B',C'$. Como $A$ no está en $\rho$, por el Ax4 $\sigma\Dn\rho=B\Up C$. Entonces la
+dirección de $B'\Up C'$ está en $B\Up C$ y en $I$: es la de $B\Up C$.
+\end{proof}
+
+\begin{teo}[Las operaciones no dependen del plano] \label{H.T sin plano}
+La suma $X+Y$ con origen $O$ y el producto $a\cdot X$ dan el mismo resultado en todos los planos de la
+ventana que contienen los puntos. En particular, la recta $O\Up E$ tiene un solo anillo de división
+$K$, el mismo para todos los planos que la contienen.
+\end{teo}
+\Lean{EspAf.T\_indep, EspAf.hm\_transporte, EspAf.mul\_indep, EspAf.Kc\_add, EspAf.Kc\_mul}
+\begin{proof}[Idea]
+Fuera de la recta en juego el paralelogramo se construye con supremos e ínfimos en los que solo
+interviene $I$, no el plano. Sobre la recta hace falta un punto auxiliar; si se toma uno en cada
+plano, el Lema~\ref{H.L prisma}, aplicado dos veces, muestra que dan la misma imagen.
+\end{proof}
+
+\begin{teo}[Veblen--Young: el espacio es $K^n$] \label{H.T espacio Kn}
+Con esa suma y ese producto, $V$ es un espacio vectorial a izquierda sobre $K$ de dimensión
+$n=\delta\Omega-\delta o-1$. Hay una biyección lineal $\Phi:V\to K^n$ con estas propiedades.
+\begin{enumerate}
+\item A cada objeto $y$ de la ventana que no está en $I$ le corresponde el conjunto
+$\Phi(\{P\in V: P\le y\})$. Esto da un isomorfismo de orden entre esos objetos y los subespacios
+afines no vacíos de $K^n$, y la dimensión del subespacio de $y$ es $\delta y-\delta o-1$.
+\item Los objetos de $[o,I]$ corresponden, también por un isomorfismo de orden, a los subespacios
+vectoriales de $K^n$; el de $d$ tiene dimensión $\delta d-\delta o$.
+\item Un objeto $d$ de $[o,I]$ está en $y$ si y solo si su subespacio vectorial está contenido en la
+dirección del subespacio afín de $y$.
+\item La recta por $X\ne P$ es $\{\Phi(X)+a(\Phi(P)-\Phi(X)):a\in K\}$.
+\end{enumerate}
+\end{teo}
+\Lean{EspAf.sumaE\_asoc, EspAf.mulE\_sumaE, EspAf.rectasE, EspAf.isoAfin, EspAf.dim\_subesp,
+EspAf.dim\_total, EspAf.isoDirec, EspAf.direccion\_subesp, EspAf.espacio\_Kn,
+espacio\_Kn\_en\_ventana}
+\begin{proof}[Idea]
+\textit{Espacio vectorial.} Cada axioma en el que intervienen puntos de un mismo plano con $O$ y $E$ ya
+está probado en el plano. Quedan dos: $(X+Y)+Z=X+(Y+Z)$ cuando $O,X,Y,Z$ no están en un plano, y
+$a(P+Q)=aP+aQ$ cuando $O,E,P,Q$ no lo están. En el primero los puntos son vértices de un
+paralelepípedo, y el Lema~\ref{H.L prisma}, usado dos veces, da que el octavo vértice es el mismo por
+los dos caminos. En el segundo, el lema muestra que en el plano $O\Up P\Up Q$ multiplicar por $a$ es la
+homotecia que lleva $P$ a $aP$, y las homotecias del plano son aditivas.
+
+\textit{Objetos.} Los puntos afines de $y$ son cerrados bajo $c(P_1-P_2)+P_3$, porque $B-A+Q$ está en
+la paralela a $A\Up B$ por $Q$. Como la ventana es generada y toda recta tiene tres puntos, $y$ es el
+supremo de sus puntos afines, así que el subespacio determina a $y$. Para ver que todo subespacio
+afín $W$ aparece, se toma un objeto $y$ de nivel máximo con sus puntos afines en $W$. Si hubiera
+$Q\in W$ fuera de $y$, todo punto afín $Z$ de $y\Up Q$ estaría en $W$: la recta $Q\Up Z$ corta a $y$
+en un punto (Ax4), y si ese punto está en $I$, $Z-Q$ es múltiplo de una diferencia de puntos de $y$.
+Eso contradice que $y$ sea máximo. Cada punto que se agrega sube en uno el nivel y la dimensión.
+\end{proof}
+
+\begin{teo}[Un solo anillo por ventana] \label{H.T anillo unico}
+Si $O'\ne E'$ son otros dos puntos afines, $a\mapsto O'+a\,(E'-O')$ es un isomorfismo del anillo de la
+recta $O\Up E$ en el de la recta $O'\Up E'$.
+\end{teo}
+\Lean{EspAf.sumaE\_origen, EspAf.mulE\_origen, EspAf.anillo\_unico}
+\begin{proof}[Idea]
+La suma con origen $O'$ es $X-O'+Y$, y la homotecia de centro $O'$ que lleva $E'$ a $O'+a(E'-O')$ es
+$X\mapsto O'+a(X-O')$: las dos conservan las rectas por $O'$, son aditivas y coinciden en $E'$, así
+que son iguales por la unicidad de Artin.
+\end{proof}
+
+\begin{teo}[Las hipótesis son necesarias y suficientes] \label{H.T vy completo}
+Sea $[o,\Omega]$ una ventana de altura $N=\delta\Omega-\delta o\ge4$, sobre un fondo de cualquier nivel.
+Son equivalentes:
+\begin{enumerate}
+\item la ventana es generada y toda recta tiene tres puntos;
+\item hay un anillo de división $K$ tal que $[o,\Omega]$ es isomorfa, como conjunto ordenado, al
+retículo de todos los subespacios de $K^N$.
+\end{enumerate}
+\end{teo}
+\Lean{EspAf.isoTotal, nivel\_dim, ventana\_de\_subespacios, veblen\_young}
+\begin{proof}[Idea]
+De 1 a 2: a $y$ se le asocia el subespacio de $K\times V$ generado por los pares $(1,P)$, con $P$ punto
+afín de $y$, y $(0,v)$, con $v$ un vector de la dirección de $y$. El Teorema~\ref{H.T espacio Kn} da que es
+un isomorfismo, y $\dim(K\times V)=n+1=N$. De 2 a 1: en una cadena máxima de subespacios la dimensión
+sube $N$ veces en uno y el nivel sube en total $N$, así que nivel y dimensión coinciden salvo la
+constante $\delta o$; un vector fuera de un subespacio da el punto que falta, y entre las rectas
+generadas por $x$ y por $y$ está la generada por $x+y$.
+\end{proof}
+
+\begin{prop}[Con orden y continuidad, $\R^n$] \label{H.P Rn}
+Si valen (O1) y (O2) y la recta $O\Up E$ cumple Dedekind, entonces $K\cong\R$ y los puntos afines son
+$\R^n$, con sus rectas y sus subespacios afines, en cualquier nivel.
+\end{prop}
+\Lean{EspAf.espacio\_de\_anillo, espacio\_Rn}
+
+\begin{prop}[En el modelo lineal] \label{H.P lin Kn}
+Sea $\K$ un cuerpo. Para todo $m\in\Z$ y todo $N\ge0$ hay en $\Lin\K$ una ventana de altura $N$ sobre un
+fondo de nivel $m$. En toda ventana de $\Lin\K$ de altura $n+1\ge4$, en cualquier nivel, también
+negativo, el anillo $K$ es isomorfo a $\K$ y los puntos afines son $\K^n$, con sus rectas y sus
+subespacios afines. En particular, en $\Lin\R$ son $\R^n$.
+\end{prop}
+\Lean{lin\_ventanas\_en\_todo\_nivel, lin\_ventana\_Kn, lin\_espacio\_Kn}
+
+\begin{obs}
+No se agrega ningún axioma. Ser generada y tener tres puntos por recta son propiedades de la ventana,
+y el Teorema~\ref{H.T vy completo} dice que no se puede pedir menos. Para $n=2$ hay que suponer
+Desargues: hay ventanas-plano que no lo cumplen en todo nivel (Teorema~\ref{H.T nodes}). Para $n=1$ la
+ventana es una recta sola, y sus niveles no determinan una suma ni un producto.
+\end{obs}
+
+
+\subsection{Los anillos de fondos y alturas distintos}\label{H.S anillos fondos}
+
+El Teorema~\ref{H.T vy completo} da coordenadas a cada ventana por separado. Aquí se comparan los
+anillos de dos ventanas cualesquiera: sobre el mismo fondo o sobre fondos distintos, con la misma altura
+o con otra. La respuesta depende de una sola propiedad del modelo. Si toda recta tiene tres puntos, hay un único
+anillo para todos los fondos y todos los niveles. Si no, puede haber varios, aun sobre el mismo fondo.
+
+\begin{defi}[Ventana coordenada] \label{H.D coordenada}
+Sea $D$ un anillo de división. La ventana $[o,\Omega]$, de altura $N=\delta\Omega-\delta o$, está
+\textit{coordenada por $D$} si es isomorfa, como conjunto ordenado, al retículo de los subespacios de $D^N$.
+\end{defi}
+\Lean{Coord, Coord.altura\_eq}
+
+\noindent Por el Teorema~\ref{H.T vy completo}, con $N\ge4$ esto equivale a que la ventana sea generada y
+tenga tres puntos por recta. Con $N=3$ lo cumplen las ventanas-plano generadas, con tres puntos por recta, que cumplen Desargues
+(\lean{EspAf.isoTotal} y \lean{EspAf.dim\_total} con $n=2$).
+
+\begin{teo}[El orden de la ventana determina su anillo] \label{H.T anillo orden}
+Si $[o,\Omega]$ tiene altura al menos $3$ y está coordenada por $D$ y por $D'$, entonces $D\cong D'$. Más
+en general, si $V$ es un espacio vectorial a izquierda sobre $D$ con tres vectores independientes y sus
+subespacios forman el mismo orden que los de un espacio $V'$ sobre $D'$, entonces $D\cong D'$.
+\end{teo}
+\Lean{anillo\_de\_orden, Coord.unico}
+\begin{proof}
+Es la parte del teorema fundamental de la geometría proyectiva que se necesita aquí. Sea $e$ el isomorfismo de orden, y
+sean $x,y,z$ independientes con $e\gen{x}=\gen{x'}$. Para cada $y$ independiente de $x$ hay un único $y'$
+con $e\gen{y}=\gen{y'}$ y $e\gen{x+y}=\gen{x'+y'}$. Si $x,y,z$ son independientes, $(y+z)'=y'+z'$, porque
+$\gen{x+y+z}$ es el corte de $\gen{x+y}\Up\gen{z}$ con $\gen{x+z}\Up\gen{y}$, y $\gen{y+z}$ el de
+$\gen{y}\Up\gen{z}$ con $\gen{x+y+z}\Up\gen{x}$. Entonces $(ay)'=\sigma(a)\,y'$, y $\sigma(a)$ es el mismo
+para $y$ y para $z$, porque $\gen{a(y+z)}=\gen{y+z}$. De ahí $\sigma(ab)=\sigma(a)\sigma(b)$. Para la suma se
+escribe $(a+b)y=(ay+z)+(by-z)$, que son independientes con $x$ si $a+b\ne0$. Todo punto de
+$\gen{x'}\Up\gen{y'}$ viene de uno de $\gen{x}\Up\gen{y}$, así que $\sigma$ es biyectiva.
+\end{proof}
+
+\noindent Dentro de una ventana de altura al menos $4$ esto da otra vez el Teorema~\ref{H.T anillo unico}, que además
+dice cuál es el isomorfismo.
+
+\begin{prop}[Subventanas, solapes y traslados] \label{H.P solape}
+\begin{enumerate}
+\item[(a)] Si $[o,\Omega]$ está coordenada por $D$, toda ventana $[a,b]$ con $o\,u\,a\,u\,b\,u\,\Omega$
+también.
+\item[(b)] Si dos ventanas coordenadas por $D_1$ y $D_2$ contienen una misma ventana de altura al menos
+$3$, entonces $D_1\cong D_2$.
+\item[(c)] Si $\exists m(a,b)$, $[a\Dn b,a]$ está coordenada por $D$ si y solo si lo está $[b,a\Up b]$.
+\end{enumerate}
+\end{prop}
+\Lean{Coord.sub, Coord.altura, solape, Coord.traslado}
+\begin{proof}[Idea]
+(a) Los subespacios entre $U$ y $W$ son los de $W/U$. (b) sale de (a) y del
+Teorema~\ref{H.T anillo orden}. (c) $x\mapsto x\Up b$ e $y\mapsto a\Dn y$ son inversas una de otra, por el Ax4.
+\end{proof}
+
+\subsubsection*{Sobre el mismo fondo basta un punto}
+
+\begin{defi}[Puntos enlazados] \label{H.D enlace}
+Dos puntos $p,q$ sobre $o$ están \textit{enlazados} si $p=q$ o si la recta $p\Up q$ tiene un tercer punto.
+\end{defi}
+\Lean{Enl, tres\_iff}
+
+\begin{lema} \label{H.L enlace}
+Sobre cada fondo, estar enlazados es una relación de equivalencia. Si $[o,\Omega_1]$ y $[o,\Omega_2]$ son
+generadas y con tres puntos por recta, y un punto de una está enlazado con un punto de la otra, entonces
+$[o,\Omega_1\Up\Omega_2]$ es generada y con tres puntos por recta.
+\end{lema}
+\Lean{Enl.trans, generada\_sup, union}
+\begin{proof}
+\textit{Transitividad.} Sean $X$ un tercer punto de $A\Up P$ e $Y$ uno de $P\Up B$, con $A\ne B$ (si $P=A$ o $P=B$ no hay nada que
+probar). Si $P$ está en $A\Up B$, es
+el tercer punto. Si no, $A,B,P$ generan un plano y, por el Ax4, las rectas distintas $X\Up Y$ y $A\Up B$ se cortan
+en un punto. Ese punto no es $A$: si $A$ estuviera en $X\Up Y$, esa recta sería $A\Up P$ y tendríamos $Y=P$. Igual
+con $B$.
+
+\textit{Unión.} Es generada porque un objeto que contiene todos los puntos de las dos contiene a $\Omega_1$ y a
+$\Omega_2$. Sea $Q$ un punto de $\Omega_1\Up\Omega_2$ que no está en ninguna de las dos. Por el Ax4,
+$(Q\Up\Omega_1)\Dn\Omega_2$ está un nivel por encima de $\Omega_1\Dn\Omega_2$, así que contiene un punto $B$
+que no está en $\Omega_1$, y la recta $Q\Up B$ corta a $\Omega_1$ en un punto $A$. Los puntos $A$, $B$ y $Q$ son
+distintos y están en una recta: $Q$ está enlazado con $A$. Por la transitividad, todos los puntos están enlazados.
+\end{proof}
+
+\begin{teo}[Mismo fondo] \label{H.T mismo fondo}
+Sean $[o,\Omega_1]$ y $[o,\Omega_2]$ de altura al menos $3$, coordenadas por $D_1$ y $D_2$. Si tienen un punto
+en común, o un punto de una está enlazado con uno de la otra, entonces $D_1\cong D_2$. Por lo tanto, si
+$D_1\not\cong D_2$, entonces $\Omega_1\Dn\Omega_2\cong o$ y toda recta que une un punto de una con uno de la
+otra tiene exactamente esos dos puntos.
+\end{teo}
+\Lean{mismo\_fondo, mismo\_fondo\_distintos}
+\begin{proof}
+Si $\Omega_1\Up\Omega_2$ tiene altura $3$, las dos ventanas son la misma y basta el
+Teorema~\ref{H.T anillo orden}. Si tiene altura $4$ o más, por el Lema~\ref{H.L enlace} y el
+Teorema~\ref{H.T vy completo} está coordenada por un $K$, y la Proposición~\ref{H.P solape} da
+$D_1\cong K\cong D_2$.
+\end{proof}
+
+\begin{coro}[Fondos distintos] \label{H.C criterio}
+Sean $[o_1,\Omega_1]$ y $[o_2,\Omega_2]$ coordenadas por $D_1$ y $D_2$, con fondos y alturas cualesquiera, y sea
+$j$ encima de $o_1$ y de $o_2$ con $\delta(j\Up\Omega_i)\ge\delta j+3$. Si un punto sobre $j$ de
+$j\Up\Omega_1$ está enlazado con uno de $j\Up\Omega_2$, entonces $D_1\cong D_2$. No hace falta que $o_1$ y
+$o_2$ tengan cota inferior común.
+\end{coro}
+\Lean{desde, criterio\_general}
+\begin{proof}
+Por la Proposición~\ref{H.P solape}, partes (a) y (c), $[j,j\Up\Omega_i]$ está coordenada por $D_i$. Se aplica el
+Teorema~\ref{H.T mismo fondo} sobre $j$.
+\end{proof}
+
+\begin{prop}[Mismo techo] \label{H.P mismo techo}
+Si $[o_1,\Omega]$ y $[o_2,\Omega]$, de altura al menos $3$, están coordenadas por $D_1$ y $D_2$, si existe
+$m(o_1,o_2)$ y si hay un $H$ con $o_1uH$, $o_2uH$, $Hu\Omega$ y $\delta H=\delta\Omega-1$, entonces
+$D_1\cong D_2$.
+\end{prop}
+\Lean{dual\_ventana, mismo\_techo, mismo\_techo\_general}
+\begin{proof}[Idea]
+El orden dual de una ventana generada con tres puntos por recta también lo es: los complementos dan los
+hiperplanos que faltan, y el tercer hiperplano por $A\Dn B$ sale del tercer punto de una recta complementaria. Se aplica
+el Lema~\ref{H.L enlace} al dual.
+\end{proof}
+
+\subsubsection*{Con tres puntos por recta hay un solo anillo}
+
+\begin{defi}[Modelo grueso] \label{H.D grueso}
+Un modelo es \textit{grueso} si, sobre todo fondo de cualquier nivel, dos puntos cualesquiera están enlazados: toda
+recta que une dos puntos tiene un tercero.
+\end{defi}
+\Lean{Grueso}
+
+\noindent Es una propiedad de cada modelo, no un axioma. $\Lin\K$, $\Af\K$ y $\Dos\,\K$ son gruesos; el
+Teorema~\ref{H.T dos anillos} da un modelo que no lo es.
+
+\begin{teo}[Un solo anillo para todo el modelo] \label{H.T un anillo}
+En todo modelo grueso del sistema mínimo hay un anillo de división $K$, único salvo isomorfismo, tal que
+\emph{toda} ventana generada $[o,\Omega]$, sobre un fondo de cualquier nivel y de cualquier altura $N$, es el
+retículo de los subespacios de $K^N$.
+\end{teo}
+\Lean{punto\_fuera, agranda, Tiene.sube, anillos\_iguales, anillo\_del\_modelo, anillo\_del\_modelo\_minimo}
+\begin{proof}
+\textit{Ventanas grandes.} El Ax3.b dice justamente que, para toda ventana $[o,\Omega]$, hay un punto sobre $o$ que no está en
+$\Omega$. Agregando puntos, toda ventana generada está contenida en una generada de altura tan grande como se quiera, que
+tiene tres puntos por recta porque el modelo es grueso. Por el Teorema~\ref{H.T vy completo} está coordenada, y
+por la Proposición~\ref{H.P solape} el anillo no cambia al agrandar.
+
+\textit{Subir un nivel.} Sea $o'$ con $o\,u\,o'$ y $\delta o'=\delta o+1$. Entonces $o'$ es un punto sobre $o$, así que
+está en una ventana grande $[o,\Omega]$, y $[o',\Omega]$ es una subventana suya: sobre $o$ y sobre $o'$ el anillo es el
+mismo.
+
+\textit{Fondos cualesquiera.} Dados $o_1$ y $o_2$, se sube nivel por nivel de cada uno a $o_1\Up o_2$, que siempre existe.
+Ahí se comparan dos ventanas sobre el mismo fondo, contenidas en una sola ventana grande.
+\end{proof}
+
+\begin{coro} \label{H.C un anillo modelos}
+En $\Lin\K$, $\Af\K$ y $\Dos\,\K$ toda ventana de altura $N$, en cualquier nivel, es el retículo de los subespacios
+de $\K^N$; para $\Lin\K$ precisa la Proposición~\ref{H.P lin Kn}, ahora para toda altura. En $\Af\K$ y $\Dos\,\K$ esto incluye fondos
+sin cota inferior común.
+\end{coro}
+\Lean{lin\_coord, afin\_coord, dosH\_coord, grueso\_clase\_lin, grueso\_clase\_afin, grueso\_clase\_dosH}
+
+\subsubsection*{Modelos con dos anillos}
+
+\begin{teo}[Dos anillos sobre el mismo fondo] \label{H.T dos anillos}
+Sean $\K_1$ y $\K_2$ cuerpos. $\Lin\K_1\times\Lin\K_2$ (Modelo~\ref{M.dosanillos}), con el orden coordenada a coordenada y
+$\delta(A_1,A_2)=\delta A_1+\delta A_2$, cumple el sistema mínimo, todo par tiene $m$ y todas sus ventanas son
+generadas. Para todo $d\in\Z$, positivo o negativo, y todos $N_1,N_2$ hay un fondo $o$ de nivel $d$ y ventanas
+$[o,\Omega_1]$, $[o,\Omega_2]$ de alturas $N_1$ y $N_2$, coordenadas por $\K_1$ y por $\K_2$. Si
+$\K_1\not\cong\K_2$ y $N_1,N_2\ge3$, ningún anillo coordena las dos.
+\end{teo}
+\Lean{dosAnillos\_minimo, generada\_red, dos\_anillos, dos\_anillos\_distintos, no\_grueso, ejemplo\_real\_complex}
+\begin{proof}
+El producto de dos retículos graduados modulares sin bordes también lo es. Con $o=(a,b)$ se toman
+$\Omega_1=(A,b)$ y $\Omega_2=(a,B)$: $[o,\Omega_1]$ es $[a,A]$ en $\Lin\K_1$ y $[o,\Omega_2]$ es $[b,B]$ en
+$\Lin\K_2$. Lo último es el Teorema~\ref{H.T anillo orden}.
+\end{proof}
+
+\noindent Por ejemplo, en $\Lin\R\times\Lin\mathbb C$ hay, sobre un mismo fondo de nivel $-5$, un espacio con anillo $\R$ y
+otro con anillo $\mathbb C$. Una recta que une un punto de uno con uno del otro tiene solo dos puntos, como dice el
+Teorema~\ref{H.T mismo fondo}. En consecuencia, \emph{«tres puntos por recta» no se deduce del
+sistema mínimo}, ni siquiera cuando todas las ventanas son generadas.
+
+La altura $3$ de la Proposición~\ref{H.P solape}\,(b) tampoco se puede bajar (Teorema~\ref{H.T solape chico}). Los
+modelos que lo muestran se construyen con el teorema siguiente; en ellos la ventana que contiene a las dos no es generada.
+
+\begin{teo}[Toda ventana modular aparece] \label{H.T ventana arbitraria}
+Sea $G$ un retículo con mínimo y máximo y una función de nivel $r:G\to\Z$ estrictamente creciente, sin huecos y con
+$r(a\Up b)+r(a\Dn b)=r(a)+r(b)$. Entonces $G\times\Zfin$, con el orden coordenada a coordenada y
+$\delta(g,w)=r(g)+\sum_i w_i$, cumple el sistema mínimo, y para todo $d\in\Z$ tiene una ventana isomorfa a $G$ con
+fondo de nivel $d$.
+\end{teo}
+\Lean{modelo\_de\_orden, ventana\_arbitraria}
+\begin{proof}
+Es la receta del Teorema~\ref{A.T receta}. El Ax2 y el Ax4 se leen coordenada a coordenada, y no hay pares sin $m$.
+Para el Ax3, dados $A=(g,w)$ y $B=(g',w')$, se toma una coordenada $i$ fuera de los soportes de $w$ y de $w'$:
+$C=(g',w'-e_i)$ es un predecesor de $B$ y $A$ no está debajo de $C$, porque $w_i=0>-1$; $D=(g,w+e_i)$ es un sucesor
+de $A$ que no está debajo de $B$, porque $1>0=w'_i$. No se usa ningún complemento en $G$. (En Lean se verifica la forma
+Ax3$^+$, equivalente por el Corolario~\ref{6.C sistema Ax3}.) La ventana es la
+de los $(g,w)$ con $w$ fijo.
+\end{proof}
+
+\noindent Así, el sistema mínimo no impone a una ventana ninguna ley de orden aparte de la modular. Lo que da las
+coordenadas es ser generada y tener tres puntos por recta.
+
+\begin{teo}[Solapes de altura $1$ y $2$] \label{H.T solape chico}
+Sean $D_1$ y $D_2$ anillos de división, $d\in\Z$ y $N_1,N_2\ge3$.
+\begin{enumerate}
+\item[(a)] Hay un modelo del sistema mínimo con ventanas $[o_1,\Omega_1]$ y $[o_2,\Omega_2]$ de alturas $N_1$ y
+$N_2$, coordenadas por $D_1$ y $D_2$, con $o_1\,u\,o_2\,t\,\Omega_1\,u\,\Omega_2$ y $\delta o_1=d$: tienen en común un
+paso.
+\item[(b)] Si $D_1$ y $D_2$ tienen el mismo cardinal, hay un modelo igual con
+$\delta\Omega_1=\delta o_2+2$: tienen en común una ventana de altura $2$.
+\item[(c)] Si dos ventanas coordenadas por $D_1$ y $D_2$ tienen en común una ventana de altura $2$, $D_1$ y $D_2$
+tienen el mismo cardinal.
+\end{enumerate}
+\end{teo}
+\Lean{Pega, Pega.pareja, Pega.isoA, Pega.isoB, solape\_modelo, solape\_uno, medio\_dos, solape\_dos, solape\_dos\_cardinal, solape\_dos\_finito, ejemplo\_solape\_dos}
+\begin{proof}
+\textit{El pegado.} Sean $L_1$ y $L_2$ los retículos de subespacios de $D_1^{N_1}$ y $D_2^{N_2}$, $X\in L_1$ de
+codimensión $h$ y $Y\in L_2$ de dimensión $h$, y $\varphi$ un isomorfismo de orden de $\{U\in L_1:X\subseteq U\}$ en
+$\{W\in L_2:W\subseteq Y\}$. Se pone $L_2$ encima de $L_1$, identificando cada $U\supseteq X$ con $\varphi(U)$
+(construcción de Hall y Dilworth). Para $U\in L_1$ y $W\in L_2$ con $W\not\subseteq Y$, $U$ está debajo de $W$ si
+$\varphi(U+X)\subseteq W$. El resultado $G$ es un retículo. Si $U'=\varphi^{-1}(W\cap Y)$, el ínfimo de $U$ y $W$ es
+$U\cap U'$ y el supremo es $\varphi(U+X)+W$. La fórmula de los niveles vale porque
+$(U+X)\cap U'=X+(U\cap U')$, que es la ley modular en $L_1$. Los demás pares están en $L_1$ o en $L_2$. Entonces $G$ cumple
+las hipótesis del Teorema~\ref{H.T ventana arbitraria}, y $L_1$ y $L_2$ son ventanas de $G$ con la parte común
+$\{U:X\subseteq U\}$, de altura $h$.
+
+\textit{El isomorfismo $\varphi$.} Esa parte común es el orden de los subespacios de $D_1^h$ y también el de los de
+$D_2^h$; por la Proposición~\ref{H.P solape}\,(a), lo mismo pasa con la parte común de altura $h$ de dos ventanas
+coordenadas por $D_1$ y $D_2$ en cualquier modelo. Para $h=1$ son
+dos objetos, y $\varphi$ existe siempre: es (a). Para $h=2$ son el mínimo, el máximo y las rectas de $D_1^2$, que son
+$\gen{(0,1)}$ y las $\gen{(1,a)}$ con $a\in D_1$, sin más relaciones entre ellas. Por lo tanto $\varphi$ existe si y solo si
+hay una biyección entre $D_1$ y $D_2$ más un elemento cada uno, es decir, si tienen el mismo cardinal: son (b) y (c).
+\end{proof}
+
+\noindent Por ejemplo, hay un modelo con ventanas de altura $4$ de anillos $\R$ y $\mathbb C$, la primera entre los niveles $-7$
+y $-3$ y la segunda entre $-5$ y $-1$, con una ventana común de altura $2$ entre $-5$ y $-3$. Con altura $3$ en común ya no es
+posible. Si $D_1$ y $D_2$ son finitos, el solape de altura $2$ sí los hace isomorfos, porque un cuerpo finito está determinado por su
+número de elementos.
+
+\subsubsection*{Bajo el mismo techo, sin cota inferior común}
+
+La Proposición~\ref{H.P mismo techo} pide que exista $m(o_1,o_2)$. Con el Ax5 esa hipótesis sobra, salvo en un solo
+caso: dos planos cuyos fondos son \nsnombre.
+
+\begin{lema}[Un sucesor con $m$] \label{H.L sucesor m}
+Con Ax2, Ax4 y Ax5: si $\nexists m(a,b)$, hay un sucesor $b'$ de $b$ con $b'\,u\,a\Up b$ y $\exists m(a,b')$.
+\end{lema}
+\Lean{sucesor\_con\_m}
+\begin{proof}
+Por el Ax5 hay $Cua$ y $Dub$ con $\delta C=\delta D$, sin $m(C,D)$ y con $\delta(C\Up D)=\delta C+1$. Sea $b'=b\Up C$, que es
+$b\Up(C\Up D)$. El objeto $b\Dn(C\Up D)$ está encima de $D$ y no es $C\Up D$, porque $C$ no está debajo de $b$; entonces es del nivel de
+$D$, y el Ax4 da $\delta b'=\delta b+1$. Además $C$ está debajo de $a$ y de $b'$.
+\end{proof}
+
+\begin{teo}[Mismo techo] \label{H.T mismo techo}
+Sean $[o_1,\Omega]$ y $[o_2,\Omega]$ de alturas $N_1,N_2\ge3$, coordenadas por $D_1$ y $D_2$, con un hiperplano común: hay un $H$
+con $o_1uH$, $o_2uH$, $Hu\Omega$ y $\delta H=\delta\Omega-1$. Entonces $D_1\cong D_2$, salvo quizá si se cumplen a la vez
+\[
+N_1=N_2=3,\qquad \nexists m(o_1,o_2),\qquad \delta(o_1\Up o_2)=\delta o_1+1=\delta o_2+1,
+\]
+es decir, si las ventanas son dos planos y sus fondos son distintos y \nsnombre. En ese caso $D_1$ y $D_2$ tienen el mismo cardinal; si
+son finitos, también $D_1\cong D_2$.
+\end{teo}
+\Lean{mismo\_techo\_alto, mismo\_techo\_tres, mismo\_techo\_total, mismo\_techo\_finito, mismo\_techo\_minimo}
+\begin{proof}
+Si existe $m(o_1,o_2)$ es la Proposición~\ref{H.P mismo techo}. Si no, sea $o_2'$ el sucesor de $o_2$ del
+Lema~\ref{H.L sucesor m}, que tiene $m$ con $o_1$ y cumple $o_2'\,u\,o_1\Up o_2\,u\,H$.
+
+\textit{$N_2\ge4$.} La ventana $[o_2',\Omega]$ tiene altura $N_2-1\ge3$ y está coordenada por $D_2$
+(Proposición~\ref{H.P solape}.a). La Proposición~\ref{H.P mismo techo}, aplicada a $o_1$ y $o_2'$, da $D_1\cong D_2$.
+El caso $N_1\ge4$ es igual.
+
+\textit{$N_1=N_2=3$ y $\delta(o_1\Up o_2)=\delta o_1+2$.} Ahora $[o_2',\Omega]$ tiene altura $2$, pero sigue siendo generada y con tres
+puntos por recta. Sea $x=o_1\Dn o_2'$. Como $o_1\Up o_2'\cong o_1\Up o_2$, el Ax4 da $\delta x=\delta o_1-1$, así que $[x,\Omega]$
+tiene altura $4$. Por el Lema~\ref{H.L enlace} aplicado al orden dual, $[x,\Omega]$ es generada y con tres puntos por recta. Por el
+Teorema~\ref{H.T vy completo} está coordenada, y su anillo es $D_1$ porque contiene a $[o_1,\Omega]$. Las ventanas
+$[x,\Omega]$ y $[o_2,\Omega]$ están en el caso anterior.
+
+\textit{Lo que queda.} Como $o_1\Up o_2\,u\,H$, solo falta $N_1=N_2=3$ con $\delta(o_1\Up o_2)=\delta o_1+1$. Ahí las dos ventanas
+tienen en común $[o_1\Up o_2,\Omega]$, de altura $2$, y se aplica el Teorema~\ref{H.T solape chico}.(c).
+\end{proof}
+
+\begin{teo}[La excepción existe] \label{H.T excepcion techo}
+Sean $D_1$ y $D_2$ anillos de división con el mismo cardinal y $d\in\Z$. Hay un modelo del sistema mínimo con dos ventanas
+$[o_1,\Omega]$ y $[o_2,\Omega]$ de altura $3$, coordenadas por $D_1$ y $D_2$, con un hiperplano común,
+$\delta o_1=\delta o_2=d$, $\nexists m(o_1,o_2)$ y $\delta(o_1\Up o_2)=d+1$.
+\end{teo}
+\Lean{PegaT, PegaT.sup\_ex, PegaT.inf\_ex, PegaT.par\_ex, PegaT.isoA, PegaT.isoB, modelo\_de\_pega, techo\_modelo, ejemplo\_techo}
+\begin{proof}
+\textit{El pegado por arriba.} Sean $L_1$ y $L_2$ los retículos de subespacios de $D_1^3$ y $D_2^3$, y $X\in L_1$, $Y\in L_2$ de dimensión
+$1$. Los subespacios que contienen a $X$ forman el orden de los subespacios de $D_1^2$, y los que contienen a $Y$, el de $D_2^2$. Como
+$D_1$ y $D_2$ tienen el mismo cardinal, hay un isomorfismo de orden $\varphi$ entre esas dos partes (prueba del
+Teorema~\ref{H.T solape chico}). Sea $G$ la unión de $L_1$ y $L_2$ en la que cada $U\supseteq X$ se identifica con $\varphi(U)$.
+Un $W\in L_2$ que no contiene a $Y$ está debajo de $U\in L_1$ si $X\subseteq U$ y $W\subseteq\varphi(U)$. Un $U\in L_1$ que no contiene a $X$ no
+está debajo de ningún $W\in L_2$ que no contenga a $Y$, ni tiene cota inferior común con él.
+
+\textit{Los axiomas.} Toda pareja de $G$ tiene supremo: el de $U$ y $W$ es $U+\varphi^{-1}(W+Y)$. Si dos objetos tienen cota inferior común, los
+dos están en $L_1$ o los dos en $L_2$, y ahí hay ínfimo y vale la fórmula de los niveles. Si no la tienen, uno está encima
+del mínimo $0_1$ de $L_1$ y el otro encima del mínimo $0_2$ de $L_2$. Estos dos son del mismo nivel, no tienen cota inferior común y su supremo es
+$X=\varphi^{-1}(Y)$, un nivel más arriba: $0_1$ y $0_2$ son \nsnombre, que es lo que pide el Ax5. Por la receta del
+Teorema~\ref{A.T receta}, $G\times\Zfin$ cumple el sistema mínimo.
+
+\textit{Las ventanas.} Con $w\in\Zfin$ de suma $d$, se toman $o_1=(0_1,w)$, $o_2=(0_2,w)$ y $\Omega=(D_1^3,w)$. Entonces $[o_i,\Omega]$ es $L_i$,
+$o_1\Up o_2=(X,w)$, y todo subespacio de dimensión $2$ que contiene a $X$ da un hiperplano común.
+\end{proof}
+
+\noindent Por ejemplo, hay un modelo con dos planos de anillos $\R$ y $\mathbb C$ que tienen los fondos en el nivel $-5$ y el mismo techo en
+el nivel $-2$. Comparten el haz de rectas que pasan por un punto, de altura $2$. Con altura $4$ en una de las dos ventanas ya no es posible.
+
+Con alturas al menos $4$ tampoco hace falta que el hiperplano sea el mismo. Es el dual del Teorema~\ref{H.T mismo fondo}, sin pedir
+cota inferior común de los fondos.
+
+\begin{prop}[Hiperplanos enlazados] \label{H.P techo enlazado}
+Sean $[o_1,\Omega]$ y $[o_2,\Omega]$ de alturas al menos $4$, coordenadas por $D_1$ y $D_2$, y sean $H_1\ne H_2$ de nivel $\delta\Omega-1$ con
+$o_iuH_iu\Omega$. Si existe $m(H_1,H_2)$ y hay un tercer objeto de nivel $\delta\Omega-1$ entre $H_1\Dn H_2$ y $\Omega$, entonces
+$D_1\cong D_2$.
+\end{prop}
+\Lean{haz, baja\_a\_haz, techo\_enlazados}
+\begin{proof}
+Sea $k=H_1\Dn H_2$, de nivel $\delta\Omega-2$. La ventana $[k,\Omega]$ es generada y con tres puntos por recta. Si existe $m(o_1,k)$, sea
+$x_1=o_1\Dn k$. Si no, sea $x_1=o_1'\Dn k$, donde $o_1'$ es el sucesor de $o_1$ del Lema~\ref{H.L sucesor m}; $o_1'$ no está debajo
+de $k$, porque $o_1$ no lo está. En los dos casos $[x_1,\Omega]$ tiene altura al menos $4$ y, por el Lema~\ref{H.L enlace} dual con el hiperplano común $H_1$, está
+coordenada por $D_1$. Igual se obtiene $x_2uk$ con anillo $D_2$. Como $x_1$ y $x_2$ están debajo de $k$, tienen el hiperplano común
+$H_1$, y se aplica el Teorema~\ref{H.T mismo techo}.
+\end{proof}
+
+\begin{obs}[Resumen] \label{H.O resumen anillos}
+Sean dos ventanas de altura al menos $3$, coordenadas por $D_1$ y $D_2$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{6.2cm}|p{6.6cm}|}
+\hline
+\textbf{Qué tienen en común} & \textbf{Qué se puede decir} \\ \hline
+El modelo es grueso (nada más) & $D_1\cong D_2$ \\ \hline
+Una ventana de altura $\ge3$ & $D_1\cong D_2$ \\ \hline
+El fondo y un punto & $D_1\cong D_2$ \\ \hline
+El techo y un hiperplano & $D_1\cong D_2$, salvo la fila siguiente \\ \hline
+El techo y un hiperplano, dos planos con fondos \nsnombre\ sin $m$ & solo el mismo cardinal \\ \hline
+Solo el fondo & pueden ser distintos \\ \hline
+Una ventana de altura $2$ & solo el mismo cardinal \\ \hline
+Un paso (altura $1$) & pueden ser distintos \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent No se agrega ningún axioma, y todo vale con fondos de cualquier nivel. La compatibilidad del orden y de la
+congruencia entre fondos se puede plantear así, en un modelo grueso, sobre un solo anillo $K$.
+\end{obs}
+
+\subsection{La congruencia en coordenadas} \label{H.S congruencia}
+
+Para no confundirla con la congruencia $\cong$ de la teoría, llamamos \emph{igualdad métrica} a la
+congruencia de Hilbert: una relación $AB\equiv CD$ entre segmentos y otra entre ángulos que cumplen
+sus axiomas III.1 a III.5. No es un axioma del sistema, sino un dato adicional, como la separación.
+En esta subsección se determina qué parte de ese dato queda fijada por el anillo de coordenadas.
+
+Sea $\pi$ un plano desarguesiano con recta impropia $h$ sobre un fondo $o$ de cualquier nivel
+$\delta o\in\Z$, y supongamos (O1) y (O2). Sean $O\ne E$ puntos afines y $K$ el anillo de división
+ordenado de la recta $O\Up E$ (Teorema~\ref{H.T anillo ordenado}). ``Entre'' es la relación del grupo
+II; en coordenadas, $B$ está entre $A$ y $D$ si y solo si $B=A+t(D-A)$ con $0<t<1$ en $K$. Un anillo
+ordenado es \emph{pitagórico} si toda suma de dos cuadrados es un cuadrado. De los axiomas III se
+toman las formas de Hilbert; la transitividad de la igualdad de ángulos se incluye en III.4, como en su
+primera edición.
+
+\begin{teo}[El grupo III en coordenadas] \label{H.T congruencia}
+El plano $\pi$ admite una igualdad métrica con III.1--III.5 si y solo si $K$ es conmutativo y
+pitagórico. En una ventana generada con $\delta\Omega\ge\delta o+4$ y tres puntos por recta esto vale
+en todo plano y en cualquier nivel.
+\end{teo}
+\Lean{entre\_iff, conmutativo, pitagorico, existe\_III, congruencia\_iff, congruencia\_en\_ventana}
+
+\begin{proof}[Idea]
+\emph{Del grupo III al anillo.} De III.1--III.5 se obtienen los criterios de triángulos y la igualdad
+de los ángulos alternos entre paralelas; por eso la igualdad métrica es invariante por traslaciones y
+la de segmentos, por homotecias. Se obtienen también la unicidad de la perpendicular, la igualdad de
+los ángulos rectos y un marco ortonormal $e,f$, y que la aplicación lineal que lleva un marco
+ortonormal a otro igual conserva las longitudes. Sea $u=ae+bf$ unitario, es decir, igual a $e$. Las diagonales del
+rombo de lados $e$ y $u$ son perpendiculares, lo que da un $x\in K$ con $b=x(1+a)$ y $1-a=xb$; de ahí
+$ab=ba$ y $a^2+b^2=1$. Si $u'=ce+df$ también es unitario, lo es $(ac-bd)\,e+(ad+bc)\,f$, y comparar su
+inverso, calculado de dos maneras, da $ac-bd=ca-db$ y $ad+bc=da+cb$. Cambiando $d$ por $-d$ se concluye
+que $a,b$ conmutan con $c,d$. Para todo $t\in K$ hay $k>0$ tal que $ke+ktf$ es unitario; como
+$t=k^{-1}(kt)$, dos elementos cualesquiera de $K$ conmutan, y $1+t^2=(k^{-1})^2$. No se usa
+Arquímedes.
+
+\emph{Del anillo al grupo III.} Dada una base $e,f$, se declara $AB\equiv CD$ si $B-A$ y $D-C$ tienen
+igual $x^2+y^2$, e iguales los ángulos con igual cotangente
+$\langle u,w\rangle/|\det(u,w)|$. III.2--III.5 son identidades en $K$, y III.1 pide
+dividir una longitud por otra, lo que exige que $x^2+y^2$ sea un cuadrado.
+\end{proof}
+
+\begin{prop}[Qué axioma pide qué propiedad] \label{H.P congruencia partes}
+\begin{itemize}
+\item[a)] Si $K$ es conmutativo, $\pi$ tiene una igualdad métrica con III.2, III.3, III.4 y III.5.
+\item[b)] En la igualdad métrica de una base, III.1 vale si y solo si $K$ es pitagórico.
+\item[c)] Toda igualdad métrica con III.1--III.5 es la de cualquiera de sus marcos ortonormales.
+\end{itemize}
+\end{prop}
+\Lean{sin\_transporte\_carta, Coo.sin\_transporte, Coo.transporte\_iff, representacion}
+
+El anillo dice, entonces, si \emph{hay} igualdad métrica. No dice \emph{cuál} es.
+
+\begin{teo}[El dato que queda es la perpendicularidad] \label{H.T congruencia dato}
+Supongamos que $\pi$ tiene una igualdad métrica con III.1--III.5.
+\begin{itemize}
+\item[a)] Hay otra igualdad métrica en $\pi$, también con III.1--III.5, que compara de manera
+distinta dos segmentos.
+\item[b)] Existe una involución $\iota$ sin puntos fijos de los puntos de $h$ tal que dos rectas
+afines son perpendiculares si y solo si $\iota$ lleva la dirección de una a la de la otra.
+\item[c)] Dos igualdades métricas con la misma $\iota$ coinciden en todos los segmentos y ángulos.
+\end{itemize}
+Las tres afirmaciones valen en cualquier nivel.
+\end{teo}
+\Lean{congruencia\_no\_unica, no\_invariante, ortogonalidad\_de\_III, iota\_determina, perp\_iff}
+
+\begin{proof}[Idea]
+a) Si $e,f$ es un marco ortonormal, el de la base $e,2f$ da otra igualdad métrica, en la que $e$ y $f$
+ya no son iguales. Por la misma razón, ninguna es invariante por todas las biyecciones lineales de
+$K^2$. b) $\iota$ lleva la dirección de $n$ a la de su perpendicular, que es única. c) Si
+$e,f$ es ortonormal para la primera, $e\perp f$ y $e+f\perp e-f$; lo mismo vale en la segunda, y
+la segunda relación da que $e$ y $f$ tienen igual longitud. Las dos comparten un marco ortonormal y se
+aplica la Proposición~\ref{H.P congruencia partes}\,c).
+\end{proof}
+
+\begin{coro}[Con continuidad] \label{H.C congruencia continuidad}
+Con Arquímedes en la recta de coordenadas, $\pi$ admite una igualdad métrica con III.1--III.5 si y solo
+si $K$ es pitagórico. Con Dedekind siempre la admite.
+\end{coro}
+\Lean{congruencia\_arq, congruencia\_completa}
+
+\begin{ejem} \label{H.E congruencia}
+En el plano $\Q^2$ no hay ninguna igualdad métrica con III.1--III.5, porque $1+1$ no es un cuadrado en
+$\Q$; sí la hay con III.2--III.5. En $\R^2$ las hay, y cada una queda fijada por su perpendicularidad.
+Por ejemplo, sobre el fondo $S_{-5}$ de $\Lin\R$ (nivel $-5$), en el plano $S_{-2}$ y con recta impropia
+$S_{-3}$, los puntos afines son objetos de nivel $-4$ que se describen con pares $(x,y)\in\R^2$, y la
+perpendicularidad usual es $\iota(\gen{(x,y)})=\gen{(-y,x)}$.
+\end{ejem}
+\Lean{no\_racional, si\_real}
+
+\begin{obs}
+Con esto, los grupos II, III y V de Hilbert se leen en el anillo de coordenadas así: con separación, $K$
+es ordenado; admite igualdad métrica si y solo si es además conmutativo y pitagórico; con Arquímedes
+es un subcuerpo de $\R$, y con Dedekind es $\R$. La transitividad de la igualdad de ángulos se
+deduce de los demás axiomas en las ediciones posteriores de Hilbert (resultado clásico, no
+formalizado aquí). Como el anillo de coordenadas de $\Lin\K$ es $\K$ (Teorema~\ref{H.T anillo LinK}), el
+Ejemplo~\ref{H.E congruencia} vale en los planos de $\Lin\Q$ y de $\Lin\R$, en todo nivel. La
+Subsección~\ref{H.S orden congruencia Kn} pasa del plano al espacio y prueba que las igualdades métricas de
+todos los planos de una ventana pueden elegirse compatibles entre sí.
+\end{obs}
+
+\subsection{Orden y congruencia en el espacio $K^n$} \label{H.S orden congruencia Kn}
+
+Las Subsecciones~\ref{H.S orden} y~\ref{H.S congruencia} leen el orden y la igualdad métrica en un plano.
+Aquí se leen en todo el espacio, con las notaciones de la Subsección~\ref{H.S espacio Kn}: una ventana
+generada $[o,\Omega]$ con tres puntos por recta, sobre un fondo de cualquier nivel $\delta o\in\Z$, con
+$\delta\Omega=\delta o+n+1$ y $n\ge2$; un hiperplano impropio $I$; el anillo de división $K$ de la recta
+$O\Up E$, y el espacio $V\cong K^n$ de los puntos afines. Si $n=2$ se supone Desargues; si $n\ge3$ es un
+teorema (Teorema~\ref{H.T vy}). Suponemos (O1) y (O2). No se agrega ningún axioma, y todo vale
+en cualquier nivel.
+
+\subsubsection*{Orden}
+
+\begin{teo}[Un solo orden para todo el espacio] \label{H.T orden Kn}
+$K$ es un anillo de división ordenado, con los puntos del lado de $E$ como positivos, y para puntos
+afines cualesquiera $A,B,D$ de la ventana:
+\[
+B\text{ está entre }A\text{ y }D\iff A\ne D\text{ y }B=A+t\,(D-A)\text{ con }0<t<1\text{ en }K.
+\]
+El orden de $K$ no depende de la recta ni del plano donde se mire.
+\end{teo}
+\Lean{EspAf.sep\_perspE, EspAf.razonE, EspAf.orden\_espacio}
+\begin{proof}[Idea]
+En la recta $O\Up E$ es el Teorema~\ref{H.T anillo ordenado}. La aplicación $A+x\,a\mapsto P+x\,b$ entre
+dos rectas afines, con los mismos coeficientes $x\in K$, es composición de perspectividades: una cambia
+la dirección $a$ por otra $b$ independiente y otra traslada la recta. Cada una ocurre en un plano, donde
+(O2) dice que conserva la separación. Así, ``entre'' en cualquier recta se lee con los coeficientes
+de $O\Up E$.
+\end{proof}
+
+\begin{teo}[Los dos lados de un objeto] \label{H.T lados Kn}
+Sean $y,z$ objetos de la ventana con $y\,u\,z$, $\delta z=\delta y+1$ e $y$ no contenido en $I$. Hay una
+función $s$ de los puntos afines en $K$ que, entre los de $z$, se anula justo en los de $y$, y dos puntos de $z$ fuera
+de $y$ tienen a $y$ entre ellos si y solo si $s$ toma en ellos signos opuestos. En consecuencia, $y$
+separa los demás puntos afines de $z$ en exactamente dos lados.
+\end{teo}
+\Lean{EspAf.coordenada\_lado, EspAf.dos\_lados\_objeto}
+
+\noindent Que $X$ e $Y$ tengan a $y$ entre ellos quiere decir que algún punto afín de $y$ está entre $X$ e $Y$. Con $z$ un plano e
+$y$ una recta es el axioma de Pasch; con $z=\Omega$ dice que cada hiperplano separa el espacio en dos
+semiespacios.
+\begin{proof}[Idea]
+Los puntos afines de $y$ forman un hiperplano afín de los de $z$ (Teorema~\ref{H.T espacio Kn}), y $s$ es
+su ecuación. Sobre el segmento de $X$ a $Y$, por el Teorema~\ref{H.T orden Kn}, $s$ vale
+$(1-t)\,s(X)+t\,s(Y)$ con $0<t<1$, que se anula para algún $t$ si y solo si los signos son opuestos.
+\end{proof}
+
+\begin{teo}[Las separaciones de una ventana son los órdenes de $K$] \label{H.T separaciones Kn}
+\begin{itemize}
+\item[a)] Si dos relaciones cumplen (O1) y (O2) y dan los mismos positivos en $K$, coinciden en todas las
+rectas sobre $o$ de la ventana, incluidas las que están en $I$.
+\item[b)] Para todo orden de $K$ que lo hace anillo de división ordenado hay una relación que cumple (O1)
+en todas las rectas y (O2) en todos los planos sobre $o$ de la ventana, y cuyos positivos son los de ese
+orden.
+\end{itemize}
+\end{teo}
+\Lean{EspAf.separacion\_unica, EspAf.puntosDe, EspAf.exists\_separacion}
+\begin{proof}[Idea]
+a) El orden da ``entre'' en las rectas afines, y ``entre'' junto con el punto impropio da la separación.
+A una recta de $I$ se llega desde una recta afín por una perspectividad. b) Los puntos de la ventana son
+los subespacios de dimensión $1$ de $K\times V$ (Teorema~\ref{H.T vy completo}). Se declara que
+$\gen u,\gen w$ separan a $\gen{pu+qw}$ y $\gen{p'u+q'w}$ si $p^{-1}q$ y $p'^{-1}q'$ tienen signos
+opuestos; se comprueba que no depende de los vectores elegidos, sin suponer que $K$ es conmutativo.
+\end{proof}
+
+\subsubsection*{Congruencia}
+
+Una \emph{igualdad métrica del espacio} es una relación entre segmentos y otra entre ángulos, de puntos
+afines cualesquiera de la ventana, con III.1--III.5. Los enunciados son los del plano salvo III.4, que en
+el espacio nombra el plano: dados un ángulo, una semirrecta $O'A'$ y un punto $C'$ fuera de su recta, en
+el plano $O'\Up A'\Up C'$ y del lado de $C'$ hay una única semirrecta que forma con $O'A'$ un ángulo igual
+al dado. Los segmentos y ángulos que se comparan pueden estar en planos distintos.
+
+\begin{teo}[El grupo III en el espacio] \label{H.T congruencia Kn}
+Son equivalentes:
+\begin{enumerate}
+\item el espacio admite una igualdad métrica con III.1--III.5;
+\item $K$ es conmutativo y pitagórico;
+\item algún plano de la ventana no contenido en $I$ admite una igualdad métrica con III.1--III.5;
+\item todos la admiten.
+\end{enumerate}
+Con Arquímedes en la recta de coordenadas equivalen a que $K$ sea pitagórico, y con Dedekind se cumplen
+siempre: los puntos afines son $\R^n$.
+\end{teo}
+\Lean{tieneIIIE\_iff, EspAf.espacio\_III, EspAf.espacio\_III\_plano, EspAf.espacio\_III\_arq,
+EspAf.espacio\_III\_completa}
+
+\begin{teo}[Toda igualdad métrica es la de una base] \label{H.T base Kn}
+Para toda igualdad métrica del espacio con III.1--III.5 hay una base de $V$ sobre $K$ en la que, con
+$\langle u,w\rangle=\sum u_iw_i$ y $N(u)=\langle u,u\rangle$:
+\begin{itemize}
+\item[a)] $AB\equiv CD$ si y solo si $N(B-A)=N(D-C)$;
+\item[b)] dos ángulos son iguales si y solo si coincide
+$\langle u,w\rangle\,|\langle u,w\rangle|\,/\,(N(u)N(w))$, donde $u,w$ son vectores en las direcciones de
+sus lados.
+\end{itemize}
+Si hay una igualdad métrica, hay otra que compara de manera distinta dos segmentos.
+\end{teo}
+\Lean{representacionE, congruencia\_de\_base, EspAf.congruencia\_en\_coordenadas,
+EspAf.espacio\_no\_unica}
+\begin{proof}[Idea de los dos teoremas]
+\emph{De 1 a 2 y Teorema~\ref{H.T base Kn}.} La restricción a un plano es una igualdad métrica del plano;
+el Teorema~\ref{H.T congruencia} da que $K$ es conmutativo y pitagórico. Falta unir los planos. Con el
+criterio lado, ángulo, lado, aplicado a triángulos de planos distintos, la igualdad de segmentos es invariante por todas las
+traslaciones y homotecias, y se puede medir todo con un segmento fijo: cada vector $v$ tiene una longitud
+$\lambda(v)\in K$ con $\lambda(cv)=|c|\lambda(v)$. En cada plano $\lambda^2$ es una suma de cuadrados
+(Proposición~\ref{H.P congruencia partes}\,c), así que cumple la ley del paralelogramo; esta ley solo
+habla de dos vectores, luego vale en $V$ y $\lambda^2$ viene de una forma bilineal simétrica. Una base
+ortogonal se normaliza porque los valores $\lambda^2$ son cuadrados. La fórmula de b) es el cuadrado del
+coseno con el signo del coseno; se usa porque no necesita raíces.
+
+\emph{De 2 a 1.} Con la suma de cuadrados de una base, III.2, III.3 y III.5 son identidades. III.1 y III.4
+piden raíces de sumas de $n$ cuadrados, que existen porque $K$ es pitagórico. La equivalencia con los
+planos sale de que todos tienen el mismo anillo (Teorema~\ref{H.T anillo unico}).
+\end{proof}
+
+En el plano, III.2--III.5 se cumplen sobre cualquier $K$ conmutativo y solo III.1 pide raíces
+(Proposición~\ref{H.P congruencia partes}). En el espacio no es así.
+
+\begin{prop}[En dimensión al menos $3$, III.4 ya pide las raíces] \label{H.P III4 Kn}
+Sea $n\ge3$ y $K$ conmutativo. La igualdad métrica de una base de $V$ cumple III.2--III.5 si y solo si $K$
+es pitagórico, es decir, si y solo si cumple también III.1.
+\end{prop}
+\Lean{III4\_iff, III4\_base\_iff, EspAf.III4\_en\_espacio}
+\begin{proof}
+Sean $e_1,e_2,e_3$ tres vectores de la base y $t\in K$. Se lleva el ángulo de $e_1$ y $e_1+e_2$ al plano
+de $e_3$ y $e_1+te_2$, desde $e_3$. El lado que da III.4 tiene la dirección de $x\,e_3+y\,(e_1+te_2)$
+con $y>0$, y la igualdad de los ángulos es $x|x|=\tfrac12\bigl(x^2+y^2(1+t^2)\bigr)$. Entonces $x>0$ y
+$1+t^2=(x/y)^2$. El recíproco es el Teorema~\ref{H.T congruencia Kn}.
+\end{proof}
+
+\subsubsection*{El dato: la perpendicularidad}
+
+Una \emph{ortocomplementación} de $[o,I]$ es una función $\tau$ de $[o,I]$ en sí mismo que invierte el orden $u$,
+con $\tau\tau d=d$, $d\Dn\tau d=o$ y $d\Up\tau d=I$. Por el Ax4, $\delta d+\delta(\tau d)=\delta o+\delta I$. Para $n=2$ es una
+involución sin puntos fijos de los puntos de la recta impropia, como en el Teorema~\ref{H.T congruencia dato}.
+
+\begin{teo}[El dato en el espacio] \label{H.T dato Kn}
+\begin{itemize}
+\item[a)] Para toda igualdad métrica del espacio con III.1--III.5 hay una ortocomplementación $\tau$ de
+$[o,I]$ tal que, si $P\ne A$ y $P\ne D$, el ángulo $APD$ es recto si y solo si
+$(P\Up D)\Dn I$ está contenido en $\tau\bigl((P\Up A)\Dn I\bigr)$.
+\item[b)] Dos igualdades métricas con los mismos ángulos rectos coinciden en todos los segmentos y ángulos.
+\end{itemize}
+\end{teo}
+\Lean{Ortocompl, Ortocompl.nivel, EspAf.ortocomplemento\_de\_III, EspAf.ortocomplemento\_determina}
+\begin{proof}[Idea]
+a) Los objetos de $[o,I]$ son los subespacios de $V$ (Teorema~\ref{H.T espacio Kn}), y $\tau$ es el
+complemento ortogonal de la forma del Teorema~\ref{H.T base Kn}. b) Si $u\perp w$ implica $u\perp'w$, las
+dos formas difieren en un factor: en una base ortonormal de la primera, $e_i+e_j\perp e_i-e_j$ da que
+todos los $e_i$ tienen igual longitud en la segunda. El factor no cambia ninguna igualdad.
+\end{proof}
+
+\subsubsection*{Todos los planos y todos los fondos del hiperplano impropio}
+
+\begin{teo}[Una sola igualdad métrica sirve para todos] \label{H.T fondos Kn}
+Sea dada una igualdad métrica del espacio con III.1--III.5 y sea $\tau$ su ortocomplementación.
+\begin{itemize}
+\item[a)] En cada plano de la ventana no contenido en $I$, y en cada objeto $y$ de la ventana no contenido en $I$
+(con hiperplano impropio $y\Dn I$), su restricción cumple
+III.1--III.5. Las igualdades métricas de todos los planos quedan así elegidas de modo compatible.
+\item[b)] Supongamos que la separación es coherente entre niveles (Definición~\ref{EF.D coherente}). Para
+todo fondo $o'$ con $o\,u\,o'\,u\,I$, la ventana $[o',\Omega]$, con el mismo hiperplano impropio, tiene una
+igualdad métrica con III.1--III.5 cuya ortocomplementación es $d\mapsto\tau d\Up o'$. Si
+$\delta\Omega\ge\delta o'+3$, es la única con esa perpendicularidad.
+\end{itemize}
+\end{teo}
+\Lean{EspAf.restringe\_objeto, EspAf.restringe\_plano, Ortocompl.sube, Ortocompl.baja,
+EspAf.entre\_fondo, EspAf.congruencia\_fondo, EspAf.congruencia\_fondo\_unica, EspAf.determina\_fondo}
+\begin{proof}[Idea]
+a) Un objeto contiene las rectas y los planos que generan sus puntos, así que las construcciones de III.1
+y III.4 no salen de él. b) Sea $T=P\Up\tau o'$, con $P$ un punto afín: es un objeto perpendicular a $o'$,
+con $T\Dn o'=o$ y $T\Up o'=\Omega$. La aplicación $X\mapsto X\Up o'$ es una biyección de los puntos afines
+de $T$ sobre $o$ a los de $\Omega$ sobre $o'$. Conserva rectas y planos por modularidad, y ``entre'' por la
+coherencia (Proposición~\ref{EF.P coherencia}\,c). Se traslada con ella la igualdad métrica de $T$; la
+unicidad es el Teorema~\ref{H.T dato Kn}\,b), aplicado en $T$. En Lean, la unicidad es \lean{EspAf.congruencia\_fondo\_unica}, y vale más en general: dos igualdades
+métricas sobre $o'$ con los mismos ángulos rectos coinciden (\lean{EspAf.determina\_fondo}). Que
+$d\mapsto\tau d\Up o'$ es una ortocomplementación de $[o',I]$ es una cuenta con la ley modular.
+\end{proof}
+
+\noindent La construcción de b) es la distancia entre paralelas: si $o'$ es un punto de $I$, los puntos
+sobre $o'$ son las rectas de dirección $o'$, y se comparan por sus trazas en un hiperplano perpendicular
+a ellas.
+
+\begin{prop}[En el modelo lineal] \label{H.P congruencia lin Kn}
+Sea $\K$ un cuerpo y sea $\Lin\K$ con cualquier separación que cumpla (O1) y (O2). Una ventana de altura al
+menos $4$, sobre un fondo de cualquier nivel, admite una igualdad métrica del espacio con III.1--III.5 si
+y solo si $\K$ es pitagórico. En $\Lin\R$ la admiten todas y en $\Lin\Q$ ninguna. Para todo $m\in\Z$ y todo
+$N\ge4$ hay en $\Lin\R$, con su separación usual, una ventana de altura $N$ sobre un fondo de nivel $m$
+con una igualdad métrica que pasa a todos los fondos $o'$ con $o\,u\,o'\,u\,I$.
+\end{prop}
+\Lean{lin\_congruencia, lin\_real, lin\_racional, lin\_real\_todo\_nivel}
+
+\begin{ejem} \label{H.E congruencia Kn}
+En $\Lin\R$ sean $o=S_{-5}$, $I=S_{-2}$ y $\Omega=S_{-1}$. Los puntos afines son objetos de nivel $-4$ y
+forman $\R^3$. La igualdad métrica usual tiene como dato el complemento ortogonal en
+$S_{-2}/S_{-5}\cong\R^3$, que lleva puntos de $I$ (nivel $-4$) a rectas de $I$ (nivel $-3$). Sobre el fondo
+$o'=S_{-4}$, los puntos afines son las rectas de $\R^3$ paralelas a una dirección fija; forman $\R^2$, y su igualdad métrica es
+la que compara las distancias entre esas rectas.
+\end{ejem}
+
+\begin{obs} \label{H.O orden congruencia Kn}
+El orden y la igualdad métrica del espacio no piden nada más que los de un plano: con separación, $K$ es
+ordenado; hay igualdad métrica si y solo si además es conmutativo y pitagórico, y lo que queda por
+elegir es la perpendicularidad: una ortocomplementación del hiperplano impropio, que determina la igualdad
+métrica (Teorema~\ref{H.T dato Kn}). Una sola elección sirve para todos los planos y,
+con separación coherente entre niveles, para todos los fondos que están en $I$. La
+Subsección~\ref{H.S congruencias compatibles} trata los fondos que no están en $I$ y las ventanas que no
+comparten el hiperplano impropio.
+En un modelo grueso (Definición~\ref{H.D grueso}) todas las ventanas generadas de altura al menos $3$ tienen el
+mismo anillo $K$ (Teorema~\ref{H.T un anillo}). Si además hay una separación compatible
+(Definición~\ref{O.D compatible}), por el Teorema~\ref{H.T congruencia Kn} o todas admiten igualdad métrica, sobre
+todo fondo de todo nivel, o no la admite ninguna, porque ser conmutativo y pitagórico depende solo de $K$. En Lean, a partir de un anillo común es
+\lean{todas\_o\_ninguna}, y para dos ventanas contenidas en una ventana generada de un modelo grueso,
+\lean{todas\_o\_ninguna\_grueso}.
+\end{obs}
+
+\subsection{Congruencias compatibles en todo el modelo} \label{H.S congruencias compatibles}
+
+El Teorema~\ref{H.T fondos Kn} elige igualdades métricas compatibles dentro de una ventana. Aquí se eligen
+a la vez las de todas las ventanas, sobre fondos y techos de cualquier nivel, también cuando no comparten el
+hiperplano impropio. No se agrega ningún axioma ni se pide que la separación sea coherente entre niveles.
+
+En esta subsección el modelo se lee en el cociente por congruencia y, salvo que se diga otra cosa, no tiene
+paralelas: existe $m(A,B)$ para todo par, de modo que el cociente es un retículo graduado modular.
+
+\subsubsection*{Qué se pide}
+
+El dato de una igualdad métrica en la ventana $[o,\Omega]$ con hiperplano impropio $I$ es una
+ortocomplementación de $[o,I]$ (Teorema~\ref{H.T dato Kn}). Si $[o,I]$ es el retículo de subespacios de
+$K^n$, la que viene de una forma simétrica definida positiva $B$ cuyos valores $B(v,v)$ son cuadrados se
+llama \textit{euclídea}: $\tau d$ es el ortogonal de $d$ para $B$.
+
+\begin{defi}[Familia compatible] \label{H.D familia compatible}
+Una familia de funciones $\tau_{o,I}$ de $[o,I]$ en sí mismo, una para cada par $o\,u\,I$, es
+\textit{compatible} si, siempre que $o\,u\,o'\,u\,I'\,u\,I$ y $d$ esté en $[o',I']$,
+\[
+\tau_{o',I'}(d)=\bigl(\tau_{o,I}(d)\Up o'\bigr)\Dn I' .
+\]
+\end{defi}
+\Lean{Compatible}
+
+\noindent Es decir, la perpendicularidad de una ventana es la que induce cualquier ventana que la contiene.
+Para $I'=I$ es la fórmula $d\mapsto\tau d\Up o'$ del Teorema~\ref{H.T fondos Kn}.
+
+\subsubsection*{Existencia}
+
+\begin{teo}[Una familia para todo el modelo] \label{H.T familia compatible}
+Sea un modelo en el que toda ventana $[o,I]$ es el retículo de subespacios de un $K^n$, con $K$ un cuerpo
+ordenado y pitagórico, y en el que hay ventanas de altura al menos $3$. Entonces hay una familia compatible
+de ortocomplementaciones euclídeas $\tau_{o,I}$, una para cada par $o\,u\,I$, en todos los niveles de $\Z$.
+Además, para toda separación con (O1) y (O2), cada ventana $[o,\Omega]$ de altura al menos $3$ con
+hiperplano impropio $I$ tiene una igualdad métrica con III.1--III.5 cuyo dato es $\tau_{o,I}$, y es la única
+con ese dato.
+\end{teo}
+\Lean{compatibles, congruencias\_compatibles, EspAf.ortocomplemento\_determina}
+\begin{proof}[Idea]
+En una sola ventana, una forma induce una perpendicularidad en cada intervalo contenido en ella, y esas son
+compatibles. El problema es que no hay una ventana que contenga a todas: los fondos bajan y los techos suben
+sin fin.
+
+\textit{Agregar una dirección.} Se fija una ventana $[o_0,b_0]$ de altura al menos $3$, con su forma.
+Supongamos hecha la elección en todos los $[o,b]$ con $o$ en un conjunto $D$ de fondos por debajo de $o_0$ y
+$b$ en un conjunto $U$ de techos por encima de $b_0$, y sea $p$ un objeto un nivel por encima de $j$, que
+ningún techo de $U$ contiene. Para subir los techos con $p$ hay que decidir, sobre cada fondo $o\in D$, qué
+punto $\ell_o$ será el perpendicular a $j$ en $[o,p]$, y la compatibilidad pide
+$\ell_{o'}=\ell_o\Up o'$ cuando $o\,u\,o'$. Esa elección simultánea existe: se toma un filtro maximal de
+objetos $x\,u\,p$ con $x\Up j=p$, y $\ell_o$ sale de los $x\Up o$. Queda libre la longitud de la dirección
+nueva respecto de las anteriores. Se elige una vez, en $[o_0,b_0\Up\ell_{o_0}]$, y en cada $[o,b\Up p]$ hay
+una y solo una perpendicularidad euclídea que extiende a la de $[o,b]$, tiene a $\ell_o$ como ortogonal de
+$b$ e induce la elegida. La unicidad da la compatibilidad de las nuevas entre sí.
+
+\textit{Todos los techos y todos los fondos.} Por el lema de Zorn, los techos llegan a pasar por encima de
+cualquier objeto. El orden inverso cambia fondos por techos y conserva las hipótesis, así que el mismo
+argumento baja los fondos por debajo de cualquier objeto. Entonces todo par $o\,u\,I$ está en alguna de las
+ventanas elegidas, y lo que inducen dos de ellas en $[o,I]$ coincide porque hay una tercera que contiene a
+las dos.
+
+\textit{La igualdad métrica.} En las coordenadas de $[o,\Omega]$ la ortocomplementación viene de una forma
+sobre $K\times V$ (teorema fundamental de la geometría proyectiva, que lleva unas coordenadas en otras).
+Restringida a $V$ es una forma con valores cuadrados, y su igualdad de segmentos y ángulos cumple
+III.1--III.5 (Teorema~\ref{H.T congruencia Kn}). La compatibilidad dice que su dato es $\tau_{o,I}$. La
+unicidad es el Teorema~\ref{H.T dato Kn}\,b).
+\end{proof}
+
+\noindent La altura al menos $3$ de $[o_0,b_0]$ se usa para que la perpendicularidad determine la forma salvo
+un factor. La base usual de $\Lin\K$ no alcanza: si se declara ortonormal, los
+$x\in S_0$ cuyas coordenadas suman $0$ forman un objeto de nivel $-1$ sin ningún vector de $S_0$ perpendicular a él.
+Por eso la prueba elige las direcciones con el lema de Zorn.
+
+\begin{coro}[Una ventana decide] \label{H.C una ventana decide}
+Sea un modelo grueso con toda ventana generada y con separación ((O1) y (O2) sobre cada fondo). Si una sola
+ventana de altura al menos $3$, sobre un fondo de cualquier nivel, admite una igualdad métrica con
+III.1--III.5, entonces la admiten todas, en todos los niveles, y pueden elegirse con una familia de datos
+compatible.
+\end{coro}
+\Lean{cierre, ventanas\_red}
+\begin{proof}
+Todas las ventanas tienen el mismo anillo $K$ (Teorema~\ref{H.T un anillo}). La ventana dada dice que $K$ es
+conmutativo y pitagórico (Teorema~\ref{H.T congruencia Kn}), y se aplica el Teorema~\ref{H.T familia compatible}.
+\end{proof}
+
+\begin{coro}[En el modelo lineal] \label{H.C lin compatibles}
+Sea $\Lin\K$ con cualquier separación que cumpla (O1) y (O2). Hay igualdades métricas con III.1--III.5 en
+todas las ventanas de altura al menos $3$, de todo nivel, con datos compatibles, si y solo si $\K$ es
+pitagórico. En $\Lin\R$, con su separación usual, las hay.
+\end{coro}
+\Lean{lin\_cierre, lin\_real\_cierre}
+
+\begin{obs}[Modelos con paralelas] \label{H.O compatibles paralelas}
+En $\Af\K$ y en $\Dos\,\K$ hay pares sin $m$, pero todo objeto que contiene a uno del modelo está en el modelo, y
+las ventanas son las mismas de $\Lin\K$. La familia de $\Lin\K$, restringida a los pares $o\,u\,I$ del modelo,
+sigue siendo compatible, porque la condición de la Definición~\ref{H.D familia compatible} ocurre dentro de
+$[o,I]$. Lo mismo vale para toda parte cerrada hacia arriba de un modelo como el del
+Teorema~\ref{H.T familia compatible}. Esta observación se deduce por escrito y no tiene un enunciado propio
+en Lean.
+\end{obs}
+
+\subsubsection*{Sin tres puntos por recta}
+
+Que el modelo sea grueso no es necesario. Tampoco hace falta un solo anillo.
+
+\begin{prop}[Dos anillos] \label{H.P compatibles producto}
+Sean $P$ y $Q$ dos modelos como en el Teorema~\ref{H.T familia compatible}, con cuerpos pitagóricos $K_1$ y
+$K_2$ que pueden no ser isomorfos. En $P\times Q$, para toda separación con (O1) y (O2), hay igualdades
+métricas con III.1--III.5 en todas las ventanas generadas de altura al menos $3$ con tres puntos por recta
+(y Desargues, si la altura es $3$), en todos los niveles, con datos compatibles. En particular, las hay en
+$\Lin\K_1\times\Lin\K_2$.
+\end{prop}
+\Lean{Compatible.prod, ventana\_en\_factor, prod\_cierre, dos\_anillos\_cierre}
+\begin{proof}
+El producto de dos familias compatibles es compatible, coordenada por coordenada. Una ventana con tres puntos
+por recta está dentro de un factor: si sube en los dos, la recta que une un punto de cada uno solo tiene esos
+dos puntos. En esa ventana la familia producto es la del factor.
+\end{proof}
+
+En general, sin embargo, la familia completa puede no existir.
+
+\begin{teo}[Contraejemplo, en todo nivel] \label{H.T sin familia}
+Para todo cuerpo ordenado y pitagórico $K$ (por ejemplo $\R$) y todo $m\in\Z$ hay un modelo del sistema
+mínimo con dos ventanas $[o_1,\Omega_1]$ y $[o_2,\Omega_2]$, $o_1\,u\,o_2\,u\,\Omega_1\,u\,\Omega_2$, con
+$\delta o_1=m$, $\delta o_2=m+1$ y $\delta\Omega_1=m+3$, las dos isomorfas al retículo de subespacios de $K^3$,
+tal que ninguna ortocomplementación euclídea de la primera y ninguna de la segunda inducen la misma en
+$[o_2,\Omega_1]$. En ese modelo no hay una familia compatible que sea euclídea en las dos ventanas.
+\end{teo}
+\Lean{pega\_cartas, ciclo\_no, contraejemplo}
+\begin{proof}[Idea]
+La parte común $[o_2,\Omega_1]$ tiene altura $2$, y su orden solo recuerda cuántos puntos tiene. Entonces
+las dos ventanas se pueden pegar con cualquier permutación $\sigma$ de los puntos de la recta proyectiva de
+$K^2$, como en el Teorema~\ref{H.T solape chico}. Sea $\sigma$ el ciclo $P\mapsto Q\mapsto R\mapsto P$ de
+$P=(1,0)$, $Q=(0,1)$ y $R=(1,1)$, que deja fijos los demás. Cada ventana induce en la recta la
+perpendicularidad de una forma definida positiva de $K^2$. Si coincidieran, $\sigma$ llevaría una en la
+otra. Fuera de una cantidad finita de puntos $\sigma$ es la identidad, y dos formas con las mismas
+perpendiculares en tres puntos así son proporcionales; luego las dos perpendicularidades son la misma,
+$\perp$, y $\sigma$ conmuta con ella. El punto $P^\perp$ no es $P$. Si $P^\perp$ no es $Q$ ni $R$, entonces
+$P^\perp=\sigma(P^\perp)=Q^\perp$, que es imposible. Si $P^\perp=Q$, entonces $Q^\perp=\sigma(Q)=R$, y si
+$P^\perp=R$, entonces $Q^\perp=\sigma(R)=P$; las dos cosas contradicen que $\perp$ es una involución.
+\end{proof}
+
+\begin{obs} \label{H.O alcance compatibles}
+El Teorema~\ref{H.T sin familia} dice que en el Teorema~\ref{H.T familia compatible} no se puede quitar la
+hipótesis sobre las ventanas. No dice que falten congruencias compatibles en ese modelo. Allí $[o_1,\Omega_1]$
+no es el intervalo $[o,I]$ de ninguna ventana con igualdad métrica: si $\Omega_1$ fuera hiperplano impropio de
+una ventana $[o_1,\Omega]$ generada y con tres puntos por recta, $[o_2,\Omega]$ y $[o_2,\Omega_2]$
+compartirían una recta con más de dos puntos, $[o_2,\Omega\Up\Omega_2]$ sería un $K^n$
+(Lema~\ref{H.L enlace}) y las dos perpendicularidades se podrían elegir de acuerdo, contra el teorema. Este argumento es escrito y no está en Lean. Queda abierto si,
+en un modelo que no es grueso, los datos de las igualdades métricas, que son solo los de esos intervalos
+$[o,I]$, siempre pueden elegirse compatibles (Apéndice~\ref{ap.abiertos}).
+\end{obs}
+
+\begin{ejem} \label{H.E compatibles}
+En $\Lin\R$ sean $I=S_{-2}$ y los fondos $S_{-5}$, $S_{-9}$ y $S_{-40}$: una sola familia da la
+igualdad métrica de los tres espacios de puntos afines de $[S_{-5},S_{-1}]$, $[S_{-9},S_{-1}]$ y
+$[S_{-40},S_{-1}]$, que son $\R^3$, $\R^7$ y $\R^{38}$, y cada una es la que inducen las de fondo más bajo.
+La misma familia sirve para $[S_{-3},S_4]$, con hiperplano impropio $S_3$, que no comparte con ellas ni el
+fondo ni el hiperplano impropio.
+\end{ejem}
+
+\subsection{Ejemplos en niveles negativos}
+
+\begin{ejem}[$\Q_+$: un espacio de Hilbert en los niveles $-4$ a $0$]
+Sea $o=1/210=1/(2\cdot3\cdot5\cdot7)$, de nivel $-4$, y $\Omega=1$, de nivel $0$. Los puntos sobre $o$
+dentro de $\Omega$ son $o\cdot p$ con $p\in\{2,3,5,7\}$: $1/105$, $1/70$, $1/42$, $1/30$ (nivel $-3$).
+Las rectas son los mcm de dos puntos ($1/35,1/21,\dots$, nivel $-2$, seis rectas) y los planos los
+de tres ($1/7,1/5,1/3,1/2$, nivel $-1$, cuatro planos). La ventana es generada y cumple GI1--GI8:
+es la geometría de incidencia del tetraedro, toda ella en niveles negativos.
+\end{ejem}
+
+\begin{ejem}[$\Lin\R$: el espacio proyectivo real en los niveles $-5$ a $-1$]
+En el Modelo~\ref{M.Lin} con $\K=\R$, sea $o=S_{-5}$ y $\Omega=S_{-1}$. La ventana $[o,\Omega]$ es el
+retículo de subespacios entre $S_{-5}$ y $S_{-1}$, isomorfo al de $\R^4\cong S_{-1}/S_{-5}$: los
+puntos son las rectas vectoriales, las rectas los planos vectoriales y los planos los hiperplanos; es
+el espacio proyectivo $\mathbb{P}^3(\R)$, con infinitos puntos en cada recta. Toda ventana de altura
+4 de $\Lin\R$, sobre un fondo de cualquier nivel entero, es así (\lean{lin\_hilbert}).
+\end{ejem}

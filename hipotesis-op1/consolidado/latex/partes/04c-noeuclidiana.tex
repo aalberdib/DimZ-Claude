@@ -19,7 +19,7 @@ En todo modelo del sistema mínimo: si $o\,u\,P$, $o\,u\,\ell$, $P\,u\,\ell'$ y 
 entonces $P\,u\,\ell$. Por lo tanto, leída sobre un fondo que es objeto, la parte a) de la
 Definición~\ref{8.D Playfair} (existencia de Playfair) falla en todo modelo.
 \end{coro}
-\Lean{playfair\_existencia\_falla\_sobre\_fondo}
+\Lean{playfair\_existencia\_falla\_sobre\_fondo, Fondo.real\_sin\_paralelas}
 \begin{proof}
 $o$ está debajo de $\ell'$ y de $\ell$, así que existe $m(\ell',\ell)$. Por la
 Proposición~\ref{8.P paralelas}.c, $\ell'\pll\ell$ implica $\ell'\ns\ell$, y dos objetos no
@@ -57,8 +57,10 @@ cortan'', exista o no $m$, a nivel $n$ o más.
 Si $o$ es un objeto de nivel $n$, el conjunto $F_o$ de los $X$ con $o\,u\,X$ y $\delta X>n$ es un fondo
 real de nivel $n$: F1 es la transitividad de $u$; F3 vale porque $o$ es cota inferior común, así que
 $\mu(X,Y)=m(X,Y)\ge n$; F4 sale de las cadenas de la Definición~\ref{3.D u}. Sus puntos, rectas y
-planos son los de la Definición~\ref{7.D fondo}. (Formalizado en el Ejemplo~\ref{FI.E real}.)
+planos son los de la Definición~\ref{7.D fondo}. Su conjunto de puntos es una familia de puntos sobre
+$n$ (Definición~\ref{FI.D alineables}) y $F_o$ es su fondo.
 \end{ejem}
+\Lean{familiaDe, fondoDe, punto\_entre, mem\_fondoDe, fondoDe\_real}
 
 \begin{defi}[Ventana generada sobre un fondo] \label{NE.D generado}
 La ventana $[F,\Omega]$ es \textit{generada} si para todos $X,Y\in F$ con $X\,u\,\Omega$, $Y\,u\,X$ e
@@ -77,7 +79,7 @@ $\delta(X\Up p)=\delta X$, entonces $X\cong X\Up p$ y $p$ estaría debajo de $X$
 \end{proof}
 
 \begin{teo}[Grupo I de Hilbert sobre todo fondo] \label{NE.T GI}
-Con el sistema mínimo, sobre todo fondo $F$, real o ideal, de cualquier nivel $n\in\Z$, valen
+Con Ax2, Ax4 y Ax5 (no se usan Ax1 ni Ax3), sobre todo fondo $F$, real o ideal, de cualquier nivel $n\in\Z$, valen
 GI1--GI5 del Teorema~\ref{7.T GI1-5}, con puntos, rectas y planos sobre $F$. En todo espacio
 $\Omega$ sobre $F$ cuya ventana $[F,\Omega]$ es generada valen además GI6, GI7 y GI8.
 \end{teo}
@@ -91,14 +93,8 @@ $\Omega$ con un punto común $p$ tienen $M=n+4$ y, por el Ax4, $m=n+2$; el ínfi
 $F$ (F1, porque $p$ está debajo) y la generación le da un segundo punto.
 \end{proof}
 
-\begin{prop}[Sin paralelas sobre un fondo real] \label{NE.P real}
-Si $F$ es real, $P$ es un punto y $\ell$ una recta sobre $F$ con $P$ no debajo de $\ell$, ninguna
-$\ell'$ con $P\,u\,\ell'$ cumple $\ell'\pll\ell$.
-\end{prop}
-\Lean{Fondo.real\_sin\_paralelas}
-
-\noindent Es el Corolario~\ref{NE.C sin paralelas} para fondos en el sentido de la
-Definición~\ref{NE.D fondo}.
+\noindent Sobre un fondo real, en el sentido de la Definición~\ref{NE.D fondo}, tampoco hay paralelas:
+es el Corolario~\ref{NE.C sin paralelas} con un objeto $o$ debajo de todo el fondo.
 
 \begin{defi}[Existencia de Playfair sobre un fondo] \label{NE.D Playfair}
 El fondo $F$ \textit{cumple la existencia de Playfair} si para todo plano $\pi$, toda recta
@@ -110,8 +106,8 @@ $\ell'$ sobre $F$ con $P\,u\,\ell'$, $\ell'\,u\,\pi$ y $\ell'\pll\ell$. La unici
 
 \subsection{La familia $\LinO$: el espacio proyectivo con una región visible}
 
-Sean $\K$ un cuerpo, $V=\K^{(\Z)}$ y las colas $S_a$ del Modelo~\ref{M.Lin}. Para un conjunto
-$\Omega\subset V$ no vacío, la \textit{región visible}, sea
+Sean $\K$ un cuerpo, $V=\K^{(\Z)}$ y las colas $S_a$ del Modelo~\ref{M.Lin}. Para un conjunto no
+vacío $\Omega\subset V$, la \textit{región visible}, sea
 \[
 \LinO=\{\,W\in\Lin\K:\ W\cap\Omega\ne\emptyset\,\},
 \]
@@ -140,7 +136,7 @@ $V$ & $\Lin\K$ & sin geometría plana: solo fondos ideales degenerados \\
 $f(0)\ne0$ & $\Af\K$ & afín: una paralela \\
 $f(0)\ne0$, $f(1)\ne0$ & $\Dos\,\K$ & no secantes no transitiva; falla la existencia de Playfair \\
 $q(f)<0$ (Definición~\ref{NE.D klein}) & $\Kl$ & hiperbólica (Beltrami--Klein) \\
-las anteriores, con $\K=\mathbb{F}_r$ & finitas & $PG(2,r)$, $AG(2,r)$, Klein finito ($r$ impar) \\ \hline
+$f(0)\ne0$, o los puntos interiores de una cónica, con $\K=\mathbb{F}_r$ & finitas & $AG(2,r)$; con la cónica ($r$ impar), un plano de Klein finito (Observación~\ref{NE.O finitas}). Sobre los fondos reales, $PG(2,r)$ \\ \hline
 \end{tabular}
 \end{center}
 
@@ -182,7 +178,7 @@ Sea $a\le0$; con $a=-4$ los puntos tienen nivel $-3$, las rectas $-2$ y el plano
 \item $\ell_1=S_a+\gen{e_0,e_2}$, que corta a $\ell$ en $\gen{e_2}$, un punto exterior
 ($q(e_2)=1$): \textit{ultraparalela};
 \item $\ell_2=S_a+\gen{e_0,3e_1+4e_2}$, que corta a $\ell$ en $\gen{5e_0+3e_1+4e_2}$, en el borde
-($q=0$): \textit{paralela asintótica};
+($q=0$): \textit{no secante asintótica};
 \item $\Pi=S_a+\gen{e_0,e_1,e_2}$, el plano.
 \end{itemize}
 $\ell_1\ne\ell_2$ pasan por $P$, están en $\Pi$ y son no secantes con $\ell$; y ningún objeto que
@@ -285,7 +281,7 @@ $F_a$.
 \end{proof}
 
 \noindent Así, la paralela de Bolyai y Lobachevsky del Corolario~\ref{NE.C klein} se reconoce dentro
-de la teoría: es una no secante asintótica. No se agregan axiomas, y con $a\le-3$ todo ocurre en niveles negativos; el orden (Sección~\ref{sec.orden}) no se usa. En la Subsección~\ref{OF.S asint} se ve que el orden da la misma distinción: la asintótica es el borde de las no secantes que pasan por un punto. Por el Teorema~\ref{OF.T coinciden}, las dos distinciones coinciden en todo plano, para toda no secante por todo punto.
+de la teoría: es una no secante asintótica. No se agregan axiomas, y con $a\le-4$ todo ocurre en niveles negativos; el orden (Sección~\ref{sec.orden}) no se usa. En la Subsección~\ref{OF.S asint} se ve que el orden da la misma distinción: la asintótica es el borde de las no secantes que pasan por un punto. Por el Teorema~\ref{OF.T coinciden}, las dos distinciones coinciden en todo plano, para toda no secante por todo punto.
 
 \subsection{El modelo afín sobre su fondo ideal: Playfair completo}
 
@@ -319,8 +315,10 @@ Sea $\K=\Q$ y $a\le0$ cualquiera.
 recta no pasa ninguna paralela.
 \item[b)] ($k=1$) En $\Af\K$, sobre el fondo ideal $S_a$, por un punto exterior a una recta pasa
 exactamente una paralela (Teorema~\ref{NE.T afin}).
-\item[c)] ($k\ge2$) Si $\Omega\subset V$ no tiene vectores con $f(0)=0$ ni con $f(1)=0$ (en
-particular $\Omega=\Omega_k$ con $k\ge2$), el fondo de la cola $S_a$ es ideal y \textbf{no} cumple la
+\item[c)] ($k\ge2$) Sea $z\in V$ con coordenadas $0,0,1$ en los índices $0,1,2$ y soporte en los
+índices $\ge0$. Si $\Omega\subset V$ no tiene vectores con $f(0)=0$ ni con $f(1)=0$ y contiene a
+$e_0+e_1+2z$ y a $2e_0+2e_1+2z$ (en particular $\Omega=\Omega_k$ con $k\ge2$ y
+$z=e_2+\dots+e_k$), el fondo de la cola $S_a$ es ideal y \textbf{no} cumple la
 existencia de Playfair: hay un plano, una recta y un punto exterior sobre el fondo, de niveles
 $a+3$, $a+2$ y $a+1$, tales que por el punto no pasa ninguna paralela por dirección a la recta.
 \end{itemize}
@@ -332,8 +330,8 @@ omegaK\_no\_playfair, dosH\_no\_playfair\_negativo}
 
 \begin{proof}[Idea]
 a) Todo par de objetos de $\Lin\K$ tiene cota inferior común, y dos paralelas con $m$ son
-congruentes. b) Es el Teorema~\ref{NE.T afin}. c) Sea $z$ un vector con coordenadas $0,0,1$ en los
-índices $0,1,2$ (para $\Omega_k$, $z=e_2+\dots+e_k$). En el plano $\Pi=S_a+\gen{e_0,e_1,z}$ se toman
+congruentes. b) Es el Teorema~\ref{NE.T afin}. c) Con el vector $z$ del enunciado, en el plano
+$\Pi=S_a+\gen{e_0,e_1,z}$ se toman
 \[
 P=S_a+\gen{e_0+e_1+2z},\qquad \ell=S_a+\gen{2e_1+z,\ 2e_0+z},
 \]
@@ -389,8 +387,9 @@ contra el paralelismo. Luego $T\subseteq H_i$ y, por niveles, $C\cap H_i=T=D\cap
 \end{proof}
 
 \begin{obs}[Trazas y existencia] \label{NE.O trazas}
-La prueba no usa que $\K$ sea infinito. Con $k=0$ no hay paralelas distintas, y la condición de
-trazas sería vacía; por eso se pide $I$ no vacío. Junto con el Teorema~\ref{NE.T kH}: con $k\ge2$
+La prueba no usa que $\K$ sea infinito. Con $I=\emptyset$ ($k=0$) no hay paralelas distintas, pero la
+condición de trazas sería vacía y la equivalencia diría que dos objetos del mismo nivel son paralelos;
+por eso se pide $I$ no vacío. Junto con el Teorema~\ref{NE.T kH}: con $k\ge2$
 las paralelas se describen igual que en el modelo afín (misma traza en cada hiperplano quitado);
 lo que se pierde es la existencia de una paralela por cada punto exterior.
 \end{obs}
@@ -426,7 +425,7 @@ Proposición~\ref{6.P cadenas general}.b en cada lugar, con la simetría de $\mu
 \end{proof}
 
 \begin{teo}[Un fondo es una familia de puntos] \label{FI.T puntos}
-Con el sistema mínimo y $n\in\Z$ cualquiera:
+Con Ax2, Ax4 y Ax5 y $n\in\Z$ cualquiera:
 \begin{itemize}
 \item[a)] Si $P$ es una familia de puntos sobre $n$, $\Up P$ es un fondo de nivel $n$. Sus puntos
 son los objetos congruentes con algún elemento de $P$, y es ideal si y solo si ningún objeto está
@@ -449,13 +448,6 @@ un punto de $F$ está en $F$. Por F3 y el Lema~\ref{FI.L alineables}, los puntos
 dos.
 \end{proof}
 
-\begin{ejem}[El fondo real de un objeto] \label{FI.E real}
-Si $o$ es un objeto de nivel $n$, los objetos $p$ con $o\,u\,p$ y $\delta p=n+1$ son alineables
-sobre $n$: $o$ es cota inferior común, así que $\mu(p,q)=m(p,q)\ge n$. Su fondo es el conjunto de los
-$X$ con $o\,u\,X$ y $\delta X>n$, porque entre $o$ y un tal $X$ hay un objeto de nivel $n+1$ (las
-cadenas de la Definición~\ref{3.D u}), y es real. Esto formaliza el Ejemplo~\ref{NE.E real}.
-\end{ejem}
-\Lean{familiaDe, fondoDe, punto\_entre, mem\_fondoDe, fondoDe\_real}
 
 \begin{defi}[Fondo no degenerado y triángulo] \label{FI.D triangulo}
 Un fondo $F$ es \textit{no degenerado} si tiene tres puntos $p,q,r$ con $p\ncong q$ y $r$ no debajo
@@ -470,7 +462,7 @@ $T_n(p,q,r)$ son alineables dos a dos.
 
 \noindent La propiedad del triángulo es una propiedad de los modelos, no un axioma nuevo: el
 Teorema~\ref{FI.T estrella} la demuestra en toda la familia $\LinO$, el Corolario~\ref{FI.C triangulo}
-en todo modelo en que todo par tiene $m$ y en LibreP, y no se deduce del sistema mínimo: hay modelos del sistema completo, en todo nivel, donde falla (Corolario~\ref{FI.C sin envolvente}).
+en todo modelo en que todo par tiene $m$ y en LibreP, y no se deduce del sistema mínimo: hay modelos del sistema mínimo, en todo nivel, donde falla (Corolario~\ref{FI.C sin envolvente}).
 
 \begin{teo}[El fondo máximo] \label{FI.T maximo}
 Supongamos la propiedad del triángulo. Sea $F$ un fondo no degenerado de nivel $n$ y $p,q,r$ un
@@ -643,10 +635,10 @@ $\mu\ge\delta I=n$, así que son alineables.
 \end{proof}
 
 \begin{coro}[Fondos reales] \label{FI.C real}
-Con el sistema mínimo:
+Con Ax2, Ax4 y Ax5:
 \begin{itemize}
 \item[a)] todo fondo de nivel $n$ que tiene como puntos a los vértices de un triángulo real $p,q,r$ está
-dentro del fondo real del objeto $p\Dn q$ (Ejemplo~\ref{FI.E real});
+dentro del fondo real del objeto $p\Dn q$ (Ejemplo~\ref{NE.E real});
 \item[b)] todo fondo real no degenerado $F$ está en un único fondo máximo: el fondo real de $p\Dn q$, para
 cualquier triángulo $p,q,r$ de $F$, que es un objeto del modelo;
 \item[c)] un fondo no degenerado es ideal si y solo si dos puntos distintos cualesquiera de él no tienen
@@ -668,7 +660,7 @@ fondo ideal no degenerado ningún par de puntos tiene cota inferior común, y ah
 que la propiedad del triángulo podría fallar.
 
 \begin{teo}[Dónde puede fallar] \label{FI.T falla}
-Con el sistema mínimo, supongamos que $p,q,r$ es un triángulo de nivel $n+1$ y que $s,s'\in T_n(p,q,r)$ no
+Con Ax2, Ax4 y Ax5, supongamos que $p,q,r$ es un triángulo de nivel $n+1$ y que $s,s'\in T_n(p,q,r)$ no
 son alineables. Entonces:
 \begin{itemize}
 \item[a)] el triángulo es totalmente ideal;
@@ -687,7 +679,7 @@ vértice, porque un objeto congruente con un vértice es alineable con todo elem
 \end{proof}
 
 \noindent La propiedad del triángulo, entonces, solo puede fallar en una configuración de cinco objetos de un
-mismo plano de nivel $n+3$, dos a dos sin cota inferior común salvo quizás $s$ y $s'$. Esa configuración aparece en modelos del sistema completo (Teorema~\ref{FI.T config} y Proposición~\ref{FI.P libre}); un modelo así no puede tener envolvente modular ni ser un modelo en que todo par tiene $m$.
+mismo plano de nivel $n+3$, dos a dos sin cota inferior común salvo quizás $s$ y $s'$. Esa configuración aparece en modelos del sistema mínimo (Teorema~\ref{FI.T config} y Proposición~\ref{FI.P libre}); un modelo así no puede tener envolvente modular ni ser un modelo en que todo par tiene $m$.
 
 \subsubsection*{La propiedad del haz: cuatro objetos en lugar de cinco}
 
@@ -703,7 +695,7 @@ también $s$ y $s'$ son alineables.
 \end{defi}
 
 \begin{teo}[Haz y triángulo] \label{FI.T haz}
-Con el sistema mínimo:
+Con Ax2, Ax4 y Ax5:
 \begin{itemize}
 \item[a)] la propiedad del haz implica la propiedad del triángulo;
 \item[b)] la conclusión de la propiedad del haz vale siempre que $p$ y $q$ tienen cota inferior común;
@@ -734,7 +726,7 @@ En el artículo de Kantor las hipótesis son las de un retículo geométrico: ra
 supremo de átomos (los puntos), semimodularidad y todos los ínfimos; con condiciones locales sobre los
 residuos se obtiene una inmersión en un retículo modular, y hay ejemplos de retículos con residuos
 proyectivos que no se sumergen (espacios de Witt y una familia en todo rango $n\ge3$). Del artículo de
-Kahn se consultó solo el resumen. Estos teoremas no se aplican tal como están: en el sistema mínimo los
+Kahn se usa solo lo que afirma su resumen. Estos teoremas no se aplican tal como están: en el sistema mínimo los
 niveles no tienen piso (no hay átomos) y lo que falta son justamente los ínfimos de los pares sin cota
 inferior común. El Ax5 habla de la dirección común cuando falta $m$ y no reemplaza la hipótesis de átomos.
 Tampoco sirve levantar la configuración a una ventana más alta, como en la prueba de Desargues: ese paso
@@ -749,7 +741,7 @@ sistema mínimo: hay modelos, en todo nivel, donde fallan.
 \subsubsection*{Un modelo sin envolvente modular y sin la propiedad del triángulo}
 
 Las geometrías siguientes no son retículos: dos objetos disjuntos no tienen cota inferior común. Al
-multiplicarlas por $\Lin\Q$ dan modelos del sistema completo, con niveles en todo $\Z$, donde la
+multiplicarlas por $\Lin\Q$ dan modelos del sistema mínimo, con niveles en todo $\Z$, donde la
 propiedad del haz falla; con una configuración inicial adecuada también falla la del triángulo. No se
 agrega ningún axioma.
 
@@ -766,7 +758,7 @@ inclusión.
 Sea $G$ una geometría de bloques y $Q$ un modelo graduado modular, por ejemplo $\Lin\Q$. El producto
 $G\times Q$, con el orden coordenada a coordenada y el nivel suma del rango y el nivel de $Q$, cumple
 Ax1, Ax2, Ax3, Ax4 y Ax5, con niveles en todo $\Z$. Dos objetos tienen cota inferior común si y solo si
-sus planos en $G$ se cortan; así, dos rectas disjuntas de $G$ en la misma capa son un par ideal.
+sus planos en $G$ se cortan; así, dos rectas disjuntas de $G$ en la misma capa no tienen cota inferior común.
 \end{teo}
 \Lean{RedLocal, producto, producto\_sistema, cota\_prod, GeoBloques.instRedLocal, rk\_sup\_pt, modular\_inter, mu\_estricto', mu\_par'}
 \begin{proof}[Idea]
@@ -777,12 +769,12 @@ planos se cortan, la intersección es un plano y vale la ley modular: dos rectas
 $2+2=3+1$; una recta y un bloque, $2+3=4+1$; dos bloques, $3+3=4+2$, porque por (ii) comparten una
 recta. Con $\mu(a,b)=r(a)+r(b)-r(a\Up b)$, agregar un punto a $a$ no baja $\mu$, de donde sale la
 monotonía; si $a,b$ se cortan en $x$ y $c\le a$, $d\le b$ no se cortan, agregar $x$ a $c$ y a $d$ sube $\mu$ al menos en uno,
-de donde sale la desigualdad estricta. Para dos planos disjuntos, el par paralelo es un par de
+de donde sale la desigualdad estricta. Para dos planos disjuntos, el par no secante es un par de
 puntos, las dos rectas coplanares, los dos bloques, o, para una recta $\ell$ y un bloque $A$ disjuntos,
 $\ell$ y la recta en que el bloque de $\ell$ y un punto de $A$ corta a $A$, que existe por (ii). Con eso
 el producto con $Q$ es un orden graduado afín (como $\Af\K$, LibreP o $\LinO$): $Q$ da los objetos de
 abajo, las salidas y los ínfimos de su coordenada, y el criterio de los órdenes graduados afines da el
-sistema completo.
+sistema mínimo.
 \end{proof}
 
 \begin{ejem}[La geometría de Witt] \label{FI.E witt}
@@ -808,7 +800,7 @@ comprueban por cálculo. Ni $s$ ni $s'$ están en la hexada de $p\cup q$.
 \end{proof}
 
 \noindent En $W_{22}$ la propiedad del triángulo sí vale para todo triángulo de rectas de una misma
-capa: se comprobó por cálculo, fuera de Lean, recorriendo todos los triángulos de rectas. Para que
+capa (verificado por cálculo recorriendo todos los triángulos de rectas; no formalizado). Para que
 falle hace falta otra configuración.
 
 \begin{teo}[Configuración de cinco rectas] \label{FI.T config}
@@ -848,7 +840,7 @@ por cálculo.
 \end{proof}
 
 \begin{coro}[El sistema mínimo no da la propiedad del triángulo] \label{FI.C sin envolvente}
-En todo nivel $n\in\Z$ hay modelos del sistema completo (Ax1 a Ax5) donde
+En todo nivel $n\in\Z$ hay modelos del sistema mínimo (Ax1 a Ax5) donde
 \begin{itemize}
 \item[a)] la propiedad del haz falla y no hay envolvente modular ($W_{22}\times\Lin\Q$);
 \item[b)] la propiedad del triángulo falla (la completación libre de la configuración de cinco rectas

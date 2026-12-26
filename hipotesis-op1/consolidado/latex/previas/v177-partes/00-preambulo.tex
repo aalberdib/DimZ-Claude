@@ -1,0 +1,102 @@
+% =====================================================================
+%  Dimensiones en Z -- Opción 1: M definido por el orden.
+%  Compendio de axiomas, teoremas y modelos.
+%  Respaldo formal: proyecto Lean 4 (Mathlib) que acompaña a este documento.
+%  Cada resultado verificado lleva al pie, en gris, el nombre del teorema Lean.
+% =====================================================================
+\documentclass[12pt]{report}
+
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amscd}
+\usepackage[all]{xy}
+\usepackage{newlfont}
+\usepackage[letterpaper]{geometry}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{etoolbox}
+\usepackage{upgreek}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+
+\geometry{hdivide={1.3in,*,1in}}
+\geometry{vdivide={1.1in,*,1.1in}}
+\geometry{headheight=15pt}
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\fancyhead[LO]{\footnotesize{\textit{Dimensiones en $\mathbb{Z}$ -- opción 1}}}
+\fancyhead[RO]{\footnotesize{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% --- Secciones numeradas sin capítulo ---
+\renewcommand{\thesection}{\arabic{section}}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% --- Entornos: numeración por sección, contador común ---
+\theoremstyle{plain}
+\newtheorem{teo}{Teorema}[section]
+\newtheorem{prop}[teo]{Proposición}
+\newtheorem{coro}[teo]{Corolario}
+\newtheorem{lema}[teo]{Lema}
+\newcommand{\axname}{Axioma}
+\newtheorem*{axiomaN}{\axname}
+\newenvironment{axioma}[2]{\renewcommand{\axname}{Axioma #1}\begin{axiomaN}[#2]}{\end{axiomaN}}
+\theoremstyle{definition}
+\newtheorem{defi}[teo]{Definición}
+\newtheorem{ejem}[teo]{Ejemplo}
+\newtheorem{modelo}{Modelo}
+\renewcommand{\themodelo}{\arabic{modelo}}
+\theoremstyle{remark}
+\newtheorem{obs}[teo]{Observación}
+\newtheorem*{nota}{Nota}
+
+% --- Partes ---
+\newcommand{\parte}[2]{\clearpage\addcontentsline{toc}{part}{#1. #2}%
+\begin{center}{\large\bfseries #1}\\[0.4em]{\Large\bfseries #2}\end{center}\vspace{1.2em}}
+
+% --- Macros ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\Zfin}{\Z^{(\N)}}
+\newcommand{\Up}{\uparrow}
+\newcommand{\Dn}{\downarrow}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\Lean}[1]{\par{\noindent\raggedright\footnotesize\textcolor{gray}{Lean: \texttt{#1}}\par}}
+\newcommand{\pll}{\parallel}
+\newcommand{\ntt}{\mathrel{\not{t}}}
+\newcommand{\Lin}{\mathrm{Lin}}
+\newcommand{\Af}{\mathrm{Af}}
+\newcommand{\Dos}{\mathrm{DosH}}
+\newcommand{\sep}{\mathbin{/\!/}}
+\newcommand{\Kl}{\mathrm{Klein}}
+\newcommand{\LinO}{\Lin_{\Omega}}
+\newcommand{\bigUp}{\mathop{\Uparrow}}
+\newcommand{\bigDn}{\mathop{\Downarrow}}
+% Pares no secantes: no se cortan y generan un nivel más
+\newcommand{\ns}{\mathrel{\asymp}}
+\newcommand{\nsnombre}{no secantes}
+
+\title{\textbf{DIMENSIONES EN $\Z$} \\[0.6em]
+\large Opción 1: $M$ definido por el orden \\[0.3em]
+\normalsize Compendio de axiomas, teoremas y modelos}
+\author{Andrés Alberdi Baptista}
+\date{Diciembre de 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage

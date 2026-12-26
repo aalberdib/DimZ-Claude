@@ -3,6 +3,7 @@ import Ax3Debil.Ramillete
 import Ax3Debil.Base
 import Ax3Debil.HilbertSoloB
 import Ax3Debil.VueltaArriba
+import Ax3Debil.D1Directo
 
 open Dimz Dimz.EstructuraConglomerado Dimz.IndepD
 #print axioms uno_iff_libre
@@ -40,3 +41,6 @@ open Dimz Dimz.EstructuraConglomerado Dimz.IndepD
 #print axioms cong_de_uSup_suc
 #print axioms cong_de_uInf_pred
 #print axioms fundamental_pred
+#print axioms Dimz.IndepD.Pre.d1_de_ax3
+#print axioms Dimz.IndepD.Pre.d1_abajo_de_pred
+#print axioms Dimz.IndepD.Pre.d2_de_ax3

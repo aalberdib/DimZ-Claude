@@ -38,3 +38,6 @@
 'AnillosFondos.solape_dos_cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnillosFondos.solape_dos_finito' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnillosFondos.ejemplo_solape_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnillosFondos.todas_o_ninguna' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnillosFondos.todas_o_ninguna_grueso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnillosFondos.espacio_III_anillo' depends on axioms: [propext, Classical.choice, Quot.sound]

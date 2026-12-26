@@ -1,0 +1,1211 @@
+\newpage
+% =====================================================================
+\section{Versión conjuntista de los axiomas}\label{sec.conjuntista}
+
+En esta sección y las siguientes $\C$ es un modelo del sistema mínimo
+(Definición~\ref{6.D sistemas}); cuando un resultado usa menos axiomas se indica. Los niveles
+$x,y,z,w$ recorren todo $\Z$.
+
+\subsection{Los conjuntos $w_*$ y $w^*$}
+
+\begin{defi} \label{S.D w}
+Para $A,B\in\C$ y $z\in\Z$:
+\[
+\begin{aligned}
+w_*(A,B)_z&=\{C\in[z]:A\cong B\Up C\},\\
+w^*(A,B)_z&=\{C\in[z]:\exists m(B,C)\ \text{y}\ A\cong B\Dn C\},
+\end{aligned}
+\]
+y $w_*(A,B)=\bigcup_z w_*(A,B)_z$, $w^*(A,B)=\bigcup_z w^*(A,B)_z$.
+\end{defi}
+
+\begin{obs}
+$w_*(A,B)_z\subseteq u_*(A)_z$ y $w^*(A,B)_z\subseteq u^*(A)_z$. Si $w_*(A,B)_z\neq\emptyset$
+entonces $BuA$; si $w^*(A,B)_z\neq\emptyset$ entonces $AuB$. En efecto, $B\,u\,B\Up C\cong A$ y
+$A\cong B\Dn C\,u\,B$.
+\end{obs}
+\Lean{obs11\_5a, obs11\_5b, obs11\_4a, obs11\_4b}
+
+\begin{prop} \label{S.P w}
+Sean $A,B\in\C$.
+\begin{itemize}
+\item[a)] Si $w_*(A,B)_z=w_*(B,A)_z$ y alguno de los dos no es vacío, entonces $A\cong B$. Lo mismo
+con $w^*$.
+\item[b)] $A\cong B$ si y solo si $w_*(A,B)_z=u_*(A)_z$ para todo $z$; y si y solo si
+$w^*(A,B)_z=u^*(A)_z$ para todo $z$.
+\item[c)] $A\cong B$ si y solo si $w_*(A,B)=u_*(A)$; y si y solo si $w^*(A,B)=u^*(A)$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Ambos conjuntos son no vacíos, luego $BuA$ y $AuB$, y $u$ es antisimétrica módulo $\cong$.
+b) Si $A\cong B$ y $CuA$, entonces $CuB$ y $B\Up C\cong B\cong A$. Recíprocamente, $A\in
+u_*(A)_{\delta A}=w_*(A,B)_{\delta A}$ da $BuA$; luego $B\in u_*(A)_{\delta B}=w_*(A,B)_{\delta B}$
+y $A\cong B\Up B\cong B$. El caso de $w^*$ es dual: si $A\cong B$ y $AuC$, $B$ es cota inferior
+común de $B$ y $C$, existe $m(B,C)$ y $B\Dn C\cong B$. c) Es b) unido sobre los niveles.
+\end{proof}
+\Lean{prop66a, prop66b, prop67a, prop67b, prop68a}
+
+\subsection{Los axiomas en términos de conjuntos}
+
+\begin{prop} \label{S.P axiomas}
+Sobre una Estructura de Conglomerado:
+\begin{itemize}
+\item[a)] Ax1 equivale a: para todos $A,B\in\C$, $t_*(A)\subseteq t_*(B)\Rightarrow
+t^*(B)\subseteq t^*(A)$.
+\item[b)] Con $M$ definido por el orden, Ax2 equivale a: para todos $A,B$ existe $E\in[M(A,B)]$
+con $u^*(A,B)=u^*(E)$ (igualdad de órbitas, sin restringir niveles).
+\item[c)] Ax3$^+$ equivale a: si $AuB$ y $\delta A<\delta B$, entonces $w_*(B,A)_z\neq\emptyset$ para
+todo $z<\delta B$ y $w^*(A,B)_w\neq\emptyset$ para todo $w>\delta A$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Como $t_*(A)\neq\emptyset$ (D1), $t_*(A)\subseteq t_*(B)$ obliga a $\delta A=\delta B$ y es
+exactamente $A\prec B$; Ax1 dice entonces que todo $C$ con $BtC$ cumple $AtC$. b) Si $E$ es el
+del Ax2, toda cota superior común de $A$ y $B$ está en un nivel $\ge\max\{\delta A,\delta B\}$, y
+ahí los dos conjuntos coinciden. Recíprocamente, $E\in u^*(E)=u^*(A,B)$ y $E$ está debajo de toda
+cota común, así que $\delta E=M(A,B)$. c) Es la definición de $w_*$ y $w^*$.
+\end{proof}
+\Lean{prop69 (= ax1\_iff\_ax1c), prop70b, reforzado\_iff\_orbitasO, ax2bLibre\_iff, prop71}
+
+\begin{nota}
+La implicación $t_*(A)\subseteq t_*(B)\Rightarrow t^*(A)\subseteq t^*(B)$, con la segunda
+inclusión al revés, no equivale a Ax1: el modelo $\Z\times\{a,b,c\}$ (\lean{ZTres}, niveles en
+$\Z$) cumple Ax1 y no la cumple (\lean{ax1c\_falla}).
+\end{nota}
+
+\begin{defi}[Conglomerado de incidencia] \label{S.D incidencia}
+Un \textit{conglomerado de incidencia} es una Estructura de Conglomerado que es modelo del sistema
+mínimo de la Definición~\ref{6.D sistemas}. Son ejemplos $\Q_+$, los grupos $F^\times$ de los cuerpos de
+fracciones de los dominios de factorización única, $\Lin\K$ y LibreP (Modelos~\ref{M.Q}, \ref{M.DFU}, \ref{M.Lin},
+\ref{M.LibreP}), todos con niveles negativos.
+\end{defi}
+\Lean{SistemaMinimo, minimo\_canedo, minimo\_dfu, minimo\_lineal, minimo\_libreP}
+
+\newpage
+% =====================================================================
+\section{Clases $(A)_C$ y separaciones}\label{sec.clases}
+
+\subsection{La relación $e_C$}
+
+\begin{defi} \label{S.D eC}
+Fijado $C\in\C$, para $A,B$ del mismo nivel, $A\,e_C\,B$ si $A\Up C\cong B\Up C$. Para $A\in[x]$,
+$(A)_C=\{B\in[x]:B\Up C\cong A\Up C\}$.
+\end{defi}
+
+\begin{prop} \label{S.P eC}
+$e_C$ es una relación de equivalencia en cada $[x]$, y $(A)_C$ es la clase de $A$.
+\end{prop}
+\Lean{prop72}
+
+\begin{prop} \label{S.P clases}
+Sean $A,C,D,E\in\C$.
+\begin{itemize}
+\item[a)] $(A)_C\subseteq(A)_{C\Up D}$.
+\item[b)] Si $E\in(A)_C$, entonces $(A\Up E)\Up C\cong A\Up C$.
+\item[c)] Si $AuC$, entonces $(A)_C=u_*(C)_{\delta A}$.
+\item[d)] Si $CuA$, entonces $(A)_C=w_*(A,C)_{\delta A}=\{B:B\cong A\}$.
+\item[e)] Si $A,B,C\in[x]$: $B\in(A)_C$ y $C\in(A)_B$ si y solo si
+$A\Up B\cong A\Up C\cong B\Up C$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a), b) y e) son la asociatividad y la conmutatividad de $\Up$, que es el supremo en el cociente
+$\C/\!\cong$: $(A\Up E)\Up C\cong A\Up(E\Up C)\cong A\Up(A\Up C)\cong A\Up C$. c) Si $AuC$,
+$A\Up C\cong C$, y $B\Up C\cong C$ equivale a $BuC$. d) Si $CuA$, $A\Up C\cong A$; si $B\Up
+C\cong A$ con $\delta B=\delta A$, entonces $BuA$ en el mismo nivel, es decir $B\cong A$.
+\end{proof}
+\Lean{prop74a, prop74b, prop74c, prop74d, prop73\_falla, prop75}
+
+\begin{obs}
+Si $E\in(A)_C$ y $E\ncong A$, entonces $\delta(A\Up E)>\delta A$, de modo que $(A)_C$ y
+$(A\Up E)_C$ están en niveles distintos y $(A)_C\not\subseteq(A\Up E)_C$. Esto ocurre en todo
+modelo (\lean{prop74b\_falla}).
+\end{obs}
+
+\begin{teo}[Tamaño de $(A)_C$] \label{S.T riqueza}
+Sean $A,C\in\C$.
+\begin{itemize}
+\item[a)] Si $CuA$, la clase $(A)_C$ es la clase de congruencia de $A$. Todo $A$ tiene un tal $C$
+en cada nivel inferior.
+\item[b)] Si existe $m(A,C)$ y no $CuA$, hay $B\in(A)_C$ con $B\ncong A$.
+\end{itemize}
+\end{teo}
+
+\begin{proof}
+a) Es la Proposición~\ref{S.P clases}.d, con $C$ dado por la Proposición~\ref{3.P Rel u de orden}.d. b) Sean $L=A\Dn C$ y $E=A\Up C$. Como no $CuA$, $\delta A<\delta E$; además $LuE$ y
+$\delta L<\delta E$. Por el Ax3$^+$.a (Teorema~\ref{6.T construccion a}) hay $B\in[\delta A]$ con $E\cong L\Up B$. Entonces $B\,u\,E$ y
+$C\,u\,E$, luego $B\Up C\,u\,E$; y $L\,u\,C\,u\,B\Up C$ da $E\cong L\Up B\,u\,B\Up C$. Así
+$B\Up C\cong E=A\Up C$. Si fuera $B\cong A$, como $LuA$ tendríamos $E\cong L\Up A\cong A$, con
+niveles distintos.
+\end{proof}
+\Lean{prop73\_falla, prop73}
+
+\noindent El caso $AuC$ está incluido en b), porque entonces existe $m(A,C)=\delta A$. En los
+modelos en que todo par tiene $m$ ($\Q_+$, DFU, $\Lin\K$) b) cubre todos los pares con no $CuA$. El caso sin $m$ se
+completa en el Teorema~\ref{A.T clases}: en todo modelo, $(A)_C$ tiene un objeto no congruente
+con $A$ si y solo si $C$ no está debajo de $A$.
+
+\subsection{Separación de $u_*$, de $[x]$ y de $\C$}
+
+\begin{prop} \label{S.P sep}
+Sean $A,B\in\C$ con $BtA$ y $x\in\Z$. Entonces, con uniones disjuntas:
+\begin{itemize}
+\item[a)] $u_*(A)_x=u_*(B)_x\sqcup w_*(A,B)_x$;
+\item[b)] $u_*(A)=u_*(B)\sqcup w_*(A,B)$;
+\item[c)] $[x]=u_*(B)_x\sqcup w_*(A,B)_x\sqcup([x]-u_*(A)_x)$, y $\C=u_*(B)\sqcup
+w_*(A,B)\sqcup(\C-u_*(A))$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+Todo se reduce a: $CuA$ si y solo si $CuB$ o $A\cong B\Up C$, y no ambas. Si $CuA$, entonces
+$B\Up C\,u\,A$ y $\delta B\le\delta(B\Up C)\le\delta A=\delta B+1$. Si $\delta(B\Up C)=\delta B$,
+entonces $B\Up C\cong B$ y $CuB$; si $\delta(B\Up C)=\delta A$, entonces $B\Up C\cong A$. Las dos a
+la vez darían $A\cong B$, con niveles distintos.
+\end{proof}
+\Lean{sep\_nucleo, prop76, prop84, prop80}
+
+\noindent En particular, con Ax1, $t_*(A)=u_*(A)_{\delta B}=\{X:X\cong B\}\sqcup
+w_*(A,B)_{\delta B}$.
+
+\subsection{Refinamiento por el operador $p$}
+
+Cada parte de la Proposición~\ref{S.P sep} se divide según $p(B)_x=\{C\in[x]:\nexists m(B,C)\}$:
+\[
+\begin{aligned}
+up_*(A,B)_x&=u_*(A)_x\cap p(B)_x, & un_*(A,B)_x&=u_*(A)_x-p(B)_x,\\
+wp_*(A,B)_x&=w_*(A,B)_x\cap p(B)_x, & wn_*(A,B)_x&=w_*(A,B)_x-p(B)_x,\\
+cp_*(A,B)_x&=([x]-u_*(A)_x)\cap p(B)_x, & cn_*(A,B)_x&=([x]-u_*(A)_x)-p(B)_x,
+\end{aligned}
+\]
+y $cp^*$, $cn^*$ igual con $u^*(A)_x$. Cada par es una partición disjunta de su conjunto, y
+uniendo sobre $x$ se obtienen las versiones globales $wp_*$, $wn_*$, $up_*$, $un_*$, $cp_*$, $cn_*$. Además
+$w^*(A,B)_x\cap p(B)_x=\emptyset$, porque $w^*$ ya exige $\exists m(B,\cdot)$. Si $BtA$:
+\[
+[x]=u_*(B)_x\sqcup wp_*(A,B)_x\sqcup wn_*(A,B)_x\sqcup cp_*(A,B)_x\sqcup cn_*(A,B)_x .
+\]
+
+\begin{prop}[El nivel de $A$] \label{S.P nivel A}
+Sean $A,B\in\C$ con $BuA$, y $\bar A=\{X:X\cong A\}$. En el nivel $\delta A$:
+\begin{itemize}
+\item[a)] $up_*(A,B)_{\delta A}=\emptyset$ y $un_*(A,B)_{\delta A}=\bar A$.
+\item[b)] $wp_*(A,B)_{\delta A}=\emptyset$ y $wn_*(A,B)_{\delta A}=w_*(A,B)_{\delta A}=\bar A$.
+\item[c)] $cp_*(A,B)_{\delta A}=cp^*(A,B)_{\delta A}=p(B)_{\delta A}$ y
+$cn_*(A,B)_{\delta A}=cn^*(A,B)_{\delta A}=[\delta A]-(\bar A\cup p(B)_{\delta A})$.
+\end{itemize}
+Sin la hipótesis $BuA$, $w_*(A,B)_{\delta A}=\emptyset$.
+\end{prop}
+
+\begin{proof}
+Todo $X\cong A$ tiene a $B$ debajo, luego $\exists m(B,X)$ y $X\notin p(B)$. En el nivel
+$\delta A$, $u_*(A)_{\delta A}=u^*(A)_{\delta A}=\bar A$. Si $X\in w_*(A,B)_{\delta A}$, entonces
+$X\,u\,B\Up X\cong A$ en el mismo nivel, y $X\cong A$; recíprocamente, si $X\cong A$ y $BuA$,
+$B\Up X\cong X\cong A$. Sin $BuA$, $w_*(A,B)_{\delta A}=\emptyset$ por la observación de la
+Definición~\ref{S.D w}.
+\end{proof}
+\Lean{prop77d, prop79d, prop78c, prop78f}
+
+\begin{ejem}[LibreP]
+En LibreP (Modelo~\ref{M.LibreP}), para cualquier $k\in\N$, tomemos $A=2/7^k$ (nivel $1-k$),
+$B=2/(5\cdot7^k)$ (nivel $-k$, $BtA$) y $C=3/7^k$ (nivel $1-k$); con $k=3$ los niveles son $-2$,
+$-3$ y $-2$. No existe $m(B,C)$, así que $C\in cp_*(A,B)_{1-k}=p(B)_{1-k}$: este conjunto no es
+vacío. También la hipótesis $BuA$ de la parte a) es necesaria: con $A=2/7^k$ y $B=3/7^k$ (sin $m$),
+$A\in up_*(A,B)_{1-k}$. (En Lean, el caso $k=0$; el general es la traslación de nivel por $7^{-k}$.)
+\end{ejem}
+\Lean{prop78c\_texto\_falla, prop78f\_texto\_falla, prop77d\_texto\_falla}
+
+\newpage
+% =====================================================================
+\section{Subestructuras y relaciones entre conglomerados}\label{sec.sub}
+
+\subsection{Subestructuras}
+
+\begin{defi} \label{S.D sub}
+Sea $\mathcal{U}\subseteq\C$ no vacío, con $\delta_{\mathcal U}=\delta|_{\mathcal U}$ y
+$t_{\mathcal U}=t\cap(\mathcal U\times\mathcal U)$.
+\begin{itemize}
+\item[a)] $(\mathcal U,\delta_{\mathcal U})$ es un \textit{subconglomerado}.
+\item[b)] $(\mathcal U,\delta_{\mathcal U},t_{\mathcal U})$ es una \textit{subestructura} si cumple
+D0, D1 y D2.
+\item[c)] Una subestructura es un \textit{subconglomerado de incidencia} si es modelo del sistema
+mínimo con las nociones calculadas dentro de $\mathcal U$: $\cong_{\mathcal U}$, $u_{\mathcal U}$
+(cadenas de $t_{\mathcal U}$ dentro de $\mathcal U$), $M_{\mathcal U}$, $m_{\mathcal U}$,
+$\Up_{\mathcal U}$, $\Dn_{\mathcal U}$, $d_{\mathcal U}$.
+\end{itemize}
+\end{defi}
+
+\begin{obs}
+$u_{\mathcal U}\subseteq u\cap(\mathcal U\times\mathcal U)$, y la inclusión puede ser estricta, así
+que $M_{\mathcal U}$ y $m_{\mathcal U}$ no tienen por qué coincidir con $M$ y $m$.
+\end{obs}
+
+\begin{ejem}
+En $\Q_+$, los números $2^a3^b$ ($a,b\in\Z$) forman una subestructura ($\Z^2$ con $t$ sumar $1$ a
+una coordenada) que cumple Ax1, Ax2, Ax4 y Ax5 pero no Ax3 (ni el Ax3$^+$): para $A=(0,0)$ y $B=(1,1)$ no hay
+$C\in[0]$ con $B\cong A\Up C$. Por lo tanto no es un subconglomerado de incidencia.
+\end{ejem}
+\Lean{ZZ\_opcion1, ZZ\_no\_ax3}
+
+\subsection{Relaciones que preservan o transforman la dimensión}
+
+Sean $(\C,\delta,t)$, $(\mathcal A,\gamma,t')$ y $(\mathcal B,\epsilon,t'')$ estructuras de
+conglomerado. Una relación $\varphi\subseteq\C\times\mathcal A$ es \textit{p-dim} si
+$(A,X)\in\varphi\Rightarrow\delta A=\gamma X$; el par $(\varphi,f)$, con $f:\Z\to\Z$, es
+\textit{t-dim} si $(A,X)\in\varphi\Rightarrow\gamma X=f(\delta A)$. La identidad es p-dim; la
+inversa y la composición de relaciones p-dim son p-dim; toda relación p-dim es t-dim con
+$f=\mathrm{id}$. Estas afirmaciones no usan axiomas.
+
+\begin{defi} \label{S.D relT}
+$\varphi\subseteq\C\times\mathcal A$ es una \textit{relación-T} si $AtB$, $(A,X)\in\varphi$ y
+$(B,Y)\in\varphi$ implican $Xt'Y$.
+\end{defi}
+
+\begin{prop} \label{S.P iso}
+Sea $\varphi:\C\to\mathcal A$ una función que es relación-T.
+\begin{itemize}
+\item[a)] Si $AtB$, entonces $\gamma(\varphi B)=\gamma(\varphi A)+1$; toda cadena $t$ de $\C$ se
+lleva en una cadena $t'$ de $\mathcal A$ que sube un nivel en cada paso.
+\end{itemize}
+Si además $\varphi$ es sobreyectiva y $AtB\Leftrightarrow\varphi(A)\,t'\,\varphi(B)$:
+\begin{itemize}
+\item[b)] $A\cong B\Leftrightarrow\varphi A\cong\varphi B$ y $AuB\Leftrightarrow\varphi A\,u'\,\varphi B$.
+\item[c)] Si $\C$ y $\mathcal A$ cumplen Ax2, $\varphi(A\Up B)\cong\varphi A\Up\varphi B$.
+\item[d)] Si existe $m(A,B)$, existe $m(\varphi A,\varphi B)$ y $\varphi(A\Dn B)\cong\varphi
+A\Dn\varphi B$.
+\end{itemize}
+\end{prop}
+
+\begin{proof}
+a) Es D0 en $\mathcal A$. b) Por la sobreyectividad, los predecesores de $\varphi A$ son las
+imágenes de los predecesores de $A$, y las cadenas se transportan en ambos sentidos por a).
+c) y d): por b), $\varphi$ es un isomorfismo de orden módulo $\cong$, y $\Up$, $\Dn$ son el
+supremo y el ínfimo. Por ejemplo, $\varphi A\Up\varphi B\,u'\,\varphi(A\Up B)$; y si $\varphi
+A\Up\varphi B=\varphi X$, entonces $AuX$, $BuX$, luego $A\Up B\,u\,X$ y $\varphi(A\Up B)\,u'\,
+\varphi A\Up\varphi B$.
+\end{proof}
+\Lean{prop91b\_cong, prop91b\_u, prop91c, prop91d}
+
+\noindent Entre modelos del sistema mínimo basta suponer que $\varphi$ es una relación-T y una c-función
+inyectiva y sobreyectiva módulo $\cong$: la equivalencia $AtB\Leftrightarrow\varphi(A)\,t'\,\varphi(B)$ es
+entonces un teorema (Teoremas~\ref{MO.T rigidez} y~\ref{MO.T conserva}).
+
+\subsection{Funciones de conglomerado}
+
+Una \textit{c-función} $f:\C\to\mathcal A$ es una relación $f\subseteq\C\times\mathcal A$ tal que
+todo $A$ tiene alguna imagen y $A\cong B$, $(A,X),(B,Y)\in f$ implican $X\cong Y$. Es
+\textit{inyectiva} si $f(A)\cong f(B)\Rightarrow A\cong B$, \textit{sobreyectiva} si todo
+$X\in\mathcal A$ es imagen, y \textit{biyectiva} si es ambas; es \textit{invertible} si la relación
+inversa $h$ es una c-función con $h(X)\cong A\Leftrightarrow f(A)\cong X$. Una c-función es
+biyectiva si y solo si es invertible. La congruencia componente a componente entre $n$-tuplas de $\C_1\times\dots\times\C_n$ es de equivalencia. Todo esto es teoría de conjuntos sobre
+el cociente por $\cong$ y no usa los axiomas. Qué conserva cada una de estas nociones, y qué morfismos
+conservan cada axioma, está en la Sección~\ref{sec.morfismos}.
+
+\newpage
+% =====================================================================
+\section{Morfismos}\label{sec.morfismos}
+
+La Sección~\ref{sec.sub} define las relaciones p-dim, t-dim, las relaciones-T y las c-funciones. Aquí se
+determina qué conserva cada una y qué hay que pedir para conservar cada propiedad y cada axioma. Todo se
+hace con definiciones; no se agrega ningún axioma. En toda la sección $\C$ y $\mathcal A$ son Estructuras
+de Conglomerado, $\varphi:\C\to\mathcal A$ es una función, y $\delta$, $t$, $u$, $\cong$, $M$, $m$, $\Up$,
+$\Dn$ se escriben igual en las dos. Los axiomas que se usan se dicen en cada enunciado.
+
+Todo lo que sigue está en Lean salvo dos puntos que tienen solo prueba escrita: en el
+Ejemplo~\ref{MO.E orden}, que el orden de $\Lin\R$ traído a $\Lin\Q$ es el del Teorema~\ref{O.T lin}, y en
+el Teorema~\ref{MO.T hilbert}\,b), la lista GI1--GI8, que se cita de la Sección~\ref{sec.hilbert}, donde tiene su
+propio Lean.
+
+Una propiedad \textit{pasa a la imagen} si vale para $\varphi A,\varphi B$ cuando vale para $A,B$, y
+\textit{se refleja} si vale para $A,B$ cuando vale para $\varphi A,\varphi B$. Para un axioma, pasar a la
+meta es que lo cumpla $\mathcal A$ cuando lo cumple $\C$, y reflejarse es lo contrario.
+
+\subsection{Definiciones}
+
+\begin{defi}[Condiciones] \label{MO.D condiciones}
+\begin{itemize}
+\item[(P)] \textit{p-dim}: $\delta(\varphi A)=\delta A$. \quad (N$_s$) \textit{traslación} $s\in\Z$:
+$\delta(\varphi A)=\delta A+s$.
+\item[(T)] \textit{relación-T}: $AtB\Rightarrow\varphi A\,t\,\varphi B$.
+\item[(C)] \textit{c-función}: $A\cong B\Rightarrow\varphi A\cong\varphi B$. \quad (I)
+\textit{c-inyectiva}: $\varphi A\cong\varphi B\Rightarrow A\cong B$.
+\item[(S)] \textit{c-sobreyectiva}: todo $X\in\mathcal A$ cumple $X\cong\varphi A$ para algún $A$.
+\item[(U)] \textit{conserva $u$}: $AuB\Rightarrow\varphi A\,u\,\varphi B$. \quad (R) \textit{refleja $u$}:
+$\varphi A\,u\,\varphi B\Rightarrow AuB$.
+\end{itemize}
+\end{defi}
+\Lean{EsPdim, Traslada, EsT, EsC, CIny, CSobre, Mono, Refleja}
+
+\begin{defi}[Morfismos] \label{MO.D morfismos}
+\begin{itemize}
+\item[a)] \textit{Homomorfismo}: (T) y (C).
+\item[b)] \textit{Incrustación}: (T), (C) e (I), es decir, una relación-T que es c-función c-inyectiva. Es
+\textit{fuerte} si además refleja la existencia de $m$: $\exists m(\varphi A,\varphi
+B)\Rightarrow\exists m(A,B)$.
+\item[c)] \textit{Encaje} de traslación $s$: (U), (R) y (N$_s$).
+\item[d)] \textit{Isomorfismo módulo $\cong$}: un encaje c-sobreyectivo. Es \textit{estricto} si es
+sobreyectivo y $AtB\Leftrightarrow\varphi A\,t\,\varphi B$.
+\item[e)] \textit{Morfismo reticular}: lleva supremos de $u$ en supremos e ínfimos de $u$ en ínfimos. No
+se pide nada sobre el nivel.
+\item[f)] \textit{Antimorfismo}: invierte $t$, es decir, $AtB\Rightarrow\varphi B\,t\,\varphi A$.
+\end{itemize}
+\end{defi}
+\Lean{Incrustacion, Encaje, Reticular, Op}
+
+\begin{prop} \label{MO.P composicion}
+La identidad es de todos los tipos a)--e). Las condiciones (P), (T), (C), (I), (U) y (R) se conservan al
+componer; (S), si la segunda función cumple (C); y las traslaciones se suman. Por lo tanto cada clase a)--e) es
+cerrada por composición, y la composición de dos antimorfismos es una relación-T.
+\end{prop}
+\Lean{id\_todo, EsT.comp, EsC.comp, CIny.comp, CSobre.comp, Traslada.comp, Reticular.comp}
+
+\begin{obs}[Sobreyectividad] \label{MO.O sobre}
+Para una c-función dada como relación, ser biyectiva equivale a que la relación inversa sea también
+c-función. Si se da como función, la sobreyectividad debe leerse módulo $\cong$: $q\mapsto q$ de $\Q_+$ en
+$\Q^\times$ cumple (T), (C) e (I) y es biyectiva entre las clases, aunque ningún racional negativo es imagen,
+porque $-q\cong q$. La relación $\{(A,X):X\cong\varphi A\}$ sí es sobreyectiva en el sentido literal.
+\end{obs}
+\Lean{invertible\_iff, cfun\_seleccion, cfun\_saturada, saturada\_sobre, sobre\_literal\_falla}
+
+\subsection{Alcance de las relaciones p-dim, t-dim y de las c-funciones}
+
+\begin{teo}[p-dim y c-biyectiva no conservan ningún axioma] \label{MO.T pdim}
+Entre dos conglomerados numerables con todos los niveles infinitos hay una biyección p-dim. En
+consecuencia, para cada axioma Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 hay una c-función c-biyectiva y p-dim de $\Q_+$,
+que los cumple todos, en un conglomerado que no cumple ese axioma; y lo mismo pasa con Ax1, y con la
+propiedad ``todo par tiene $m$''.
+\end{teo}
+\Lean{pdim\_biyectiva, ningun\_axioma}
+\begin{proof}
+Cada nivel de los dos conglomerados es numerable infinito: se elige una biyección nivel por nivel. Las metas
+son la corbata, las cajas, el hexágono y el gancho (Modelos~\ref{M.prod} y~\ref{M.cajas}) y LibreP para la
+existencia de $m$; en todos ellos $\cong$ es la igualdad. Para Ax1 sirve la inclusión de $\Zfin$ en
+su duplicado (Modelo~\ref{M.dup}), inversa módulo $\cong$ de la proyección que identifica los dos objetos congruentes.
+\end{proof}
+
+\noindent Así, (P), (C), (I) y (S) hablan de niveles y de clases, pero no de $t$. Es lo que se necesita para
+comparar cantidades (la c-cardinalidad de la Sección~\ref{sec.ccard}, por ejemplo) y no alcanza para la
+incidencia. Tampoco alcanza para que la imagen tenga estructura:
+
+\begin{prop}[Estructura en la imagen de una función p-dim] \label{MO.P heredada}
+Sea $X$ un conjunto con una función de nivel $\gamma:X\to\Z$ y $\varphi:\C\to X$ con
+$\gamma(\varphi A)=\delta A$.
+\begin{itemize}
+\item[a)] La relación inducida en $\varphi(\C)$, $x\,t'\,y$ si hay $AtB$ con $\varphi A=x$ y $\varphi B=y$,
+cumple siempre D0 y D1.
+\item[b)] Cumple D2 si y solo si para todo $A$ hay $B$, un nivel arriba, tal que ningún $A'$ y $B'$ con
+$\varphi A'=\varphi A$ y $\varphi B'=\varphi B$ cumplen $A'tB'$, y lo mismo un nivel abajo.
+\item[c)] Existe \textit{alguna} relación en $\varphi(\C)$ con D0, D1 y D2 si y solo si $\varphi(\C)$ tiene al
+menos dos objetos en cada nivel.
+\end{itemize}
+\end{prop}
+\Lean{heredada\_D0\_D1, heredada\_D2\_iff, existe\_t\_iff}
+\begin{proof}
+a) y b) se leen de las definiciones. c) Si cada nivel tiene dos objetos, se elige uno, $x_n$, en cada nivel $n$
+y se declara $x\,t'\,y$ cuando $\gamma y=\gamma x+1$ y ($x=x_{\gamma x}\Leftrightarrow y=x_{\gamma y}$); D1 y D2
+piden un objeto de cada clase, y los hay. Si un nivel tiene un solo objeto $y$, un objeto $x$ del nivel
+inferior tendría que cumplir $x\,t'\,y$ por D1 y no cumplirlo por D2.
+\end{proof}
+
+\begin{ejem} \label{MO.E colapso}
+$\varphi(q)=2^{\delta q}$, de $\Q_+$ en $\Q_+$, es p-dim, relación-T y c-función, y su imagen $\{2^n:n\in\Z\}$
+no admite ninguna estructura de conglomerado: tiene un objeto por nivel. Lleva $2$, $3$ y $5$, tres puntos
+sobre el fondo $1$, al mismo punto $2$. Vale igual en los niveles negativos: $1/3$ y $1/5$ van a $1/2$.
+\end{ejem}
+\Lean{colapso\_sin\_estructura}
+
+\begin{prop}[t-dim] \label{MO.P tdim}
+Sea $\varphi$ una relación-T y $\C$ con cotas superiores comunes (basta Ax2). Entonces $\varphi$ es una
+traslación: hay $s$ con $\delta(\varphi A)=\delta A+s$ para todo $A$. En particular, si $(\varphi,f)$ es t-dim,
+$f(x)=f(0)+x$.
+\end{prop}
+\Lean{EsT.nivel, EsT.nivel\_cong, EsT.nivel\_u, EsT.traslada, tdim\_de\_T}
+\begin{proof}
+Si $AtB$, $\delta(\varphi B)=\delta(\varphi A)+1$ por D0. Dos objetos congruentes tienen un predecesor común, así que
+sus imágenes están en el mismo nivel. Por eso, si $AuB$, $\delta(\varphi B)-\delta(\varphi A)=\delta B-\delta A$, y se
+comparan dos objetos cualesquiera a través de una cota superior común.
+\end{proof}
+
+\noindent Las demás t-dim, como $q\mapsto q^k$ con $k\ge2$, donde $f(x)=kx$, no pueden ser relaciones-T
+(Ejemplo~\ref{MO.E potencias}).
+
+\subsection{Alcance de las relaciones-T}
+
+\begin{teo}[Relaciones-T y $u$] \label{MO.T relT}
+Sea $\varphi$ una relación-T.
+\begin{itemize}
+\item[a)] Con Ax1 en $\C$: si $AuB$ y $\delta A<\delta B$, entonces $\varphi A\,u\,\varphi B$.
+\item[b)] $\varphi$ conserva $u$ si y solo si es c-función. No hace falta Ax1.
+\item[c)] Con Ax1 en $\mathcal A$: toda función con (U) y (N$_s$) es un homomorfismo.
+\item[d)] Si $\varphi$ es un homomorfismo y $\C$ cumple Ax2, con $s$ su traslación:
+\[
+M(\varphi A,\varphi B)\le M(A,B)+s;
+\]
+y si existe $m(A,B)$, existe $m(\varphi A,\varphi B)$ y $m(\varphi A,\varphi B)\ge m(A,B)+s$.
+\end{itemize}
+\end{teo}
+\Lean{EsT.u\_estricta, EsT.mono\_iff, EsT.mono, Mono.esC, t\_de\_mono, desigualdades}
+\begin{proof}
+a) Con Ax1 la sucesión $D_{\delta A}\,t\cdots t\,D_{\delta B}$ se puede tomar con extremos $A$ y $B$ si
+$\delta A<\delta B$. b) Con (C) los extremos de la sucesión van a objetos congruentes con $\varphi A$ y $\varphi
+B$. Recíprocamente, $A\cong B$ da $AuB$ y $BuA$. c) Si $AtB$, $\varphi A\,u\,\varphi B$ con un nivel de diferencia, y
+con Ax1 eso es $t$. d) Las imágenes de las cotas comunes son cotas comunes.
+\end{proof}
+
+\begin{ejem}[Una relación-T que no es c-función] \label{MO.E noC}
+De $\Q^\times$ en $\Q_+$, sea $\varphi(q)=2^{\delta q}$ si $\delta q<0$, o si $\delta q=0$ y $q>0$, y
+$\varphi(q)=3\cdot2^{\delta q-1}$ en los demás casos. Es una relación-T entre modelos del sistema mínimo, pero
+$1\cong-1$ mientras que $\varphi(1)=1$ y $\varphi(-1)=3/2$. Por eso (C) se pide aparte.
+\end{ejem}
+\Lean{T\_no\_c}
+
+\noindent Un homomorfismo conserva $t$, $u$ y $\cong$ y puede colapsar: el del Ejemplo~\ref{MO.E colapso} lleva
+$M(2,3)=2$ en $M(2,2)=1$ y $m(2,3)=0$ en $1$. Lo que lo impide es una sola condición más.
+
+\subsection{Incrustaciones: teorema de rigidez}
+
+\begin{teo}[Rigidez] \label{MO.T rigidez}
+Sean $\C$ con Ax2, Ax4 y Ax5, $\mathcal A$ con Ax2, y $\varphi:\C\to\mathcal A$ un homomorfismo de traslación $s$. Son
+equivalentes:
+\begin{itemize}
+\item[(i)] $\varphi$ es c-inyectiva (es una incrustación);
+\item[(ii)] $\varphi$ refleja $u$ (es un encaje);
+\item[(iii)] $\varphi(A\Up B)\cong\varphi A\Up\varphi B$ para todo par;
+\item[(iv)] $M(\varphi A,\varphi B)=M(A,B)+s$ para todo par.
+\end{itemize}
+No se usan Ax1 ni Ax3.
+\end{teo}
+\Lean{rigidez, refleja\_de\_iny, sup\_de\_refleja, M\_de\_sup, refleja\_de\_M, salto}
+\begin{proof}
+\textit{(iii)$\Rightarrow$(iv)$\Rightarrow$(ii)$\Rightarrow$(i).} La primera es tomar niveles. Si $\varphi A\,u\,\varphi B$, entonces
+$M(\varphi A,\varphi B)=\delta(\varphi B)$, y (iv) da $M(A,B)=\delta B$, es decir $A\Up B\cong B$ y $AuB$. Y (ii) aplicado a
+$\varphi A\cong\varphi B$ da $AuB$ y $BuA$.
+
+\textit{(i)$\Rightarrow$(ii).} Primero un paso: si $\delta(D\Up E)=\delta E+1$, $EuB$ y $D$ no está debajo de $B$, y
+$\varphi D$ no está debajo de $\varphi E$, entonces $\varphi D$ no está debajo de $\varphi B$. Se sube de $E$ a $B$ de a un nivel. Sea $F$ un
+sucesor de $E$ con $FuB$. Por Ax4, $\delta(D\Up F)=\delta F+1$. Si fuera $\varphi D\,u\,\varphi F$, el supremo $T$ de $\varphi D$ y
+$\varphi E$ estaría debajo de $\varphi F$ y de $\varphi(D\Up E)$, que están los dos un nivel sobre $\varphi E$; como $T\ncong\varphi E$,
+resulta $\varphi F\cong T\cong\varphi(D\Up E)$ y, por (i), $F\cong D\Up E$, de donde $D\,u\,F\,u\,B$, contra lo supuesto. Así la
+situación se repite con $F$ en lugar de $E$, hasta llegar a $B$.
+
+Ahora sean $\varphi A\,u\,\varphi B$ y supongamos que $A$ no está debajo de $B$. Si existe $m(A,B)$, sea $I=A\Dn B$ y sea $D$ un
+sucesor de $I$ con $DuA$; $D$ no está debajo de $B$, y el paso con $E=I$ dice que $\varphi D$ no está debajo de $\varphi B$, aunque
+$\varphi D\,u\,\varphi A\,u\,\varphi B$. Si no existe $m(A,B)$, por Ax5 hay $C\,u\,A$ y $D\,u\,B$ con $C\ns D$; entonces
+$\delta(C\Up D)=\delta D+1$, $\varphi C\ncong\varphi D$ por (i), y el paso con $C$ y $E=D$ da la misma contradicción.
+
+\textit{(ii)$\Rightarrow$(iii).} Se parte de $F=A\Dn B$ si hay $m$, o del $D$ de Ax5 si no lo hay, y se sube de a un nivel hasta
+$B$ probando que $\varphi(A\Up F)$ es el supremo de $\varphi A$ y $\varphi F$. En el segundo caso $\delta(A\Up D)=\delta A+1$ y el punto de partida sale por
+niveles. Sea $F'$ sucesor de $F$ y $G=A\Up F$. Si $F'uG$, $A\Up F'\cong G$ y no hay nada que probar. Si no, Ax4 da $\delta(A\Up F')=\delta G+1$; una cota superior común $X$ de $\varphi A$ y $\varphi F'$ está sobre $\varphi G$, y $\varphi
+F'\Up\varphi G$, que no es $\varphi G$ por (ii), tiene el nivel de $\varphi(A\Up F')$; luego $\varphi(A\Up F')\cong\varphi F'\Up\varphi
+G\,u\,X$.
+\end{proof}
+
+\begin{teo}[Lo que conserva una incrustación] \label{MO.T conserva}
+Sean $\C$ y $\mathcal A$ con Ax2, Ax4 y Ax5, y $\varphi$ una incrustación de traslación $s$.
+\begin{itemize}
+\item[a)] $\cong$ y $u$ se conservan y se reflejan; con Ax1 en $\C$, también $t$.
+\item[b)] $\varphi(A\Up B)\cong\varphi A\Up\varphi B$ y $M(\varphi A,\varphi B)=M(A,B)+s$.
+\item[c)] Si existe $m(A,B)$: existe $m(\varphi A,\varphi B)=m(A,B)+s$ y $\varphi(A\Dn B)\cong\varphi A\Dn\varphi B$.
+\item[d)] $\mu(\varphi A,\varphi B)=\mu(A,B)+s$ siempre (Definición~\ref{6.D mu}). Si no existe $m(A,B)$ pero sí $m(\varphi A,\varphi B)$,
+entonces $m(\varphi A,\varphi B)=\mu(A,B)+s$: la meta realiza el ínfimo ideal.
+\item[e)] Si $A\ns B$, entonces $\varphi A\ns\varphi B$ o bien $\varphi A$ y $\varphi B$ se cortan un nivel más abajo.
+\item[f)] Si es fuerte: $d(\varphi A,\varphi B)=d(A,B)+s$, $A\ns B\Leftrightarrow\varphi A\ns\varphi B$, y
+$\varphi A\pll\varphi B\Rightarrow A\pll B$.
+\end{itemize}
+\end{teo}
+\Lean{Incrustacion.conserva, Incrustacion.t\_iff, Incrustacion.mu, Incrustacion.realiza, Incrustacion.no\_secantes, Incrustacion.fuerte}
+\begin{proof}
+a) y b) son el Teorema~\ref{MO.T rigidez}; con Ax1, $t$ es $u$ entre niveles consecutivos. c) $\varphi(A\Dn B)$ es cota inferior
+común, y Ax4 en los dos lados da el mismo nivel. d) Es la fórmula $M=\delta A+\delta B-\mu$ (Teorema~\ref{6.T formula unificada})
+en los dos lados. e) y f) se siguen de b) y d). La última implicación de f): si $d(\varphi A,Y)=d(\varphi B,Y)$ para todo $Y$,
+vale para los $Y=\varphi X$.
+\end{proof}
+
+\begin{ejem}[Las hipótesis son necesarias] \label{MO.E necesarias}
+En los tres primeros casos $\varphi$ es una incrustación p-dim de un producto $F\times\Zfin$ en $\Q_+$, que cumple todo el
+sistema; $s$ recorre los racionales sin factores $2$, $3$ ni $5$, así que hay ejemplos en todo nivel. Ninguna refleja $u$.
+\begin{itemize}
+\item \textit{Sin Ax4 en $\C$.} Hexágono $0<a_1<a_2<1$, $0<b_1<b_2<1$: $0\mapsto s$, $a_1\mapsto2s$, $a_2\mapsto6s$,
+$b_1\mapsto3s$, $b_2\mapsto15s$, $1\mapsto30s$. Se tiene $3s\,u\,6s$, y $b_1$ no está debajo de $a_2$.
+\item \textit{Sin Ax5 en $\C$.} Gancho $0<x<T$, $y<T$: $0\mapsto s$, $x\mapsto2s$, $y\mapsto3s$, $T\mapsto6s$. Se tiene
+$s\,u\,3s$, y $0$ no está debajo de $y$.
+\item \textit{Sin Ax2 en $\C$.} $F=\{x,y\}$ sin relación entre sí, de rangos $0$ y $1$: $x\mapsto s$, $y\mapsto2s$.
+\item \textit{Sin Ax2 en $\mathcal A$.} La rejilla $F=\{0,a,b,c,d,1\}$ con $0<a,b<c<1$ y $a<d<1$ es un retículo distributivo, y
+$F\times\Zfin$ cumple el sistema mínimo. La identidad de $F$ en la corbata, donde además $b<d$, es una incrustación p-dim y
+c-biyectiva que no refleja $u$.
+\end{itemize}
+Por ejemplo, con $s=1/49$ el hexágono queda en $1/49,2/49,6/49,3/49,15/49,30/49$, de niveles $-2$ a $1$.
+\end{ejem}
+\Lean{hex\_no\_refleja, gancho\_no\_refleja, suelto\_no\_refleja, rejilla\_modelo, rejilla\_corbata}
+
+\begin{ejem}[Conservar $\Dn$ no basta] \label{MO.E infimos}
+De LibreP en $\Q_+$, $2s\mapsto s$, $3s\mapsto s$, $6s\mapsto2s$ (con $s$ coprimo con $6$) es un homomorfismo que lleva ínfimos en ínfimos y
+no es c-inyectivo. Así, (iii) no se puede cambiar por la condición con $\Dn$. La razón son los pares
+sin $m$: si todo par de $\C$ tiene $m$ y $\varphi(A\Dn B)\cong\varphi A\Dn\varphi B$ siempre, de $\varphi A\,u\,\varphi B$ sale $\varphi(A\Dn B)\cong\varphi A$, luego $\delta(A\Dn
+B)=\delta A$ y $AuB$.
+\end{ejem}
+\Lean{uve\_infimos}
+
+\begin{coro}[Sin cocientes que conserven el nivel] \label{MO.C cocientes}
+Sea $\C$ con Ax2 y $R$ una relación de equivalencia que contiene a $\cong$, relaciona solo objetos del mismo nivel y es compatible con
+$\Up$ ($A\,R\,B\Rightarrow(A\Up C)\,R\,(B\Up C)$). Entonces $R$ es $\cong$.
+\end{coro}
+\Lean{sin\_cocientes}
+\begin{proof}
+$A\,R\,B$ da $A\cong A\Up A\;R\;B\Up A$. Los niveles coinciden, así que $\delta(A\Up B)=\delta A=\delta B$ y $A\cong A\Up B\cong B$.
+\end{proof}
+
+\noindent El cociente $\C/\!\cong$ es, entonces, el único que conserva a la vez $\delta$ y $\Up$. Para colapsar hay que renunciar al
+nivel (morfismos reticulares) o a $\Up$ (Ejemplo~\ref{MO.E colapso}).
+
+\subsection{Qué axiomas se reflejan: encajes}
+
+\begin{teo}[Axiomas en el dominio de un encaje] \label{MO.T encajes}
+Sea $\varphi:\mathcal U\to\C$ un encaje de traslación $s$ en un $\C$ con Ax2 y Ax4 (por ejemplo, la inclusión de una subestructura en la que $u_{\mathcal U}$
+es la restricción de $u$). Lo que sigue se refiere a objetos de la imagen.
+\begin{itemize}
+\item[a)] $\mathcal U$ cumple Ax2, Ax4 y Ax5 si y solo si la imagen (módulo $\cong$) es cerrada por $\Up$, es cerrada por $\Dn$ para los pares que tienen
+una cota inferior común \textit{en la imagen}, y todo par que no la tiene tiene debajo $C$ y $D$ de la imagen, del mismo nivel, sin cota
+inferior común en ella y con $\delta(C\Up D)=\delta C+1$.
+\item[b)] Para el Ax2 basta que sea cerrada por $\Up$; para el Ax4, que además lo sea por $\Dn$.
+\item[c)] $\mathcal U$ cumple Ax3.a si y solo si para todos $A$, $B$ de la imagen hay un predecesor $C$ de $B$, en la imagen, con
+$A$ no debajo de $C$. Lo mismo, dual, para Ax3.b.
+\item[d)] $\mathcal U$ cumple Ax1 si $\C$ lo cumple, $AtB\Leftrightarrow\varphi A\,t\,\varphi B$ y $A\prec B\Rightarrow\varphi A\prec\varphi B$.
+\end{itemize}
+\end{teo}
+\Lean{subconglomerado\_iff, Encaje.ax2O, Encaje.modularO, Encaje.ax5i\_iff, Encaje.ax3aPred\_iff, Encaje.ax3bSuc\_iff, Encaje.ax1}
+\begin{proof}
+Un supremo de $\C$ que cae en la imagen es supremo en $\mathcal U$, y si la imagen es cerrada por $\Up$ los dos supremos coinciden; lo mismo
+con los ínfimos. Con eso el Ax4 de $\C$ se lee en $\mathcal U$. Que el cierre es necesario sale de la prueba de (ii)$\Rightarrow$(iii) del
+Teorema~\ref{MO.T rigidez}, que solo usa (U), (R) y (N$_s$): si $\mathcal U$ cumple Ax2, Ax4 y Ax5, el encaje conserva $\Up$ y, por Ax4, $\Dn$. c) y d) son traducciones por (U), (R) y (N$_s$).
+\end{proof}
+
+\noindent La parte a) caracteriza los subconglomerados de incidencia de la Definición~\ref{S.D sub} en los que $u_{\mathcal U}$ es la restricción de $u$.
+
+\begin{ejem}[Cada condición hace falta] \label{MO.E encajes}
+Subconjuntos de $\Q_+$ con $s$ sin factores $2$, $3$ ni $5$, todos encajes p-dim:
+\begin{itemize}
+\item \textit{Falla Ax2}: $\{s,\ \tfrac65s\}$. Los niveles son $\delta s$ y $\delta s+1$, y $s$ y $\frac65s$ no tienen cota superior común en el conjunto.
+\item \textit{Falla Ax4}: $\{s,2s,3s,10s,15s,30s\}$ es el hexágono. Con $\{s,2s,3s,6s,10s,15s,30s\}$ el conjunto ya es cerrado por
+$\Up=\mathrm{mcm}$, el Ax2 vale, y el Ax4 falla porque el mcd de $10s$ y $15s$, $5s$, no está: en el conjunto $m(10s,15s)=\delta s$ y $M=\delta s+3$.
+\item \textit{Falla Ax5}: $\{s,2s,\tfrac65s,6s\}$ es el gancho.
+\item \textit{Falla Ax3}: $\mathrm{Caja}_\ge$ y $\mathrm{Caja}_\le$ (Modelo~\ref{M.cajas}) son cerradas por $\Up$ y $\Dn$ dentro de $\Zfin$; en la primera falla el Ax3.a y en la segunda el Ax3.b.
+\item \textit{Falla Ax1}: la proyección del duplicado (Modelo~\ref{M.dup}) sobre $\Zfin$ es un encaje sobreyectivo y relación-T, y lo que no cumple es reflejar $t$.
+\item \textit{Cumple todo}: LibreP es cerrado por mcm; $2/7$ y $3/7$, de nivel $0$, no tienen cota inferior en LibreP y su mcd en $\Q_+$ es $1/7$. Es
+una incrustación que no es fuerte, como en el Teorema~\ref{MO.T conserva}.e.
+\end{itemize}
+\end{ejem}
+\Lean{suelto\_encaja, hex\_encaja, sin\_cinco, gancho\_encaja, caja\_encaja, caja\_no\_refleja\_ax3, duplicado\_ax1, uve\_encaja}
+
+\subsection{Isomorfismos}
+
+\begin{teo} \label{MO.T iso}
+\begin{itemize}
+\item[a)] Un isomorfismo módulo $\cong$ de traslación $s$ tiene un inverso $\psi$, isomorfismo módulo $\cong$ de traslación $-s$, con
+$\varphi\psi X\cong X$ y $\psi\varphi A\cong A$.
+\item[b)] Si $\varphi$ es un isomorfismo módulo $\cong$, $\C$ cumple Ax2, Ax3, Ax4 y Ax5 si y solo si los cumple $\mathcal A$.
+\item[c)] Si además es estricto, $\C$ cumple Ax1 si y solo si lo cumple $\mathcal A$.
+\item[d)] Entre conglomerados con Ax2 y Ax4, y Ax5 en $\C$, toda incrustación c-sobreyectiva es un isomorfismo módulo $\cong$. En particular, para
+una relación-T que es c-función c-biyectiva no hace falta suponer $AtB\Leftrightarrow\varphi A\,t\,\varphi B$.
+\end{itemize}
+\end{teo}
+\Lean{Encaje.inverso, iso\_refleja, iso\_axiomas, ax1\_iff, iso\_de\_T\_biyectiva}
+\begin{proof}
+a) Se elige $\psi X$ con $\varphi\psi X\cong X$. b) Es el Teorema~\ref{MO.T encajes} aplicado a $\varphi$ y a $\psi$, con todas las condiciones de cierre cumplidas. c) Es
+la Proposición~\ref{A.P iso b}. d) Es el Teorema~\ref{MO.T rigidez}.
+\end{proof}
+
+\noindent En c) la condición sobre $t$ hace falta: la proyección del duplicado es un isomorfismo módulo $\cong$ entre uno que cumple Ax1 y uno que no.
+
+\subsection{Qué axiomas pasan a la meta: morfismos reticulares}
+
+\begin{teo}[Imagen reticular] \label{MO.T reticular}
+Sea $\varphi:\C\to\mathcal A$ un morfismo reticular.
+\begin{itemize}
+\item[a)] Conserva $u$ y $\cong$ y, con Ax2 en los dos lados, $\Up$ y, para los pares con $m$, la existencia de $m$ y $\Dn$.
+\item[b)] Si es c-sobreyectivo y $\C$ cumple Ax2, Ax4 y Ax5, entonces $\mathcal A$ cumple Ax2, Ax4 y Ax5.
+\end{itemize}
+No se supone ninguna relación entre $\delta(\varphi A)$ y $\delta A$.
+\end{teo}
+\Lean{Reticular.mono, Reticular.esC, Reticular.conserva, compara, imagen\_reticular}
+\begin{proof}
+a) $AuB$ equivale a que $B$ sea supremo de $A$ y $B$. b) Si $X$ e $Y$ tienen una cota inferior $Z$ y $\varphi z\cong Z$, se levantan a $a$ y $b$ sobre
+$z$: basta cambiar $a$ por $a\Up z$. Así los supremos, y los ínfimos cuando hay cota inferior, existen en $\mathcal A$: es el Ax2.
+
+\textit{Ax4.} Sean $E$ e $I$ el supremo y el ínfimo de $X$ e $Y$, levantados a $a,b$ con $m(a,b)$. Para cada $W$ entre $I$ y $X$, levantado a un $w$ entre
+$b\Dn a$ y $a$, la ley de Dedekind en $\C$, $(w\Up b)\Dn a\cong w\Up(b\Dn a)\cong w$, dice que $W$ es el ínfimo de $W\Up Y$ y $X$. Por lo tanto
+$W\mapsto W\Up Y$ es creciente y no confunde clases, y una cadena de $I$ a $X$ que sube de a un nivel da una de $Y$ a $E$ que sube al menos uno por
+paso: $\delta X-\delta I\le\delta E-\delta Y$. La ley dual, $(w\Dn a)\Up b\cong w$ para $w$ entre $b$ y $b\Up a$, da la otra desigualdad.
+
+\textit{Ax5.} Un par $X,Y$ sin cota inferior común se levanta a un par $a,b$ sin $m$. Sean $c\,u\,a$ y $e\,u\,b$ con $c\ns e$. Las imágenes $\varphi c$ y $\varphi e$ no
+tienen cota inferior común. En particular $\varphi(c\Up e)\ncong\varphi c$. Todo $W$ entre $\varphi c$ y $\varphi(c\Up e)$ se levanta a un objeto entre $c$ y $c\Up e$, que difieren en un nivel; por lo
+tanto $\varphi(c\Up e)$ está un nivel sobre $\varphi c$, y del mismo modo sobre $\varphi e$: $\varphi c\ns\varphi e$.
+\end{proof}
+
+\begin{ejem}[Ax1 y Ax3 no pasan] \label{MO.E proyeccion}
+\begin{itemize}
+\item $\Q_+\to\Z^2$, $q\mapsto(v_2(q),v_3(q))$ (los exponentes de $2$ y de $3$), es reticular y sobreyectiva; $\Z^2$ cumple Ax1, Ax2, Ax4 y Ax5 y no el Ax3. Por ejemplo,
+$\frac{5}{6}\mapsto(-1,-1)$, de nivel $-1$ a nivel $-2$.
+\item La inclusión de $\Zfin$ en su duplicado es reticular y c-sobreyectiva, y la meta no cumple Ax1.
+\end{itemize}
+En general, quedarse con los exponentes de los primos de un conjunto $J\ne\emptyset$ es reticular y sobreyectivo sobre $\Z^{(J)}$, y la meta cumple el Ax3 si y solo
+si $J$ es infinito: si es finito, con $A=0$ y $B=(1,\dots,1)$ todo predecesor de $B$ está sobre $A$; si es infinito, siempre hay una coordenada $i$ en la que $A$ y
+$B$ valen lo mismo, y sirven $B-e_i$ y $A+e_i$.
+\end{ejem}
+\Lean{proyeccion\_no\_ax3, ZZ\_opcion1, duplicado\_ax1, proyJ\_reticular}
+
+\begin{coro}[Un criterio para el Ax3] \label{MO.C ax3}
+Sea $\varphi:\C\to\mathcal A$ c-sobreyectivo y homomorfismo de traslación. Si para todos $A,B\in\C$ hay un predecesor $C$ de $B$ con $\varphi A$ no debajo de
+$\varphi C$, y un sucesor $D$ de $A$ con $\varphi D$ no debajo de $\varphi B$, entonces $\mathcal A$ cumple el Ax3.
+\end{coro}
+\begin{proof}
+$\varphi C$ es predecesor de $\varphi B$ y $\varphi D$ es sucesor de $\varphi A$.
+\end{proof}
+\Lean{criterio\_ax3}
+
+\begin{ejem}[Potencias] \label{MO.E potencias}
+Para $k\ge1$, $q\mapsto q^k$ de $\Q_+$ en $\Q_+$ conserva y refleja $u$, lleva mcm en mcm y mcd en mcd, y multiplica el nivel por $k$:
+$\delta(q^k)=k\,\delta(q)$. Para $k\ge2$ no es relación-T, porque entre $1$ y $2^k$ hay $k$ niveles: es t-dim con $f(x)=kx$. Es un morfismo reticular
+que conserva y refleja todo el orden y no conserva $t$.
+\end{ejem}
+\Lean{pot\_reticular}
+
+\begin{ejem}[Proyectar desde una recta vectorial] \label{MO.E proyectar}
+En $\Lin\K$, para una recta vectorial $L=\gen v$, $W\mapsto W+L$ conserva $u$ y $\Up$, y no conserva $\delta$, $t$ ni $\Dn$. Con $L=\gen{e_{-3}+e_{-2}}$,
+$A=S_{-3}+\gen{e_{-3}}$ y $B=S_{-3}+\gen{e_{-2}}$, los dos de nivel $-2$: $A\Dn B=S_{-3}$ va a un objeto de nivel $-2$, mientras que $A+L=B+L=S_{-1}$. Conservar
+$\Up$ no obliga a conservar $\Dn$ cuando el nivel no se traslada. El mismo ejemplo, corrido, está en todo nivel.
+\end{ejem}
+\Lean{mas\_recta}
+
+\subsection{Mover el nivel: traslaciones y dualidad}
+
+\begin{prop}[Automorfismos que trasladan] \label{MO.P traslaciones}
+\begin{itemize}
+\item[a)] En $\Q_+$, $q\mapsto wq$ es un isomorfismo de traslación $\delta(w)$, para todo $w\in\Q_+$.
+\item[b)] En $\Lin\K$, sea $g:V\to V$ lineal e inyectiva con $gS_n$ conmensurable para todo $n\in\Z$. Entonces $W\mapsto gW$ es una incrustación. Si además $g$ es biyectiva y
+$g^{-1}S_n$ es conmensurable para todo $n$, es un isomorfismo de traslación $\delta(gS_0)$. Por ejemplo, el corrimiento $e_i\mapsto e_{i+1}$ tiene traslación $1$ y lleva $S_n$ en $S_{n+1}$.
+\end{itemize}
+\end{prop}
+\Lean{trasl\_iso, lineal\_encaja, lineal\_iso, corrimiento}
+\begin{proof}
+a) Suma $\delta w$ al nivel y conserva la divisibilidad. b) Si $S_a\subseteq W\subseteq S_b$, entonces $gS_a\subseteq gW\subseteq gS_b$, y $gW$ es conmensurable. $W'$ está un nivel sobre $W$
+si y solo si $W'=W+\gen x$ con $x\notin W$; entonces $gW'=gW+\gen{gx}$ con $gx\notin gW$, así que es una relación-T, y es inyectiva. La traslación se lee en $S_0$. Si $g^{-1}$
+cumple lo mismo, $W\mapsto g^{-1}W$ es la inversa.
+\end{proof}
+
+\begin{ejem}[No basta un solo nivel] \label{MO.E un nivel}
+Sea $h(e_j)=e_j-e_{j+1}$ si $j<-1$ y $h(e_j)=e_j$ si $j\ge-1$. Es biyectiva: su inversa lleva $e_j$ en $e_j+e_{j+1}+\dots+e_{-1}$ si $j<0$. Cumple $hS_0=S_0$, pero $hS_{-1}$ es el
+hiperplano de $S_0$ de los vectores cuyas coordenadas suman $0$, que no contiene a ningún $S_a$ y no es un objeto de $\Lin\K$. Por eso b) pide la condición en todo $n$.
+\end{ejem}
+\Lean{no\_basta\_uno}
+
+\begin{defi}[Dual] \label{MO.D dual}
+$\C^{op}$ es el conjunto $\C$ con el nivel $-\delta$ y la relación $A\,t^{op}B\Leftrightarrow BtA$. Es siempre una Estructura de Conglomerado, porque D0--D2 son
+simétricas. Un antimorfismo $\C\to\mathcal A$ es una relación-T $\C\to\mathcal A^{op}$.
+\end{defi}
+
+\begin{teo}[Dualidad] \label{MO.T dual}
+Sea $\C$ un modelo del sistema mínimo.
+\begin{itemize}
+\item[a)] En $\C^{op}$ la congruencia es la misma, $u$ se invierte, $\Up$ y $\Dn$ se intercambian, $M^{op}=-m$ y $m^{op}=-M$, y el Ax3.a se intercambia con el Ax3.b.
+\item[b)] $\C^{op}$ cumple Ax1, Ax3 y Ax5, y todo par tiene $m^{op}$.
+\item[c)] $\C^{op}$ cumple el sistema mínimo si y solo si en $\C$ todo par tiene $m$.
+\end{itemize}
+\end{teo}
+\Lean{cong\_de\_sucesores, cong\_op, u\_op, sup\_op, inf\_op, mExiste\_op, dual\_modelo, uve\_sin\_dual}
+\begin{proof}
+$\cong$ se define con los predecesores, y en $\C^{op}$ con los sucesores: con Ax1 hay que ver que dos objetos $A$, $B$ del mismo nivel con los mismos sucesores son congruentes. Si no lo fueran, $\delta
+A<\delta(A\Up B)$; por el Ax3.b hay un sucesor $D$ de $A$ que no está debajo de $A\Up B$; $D$ es también sucesor de $B$, así que $A\Up B\,u\,D$, y como $\delta
+D=\delta A+1\le\delta(A\Up B)$, $D\cong A\Up B$, absurdo. Con eso, las cadenas se invierten y a) es inmediato. b) Una cota superior común en $\C$ es una cota inferior común en
+$\C^{op}$, y el Ax5 no tiene pares de qué hablar. c) El Ax2 de $\C^{op}$ pide cotas inferiores comunes en $\C$; si las hay, el Ax4 es simétrico.
+\end{proof}
+
+\begin{ejem}[Antimorfismos] \label{MO.E dual}
+\begin{itemize}
+\item $q\mapsto1/q$ es un isomorfismo de $\Q_+$ en $(\Q_+)^{op}$: lleva $6$ (nivel $2$) en $1/6$ (nivel $-2$) y mcm en mcd.
+\item En $\Lin\K$, sea $b$ la forma bilineal con $b(e_i,e_j)=1$ si $i+j=-1$ y $0$ si no. $W\mapsto W^\perp$ es un antimorfismo biyectivo: $S_a^\perp=S_{-a}$, $\delta(W^\perp)=-\delta W$,
+$(W+W')^\perp=W^\perp\cap W'^\perp$ y $W^{\perp\perp}=W$. En la ventana $[S_{-n},S_n]$ es la dualidad usual de $\K^{2n}$ con una forma no degenerada.
+\item LibreP y $\Af\K$ no tienen dual en el sistema: $2$ y $3$ no tienen cota inferior común en LibreP, así que en el dual falla el Ax2.
+\end{itemize}
+\end{ejem}
+\Lean{inv\_iso, dualidad\_lin, perp\_perp, uve\_sin\_dual}
+
+\subsection{Morfismos entre los modelos}
+
+\begin{prop} \label{MO.P modelos}
+\begin{itemize}
+\item[a)] $\Q_+\to\Q^\times$, $q\mapsto q$, es una incrustación c-biyectiva y p-dim.
+\item[b)] $\mathrm{LibreP}\subset\Q_+$ y $\Af\K\subset\Lin\K$ son incrustaciones p-dim que no son fuertes.
+\item[c)] Para todo cuerpo $\K$ hay una incrustación p-dim de $\Q_+$ en $\Lin\K$.
+\item[d)] No hay ninguna incrustación de $\Lin\K$ en $\Q_+$.
+\item[e)] Si $\K$ es subcuerpo de $\mathbb L$, $W\mapsto\mathbb L W$ (el subespacio generado) es una incrustación fuerte p-dim de $\Lin\K$ en $\Lin\mathbb L$.
+\item[f)] En $\Lin\K_1\times\Lin\K_2$ (Modelo~\ref{M.dosanillos}), $W\mapsto(W,X_0)$ es una incrustación fuerte de $\Lin\K_1$, de traslación $\delta X_0$, y la proyección sobre $\Lin\K_1$ es un morfismo reticular sobreyectivo.
+\end{itemize}
+\end{prop}
+\Lean{sobre\_literal\_falla, afin\_en\_lin, Qpos\_en\_lin, existe\_beta, lin\_no\_en\_Qpos, ext\_encaja, extS\_baja, producto\_incluye, producto\_proyecta}
+\begin{proof}
+b) $AtB$ es la restricción, y en $\Af\K$, para $a\le0$, las rectas $S_a+\gen{e_0}$ y $S_a+\gen{e_0+e_1}$, de nivel $a+1$, no tienen cota inferior común, pero en $\Lin\K$ se
+cortan en $S_a$. Es la versión algebraica de agregar los puntos impropios. c) Se elige una biyección $n\mapsto(c(n),h(n))$ de $\Z$ con $\N\times\Z$ tal que $h(n)<0$ si y solo si $n<0$, y
+\[
+\varphi(v)=\gen{e_n:\ h(n)<v_{c(n)}} .
+\]
+Para $v=0$ es $S_0$; cada $\varphi(v)$ difiere de $S_0$ en un número finito de vectores básicos, y $\varphi(v+e_i)$ agrega exactamente uno, así que es relación-T y p-dim. $v$ se recupera de $\varphi(v)$. d) Una
+incrustación conservaría $\Up$ y $\Dn$ (en $\Lin\K$ todo par tiene $m$), y el rombo de tres rectas de un plano iría a un rombo de $\Q_+$, que es distributivo. e) Conserva
+dimensiones, sumas e intersecciones de subespacios, y $W=\mathbb L W\cap\K^{(\Z)}$. f) El orden, $\Up$ y $\Dn$ del producto son coordenada a coordenada.
+\end{proof}
+
+\begin{coro}[Distributividad] \label{MO.C distrib}
+Una incrustación conserva el defecto de distributividad de las ternas que tienen cota inferior común (Definición~\ref{R.D defecto}), y por lo tanto lleva cada subretículo distributivo en uno
+distributivo. Que \textit{todo} el modelo sea distributivo se refleja por incrustaciones pero no pasa a la meta: $\Q_+$ es distributivo y $\Lin\K$ no.
+\end{coro}
+\begin{proof}
+El defecto es una combinación de niveles de $A$, $B$, $C$ y de sus $\Up$ y $\Dn$, cuyos coeficientes suman $0$: la traslación se cancela.
+\end{proof}
+\Lean{defecto\_conserva}
+
+\subsection{Hilbert, orden, paralelas e igualdad métrica}
+
+\begin{teo}[El grupo I de Hilbert se conserva] \label{MO.T hilbert}
+Sean $\C$ y $\mathcal A$ modelos del sistema mínimo y $\varphi:\C\to\mathcal A$ una incrustación. Para todo fondo $o\in\C$, de cualquier nivel:
+\begin{itemize}
+\item[a)] $p$ es un punto, una recta, un plano o un espacio de dimensión $n$ sobre $o$ si y solo si $\varphi p$ lo es sobre $\varphi o$. Tres puntos son colineales si y solo si sus imágenes lo son.
+\item[b)] Si la ventana $[o,\Omega]$ es generada, $[\varphi o,\varphi\Omega]$ es generada. En ella valen GI1--GI8.
+\end{itemize}
+\end{teo}
+\Lean{Incrustacion.incl, Incl.punto, Incl.recta, Incl.plano, Incl.espacio, Incl.col, Incl.separa}
+\begin{proof}
+a) Son condiciones sobre $u$ y $\delta$; la recta por $\varphi p$ y $\varphi q$ es $\varphi(p\Up q)$. b) Una ventana generada se construye agregando puntos de a uno: si $x\ncong\Omega$, hay un punto $q$ fuera de $x$ y
+$\delta(x\Up q)=\delta x+1$. La imagen se construye con los puntos $\varphi q$, y agregar un punto a una ventana generada da una ventana generada. GI1--GI8 son los
+Teoremas~\ref{7.T GI1-5} y~\ref{7.T GI6-8} en $\mathcal A$.
+\end{proof}
+
+\noindent Que la ventana sea generada no se refleja: por la incrustación $\Q_+\to\Lin\K$, la ventana $[1,4]$, cuyo único punto es $2$, va a una ventana de altura $2$ de $\Lin\K$, y allí todas son
+generadas. Un homomorfismo que no es incrustación puede destruir el grupo I: el del Ejemplo~\ref{MO.E colapso} junta todos los puntos sobre cada fondo.
+
+\begin{teo}[El orden se trae hacia atrás] \label{MO.T orden}
+Sea $\varphi:\C\to\mathcal A$ una incrustación entre modelos del sistema mínimo y $\sep$ una separación en $\mathcal A$ con (O1) y (O2). En $\C$ se define $AB\sep CD$ si $\varphi A\,\varphi
+B\sep\varphi C\,\varphi D$. Entonces:
+\begin{itemize}
+\item[a)] cumple (O2) y, en cada recta, los axiomas S1 a S5 de la Definición~\ref{O.D sep};
+\item[b)] cumple (O1) si y solo si cumple S6 en cada recta: para cada recta de $\C$ y cada tres puntos distintos de ella, $A,B,C$, hay un punto $D$ de la recta, en $\C$, con $\varphi A\,\varphi B\sep\varphi C\,\varphi D$.
+\end{itemize}
+\end{teo}
+\Lean{InclR.AxO2\_retro, InclR.AxO1\_retro, tres\_puntos\_no\_AxO1}
+\begin{proof}
+S1 a S5 son universales, y (O2) habla de $(Z\Up X)\Dn\ell'$, que $\varphi$ conserva. S6 afirma que existe un punto, que en $\mathcal A$ puede no ser imagen.
+\end{proof}
+
+\begin{ejem} \label{MO.E orden}
+\begin{itemize}
+\item \textit{Se conserva.} $\Lin\Q\to\Lin\R$: entre dos puntos racionales de una recta hay otro racional, y se obtiene el orden de $\Lin\Q$ del Teorema~\ref{O.T lin}.
+\item \textit{No se conserva.} Sea $M_3$ el rombo de tres átomos. $M_3\times\Zfin$ es modelo del sistema mínimo (Teorema~\ref{H.T ventana arbitraria}). Se incrusta en $\Lin\Q$ llevando los átomos a $\gen{e_0}$,
+$\gen{e_1}$ y $\gen{e_0+e_1}$, sumados a subespacios de coordenadas de índices distintos de $0$ y $1$, como en la Proposición~\ref{MO.P modelos}.c. En la meta hay orden; en el dominio hay rectas con exactamente
+tres puntos, en todo nivel, y ninguna separación cumple (O1).
+\end{itemize}
+\end{ejem}
+\Lean{rho3\_encaja, rombo\_tres\_puntos, tres\_puntos\_no\_AxO1}
+
+\begin{ejem}[El paralelismo se refleja y no siempre se conserva] \label{MO.E paralelas}
+Por el Teorema~\ref{MO.T conserva}.f una incrustación fuerte refleja $\pll$. No tiene por qué conservarlo, porque $\varphi A\pll\varphi B$ se prueba con objetos de $\mathcal A$ que pueden no ser imágenes. En $\gen{e_0,e_1,e_2}$, con
+coordenadas $x_0,x_1,x_2$, sean
+\[
+\ell_1:\ x_2=x_0,\qquad \ell_2:\ x_2=0,\qquad \ell_3:\ x_2=x_1 .
+\]
+Para $s=2^03^0\prod p_i^{v_i}$ sea $C(s)$ el subespacio de coordenadas de $v$ sobre los índices distintos de $0,1,2$. La función
+$2s\mapsto\ell_1+C(s)$, $3s\mapsto\ell_2+C(s)$, $6s\mapsto\gen{e_0,e_1,e_2}+C(s)$ es una incrustación fuerte de LibreP en $\Dos\,\K$, de traslación $1$: $\ell_1\cap\ell_2=\gen{e_1}$ está en $H_0$, así que los pares sin $m$
+siguen sin $m$. En LibreP $2s\pll3s$, porque $d(2s,X)=d(3s,X)$ para todo $X$. En $\Dos\,\K$ no: con $X=\ell_3+C(s)$, $\ell_1\cap\ell_3=\gen{e_0+e_1+e_2}$ es un objeto del modelo sumado a
+$C(s)$ y $\ell_2\cap\ell_3=\gen{e_0}$ está en $H_1$, de donde $d(\varphi(3s),X)=d(\varphi(2s),X)+1$. Con $s=1/7^k$ se obtiene el ejemplo en el nivel $1-k$. Lo que se conserva siempre es ser no secantes.
+\end{ejem}
+\Lean{psi\_fuerte, uve\_paralelas, psi\_testigo, paralelas\_no\_pasan}
+
+\subsection{Cuándo se conserva el paralelismo}
+
+La definición de $C\pll D$ compara $C$ y $D$ con todos los objetos del modelo. En realidad basta mirar dentro de $C\Up D$, y a niveles tan bajos como se quiera.
+
+\begin{defi}[Testigo] \label{MO.D testigo}
+Sean $C\ns D$ no congruentes. $X$ es un \textit{testigo} contra $(C,D)$ si $X\,u\,C\Up D$, $X$ no está debajo de $C$, existe $m(X,C)$ y no existe $m(X,D)$.
+\end{defi}
+
+\begin{teo}[El paralelismo se ve dentro de $C\Up D$] \label{MO.T testigo}
+Sea $\C$ con Ax2, Ax4 y Ax5, y sean $C\ns D$ no congruentes.
+\begin{itemize}
+\item[a)] $C\pll D$ si y solo si no hay testigos contra $(C,D)$ ni contra $(D,C)$.
+\item[b)] Con el Ax3, si $X$ es testigo contra $(C,D)$, para todo $z<\delta X$ hay un testigo $Y\,u\,X$ de nivel $z$. Por eso, para cualquier $N\in\Z$, en a) basta mirar los $X$ con
+$\delta X\le N$; por ejemplo, solo los de nivel negativo.
+\end{itemize}
+\end{teo}
+\Lean{Testigo, paraleloDir\_iff\_testigo, testigo\_bajo, paraleloDir\_iff\_testigo\_bajo}
+\begin{proof}
+Sea $E=C\Up D$, de nivel $\delta C+1$. Si $F$ es $C$ o $D$ y $X\,u\,E$ no está debajo de $F$, entonces $F\Up X\cong E$. Recordemos que $d(F,X)=\delta F+\delta X-\delta(F\Up X)$ si existe $m(F,X)$, y
+una unidad más si no existe.
+
+a) $\Rightarrow$) Si $X$ es testigo contra $(C,D)$, tampoco está debajo de $D$, y $d(C,X)=\delta X-1$, $d(D,X)=\delta X$.
+
+$\Leftarrow$) Supongamos que no hay testigos y sea $X$ cualquiera. \textit{Caso 1: existe $m(X,E)$.} Sea $Y=X\Dn E$. Las cotas inferiores comunes de $F$ y $X$ son las de $F$ e $Y$, y por el Ax4
+\[
+d(F,X)=\begin{cases}\delta Y-1&\text{si $Y$ no está debajo de $F$ y existe $m(Y,F)$,}\\ \delta Y&\text{en otro caso.}\end{cases}
+\]
+Si $Y\,u\,C$, no existe $m(Y,D)$, porque $C$ y $D$ no tienen cota inferior común, y los dos valores son $\delta Y$. Lo mismo si $Y\,u\,D$. Si $Y$ no está debajo de ninguno, existe $m(Y,C)$ si y solo si existe
+$m(Y,D)$, porque $Y$ no es testigo, y los valores coinciden.
+
+\textit{Caso 2: no existe $m(X,E)$.} Entonces no existen $m(C,X)$ ni $m(D,X)$, y hay que ver que $\delta(C\Up X)=\delta(D\Up X)$. Si $D\,u\,C\Up X$ y $C\,u\,D\Up X$, los dos son congruentes con $E\Up X$. Si no
+vale ninguna de las dos, los dos están un nivel debajo de $E\Up X$. Falta descartar que valga una sola, por ejemplo $C\,u\,D\Up X$ y no $D\,u\,C\Up X$. Por el Ax5 hay $P\ns Q$ con $P\,u\,D$, $Q\,u\,X$ y
+$\delta P=d(D,X)$. Se tiene $\delta(X\Up P)=\delta X+1$. Sea $V=(X\Up P)\Dn E$, que existe porque $P$ es cota inferior; por el Ax4, $\delta V=\delta P+1$. $V$ no está debajo de $D$, porque si no $\delta(D\Up X)$ sería menor, y
+existe $m(V,D)$, porque $P\,u\,V$. Tampoco existe $m(V,C)$: si $Z\,u\,V$ y $Z\,u\,C$, $Z$ no está debajo de $X$, luego $X\Up Z\cong X\Up P$ y $P\,u\,C\Up X$; como $P$ no está debajo de $C$, sería
+$D\,u\,E\cong C\Up P\,u\,C\Up X$. Entonces $V$ es testigo contra $(D,C)$, y es absurdo.
+
+b) Sea $Z=X\Dn C$, con $\delta Z<\delta X$. Por el Teorema~\ref{6.T construccion a} hay $Y\,u\,X$ de nivel $z$, con $m(Y,Z)$, tal que toda cota superior común de $Y$ y $Z$ está sobre $X$. Entonces $Y$ no
+está debajo de $C$, existe $m(Y,C)$ y no existe $m(Y,D)$.
+\end{proof}
+
+\begin{teo}[Cuándo una incrustación conserva $\pll$] \label{MO.T conserva paralelas}
+Sean $\C$ y $\mathcal A$ con Ax2, Ax4 y Ax5, $\mathcal A$ también con el Ax3, $\varphi:\C\to\mathcal A$ una incrustación fuerte y $N\in\Z$.
+\begin{itemize}
+\item[a)] $X$ es testigo contra $(C,D)$ si y solo si $\varphi X$ lo es contra $(\varphi C,\varphi D)$.
+\item[b)] $\varphi$ conserva $\pll$ si y solo si, para todo par $C\ns D$ no congruente de $\C$: si en $\mathcal A$ hay un testigo de nivel $\le N$ contra $(\varphi C,\varphi D)$ o $(\varphi D,\varphi C)$, en $\C$ hay un
+testigo contra $(C,D)$ o $(D,C)$.
+\item[c)] Basta que la imagen sea densa desde abajo: si $Y\in\mathcal A$ no está debajo de $\varphi B$, hay $X\in\C$ con $\varphi X\,u\,Y$ y $X$ no debajo de $B$.
+\item[d)] Basta que en $\mathcal A$ todo par de \nsnombre\ sea paralelo, como en LibreP y en $\Af\K$ (Proposición~\ref{8.P modelos}).
+\end{itemize}
+\end{teo}
+\Lean{testigo\_imagen, conserva\_iff, conserva\_de\_densa, conserva\_de\_meta, refleja\_paralelas}
+\begin{proof}
+a) $\varphi$ conserva y refleja $u$ y la existencia de $m$, y $\varphi(C\Up D)\cong\varphi C\Up\varphi D$. b) Es el Teorema~\ref{MO.T testigo} en los dos modelos. c) Sea $Y$ testigo contra $(\varphi C,\varphi D)$. Hay $X$ con
+$\varphi X\,u\,Y$ y $X$ no debajo de $C$, y $Z$ con $\varphi Z$ debajo de $Y$ y de $\varphi C$. $X\Up Z$ es testigo contra $(C,D)$: no existe $m(X\Up Z,D)$ porque $\varphi(X\Up Z)\,u\,Y$. d) Ser no secantes se conserva.
+\end{proof}
+
+\noindent La condición b) habla solo de objetos de $\mathcal A$ debajo de $\varphi C\Up\varphi D$, y de nivel tan bajo como se quiera. Es lo que falla en el Ejemplo~\ref{MO.E paralelas}: $\ell_3+C(s)$ es testigo contra
+$(\varphi(2s),\varphi(3s))$ y en LibreP no hay ninguno. En cambio, no se puede mirar solo el nivel de $C$ y $D$:
+
+\begin{ejem}[El nivel de $C$ y $D$ no basta] \label{MO.E coatomos}
+Para $a\in\Z$ sean $C=S_{a+3}$, $D=S_{a+2}+\gen{e_{a+3}}$ y $T=S_a+\gen{e_{a+3}}$, y en $\LinO$ (Teorema~\ref{NE.T omega}) tomemos como región visible $\Omega=V\setminus(S_{a+2}\cup T)$. $C\cap D=S_{a+2}$ no tiene vectores visibles, así que
+$C\ns D$, con $C\Up D=S_{a+4}$. Si $X\,u\,S_{a+4}$ tiene el nivel $a+3$ y no es $C$ ni $D$, existe $m(X,C)$ si y solo si existe $m(X,D)$: las dos intersecciones tienen nivel $a+2$, y cada una es invisible
+solo si es $S_{a+2}$. Sin embargo $C\nparallel D$: $X=S_a+\gen{e_{a+2},e_{a+3}}$, un nivel más abajo, corta a $C$ en $S_a+\gen{e_{a+2}}$, que es visible, y a $D$ en $T$, que no lo es. Sobre el fondo $S_a$, $C$ y $D$ son planos con una recta
+ideal común, y $X$ es la recta que une un punto de $C$ con un punto ideal de $D$ que no está en $C$.
+\end{ejem}
+\Lean{co\_no\_secantes, co\_coatomos, co\_no\_paralelas}
+
+\begin{obs}[Igualdad métrica] \label{MO.O metrica}
+Una igualdad métrica de $\mathcal A$ (Subsección~\ref{H.S congruencia}) se trae hacia atrás por una incrustación, y conserva las condiciones universales, III.2 y III.3. El transporte de segmentos III.1 pide un punto
+y puede perderse: de $\Lin\R$ a $\Lin\Q$, el segmento de $(0,0)$ a $(1,0)$ no se puede transportar a la dirección $(1,1)$, porque su extremo sería $(1/\sqrt2,1/\sqrt2)$. Ninguna otra igualdad métrica lo remedia, porque $\Q$ no
+es pitagórico (Teorema~\ref{H.T congruencia}). Es el mismo fenómeno del orden: lo universal se refleja, lo existencial pide que la imagen sea suficientemente grande.
+\end{obs}
+\Lean{metrica\_atras, inc\_entre, III1\_se\_pierde, metrica\_no\_baja}
+
+\subsection{Resumen}
+
+En la tabla, $\to$ indica que la propiedad pasa a la imagen, $\leftarrow$ que se refleja, $\leftrightarrow$ las dos, y $-$ ninguna. $=$ indica que el valor o la operación se conservan (salvo la traslación $s$). El dominio cumple Ax1, Ax2, Ax4 y Ax5, y la meta Ax1, Ax2 y Ax4 (para $d$, también Ax5).
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|} \hline
+& $\delta$ & $\cong$ & $t$ & $u$ & $M$, $\Up$ & $m$, $\Dn$ & $\exists m$ & $d$, $\ns$ & $\pll$ & GI \\ \hline
+p-dim, c-biyectiva & $=$ & $\leftrightarrow$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ \\ \hline
+t-dim & $f(\delta)$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ \\ \hline
+relación-T & $+s$ & $-$ & $\to$ & $\to^{(1)}$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ \\ \hline
+homomorfismo & $+s$ & $\to$ & $\to$ & $\to$ & $\le$ & $\ge$ & $\to$ & $-$ & $-$ & $-$ \\ \hline
+incrustación & $+s$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $=$ & $=$ & $\to$ & $\mu$ & $-$ & $\to$ \\ \hline
+incrustación fuerte & $+s$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $=$ & $=$ & $\leftrightarrow$ & $=$ & $\leftarrow$ & $\to$ \\ \hline
+isomorfismo & $+s$ & $\leftrightarrow$ & $\leftrightarrow$ & $\leftrightarrow$ & $=$ & $=$ & $\leftrightarrow$ & $=$ & $\leftrightarrow$ & $\leftrightarrow$ \\ \hline
+reticular & $-$ & $\to$ & $-$ & $\to$ & $\Up$ & $\Dn$ & $\to$ & $-$ & $-$ & $-$ \\ \hline
+antiisomorfismo & $-\delta$ & $\leftrightarrow$ & inv. & inv. & $-m$, $\Dn$ & $-M$, $\Up$ & $(2)$ & $(2)$ & $(2)$ & $-$ \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent (1) Entre niveles distintos (Teorema~\ref{MO.T relT}.a). (2) Solo hay antiisomorfismos entre modelos si todo par tiene $m$ (Teorema~\ref{MO.T dual}); entonces $d=m$, y $\ns$ y $\pll$ son $\cong$. En la fila
+``incrustación'', $\mu$ indica que se conserva el ínfimo ideal, y en la columna $m$, $\Dn$ se habla de los pares con $m$ en el dominio.
+
+\medskip
+\noindent La segunda tabla dice, para cada axioma, qué pedir para reflejarlo o para que pase a la meta, y qué falla sin eso.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{1.0cm}|p{4.8cm}|p{4.3cm}|p{3.4cm}|} \hline
+& \textbf{Se refleja al dominio con} & \textbf{Pasa a la meta con} & \textbf{Contraejemplos} \\ \hline
+Ax1 & encaje, $t$ en los dos sentidos y conservar $\prec$ & isomorfismo estricto & duplicado \\ \hline
+Ax2 & encaje de imagen cerrada por $\Up$ & reticular c-sobreyectivo$^{(3)}$ & $\{s,\frac65s\}$; corbata \\ \hline
+Ax3.a & encaje y predecesores en la imagen & isomorfismo, o el Corolario~\ref{MO.C ax3} & $\mathrm{Caja}_\ge$; $\Q_+\to\Z^2$ \\ \hline
+Ax3.b & encaje y sucesores en la imagen & isomorfismo, o el Corolario~\ref{MO.C ax3} & $\mathrm{Caja}_\le$; $\Q_+\to\Z^2$ \\ \hline
+Ax4 & encaje de imagen cerrada por $\Up$ y $\Dn$ & reticular c-sobreyectivo$^{(3)}$ & $\{s,2s,3s,6s,10s,$ $15s,30s\}$ \\ \hline
+Ax5 & encaje de imagen cerrada por $\Up$ con pares \nsnombre\ en la imagen & reticular c-sobreyectivo$^{(3)}$ & $\{s,2s,\frac65s,6s\}$ \\ \hline
+todos & isomorfismo estricto & isomorfismo estricto & \\ \hline
+(O1) & incrustación con la condición de densidad & isomorfismo & $M_3\times\Zfin\to\Lin\Q$ \\ \hline
+(O2) & incrustación & isomorfismo & \\ \hline
+III.1 & incrustación con extremos en la imagen & isomorfismo & $\Lin\Q\to\Lin\R$ \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent (3) Los tres pasan juntos, desde un dominio que cumple Ax2, Ax4 y Ax5 (Teorema~\ref{MO.T reticular}).
+
+\begin{obs}[Si todo par tiene $m$] \label{MO.O oficial}
+En la variante más fuerte del Ax2, que fuerza a que $m$ exista para todo par (Sección~\ref{sec.sistema}), y en general en los modelos donde todo par tiene $m$: toda incrustación entre ellos es fuerte; $\ns$ y $\pll$ son la congruencia, así
+que se conservan siempre; y el dual de un modelo es siempre un modelo. Los demás resultados no cambian. La diferencia aparece solo cuando hay pares sin $m$: $\mathrm{LibreP}\subset\Q_+$ y $\Af\K\subset\Lin\K$ van de un
+modelo con pares sin $m$ a uno que no los tiene.
+\end{obs}
+
+\newpage
+% =====================================================================
+\section{Cardinalidad módulo congruencia}\label{sec.ccard}
+
+\begin{defi} \label{S.D ccard}
+Para $\mathcal U\subseteq\C$, la \textit{c-cardinalidad} es $|\mathcal U|_c=|\{\bar A:A\in\mathcal
+U\}|$, el cardinal de la imagen de $\mathcal U$ en $\C/\!\cong$.
+\end{defi}
+
+\begin{prop} \label{S.P ccard}
+$\mathcal U\subseteq\mathcal V\Rightarrow|\mathcal U|_c\le|\mathcal V|_c$; $|\mathcal U|_c\le
+|\mathcal U|$; y una c-función biyectiva $\mathcal U\to\mathcal V$ da $|\mathcal U|_c=|\mathcal V|_c$.
+En DFU (Modelo~\ref{M.DFU}) la desigualdad $|\mathcal U|_c\le|\mathcal U|$ puede ser estricta,
+porque hay $A\cong B$ con $A\neq B$.
+\end{prop}
+\Lean{prop109, prop110, minimo\_dfu}
+
+\begin{teo} \label{S.T x infinito}
+Para todo $x\in\Z$, $|[x]|_c\ge\aleph_0$.
+\end{teo}
+
+\begin{proof}
+Sea $A\in[x]$. Para cada $n\in\N$ tomemos $B_n$ con $AuB_n$ y $\delta B_n=x+n+1$
+(Proposición~\ref{3.P Rel u de orden}.d); por el Ax3$^+$.a (Teorema~\ref{6.T construccion a}) hay $A_n\in[x]$ con $B_n\cong A\Up A_n$. Si
+$A_i\cong A_j$, entonces $B_i\cong A\Up A_i\cong A\Up A_j\cong B_j$, y sus niveles dan $i=j$. Así
+$n\mapsto\bar A_n$ es inyectiva.
+\end{proof}
+\Lean{prop112, prop112\_infinito}
+
+\begin{teo} \label{S.T tinf}
+Sea $A\in\C$ (con Ax1).
+\begin{itemize}
+\item[a)] Si todo par de objetos tiene $m$, entonces $|t_*(A)|_c\ge\aleph_0$.
+\item[b)] En LibreP, $|t_*(A)|_c\ge\aleph_0$ para todo $A$.
+\end{itemize}
+\end{teo}
+
+\begin{proof}
+a) Construimos $L_0\,t\,A$ y, para cada $n$, por la forma consecutiva del Ax3.a
+(Proposición~\ref{6.P formas Ax3}) aplicada a $L_n\,u\,A$, un $B_n\in
+[\delta A-1]$ con $A\cong L_n\Up B_n$; luego $L_{n+1}=L_n\Dn B_n$. Así $B_n\,u\,A$ (es decir
+$B_n\in t_*(A)$) y $L_m\,u\,B_k$ para todo $k<m$. Si $B_k\cong B_m$ con $k<m$, entonces
+$L_m\,u\,B_m$ y $A\cong L_m\Up B_m\cong B_m$, con niveles distintos. b) $A/p$, para cada primo
+$p\ge5$, está en $t_*(A)$, y son dos a dos distintos.
+\end{proof}
+\Lean{prop113\_sin\_paralelas, prop113\_libreP}
+
+\noindent La parte a) cubre $\Q_+$, DFU y $\Lin\K$ (Modelos~\ref{M.Q}, \ref{M.DFU},
+\ref{M.Lin}). La cota vale en todo modelo del sistema mínimo, sin Ax1 (Teorema~\ref{A.T tinf}).
+
+\newpage
+\section{El lema de corte}\label{sec.corte}
+
+En esta sección $\C$ es un modelo del sistema mínimo (Definición~\ref{6.D sistemas}) y los niveles
+recorren todo $\Z$. Se usan Ax2, Ax3$^+$.a, Ax4 y Ax5; Ax4 solo a través del
+Teorema~\ref{6.T Ax5 derivado}. Escribimos $t_*(A)=\{B:\delta B=\delta A-1,\ BtA\}$ para el
+conjunto de \textit{predecesores inmediatos} de $A$.
+
+\begin{lema}[Predecesor inmediato por encima] \label{A.L coatomo}
+Si $XuA$ y $\delta X<\delta A$, existe $Y\in t_*(A)$ con $XuY$. No usa axiomas.
+\end{lema}
+\Lean{coatomo\_sobre}
+
+\begin{proof}
+Por la definición de $u$ hay una sucesión $D_{\delta X}\,t\,D_{\delta X+1}\,t\cdots t\,D_{\delta A}$
+con $D_{\delta X}\cong X$ y $D_{\delta A}\cong A$. Basta tomar $Y=D_{\delta A-1}$: el tramo inicial
+de la sucesión da $XuY$, y $Y\,t\,D_{\delta A}\cong A$ da $YtA$.
+\end{proof}
+
+\begin{lema} \label{A.L cubre}
+Si $XuE$, $\delta E=\delta X+1$, $CuE$ y no $CuX$, entonces $X\Up C\cong E$.
+\end{lema}
+\Lean{arriba\_cubre}
+
+\begin{proof}
+$X\,u\,X\Up C\,u\,E$. Si $\delta(X\Up C)=\delta X$, entonces $X\Up C\cong X$ y $CuX$; luego
+$\delta(X\Up C)=\delta E$ y $X\Up C\cong E$.
+\end{proof}
+
+\begin{teo}[Lema de corte] \label{A.T corte}
+Si $LuA$ y $\delta L<\delta A$, existe $B\in t_*(A)$ tal que $L$ no está debajo de $B$ y existe
+$m(L,B)$.
+\end{teo}
+\Lean{lema\_corte}
+
+\noindent Es el Lema~\ref{6.L pred secante}, que se prueba solo con la forma consecutiva del Ax3.a
+(\lean{pred\_secante}). Aquí se da la prueba con el Ax3$^+$.a.
+
+\begin{proof}
+Sea $x=\delta A$. Por el Ax3$^+$.a hay $F\in[x-2]$ con $A\cong L\Up F$; en particular $FuA$. Primero
+buscamos $F_2$ con
+\[
+F_2\,u\,A,\qquad \delta F_2<x,\qquad A\,u\,L\Up F_2,\qquad \exists\, m(L,F_2).
+\]
+Si existe $m(L,F)$, sirve $F_2=F$. Si no, por Ax5 y el Teorema~\ref{6.T Ax5 derivado},
+$x=\delta(L\Up F)=\delta L+\delta F-d(L,F)+1$, y hay $X\,u\,L$, $Y\,u\,F$ con $X\ns Y$ y
+$\delta X=\delta Y=d(L,F)$. Tomamos $F_2=F\Up X$. El par $F,X$ no tiene $m$ (una cota común
+estaría debajo de $L$ y de $F$), y el par $Y\ns X$ está debajo de $F$ y de $X$, así que
+$d(F,X)=\delta X$ y
+\[
+\delta F_2=\delta F+\delta X-d(F,X)+1=\delta F+1=x-1 .
+\]
+Además $F_2\,u\,A$ (porque $F$ y $X$ lo están), $L\Up F\,u\,L\Up F_2$ y $X$ es una cota inferior
+común de $L$ y $F_2$.
+
+Por el Lema~\ref{A.L coatomo} hay $B\in t_*(A)$ con $F_2\,u\,B$. Si $L$ estuviera debajo de $B$,
+también lo estaría $L\Up F_2$, y con ella $A$, que tiene un nivel más que $B$. Una cota inferior
+común de $L$ y $F_2$ es cota inferior común de $L$ y $B$, así que existe $m(L,B)$.
+\end{proof}
+
+\begin{ejem}
+El paso de $F$ a $F_2$ hace falta. En LibreP (Modelo~\ref{M.LibreP}), con $A=6$ y $L=2$, el Ax3$^+$.a
+puede dar $F=3/5$, pues $2\Up(3/5)=6$, y no existe $m(2,3/5)$. Del mismo modo, el predecesor
+$3\in t_*(6)$ no tiene a $2$ debajo pero tampoco tiene $m$ con él. Un $B$ como el del lema es, por
+ejemplo, $6/5$, con $2\Dn(6/5)=2/5$.
+\end{ejem}
+
+\subsection{Clases $(A)_C$}
+
+\begin{teo}[Tamaño de $(A)_C$ en todo modelo] \label{A.T clases}
+Para todos $A,C\in\C$, la clase $(A)_C$ (Definición~\ref{S.D eC}) contiene algún $B\ncong A$ si y
+solo si $C$ no está debajo de $A$. Más precisamente:
+\begin{itemize}
+\item[a)] Si $CuA$, la clase $(A)_C$ es la clase de congruencia de $A$.
+\item[b)] Si existe $m(A,C)$ y no $CuA$, hay $B\in(A)_C$ con $B\ncong A$.
+\item[c)] Si no existe $m(A,C)$, hay $B\in(A)_C$ con $B\ncong A$.
+\end{itemize}
+\end{teo}
+\Lean{clase\_completa, clase\_sin\_m, clase\_completa\_minimo}
+
+\begin{proof}
+a) y b) son el Teorema~\ref{S.T riqueza}. c) Sea $E=A\Up C$. Como no hay $m(A,C)$, $C$ no está
+debajo de $A$ ni $A$ debajo de $C$, y $\delta A<\delta E$, $\delta C<\delta E$. Basta encontrar
+$B\in[\delta A]$, $B\ncong A$, con $B\Up C\cong E$.
+
+\textit{Caso $\delta E=\delta A+1$.} El lema de corte aplicado a $CuE$ da $B\in t_*(E)$ con $C$ no
+debajo de $B$ y con $m(C,B)$. Entonces $\delta B=\delta A$, $B\ncong A$ (si no, existiría
+$m(C,A)$) y $B\Up C\cong E$ por el Lema~\ref{A.L cubre}.
+
+\textit{Caso $\delta E>\delta A+1$.} Sea $d=d(A,C)$ y sean $X\,u\,A$, $Q\,u\,C$ con $X\ns Q$ y
+$\delta X=\delta Q=d$ (Ax5). El par $Q,A$ no tiene $m$ y $X\ns Q$ está debajo de ellos, así que
+$d(Q,A)=d$ y $\delta(Q\Up A)=\delta A+1<\delta E$. Por el Ax3$^+$.a aplicado a $Q\,u\,E$ hay
+$B\in[\delta A]$ con $E\cong Q\Up B$. Si fuera $B\cong A$, tendríamos $E\cong Q\Up A$, de nivel
+$\delta A+1$. Por último $B\Up C\,u\,E$, y $Q\,u\,C$ da $E\cong Q\Up B\,u\,B\Up C$, así que
+$B\Up C\cong E=A\Up C$.
+\end{proof}
+
+\noindent En particular, $e_C$ es la congruencia en el nivel de $A$ exactamente cuando $CuA$. El
+resultado vale con o sin pares \nsnombre, y en todo nivel.
+
+\subsection{Relaciones que preservan $t$}
+
+\begin{prop}[Transporte de $\cong$ y $u$; prueba de la Proposición~\ref{S.P iso}.b] \label{A.P iso b}
+Sea $\varphi:\C\to\mathcal A$ una función sobreyectiva entre estructuras de conglomerado con
+$AtB\Leftrightarrow\varphi(A)\,t'\,\varphi(B)$. Entonces, para todos $A,B\in\C$,
+\[
+A\cong B\iff\varphi A\cong\varphi B,\qquad AuB\iff\varphi A\,u'\,\varphi B .
+\]
+No usa axiomas, solo D0 y D1.
+\end{prop}
+\Lean{prop91b\_cong, prop91b\_u}
+
+\begin{proof}
+Congruencia. Si $A\cong B$, sea $CtA$ (D1); entonces $CtB$ y, por D0 en $\mathcal A$, $\varphi A$
+y $\varphi B$ están en el nivel de $\varphi C$ más uno. Todo predecesor de $\varphi A$ es
+$\varphi Z$ (sobreyectividad), y $\varphi Z\,t'\,\varphi A\Leftrightarrow ZtA\Leftrightarrow
+ZtB\Leftrightarrow\varphi Z\,t'\,\varphi B$. El recíproco es igual, leyendo las equivalencias al
+revés.
+
+Relación $u$. Una sucesión $D_{\delta A}\,t\cdots t\,D_{\delta B}$ de $A$ a $B$ se lleva en
+$\varphi D_{\delta A}\,t'\cdots t'\,\varphi D_{\delta B}$, y los extremos siguen siendo congruentes
+a $\varphi A$ y $\varphi B$. Recíprocamente, una sucesión $E_j$ de $\varphi A$ a $\varphi B$ se
+levanta eligiendo $P_j$ con $\varphi P_j=E_j$: como $\varphi$ refleja $t$, $P_j\,t\,P_{j+1}$; y
+como refleja $\cong$, $P$ empieza en un objeto congruente a $A$ y termina en uno congruente a $B$.
+\end{proof}
+
+\subsection{Cardinalidad de $t_*(A)$}
+
+\begin{teo} \label{A.T tinf}
+Para todo $A\in\C$, $|t_*(A)|_c\ge\aleph_0$ (Definición~\ref{S.D ccard}). Vale en todo modelo del
+sistema mínimo, tenga o no pares sin $m$; no usa Ax1.
+\end{teo}
+\Lean{tInf\_infinito, tInf\_infinito\_cociente, tInf\_infinito\_minimo}
+
+\begin{proof}
+Sea $L_0$ con $L_0\,u\,A$ y $\delta L_0=\delta A-1$. Dado $L_n$ con $L_n\,u\,A$ y $\delta
+L_n<\delta A$, el lema de corte da $B_n\in t_*(A)$ con $L_n$ no debajo de $B_n$ y con $m(L_n,B_n)$;
+ponemos $L_{n+1}=L_n\Dn B_n$. Así $L_{n+1}\,u\,L_n\,u\,A$, y por inducción $L_m\,u\,B_k$ para todo
+$k<m$. Si $B_k\cong B_m$ con $k<m$, entonces $L_m\,u\,B_m$, contra la elección de $B_m$. Luego
+$n\mapsto\bar B_n$ es inyectiva.
+\end{proof}
+
+\noindent Es la prueba del Teorema~\ref{S.T tinf}.a con el lema de corte en lugar de Ax3.a: Ax3.a da un predecesor que no tiene a $L_n$ debajo, pero en presencia de
+pares \nsnombre\ ese predecesor puede no tener $m$ con $L_n$, como el $3$ del ejemplo anterior.
+
+\newpage
+% =====================================================================
+\section{Valores de $M$ y $m$ en un nivel}\label{sec.espectro}
+
+\begin{teo}[Espectro de $M$] \label{S.T espectro}
+Para todo $A\in\C$,
+\[
+\{M(A,B):B\in[\delta A]\}=\{y\in\Z:y\ge\delta A\},
+\]
+y para $y>\delta A$ se puede tomar $B\ncong A$. Si además existe $m(A,B)$, por Ax4
+$m(A,B)=2\delta A-M(A,B)$.
+\end{teo}
+
+\begin{proof}
+$M(A,B)\ge\delta A$ siempre, y $M(A,A)=\delta A$. Si $y>\delta A$, sea $G$ con $AuG$ y
+$\delta G=y$; por la Proposición~\ref{6.P 41-43} hay $B\in[\delta A]$, $B\ncong A$, con $G\cong
+A\Up B$, y entonces $M(A,B)=\delta(A\Up B)=y$.
+\end{proof}
+\Lean{espectroM, espectroM\_eq}
+
+\begin{coro} \label{S.C constante}
+Ningún nivel $x$ tiene $M$ constante sobre los pares no congruentes: hay pares con $M=x+1$ y con
+$M=x+2$. Con Ax4, ningún nivel tiene $m$ constante (y existente) sobre esos pares.
+\end{coro}
+\Lean{no\_hay\_Mxk, no\_hay\_mxk}
+
+\newpage
+% =====================================================================
+\section{Conjuntos linealizables}\label{sec.lineal}
+
+Esta sección no usa los axiomas de conglomerado.
+
+\begin{defi} \label{S.D lineal}
+Un conjunto no vacío $\sigma$ es \textit{linealizable} con rayos $r:\sigma\to\mathcal P(\sigma)$ si
+para todos $X,Y\in\sigma$: $Y\in r(X)\Rightarrow r(Y)\subseteq r(X)$, y $Y\notin r(X)\Rightarrow
+r(X)\subsetneq r(Y)$. Se escribe $X\sim Y$ si $r(X)=r(Y)$ y $X<Y$ si $r(X)\subsetneq r(Y)$.
+\end{defi}
+
+\begin{prop} \label{S.P lineal}
+Sea $\sigma$ linealizable.
+\begin{itemize}
+\item[a)] $X\in r(X)$; en particular $r(X)\neq\emptyset$.
+\item[b)] $X\in r(Y)$ y $Y\in r(X)$ si y solo si $X\sim Y$; $\sim$ es de equivalencia y $<$ es un
+orden estricto compatible con $\sim$.
+\item[c)] Tricotomía: para todos $X,Y$, vale exactamente una de $X\sim Y$, $X<Y$, $Y<X$. Para tres
+elementos hay exactamente trece configuraciones.
+\end{itemize}
+\end{prop}
+\Lean{prop115a, prop117}
+
+\begin{teo}[Caracterización] \label{S.T lineal}
+$r$ es un sistema de rayos si y solo si $r(X)=\{Y:r(Y)\subseteq r(X)\}$ para todo $X$ y la relación
+$r(Y)\subseteq r(X)$ es total. Es decir, los rayos son exactamente los segmentos iniciales
+$\{Y:Y\preceq X\}$ de un preorden total $\preceq$ en $\sigma$. En particular todo conjunto es
+linealizable con $r(X)=\sigma$: la propiedad está en la elección de $r$, no en $\sigma$.
+\end{teo}
+
+\begin{proof}
+Si $r$ es un sistema de rayos, $Y\in r(X)\Rightarrow r(Y)\subseteq r(X)$, y si $r(Y)\subseteq
+r(X)$ entonces $Y\in r(Y)\subseteq r(X)$; la totalidad es la tricotomía. Recíprocamente, si
+$Y\notin r(X)$, no vale $r(Y)\subseteq r(X)$, luego $r(X)\subseteq r(Y)$ por totalidad, y la
+inclusión es estricta.
+\end{proof}
+\Lean{lin\_iff, lin\_trivial}
+
+\begin{defi}
+Si $X,Y,Z$ son dos a dos no equivalentes, $Y$ \textit{está entre} $X$ y $Z$ si $X<Y<Z$ o $Z<Y<X$;
+el intervalo es $]X,Z[=\{Y:X<Y<Z\}$, vacío si $Z<X$ o $Z\sim X$.
+\end{defi}

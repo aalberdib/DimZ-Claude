@@ -39,3 +39,5 @@
 'HilbertIIIV.lin_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertIIIV.lin_racional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HilbertIIIV.lin_real_todo_nivel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.EspAf.congruencia_fondo_unica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertIIIV.EspAf.determina_fondo' depends on axioms: [propext, Classical.choice, Quot.sound]

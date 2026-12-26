@@ -2,7 +2,9 @@
 
 Para cada modelo se da: el conjunto de objetos $\C$, el nivel $\delta$, la relación $t$, la forma
 de $u$, $\cong$, $\Up$ y $\Dn$, cómo son sus objetos de nivel negativo, y qué axiomas cumple. Todos
-tienen objetos en todos los niveles de $\Z$.
+tienen objetos en todos los niveles de $\Z$ (la familia de ortantes, cuando cumple D1 y D2). En los
+modelos que salen de la receta siguiente, $a\,t\,b$ significa $a\le b$ y $\delta b=\delta a+1$, $u$ es
+el orden y $\cong$ es la igualdad; no se repite en cada caso.
 
 \subsection{Una receta general}
 
@@ -18,9 +20,8 @@ también $b'$ de nivel $r(a)+1$ con $a\not\le b'$ y $c'$ de nivel $r(a)-1$ con $
 
 \begin{teo}[Receta] \label{A.T receta}
 Con $\delta=r$ y $a\,t\,b\iff a\le b\wedge r(b)=r(a)+1$, $(P,\delta,t)$ es una Estructura de
-Conglomerado que cumple Ax1; la congruencia es la igualdad y $a\,u\,b\iff a\le b$. Por lo tanto
-$\Up$ y $\Dn$ son el supremo y el ínfimo de $\le$, y $m$, $M$ son los niveles del ínfimo y del
-supremo.
+Conglomerado que cumple Ax1; la congruencia es la igualdad y $a\,u\,b\iff a\le b$. Por lo tanto,
+cuando existen, $\Up$ y $\Dn$ son el supremo y el ínfimo de $\le$, y $m$, $M$ son sus niveles.
 \end{teo}
 \Lean{OrdenGrad, toEstructura, semicong\_eq, cong\_iff, ax1, u\_iff}
 \begin{proof}[Idea]
@@ -54,14 +55,17 @@ desplaza todos los niveles en $\delta(s)$; todo ejemplo se traslada a cualquier 
 
 \begin{modelo}[$\Q^\times$ y los dominios de factorización única] \label{M.DFU}
 \textit{Objetos:} los elementos no nulos $F^\times$ del cuerpo de fracciones $F$ de un dominio de
-factorización única $R$ (por ejemplo $R=\Z$, $F^\times=\Q\setminus\{0\}$).
+factorización única $R$ con infinitos irreducibles no asociados entre sí (por ejemplo $R=\Z$,
+$F^\times=\Q\setminus\{0\}$, o $R=\K[x]$). Con finitos, el cociente es $\Z^k$, que falla el Ax3
+(Modelo~\ref{M.ortantes}).
 \textit{Nivel:} número de factores irreducibles del numerador menos los del denominador.
 \textit{Relación $t$:} $A\,t\,B$ si $B=A\pi$ con $\pi$ irreducible.
-\textit{Congruencia:} $A\cong B$ si y solo si $A$ y $B$ son asociados ($A=\varepsilon B$ con
+\textit{Orden:} $A\,u\,B$ si $B/A\in R$; $A\Up B$ y $A\Dn B$ son un mcm y un mcd, únicos salvo
+unidades. \textit{Congruencia:} $A\cong B$ si y solo si $A$ y $B$ son asociados ($A=\varepsilon B$ con
 $\varepsilon$ unidad); en $\Q^\times$, $q\cong-q$ con $q\ne-q$. Es un modelo donde $\cong$ no es la
 igualdad. Para $R=\Z$, el cociente $\C/\!\cong$ es el Modelo~\ref{M.Q}.
 \textit{Niveles negativos:} $-1/6$ tiene nivel $-2$.
-\textit{Cumple:} el sistema mínimo; todo par tiene $m$.
+\textit{Cumple:} el sistema mínimo; todo par tiene $m$. (En Lean, el caso $R=\Z$.)
 \end{modelo}
 \Lean{cong\_sin\_igualdad, consistencia\_sistema\_opcion1\_dfu, minimo\_dfu}
 
@@ -81,7 +85,8 @@ $\alpha\Dn\beta$ al revés. Todo par tiene $m$, y
 $\delta(\alpha\Up\beta)+\delta(\alpha\Dn\beta)=\delta\alpha+\delta\beta$.
 \textit{Niveles negativos:} $n\cdot x$ con $x\in X_-$ tiene nivel $-n$. Con $x_1,\dots,x_4\in X_-$
 distintos, el fondo $o=x_1+x_2+x_3+x_4$ (nivel $-4$) y la cima $T=0$ (nivel $0$) forman un
-espacio de Hilbert cuyos puntos son $o-x_i$ (nivel $-3$).
+ventana generada de altura $4$ (Definición~\ref{7.D generada}), donde valen GI1--GI8, cuyos puntos son
+$o-x_i$ (nivel $-3$).
 \textit{Cumple:} el sistema mínimo y GI1--GI8 en todo nivel; es distributivo. Es isomorfo al miembro
 de la familia de ortantes con coordenadas en $\N$ sobre $X_+$ y en $-\N$ sobre $X_-$.
 \textit{Rasgos:} todo par tiene $m$ (a diferencia de LibreP), no tiene rombos (a diferencia de
@@ -152,7 +157,7 @@ distributivos, pero no al revés: el conglomerado monoidal es distributivo y no 
 $\Lin\K$ muestra que un modelo con $m$ para todo par puede no ser distributivo, y por lo tanto no ser
 de exponentes.
 \end{modelo}
-\Lean{sistema\_lineal, rombo, minimo\_lineal, lin\_complementos, lin\_hilbert, Exponentes.respuesta\_negativa}
+\Lean{sistema\_lineal, Sato.rombo, minimo\_lineal, lin\_complementos, lin\_hilbert, Exponentes.respuesta\_negativa}
 \begin{proof}[Idea de la fórmula de Grassmann relativa]
 Si $S_a\subset W\cap W'$ y $W+W'\subset S_b$, se aplica la fórmula clásica de Grassmann a $W/S_a$ y
 $W'/S_a$, que son de dimensión finita, y se suma $2a$ a ambos lados.
@@ -188,7 +193,8 @@ con dos, el corte de dos rectas puede caer en $H_0$ o en $H_1$ y la relación $\
 transitiva, como en una geometría hiperbólica.
 \textit{Cumple:} el sistema mínimo (sus objetos forman un conjunto cerrado hacia arriba en $\Lin\K$, como en $\Af\K$;
 Teorema~\ref{NE.T omega}) y el grupo I de Hilbert
-generalizado en todo nivel; tiene pares sin $m$. \textit{Muestra:} $\ns$ no es transitiva y es
+generalizado en todo nivel (en Lean, \lean{hilbert\_dosH} para $\K=\Q$; para $\K$ cualquiera sale de
+\lean{sistema\_dosH} y del Teorema~\ref{7.T sistema minimo}); tiene pares sin $m$. \textit{Muestra:} $\ns$ no es transitiva y es
 distinta de $\pll$, en todo nivel (Teorema~\ref{8.T DosH}).
 \end{modelo}
 \Lean{DosH, esDosH\_iff, sistema\_dosH, minimo\_dosH, hilbert\_dosH}
@@ -227,7 +233,8 @@ una recta pasan dos (de hecho infinitas) no secantes y ninguna paralela (Ejemplo
 $2$ ni $3$ (ni en el numerador ni en el denominador). En exponentes: los $v\in\Zfin$ con
 $v_0,v_1\in\{0,1\}$ no ambos nulos; las demás coordenadas, enteros cualesquiera.
 \textit{Nivel, $t$, orden:} los de $\Q_+$ restringidos: $\delta(2s)=1+\delta(s)$, $q\,t\,q'$ si
-$q'=qp$ con $p$ primo y $q'$ en el modelo.
+$q'=qp$ con $p$ primo y $q'$ en el modelo. $\Up$ es el mcm (máximo de exponentes), que siempre está
+en el modelo, y $\Dn$, cuando existe, es el mcd (Teorema~\ref{R.T libreP}).
 \textit{Pares sin $m$:} $2s$ y $3s'$ no tienen cota inferior común (tendría exponentes $\le0$ en $2$
 y en $3$). Por ejemplo $2/7\ns3/7$ (nivel $0$), con $M=\delta(6/7)=1$ y $d=0$.
 \textit{Niveles negativos:} $2/5^k$ tiene nivel $1-k$.
@@ -248,15 +255,14 @@ en las dos); $\cong$ es la igualdad.
 \textit{Niveles negativos:} los de $\Lin\Q$; $(x,S_a)$ tiene nivel $r(x)+a$, para todo $a\in\Z$.
 \textit{Ejemplos:} $G=W_{22}$, los $22$ puntos y las $77$ hexadas del sistema de Steiner $S(3,6,22)$
 (Ejemplo~\ref{FI.E witt}); o la geometría de la completación libre de la configuración de cinco rectas
-(Proposición~\ref{FI.P libre}).
-\textit{Cumple:} el sistema completo, Ax1--Ax5 (Teorema~\ref{FI.T bloques}), con pares sin $m$.
+(Proposición~\ref{FI.P libre}); o una geometría local racional con un giro (Proposición~\ref{EF.P existe}).
+\textit{Cumple:} el sistema mínimo (Teorema~\ref{FI.T bloques}), con pares sin $m$.
 \textit{Muestra:} con $W_{22}$, falla la propiedad del haz en todo nivel y no hay envolvente modular
 (Teorema~\ref{FI.T witt}); con la completación libre, falla la propiedad del triángulo
-(Teorema~\ref{FI.T config}, Corolario~\ref{FI.C sin envolvente}).
+(Teorema~\ref{FI.T config}, Corolario~\ref{FI.C sin envolvente}); con la geometría local racional, hay separación
+compatible y ninguna es coherente entre niveles (Corolario~\ref{EF.C sin coherente}).
 \end{modelo}
-\Lean{producto\_sistema, Witt.M\_sistema, Witt.witt\_sin\_envolvente, triangulo\_falla, Diez.triangulo\_no\_sale}
-
-\subsection{Modelos que fallan algún axioma}
+\Lean{SinEnvolvente.producto\_sistema, Witt.M\_sistema, Witt.witt\_sin\_envolvente, triangulo\_falla, Diez.triangulo\_no\_sale}
 
 \begin{modelo}[$\Lin\K_1\times\Lin\K_2$: dos anillos] \label{M.dosanillos}
 \textit{Objetos:} los pares $(A_1,A_2)$ con $A_1\in\Lin\K_1$ y $A_2\in\Lin\K_2$, para dos cuerpos $\K_1$ y $\K_2$.
@@ -271,7 +277,8 @@ $\Up$ y $\Dn$ son la suma y la intersección en cada coordenada.
 
 \begin{modelo}[Pegados por $\Zfin$] \label{M.pegado}
 \textit{Objetos:} los pares $(g,w)$ con $w\in\Zfin$ y $g$ en el pegado $G$ de los retículos de subespacios de $D_1^{N_1}$ y
-$D_2^{N_2}$ por una ventana de altura $h\in\{1,2\}$ (Teorema~\ref{H.T solape chico}).
+$D_2^{N_2}$ ($D_1,D_2$ anillos de división, $N_1,N_2\ge3$) por una parte común de altura $h\in\{1,2\}$;
+para $h=2$, con $D_1$ y $D_2$ del mismo cardinal (Teorema~\ref{H.T solape chico}).
 \textit{Nivel:} el de $g$ en $G$ más $\sum_iw_i$. \textit{Orden:} coordenada a coordenada; $\cong$ es la igualdad.
 \textit{Niveles negativos:} $(g,-k\,e_0)$ está $k$ niveles por debajo de $(g,0)$.
 \textit{Cumple:} el sistema mínimo, sin pares sin $m$ (Teorema~\ref{H.T ventana arbitraria}).
@@ -279,6 +286,22 @@ $D_2^{N_2}$ por una ventana de altura $h\in\{1,2\}$ (Teorema~\ref{H.T solape chi
 sus ventanas son generadas.
 \end{modelo}
 \Lean{modelo\_de\_orden, solape\_modelo, ejemplo\_solape\_dos}
+
+\begin{modelo}[Dos planos pegados por arriba, por $\Zfin$] \label{M.pegatecho}
+\textit{Objetos:} los pares $(g,w)$ con $w\in\Zfin$ y $g$ en la unión $G$ de los retículos de subespacios de $D_1^3$ y $D_2^3$, donde se
+identifican los subespacios que contienen a una recta vectorial $X$ del primero con los que contienen a una recta vectorial $Y$ del segundo
+(Teorema~\ref{H.T excepcion techo}); $D_1$ y $D_2$ tienen el mismo cardinal.
+\textit{Nivel:} la dimensión de $g$ más $\sum_iw_i$. \textit{Orden:} coordenada a coordenada; $\cong$ es la igualdad.
+\textit{Niveles negativos:} $(g,-k\,e_0)$ está $k$ niveles por debajo de $(g,0)$.
+\textit{Pares sin $m$:} $(g,w)$ y $(g',w')$ no tienen cota inferior común si y solo si $g$ está solo en el primer retículo y $g'$ solo en
+el segundo, o al revés.
+\textit{Cumple:} el sistema mínimo.
+\textit{Muestra:} dos planos con el mismo techo y un hiperplano común, sobre fondos \nsnombre, pueden tener anillos distintos. No todas sus
+ventanas son generadas.
+\end{modelo}
+\Lean{modelo\_de\_pega, techo\_modelo, ejemplo\_techo}
+
+\subsection{Modelos que fallan algún axioma}
 
 \begin{modelo}[Bloques] \label{M.bloques}
 \textit{Objetos:} los vectores $v:\{0,1\}\times\N\to\Z$ de soporte finito (dos bloques de infinitas
@@ -320,9 +343,10 @@ Cada uno cumple los demás axiomas.
 $\mathrm{Caja}_{\ge}=\{v\in\Zfin: v_i\ge0\ \text{para } i\ge2\}$ y
 $\mathrm{Caja}_{\le}=\{v\in\Zfin: v_i\le0\ \text{para } i\ge2\}$, con el orden y $\delta$ de
 $\Zfin$. Las coordenadas $0$ y $1$ son libres, así que hay objetos en todos los niveles
-($k\,e_0$ tiene nivel $k\in\Z$). En $\mathrm{Caja}_{\ge}$ falla Ax3.a ($A=0$, $B=e_0+e_1$, $z=0$:
-no se puede bajar por coordenadas nuevas); en $\mathrm{Caja}_{\le}$ falla Ax3.b ($A=0$,
-$B=e_0+e_1$, $w=1$). Cada una cumple los demás axiomas. Fallan también la forma consecutiva y la
+($k\,e_0$ tiene nivel $k\in\Z$). En $\mathrm{Caja}_{\ge}$ falla Ax3.a con $A=0$ y $B=e_0+e_1$: los predecesores de $B$ son $e_0$ y
+$e_1$, y $A$ está debajo de los dos (no se puede bajar por coordenadas nuevas); en
+$\mathrm{Caja}_{\le}$ falla Ax3.b con los mismos $A$ y $B$: los sucesores de $A$ son $e_0$ y $e_1$, y
+los dos están debajo de $B$. Cada una cumple los demás axiomas. Fallan también la forma consecutiva y la
 forma sin niveles del Ax3 (Proposición~\ref{6.P formas Ax3}).
 \textit{Con más coordenadas libres:} para $n\ge1$, $\mathrm{Caja}^n_{\ge}=\{v\in\Zfin: v_i\ge0\
 \text{para } i\ge n+1\}$ tiene las $n+1$ coordenadas $0,\dots,n$ libres. Cumple Ax1, Ax2, Ax3$^+$.b,
@@ -353,7 +377,9 @@ conjunto, y eso obliga a que su vector sea $e_0$, así que su nivel es $2$ o má
 \begin{modelo}[$\Z\times\Z$ y $\Z\times\{0,1\}$]
 $\Z^2$ con $\delta(a,b)=a+b$ y $t$ que suma $1$ a una coordenada cumple Ax1, Ax2, Ax4 y Ax5 pero
 no Ax3 (solo tiene dos direcciones). $\Z\times\{0,1\}$ con $\delta(n,c)=n$ y
-$(n,c)\,t\,(n+1,c)$ falla Ax2: $(0,0)$ y $(0,1)$ no tienen cota superior común. Ambos tienen
+$(n,c)\,t\,(n+1,c)$ falla Ax2: $(0,0)$ y $(0,1)$ no tienen cota superior común
+(Teorema~\ref{4.T derivados de Ax2}.a); falla también el Ax3.a, porque $(0,0)$ es el único predecesor
+de $(1,0)$. Ambos tienen
 objetos en todos los niveles.
 \end{modelo}
 \Lean{ZZ\_no\_ax3, ZZ\_opcion1}
@@ -372,14 +398,17 @@ $\Af\K$ & sí & sí & no & sí & paralelas afines \\ \hline
 $\Dos\,\K$ & sí & sí & no & no & no secantes $\ne$ paralelas \\ \hline
 $\LinO$ & sí & según $\Omega$ & no & según $\Omega$ & incluye $\Lin$, $\Af$, $\Dos$, Klein \\ \hline
 $\Kl$ & sí & sí & no & no & geometría hiperbólica \\ \hline
-LibreP & sí & sí & sí$^\dagger$ & -- & pares sin $m$; orden trivial \\ \hline
+LibreP & sí & sí & sí$^\dagger$ & ? & pares sin $m$ \\ \hline
 $W_{22}\times\Lin\Q$ & sí & sí & no & -- & sin envolvente modular \\ \hline
 Completación libre $\times\Lin\Q$ & sí & sí & no & -- & falla el triángulo \\ \hline
-$\Lin\K_1\times\Lin\K_2$ & sí & no & no & -- & dos anillos sobre un fondo \\ \hline
-Pegados $\times\,\Zfin$ & sí & no & no & -- & solapes de altura $1$ y $2$ \\ \hline
+Geom.\ local racional $\times\Lin\Q$ & sí & sí & no & -- & (O1), (O2) sin coherencia \\ \hline
+$\Lin\K_1\times\Lin\K_2$ & sí & no & no & no & dos anillos sobre un fondo \\ \hline
+Pegados $\times\,\Zfin$ & sí & no & no & no & solapes de altura $1$ y $2$ \\ \hline
+Planos pegados por arriba $\times\,\Zfin$ & sí & sí & no & -- & mismo techo, dos anillos \\ \hline
 Bloques & falla Ax5 & sí & -- & -- & $\ns$ no transitiva \\ \hline
 Duplicado del $0$ & falla Ax1 & -- & -- & -- & independencia de Ax1 \\ \hline
-Corbata; $\Z\times\{0,1\}$ & falla Ax2 & -- & -- & -- & independencia de Ax2 \\ \hline
+Corbata & falla Ax2 & -- & -- & -- & independencia de Ax2 \\ \hline
+$\Z\times\{0,1\}$ & falla Ax2, Ax3 & -- & -- & -- & sin cotas superiores comunes \\ \hline
 Cajas; $\Z^2$ & falla Ax3 & -- & -- & -- & $\mathrm{Caja}_\ge$: Ax3.a; $\mathrm{Caja}_\le$: Ax3.b \\ \hline
 Ramillete & falla Ax4 o Ax5 & sí & -- & -- & cumple Ax3, no Ax3$^+$.a \\ \hline
 Hexágono & falla Ax4 & -- & -- & -- & independencia de Ax4 \\ \hline
@@ -392,5 +421,7 @@ fondo que es objeto falla en todo modelo (Corolario~\ref{NE.C sin paralelas}). �
 que todo par tiene $m$, porque dos paralelas son congruentes (Proposición~\ref{8.P modelos}.a,
 Teorema~\ref{NE.T kH}.a); en $\Af\K$, $\Dos\,\K$ y $\Kl$ se refiere al fondo ideal de la cola $S_a$
 (Teoremas~\ref{NE.T afin} y~\ref{NE.T kH}.c, Corolario~\ref{NE.C klein}). En LibreP falla en el ejemplo
-de la Proposición~\ref{8.P modelos}.c y no se conoce un fondo donde valga.
+de la Proposición~\ref{8.P modelos}.c y no se conoce un fondo donde valga («?»). «--»: no se estudia. «Sin $m$»: hay pares sin $m$.
+En los modelos con «sí» en la columna Distrib., el orden del grupo II es trivial
+(Teorema~\ref{OF.T distrib}).
 $^\dagger$Sobre toda cota (Teorema~\ref{R.T libreP}).}

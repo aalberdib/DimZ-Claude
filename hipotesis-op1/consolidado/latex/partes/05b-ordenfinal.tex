@@ -162,18 +162,16 @@ separaciones y órdenes está probada, en toda ventana generada con tres puntos 
 Teorema~\ref{H.T separaciones Kn}.
 \end{obs}
 
-% =====================================================================
-% Orden en Lin K para todo cuerpo K.
-% Va en la Sección "Orden: existencia, independencia y modelos" (05b-ordenfinal.tex),
-% justo después de la Observación OF.O clasico y antes de \subsection{Independencia}.
-% Usa las notaciones o, ell, pi, e, f, w, X_t, Q fijadas antes de la Proposición OF.P mult.
-% =====================================================================
+
 \subsection{El caso general: $\Lin\K$ tiene orden si y solo si $\K$ es ordenable}\label{OF.S general}
 
 En esta subsección $\K$ es un cuerpo cualquiera y $n\in\Z$ es un nivel cualquiera, positivo, nulo o
 negativo. Se mantienen las notaciones $o=S_n$, $\ell=S_{n+2}$, $\pi=S_{n+3}$, $e,f,w$, $X_t$ y $Q$ de
-la Proposición~\ref{OF.P mult}. Todo lo que sigue está probado en Lean; lo citado, que no se usa en las pruebas, está en la
-Observación~\ref{OF.O artin}.
+la Proposición~\ref{OF.P mult}. La implicación de a) a c) del Teorema~\ref{OF.T general} es, en
+$\Lin\K$, el Teorema~\ref{H.T anillo ordenado}, porque el anillo de coordenadas de $\Lin\K$ es $\K$
+(Teorema~\ref{H.T anillo LinK}); aquí se prueba pidiendo (O1) en una sola recta y con dos
+proyectividades explícitas del modelo. Todo lo que sigue está probado en Lean; lo citado, que no se
+usa en las pruebas, está en la Observación~\ref{OF.O artin}.
 
 \begin{prop}[La traslación es una proyectividad] \label{OF.P trasl}
 Sea $c\in\K$ y sean $m'=o+\gen{f,w}$, $W_1=o+\gen{e+w}$ y $W_2=o+\gen{e+cf+w}$. La proyección desde
@@ -274,10 +272,10 @@ positivo.
 \begin{obs}[Lo citado] \label{OF.O artin}
 El teorema de Artin--Schreier (un cuerpo es ordenable si y solo si es formalmente real) no está en Lean
 ni se usa en las pruebas; permite releer el Teorema~\ref{OF.T general} como ``$\Lin\K$ tiene orden
-compatible si y solo si $-1$ no es suma de cuadrados en $\K$''. También es clásico, y no está
-formalizado aquí, que las separaciones compatibles de una recta corresponden exactamente a los órdenes
-de $\K$ (cada orden da una, y la separación se recupera de su cono); lo formalizado es que cada
-separación compatible da un orden y cada orden da una separación compatible.
+compatible si y solo si $-1$ no es suma de cuadrados en $\K$''. La correspondencia exacta entre
+separaciones compatibles y órdenes de $\K$ (cada orden da una, y la separación se recupera de su cono
+de positivos) sí está formalizada, en toda ventana generada con tres puntos por recta y Desargues:
+es el Teorema~\ref{H.T separaciones Kn}.
 \end{obs}
 
 
@@ -297,16 +295,17 @@ relación cumple (O1).
 \Lean{linK\_finito\_sin\_AxO1, AxO1\_no\_se\_deduce\_de\_AxO2, AxO2\_vacia, vacia\_no\_AxO1, rec\_infinita, linK\_AxO1, AxO2\_no\_se\_deduce}
 \begin{proof}[Idea]
 a) Teorema~\ref{OF.T finita}. b) (O2) solo habla de cuádruplas separadas, y la relación vacía no tiene
-ninguna; en cambio S6 exige un punto separado en toda recta de tres puntos. c) En $\Lin\K$ con $\K$
-infinito, toda recta $o\Up\gen{e,f}$ contiene los puntos $o+\gen{e+tf}$, distintos para $t$ distintos;
+ninguna; en cambio S6 exige un punto separado en toda recta de al menos tres puntos. c) En $\Lin\K$ con $\K$
+infinito, toda recta $o+\gen{e,f}$ contiene los puntos $o+\gen{e+tf}$, distintos para $t$ distintos;
 el Teorema~\ref{OF.T caract O1} da (O1).
 \end{proof}
 
 \begin{obs}[Los axiomas del sistema siguen siendo independientes con el orden] \label{OF.O sistema}
 (O1) y (O2) son condiciones sobre $\sep$ y no implican nada sobre $\C$. En los modelos de independencia
-de Ax2, Ax3, Ax4 y Ax5 (Bloques, productos con $\Zfin$, Cajas y $\Z\times\Z$, Modelos~\ref{M.bloques},
-\ref{M.prod} y~\ref{M.cajas}) los intervalos por encima de un fondo son intervalos de $\Zfin$ o de un
-producto con un orden finito pequeño, y toda recta tiene a lo sumo dos puntos; la relación vacía cumple
+de Ax2, Ax3.a, Ax3.b, Ax4 y Ax5 de la tabla del Teorema~\ref{6.T independencia} (corbata, hexágono y
+gancho por $\Zfin$, Modelo~\ref{M.prod}, y las cajas, Modelo~\ref{M.cajas}) los intervalos por encima
+de un fondo son intervalos de $\Zfin$ o de un producto de un orden finito pequeño con $\Zfin$, y toda
+recta tiene a lo sumo dos puntos (observación escrita, no formalizada); la relación vacía cumple
 (O1) y (O2) y la independencia de esos axiomas se mantiene con el orden. Para Ax1 la independencia también se mantiene, con el orden leído en el cociente, como en todo
 el texto (Observación~\ref{AO.O lectura} y Teorema~\ref{AO.T independencia}).
 \end{obs}
@@ -363,7 +362,7 @@ $a_0\,t\,b_0$), y al revés las sucesiones de $\mathcal{D}$ siguen en $\mathcal{
 pasa al cociente, es biyectiva y conserva y refleja $u$. c) Ax2--Ax5 se escriben solo con $\delta$,
 $u$ y $\cong$, que $\pi$ conserva y refleja, y $\pi$ es sobreyectiva (en Lean,
 \lean{Transferencia}). D1 y D2 para $a_0'$ salen de los de $a_0$. d) Es la definición de Ax1
-(Axioma~\ref{2.A Ax1}) con $A=a_0'$, $B=a_0$, $C=c_0$.
+(Sección~\ref{sec.congruencia}) con $A=a_0'$, $B=a_0$, $C=c_0$.
 \end{proof}
 
 \begin{teo}[El orden pasa por isomorfismos de cocientes] \label{AO.T transporte}
@@ -441,10 +440,10 @@ en todo nivel.
 \Lean{distrib\_orden\_trivial, sistema\_distrib\_orden\_trivial, exponentes\_orden\_trivial, D\_E, libreP\_orden\_trivial}
 
 \noindent Lo cumplen $\Q_+$ y $\Zfin$ (Modelo~\ref{M.Q}; Lean: \lean{exponentes\_orden\_trivial}),
-$\Q^\times$ y los DFU (cuyo cociente es el anterior), el modelo monoidal, la familia de ortantes y
+$\Q^\times$ y los DFU con infinitos irreducibles (cuyo cociente es un $\Z^{(I)}$), el modelo monoidal, la familia de ortantes y
 LibreP (Lean: \lean{libreP\_orden\_trivial}). Para el monoidal y los ortantes la distributividad está
 formalizada en su propio lenguaje (\lean{CMC.distributiva}, \lean{distributiva}); el paso al retículo
-sobre una cota es el mismo que para $\Q_+$ y no se escribió en Lean.
+sobre una cota es el mismo que para $\Q_+$ y no está formalizado.
 
 \begin{ejem}[$\Q_+$ en el nivel $-4$] \label{OF.E Q}
 Fondo $o=1/210=1/(2\cdot3\cdot5\cdot7)$, de nivel $-4$. El plano $\pi=o\cdot2\cdot3\cdot5=1/7$ (nivel
@@ -498,7 +497,8 @@ Sobre el fondo $S_{-3}$, la recta $S_{-1}$ tiene seis puntos: $S_{-3}+\gen{e_{-3
 
 \begin{teo}[El orden es local: $\Af\K$ y $\Dos\,\K$] \label{OF.T local}
 \begin{itemize}
-\item[a)] Un isomorfismo de orden que respeta el nivel transporta (O1) y (O2).
+\item[a)] Un isomorfismo de orden que respeta el nivel transporta (O1) y (O2) (caso particular del
+Teorema~\ref{AO.T transporte}).
 \item[b)] En $\Af\K$ y en $\Dos\,\K$ (Modelos~\ref{M.afin} y~\ref{M.DosH}), todo subespacio conmensurable
 que contiene a un objeto del modelo es un objeto del modelo, y las intersecciones de objetos que
 contienen un mismo objeto del modelo están en el modelo.
@@ -509,7 +509,7 @@ $\Lin\K$: con $\K$ ordenado cumplen (O1), (O2) y II.1--II.4 en todo nivel; con $
 \end{teo}
 \Lean{AxO1\_iso, AxO2\_iso, afin\_arriba, afin\_inf, dosH\_arriba, dosH\_inf}
 \noindent Lean verifica a) y b), y para $\K$ ordenado también (O1) y (O2) en el cociente de $\Af\K$ y
-$\Dos\,\K$ (Teorema~\ref{EF.T afin}); para los otros cuerpos la composición está en el texto. Los fondos de nivel negativo existen: en $\Af\K$, $o=S_{-4}+\gen{e_0}$ tiene
+$\Dos\,\K$ (Teorema~\ref{EF.T afin}); para los otros cuerpos la conclusión se deduce por escrito de a) y b) y no tiene enunciado propio en Lean. Los fondos de nivel negativo existen: en $\Af\K$, $o=S_{-4}+\gen{e_0}$ tiene
 nivel $-3$; en $\Dos\,\K$, $o=S_{-4}+\gen{e_0+e_1}$ también. Para no tocar $e_0$ y $e_1$ se usan como
 $e,f,w$ los vectores $e_{-4},e_{-3},e_{-2}$.
 
@@ -529,11 +529,11 @@ $\Af\K$, $\Dos\,\K$ & como $\Lin\K$ & como $\Lin\K$ & como $\Lin\K$ \\ \hline
 \subsection{Orden y pivotes}
 
 El pivote derecho de un par pivotal (Definición~\ref{R.D pivotal}) es exactamente el conjunto de
-puntos de una recta sobre el fondo $A\Dn R$ (\lean{pivDer\_eq\_puntos}); por eso el orden de los pivotes
-es el orden de las rectas que estudia esta sección. Ordenar un pivote eligiendo un objeto de
-referencia en cada uno no restringe nada: esas elecciones siempre existen (\lean{existe\_rayo}) y
-pueden ser constantes (\lean{constante\_orden}), y en ese caso no se cumple II.2. La separación
-compatible es la noción que sí ordena.
+puntos de una recta sobre el fondo $A\Dn R$ (\lean{pivDer\_eq\_puntos}); por eso ordenar pivotes es
+ordenar rectas, como en esta sección. Otra lectura posible, elegir en cada pivote un objeto de
+referencia (un ``rayo'') y ordenar respecto de él, no restringe nada: esas elecciones siempre existen
+(\lean{existe\_rayo}), pueden tomarse constantes sin violar sus condiciones (\lean{constante\_orden}), y
+entonces no se cumple II.2. La separación compatible es la noción que sí ordena.
 
 \subsection{Asintóticas y orden: el borde de las no secantes}\label{OF.S asint}
 
@@ -591,14 +591,13 @@ $\ell_2$ tanto como se quiera, y ningún par de otras rectas las separa a todas 
 \end{proof}
 
 \noindent En este ejemplo, la distinción por incidencia (Teorema~\ref{NE.T asint}) y la distinción
-por el orden coinciden. Ninguna agrega axiomas, y con $a\le-3$ todo ocurre en niveles negativos. El Teorema~\ref{OF.T coinciden}
-muestra que coinciden para toda no secante por todo punto, en todo plano de Klein.
+por el orden coinciden. Ninguna agrega axiomas, y con $a\le-4$ todo ocurre en niveles negativos.
 
 \subsection{Incidencia y orden coinciden en todo Klein}\label{OF.S coinciden}
 
 En todo fondo ideal $F_a$ con $a\le0$, en todo plano y para toda no secante por todo punto, la
 incidencia (Teorema~\ref{NE.T asint}) y el orden (Teorema~\ref{OF.T asint}) dan la misma
-clasificación. No se agregan axiomas; con $a\le-3$ todo ocurre en niveles negativos. Usamos la forma
+clasificación. No se agregan axiomas; con $a\le-4$ todo ocurre en niveles negativos. Usamos la forma
 $q(f)=-f(0)^2+\sum_{i\ne0}f(i)^2$ de $\Kl$ y su forma bilineal $B$, con $q(f)=B(f,f)$.
 
 \begin{lema}[Vectores isótropos] \label{OF.L iso}

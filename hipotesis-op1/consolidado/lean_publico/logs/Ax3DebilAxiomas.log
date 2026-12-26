@@ -33,3 +33,6 @@
 'Dimz.EstructuraConglomerado.cong_de_uSup_suc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dimz.EstructuraConglomerado.cong_de_uInf_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dimz.EstructuraConglomerado.fundamental_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.IndepD.Pre.d1_de_ax3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.IndepD.Pre.d1_abajo_de_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimz.IndepD.Pre.d2_de_ax3' depends on axioms: [propext, Classical.choice, Quot.sound]

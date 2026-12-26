@@ -1,5 +1,6 @@
 import OrdenCongruenciaKn.Lados
 import OrdenCongruenciaKn.Modelos
+import OrdenCongruenciaKn.FondosUnica
 
 /-! Axiomas de Lean que usan los resultados principales. -/
 
@@ -52,3 +53,5 @@ open HilbertIIIV Congruencia
 #print axioms lin_real
 #print axioms lin_racional
 #print axioms lin_real_todo_nivel
+#print axioms HilbertIIIV.EspAf.congruencia_fondo_unica
+#print axioms HilbertIIIV.EspAf.determina_fondo
